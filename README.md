@@ -11,6 +11,7 @@ Repository private của nhóm 3 người, dùng để phát triển giải phá
 - [Cài đặt local và kiểm tra dữ liệu](docs/setup.md).
 - **[Chạy baseline đầu tiên](docs/first-baseline.md)** và [chia việc cho ba thành viên](docs/team-first-week.md).
 - **[Chạy pipeline audio → agent → kết quả](docs/audio-pipeline.md)**, gồm ASR history và đo thời gian toàn mẫu.
+- [Kết quả đầy đủ 50 dev, gồm ASR và giới hạn](docs/audio-benchmark-2026-11-01.md).
 - [Cách nhóm phối hợp](CONTRIBUTING.md) và [roadmap](docs/roadmap.md).
 - [Báo cáo nghiên cứu LifeMate](research/LIFEMATE_RESEARCH_2026-11-01.md).
 
