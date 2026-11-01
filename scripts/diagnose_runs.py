@@ -446,7 +446,7 @@ def main():
             },
         )
         summary, details = summarize_run(rows, predictions, [], metrics, catalog, rare)
-        report["runs"].append({"run": args.baseline, **summary})
+        report["runs"].append({"run": args.baseline, "mode": args.baseline, **summary})
         detail_runs.append({"run": args.baseline, "details": details})
     else:
         for path in args.runs:
@@ -461,7 +461,13 @@ def main():
             summary, details = summarize_run(
                 rows, predictions, traces, metrics, catalog, rare
             )
-            report["runs"].append({"run": Path(prefix).name, **summary})
+            metadata_path = Path(prefix + ".run.json")
+            mode = (
+                json.loads(metadata_path.read_text()).get("mode", "unknown")
+                if metadata_path.exists()
+                else "unknown"
+            )
+            report["runs"].append({"run": Path(prefix).name, "mode": mode, **summary})
             detail_runs.append({"run": Path(prefix).name, "details": details})
             metric_runs.append(metrics)
         if len(metric_runs) == 2:

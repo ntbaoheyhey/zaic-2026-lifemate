@@ -7,24 +7,22 @@ baseline, không flag thử nghiệm, Qwen3.5-4B MLX 4-bit + Qwen3-ASR-0.6B 8-bi
 dev-A gold/audio chưa đo. Số dev50 cũ: gold 12.00, audio 6.67 (proxy).
 ## Job đang chạy
 P0-control-dev-A-gold-01: supervisor PID41244, worker PID41245; active=True.
-Bắt đầu 2026-11-01T23:43:41+07:00; hoàn tất 30/152 (snapshot 2026-11-01T23:49:39+07:00).
+Bắt đầu 2026-11-01T23:43:41+07:00; snapshot 2026-11-02T00:02:32+07:00: 92/152, ETA khoảng733s.
 Log outputs/logs/p0-control-dev-a-gold-01.log; output outputs/p0-control-dev-a-gold-01.jsonl.
-Ước tính còn 1416 giây theo mean mẫu đã xong; không bảo đảm.
-Không sửa src/lifemate, không chạy model khác. Dùng state/PID identity khi resume.
+Dùng state/PID identity trước resume. Không sửa src/lifemate, không chạy model khác.
+Launch ổn định qua scripts/detach_job.py + scripts/launch_job.py.
 ## Bước vừa xong
-Đếm header tensor local: LLM unpacked 4,539,265,536; ASR 782,426,112.
-Kể cả quant auxiliary, tổng conservative 5,471,715,840; LLM<5B, tổng<6B.
-Giữ số khai báo 5,597,873,664; chưa chứng nhận artifact CUDA/future adapter.
-Báo cáo research/lifemate/p0-model-tensor-audit.json; 68 tests/Ruff qua.
-Cache parity26/26 và gold-replay A/B100 đã qua; G0 còn control đầy đủ.
+72 tests/Ruff qua; numeric gate checker chống nhầm smoke/mode/latency guard.
+Tensor local bound 5,471,715,840 kể cả quant auxiliary; khai báo vẫn 5,597,873,664.
+Cache parity26/26 và gold-replay A/B100 đã qua; G0 chỉ còn control đầy đủ.
 ## Bước tiếp theo
-Launch P0-control-dev-A-gold-01 qua supervisor, output outputs/p0-control-dev-a-gold-01.jsonl.
-Worker infer: root train+public_test, manifest outputs/dev-ab.json, partition dev-A,
-backend mlx, controller baseline, model models/qwen3.5-4b-4bit, timeout30, gold.
-Đợi đủ152, evaluate cùng manifest/partition, diagnose và ghi control chính thức P2.
-G0 chỉ còn control dev-A gold chưa xong; không đánh dấu qua trước kết quả đủ.
-Không sửa src/lifemate hoặc khởi chạy model khác khi control đang chạy.
-Cách launch mới: scripts/detach_job.py --id RUN --supervisor-log LOG -- <launch_job.py ...>.
+Đợi đủ152 và supervisor hoàn tất; không đánh giá partial run như kết quả đầy đủ.
+Evaluate cùng root, outputs/dev-ab.json, partition dev-A; predictions prefix p0-control-dev-a-gold-01.
+Output metrics: outputs/p0-control-dev-a-gold-01.metrics.json (phải chưa tồn tại).
+Chạy diagnose_runs.py --runs <metrics> --output outputs/p0-control-dev-a-gold-01.diagnosis.json.
+Ghi journal một dòng control, state.best.dev_a_gold và g0_checks.dev_a_gold_control; sau đó G0.
+P1: E0 do-nothing dev-A, train-policy stats, diagnosis control; xác minh template local trước E1.
+P2 chỉ bắt đầu sau G0; G1-pre cần toàn152 +10 điểm/CI/has_write/noop/latency trước dev-B.
 ## Giả thuyết đang mở và bằng chứng
 D1–D7 còn cần đo; cache exact parity đã đạt trên smoke10 sau fix (không chứng minh mọi mẫu).
 Chưa có control chính thức dev-A; không dùng số dev50 cũ thay thế.
