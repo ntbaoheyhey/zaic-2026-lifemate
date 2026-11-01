@@ -12,6 +12,7 @@ from .telemetry import generation_metrics
 
 SYSTEM = (
     CONTROL_SYSTEM.split("Mỗi lượt chỉ xuất MỘT JSON", 1)[0]
+    + "Khi trả lời, không Markdown và không giải thích.\n"
     + "Không tự thêm optional argument không cần thiết.\nTrước khi kết thúc,"
     + CONTROL_SYSTEM.split("Trước khi kết thúc,", 1)[1]
 )

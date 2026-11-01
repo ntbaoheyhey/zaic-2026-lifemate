@@ -7,7 +7,7 @@ from unittest.mock import patch
 from test_baseline import CATALOG, FakeEnv, ScriptedBackend, item
 
 from lifemate.backends import TransformersBackend
-from lifemate.native_agent import build_messages, parse_native_plan, run_agent
+from lifemate.native_agent import SYSTEM, build_messages, parse_native_plan, run_agent
 from lifemate.pipeline import run_sample
 
 
@@ -35,6 +35,10 @@ class NativeBackend(ScriptedBackend):
 
 
 class NativeTests(unittest.TestCase):
+    def test_control_brevity_rule_survives_native_format_conversion(self):
+        self.assertIn("không Markdown và không giải thích", SYSTEM)
+        self.assertNotIn("MỘT JSON", SYSTEM)
+
     def setUp(self):
         self.catalog = copy.deepcopy(CATALOG)
         self.catalog["light.list"]["kind"] = "read"

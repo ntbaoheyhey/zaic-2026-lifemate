@@ -7,17 +7,21 @@ baseline, không flag thử nghiệm, Qwen3.5-4B MLX 4-bit + Qwen3-ASR-0.6B 8-bi
 dev-A gold control: 16.2171/100 proxy; audio dev-A chưa đo.
 Metrics outputs/p0-control-dev-a-gold-01.metrics.json; control source/meta khớp parity-02.
 ## Job đang chạy
-Không còn job được ghi nhận; kiểm last_job/output trước khi chạy tiếp.
+E1-native-smoke-02: supervisor PID64984, worker PID64985; active=True.
+Snapshot 2026-11-02T01:44:33+07:00: 4/10, ETA khoảng130s.
+Log outputs/logs/e1-native-smoke-01.log; output outputs/e1-native-smoke-02.jsonl; command/identity trong state.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
 E1 native implemented: schema tools=, native history/tool feedback, typed XML parser.
 Template phép preamble nhưng không suffix; không thực thi call trong block tool_response giả.
 Read/no-op/error barriers; ID mới từ write phải qua lượt model sau; không bịa tool result.
 Baseline CLI vẫn mặc định; backend tools=None giữ render control, native decode giữ markers.
-91 tests/Ruff qua; build_messages preflight train1081/dev-A152 qua. Chưa có inference E1.
+92 tests/Ruff qua; input preflight train1081/dev-A152 qua.
+Smoke-01 đủ10, chưa chấm score; static audit thấy mất câu no-Markdown/no-explanation.
+Đã khôi phục ràng buộc cũ; lưu smoke-01 như implementation superseded, không dùng chọn winner.
 ## Bước tiếp theo
 Commit source rồi smoke10 qua detach_job/launch_job (đã kiểm tra, không agent phụ).
-Run ID E1-native-smoke-01; output outputs/e1-native-smoke-01.jsonl.
+Run ID E1-native-smoke-02; output outputs/e1-native-smoke-02.jsonl.
 Worker infer --root train+public_test --manifest outputs/dev-a-smoke10.json --partition dev-A
 --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout30.
 Nếu smoke không crash/execution error: native cache parity10, prefix outputs/e1-native-parity-01.
