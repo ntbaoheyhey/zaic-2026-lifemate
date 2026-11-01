@@ -14,6 +14,20 @@ spec.loader.exec_module(state)
 
 
 class CheckpointTests(unittest.TestCase):
+    def test_heldout_reservations_are_charged_once_and_locked_by_gate(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            state.update_state(path, lambda old: {"phase": "P0"})
+            with self.assertRaises(ValueError):
+                state.reserve_run(path, "candidate", "dev-B", "candidate", "source")
+            state.reserve_run(path, "replay", "dev-B", "gold-replay", "source")
+            state.reserve_run(path, "replay", "dev-B", "gold-replay", "source")
+            self.assertEqual(json.loads(path.read_text())["dev_b_uses"], 1)
+            with self.assertRaises(ValueError):
+                state.reserve_run(path, "replay", "dev-B", "gold-replay", "changed")
+            with self.assertRaises(ValueError):
+                state.reserve_run(path, "final", "validation", "candidate", "source")
+
     def test_failed_replace_keeps_old_checkpoint_and_cleans_temp(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "state.json"

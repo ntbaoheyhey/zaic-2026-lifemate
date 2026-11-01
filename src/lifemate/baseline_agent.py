@@ -4,6 +4,8 @@ import json
 import re
 import time
 
+from .telemetry import generation_metrics
+
 SYSTEM = """Bạn điều khiển ứng dụng mô phỏng bằng tool. Chỉ xử lý yêu cầu CUỐI.
 History đã được áp dụng vào môi trường: không thực hiện lại hành động cũ.
 Dùng current_time/timezone trong context; giữ đúng số tiền, tên, ngày giờ và phủ định.
@@ -144,7 +146,14 @@ def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_token
             break
         except Exception as error:  # noqa: BLE001 - isolate backend failures and preserve executed calls
             reason = "backend_error"
-            trace.append({"step": step, "error": f"{type(error).__name__}: {error}"})
+            trace.append(
+                {
+                    "step": step,
+                    "error": f"{type(error).__name__}: {error}",
+                    **generation_metrics(backend),
+                    "executed_call_count": len(env.get_tool_calls()),
+                }
+            )
             break
         if time.monotonic() - started >= timeout:
             reason = "timeout"
@@ -155,6 +164,8 @@ def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_token
             "model_output": reply,
             "prompt_tokens": getattr(backend, "last_prompt_tokens", None),
             "cached_prompt_tokens": getattr(backend, "last_cached_tokens", None),
+            **generation_metrics(backend),
+            "executed_call_count": len(env.get_tool_calls()),
         }
         try:
             try:
@@ -200,6 +211,7 @@ def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_token
             result = env.call(name, args)
             evidence.update(evidence_strings(result))
             event.update({"executed": action, "result": result})
+            event["executed_call_count"] = len(env.get_tool_calls())
             messages.append(
                 {
                     "role": "user",
@@ -214,6 +226,8 @@ def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_token
     elapsed = time.monotonic() - started
     return {"tool_calls": env.get_tool_calls(), "state_hash": env.get_state_hash()}, {
         "elapsed_seconds": round(elapsed, 4),
+        "executed_call_count": len(env.get_tool_calls()),
+        "terminal_generation": generation_metrics(backend),
         "stop_reason": reason,
         "timed_out": reason == "timeout" or elapsed >= timeout,
         "trace": trace,

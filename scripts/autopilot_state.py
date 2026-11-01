@@ -91,6 +91,39 @@ def append_experiment(path, event):
             os.fsync(handle.fileno())
 
 
+def reserve_run(path, run_id, partition, purpose, fingerprint):
+    """Charge held-out use before starting; resume reuses the same reservation."""
+
+    def reserve(old):
+        records = old.setdefault("reserved_runs", {})
+        existing = records.get(run_id)
+        identity = {
+            "partition": partition,
+            "purpose": purpose,
+            "fingerprint": fingerprint,
+        }
+        if existing:
+            if any(existing.get(k) != v for k, v in identity.items()):
+                raise ValueError("Run ID already reserved with different provenance")
+            return old
+        if partition == "validation":
+            if old.get("phase") != "P7" or "G2" not in old.get("gate_passed", []):
+                raise ValueError("Validation is locked until P7/G5 after G2")
+            old["validation_uses"] = old.get("validation_uses", 0) + 1
+        if partition == "dev-B":
+            if not (old.get("phase") == "P0" and purpose == "gold-replay") and old.get(
+                "pending_gate"
+            ) not in {"G1", "G4", "G5"}:
+                raise ValueError(
+                    "dev-B is only available for an explicit gate confirmation"
+                )
+            old["dev_b_uses"] = old.get("dev_b_uses", 0) + 1
+        records[run_id] = {**identity, "reserved_at": now()}
+        return old
+
+    return update_state(path, reserve)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--path", default="outputs/autopilot-state.json")

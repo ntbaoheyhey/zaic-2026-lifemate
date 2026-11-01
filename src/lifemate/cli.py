@@ -72,6 +72,7 @@ def main():
                 default="train",
             )
             p.add_argument("--backend", choices=["mlx", "transformers"], default="mlx")
+            p.add_argument("--no-prefix-cache", action="store_true")
             p.add_argument(
                 "--controller",
                 choices=["baseline", "batch-reference", "batch-turns"],
@@ -255,7 +256,12 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
         from .pipeline import run_sample
 
         loaded = time.monotonic()
-        backend = load_backend(args.backend, args.model, args.context_limit)
+        backend = load_backend(
+            args.backend,
+            args.model,
+            args.context_limit,
+            use_prefix_cache=not getattr(args, "no_prefix_cache", False),
+        )
         load_seconds = time.monotonic() - loaded
         asr, asr_load_seconds = None, 0.0
         if asr_path:

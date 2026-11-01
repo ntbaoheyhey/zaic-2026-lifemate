@@ -1,0 +1,13 @@
+{
+  "kind": "baseline policy AST audit, excluding telemetry only",
+  "before_commit": "62b0f217ceebe40e0538312adb403defbffe8c45",
+  "before_sha256": "d729c2c532310e6d7f4cce2d26d89b32f53e69675d4cdfd93b9c72d353e7976b",
+  "after_sha256": "04c6dbb14c050f0ca0507ae247bb714fbb17c8cc912629fa4a32fcdd547e2cb1",
+  "policy_ast_unchanged": true,
+  "excluded_only": [
+    "telemetry import",
+    "generation_metrics dict expansions",
+    "executed_call_count log fields/assignments",
+    "terminal_generation log field"
+  ]
+}

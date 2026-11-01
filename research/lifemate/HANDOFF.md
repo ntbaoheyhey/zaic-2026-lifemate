@@ -8,14 +8,17 @@ dev-A gold/audio chưa đo. Số dev50 cũ: gold 12.00, audio 6.67 (proxy).
 ## Job đang chạy
 Không có. Đã kiểm ps trước bootstrap; chưa tải thêm model/dataset.
 ## Bước vừa xong
-Đã có outputs/dev-ab.json: dev-A 152, dev-B 80; 75 ID cũ đều ở dev-A.
-Manifest gốc bất biến; smoke/parity 10 ID dùng outputs/dev-a-smoke10.json.
-53 tests, Ruff qua, gồm check SYSTEM trên cả catalog train/public thật.
-Không có model inference hoặc held-out evaluation trong bước chia metadata.
+Telemetry/cache flag, parity runner và job supervisor đã có; 59 tests/Ruff qua.
+Baseline policy AST giữ nguyên sau khi bỏ các field logging; SHA trong p0-telemetry-audit.json.
+Supervisor giữ lock/PID identity, reserve held-out use trước run, cleanup process group.
+Dev-A 152 / dev-B 80, smoke10 riêng; chưa dùng dev-B/validation cho eval.
 ## Bước tiếp theo
-Implement telemetry, --no-prefix-cache, cache_parity.py và diagnose_runs.py.
-Ghi SHA baseline_agent trước/sau; chỉ thêm logging, không đổi prompt/hành vi.
-Sau kiểm tra, commit/chốt source rồi chạy parity/control bằng job nền duy nhất.
+Commit/chốt source rồi launch P0-cache-parity-01 bằng scripts/launch_job.py.
+Lệnh worker: .venv-full/bin/python scripts/cache_parity.py --root /Users/bao/Downloads/train+public_test
+--model models/qwen3.5-4b-4bit --prefix outputs/p0-cache-parity-01 (manifest smoke10 mặc định).
+Hai lượt nối tiếp, gold, timeout120 chẩn đoán; không dùng timing này cho cổng 30 giây.
+Trong lúc parity chạy, chỉ viết scripts/tests chẩn đoán; không đổi src/lifemate.
+Sau parity: nếu không khớp dừng P2 để sửa; nếu qua, chạy control dev-A gold 30s.
 ## Giả thuyết đang mở và bằng chứng
 D1–D9 là static hypotheses, chưa xác nhận. Chưa có control chính thức dev-A.
 Cần xác minh native template local trước E1, không đoán XML/JSON tool protocol.

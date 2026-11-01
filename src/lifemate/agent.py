@@ -5,6 +5,8 @@ import re
 import time
 from difflib import get_close_matches
 
+from .telemetry import generation_metrics
+
 SYSTEM = """Bạn điều khiển ứng dụng mô phỏng bằng tool. Chỉ xử lý yêu cầu CUỐI.
 History đã được áp dụng vào môi trường: không thực hiện lại hành động cũ.
 Dùng current_time/timezone trong context; giữ đúng số tiền, tên, ngày giờ và phủ định.
@@ -219,7 +221,14 @@ def run_agent(
             break
         except Exception as error:  # noqa: BLE001 - isolate backend failures and preserve executed calls
             reason = "backend_error"
-            trace.append({"step": step, "error": f"{type(error).__name__}: {error}"})
+            trace.append(
+                {
+                    "step": step,
+                    "error": f"{type(error).__name__}: {error}",
+                    **generation_metrics(backend),
+                    "executed_call_count": len(env.get_tool_calls()),
+                }
+            )
             break
         if time.monotonic() - started >= timeout:
             reason = "timeout"
@@ -229,6 +238,8 @@ def run_agent(
             "model_output": reply,
             "prompt_tokens": getattr(backend, "last_prompt_tokens", None),
             "cached_prompt_tokens": getattr(backend, "last_cached_tokens", None),
+            **generation_metrics(backend),
+            "executed_call_count": len(env.get_tool_calls()),
         }
         try:
             plan = parse_plan(reply)
@@ -253,7 +264,11 @@ def run_agent(
         executed, feedback = [], []
         finish = False
         for index, action in enumerate(plan):
-            event = {**base_event, "proposal_index": index}
+            event = {
+                **base_event,
+                "proposal_index": index,
+                "executed_call_count": len(env.get_tool_calls()),
+            }
             if time.monotonic() - started >= timeout:
                 reason = "timeout"
                 finish = True
@@ -302,6 +317,7 @@ def run_agent(
             executed.append(action)
             feedback.append({"name": name, "result": result})
             event.update({"executed": action, "result": result})
+            event["executed_call_count"] = len(env.get_tool_calls())
             if name == "sys.ask_missing_info":
                 reason = "ask_missing_info"
                 finish = True
@@ -344,6 +360,8 @@ def run_agent(
     elapsed = time.monotonic() - started
     return {"tool_calls": env.get_tool_calls(), "state_hash": env.get_state_hash()}, {
         "elapsed_seconds": round(elapsed, 4),
+        "executed_call_count": len(env.get_tool_calls()),
+        "terminal_generation": generation_metrics(backend),
         "stop_reason": reason,
         "timed_out": reason == "timeout" or elapsed >= timeout,
         "trace": trace,

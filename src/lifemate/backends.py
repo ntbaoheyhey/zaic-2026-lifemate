@@ -3,9 +3,11 @@ from __future__ import annotations
 import copy
 import time
 
+from .telemetry import reset_metrics
+
 
 class MLXBackend:
-    def __init__(self, model, context_limit=16384):
+    def __init__(self, model, context_limit=16384, use_prefix_cache=True):
         from mlx_lm import load
         from mlx_lm.sample_utils import make_sampler
 
@@ -15,7 +17,13 @@ class MLXBackend:
         mx.random.seed(2026)
         self.sampler = make_sampler(temp=0)
         self.context_limit = context_limit
+        self.use_prefix_cache = use_prefix_cache
         self.start_sample()
+
+    def begin_completion(self):
+        reset_metrics(self)
+        if not self.use_prefix_cache:
+            self.start_sample()
 
     def start_sample(self):
         self.prompt_cache = None
@@ -35,6 +43,7 @@ class MLXBackend:
         return n if n and len(prompt) > n and prompt[:n] == cached_tokens else 0
 
     def complete(self, messages, max_tokens, deadline):
+        self.begin_completion()
         import mlx.core as mx
         from mlx_lm import stream_generate
         from mlx_lm.models.cache import make_prompt_cache
@@ -64,6 +73,7 @@ class MLXBackend:
         # empty thinking tags to that header but omit them when rendering history.
         # Prefill the stable boundary explicitly; recurrent caches cannot be trimmed.
         snapshot = None
+        explicit_prefill_started = time.monotonic()
         if stable_length > prefix:
             for start in range(prefix, stable_length, 512):
                 progress(0, 0)
@@ -76,6 +86,8 @@ class MLXBackend:
         elif stable_length == prefix and prefix:
             snapshot = copy.deepcopy(self.prompt_cache)
         generation_prefix = stable_length if snapshot is not None else prefix
+        explicit_prefill_seconds = time.monotonic() - explicit_prefill_started
+        self.last_prefill_seconds = explicit_prefill_seconds
 
         try:
             for result in stream_generate(
@@ -88,6 +100,17 @@ class MLXBackend:
                 prompt_progress_callback=progress,
                 prefill_step_size=512,
             ):
+                self.last_generated_tokens = result.generation_tokens
+                self.last_finish_reason = result.finish_reason
+                if result.prompt_tps > 0:
+                    self.last_prefill_seconds = (
+                        explicit_prefill_seconds
+                        + result.prompt_tokens / result.prompt_tps
+                    )
+                if result.generation_tps > 0:
+                    self.last_generate_seconds = (
+                        result.generation_tokens / result.generation_tps
+                    )
                 if time.monotonic() >= deadline:
                     raise TimeoutError("Local generation deadline exceeded")
                 pieces.append(result.text)
@@ -138,11 +161,16 @@ class TransformersBackend:
         self.context_limit = context_limit
 
     def complete(self, messages, max_tokens, deadline):
+        reset_metrics(self)
         import torch
         from transformers import StoppingCriteria, StoppingCriteriaList
 
+        first_token_at = []
+
         class Deadline(StoppingCriteria):
             def __call__(self, input_ids, scores, **kwargs):
+                if not first_token_at:
+                    first_token_at.append(time.monotonic())
                 return time.monotonic() >= deadline
 
         tokens = self.tokenizer.apply_chat_template(
@@ -153,10 +181,12 @@ class TransformersBackend:
             enable_thinking=False,
         ).to(self.model.device)
         size = tokens.shape[-1]
+        self.last_prompt_tokens, self.last_cached_tokens = size, 0
         if size + max_tokens > self.context_limit:
             raise ValueError(
                 f"Context budget exceeded: {size} + {max_tokens} > {self.context_limit}"
             )
+        generated_at = time.monotonic()
         with torch.inference_mode():
             output = self.model.generate(
                 tokens,
@@ -164,12 +194,34 @@ class TransformersBackend:
                 do_sample=False,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
             )
+        ended_at = time.monotonic()
+        self.last_generated_tokens = output.shape[-1] - size
+        eos = self.model.generation_config.eos_token_id
+        eos = eos if isinstance(eos, list) else [eos]
+        ended = bool(self.last_generated_tokens and int(output[0, -1]) in eos)
+        self.last_finish_reason = (
+            "stop"
+            if ended
+            else "length"
+            if self.last_generated_tokens >= max_tokens
+            else "stop"
+        )
+        self.last_prefill_seconds = (
+            first_token_at[0] if first_token_at else ended_at
+        ) - generated_at
+        self.last_generate_seconds = ended_at - (
+            first_token_at[0] if first_token_at else ended_at
+        )
         if time.monotonic() >= deadline:
             raise TimeoutError("Local generation deadline exceeded")
         return self.tokenizer.decode(output[0, size:], skip_special_tokens=True)
 
 
-def load_backend(name, model, context_limit):
+def load_backend(name, model, context_limit, use_prefix_cache=True):
     if not 1 <= context_limit <= 16384:
         raise ValueError("Context limit must be between 1 and 16384.")
-    return (MLXBackend if name == "mlx" else TransformersBackend)(model, context_limit)
+    if name == "mlx":
+        return MLXBackend(model, context_limit, use_prefix_cache=use_prefix_cache)
+    if not use_prefix_cache:
+        raise ValueError("--no-prefix-cache is only supported by the MLX backend")
+    return TransformersBackend(model, context_limit)
