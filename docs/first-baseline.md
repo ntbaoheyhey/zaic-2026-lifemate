@@ -11,7 +11,7 @@ Mục tiêu là có một vòng **input → agent → tool → prediction → đ
 - Trace từng bước, config chạy, deadline, lỗi schema và output ghi tăng dần.
 - Unit tests dùng dữ liệu tự tạo; GitHub Actions không cần bộ dữ liệu thi/GPU.
 
-Chưa có: ASR tích hợp, training/LoRA, official scorer, Docker nộp bài và benchmark A30. Dữ liệu transcript gold chỉ được dùng cho train diagnostic. Backend CUDA đã viết nhưng chưa được xác minh trên GPU NVIDIA trong lượt phát triển này.
+Hướng dẫn này dành cho baseline transcript v0.1. Bản v0.2 đã bổ sung [ASR tích hợp](audio-pipeline.md). Chưa có training/LoRA, official scorer, Docker nộp bài và benchmark A30. Transcript gold chỉ dùng cho train diagnostic; CUDA chưa được xác minh trên GPU NVIDIA trong lượt phát triển này.
 
 [Kết quả smoke run đầu tiên](baseline-smoke-2026-11-01.md) ghi cả thành công vận hành lẫn điểm số còn thấp; không dùng việc tests qua hoặc model trả `done` thay cho chất lượng giải nhiệm vụ.
 
@@ -106,7 +106,7 @@ Adapter đầu vào nhận một JSON object mapping **đường dẫn audio tư
 
 Truyền `--transcripts outputs/train-asr.json` cho `infer`. Phải có cả audio user trong history; thiếu bất kỳ transcript nào thì CLI dừng trước khi mở môi trường. Khi có mapping, không fallback sang gold transcript dù split là train. Public/private luôn yêu cầu mapping, không có chế độ gold.
 
-Đây mới là giao diện ghép ASR, không phải pipeline audio end-to-end đủ 30 giây. Phải cộng thời gian ASR và xử lý history, rồi kiểm thử lại trên A30. Không dùng model/dịch vụ ngoài luật để gán nhãn test nhằm tune.
+Mapping là cách chẩn đoán agent từ transcript đã dự đoán. Để đo cả thời gian ASR, dùng [chế độ live audio](audio-pipeline.md). Cần kiểm thử lại trên A30. Không dùng model/dịch vụ ngoài luật để gán nhãn test nhằm tune.
 
 ## CUDA/Kaggle
 

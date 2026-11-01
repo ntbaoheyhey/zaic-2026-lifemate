@@ -41,6 +41,6 @@ python3 research/lifemate/audit_train_replay.py \
 
 ## 5. Chạy baseline
 
-Theo [hướng dẫn baseline đầu tiên](first-baseline.md) để cài môi trường, tải checkpoint cố định, tạo split, chạy agent và đánh giá. Backend Mac dùng MLX; backend NVIDIA dùng Transformers. ASR hiện ghép qua transcript mapping và chưa có trong CLI.
+Theo [hướng dẫn baseline đầu tiên](first-baseline.md) để chạy transcript diagnostic hoặc [pipeline audio](audio-pipeline.md) để dùng ASR trực tiếp. Backend Mac dùng MLX; backend NVIDIA dùng Transformers và cần kiểm thử trên máy đích.
 
 Đừng đưa bộ kit vào repo. `outputs/` đã được ignore; chia sẻ báo cáo tổng hợp trong Issue thay vì raw data.

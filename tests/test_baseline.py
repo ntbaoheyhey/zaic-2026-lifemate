@@ -85,6 +85,9 @@ class AgentTests(unittest.TestCase):
     def test_native_single_call_wrapper_and_multiple_rejection(self):
         call = {"name": "light.list", "arguments": {}}
         self.assertEqual(parse_action(json.dumps({"tool_calls": [call]})), call)
+        self.assertEqual(parse_action('{"name":"light.list","parameters":{}}'), call)
+        with self.assertRaises(ValueError):
+            parse_action('{"name":"light.list","parameters":{},"arguments":{}}')
         with self.assertRaises(ValueError):
             parse_action(json.dumps({"tool_calls": [call, call]}))
 

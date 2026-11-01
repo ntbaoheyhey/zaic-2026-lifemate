@@ -4,37 +4,38 @@ import argparse
 import json
 from pathlib import Path
 
-MODEL = "mlx-community/Qwen3-4B-Instruct-2507-4bit"
-REVISION = "50d427756c6b1b2fe0c0a10f67fbda1fc8e82c1b"
-
 
 def main():
+    registry = json.loads(
+        (Path(__file__).resolve().parent.parent / "configs/models.json").read_text()
+    )
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", default="models/qwen3-4b-instruct-2507-mlx-4bit")
+    parser.add_argument("--model", choices=[*registry, "all"], default="qwen3-4b")
+    parser.add_argument("--output", help="Destination for a single model")
     args = parser.parse_args()
+    if args.model == "all" and args.output:
+        parser.error("--output applies to one model only")
     from huggingface_hub import snapshot_download
 
-    path = snapshot_download(
-        MODEL,
-        revision=REVISION,
-        local_dir=args.output,
-        allow_patterns=["*.json", "*.safetensors", "*.txt", "*.jinja", "README.md"],
-    )
-    (Path(path) / "download-manifest.json").write_text(
-        json.dumps(
-            {
-                "repo_id": MODEL,
-                "revision": REVISION,
-                "base_model": "Qwen/Qwen3-4B-Instruct-2507",
-                "base_parameter_count": 4022468096,
-                "license": "Apache-2.0",
-                "note": "4-bit reduces storage, not parameter count",
-            },
-            indent=2,
+    for key in registry if args.model == "all" else [args.model]:
+        spec = registry[key]
+        path = snapshot_download(
+            spec["repo_id"],
+            revision=spec["revision"],
+            local_dir=args.output or str(Path("models") / spec["directory"]),
+            allow_patterns=[
+                "*.json",
+                "*.safetensors",
+                "*.txt",
+                "*.jinja",
+                "README.md",
+                "LICENSE*",
+            ],
         )
-        + "\n"
-    )
-    print(path)
+        (Path(path) / "download-manifest.json").write_text(
+            json.dumps(spec, indent=2) + "\n"
+        )
+        print(path, flush=True)
 
 
 if __name__ == "__main__":

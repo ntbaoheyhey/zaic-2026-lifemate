@@ -28,6 +28,33 @@ def write_json(path, value):
     )
 
 
+def checkpoint_manifest(path):
+    manifest = Path(path) / "download-manifest.json"
+    return json.loads(manifest.read_text()) if manifest.is_file() else {}
+
+
+def declared_budget(llm, asr=None):
+    lm = checkpoint_manifest(llm)
+    speech = checkpoint_manifest(asr) if asr else {}
+    lp, sp = (
+        lm.get("base_parameter_count"),
+        speech.get("base_parameter_count", 0 if not asr else None),
+    )
+    if lp is not None and lp >= 5_000_000_000:
+        raise ValueError("Declared LLM size must be less than 5B.")
+    total = lp + sp if lp is not None and sp is not None else None
+    if total is not None and total >= 6_000_000_000:
+        raise ValueError("Declared total size must be less than 6B.")
+    return {
+        "llm": lm,
+        "asr": speech,
+        "declared_parameters": total,
+        "status": "declared manifest check; not an independent tensor audit"
+        if total
+        else "undeclared; verify size before submission",
+    }
+
+
 def tools_from_catalog(root, split):
     path = Path(root) / split / f"{split}_tools_catalog.json"
     catalog = json.loads(path.read_text(encoding="utf-8"))

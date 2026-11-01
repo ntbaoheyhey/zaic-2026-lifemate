@@ -100,6 +100,8 @@ def evaluate_train(rows, predictions, catalog, runtime, root, traces=None):
         )
         trace = (traces or {}).get(row["id"], {})
         timed_out = bool(trace.get("timed_out"))
+        execution_error = bool(trace.get("execution_error"))
+        matches = maximum_matches(calls, row["label"]["tool_calls"], catalog)
         details.append(
             {
                 "id": row["id"],
@@ -108,7 +110,16 @@ def evaluate_train(rows, predictions, catalog, runtime, root, traces=None):
                 "hash_valid": hash_valid,
                 "schema_rejections": rejected,
                 "timed_out": timed_out,
-                "score_with_recorded_timeouts": 0.0 if timed_out else score,
+                "score_with_recorded_timeouts": 0.0
+                if timed_out or execution_error
+                else score,
+                "execution_error": execution_error,
+                "matched_calls": matches,
+                "call_f1_ignoring_state": score_calls(
+                    calls, row["label"]["tool_calls"], catalog, True
+                ),
+                "has_history": bool(row.get("history")),
+                "stop_reason": trace.get("stop_reason"),
                 "predicted_calls": len(calls),
                 "gold_calls": len(row["label"]["tool_calls"]),
                 "elapsed_seconds": trace.get("elapsed_seconds"),
@@ -132,5 +143,6 @@ def evaluate_train(rows, predictions, catalog, runtime, root, traces=None):
         else 0,
         "state_match_rate": sum(d["state_match"] for d in details) / n if n else 0,
         "timeouts": sum(d.get("timed_out", False) for d in details),
+        "execution_errors": sum(d.get("execution_error", False) for d in details),
         "details": details,
     }
