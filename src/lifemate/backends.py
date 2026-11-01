@@ -51,14 +51,19 @@ class MLXBackend:
         # chunks; both cached and fresh execution then process the same chunks.
         return len(stable) // chunk_size * chunk_size
 
-    def complete(self, messages, max_tokens, deadline):
+    def complete(self, messages, max_tokens, deadline, tools=None):
         self.begin_completion()
         import mlx.core as mx
         from mlx_lm import stream_generate
         from mlx_lm.models.cache import make_prompt_cache
 
+        template_options = {} if tools is None else {"tools": tools}
         prompt = self.tokenizer.apply_chat_template(
-            messages, tokenize=True, add_generation_prompt=True, enable_thinking=False
+            messages,
+            tokenize=True,
+            add_generation_prompt=True,
+            enable_thinking=False,
+            **template_options,
         )
         if len(prompt) + max_tokens > self.context_limit:
             raise ValueError(
@@ -70,7 +75,11 @@ class MLXBackend:
             self.prompt_cache = make_prompt_cache(self.model)
         self.last_prompt_tokens, self.last_cached_tokens = len(prompt), prefix
         stable = self.tokenizer.apply_chat_template(
-            messages, tokenize=True, add_generation_prompt=False, enable_thinking=False
+            messages,
+            tokenize=True,
+            add_generation_prompt=False,
+            enable_thinking=False,
+            **template_options,
         )
         stable_length = self.stable_cache_boundary(prompt, stable)
 
@@ -169,7 +178,7 @@ class TransformersBackend:
         ).eval()
         self.context_limit = context_limit
 
-    def complete(self, messages, max_tokens, deadline):
+    def complete(self, messages, max_tokens, deadline, tools=None):
         reset_metrics(self)
         import torch
         from transformers import StoppingCriteria, StoppingCriteriaList
@@ -182,12 +191,14 @@ class TransformersBackend:
                     first_token_at.append(time.monotonic())
                 return time.monotonic() >= deadline
 
+        template_options = {} if tools is None else {"tools": tools}
         tokens = self.tokenizer.apply_chat_template(
             messages,
             tokenize=True,
             add_generation_prompt=True,
             return_tensors="pt",
             enable_thinking=False,
+            **template_options,
         ).to(self.model.device)
         size = tokens.shape[-1]
         self.last_prompt_tokens, self.last_cached_tokens = size, 0
@@ -223,7 +234,19 @@ class TransformersBackend:
         )
         if time.monotonic() >= deadline:
             raise TimeoutError("Local generation deadline exceeded")
-        return self.tokenizer.decode(output[0, size:], skip_special_tokens=True)
+        return self.decode_completion(
+            output[0, size:].tolist(), native=tools is not None
+        )
+
+    def decode_completion(self, tokens, native=False):
+        if not native:
+            return self.tokenizer.decode(tokens, skip_special_tokens=True)
+        tokens = list(tokens)
+        eos = self.model.generation_config.eos_token_id
+        eos = eos if isinstance(eos, list) else [eos]
+        while tokens and tokens[-1] in eos:
+            tokens.pop()
+        return self.tokenizer.decode(tokens, skip_special_tokens=False)
 
 
 def load_backend(name, model, context_limit, use_prefix_cache=True):

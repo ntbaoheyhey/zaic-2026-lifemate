@@ -10,20 +10,20 @@ Metrics outputs/p0-control-dev-a-gold-01.metrics.json; control source/meta khớ
 Không còn job được ghi nhận; kiểm last_job/output trước khi chạy tiếp.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
-E0 noop7.2368 vs control16.2171; paired delta8.9803, CI95 [3.1785,15.2303].
-Gold ask ở train151/151 đều cuối chuỗi; D3 chưa được chứng minh bởi tần suất ask+action.
-Truncation control7/512=1.367%; chưa đủ điều kiện E4 trên control.
-Template local đã render bằng tokenizer: XML function=/parameter=, cho phép preamble, không suffix.
-Tool response wrappers, x-ref/x-match/required và marker decoding đã kiểm trên dữ liệu tự tạo.
-Báo cáo research/lifemate/p1-diagnosis.md và p1-native-template-evidence.json.
+E1 native implemented: schema tools=, native history/tool feedback, typed XML parser.
+Template phép preamble nhưng không suffix; không thực thi call trong block tool_response giả.
+Read/no-op/error barriers; ID mới từ write phải qua lượt model sau; không bịa tool result.
+Baseline CLI vẫn mặc định; backend tools=None giữ render control, native decode giữ markers.
+91 tests/Ruff qua; build_messages preflight train1081/dev-A152 qua. Chưa có inference E1.
 ## Bước tiếp theo
-Implement src/lifemate/native_agent.py và --controller native; chưa có flag này nên chưa chạy.
-Backend complete nhận tools=None, control giữ cách render cũ khi None.
-History native tool_calls + raw positional results (train đã kiểm len calls/results khớp).
-Parser theo template thật, hỗ trợ preamble; validate + ID grounding, read/no-op barrier.
-Unit tests trước; smoke outputs/dev-a-smoke10.json; native cache parity; full152 gold.
-Cùng Qwen3.5, max_tokens256, timeout30, ctx16384; baseline CLI vẫn mặc định.
-Giữ --ask-continues/--recheck-empty-done tắt/chưa implement cho đến E2/E3.
+Commit source rồi smoke10 qua detach_job/launch_job (đã kiểm tra, không agent phụ).
+Run ID E1-native-smoke-01; output outputs/e1-native-smoke-01.jsonl.
+Worker infer --root train+public_test --manifest outputs/dev-a-smoke10.json --partition dev-A
+--backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout30.
+Nếu smoke không crash/execution error: native cache parity10, prefix outputs/e1-native-parity-01.
+Parity script --controller native dùng diagnostic120s, không dùng timing để chấm gate30s.
+Sau parity qua chạy full152 gold, compare G0 control và check_gates iteration/G1-pre.
+Không sửa src/lifemate khi run đang chạy; source đổi phải dùng output mới, không resume cũ.
 ## Giả thuyết đang mở và bằng chứng
 D2: giao thức lệch đã xác minh bằng template; ảnh hưởng score còn chưa đo.
 Không suy rằng state_match cao = action đúng; has_write control score16.65.

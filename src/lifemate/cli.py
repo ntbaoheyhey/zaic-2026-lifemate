@@ -75,7 +75,7 @@ def main():
             p.add_argument("--no-prefix-cache", action="store_true")
             p.add_argument(
                 "--controller",
-                choices=["baseline", "batch-reference", "batch-turns"],
+                choices=["baseline", "batch-reference", "batch-turns", "native"],
                 default="baseline",
                 help="baseline is the best measured audio control; batch variants are experimental",
             )

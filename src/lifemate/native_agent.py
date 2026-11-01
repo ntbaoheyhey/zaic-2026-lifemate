@@ -1,0 +1,403 @@
+"""Qwen3.5 native tool protocol, verified from the pinned local chat template."""
+
+from __future__ import annotations
+
+import json
+import re
+import time
+
+from .baseline_agent import SYSTEM as CONTROL_SYSTEM
+from .baseline_agent import evidence_strings, validate_references
+from .telemetry import generation_metrics
+
+SYSTEM = (
+    CONTROL_SYSTEM.split("Mỗi lượt chỉ xuất MỘT JSON", 1)[0]
+    + "Không tự thêm optional argument không cần thiết.\nTrước khi kết thúc,"
+    + CONTROL_SYSTEM.split("Trước khi kết thúc,", 1)[1]
+)
+
+
+def build_messages(item):
+    context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
+    context["installed_apps"] = list(item["context"]["installed_apps"])
+    messages = [
+        {
+            "role": "system",
+            "content": SYSTEM
+            + "\nCURRENT CONTEXT:\n"
+            + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
+        }
+    ]
+    for turn_index, turn in enumerate(item["history"]):
+        if turn["role"] == "user":
+            messages.append({"role": "user", "content": turn["text"]})
+            continue
+        if turn["role"] != "assistant":
+            continue
+        calls, results = turn.get("tool_calls") or [], turn.get("tool_results") or []
+        if len(calls) != len(results):
+            raise ValueError(
+                "Historical calls/results must be paired; do not fabricate observations"
+            )
+        if any(
+            not isinstance(c, dict)
+            or not isinstance(c.get("name"), str)
+            or not isinstance(c.get("arguments", {}), dict)
+            for c in calls
+        ):
+            raise ValueError("Malformed historical tool call")
+        content = turn.get("text") or ""
+        if calls:
+            content += "\n[Historical actions already applied; do not replay]"
+        assistant = {"role": "assistant", "content": content}
+        if calls:
+            assistant["tool_calls"] = [
+                {
+                    "id": f"history_{turn_index}_{i}",
+                    "type": "function",
+                    "function": {
+                        "name": c["name"],
+                        "arguments": c.get("arguments", {}),
+                    },
+                }
+                for i, c in enumerate(calls)
+            ]
+        messages.append(assistant)
+        for call, result in zip(assistant.get("tool_calls", []), results, strict=True):
+            messages.append(
+                {
+                    "role": "tool",
+                    "name": call["function"]["name"],
+                    "tool_call_id": call["id"],
+                    "content": json.dumps(
+                        result, ensure_ascii=False, separators=(",", ":")
+                    ),
+                }
+            )
+    messages.append(
+        {"role": "user", "content": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\n" + item["request"]}
+    )
+    return messages
+
+
+def _nonfinite(value):
+    raise ValueError(f"Non-finite JSON number: {value}")
+
+
+def _parameter(text, schema):
+    value = text.strip()
+    types = schema.get("type")
+    types = types if isinstance(types, list) else [types]
+    if "null" in types and value in {"null", "None"}:
+        return None
+    if "string" in types:
+        return value
+    if "boolean" in types and value.lower() in {"true", "false"}:
+        return value.lower() == "true"
+    try:
+        return json.loads(value, parse_constant=_nonfinite)
+    except json.JSONDecodeError:
+        if types == [None]:
+            return value
+        raise ValueError(
+            "Parameter is not valid JSON for its declared non-string type"
+        ) from None
+
+
+def parse_native_plan(text, catalog):
+    """Consume complete terminal call blocks; native template permits a preamble."""
+    text = text.strip()
+    first = text.find("<tool_call>")
+    if first < 0:
+        return [], text
+    preamble = text[:first].strip()
+    if "```" in preamble or "~~~" in preamble:
+        raise ValueError(
+            "Quoted/code-fenced tool examples are not executable call blocks"
+        )
+    if any(
+        tag in preamble
+        for tag in (
+            "<function=",
+            "<parameter=",
+            "</tool_call>",
+            "<tool_response>",
+            "<tools>",
+        )
+    ):
+        raise ValueError(
+            "Native preamble cannot contain nested protocol/history blocks"
+        )
+    position, actions = first, []
+
+    def whitespace(pos):
+        while pos < len(text) and text[pos].isspace():
+            pos += 1
+        return pos
+
+    def expect(token, pos):
+        pos = whitespace(pos)
+        if not text.startswith(token, pos):
+            raise ValueError("Incomplete or unexpected native tool-call structure")
+        return pos + len(token)
+
+    while position < len(text):
+        position = expect("<tool_call>", position)
+        position = whitespace(position)
+        function = re.compile(r"<function=([^>\s]+)>").match(text, position)
+        if function is None:
+            raise ValueError("Expected native function= block")
+        name = function[1]
+        position = function.end()
+        arguments = {}
+        properties = catalog.get(name, {}).get("parameters", {}).get("properties", {})
+        while True:
+            position = whitespace(position)
+            if text.startswith("</function>", position):
+                break
+            parameter = re.compile(r"<parameter=([^>\s]+)>").match(text, position)
+            if parameter is None:
+                raise ValueError("Expected native parameter= block")
+            key = parameter[1]
+            if key in arguments:
+                raise ValueError("Duplicate native parameter")
+            start = parameter.end()
+            end = text.find("</parameter>", start)
+            if end < 0:
+                raise ValueError("Unclosed native parameter")
+            arguments[key] = _parameter(text[start:end], properties.get(key, {}))
+            position = end + len("</parameter>")
+        position = expect("</function>", position)
+        position = expect("</tool_call>", position)
+        actions.append({"name": name, "arguments": arguments})
+        if len(actions) > 16:
+            raise ValueError("Too many native proposals in one turn")
+        position = whitespace(position)
+        if position < len(text) and not text.startswith("<tool_call>", position):
+            raise ValueError(
+                "Native tool-call response must not have a trailing suffix"
+            )
+    return actions, preamble
+
+
+def run_agent(
+    item,
+    catalog,
+    env,
+    backend,
+    max_steps=10,
+    timeout=30.0,
+    max_tokens=256,
+    max_calls=10,
+):
+    started = time.monotonic()
+    if hasattr(backend, "tokenizer"):
+        template = getattr(backend.tokenizer, "chat_template", None)
+        if (
+            not isinstance(template, str)
+            or "<function=" not in template
+            or "<parameter=" not in template
+        ):
+            raise ValueError(
+                "Native controller requires the verified function=/parameter= template"
+            )
+    if hasattr(backend, "start_sample"):
+        backend.start_sample()
+    allowed = {
+        name
+        for app in item["context"]["installed_apps"].values()
+        for name in app["tools"]
+    }
+    allowed.add("sys.ask_missing_info")
+    tools = [
+        {
+            "type": "function",
+            "function": {
+                k: catalog[name][k]
+                for k in ("name", "description", "parameters", "returns")
+                if k in catalog[name]
+            },
+        }
+        for name in sorted(allowed)
+        if name in catalog
+    ]
+    messages = build_messages(item)
+    evidence = set(
+        evidence_strings({k: item[k] for k in ("request", "context", "history")})
+    )
+    trace, reason = [], "max_steps"
+    for step in range(max_steps):
+        if time.monotonic() - started >= timeout:
+            reason = "timeout"
+            break
+        try:
+            reply = backend.complete(
+                messages, tools=tools, max_tokens=max_tokens, deadline=started + timeout
+            )
+        except TimeoutError:
+            reason = "timeout"
+            break
+        except Exception as error:  # noqa: BLE001 - keep actual calls on backend failure
+            reason = "backend_error"
+            trace.append(
+                {
+                    "step": step,
+                    "error": f"{type(error).__name__}: {error}",
+                    **generation_metrics(backend),
+                    "executed_call_count": len(env.get_tool_calls()),
+                }
+            )
+            break
+        if time.monotonic() - started >= timeout:
+            reason = "timeout"
+            break
+        base_event = {
+            "step": step,
+            "model_output": reply,
+            "prompt_tokens": getattr(backend, "last_prompt_tokens", None),
+            "cached_prompt_tokens": getattr(backend, "last_cached_tokens", None),
+            **generation_metrics(backend),
+            "executed_call_count": len(env.get_tool_calls()),
+        }
+        try:
+            plan, preamble = parse_native_plan(reply, catalog)
+            if not plan and getattr(backend, "last_finish_reason", None) == "length":
+                raise ValueError("Truncated assistant text is not a completion signal")
+        except (ValueError, TypeError) as error:
+            trace.append({**base_event, "validation_error": str(error)})
+            messages.append(
+                {
+                    "role": "assistant",
+                    "content": "[Rejected proposal; no calls executed]\n" + reply,
+                }
+            )
+            messages.append(
+                {
+                    "role": "user",
+                    "content": "Chưa thực thi. Sửa định dạng tool call theo template: "
+                    + str(error),
+                }
+            )
+            continue
+        if not plan:
+            reason = "final_text"
+            trace.append({**base_event, "final_text": True})
+            break
+        proposals, observations = [], []
+        finish = False
+        turn_evidence = set(evidence)
+        for index, action in enumerate(plan):
+            event = {
+                **base_event,
+                "proposal_index": index,
+                "executed_call_count": len(env.get_tool_calls()),
+            }
+            if time.monotonic() - started >= timeout:
+                reason, finish = "timeout", True
+                trace.append({**event, "not_executed": "deadline"})
+                break
+            if len(env.get_tool_calls()) >= max_calls:
+                reason, finish = "max_calls", True
+                trace.append({**event, "not_executed": "call budget"})
+                break
+            name, args = action["name"], action["arguments"]
+            call_id = f"call_{step}_{index}"
+            proposals.append({"id": call_id, "type": "function", "function": action})
+            try:
+                if name not in allowed or name not in catalog:
+                    raise ValueError("Tool is not available for this sample")
+                extra = set(args) - set(
+                    catalog[name]["parameters"].get("properties", {})
+                )
+                if extra:
+                    raise ValueError(f"Unknown arguments: {sorted(extra)}")
+                validation = env.validate(name, args)
+                if not validation["ok"]:
+                    raise ValueError(validation["error"])
+                # A later proposal may not guess an ID that only becomes known
+                # after a write in the same response. Replan with that observation.
+                validate_references(name, args, catalog, turn_evidence)
+            except (ValueError, TypeError) as error:
+                result = {"ok": False, "not_executed": True, "error": str(error)}
+                observations.append(
+                    {
+                        "role": "tool",
+                        "name": name,
+                        "tool_call_id": call_id,
+                        "content": json.dumps(result, ensure_ascii=False),
+                    }
+                )
+                trace.append(
+                    {
+                        **event,
+                        "validation_error": str(error),
+                        "deferred_proposals": len(plan) - index,
+                    }
+                )
+                break
+            try:
+                result = env.call(name, args)
+            except Exception as error:  # noqa: BLE001 - retain runtime's actual call log
+                reason, finish = "tool_error", True
+                trace.append(
+                    {
+                        **event,
+                        "error": f"{type(error).__name__}: {error}",
+                        "executed_call_count": len(env.get_tool_calls()),
+                    }
+                )
+                break
+            evidence.update(evidence_strings(result))
+            observations.append(
+                {
+                    "role": "tool",
+                    "name": name,
+                    "tool_call_id": call_id,
+                    "content": json.dumps(
+                        result, ensure_ascii=False, separators=(",", ":")
+                    ),
+                }
+            )
+            event.update(
+                {
+                    "executed": action,
+                    "result": result,
+                    "executed_call_count": len(env.get_tool_calls()),
+                }
+            )
+            if name == "sys.ask_missing_info":
+                reason, finish = "ask_missing_info", True
+                trace.append(event)
+                break
+            if (
+                catalog[name].get("kind", "read") == "read"
+                or result.get("ok") is False
+                or result.get("done") is False
+            ):
+                trace.append(
+                    {
+                        **event,
+                        "observation_barrier": True,
+                        "deferred_proposals": len(plan) - index - 1,
+                    }
+                )
+                break
+            trace.append(event)
+        if finish:
+            break
+        if proposals:
+            messages.append(
+                {"role": "assistant", "content": preamble, "tool_calls": proposals}
+            )
+            messages.extend(observations)
+    elapsed = time.monotonic() - started
+    return {"tool_calls": env.get_tool_calls(), "state_hash": env.get_state_hash()}, {
+        "elapsed_seconds": round(elapsed, 4),
+        "stop_reason": reason,
+        "timed_out": reason == "timeout" or elapsed >= timeout,
+        "executed_call_count": len(env.get_tool_calls()),
+        "terminal_generation": generation_metrics(backend),
+        "generation_turn_budget": max_steps,
+        "call_budget": max_calls,
+        "trace": trace,
+    }

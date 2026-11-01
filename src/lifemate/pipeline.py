@@ -24,7 +24,7 @@ def run_sample(
     controller="baseline",
 ):
     """One existing environment; includes all history ASR in sample timing."""
-    if controller not in {"baseline", "batch-reference", "batch-turns"}:
+    if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
         raise ValueError("Unknown controller")
     started = time.monotonic()
     asr_start = started
@@ -40,9 +40,13 @@ def run_sample(
         if remaining <= 0:
             raise TimeoutError("Sample budget exhausted before agent")
         agent = run_baseline_agent if controller == "baseline" else run_agent
+        if controller == "native":
+            from .native_agent import run_agent as run_native_agent
+
+            agent = run_native_agent
         options = (
             {}
-            if controller == "baseline"
+            if controller in {"baseline", "native"}
             else {"history_format": controller.removeprefix("batch-")}
         )
         prediction, trace = agent(
@@ -73,7 +77,11 @@ def run_sample(
     trace["elapsed_seconds"] = round(total, 4)
     trace["timed_out"] = trace["timed_out"] or total >= timeout
     trace["controller"] = controller
-    trace["execution_error"] = trace["stop_reason"] in {"input_error", "backend_error"}
+    trace["execution_error"] = trace["stop_reason"] in {
+        "input_error",
+        "backend_error",
+        "tool_error",
+    }
     trace["timing_scope"] = (
         "audio-history-plus-agent" if asr is not None else "agent-only"
     )
