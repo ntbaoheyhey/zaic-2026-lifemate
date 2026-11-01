@@ -6,19 +6,18 @@ Nhánh codex/lifemate-autopilot; draft PR #6: https://github.com/ntbaoheyhey/zai
 baseline, không flag thử nghiệm, Qwen3.5-4B MLX 4-bit + Qwen3-ASR-0.6B 8-bit.
 dev-A gold/audio chưa đo. Số dev50 cũ: gold 12.00, audio 6.67 (proxy).
 ## Job đang chạy
-Không có. Đã kiểm ps trước bootstrap; chưa tải thêm model/dataset.
+Không có. P0-cache-parity-01 đã kết thúc (returncode2: parity không đạt).
+Supervisor PID37522 / worker37523 đã xong; kiểm state/ps trước job mới.
 ## Bước vừa xong
-Telemetry/cache flag, parity runner và job supervisor đã có; 59 tests/Ruff qua.
-Baseline policy AST giữ nguyên sau khi bỏ các field logging; SHA trong p0-telemetry-audit.json.
-Supervisor giữ lock/PID identity, reserve held-out use trước run, cleanup process group.
-Dev-A 152 / dev-B 80, smoke10 riêng; chưa dùng dev-B/validation cho eval.
+63 tests/Ruff qua; diagnose_runs.py và tests đã implement (chưa commit).
+Cache parity 10 mẫu, budget120s: 25/26 output trùng, prediction/state cuối giống nhau.
+G0 chưa qua vì yêu cầu exact parity. Báo cáo local outputs/p0-cache-parity-01.parity.json.
+Journal đã ghi hai run; aggregate research/lifemate/p0-cache-parity-01.json.
 ## Bước tiếp theo
-Commit/chốt source rồi launch P0-cache-parity-01 bằng scripts/launch_job.py.
-Lệnh worker: .venv-full/bin/python scripts/cache_parity.py --root /Users/bao/Downloads/train+public_test
---model models/qwen3.5-4b-4bit --prefix outputs/p0-cache-parity-01 (manifest smoke10 mặc định).
-Hai lượt nối tiếp, gold, timeout120 chẩn đoán; không dùng timing này cho cổng 30 giây.
-Trong lúc parity chạy, chỉ viết scripts/tests chẩn đoán; không đổi src/lifemate.
-Sau parity: nếu không khớp dừng P2 để sửa; nếu qua, chạy control dev-A gold 30s.
+Commit diagnostics + kết quả âm sau checks. So một output sai để tìm nguyên nhân.
+Không chạy P2; kiểm giả thuyết ranh giới chunk prefill khác giữa cached/uncached.
+Nếu sửa source, dùng prefix parity mới, không --resume run có source hash cũ.
+Sau parity qua mới đo control dev-A gold 30s và gold-replay A/B để hoàn thành G0.
 ## Giả thuyết đang mở và bằng chứng
 D1–D9 là static hypotheses, chưa xác nhận. Chưa có control chính thức dev-A.
 Cần xác minh native template local trước E1, không đoán XML/JSON tool protocol.
