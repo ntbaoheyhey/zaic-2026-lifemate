@@ -8,13 +8,14 @@ dev-A gold/audio chưa đo. Số dev50 cũ: gold 12.00, audio 6.67 (proxy).
 ## Job đang chạy
 Không có. Đã kiểm ps trước bootstrap; chưa tải thêm model/dataset.
 ## Bước vừa xong
-Resume và output lock đã implement; 49 tests, Ruff lint/format qua.
-Đối chiếu config/source/data/model/selection/manifest/transcript trước repair.
-Tail hỏng hoặc một orphan sample được backup; ID hoàn chỉnh không chạy lại.
-Resume chỉ hỗ trợ train development, không âm thầm tái tạo test ToolEnv.
+Đã có outputs/dev-ab.json: dev-A 152, dev-B 80; 75 ID cũ đều ở dev-A.
+Manifest gốc bất biến; smoke/parity 10 ID dùng outputs/dev-a-smoke10.json.
+53 tests, Ruff qua, gồm check SYSTEM trên cả catalog train/public thật.
+Không có model inference hoặc held-out evaluation trong bước chia metadata.
 ## Bước tiếp theo
-Commit resume; implement make_dev_ab.py + no-dev-leak test, giữ manifest gốc.
-Sau đó telemetry và no-prefix-cache/parity script; chốt source trước model jobs.
+Implement telemetry, --no-prefix-cache, cache_parity.py và diagnose_runs.py.
+Ghi SHA baseline_agent trước/sau; chỉ thêm logging, không đổi prompt/hành vi.
+Sau kiểm tra, commit/chốt source rồi chạy parity/control bằng job nền duy nhất.
 ## Giả thuyết đang mở và bằng chứng
 D1–D9 là static hypotheses, chưa xác nhận. Chưa có control chính thức dev-A.
 Cần xác minh native template local trước E1, không đoán XML/JSON tool protocol.

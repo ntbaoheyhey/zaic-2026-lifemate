@@ -44,7 +44,9 @@ def main():
         )
         p.add_argument("--manifest")
         p.add_argument(
-            "--partition", choices=["train", "dev", "validation"], default="dev"
+            "--partition",
+            choices=["train", "dev", "dev-A", "dev-B", "validation"],
+            default="dev",
         )
         p.add_argument("--limit", type=int)
         p.add_argument("--output", required=True)
@@ -106,6 +108,15 @@ def main():
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
     args = parser.parse_args()
+    if (
+        getattr(args, "partition", None) in {"dev-A", "dev-B"}
+        and args.limit is not None
+    ):
+        parser.error(
+            "Use an explicit subset manifest for dev-A/dev-B; --limit is not allowed"
+        )
+    if getattr(args, "partition", None) in {"dev-A", "dev-B"} and not args.manifest:
+        parser.error("dev-A/dev-B require an explicit manifest")
     root = Path(args.root).expanduser().resolve()
     if args.command == "split":
         path = root / "train/train.jsonl"
