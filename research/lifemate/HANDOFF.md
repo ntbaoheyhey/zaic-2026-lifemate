@@ -1,26 +1,26 @@
 # HANDOFF — cập nhật 2026-11-01T22:59:55+07:00, base commit 62b0f217ceebe40e0538312adb403defbffe8c45
 ## Giai đoạn và cổng hiện tại
 P0 đang khởi tạo hạ tầng. Chưa qua G0. Làm theo codex-mega-prompt-v2.1.md.
-Nhánh codex/lifemate-autopilot; chưa mở draft PR (sau commit bootstrap).
+Nhánh codex/lifemate-autopilot; draft PR #6: https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/6.
 ## Cấu hình tốt nhất hiện tại
 baseline, không flag thử nghiệm, Qwen3.5-4B MLX 4-bit + Qwen3-ASR-0.6B 8-bit.
 dev-A gold/audio chưa đo. Số dev50 cũ: gold 12.00, audio 6.67 (proxy).
 ## Job đang chạy
 Không có. Đã kiểm ps trước bootstrap; chưa tải thêm model/dataset.
 ## Bước vừa xong
-Đã đọc yêu cầu, tạo nhánh riêng, lưu nguyên prompt, AGENTS và atomic state helper.
-Đã tạo checkpoint local và journal aggregate append-only; 43 tests, Ruff lint/format đã qua.
-File bàn giao Claude cũ docs/CLAUDE_LIFEMATE_HANDOFF_MEGA_PROMPT.md giữ nguyên.
+Resume và output lock đã implement; 49 tests, Ruff lint/format qua.
+Đối chiếu config/source/data/model/selection/manifest/transcript trước repair.
+Tail hỏng hoặc một orphan sample được backup; ID hoàn chỉnh không chạy lại.
+Resume chỉ hỗ trợ train development, không âm thầm tái tạo test ToolEnv.
 ## Bước tiếp theo
-Commit/push bootstrap và mở một draft PR vào baseline; sau đó tiếp tục P0.
-Sau đó implement resume chặt provenance; dev-A/dev-B và logging; kiểm G0.
-Không chạy model song song; dùng nohup, logs local và ghi PID trước khi theo dõi.
+Commit resume; implement make_dev_ab.py + no-dev-leak test, giữ manifest gốc.
+Sau đó telemetry và no-prefix-cache/parity script; chốt source trước model jobs.
 ## Giả thuyết đang mở và bằng chứng
 D1–D9 là static hypotheses, chưa xác nhận. Chưa có control chính thức dev-A.
 Cần xác minh native template local trước E1, không đoán XML/JSON tool protocol.
 Giữ baseline mặc định và không sửa hành vi control khi chỉ thêm telemetry.
 ## Lỗi đã gặp và cách xử lý
-Đã sửa 3 lint findings trong tests; 43 tests hiện qua. Chưa chạy inference/train mới.
+Đã sửa lint trong tests; 49 tests hiện qua, log outputs/logs/resume-check-*.log. Chưa chạy inference/train mới.
 Compaction: CLI 0.166.0; root threshold có sẵn 64000, scope total, no scoped override.
 Nguồn official: https://learn.chatgpt.com/docs/config-file/config-reference.
 Chưa xác định cửa sổ context thực tế nên chưa suy đoán ngưỡng 70%; giữ 64000.

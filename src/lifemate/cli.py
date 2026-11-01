@@ -93,6 +93,11 @@ def main():
             p.add_argument(
                 "--asr-backend", choices=["mlx", "transformers"], default="mlx"
             )
+            p.add_argument(
+                "--resume",
+                action="store_true",
+                help="Resume a train development run with identical provenance",
+            )
             p.add_argument("--timeout", type=float, default=30)
             p.add_argument("--max-steps", type=int, default=10)
             p.add_argument("--max-tokens", type=int, default=256)
@@ -182,30 +187,12 @@ def main():
         # Preflight only; the model will never receive the raw labeled row.
         for row in rows:
             make_input(row, split_name, transcripts)
-    output = Path(args.output)
-    trace_path = output.with_suffix(".traces.jsonl")
-    meta_path = output.with_suffix(".run.json")
-    asr_output = output.with_suffix(".asr.json")
-    if any(p.exists() for p in (output, trace_path, meta_path, asr_output)):
-        parser.error(
-            "Output already exists; use a new run filename (no silent overwrite/resume)."
-        )
-    from .backends import load_backend
-    from .pipeline import run_sample
+    run_inference(args, rows, root, split_name, catalog, budget, transcripts, asr_path)
 
-    loaded = time.monotonic()
-    backend = load_backend(args.backend, args.model, args.context_limit)
-    load_seconds = time.monotonic() - loaded
-    asr = None
-    asr_load_seconds = 0.0
-    if asr_path:
-        from .asr import load_asr
 
-        loaded = time.monotonic()
-        asr = load_asr(args.asr_backend, asr_path, args.asr_language)
-        asr_load_seconds = time.monotonic() - loaded
-    runtime = load_runtime(root, split_name)
-    output.parent.mkdir(parents=True, exist_ok=True)
+def run_inference(args, rows, root, split_name, catalog, budget, transcripts, asr_path):
+    from .run_io import RunStore, timestamp
+
     try:
         commit = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True, stderr=subprocess.DEVNULL
@@ -216,41 +203,79 @@ def main():
             ).strip()
         )
     except (OSError, subprocess.CalledProcessError):
-        commit = None
-        dirty = None
+        commit, dirty = None, None
     source_hashes = {
         p.name: hashlib.sha256(p.read_bytes()).hexdigest()
         for p in sorted(Path(__file__).parent.glob("*.py"))
     }
-    write_json(
-        meta_path,
-        {
-            "mode": "live-audio"
-            if asr
-            else "gold-transcript-train-diagnostic"
-            if transcripts is None
-            else "local-asr-transcripts",
-            "config": vars(args),
-            "commit": commit,
-            "working_tree_dirty": dirty,
-            "source_sha256": source_hashes,
-            "model_load_seconds": round(load_seconds, 3),
-            "asr_load_seconds": round(asr_load_seconds, 3),
-            "models": budget,
-            "samples": len(rows),
-            "dataset_sha256": hashlib.sha256(
-                (root / split_name / f"{split_name}.jsonl").read_bytes()
-            ).hexdigest(),
-            "deadline_note": "live-audio timing includes all user-history ASR; model load separate; cooperative deadline, no hard GPU watchdog",
-        },
-    )
-    with (
-        output.open("x", encoding="utf-8") as fout,
-        trace_path.open("x", encoding="utf-8") as traceout,
-    ):
-        all_transcripts = {}
-        for i, row in enumerate(rows, 1):
-            env = runtime.ToolEnv(split_name, row["id"], root=root)  # one session only
+
+    def digest(path):
+        return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path else None
+
+    config = {k: v for k, v in vars(args).items() if k != "resume"}
+    identifiers = [r["id"] for r in rows]
+    metadata = {
+        "mode": "live-audio"
+        if asr_path
+        else "gold-transcript-train-diagnostic"
+        if transcripts is None
+        else "local-asr-transcripts",
+        "config": config,
+        "commit": commit,
+        "working_tree_dirty": dirty,
+        "source_sha256": source_hashes,
+        "models": budget,
+        "samples": len(rows),
+        "dataset_sha256": digest(root / split_name / f"{split_name}.jsonl"),
+        "selection_sha256": hashlib.sha256("\n".join(identifiers).encode()).hexdigest(),
+        "manifest_sha256": digest(args.manifest),
+        "transcripts_sha256": digest(args.transcripts),
+        "deadline_note": "live-audio includes user-history ASR; model load separate; cooperative deadline",
+        "resume_note": "train development only; unpaired partial attempts backed up before retry",
+    }
+    with RunStore(args.output, metadata, identifiers, resume=args.resume) as store:
+        completed = set(store.completed)
+        pending = [r for r in rows if r["id"] not in completed]
+        if not pending:
+            store.update_metadata({"status": "complete"})
+            print(f"Already complete: {len(completed)}/{len(rows)}", flush=True)
+            return
+        from .backends import load_backend
+        from .pipeline import run_sample
+
+        loaded = time.monotonic()
+        backend = load_backend(args.backend, args.model, args.context_limit)
+        load_seconds = time.monotonic() - loaded
+        asr, asr_load_seconds = None, 0.0
+        if asr_path:
+            from .asr import load_asr
+
+            loaded = time.monotonic()
+            asr = load_asr(args.asr_backend, asr_path, args.asr_language)
+            asr_load_seconds = time.monotonic() - loaded
+        runtime = load_runtime(root, split_name)
+        loads = store.meta.get("load_events", [])
+        loads.append(
+            {
+                "at": timestamp(),
+                "model_load_seconds": round(load_seconds, 3),
+                "asr_load_seconds": round(asr_load_seconds, 3),
+            }
+        )
+        store.update_metadata(
+            {
+                "status": "running",
+                "load_events": loads,
+                "model_load_seconds": store.meta.get(
+                    "model_load_seconds", round(load_seconds, 3)
+                ),
+                "asr_load_seconds": store.meta.get(
+                    "asr_load_seconds", round(asr_load_seconds, 3)
+                ),
+            }
+        )
+        for row in pending:
+            env = runtime.ToolEnv(split_name, row["id"], root=root)
             pred, trace, mapping = run_sample(
                 row,
                 split_name,
@@ -265,19 +290,14 @@ def main():
                 transcripts=transcripts,
                 controller=args.controller,
             )
-            if mapping:
-                all_transcripts.update(mapping)
-                write_json(asr_output, all_transcripts)
-            fout.write(json.dumps({"id": row["id"], **pred}, ensure_ascii=False) + "\n")
-            fout.flush()
-            traceout.write(
-                json.dumps({"id": row["id"], **trace}, ensure_ascii=False) + "\n"
-            )
-            traceout.flush()
+            store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
             print(
-                f"{i}/{len(rows)} {row['id']}: {len(pred['tool_calls'])} calls, {trace['stop_reason']}, {trace['elapsed_seconds']:.2f}s",
+                f"{len(store.completed)}/{len(rows)} {row['id']}: "
+                f"{len(pred['tool_calls'])} calls, {trace['stop_reason']}, "
+                f"{trace['elapsed_seconds']:.2f}s",
                 flush=True,
             )
+        store.update_metadata({"status": "complete", "completed_at": timestamp()})
 
 
 def validate_audio_inputs(rows, root, split):
