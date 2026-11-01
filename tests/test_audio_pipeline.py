@@ -127,6 +127,44 @@ class AudioTests(unittest.TestCase):
         self.assertEqual(edit_distance(["a", "b"], ["a", "x", "b"]), 1)
         self.assertEqual(audio_references(row), ["audio/past.wav", "audio/final.wav"])
 
+    def test_default_preserves_control_and_batch_execution_is_opt_in(self):
+        catalog = json.loads(json.dumps(CATALOG))
+        catalog["light.set"]["kind"] = "write"
+        calls = [
+            {"name": "light.set", "arguments": {"id": "l1", "power": "on"}},
+            {"name": "light.set", "arguments": {"id": "l2", "power": "off"}},
+        ]
+        for controller, count in [
+            (None, 0),
+            ("batch-reference", 2),
+            ("batch-turns", 2),
+        ]:
+            with self.subTest(controller=controller):
+                backend = ScriptedBackend([json.dumps(calls), '{"done":true}'])
+                kwargs = {} if controller is None else {"controller": controller}
+                pred, trace, _ = run_sample(
+                    self.row(), "train", ".", catalog, FakeEnv(), backend, **kwargs
+                )
+                self.assertEqual(len(pred["tool_calls"]), count)
+                self.assertEqual(trace["controller"], controller or "baseline")
+                self.assertFalse(trace["execution_error"])
+                roles = [m["role"] for m in backend.messages[0]]
+                self.assertEqual("assistant" in roles, controller != "batch-reference")
+
+    def test_invalid_controller_fails_before_inference(self):
+        backend = ScriptedBackend([])
+        with self.assertRaises(ValueError):
+            run_sample(
+                self.row(),
+                "train",
+                ".",
+                CATALOG,
+                FakeEnv(),
+                backend,
+                controller="unknown",
+            )
+        self.assertEqual(backend.messages, [])
+
 
 class GroundingTests(unittest.TestCase):
     def test_truncated_prose_is_not_a_completion_signal(self):

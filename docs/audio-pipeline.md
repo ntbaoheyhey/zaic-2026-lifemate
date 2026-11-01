@@ -86,9 +86,15 @@ Nếu mapping `.asr.json` đầy đủ, chấm trực tiếp bằng `asr-evaluat
 
 WER/CER chuẩn hóa NFC, lowercase và bỏ dấu câu; giữ dấu tiếng Việt. Chưa chuẩn hóa số viết bằng chữ thành chữ số, nên đây là lỗi bề mặt transcript, không phải độ chính xác ngữ nghĩa của slot. History cũng được tính. Thiếu transcript được báo lỗi, không tự lấy gold để điền vào.
 
-## Hành vi agent hiện tại
+## Chọn controller
 
-- Đặt history trong một khối JSON tham khảo và đặt yêu cầu cuối ở cuối lượt user. Hành động lịch sử đã được áp dụng; không dùng câu trả lời assistant cũ làm mẫu định dạng đầu ra.
+Mặc định `--controller baseline` giữ controller cũ, đạt 6,67/100 proxy audio trên 50 dev. Hai bản batch vẫn là thử nghiệm: `--controller batch-reference` (v3, 6,00/100 audio) và `--controller batch-turns` (v4, 2,00/100 audio). V3 đạt 16,67/100 khi dùng transcript gold; mức tăng này chưa chuyển thành điểm audio tốt hơn. Xem [đối chứng đầy đủ](controller-benchmark-2026-11-01.md).
+
+Các lệnh ở trên không chỉ định controller nên dùng baseline. Muốn so một biến thể, thêm lựa chọn controller vào lệnh `infer` và đổi tên output. Config và trace ghi controller đã dùng. Baseline giữ history theo lượt và chỉ nhận một call mỗi lượt; module được giữ nguyên từ control để không đổi prompt/hành vi trong phép so sánh.
+
+## Hành vi batch thử nghiệm
+
+- `batch-reference` đặt history trong một khối JSON tham khảo và đặt yêu cầu cuối ở cuối lượt user. `batch-turns` giữ từng role user/assistant như control. Cả hai nhắc rõ hành động lịch sử đã được áp dụng.
 - Các tham số `x-ref` phải có bằng chứng từ input/history hoặc tool result; không đọc hidden state để kiểm tra.
 - Chấp nhận một hoặc nhiều đề xuất hoàn chỉnh trong JSON liên tiếp, mảng, `tool_calls`, code fence hoặc `<tool_call>`; hỗ trợ `arguments` và `parameters`. Phải parse toàn bộ phản hồi trước khi chạy call đầu tiên; không trích call từ đoạn văn hoặc history mà model chép lại.
 - Chạy lần lượt các write đã có đủ tham số hợp lệ. Dừng batch sau read, kết quả thất bại/no-op hoặc đề xuất không hợp lệ để model lập bước tiếp theo từ kết quả thật. Chỉ call đã thực thi được ghi thành hành động assistant; đề xuất chưa chạy không được xem là đã hoàn tất.

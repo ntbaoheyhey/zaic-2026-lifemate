@@ -12,7 +12,7 @@ Repository private của nhóm 3 người, dùng để phát triển giải phá
 - **[Chạy baseline đầu tiên](docs/first-baseline.md)** và [chia việc cho ba thành viên](docs/team-first-week.md).
 - **[Chạy pipeline audio → agent → kết quả](docs/audio-pipeline.md)**, gồm ASR history và đo thời gian toàn mẫu.
 - [Kết quả đầy đủ 50 dev, gồm ASR và giới hạn](docs/audio-benchmark-2026-11-01.md).
-- [Đối chứng controller: gold tăng nhưng audio v3 giảm nhẹ](docs/controller-benchmark-2026-11-01.md).
+- [Đối chứng controller: giữ bản audio cũ, các bản batch là thử nghiệm](docs/controller-benchmark-2026-11-01.md).
 - [Cách nhóm phối hợp](CONTRIBUTING.md) và [roadmap](docs/roadmap.md).
 - [Báo cáo nghiên cứu LifeMate](research/LIFEMATE_RESEARCH_2026-11-01.md).
 
@@ -22,7 +22,7 @@ Repository private của nhóm 3 người, dùng để phát triển giải phá
 - Khoảng 66% mẫu có history; catalog public có 11 app chưa có trong catalog train.
 - Đã replay 3.541 gold tool call của train: không có sai khác kết quả/state với nhãn.
 - Có CLI tạo split, agent từ transcript, backend MLX/Transformers, proxy evaluator và trace lỗi.
-- Đã chạy đủ 50 dev trên Mac và đối chứng trên 25 dev bổ sung. Controller v3 tăng proxy gold 12,00 → 16,67 trên tập 50, nhưng audio giảm 6,67 → 6,00; chưa chốt bản nộp thi. Xem [báo cáo controller](docs/controller-benchmark-2026-11-01.md).
+- Đã chạy đủ 50 dev trên Mac và đối chứng trên 25 dev bổ sung. Giữ `--controller baseline` làm mặc định (6,67/100 proxy audio). V3 tăng proxy gold 12,00 → 16,67 trên tập 50 nhưng audio chỉ đạt 6,00; v4 audio đạt 2,00. Hai bản batch cần chọn rõ khi thử nghiệm. Xem [báo cáo controller](docs/controller-benchmark-2026-11-01.md).
 - Split mặc định: 1.081 train / 232 dev / 232 validation. Lượt smoke dùng dev, không dùng validation để chọn prompt.
 - Có ASR tích hợp và chấm WER/CER trên train; chưa fine-tune. Proxy evaluator chưa thay thế scorer BTC. Replay gold là kiểm tra dữ liệu, không phải điểm của mô hình.
 

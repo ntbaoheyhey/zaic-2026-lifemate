@@ -52,7 +52,9 @@ def validate_references(name, args, catalog, evidence):
                 )
 
 
-def build_messages(item, specs):
+def build_messages(item, specs, history_format="reference"):
+    if history_format not in {"reference", "turns"}:
+        raise ValueError("Unknown history format")
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
     messages = [
@@ -65,6 +67,31 @@ def build_messages(item, specs):
             + json.dumps(specs, ensure_ascii=False, separators=(",", ":")),
         }
     ]
+    if history_format == "turns":
+        for turn in item["history"]:
+            if turn["role"] == "user":
+                messages.append({"role": "user", "content": turn["text"]})
+            elif turn["role"] == "assistant":
+                content = turn.get("text", "")
+                old = {k: turn[k] for k in ("tool_calls", "tool_results") if k in turn}
+                if old:
+                    content += (
+                        "\n[Historical actions already applied; do not replay]: "
+                        + json.dumps(old, ensure_ascii=False, separators=(",", ":"))
+                    )
+                messages.append(
+                    {
+                        "role": "assistant",
+                        "content": content or "[End of historical turn]",
+                    }
+                )
+        messages.append(
+            {
+                "role": "user",
+                "content": "YÊU CẦU CUỐI CẦN THỰC HIỆN:\n" + item["request"],
+            }
+        )
+        return messages
     messages.append(
         {
             "role": "user",
@@ -148,7 +175,16 @@ def parse_action(text):
     return plan[0]
 
 
-def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_tokens=256):
+def run_agent(
+    item,
+    catalog,
+    env,
+    backend,
+    max_steps=10,
+    timeout=30.0,
+    max_tokens=256,
+    history_format="reference",
+):
     started = time.monotonic()
     if hasattr(backend, "start_sample"):
         backend.start_sample()  # model KV cache only; never reset ToolEnv
@@ -165,7 +201,7 @@ def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_token
         for name in sorted(allowed)
         if name in catalog
     ]
-    messages = build_messages(item, specs)
+    messages = build_messages(item, specs, history_format)
     evidence = set(evidence_strings(item))
     trace = []
     reason = "max_steps"

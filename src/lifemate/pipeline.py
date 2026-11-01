@@ -4,6 +4,7 @@ import time
 
 from .agent import run_agent
 from .asr import transcribe_row
+from .baseline_agent import run_agent as run_baseline_agent
 from .data import make_input
 
 
@@ -20,8 +21,11 @@ def run_sample(
     max_tokens=256,
     asr=None,
     transcripts=None,
+    controller="baseline",
 ):
     """One existing environment; includes all history ASR in sample timing."""
+    if controller not in {"baseline", "batch-reference", "batch-turns"}:
+        raise ValueError("Unknown controller")
     started = time.monotonic()
     asr_start = started
     mapping, segments = None, []
@@ -35,8 +39,14 @@ def run_sample(
         remaining = timeout - (time.monotonic() - started)
         if remaining <= 0:
             raise TimeoutError("Sample budget exhausted before agent")
-        prediction, trace = run_agent(
-            item, catalog, env, backend, max_steps, remaining, max_tokens
+        agent = run_baseline_agent if controller == "baseline" else run_agent
+        options = (
+            {}
+            if controller == "baseline"
+            else {"history_format": controller.removeprefix("batch-")}
+        )
+        prediction, trace = agent(
+            item, catalog, env, backend, max_steps, remaining, max_tokens, **options
         )
     except (TimeoutError, ValueError, OSError, RuntimeError) as error:
         elapsed = time.monotonic() - started
@@ -62,6 +72,7 @@ def run_sample(
     trace["asr_segments"] = segments
     trace["elapsed_seconds"] = round(total, 4)
     trace["timed_out"] = trace["timed_out"] or total >= timeout
+    trace["controller"] = controller
     trace["execution_error"] = trace["stop_reason"] in {"input_error", "backend_error"}
     trace["timing_scope"] = (
         "audio-history-plus-agent" if asr is not None else "agent-only"

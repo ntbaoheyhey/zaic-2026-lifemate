@@ -71,6 +71,12 @@ def main():
             )
             p.add_argument("--backend", choices=["mlx", "transformers"], default="mlx")
             p.add_argument(
+                "--controller",
+                choices=["baseline", "batch-reference", "batch-turns"],
+                default="baseline",
+                help="baseline is the best measured audio control; batch variants are experimental",
+            )
+            p.add_argument(
                 "--model",
                 required=True,
                 help="Pinned local model directory recommended",
@@ -257,6 +263,7 @@ def main():
                 max_tokens=args.max_tokens,
                 asr=asr,
                 transcripts=transcripts,
+                controller=args.controller,
             )
             if mapping:
                 all_transcripts.update(mapping)
