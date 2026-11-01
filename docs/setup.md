@@ -39,8 +39,8 @@ python3 research/lifemate/audit_train_replay.py \
 
 Đây là replay đáp án train để kiểm tính nhất quán; không phải baseline hoặc scorer chính thức. Với v3.2.0 đã kiểm tra: 1.545 mẫu, 3.541 call, không có schema rejection hoặc state/result mismatch.
 
-## 5. Triển khai model ở bước sau
+## 5. Chạy baseline
 
-Chọn baseline và khóa dependency/revision trong Issue tương ứng trước khi cài ML stack. Mục tiêu ban đầu là so agent với transcript gold và agent với ASR trên cùng holdout. Chưa có lệnh train/infer hoàn chỉnh trong repository.
+Theo [hướng dẫn baseline đầu tiên](first-baseline.md) để cài môi trường, tải checkpoint cố định, tạo split, chạy agent và đánh giá. Backend Mac dùng MLX; backend NVIDIA dùng Transformers. ASR hiện ghép qua transcript mapping và chưa có trong CLI.
 
 Đừng đưa bộ kit vào repo. `outputs/` đã được ignore; chia sẻ báo cáo tổng hợp trong Issue thay vì raw data.

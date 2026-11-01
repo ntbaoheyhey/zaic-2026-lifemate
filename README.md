@@ -9,6 +9,7 @@ Repository private của nhóm 3 người, dùng để phát triển giải phá
 - [Discussions — trao đổi chung, câu hỏi, quyết định kỹ thuật](https://github.com/ntbaoheyhey/zaic-2026-lifemate/discussions).
 - [Issues — nhận việc, báo lỗi, theo dõi thí nghiệm](https://github.com/ntbaoheyhey/zaic-2026-lifemate/issues).
 - [Cài đặt local và kiểm tra dữ liệu](docs/setup.md).
+- **[Chạy baseline đầu tiên](docs/first-baseline.md)** và [chia việc cho ba thành viên](docs/team-first-week.md).
 - [Cách nhóm phối hợp](CONTRIBUTING.md) và [roadmap](docs/roadmap.md).
 - [Báo cáo nghiên cứu LifeMate](research/LIFEMATE_RESEARCH_2026-11-01.md).
 
@@ -17,7 +18,10 @@ Repository private của nhóm 3 người, dùng để phát triển giải phá
 - Bộ kit đã kiểm tra: v3.2.0; 1.545 mẫu train, 634 mẫu public test.
 - Khoảng 66% mẫu có history; catalog public có 11 app chưa có trong catalog train.
 - Đã replay 3.541 gold tool call của train: không có sai khác kết quả/state với nhãn.
-- Chưa chạy baseline ASR + LLM, chưa fine-tune. Replay gold là kiểm tra dữ liệu, không phải điểm của mô hình.
+- Có CLI tạo split, agent từ transcript, backend MLX/Transformers, proxy evaluator và trace lỗi.
+- [Đã chạy 10 mẫu dev trên Mac](docs/baseline-smoke-2026-11-01.md): bản hiện tại không timeout trong lượt thử nhỏ, nhưng proxy score mới 6,67/100; cần cải thiện hành vi agent.
+- Split mặc định: 1.081 train / 232 dev / 232 validation. Lượt smoke dùng dev, không dùng validation để chọn prompt.
+- Chưa có ASR tích hợp hoặc fine-tune; proxy evaluator chưa thay thế scorer BTC. Replay gold là kiểm tra dữ liệu, không phải điểm của mô hình.
 
 Các kết quả chi tiết được tạo local bằng script trong `research/lifemate/`, không cần đưa dữ liệu thi lên GitHub.
 
