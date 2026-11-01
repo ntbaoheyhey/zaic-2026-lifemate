@@ -6,12 +6,17 @@ Nhánh codex/lifemate-autopilot; draft PR #6: https://github.com/ntbaoheyhey/zai
 baseline, không flag thử nghiệm, Qwen3.5-4B MLX 4-bit + Qwen3-ASR-0.6B 8-bit.
 dev-A gold/audio chưa đo. Số dev50 cũ: gold 12.00, audio 6.67 (proxy).
 ## Job đang chạy
-Không có; đã xác minh PID parity cũ không tồn tại. Control chưa tạo run.json.
-Sắp khởi chạy qua detach_job.py (nohup + session riêng + handshake PID).
+P0-control-dev-A-gold-01: supervisor PID41244, worker PID41245; active=True.
+Bắt đầu 2026-11-01T23:43:41+07:00; hoàn tất 30/152 (snapshot 2026-11-01T23:49:39+07:00).
+Log outputs/logs/p0-control-dev-a-gold-01.log; output outputs/p0-control-dev-a-gold-01.jsonl.
+Ước tính còn 1416 giây theo mean mẫu đã xong; không bảo đảm.
+Không sửa src/lifemate, không chạy model khác. Dùng state/PID identity khi resume.
 ## Bước vừa xong
-Cache boundary bội512: 26/26 outputs trùng, prediction/state giống nhau; G0 parity qua.
-Gold replay dev-A152/dev-B80 đều 100/100. 64 tests/Ruff đã qua.
-Journal đã ghi cả parity lỗi, parity sửa và replay audits; không xóa kết quả âm.
+Đếm header tensor local: LLM unpacked 4,539,265,536; ASR 782,426,112.
+Kể cả quant auxiliary, tổng conservative 5,471,715,840; LLM<5B, tổng<6B.
+Giữ số khai báo 5,597,873,664; chưa chứng nhận artifact CUDA/future adapter.
+Báo cáo research/lifemate/p0-model-tensor-audit.json; 68 tests/Ruff qua.
+Cache parity26/26 và gold-replay A/B100 đã qua; G0 còn control đầy đủ.
 ## Bước tiếp theo
 Launch P0-control-dev-A-gold-01 qua supervisor, output outputs/p0-control-dev-a-gold-01.jsonl.
 Worker infer: root train+public_test, manifest outputs/dev-ab.json, partition dev-A,
