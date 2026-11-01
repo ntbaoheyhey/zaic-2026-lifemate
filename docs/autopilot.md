@@ -31,9 +31,26 @@ hai job model cùng lúc. Script chẩn đoán chỉ in tối đa 40 dòng.
 ## Compaction
 
 CLI cài đặt: 0.166.0. Đã tra [official configuration reference](https://learn.chatgpt.com/docs/config-file/config-reference).
-Config hiện có `model_auto_compact_token_limit=64000`, scope `total`.
-Chưa xác định context window hiệu lực của chat này, nên giữ ngưỡng có sẵn thay
-vì đoán 70% từ một model khác. Chưa xác minh client đang chạy đã nhận config.
+Đã thấy context window 258.400 trong token metadata của đúng chat đang chạy.
+Đã đặt `model_auto_compact_token_limit=180880` (70%), scope `total`, bằng helper
+của skill; receipt local lưu dưới `.codex/handoffs/context-compact/`.
+Chưa xác minh client đang chạy đã nhận config mới hoặc đã thực hiện compaction.
 Lưu handoff không đồng nghĩa đã compact. Không có native compact tool được
 expose trong phiên này; dùng nén tự động hoặc lệnh `/compact` khi cần, không
 khởi chạy app-server khác hay sửa lịch sử chat.
+
+## Theo dõi và xét cổng
+
+`scripts/job_status.py --write-handoff` in một bản tóm tắt PID/progress và cập
+nhật mục job của handoff. Nó chỉ đếm các cặp prediction/trace hoàn chỉnh; dòng
+cuối bị cắt không được tính và không bị sửa bởi thao tác theo dõi.
+
+Khởi chạy job dài bằng `scripts/detach_job.py --id RUN --supervisor-log LOG --`
+tiếp theo là lệnh `scripts/launch_job.py ...`. Cơ chế này dùng nohup, session
+riêng và đợi PID handshake; không dựa vào việc shell đã trả về để nói job chạy.
+
+`scripts/check_gates.py` kiểm điều kiện định lượng từ báo cáo paired của
+diagnose_runs. Chỉ nhận đủ 152 dev-A/80 dev-B và đúng chế độ gold/audio.
+G1-pre chỉ là điều kiện cần trước khi tiêu một lượt xác nhận dev-B; không phải
+G1 đã qua. Các guard empty/timeout/latency áp dụng cho cả hai nhánh điều kiện
+giữ một iteration. Script không tự đổi baseline, đánh dấu gate hoặc dùng held-out.
