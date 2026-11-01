@@ -39,8 +39,8 @@
 - Do not commit broken code. If blocked, commit only the handoff explanation.
 - Data, audio, weights, raw transcripts/traces stay gitignored. Only the exact
   aggregate journal research/lifemate/experiments.jsonl is exempted.
-- User preference (2026-11-02): use subagents only when truly necessary.
-  Prefer work in the main agent; do not delegate merely for convenience.
+- User instruction (2026-11-02): do not use helpers or subagents.
+  Perform all work directly in the main chat; no delegation.
 - Preserve user steering and pauses; do not relaunch interrupted jobs blindly.
 - Save handoff before compaction; saving a file is not actual compaction.
 - Use only documented/native compaction. Never start another Codex app-server
