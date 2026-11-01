@@ -13,6 +13,8 @@ Mục tiêu là có một vòng **input → agent → tool → prediction → đ
 
 Hướng dẫn này dành cho baseline transcript v0.1. Bản v0.2 đã bổ sung [ASR tích hợp](audio-pipeline.md). Chưa có training/LoRA, official scorer, Docker nộp bài và benchmark A30. Transcript gold chỉ dùng cho train diagnostic; CUDA chưa được xác minh trên GPU NVIDIA trong lượt phát triển này.
 
+Code trên branch hiện có cải tiến xử lý history và nhiều đề xuất tool call. Xem [hành vi agent hiện tại](audio-pipeline.md#hành-vi-agent-hiện-tại); các báo cáo smoke/v0.2 giữ nguyên để đối chiếu lịch sử.
+
 [Kết quả smoke run đầu tiên](baseline-smoke-2026-11-01.md) ghi cả thành công vận hành lẫn điểm số còn thấp; không dùng việc tests qua hoặc model trả `done` thay cho chất lượng giải nhiệm vụ.
 
 ## 1. Cài trên Mac

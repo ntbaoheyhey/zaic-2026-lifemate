@@ -86,13 +86,15 @@ Nếu mapping `.asr.json` đầy đủ, chấm trực tiếp bằng `asr-evaluat
 
 WER/CER chuẩn hóa NFC, lowercase và bỏ dấu câu; giữ dấu tiếng Việt. Chưa chuẩn hóa số viết bằng chữ thành chữ số, nên đây là lỗi bề mặt transcript, không phải độ chính xác ngữ nghĩa của slot. History cũng được tính. Thiếu transcript được báo lỗi, không tự lấy gold để điền vào.
 
-## Điều đã sửa ở agent
+## Hành vi agent hiện tại
 
-- Dựng history theo vai trò user/assistant, yêu cầu cuối là lượt user riêng.
+- Đặt history trong một khối JSON tham khảo và đặt yêu cầu cuối ở cuối lượt user. Hành động lịch sử đã được áp dụng; không dùng câu trả lời assistant cũ làm mẫu định dạng đầu ra.
 - Các tham số `x-ref` phải có bằng chứng từ input/history hoặc tool result; không đọc hidden state để kiểm tra.
-- Chấp nhận đúng một tool call trong các wrapper không mơ hồ, gồm `arguments` hoặc `parameters`.
+- Chấp nhận một hoặc nhiều đề xuất hoàn chỉnh trong JSON liên tiếp, mảng, `tool_calls`, code fence hoặc `<tool_call>`; hỗ trợ `arguments` và `parameters`. Phải parse toàn bộ phản hồi trước khi chạy call đầu tiên; không trích call từ đoạn văn hoặc history mà model chép lại.
+- Chạy lần lượt các write đã có đủ tham số hợp lệ. Dừng batch sau read, kết quả thất bại/no-op hoặc đề xuất không hợp lệ để model lập bước tiếp theo từ kết quả thật. Chỉ call đã thực thi được ghi thành hành động assistant; đề xuất chưa chạy không được xem là đã hoàn tất.
+- `--max-steps` giới hạn cả số lượt sinh lẫn tổng số tool call. Kiểm deadline trước từng call trong batch; giữ mọi call đã chạy, kể cả khi phần còn lại lỗi hoặc hết thời gian.
 - Sau `sys.ask_missing_info`, kết thúc lượt để chờ thông tin.
-- Sau call, chấp nhận phản hồi hoàn tất bằng văn bản không bị cắt dở; không yêu cầu model lặp write chỉ để xuất JSON `done`.
+- Chấp nhận phản hồi văn bản không bị cắt dở như tín hiệu kết thúc, cả khi không có call. Đây là một heuristic, có thể kết thúc quá sớm; vẫn đánh giá bằng state và call F1. Phản hồi có dấu mở JSON/wrapper nhưng sai định dạng phải được sửa.
 - Giữ snapshot context trước generation header để tái sử dụng cache cho cả Qwen3 và Qwen3.5; không rollback hay tạo lại ToolEnv.
 
 ## NVIDIA/Kaggle

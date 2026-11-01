@@ -1,0 +1,60 @@
+{
+  "kind": "proxy development results; compare timing scopes explicitly",
+  "runs": [
+    {
+      "run": "next25-control-gold",
+      "samples": 25,
+      "selection_sha256": "8521689465e3e169637fdd30784b1bffe213342759de1353109cbd2206415bbd",
+      "proxy_score": 8.0,
+      "score_with_timeouts_and_errors": 8.0,
+      "state_match_rate": 0.24,
+      "timeouts": 4,
+      "timing_scopes": [
+        "agent-only"
+      ],
+      "median_seconds": 9.7919,
+      "p95_seconds": 30.0353,
+      "max_seconds": 30.0908,
+      "mlx_allocator_peak_gib": 3.312,
+      "error_categories": {
+        "timeout": 4,
+        "call_mismatch": 4,
+        "wrong_state": 15,
+        "correct": 2
+      },
+      "stops": {
+        "timeout": 4,
+        "ask_missing_info": 6,
+        "done": 13,
+        "final_text": 2
+      }
+    },
+    {
+      "run": "next25-v3-gold",
+      "samples": 25,
+      "selection_sha256": "8521689465e3e169637fdd30784b1bffe213342759de1353109cbd2206415bbd",
+      "proxy_score": 14.666666666666664,
+      "score_with_timeouts_and_errors": 14.666666666666664,
+      "state_match_rate": 0.28,
+      "timeouts": 0,
+      "timing_scopes": [
+        "agent-only"
+      ],
+      "median_seconds": 10.4908,
+      "p95_seconds": 22.3965,
+      "max_seconds": 23.1919,
+      "mlx_allocator_peak_gib": 3.349,
+      "error_categories": {
+        "wrong_state": 18,
+        "call_mismatch": 4,
+        "correct": 3
+      },
+      "stops": {
+        "done": 20,
+        "final_text": 2,
+        "max_steps": 1,
+        "ask_missing_info": 2
+      }
+    }
+  ]
+}

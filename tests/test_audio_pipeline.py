@@ -211,18 +211,17 @@ class GroundingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_references("x", {"id": "ref_12"}, catalog, {"ref_123"})
 
-    def test_history_roles_and_final_request_are_separate(self):
+    def test_history_is_reference_data_not_assistant_demonstrations(self):
         x = item()
         x["history"] = [
             {"role": "user", "text": "old request"},
             {"role": "assistant", "text": "old response", "tool_calls": []},
         ]
         messages = build_messages(x, [])
-        self.assertEqual(
-            [m["role"] for m in messages], ["system", "user", "assistant", "user"]
-        )
+        self.assertEqual([m["role"] for m in messages], ["system", "user"])
         self.assertTrue(messages[-1]["content"].endswith(x["request"]))
-        self.assertIn("already applied", messages[2]["content"])
+        self.assertIn('"history_reference"', messages[-1]["content"])
+        self.assertIn("old response", messages[-1]["content"])
 
 
 if __name__ == "__main__":
