@@ -6,26 +6,30 @@ Nhánh codex/lifemate-autopilot; draft PR #6: https://github.com/ntbaoheyhey/zai
 baseline, không flag thử nghiệm, Qwen3.5-4B MLX 4-bit + Qwen3-ASR-0.6B 8-bit.
 dev-A gold/audio chưa đo. Số dev50 cũ: gold 12.00, audio 6.67 (proxy).
 ## Job đang chạy
-P0-cache-parity-02: supervisor PID38842, worker PID38846, bắt đầu 2026-11-01T23:31:27+07:00.
-Log outputs/logs/p0-cache-parity-02-worker.log; output outputs/p0-cache-parity-02.parity.json.
-Command/identity trong state. Không sửa src/lifemate khi đo; không chạy model khác.
+Không có; đã xác minh PID parity cũ không tồn tại. Control chưa tạo run.json.
+Sắp khởi chạy qua detach_job.py (nohup + session riêng + handshake PID).
 ## Bước vừa xong
-Đã khoanh đúng một khác biệt ở lời kết tự do; tool calls/state cuối không đổi.
-Giả thuyết: cache ở partial prefill chunk làm lưới chunk của lượt sau khác fresh.
-Đã đổi snapshot boundary thành bội số512 token, không sửa prompt/controller.
-64 tests/Ruff qua; cần đo lại parity, chưa coi giả thuyết là đã xác nhận.
-Gold replay dev-A152/dev-B80 đều 100/100; research/lifemate/p0-gold-replay.json.
-Đây là evaluator sanity, không phải model accuracy.
+Cache boundary bội512: 26/26 outputs trùng, prediction/state giống nhau; G0 parity qua.
+Gold replay dev-A152/dev-B80 đều 100/100. 64 tests/Ruff đã qua.
+Journal đã ghi cả parity lỗi, parity sửa và replay audits; không xóa kết quả âm.
 ## Bước tiếp theo
-Commit fix, launch P0-cache-parity-02 (prefix outputs/p0-cache-parity-02), không resume -01.
-Gold-replay A/B đã xong; không chạy lại dev-B. Chờ parity-02 rồi control dev-A.
-Sau parity qua mới chạy control dev-A gold 30s; chưa bắt đầu P2.
+Launch P0-control-dev-A-gold-01 qua supervisor, output outputs/p0-control-dev-a-gold-01.jsonl.
+Worker infer: root train+public_test, manifest outputs/dev-ab.json, partition dev-A,
+backend mlx, controller baseline, model models/qwen3.5-4b-4bit, timeout30, gold.
+Đợi đủ152, evaluate cùng manifest/partition, diagnose và ghi control chính thức P2.
+G0 chỉ còn control dev-A gold chưa xong; không đánh dấu qua trước kết quả đủ.
+Không sửa src/lifemate hoặc khởi chạy model khác khi control đang chạy.
+Cách launch mới: scripts/detach_job.py --id RUN --supervisor-log LOG -- <launch_job.py ...>.
 ## Giả thuyết đang mở và bằng chứng
-D1–D9 là static hypotheses, chưa xác nhận. Chưa có control chính thức dev-A.
+D1–D7 còn cần đo; cache exact parity đã đạt trên smoke10 sau fix (không chứng minh mọi mẫu).
+Chưa có control chính thức dev-A; không dùng số dev50 cũ thay thế.
 Cần xác minh native template local trước E1, không đoán XML/JSON tool protocol.
 Giữ baseline mặc định và không sửa hành vi control khi chỉ thêm telemetry.
 ## Lỗi đã gặp và cách xử lý
-Đã sửa lint trong tests; 49 tests hiện qua, log outputs/logs/resume-check-*.log. Chưa chạy inference/train mới.
+66 tests hiện qua (outputs/logs/detach-check-*.log).
+Shell nohup riêng đã không để lại worker control; chưa có metadata/output control.
+Supervisor parity kết thúc không ghi completion; PIDs đã mất, artifact parity hoàn chỉnh.
+Đã thêm session riêng + PID handshake và test worker CPU sống sau khi hàm detach trả về. Chưa chạy inference/train mới.
 Compaction: CLI 0.166.0; root threshold có sẵn 64000, scope total, no scoped override.
 Nguồn official: https://learn.chatgpt.com/docs/config-file/config-reference.
 Chưa xác định cửa sổ context thực tế nên chưa suy đoán ngưỡng 70%; giữ 64000.
