@@ -42,6 +42,15 @@ class MLXBackend:
         n = len(cached_tokens)
         return n if n and len(prompt) > n and prompt[:n] == cached_tokens else 0
 
+    @staticmethod
+    def stable_cache_boundary(prompt, stable, chunk_size=512):
+        if prompt[: len(stable)] != stable:
+            return 0
+        # Hybrid/recurrent prefill can have rounding differences when a cached
+        # partial chunk changes the chunk grid of the next turn. Reuse only full
+        # chunks; both cached and fresh execution then process the same chunks.
+        return len(stable) // chunk_size * chunk_size
+
     def complete(self, messages, max_tokens, deadline):
         self.begin_completion()
         import mlx.core as mx
@@ -63,7 +72,7 @@ class MLXBackend:
         stable = self.tokenizer.apply_chat_template(
             messages, tokenize=True, add_generation_prompt=False, enable_thinking=False
         )
-        stable_length = len(stable) if prompt[: len(stable)] == stable else 0
+        stable_length = self.stable_cache_boundary(prompt, stable)
 
         def progress(processed, total):
             if time.monotonic() >= deadline:

@@ -9,15 +9,14 @@ dev-A gold/audio chưa đo. Số dev50 cũ: gold 12.00, audio 6.67 (proxy).
 Không có. P0-cache-parity-01 đã kết thúc (returncode2: parity không đạt).
 Supervisor PID37522 / worker37523 đã xong; kiểm state/ps trước job mới.
 ## Bước vừa xong
-63 tests/Ruff qua; diagnose_runs.py và tests đã implement (chưa commit).
-Cache parity 10 mẫu, budget120s: 25/26 output trùng, prediction/state cuối giống nhau.
-G0 chưa qua vì yêu cầu exact parity. Báo cáo local outputs/p0-cache-parity-01.parity.json.
-Journal đã ghi hai run; aggregate research/lifemate/p0-cache-parity-01.json.
+Đã khoanh đúng một khác biệt ở lời kết tự do; tool calls/state cuối không đổi.
+Giả thuyết: cache ở partial prefill chunk làm lưới chunk của lượt sau khác fresh.
+Đã đổi snapshot boundary thành bội số512 token, không sửa prompt/controller.
+64 tests/Ruff qua; cần đo lại thực tế, chưa coi giả thuyết là đã xác nhận.
 ## Bước tiếp theo
-Commit diagnostics + kết quả âm sau checks. So một output sai để tìm nguyên nhân.
-Không chạy P2; kiểm giả thuyết ranh giới chunk prefill khác giữa cached/uncached.
-Nếu sửa source, dùng prefix parity mới, không --resume run có source hash cũ.
-Sau parity qua mới đo control dev-A gold 30s và gold-replay A/B để hoàn thành G0.
+Commit fix, launch P0-cache-parity-02 (prefix outputs/p0-cache-parity-02), không resume -01.
+Trong lúc chạy, gold-replay dev-A và dev-B; dev-B audit cần reserve một use.
+Sau parity qua mới chạy control dev-A gold 30s; chưa bắt đầu P2.
 ## Giả thuyết đang mở và bằng chứng
 D1–D9 là static hypotheses, chưa xác nhận. Chưa có control chính thức dev-A.
 Cần xác minh native template local trước E1, không đoán XML/JSON tool protocol.

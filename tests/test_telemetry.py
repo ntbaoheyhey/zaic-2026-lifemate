@@ -7,6 +7,18 @@ from lifemate.backends import MLXBackend
 
 
 class TelemetryTests(unittest.TestCase):
+    def test_hybrid_cache_reuse_preserves_the_full_prefill_chunk_grid(self):
+        stable = list(range(1100))
+        prompt = [*stable, 9001, 9002]
+        self.assertEqual(MLXBackend.stable_cache_boundary(prompt, stable), 1024)
+        self.assertEqual(MLXBackend.stable_cache_boundary([1, 2, 3], [1, 2]), 0)
+        self.assertEqual(MLXBackend.stable_cache_boundary(prompt, [999, *stable]), 0)
+        # Every cached starting point aligns with a fresh 512-token chunk.
+        for length in (512, 513, 1023, 1024, 1100):
+            boundary = MLXBackend.stable_cache_boundary(prompt, stable[:length])
+            self.assertEqual(boundary % 512, 0)
+            self.assertLessEqual(boundary, length)
+
     def test_cache_disable_clears_every_completion_and_resets_stale_metrics(self):
         backend = MLXBackend.__new__(MLXBackend)
         backend.use_prefix_cache = False
