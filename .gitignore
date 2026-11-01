@@ -1,0 +1,64 @@
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python and editor files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+.idea/
+.vscode/
+
+# Competition data, environments, audio and predictions stay local
+/data/
+/datasets/
+/train+public_test/
+/train/
+/public_test/
+/private_test/
+**/*_environment/
+**/zaic_tools/
+**/state.json
+*.jsonl
+*.wav
+*.mp3
+*.flac
+*.m4a
+*.ogg
+*.mp4
+
+# Models and runtime artifacts
+/models/
+/checkpoints/
+/outputs/
+/results/
+/result/
+/runs/
+/logs/
+/wandb/
+/mlruns/
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.onnx
+*.tar
+*.tar.gz
+*.zip
+
+# Local research evidence and previous-track working notes
+/research/sources/
+/research/DATAMATE_DEEP_RESEARCH_2026-11-01.md
+/research/lifemate/dataset-profile.json
+/research/lifemate/train-replay-audit.json
