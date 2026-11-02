@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T19:49:29+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T19:56:54+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -11,12 +11,12 @@ C1=native E1,Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OF
 Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio/CUDA chưa đo.
 So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 timeout12,P9530.0255;v3 relative guard qua;CLI baseline giữ đến G1.
-Native rare22.8 so27.0 trên25 mẫu; G1 đã reserve pair2/6,chưa chạy; eligibility không phải G1 pass.
-## Job đang chạy
-T008 G1 baseline RUNNING:supervisor44118/worker44121,start2026-11-02T19:37:59+07:00;PID+command+start match.
+Native rare22.8 so27.0 trên25 mẫu;G1 pair reserve2/6,baseline80/80,candidate pending;eligibility không phải G1 pass.
+## Job model và xác nhận G1
+T008 G1 baseline process COMPLETE:supervisor44118/worker44121,start19:37:59,end19:52:55 VN,exit0;PIDs absent.
 Pair G1-baseline-C1-dev-B-gold-01 đã reserve baseline+C1,cùng80 dev-B gold=1 use;dev-B2/6,validation0/2.
 Worker outputs/logs/g1-control-dev-b-gold-01-worker.log;supervisor cùng prefix-supervisor.log;tail -n5 only.
-Output outputs/g1-control-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;current counts9/80,chưa chấm.
+Output outputs/g1-control-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;80/80 rows,chưa chấm;T008 sở hữu evaluate+candidate,queue status chờ T008 reconcile.
 Plan research/lifemate/g1-confirmation-plan-01.json;reservation g1-reservation-01.json;launch g1-control-launch-01.json.
 Inference source commitbf4b9bf,clean lúc launch;13 source/11 model hashes/data/80 IDs pinned;--resume.
 KHÓA src/lifemate qua CẢ HAI member vì reservation gồm live source;outputs/g1-source-01/lifemate snapshot;T006 stage ngoài.
@@ -25,8 +25,11 @@ Reservation+2 member events và control launch journaled;completed-run aggregate
 G1-preflight-gate-01.json:5 dev-A checks PASS;G1 PENDING;CLI baseline;không claim chất lượng từ partial/tests.
 225 unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-launch-01/;recheck1200s.
 Reservation commitbf4b9bf pushed;launch commit/push receipt state.t008_verification và T008 handoff.
-E3n29817/29818 absent;outputs/source/logs cũ giữ nguyên;không relaunch E3n/E2n;one model slot occupied.
+G1/E3n PIDs absent lúc T005 kiểm;không relaunch E3n/E2n;T008 sở hữu candidate tiếp theo,source vẫn khóa.
 ## Bước vừa xong
+T005 DONE:skip E9 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard,plateau đã freeze C1.
+Report e9-dev-a-skip-01.json;journal T005-E9-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
+225 unittest/no skips,Ruff lint+format PASS106 files;evidence .codex-orchestrator/verification/T005-e9-skip-01/.
 T003 E3n complete/discard:timeout-adjusted score29.9107142857,delta+0.8223684211,CI95[0,1.8421052632].
 Bootstrap1000 seed2026;3 higher,0 lower,149 equal;recheck16 events/16 samples;actual calls preserved152/152.
 Timeout5 soC1=9;P9528.0837 so30.0214;empty7/11,rare22.8 unchanged;v3 gain FAIL,empty/latency PASS.
@@ -83,7 +86,7 @@ Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligne
 Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
-P2 freeze sớm;T008 control đang chạy,candidate queued,reserved2/6;T008 resumed chấm+launch candidate khi slot trống,không charge thêm.
+P2 freeze sớm;T008 control process complete,candidate queued,reserved2/6;T008 chấm+launch candidate khi slot trống,không charge thêm.
 T006 CPU fix,T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không tạo duplicate tasks.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
@@ -103,7 +106,8 @@ Lưu handoff trước native compaction;save file không phải compaction;khôn
 Người dùng chạy notebookGPU bằng tài khoản Kaggle khi sẵn sàng;chỉ chuẩn bị bundle/docs,không cloud run trong scope này.
 Rebuild CUDA bundle theo best cuối;không dừng việc Mac và không gọi prep là đo CUDA.
 ## Đã bỏ qua vì vượt giới hạn
-Da bo qua vi vuot gioi han: thêm P2 E9/E10 inference sau3 discard liên tiếp;freeze C1 và chuyển existing G1/P3/P4.
+Da bo qua vi vuot gioi han: T005/E9 smoke+full inference sau3 discard liên tiếp(v3§7.2);P2 vẫn3/10,latency1/4;freeze C1.
+T007/E10 inference cũng không đủ điều kiện vì plateau;existing G1/P3/P4 tiếp tục,không duplicate task.
 Không chi tiền/thêm model-data/merge/force-push;không submit contest portal.
 ## Ngân sách held-out
 Dev-B2/6 gồm historical1+G1 pair1;validation0/2;P2 cũ3,v3 mới3/10;latency1/4;discards3,plateau frozen.
