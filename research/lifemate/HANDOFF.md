@@ -1,57 +1,54 @@
-# HANDOFF — 2026-11-03T03:02:44+07:00, commit 017bac4
+# HANDOFF — 2026-11-03T04:11:48+07:00, commit cf9fddf
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T4 đang chấm L3 đã hoàn tất và chạy L4 smoke riêng trên C1. Nguồn chỉ thị: research/lifemate/codex-mega-prompt-v4.md.
-L4 full152 đang chạy: PID 40719/40720, start 2026-11-03T03:02:44+07:00; dự kiến35–45 phút.
-Log outputs/logs/l4-v4-dev-a-gold-01-worker.log; output outputs/l4-v4-dev-a-gold-01.jsonl; source live giữ bất biến.
-E7 output và snapshot G2 giữ nguyên; score/decision nằm ở research/lifemate/e7-c1-audio-summary-v4-01.json.
-Làm trực tiếp trong một chat, không dùng điều phối phiên, helper hoặc subagent. Không có hạn ngày.
-Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Không merge hoặc force-push.
-Dữ liệu đọc qua LIFEMATE_DATA_ROOT; models/ theo configs/models.json.
+T5 đang chạy LoRA smoke BF16 50 bước; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
+Supervisor PID 47023, worker PID 47024; bắt đầu 2026-11-03T04:10:19+07:00. Đã kiểm PID, command và start time.
+Worker: scripts/train_lora.py --model models/hf-qwen3.5-4b --precision bf16 --stop-after 50.
+Log outputs/logs/lora-bf16-smoke-v4-01-worker.log; provenance outputs/lora-bf16-smoke-v4-01/run.json.
+Chưa có tốc độ bước thực nên chưa ước lượng thời gian xong. Không khởi thêm model job trên Mac.
+Giữ nguyên source, config, model và dữ liệu trong provenance; làm việc CPU độc lập khi smoke chạy.
+Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
+Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
-Best làm việc C1+L3: native, --block-repeated-calls, Qwen3.5-4B MLX4bit; chưa adapter.
-Dev-A gold29.515977, timeout6, P9529.9205s; audio/dev-B/CUDA của cấu hình này chưa đo.
-CLI đã đổi mặc định native theo v4; baseline vẫn chọn được bằng --controller baseline.
-C1 không L3 là control cố định: gold29.088346, audio14.098884, dev-B31.5; không gán số này cho C1+L3.
-V4 chọn theo điểm, empty giảm tối đa2, timeout M3 tăng tối đa3; CUDA thật vẫn cần kiểm T9.
-G1 v3 fail latency được giữ nguyên trong lịch sử; G1 v4 promote C1, không dùng thêm dev-B.
+C1+L3: native, --block-repeated-calls, models/qwen3.5-4b-4bit; chưa có adapter.
+Dev-A gold 29,515977, timeout 6, P95 29,9205 s. Audio, dev-B và CUDA của C1+L3 chưa đo.
+CLI mặc định native, flag tùy chọn tắt; baseline còn chọn được bằng --controller baseline.
+C1 control không L3: gold 29,088346; audio 14,098884; dev-B 31,5. Không gán số này cho C1+L3.
+G1 v3 trượt latency vẫn được giữ trong lịch sử; G1 v4 đã chốt C1 từ số cũ, không dùng thêm dev-B.
 ## Task đã xong (mỗi task một dòng, kèm kết quả chính)
-T0 xong: v4_assess, CLI native, 243 tests xanh; legacy/v3 giữ nguyên; research/lifemate/v4-regate.json.
-Regate E1 được giữ; E2n, E3n và L1 vẫn discard. Journal G1-v4-decision-01 đã append.
-ASR train T009 hoàn tất 1080 nguồn/3516 audio, được người dùng chấp nhận; không chạy lại.
-G2 baseline audio đã chấm: 7.719298/100,4 timeout,P9524.5846s; không rerun.
-T2/E7 xong: score tăng nhưng G2 FAIL vì8 timeout>control4+3; P9530.0188s.
-Audio/gold48.47%, cảnh báo ASR; E8 lost19/46 gold-present,331 gold-absent; không đánh đồng.
-E11 skip: mất4 slot số,0 tiền/ngày so15 tên/text; T3 top5 gold/audio trong summary/state.
-T1 xong: G3 PASS, research/lifemate/p4-g3.json; ready3389 train+162 loss-heldout, cap8072, không rerun.
-T5 runner scripts/train_lora.py đã có: BF16/4bit pin, tensor budget, LoRA124 modules, checkpoint resume.
-258 unittest và Ruff xanh, đã sửa kiểm tensor BF16; chưa load model hoặc chạy smoke50. Khi chạy phải giữ nguyên source/provenance.
-T3 hoàn tất top5 gold/audio; tiếp T8 theo E9 rồi E10 và các giả thuyết được dữ liệu ủng hộ.
-Checkpoint HF BF16 đã tải đúng pin;4,659,865,088 tensor elements, LoRA dự kiến16,232,448/124modules.
-Download là I/O, không load model; đối chiếu start01:17:37 VN và command thực vì Python đã exec từ đường dẫn .venv.
+T0 xong: v4_assess và CLI native; legacy/v3 giữ nguyên trong research/lifemate/v4-regate.json.
+T009 ASR train được người dùng chấp nhận: 1080 nguồn, 3516 audio; không chạy lại.
+T1/G3 PASS: research/lifemate/p4-g3.json; 3389 train, 162 loss-heldout, cap 8072, completion-only.
+T2/E7 xong: audio tăng 6,379585 điểm so baseline nhưng G2 FAIL do timeout 8 so với 4, vượt guard +3.
+E8 mất 19/46 slot gold-present; 331 gold-absent. E11 skip vì nhóm số/tiền/ngày không lớn nhất.
+T3 xong: top 5 lỗi gold/audio ở research/lifemate/e7-c1-audio-summary-v4-01.json; điểm mẫu dùng thang 0..1.
+T4/L3 KEEP: delta +0,427632, CI [0; 1,118421], timeout 9→6; research/lifemate/l3-v4-summary.json.
+T4/L4 DISCARD: delta +0,263158, CI [0; 0,789474], timeout 9→9, P95 30,0843 s so với 30,0214 s.
+L4 đủ 152 mẫu, exit 0 lúc 03:39:30 VN; research/lifemate/l4-v4-summary.json, đúng một dòng journal.
+Không thử kết hợp L3+L4 vì L4 không được giữ. Best vẫn là C1+L3.
+T5 runner có pin BF16, tensor audit, checkpoint resume; base 4.659.865.088, adapter dự kiến 16.232.448 tham số.
+T6-K đã chuẩn bị hai job riêng cho acc2/acc3, chỉ khác LR 1e-4 và 5e-5; chưa có số train CUDA.
+Kiểm gần nhất: 262 unittest, 3 Torch CPU loss/gradient checks, Ruff lint và format xanh.
 ## Task kế tiếp và hàng đợi job
-E7 đã chốt, không chạy lại. L3 full152 exit0; đang chấm từ outputs/l3-v4-dev-a-gold-01.*.
-Giữ snapshot bất biến; source live và launcher cũng giữ nguyên trong lúc job chạy để resume an toàn.
-T1 đã dùng lại bundle outputs/p4-g3-bundle-01; hashes khớp, không tạo lại ASR/export.
-Sau đó T4 L3/L4, T5 smoke, T6 train nếu phù hợp, T7 adapter eval, T8 controller, T10 validation.
-T8 không áp plateau v3; dừng nhánh sau5 discard liên tiếp. Mỗi run một yếu tố và cùng IDs với control.
-CPU đang viết scripts/train_lora_cuda.py cho T6-K; còn review/test trước commit, không chạy GPU trên Mac.
-L4 preregister X=8s từ ceil(P75=7.9061s) của466 model turns C1, gồm prefill+decode.
-L3 KEEP: gold+0.427632, CI[0;1.118421], timeout9→6; research/lifemate/l3-v4-summary.json.
-L4 smoke10 PASS; full152 chạy riêng trên C1, L3 tắt. Nếu L4 được giữ mới thử kết hợp theo v4.
+Chấm smoke BF16: loss, giây/bước, token/s, peak memory, dự kiến một epoch; chỉ fallback 4-bit khi có lỗi đo được.
+T6 chuyển train chính sang Kaggle nếu Mac quá chậm; sau đó T7 adapter gold/audio và guard G4.
+T8 lấp slot trống: E9 rồi E10/E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
+T9 cần bundle mới C1+L3 và số CUDA thật. Bundle acc1 hiện chỉ C1, chưa phải best mới.
+T11 còn thiếu bundle audio→prediction offline và chạy thử thật trên acc5; chưa coi là hoàn tất.
+ASR HF cần kiểm pin/backend của repo được allowlist; không dùng biến thể ngoài configs/models.json.
 ## Ngân sách (dev-B x/6, validation y/2)
-Dev-B2/6; validation0/2, khóa tới T10 có kết quả CUDA. Historical charges giữ nguyên.
-Mỗi model run đúng1 journal row và tối đa1 summary; provenance ở run.json; không tạo giấy tờ launch/plan riêng.
-Held-out phải reserve state và journal trước chạy, final summary được dẫn từ dòng đó; không sửa dòng lịch sử.
+Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical charges và provenance.
+Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.
 ## Job Kaggle (job, tài khoản, trạng thái)
-Chưa có CLI hoặc credential được phát hiện; chuẩn bị job cho acc1 đến acc6 rồi tiếp tục việc Mac.
-T9 acc1 đã chuẩn bị: kaggle/jobs/t9-latency-c1/README.md; dataset ở outputs/kaggle/t9-latency-c1/dataset.
-Chưa upload hoặc chạy GPU. Đã kiểm229 hashes và compile notebook; chỉ metadata/code được commit.
-T6-K train dùng checkpoint HF gốc; T11 cần audio→prediction offline, watchdog và chạy thử thực trên acc5.
+Chưa có CLI hoặc credential ở lần kiểm hiện tại; chưa upload/chạy GPU. Thư mục results chưa có file mới.
+Acc1: kaggle/jobs/t9-latency-c1/README.md đã chuẩn bị cho C1 cũ; cần rebuild C1+L3.
+Acc2: kaggle/jobs/t6k-lora-c1l3-main/README.md; dataset-02 có 3389+162 ví dụ train gốc, 8 hash đã kiểm.
+Acc3: kaggle/jobs/t6k-lora-c1l3-lr5e5/README.md; dataset-02 đã kiểm, chỉ đổi LR; GPU/dtype phải khớp acc2.
+Hai runner có completion-only loss, checkpoint optimizer/RNG và resume; unit test không chứng minh GPU chạy được.
+Acc4 chờ adapter; acc5 chờ bundle cuối; acc6 dự phòng. Credential luôn nằm ngoài repo.
 ## Đã bỏ qua vì bị cấm (mục 1.2)
-Không chạy điều phối phiên cũ, không helper/AI khác, không hai model job cùng lúc, không nộp portal.
-Lịch30 phút cũ vẫn PAUSED. User03/11 đã yêu cầu và bật heartbeat1 giờ trong chính chat này.
-Heartbeat lưu HANDOFF/state rồi tiếp tục v4; tôn trọng pause/stop mới nhất, không khởi trùng job.
-ID lịch: lifemate-l-u-handoff-v-ti-p-t-c-m-i-gi. Không thêm model/data ngoài allowlist hoặc chi tiền.
+Không merge/force-push, chi tiền, thêm model/data ngoài allowlist, nộp portal hoặc hai model job trên Mac.
+Heartbeat mỗi giờ được user 03/11 cho phép trong chat này; lịch 30 phút cũ vẫn PAUSED. Không thêm lịch khác.
+Tôn trọng pause/stop mới nhất; hiện user_paused=false. Không tự khôi phục sau một yêu cầu dừng mới.
 ## Việc người dùng làm sau
-Acc1 có thể chạy job T9 theo README tiếng Việt; kết quả đặt ở outputs/kaggle/t9-latency-c1/results/.
-Chỉ dữ liệu train đã lọc và dev-A được đưa lên Kaggle; không dev-B,validation,nhãn hoặc final_state.
+Acc2/acc3 có thể upload dataset-02 và notebook private theo README; kết quả về outputs/kaggle/<job-id>/results/.
+Chỉ train đã lọc và dev-A được đưa lên Kaggle; không dev-B/validation hoặc raw label/final_state.

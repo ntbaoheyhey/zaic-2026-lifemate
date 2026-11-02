@@ -1,0 +1,243 @@
+{
+  "id": "L4-v4-dev-A-gold-01",
+  "at": "2026-11-03T04:10:19+07:00",
+  "platform": "mac-mlx",
+  "decision": "discard-no-latency-gain",
+  "score": 29.351503759398497,
+  "paired": {
+    "samples": 152,
+    "delta_points": 0.2631578947368421,
+    "ci95": [
+      0.0,
+      0.7894736842105263
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 1,
+    "lower": 0,
+    "equal": 151,
+    "state_fixed": 0,
+    "state_regressed": 0
+  },
+  "timing": {
+    "timeouts": 9,
+    "p95_seconds": 30.0843,
+    "median_seconds": 12.85675,
+    "execution_errors": 0
+  },
+  "control_timing": {
+    "timeouts": 9,
+    "p95_seconds": 30.0214
+  },
+  "config": {
+    "controller": "native",
+    "flags": [
+      "--soft-stop-seconds",
+      "8"
+    ],
+    "model": "models/qwen3.5-4b-4bit",
+    "block_repeated_calls": false
+  },
+  "v4_gate": {
+    "gate": "latency",
+    "rule_version": "v4",
+    "passed": false,
+    "checks": {
+      "gain": false,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": true
+    },
+    "delta_points": 0.2631578947368421,
+    "ci95": [
+      0.0,
+      0.7894736842105263
+    ],
+    "candidate_score": 29.351503759398497,
+    "m3_timing_observation": {
+      "control": {
+        "timeouts": 9,
+        "p95_seconds": 30.0214
+      },
+      "candidate": {
+        "timeouts": 9,
+        "p95_seconds": 30.0843
+      }
+    },
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 63.63636363636363,
+          "state_matches": 10,
+          "full_score_samples": 7
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 63.63636363636363,
+          "state_matches": 10,
+          "full_score_samples": 7
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 29.262119262119263,
+          "state_matches": 52,
+          "full_score_samples": 22
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 29.262119262119263,
+          "state_matches": 52,
+          "full_score_samples": 22
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 12.38095238095238,
+          "state_matches": 6,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 12.38095238095238,
+          "state_matches": 6,
+          "full_score_samples": 0
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 22.8,
+          "state_matches": 14,
+          "full_score_samples": 3
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 22.8,
+          "state_matches": 14,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "cuda_verified": false,
+    "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9."
+  },
+  "v3_gate": {
+    "gate": "latency",
+    "passed": false,
+    "checks": {
+      "gain": false,
+      "empty_regression_at_most_two": true,
+      "timeouts_not_increased": true,
+      "relative_latency": true
+    },
+    "delta_points": 0.2631578947368421,
+    "ci95": [
+      0.0,
+      0.7894736842105263
+    ],
+    "candidate_score": 29.351503759398497,
+    "note": "Numeric evidence only; no state mutation or held-out use. G1-pre is eligibility for dev-B, not a G1 pass. Absolute CUDA latency remains mandatory at G5.",
+    "rule_version": "v3",
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 63.63636363636363,
+          "state_matches": 10,
+          "full_score_samples": 7
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 63.63636363636363,
+          "state_matches": 10,
+          "full_score_samples": 7
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 29.262119262119263,
+          "state_matches": 52,
+          "full_score_samples": 22
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 29.262119262119263,
+          "state_matches": 52,
+          "full_score_samples": 22
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 12.38095238095238,
+          "state_matches": 6,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 12.38095238095238,
+          "state_matches": 6,
+          "full_score_samples": 0
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 22.8,
+          "state_matches": 14,
+          "full_score_samples": 3
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 22.8,
+          "state_matches": 14,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "absolute_latency_observation": {
+      "control": false,
+      "candidate": false,
+      "cuda_g5_verified": false
+    }
+  },
+  "legacy_iteration_gate": {
+    "gate": "iteration",
+    "passed": false,
+    "checks": {
+      "gain": false,
+      "empty_regression_at_most_two": true,
+      "timeouts_not_increased": true,
+      "p95_at_most_25_seconds": false
+    },
+    "delta_points": 0.2631578947368421,
+    "ci95": [
+      0.0,
+      0.7894736842105263
+    ],
+    "candidate_score": 29.351503759398497,
+    "note": "Numeric evidence only; does not mutate state or spend held-out budget. G1-pre is eligibility to request a dev-B confirmation, not a G1 pass."
+  },
+  "activation": {
+    "samples": 4,
+    "events": 4
+  },
+  "integrity": {
+    "samples": 152,
+    "identical_ordered_ids": true,
+    "actual_calls_preserved": true,
+    "actual_calls": 356
+  },
+  "run_json": "outputs/l4-v4-dev-a-gold-01.run.json",
+  "metrics": "outputs/l4-v4-dev-a-gold-01.metrics.json",
+  "artifacts_sha256": {
+    "outputs/l4-v4-dev-a-gold-01.run.json": "d9ed943deed154ec988a836cbbde972f767d0b1668e182fbfd7a32028d54d72a",
+    "outputs/l4-v4-dev-a-gold-01.metrics.json": "600a6c494959c8813cd1ae756be420fb658f11e004de78eedf249f2a43bcc41b",
+    "outputs/l4-vs-c1-v4-01.json": "b1617b7fc8ee85403849f4778eb5ca71e636e6d06b172d64f2c36e9acde37df6"
+  },
+  "limitations": "Gold train proxy only. No timeout reduction or P95 gain; discard L4 and do not test L3+L4 because both factors were not retained. Best remains C1+L3; no held-out use."
+}
