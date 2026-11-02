@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T07:45:04+07:00, source commit 23a7884
+# HANDOFF — cập nhật 2026-11-02T07:46:54+07:00, native source 23a7884
 ## Giai đoạn và cổng hiện tại
 G0 đã qua. P1 xong; P2 iteration1 E1-native đã code/smoke, chưa đo đủ dev-A.
 Nhánh codex/lifemate-autopilot; draft PR #6, chưa merge.
@@ -7,9 +7,14 @@ baseline, không flag thử nghiệm, Qwen3.5-4B MLX 4-bit + Qwen3-ASR-0.6B 8-bi
 dev-A gold control: 16.2171/100 proxy; audio dev-A chưa đo.
 Metrics outputs/p0-control-dev-a-gold-01.metrics.json; control source/meta khớp parity-02.
 ## Job đang chạy
-Không còn job được ghi nhận; kiểm last_job/output trước khi chạy tiếp.
+E1-native-parity-01: supervisor PID82074, worker PID82075; active=True.
+Snapshot 2026-11-02T07:46:44+07:00: None/None, ETA khoảngNones.
+Log outputs/logs/e1-native-parity-01-worker.log; output outputs/e1-native-parity-01.parity.json; command/identity trong state.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
+P4 script prepare_training_partition.py + 6 tests: metadata-only dedup và grouped loss split.
+98 tests qua với LIFEMATE_DATA_ROOT (không skip); Ruff src/scripts/tests qua.
+P4 script chưa chạy dataset; chưa trajectory/ASR/token counts, G3 chưa qua.
 E1 native implemented: schema tools=, native history/tool feedback, typed XML parser.
 Template phép preamble nhưng không suffix; không thực thi call trong block tool_response giả.
 Read/no-op/error barriers; ID mới từ write phải qua lượt model sau; không bịa tool result.
@@ -31,6 +36,7 @@ Không suy rằng state_match cao = action đúng; has_write control score16.65.
 Ask meta recall0/21; cần đo native trước khi quy lỗi riêng stopping policy.
 E2 vẫn cần thí nghiệm theo yêu cầu; train stats không ủng hộ kết luận phải tiếp tục sau ask.
 ## Lỗi đã gặp và cách xử lý
+Ruff toàn repo phát hiện lỗi có sẵn ở 2 script research; scope src/scripts/tests sạch.
 92 tests/Ruff đã qua tại source commit 23a7884; kiểm lại trước commit tiếp.
 Shell nohup riêng đã không để lại worker control; chưa có metadata/output control.
 Supervisor parity kết thúc không ghi completion; PIDs đã mất, artifact parity hoàn chỉnh.
