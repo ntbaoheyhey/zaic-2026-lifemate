@@ -28,17 +28,19 @@ Sau đó T4 L3/L4, T5 smoke, T6 train nếu phù hợp, T7 adapter eval, T8 cont
 T8 không áp plateau v3; dừng nhánh sau5 discard liên tiếp. Mỗi run một yếu tố và cùng IDs với control.
 CPU làm T3, chuẩn bị T4 trong outputs/v4-t4-prepared, rồi jobs Kaggle; không sửa live source.
 L4 preregister X=8s từ ceil(P75=7.9061s) của466 model turns C1, gồm prefill+decode.
+T4 staged code có10 test mới và243 regression xanh; chưa tích hợp vào source đang chạy.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B2/6; validation0/2, khóa tới T10 có kết quả CUDA. Historical charges giữ nguyên.
 Mỗi model run đúng1 journal row và tối đa1 summary; provenance ở run.json; không tạo giấy tờ launch/plan riêng.
 Held-out phải reserve state và journal trước chạy, final summary được dẫn từ dòng đó; không sửa dòng lịch sử.
 ## Job Kaggle (job, tài khoản, trạng thái)
 Chưa có CLI hoặc credential được phát hiện; chuẩn bị job cho acc1 đến acc6 rồi tiếp tục việc Mac.
-Bundle C1 CUDA gold có sẵn outputs/cuda-latency-c1-06; T9 cần đóng gói job acc1, chưa đo GPU.
+T9 acc1 đã chuẩn bị: kaggle/jobs/t9-latency-c1/README.md; dataset ở outputs/kaggle/t9-latency-c1/dataset.
+Chưa upload hoặc chạy GPU. Đã kiểm229 hashes và compile notebook; chỉ metadata/code được commit.
 T6-K train dùng checkpoint HF gốc; T11 cần audio→prediction offline, watchdog và chạy thử thực trên acc5.
 ## Đã bỏ qua vì bị cấm (mục 1.2)
 Không chạy điều phối phiên cũ, không helper/AI khác, không hai model job cùng lúc, không nộp portal.
 Tác vụ định kỳ cũ đã PAUSED; không tạo lịch/heartbeat mới. Không thêm model/data hoặc chi tiền.
 ## Việc người dùng làm sau
-Tài khoản Kaggle chưa có credential: sẽ nhận job private với README tiếng Việt khi đóng gói xong.
+Acc1 có thể chạy job T9 theo README tiếng Việt; kết quả đặt ở outputs/kaggle/t9-latency-c1/results/.
 Chỉ dữ liệu train đã lọc và dev-A được đưa lên Kaggle; không dev-B,validation,nhãn hoặc final_state.
