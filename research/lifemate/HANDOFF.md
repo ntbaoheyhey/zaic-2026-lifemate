@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T21:38:08+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T21:53:26+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 FROZEN vì3 discard;best C1;T008 G1 đã chốt FAIL latency;tiếp P3/P4/G3 theo v3,không đợi approval.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -73,6 +73,11 @@ Loader completion-only;loss exclusive-end,token-weighted eval,không padding;MLX
 Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final training config.
 Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
 T009 ASR COMPLETE verified:1080/1080 sources,3516/3516 ordered nonempty transcripts;1026 train+54 train-heldout.
+T009 attempt2:previous worker dumped raw train mapping,vi phạm AGENTS;không thể thu hồi output cũ;không lặp lại.
+Aggregate-only recheck35/35 PASS;1080 sources/3516 audio,provenance+artifact hashes unchanged;no model/held-out run.
+Report p4-train-asr-output-safety-recheck-02.json;evidence .codex-orchestrator/verification/T009-recheck-02/.
+Original final report+launch/final journal giữ nguyên một lần;228 unittest/no skips,Ruff106 PASS;T010 scope unchanged.
+Metadata diagnostic quoting failed3 lần;đã dừng cách đó,chuyển bounded aggregate report;không ảnh hưởng artifacts.
 Exit0 at21:13:58 VN;supervisor62063/worker62064(start21:02:22)absent;không rerun/model job mới ở completion.
 29 integrity checks PASS:3516 audio/10 model/15 source hashes current=launch=checkpoint=report;mapping consistent.
 Aggregate research/lifemate/p4-train-asr-completion-01.json;journal final P4-train-ASR-01 appended once.
