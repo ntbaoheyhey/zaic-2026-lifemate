@@ -1,0 +1,16 @@
+{
+  "kind": "P4 preparation: synthetic unit tests only; not an ASR quality result or G3 pass",
+  "script": "scripts/asr_slot_audit.py",
+  "tests": 8,
+  "full_suite_tests": 138,
+  "lint_and_format": "passed",
+  "scope": "Original train/train-heldout for P4; dev-A only for later E8; no dev-B or validation selection",
+  "filter": "All non-fuzzy string/number scalar slots must be present in ASR user turns; gold-absent slots counted separately from ASR losses",
+  "limitations": [
+    "Conservative exclusions for inferred references, enums and relative dates",
+    "Basic Vietnamese integer/decimal normalization; no semantic resolution or new model",
+    "Train ASR and final leakage audit not yet run"
+  ],
+  "model_jobs_started": 0,
+  "at": "2026-11-02T12:10:06+07:00"
+}

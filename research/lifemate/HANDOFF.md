@@ -1,7 +1,7 @@
-# HANDOFF — cập nhật 2026-11-02T11:38:58+07:00, E3 smoke complete; full152 pending
+# HANDOFF — cập nhật 2026-11-02T12:10:06+07:00, E3 full152 running; P4 slot audit code ready
 ## Giai đoạn và cổng hiện tại
 User đã resume; tiếp tục P2 trực tiếp trong chat chính, không helper/subagent.
-G0 đã qua; P1 xong; P2 iteration3 E3 code/test complete; smoke pending; E2 discarded; E1 đã hoàn tất/chấm điểm, không chạy lại.
+G0 đã qua; P1 xong; P2 iteration3 E3 code/test/smoke complete; full152 running; E2 discarded; E1 đã hoàn tất/chấm điểm, không chạy lại.
 Nhánh codex/lifemate-autopilot; draft PR #6 vào codex/lifemate-baseline; chưa merge.
 Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
 ## Cấu hình tốt nhất hiện tại theo tiêu chí giữ/bỏ
@@ -10,11 +10,15 @@ Control dev-A gold16.2171052632/100;12 timeout;P95=30.0255s; audio dev-A chưa �
 Native có điểm cao hơn nhưng KHÔNG được promote vì không qua latency guard §6.2.
 Baseline CLI vẫn mặc định; chưa fine-tune, chưa G1/G2/G3.
 ## Job đang chạy
-Không còn job được ghi nhận; kiểm last_job/output trước khi chạy tiếp.
+E3-recheck-empty-done-dev-A-gold-01: supervisor PID90265, worker PID90267; active=True.
+Snapshot 2026-11-02T12:07:06+07:00: 123/152, ETA khoảng344s.
+Log outputs/logs/e3-recheck-empty-done-dev-a-gold-01-worker.log; output outputs/e3-recheck-empty-done-dev-a-gold-01.jsonl; command/identity trong state.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
+P4 scripts/asr_slot_audit.py đã code,8 synthetic tests; toàn suite138/Ruff qua.
+Slot audit tách gold-absent với ASR-lost; chưa chạy train ASR, không phải điểm model/G3.
 E3 smoke đủ10, timeout0, error0, rechecked0; không chấm score.
-E3 đã code cho baseline/native, flag OFF mặc định;130 tests/Ruff qua, chưa model smoke.
+E3 đã code cho baseline/native, flag OFF mặc định;130 tests/Ruff qua; model smoke đủ10, không crash.
 P4 raw loader audit thật đã qua: baseline3552 kept; native3391 kept/drop161 vượt8192.
 Report p4-completion-loader-audit-01.json; G3 vẫn chưa qua vì ASR chưa có.
 E2 full152 chấm xong:16.2171/100, delta0 CI[0,0], cả152 điểm bằng control.
@@ -53,7 +57,7 @@ Không helper/subagent. Poll <=60s, chấm ngay khi complete152, không chạy t
 E1/E2 đã complete và có metrics; không chạy lại.
 E3 --recheck-empty-done đã code/test: chỉ nhắc một lần khi step0 kết thúc với0 actual calls.
 Áp dụng baseline, ask-continues OFF; giữ timeout30/steps10/tokens256 và cùng152 IDs.
-Commit source; smoke E3-recheck-empty-done-smoke-01 rồi full E3-recheck-empty-done-dev-A-gold-01; paired/gates theo control.
+E3 full152 đã chạy; theo dõi PID identity, đủ152 thì evaluate + paired/gates theo control.
 Nếu baseline vẫn retained sau E3: DỪNG P2 theo §6.4, hỏi user; tiếp tục P4 độc lập được phép.
 P4 còn train ASR/slot filtering/final leak audit và completion-only loader.
 MLX stock PromptCompletionDataset bọc template lại; đã có scripts/completion_dataset.py, real-data audit đã qua; cần custom MLX loss trước training.
