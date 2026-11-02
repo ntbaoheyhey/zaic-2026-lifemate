@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T18:25:51+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T18:31:04+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -123,6 +123,10 @@ Ngày VN02/11 chưa trễ hạn;RESUME theo GOAL§0;không tạo automation/hear
 Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
 ## Hàng đợi job
 State:E3n running occupies model slot;P4 ASR planned;CPU-only work allowed with immutable source.
+T009 WAITING: E3n supervisor29817/worker29818 start18:25:39 VN verified;ASR chưa launch,0/3516 audio;recheck2400s.
+T009 evidence .codex-orchestrator/verification/T009-wait-01/acceptance.json;split hash unchanged;P4-train-ASR-01 --resume giữ queue.
+ASR preflight13:40 là lịch sử;script hash đã đổi sau đó,phải kiểm provenance hiện tại trước launch;chưa có ASR checkpoint/report/journal run.
+T009 chỉ state/handoff,không sửa source/model/held-out/queue.json;3 acceptance còn pending;receipt commit/push ở T009 handoff/state.
 L1/E2n đã chấm/discard,không chạy lại;consecutive discards2;P2 mới3/10 (E3n reserved);thêm1 discard thì freeze best.
 T003:E3n smoke10 PASS;full152 running;after full evaluate/bootstrap1000/v3 gate;third discard freezes P2.
 P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
