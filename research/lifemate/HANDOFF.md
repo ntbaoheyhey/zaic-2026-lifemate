@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T14:32:02+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T14:45:00+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: user đã gửi RESUME trong phiên hiện tại; bỏ PAUSED. Chỉ G0 đã qua; G1-pre eligibility qua theo v3, G1 cần dev-B.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -14,8 +14,10 @@ So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
-E2n smoke exit0,10/10,0 timeout/error; chuẩn bị full152 ngay.
-L1 đã chấm/discard; C1 giữ nguyên; không chạy lại L1.
+E2n-dev-A-gold-01: supervisor PID88515,worker PID88516; command+start time verified.
+Started 2026-11-02T14:37:05+07:00;log outputs/logs/e2n-dev-a-gold-01-worker.log;output outputs/e2n-dev-a-gold-01.jsonl.
+Command/identity/provenance trong state và e2n-experiment-plan.json.
+Giữ src/lifemate bất biến; chỉ CPU-only; không model thứ hai; không chạy lại L1.
 ## Bước vừa xong
 A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
 E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
@@ -51,6 +53,9 @@ CUDA prep WIP đã review:169 tests PASS/no skip, Ruff sạch; source L1 giữ n
 Bundle outputs/cuda-latency-c1-02 verified224 files/152 dev-A; label/final_state bị loại.
 HF base revisions/licence/date đã kiểm qua metadata, không chạy model remote.
 Report cuda-latency-preparation-01.json; docs/kaggle-latency.md; G5 chưa có evidence.
+P4 ASR export audit hoàn tất code/test:178 unittest PASS/no skip,Ruff PASS.
+Report p4-asr-export-audit-implementation-01.json; audit thực chưa chạy vì ASR còn queued.
+Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate counts/groups/tokens;G3 chưa qua.
 ## Bước tiếp theo
 P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff lint+format PASS.
 Report research/lifemate/p4-asr-augmentation-implementation-01.json; chưa chạy ASR/export thực.

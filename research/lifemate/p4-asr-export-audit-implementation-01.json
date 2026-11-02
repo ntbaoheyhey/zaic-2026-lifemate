@@ -1,0 +1,27 @@
+{
+  "kind": "CPU implementation verification; synthetic fixtures only",
+  "at": "2026-11-02T14:45:00+07:00",
+  "passed": true,
+  "tests": 178,
+  "skipped": 0,
+  "ruff_lint": "PASS",
+  "ruff_format": "PASS",
+  "asr_export_audit": "implemented-not-run",
+  "g3_passed": false,
+  "checks": [
+    "Reconstruct every ASR prompt/completion/token boundary from hash-bound gold replay and complete ASR checkpoint",
+    "Require supplied manifests/replay/checkpoint/source/tokenizer in export provenance",
+    "Reject injected label/final_state/future content and missing/extra/reordered examples",
+    "Recompute slot filters and count/group/token aggregates",
+    "Reuse original-train gold metadata dedup audit only; no new held-out access"
+  ],
+  "remaining": [
+    "Run train ASR after model slot is free",
+    "Export ASR variants and run causal audit on actual output",
+    "Render and combine gold/ASR under final G1 configuration"
+  ],
+  "source_sha256": {
+    "scripts/audit_asr_trajectories.py": "a636fb43f14bd1cc5fbacdffe30a3b559b7b9d3dd879b56f63639ad9a345eab4",
+    "tests/test_asr_training_audit.py": "73539a5703fb4addef4cb89fd70478c6c6998ea4a2cef1f8500aadceb7808a16"
+  }
+}
