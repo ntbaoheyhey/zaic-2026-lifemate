@@ -1,6 +1,6 @@
-# HANDOFF — cập nhật 2026-11-02T14:45:00+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T14:51:23+07:00, PAUSED theo user
 ## Giai đoạn và cổng hiện tại
-P2, RUNNING: user đã gửi RESUME trong phiên hiện tại; bỏ PAUSED. Chỉ G0 đã qua; G1-pre eligibility qua theo v3, G1 cần dev-B.
+P2, PAUSED: user nhắn tạm dừng trong phiên hiện tại; chỉ RESUME trực tiếp mới tiếp tục.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
 Không helper/subagent. User đã yêu cầu RESUME và bảo toàn WIP.
 Chỉ làm trong phiên này; không gọi AI/phiên khác/API AI ngoài. Kaggle chỉ chuẩn bị artifact.
@@ -14,10 +14,10 @@ So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
-E2n-dev-A-gold-01: supervisor PID88515,worker PID88516; command+start time verified.
-Started 2026-11-02T14:37:05+07:00;log outputs/logs/e2n-dev-a-gold-01-worker.log;output outputs/e2n-dev-a-gold-01.jsonl.
-Command/identity/provenance trong state và e2n-experiment-plan.json.
-Giữ src/lifemate bất biến; chỉ CPU-only; không model thứ hai; không chạy lại L1.
+Không còn job model: E2n supervisor88515/worker88516 đã dừng, identity/start time kiểm trước SIGTERM.
+E2n-dev-A-gold-01 interrupted-user-pause; output 50/152,trace 50 records;không chấm partial.
+Giữ outputs/e2n-dev-a-gold-01.* và log outputs/logs/e2n-dev-a-gold-01-worker.log; không ghi đè.
+Khi RESUME: kiểm job và provenance trước; tiếp E2n --resume nếu source/model/data còn y nguyên.
 ## Bước vừa xong
 A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
 E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
@@ -57,6 +57,10 @@ P4 ASR export audit hoàn tất code/test:178 unittest PASS/no skip,Ruff PASS.
 Report p4-asr-export-audit-implementation-01.json; audit thực chưa chạy vì ASR còn queued.
 Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate counts/groups/tokens;G3 chưa qua.
 ## Bước tiếp theo
+Chỉ làm sau RESUME mới. C799e83 đã commit/push ASR audit;181 unittest PASS/no skip,Ruff PASS.
+WIP chưa commit: scripts/prepare_lora_plan.py,tests/test_lora_plan.py,p5-lora-static-plan-01.json.
+Static LoRA:124 modules/16 layers,16,232,448 adapter params dự kiến;scale2=alpha32/rank16;chưa train.
+Stock MLX resume chỉ adapter, chưa optimizer/RNG/data position; cần xử lý trước training thật.
 P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff lint+format PASS.
 Report research/lifemate/p4-asr-augmentation-implementation-01.json; chưa chạy ASR/export thực.
 Thêm hash weights/config/tokenizer ASR cho provenance; source src/lifemate không đổi.
@@ -73,15 +77,15 @@ Bare nohup từng mất worker; dùng detach_job/launch_job + PID identity/start
 Cache aligned512 có parity:baseline26/26,native36/36. Không tái chạy E1/E2/E3 cũ.
 Ruff ở .venv/bin/ruff; Python ở .venv-full/bin/python; no-dev-leak cần LIFEMATE_DATA_ROOT.
 ## Lịch và hạn (mục 4)
-Hôm nay02/11 VN:A0/CUDA prep xong; L1 full xong; RESUME mới lúc14:25 VN.
-Tại checkpoint chưa trễ hạn; hiện RUNNING theo RESUME mới. Đã kiểm ngày VN02/11; không trễ hạn.
+Hôm nay02/11 VN:A0/CUDA prep/L1 xong;E2n bị ngắt theo user;chờ RESUME.
+Ngày VN02/11 chưa trễ hạn; hiện PAUSED theo yêu cầu mới của user, không tự resume.
 03/11 latency;03–05/11 P2<=10 vòng mới gồm<=4 L;plateau3 discard thì sang việc tiếp.
 04/11 đêm train ASR;05/11 G1;06/11 audio G2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
 Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
 ## Hàng đợi job
-State queue có id/command/reason/conditions; RUNNING; lấy job đủ điều kiện sau quyết định discard L1.
-L-analysis/smoke10 complete; L1 full152 đã chấm/discard; consecutive discards1. E2n/E3n/P4 ASR còn planned.
+State queue: E2n interrupted-user-pause; E3n/P4 ASR planned, không tự khởi chạy.
+L-analysis/L1 đã chấm/discard,không chạy lại;E2n partial chưa quyết định;consecutive discards1.
 Sau L-run đủ điều kiện:E2n ask-continues, E3n recheck-empty-done trên best native.
 P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
 ## Compaction
