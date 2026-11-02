@@ -7,6 +7,8 @@ import json
 import re
 import time
 
+from .argument_normalization import normalize_arguments as normalize_tool_arguments
+from .argument_normalization import scalar_coercion_schema
 from .baseline_agent import SYSTEM as CONTROL_SYSTEM
 from .baseline_agent import (
     SYSTEM_ASK_CONTINUES,
@@ -120,13 +122,21 @@ def _nonfinite(value):
     raise ValueError(f"Non-finite JSON number: {value}")
 
 
-def _parameter(text, schema):
+def _parameter(text, schema, *, normalize_arguments=False):
     value = text.strip()
     types = schema.get("type")
     types = types if isinstance(types, list) else [types]
     if "null" in types and value in {"null", "None"}:
         return None
     if "string" in types:
+        return value
+    if normalize_arguments and scalar_coercion_schema(schema):
+        # Keep decimal text exact until normalization; quoted scalar strings are OK.
+        if value.startswith('"'):
+            try:
+                return json.loads(value, parse_constant=_nonfinite)
+            except json.JSONDecodeError:
+                return value
         return value
     if "boolean" in types and value.lower() in {"true", "false"}:
         return value.lower() == "true"
@@ -140,7 +150,7 @@ def _parameter(text, schema):
         ) from None
 
 
-def parse_native_plan(text, catalog):
+def parse_native_plan(text, catalog, *, normalize_arguments=False):
     """Consume complete terminal call blocks; native template permits a preamble."""
     text = text.strip()
     first = text.find("<tool_call>")
@@ -201,7 +211,11 @@ def parse_native_plan(text, catalog):
             end = text.find("</parameter>", start)
             if end < 0:
                 raise ValueError("Unclosed native parameter")
-            arguments[key] = _parameter(text[start:end], properties.get(key, {}))
+            arguments[key] = _parameter(
+                text[start:end],
+                properties.get(key, {}),
+                normalize_arguments=normalize_arguments,
+            )
             position = end + len("</parameter>")
         position = expect("</function>", position)
         position = expect("</tool_call>", position)
@@ -229,6 +243,7 @@ def run_agent(
     ask_continues=False,
     recheck_empty_done=False,
     compact_tool_spec=False,
+    normalize_arguments=False,
 ):
     started = time.monotonic()
     if hasattr(backend, "tokenizer"):
@@ -312,7 +327,9 @@ def run_agent(
             "executed_call_count": len(env.get_tool_calls()),
         }
         try:
-            plan, preamble = parse_native_plan(reply, catalog)
+            plan, preamble = parse_native_plan(
+                reply, catalog, normalize_arguments=normalize_arguments
+            )
             if not plan and getattr(backend, "last_finish_reason", None) == "length":
                 raise ValueError("Truncated assistant text is not a completion signal")
         except (ValueError, TypeError) as error:
@@ -364,6 +381,10 @@ def run_agent(
             try:
                 if name not in allowed or name not in catalog:
                     raise ValueError("Tool is not available for this sample")
+                if normalize_arguments:
+                    args = normalize_tool_arguments(args, catalog[name]["parameters"])
+                    action = {"name": name, "arguments": args}
+                    proposals[-1]["function"] = action
                 extra = set(args) - set(
                     catalog[name]["parameters"].get("properties", {})
                 )

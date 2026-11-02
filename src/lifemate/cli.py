@@ -119,11 +119,22 @@ def main():
                 action="store_true",
                 help="Experimental native schema annotation removal; constraints unchanged",
             )
+            p.add_argument(
+                "--normalize-arguments",
+                action="store_true",
+                help="Experimental native schema-directed number/bool and enum normalization",
+            )
             p.add_argument("--context-limit", type=int, default=16384)
         else:
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
     args = parser.parse_args()
+    if (
+        args.command == "infer"
+        and args.normalize_arguments
+        and args.controller != "native"
+    ):
+        parser.error("--normalize-arguments supports native only")
     if (
         args.command == "infer"
         and args.compact_tool_spec
@@ -344,6 +355,7 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 ask_continues=getattr(args, "ask_continues", False),
                 recheck_empty_done=getattr(args, "recheck_empty_done", False),
                 compact_tool_spec=getattr(args, "compact_tool_spec", False),
+                normalize_arguments=getattr(args, "normalize_arguments", False),
             )
             store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
             print(
