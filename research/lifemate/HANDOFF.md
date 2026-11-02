@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T14:30:11+07:00, RUNNING theo lệnh RESUME mới
+# HANDOFF — cập nhật 2026-11-02T14:32:02+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: user đã gửi RESUME trong phiên hiện tại; bỏ PAUSED. Chỉ G0 đã qua; G1-pre eligibility qua theo v3, G1 cần dev-B.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -15,7 +15,7 @@ G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đ
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
 Không còn job model: L1 supervisor đã exit0 lúc14:07:11 VN; state không còn PID đang chạy.
-L1 full152/152 hoàn tất; 6 timeout, 0 execution error; chưa evaluate/diagnose/bootstrap/gate.
+L1 full152/152 hoàn tất; 6 timeout,0 error; đã evaluate/diagnose/bootstrap1000/gate: discard.
 Output outputs/l1-compact-spec-dev-a-gold-01.jsonl và run/traces giữ nguyên.
 Đã kiểm ps command/start time: không có job model; không chạy lại L1.
 ## Bước vừa xong
@@ -57,12 +57,12 @@ Report cuda-latency-preparation-01.json; docs/kaggle-latency.md; G5 chưa có ev
 P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff lint+format PASS.
 Report research/lifemate/p4-asr-augmentation-implementation-01.json; chưa chạy ASR/export thực.
 Thêm hash weights/config/tokenizer ASR cho provenance; source src/lifemate không đổi.
-Chấm L1 full152 + diagnose_runs + bootstrap1000 + check_gates latency so C1.
+L1 đã chấm,discard; summary l1-compact-spec-dev-a-summary.json; C1 giữ nguyên.
 Sau quyết định L1: E2n smoke10/full152, E3n trên best native; không chạy lại L1.
 Giữ nguyên user-edited codex-cli-resume-prompt.md; không helpers/subagents/AI ngoài phiên.
 ## Giả thuyết và giới hạn
 Đã đo: native tăng điểm có CI dương và ít timeout hơn baseline; chưa biết audio/CUDA.
-Native truncation4/466; L1 lợi chất lượng/latency chưa biết. L2 SYSTEM376<512 chunk;
+Native truncation4/466; L1:timeout9→6,P9529.709 nhưng quality/noninferiority fail,discard. L2 SYSTEM376<512 chunk;
 chưa có bằng chứng prefix cache chung đủ lợi; không tự kết luận parity.
 Unit tests/replay/parity/smoke không phải model quality. Mọi L/P2 changes one-factor.
 ## Lỗi đã gặp và xử lý
@@ -77,8 +77,8 @@ Tại checkpoint chưa trễ hạn; hiện RUNNING theo RESUME mới. Đã kiể
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
 Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
 ## Hàng đợi job
-State queue có id/command/reason/conditions; RUNNING; lấy job đủ điều kiện sau khi chấm L1.
-L-analysis/smoke10 complete; L1 full152 complete chưa chấm. E2n/E3n/P4 ASR còn planned.
+State queue có id/command/reason/conditions; RUNNING; lấy job đủ điều kiện sau quyết định discard L1.
+L-analysis/smoke10 complete; L1 full152 đã chấm/discard; consecutive discards1. E2n/E3n/P4 ASR còn planned.
 Sau L-run đủ điều kiện:E2n ask-continues, E3n recheck-empty-done trên best native.
 P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
 ## Compaction
@@ -92,7 +92,7 @@ Người dùng sẽ cần chạy notebook GPU bằng tài khoản Kaggle; không
 ## Đã bỏ qua vì vượt giới hạn
 Không có. Không chi tiền/thêm model-data/merge/force-push/vượt ngân sách.
 ## Ngân sách held-out
-Dev-B1/6 (G0 replay),validation0/2; P2 cũ3, v3 mới1/10; latency1/4 đã đặt chỗ.
+Dev-B1/6 (G0 replay),validation0/2; P2 cũ3, v3 mới1/10; latency1/4; consecutive discards1.
 V3§7.3 cho G1 baseline+candidate cặp=1 use; các pair khác tính từng run, journal đủ.
 P4 held-out chỉ metadata id/audio_text để dedup, không labels/results/evaluation.
 splits SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.
