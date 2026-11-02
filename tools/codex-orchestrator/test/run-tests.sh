@@ -3,6 +3,7 @@
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd); ORCH="$HERE/../orch-lifemate.py"
 W=$(mktemp -d); mkdir -p "$W/bin"; cp "$HERE/codex" "$W/bin/codex"; chmod +x "$W/bin/codex"  # project mount may be noexec
+export CODEX_BIN="$W/bin/codex"
 export PATH="$W/bin:$PATH" POLL=1 RATE_BASE=1 RATE_MAX=2 WAIT_MIN=1 NO_CAFFEINATE=1
 PASS=0; FAILN=0
 ok(){ if eval "$2"; then echo "  ok   $1"; PASS=$((PASS+1)); else echo "  FAIL $1"; FAILN=$((FAILN+1)); fi; }
@@ -91,5 +92,35 @@ echo "- [ ] late request" >> "$H/inbox.md"
 for i in $(seq 1 40); do [ "$(q "[t['status'] for t in q['tasks'] if t['title']=='late request'][0] if any(t['title']=='late request' for t in q['tasks']) else ''")" = done ] && break; sleep 0.25; done
 touch "$H/STOP"; wait $OP
 ok "inbox task after COMPLETED done and re-audited" "[ $(q "[t['status'] for t in q['tasks'] if t['title']=='late request'][0]") = done ] && [ $(q "s['audits']") = 2 ]"
+
+echo "S9 not_before keeps validation pending; unrelated work remains ready"
+newrepo s9
+python3 - "$ORCH" <<'PYTEST'
+import importlib.util
+import sys
+from datetime import datetime
+spec = importlib.util.spec_from_file_location("orch_under_test", sys.argv[1])
+m = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m)
+st = m.Store()
+future = "2099-11-13T00:00:00+07:00"
+st.add([{"title": "validation", "acceptance_criteria": ["one audio run"], "goal_link": "criterion 6", "priority": "P0", "not_before": future}], "seed", False, 1)
+assert m.ready(st) is None
+st.save()
+st = m.Store()
+assert st.tasks[0]["not_before"] == datetime.fromisoformat(future).timestamp()
+st.add([{"title": "CPU docs", "acceptance_criteria": ["documented"], "goal_link": "criterion 7", "priority": "P1"}], "seed", False, 1)
+assert m.ready(st)["title"] == "CPU docs"
+st.tasks[0]["not_before"] = m.now() - 1
+assert m.ready(st)["title"] == "validation"
+PYTEST
+ok "future date persisted, timezone respected, eligible CPU work continues" "[ $? = 0 ]"
+
+echo "S10 STOP_AT prevents any worker start after freeze"
+newrepo s10
+echo '{"tasks":[{"title":"future work","acceptance_criteria":["c"]}]}' > "$W/seed10.json"
+python3 "$ORCH" init --seed "$W/seed10.json" >/dev/null
+STOP_AT=2000-01-01T00:00:00+07:00 python3 "$ORCH" run --exit-when-done > "$W/s10.out" 2>&1; rc=$?
+ok "expired STOP_AT exits2 with zero codex runs" "[ $rc = 2 ] && [ $(q "s['runs']") = 0 ] && [ $(q "q['tasks'][0]['status']") = pending ]"
 
 echo; echo "RESULT: $PASS passed, $FAILN failed  (work dir $W)"; [ $FAILN = 0 ]

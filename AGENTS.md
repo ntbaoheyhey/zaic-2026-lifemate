@@ -3,10 +3,15 @@
 - Trước khi làm gì, đọc `research/lifemate/HANDOFF.md` và
   `outputs/autopilot-state.json`. Kiểm tra job nền còn chạy không trước khi
   khởi chạy job mới.
-- User instruction source: `research/lifemate/codex-mega-prompt-v3.md`.
-  v3 supersedes v2.1 where they differ; RESUME authorized 2026-11-02.
-- Work on `codex/lifemate-autopilot`; one draft PR into `codex/lifemate-baseline`.
-- Never merge into baseline/main, force-push, spend money, or add unlisted
+- Current authorization: `research/lifemate/codex-orchestrator-v2-prompt.md`.
+  Read `.codex-orchestrator-v2/GOAL.md` when present: GOAL v2 > CLI resume
+  prompt > v3 > v2.1. RESUME authorized 2026-11-02; v2 prep is not a launch.
+  Only the user starts the orchestrator; its sequential codex exec roles are
+  authorized. Workers never call Codex/helpers/subagents themselves.
+  T009 train ASR is accepted; historical transcript printing was log hygiene,
+  not a contest violation. Do not rerun ASR or block downstream work over it.
+- Work on `codex/lifemate-autopilot`; one current draft PR into `main` (see HANDOFF/state).
+- Never merge into main, force-push, spend money, or add unlisted
   models/datasets. Skip forbidden work, record reason, continue permitted work.
   Apply stricter contest rules if sources conflict; model comparison is E6.
 - Agent input excludes labels, final_state and hidden environment files.
@@ -54,6 +59,8 @@
 - Repeated same failure three times: record blocker, switch to independent work.
 - v3 P2: <=10 new iterations including <=4 latency runs; three discarded
   consecutively means freeze best and move on. No approval checkpoints.
+  v2 explicitly opens ONLY L3/L4, separately vs C1; preserve historical counts
+  and3 discards, reserve new rounds within10/4; do not reopen other P2 runs.
 - v3 section1.3: plateau/control wins/G4 fails3/Kaggle unavailable -> record
   decision and continue next permitted work; never wait for approval.
 - Disable the30min automation and periodic backups; ignore stale deliveries.
