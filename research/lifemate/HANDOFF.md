@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T19:56:54+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T20:23:46+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -16,14 +16,14 @@ Native rare22.8 so27.0 trên25 mẫu;G1 pair reserve2/6,baseline80/80,candidate 
 T008 G1 baseline process COMPLETE:supervisor44118/worker44121,start19:37:59,end19:52:55 VN,exit0;PIDs absent.
 Pair G1-baseline-C1-dev-B-gold-01 đã reserve baseline+C1,cùng80 dev-B gold=1 use;dev-B2/6,validation0/2.
 Worker outputs/logs/g1-control-dev-b-gold-01-worker.log;supervisor cùng prefix-supervisor.log;tail -n5 only.
-Output outputs/g1-control-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;80/80 rows,chưa chấm;T008 sở hữu evaluate+candidate,queue status chờ T008 reconcile.
+Control80/80 verified+evaluated:score24.518939,timeout2,P9527.8968s;28 integrity checks PASS;actual190 calls preserved.
 Plan research/lifemate/g1-confirmation-plan-01.json;reservation g1-reservation-01.json;launch g1-control-launch-01.json.
 Inference source commitbf4b9bf,clean lúc launch;13 source/11 model hashes/data/80 IDs pinned;--resume.
 KHÓA src/lifemate qua CẢ HAI member vì reservation gồm live source;outputs/g1-source-01/lifemate snapshot;T006 stage ngoài.
 Candidate G1-C1-dev-B-gold-01 reserved-not-started;T008 resumed sau control complete;không scheduler/không charge thêm.
-Reservation+2 member events và control launch journaled;completed-run aggregate từng member còn pending;không rerun completed config.
+Control completed-run aggregate journaled once;summary g1-control-dev-b-gold-summary-01.json;candidate aggregate pending;không rerun control.
 G1-preflight-gate-01.json:5 dev-A checks PASS;G1 PENDING;CLI baseline;không claim chất lượng từ partial/tests.
-225 unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-launch-01/;recheck1200s.
+225 unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-candidate-01/;candidate launch pending.
 Reservation commitbf4b9bf pushed;launch commit/push receipt state.t008_verification và T008 handoff.
 G1/E3n PIDs absent lúc T005 kiểm;không relaunch E3n/E2n;T008 sở hữu candidate tiếp theo,source vẫn khóa.
 ## Bước vừa xong
@@ -86,7 +86,7 @@ Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligne
 Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
-P2 freeze sớm;T008 control process complete,candidate queued,reserved2/6;T008 chấm+launch candidate khi slot trống,không charge thêm.
+P2 freeze sớm;T008 control complete+scored,candidate queued,reserved2/6;launch candidate on pinned source,không charge thêm.
 T006 CPU fix,T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không tạo duplicate tasks.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
