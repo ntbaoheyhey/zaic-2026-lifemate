@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T07:46:54+07:00, native source 23a7884
+# HANDOFF — cập nhật 2026-11-02T07:48:24+07:00, native source 23a7884
 ## Giai đoạn và cổng hiện tại
 G0 đã qua. P1 xong; P2 iteration1 E1-native đã code/smoke, chưa đo đủ dev-A.
 Nhánh codex/lifemate-autopilot; draft PR #6, chưa merge.
@@ -12,9 +12,13 @@ Snapshot 2026-11-02T07:46:44+07:00: None/None, ETA khoảngNones.
 Log outputs/logs/e1-native-parity-01-worker.log; output outputs/e1-native-parity-01.parity.json; command/identity trong state.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
+P4 build_trajectories.py: replay train qua ToolEnv, render baseline/native theo từng assistant turn.
+105 tests qua, Ruff src/scripts/tests qua; script gold trajectory chưa chạy dữ liệu thật.
+Render prefix/token mask phải khớp; MLX stock prompt/completion loader sẽ wrap lại nên cần loader riêng ở P5.
 P4 script prepare_training_partition.py + 6 tests: metadata-only dedup và grouped loss split.
 98 tests qua với LIFEMATE_DATA_ROOT (không skip); Ruff src/scripts/tests qua.
-P4 script chưa chạy dataset; chưa trajectory/ASR/token counts, G3 chưa qua.
+P4 metadata filter đã chạy: loại1 gần trùng; train1026, train-heldout54.
+Report research/lifemate/p4-training-partition-01.json; chưa trajectory/ASR/tokens, G3 chưa qua.
 E1 native implemented: schema tools=, native history/tool feedback, typed XML parser.
 Template phép preamble nhưng không suffix; không thực thi call trong block tool_response giả.
 Read/no-op/error barriers; ID mới từ write phải qua lượt model sau; không bịa tool result.
