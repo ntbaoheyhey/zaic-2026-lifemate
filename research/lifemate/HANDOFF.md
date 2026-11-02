@@ -39,18 +39,20 @@ Raw outputs/p4-gold-trajectories-01; manifest outputs/p4-training-partition-01/m
 Loader scripts/completion_dataset.py tránh chat template lần2; tokenizer audit baseline3552 kept.
 Native3391 kept/drop161>8192;8192 là cap audit, chưa config training cuối.
 MLX0.32.2 default_loss đếm padding; custom loss scripts/completion_loss.py đã test CPU.
-158 unittest PASS/no skip; Ruff lint+format PASS. Loss loại padding+gradient đúng.
+162 unittest PASS/no skip; Ruff lint+format PASS. Loss loại padding+gradient đúng.
 Report p4-exclusive-end-loss-01.json; G3 chưa qua, chưa training.
 G1 pair reservation đã integration-test supervisor: cặp chỉ1 use, chưa dùng dev-B.
+P4 transcribe_training.py --resume đã test4, preflight1080 nguồn/3516 audio hashes.
+Report p4-training-asr-preflight-01.json; queue P4-train-ASR-01, chưa chạy ASR.
 Report p4-loss-mask-audit.json; chưa patch dependency hoặc train.
 ## Bước tiếp theo
-Review WIP cũ+mới hoàn tất:158 unittest PASS/no skip; Ruff lint+format PASS.
+Review WIP cũ+mới hoàn tất:162 unittest PASS/no skip; Ruff lint+format PASS.
 L1 CLI→pipeline→native đã test; default baseline/flagOFF giữ nguyên; strict resume từ chối đổi flag.
 --resume hỗ trợ lần đầu khi chưa có bất kỳ artifact; orphan vẫn từ chối; public/private bị khóa.
 Token audit02 tái hiện số01, thêm revision/tokenizer hashes/source/data; không ghi đè01.
 Plan:research/lifemate/l1-experiment-plan.json; commands exact trong state queue.
 L1 code đã commit84070a9; smoke10 exit0, journal xong; chạy full152 --resume.
-WIP loss/G1 reservation đã review/test xong; commit cùng handoff/journal.
+Loss/G1 reservation đã commit9fcc6ed; ASR-resume preflight/test xong.
 Sau full:evaluate+diagnose/bootstrap1000+check_gates latency đối chiếu C1; journal/quyết định.
 Không sửa src/lifemate trong lúc job chạy; CPU scripts/tests độc lập được phép.
 ## Giả thuyết và giới hạn
