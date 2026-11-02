@@ -44,6 +44,49 @@ class CudaLatencyTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             best_options(state, {"config": cfg}, "outputs/stale.jsonl")
 
+    def test_latency_flags_roundtrip_and_reject_silent_configuration_drift(self):
+        cfg = {
+            "model": "models/test",
+            "controller": "native",
+            "timeout": 30,
+            "max_steps": 10,
+            "max_tokens": 256,
+            "context_limit": 16384,
+            "block_repeated_calls": True,
+            "soft_stop_seconds": 8.0,
+        }
+        state = {
+            "best": {
+                "model": "models/test",
+                "controller": "native",
+                "gold_output": "outputs/test.jsonl",
+                "flags": ["--block-repeated-calls", "--soft-stop-seconds", "8"],
+            }
+        }
+        options = best_options(state, {"config": cfg}, "outputs/test.jsonl")
+        self.assertTrue(options["block_repeated_calls"])
+        self.assertEqual(options["soft_stop_seconds"], 8)
+        for flags in (
+            [],
+            ["--block-repeated-calls"],
+            ["--soft-stop-seconds", "8"],
+            ["--block-repeated-calls", "--soft-stop-seconds", "7"],
+            ["--soft-stop-seconds"],
+            ["--soft-stop-seconds", "nan"],
+            ["--soft-stop-seconds", "-1"],
+            ["--unsupported"],
+        ):
+            with self.subTest(flags=flags), self.assertRaises(ValueError):
+                state["best"]["flags"] = flags
+                best_options(state, {"config": cfg}, "outputs/test.jsonl")
+        state["best"]["flags"] = ["block_repeated_calls"]
+        cfg["soft_stop_seconds"] = 0.0
+        self.assertTrue(
+            best_options(state, {"config": cfg}, "outputs/test.jsonl")[
+                "block_repeated_calls"
+            ]
+        )
+
     def test_input_whitelist_drops_labels_state_and_unlisted_context(self):
         row, _ = fixture()
         row["history"] = [

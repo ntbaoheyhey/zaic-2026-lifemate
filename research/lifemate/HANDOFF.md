@@ -1,9 +1,9 @@
-# HANDOFF — 2026-11-03T04:11:48+07:00, commit cf9fddf
+# HANDOFF — 2026-11-03T04:15:43+07:00, commit d5bd469
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T5 đang chạy LoRA smoke BF16 50 bước; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
-Supervisor PID 47023, worker PID 47024; bắt đầu 2026-11-03T04:10:19+07:00. Đã kiểm PID, command và start time.
-Worker: scripts/train_lora.py --model models/hf-qwen3.5-4b --precision bf16 --stop-after 50.
-Log outputs/logs/lora-bf16-smoke-v4-01-worker.log; provenance outputs/lora-bf16-smoke-v4-01/run.json.
+T5 đang chạy LoRA smoke 4-bit 50 bước sau khi BF16 lỗi tài nguyên Metal; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
+Supervisor PID 48045, worker PID 48046; bắt đầu 2026-11-03T04:15:42+07:00. Đã kiểm PID, command và start time.
+Worker: scripts/train_lora.py --model models/qwen3.5-4b-4bit --precision 4bit --stop-after 50.
+Log outputs/logs/lora-4bit-smoke-v4-01-worker.log; provenance outputs/lora-4bit-smoke-v4-01/run.json.
 Chưa có tốc độ bước thực nên chưa ước lượng thời gian xong. Không khởi thêm model job trên Mac.
 Giữ nguyên source, config, model và dữ liệu trong provenance; làm việc CPU độc lập khi smoke chạy.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
@@ -27,12 +27,13 @@ L4 đủ 152 mẫu, exit 0 lúc 03:39:30 VN; research/lifemate/l4-v4-summary.jso
 Không thử kết hợp L3+L4 vì L4 không được giữ. Best vẫn là C1+L3.
 T5 runner có pin BF16, tensor audit, checkpoint resume; base 4.659.865.088, adapter dự kiến 16.232.448 tham số.
 T6-K đã chuẩn bị hai job riêng cho acc2/acc3, chỉ khác LR 1e-4 và 5e-5; chưa có số train CUDA.
-Kiểm gần nhất: 262 unittest, 3 Torch CPU loss/gradient checks, Ruff lint và format xanh.
+BF16 lỗi Metal resource limit (499000), 0 optimizer step, không checkpoint; summary và một dòng journal đã lưu.
+Kiểm gần nhất: 263 unittest, 3 Torch CPU loss/gradient checks, Ruff lint và format xanh.
 ## Task kế tiếp và hàng đợi job
-Chấm smoke BF16: loss, giây/bước, token/s, peak memory, dự kiến một epoch; chỉ fallback 4-bit khi có lỗi đo được.
+Chấm smoke 4-bit: loss, giây/bước, token/s và peak memory. Adapter này không dùng trực tiếp cho bundle CUDA.
 T6 chuyển train chính sang Kaggle nếu Mac quá chậm; sau đó T7 adapter gold/audio và guard G4.
 T8 lấp slot trống: E9 rồi E10/E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
-T9 cần bundle mới C1+L3 và số CUDA thật. Bundle acc1 hiện chỉ C1, chưa phải best mới.
+T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và không đổi source; cần số CUDA thật.
 T11 còn thiếu bundle audio→prediction offline và chạy thử thật trên acc5; chưa coi là hoàn tất.
 ASR HF cần kiểm pin/backend của repo được allowlist; không dùng biến thể ngoài configs/models.json.
 ## Ngân sách (dev-B x/6, validation y/2)
@@ -40,7 +41,7 @@ Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical ch
 Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.
 ## Job Kaggle (job, tài khoản, trạng thái)
 Chưa có CLI hoặc credential ở lần kiểm hiện tại; chưa upload/chạy GPU. Thư mục results chưa có file mới.
-Acc1: kaggle/jobs/t9-latency-c1/README.md đã chuẩn bị cho C1 cũ; cần rebuild C1+L3.
+Acc1: kaggle/jobs/t9-latency-c1l3/README.md, dataset mới ở outputs/kaggle/t9-latency-c1l3/dataset.
 Acc2: kaggle/jobs/t6k-lora-c1l3-main/README.md; dataset-02 có 3389+162 ví dụ train gốc, 8 hash đã kiểm.
 Acc3: kaggle/jobs/t6k-lora-c1l3-lr5e5/README.md; dataset-02 đã kiểm, chỉ đổi LR; GPU/dtype phải khớp acc2.
 Hai runner có completion-only loss, checkpoint optimizer/RNG và resume; unit test không chứng minh GPU chạy được.
@@ -50,5 +51,5 @@ Không merge/force-push, chi tiền, thêm model/data ngoài allowlist, nộp po
 Heartbeat mỗi giờ được user 03/11 cho phép trong chat này; lịch 30 phút cũ vẫn PAUSED. Không thêm lịch khác.
 Tôn trọng pause/stop mới nhất; hiện user_paused=false. Không tự khôi phục sau một yêu cầu dừng mới.
 ## Việc người dùng làm sau
-Acc2/acc3 có thể upload dataset-02 và notebook private theo README; kết quả về outputs/kaggle/<job-id>/results/.
+Acc1/acc2/acc3 có thể upload bundle và notebook private theo README; kết quả về outputs/kaggle/<job-id>/results/.
 Chỉ train đã lọc và dev-A được đưa lên Kaggle; không dev-B/validation hoặc raw label/final_state.

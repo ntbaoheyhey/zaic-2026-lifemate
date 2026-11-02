@@ -194,7 +194,12 @@ class SubmissionWatchdogTests(unittest.TestCase):
         sample = CudaSubmissionSample.__new__(CudaSubmissionSample)
         sample.root, sample.catalog, sample.backend = Path("."), {}, object()
         sample.config, sample.tensor_count = (
-            {"controller": "native", "context_limit": 100},
+            {
+                "controller": "native",
+                "context_limit": 100,
+                "block_repeated_calls": True,
+                "soft_stop_seconds": 8.0,
+            },
             1,
         )
         from types import SimpleNamespace
@@ -204,7 +209,14 @@ class SubmissionWatchdogTests(unittest.TestCase):
         events = []
 
         def pipeline(row, split, root, catalog, env, backend, **kwargs):
-            self.assertEqual(kwargs, {"controller": "native"})
+            self.assertEqual(
+                kwargs,
+                {
+                    "controller": "native",
+                    "block_repeated_calls": True,
+                    "soft_stop_seconds": 8.0,
+                },
+            )
             env.call("synthetic.write", {"value": 2})
             return (
                 {
