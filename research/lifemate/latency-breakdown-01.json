@@ -1,0 +1,556 @@
+{
+  "outputs/p0-control-dev-a-gold-01.jsonl": {
+    "samples": 152,
+    "timeouts": 12,
+    "sample_distributions": {
+      "elapsed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 1747.4064999999991,
+        "p50": 9.171800000000001,
+        "p95": 30.0255,
+        "max": 30.0642
+      },
+      "asr_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "prefill_observed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 1187.9974483200367,
+        "p50": 7.30973241700076,
+        "p95": 12.968307798849628,
+        "max": 19.175036125001498
+      },
+      "decode_observed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 543.898784454992,
+        "p50": 1.7068188540001756,
+        "p95": 16.90823081965136,
+        "max": 19.80819466599951
+      },
+      "unattributed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 15.51026722497131,
+        "p50": 0.07211416549896121,
+        "p95": 0.2632635930016331,
+        "max": 0.344972120998321
+      },
+      "tool_seconds": {
+        "observed": 0,
+        "missing": 152,
+        "sum": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "overhead_seconds": {
+        "observed": 0,
+        "missing": 152,
+        "sum": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "model_turns_lower_bound": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 524,
+        "p50": 3.0,
+        "p95": 10.0,
+        "max": 10
+      },
+      "tool_count": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 5056,
+        "p50": 32.0,
+        "p95": 51.0,
+        "max": 63
+      },
+      "history_turns": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 764,
+        "p50": 4.0,
+        "p95": 20.0,
+        "max": 24
+      }
+    },
+    "turn_distributions": {
+      "prompt_tokens": {
+        "observed": 512,
+        "missing": 0,
+        "sum": 2228900,
+        "p50": 4277.5,
+        "p95": 6364.9,
+        "max": 9315
+      },
+      "generated_tokens": {
+        "observed": 512,
+        "missing": 0,
+        "sum": 23254,
+        "p50": 25.0,
+        "p95": 164.0,
+        "max": 256
+      },
+      "cached_prompt_tokens": {
+        "observed": 512,
+        "missing": 0,
+        "sum": 1482240,
+        "p50": 3584.0,
+        "p95": 5632.0,
+        "max": 8192
+      },
+      "prefill_seconds": {
+        "observed": 512,
+        "missing": 0,
+        "sum": 1178.4249943200357,
+        "p50": 0.8882967499998813,
+        "p95": 7.645651655099709,
+        "max": 10.216729416000817
+      },
+      "generate_seconds": {
+        "observed": 512,
+        "missing": 0,
+        "sum": 527.4370563289949,
+        "p50": 0.5594515620000493,
+        "p95": 3.8774753975499148,
+        "max": 6.107468832999984
+      }
+    },
+    "observed_prefill_fraction_of_elapsed": 0.6798632420790682,
+    "recorded_turns": 512,
+    "length_turns": 7,
+    "length_fraction_recorded_turns": 0.013671875,
+    "cache_hit_fraction_recorded_turns": 0.703125,
+    "ask_continued_samples": 0,
+    "empty_done_rechecked_samples": 0,
+    "timeout_breakdown": {
+      "recorded_turn_counts": {
+        "4": 3,
+        "3": 3,
+        "7": 3,
+        "8": 1,
+        "6": 2
+      },
+      "inferred_timeout_turn_counts": {
+        "5": 3,
+        "4": 3,
+        "8": 3,
+        "9": 1,
+        "7": 2
+      },
+      "calls_executed": {
+        "observed": 12,
+        "missing": 0,
+        "sum": 2,
+        "p50": 0.0,
+        "p95": 1.0,
+        "max": 1
+      },
+      "samples_with_exact_repeated_calls": 0,
+      "samples_with_length": 3,
+      "last_recorded_prompt_tokens": {
+        "observed": 12,
+        "missing": 0,
+        "sum": 72942,
+        "p50": 6026.0,
+        "p95": 7194.35,
+        "max": 7251
+      }
+    },
+    "elapsed_pearson": {
+      "tool_count": 0.48025050732675895,
+      "history_turns": 0.421487514502694,
+      "history_characters": 0.40391616880426046
+    },
+    "limitations": [
+      "Tool execution and overhead were not timed separately; unattributed includes both and missing generation time.",
+      "Timeout attempt prompt tokens/step were not recorded; inferred turns are estimates and last prompt is from the preceding completed turn.",
+      "MLX prefill/decode telemetry is stream-estimated; negative residuals are kept visible, not clamped.",
+      "Correlations are descriptive, not causal; no labels or hidden state are accessed for analysis."
+    ],
+    "source_sha256": "3e7436a07f4595cf02aa54f8afd5b3b2a8f8b9962333a6919122193dd98da328",
+    "run_provenance": "outputs/p0-control-dev-a-gold-01.run.json"
+  },
+  "outputs/e1-native-dev-a-gold-01.jsonl": {
+    "samples": 152,
+    "timeouts": 9,
+    "sample_distributions": {
+      "elapsed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 2278.873500000001,
+        "p50": 13.26285,
+        "p95": 30.01997,
+        "max": 30.7158
+      },
+      "asr_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "prefill_observed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 1497.3551628288624,
+        "p50": 9.837839541491121,
+        "p95": 14.792542397194119,
+        "max": 17.71871008499147
+      },
+      "decode_observed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 755.8259436700537,
+        "p50": 3.8979392084947904,
+        "p95": 12.97116544399614,
+        "max": 18.50596750099794
+      },
+      "unattributed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 25.69239350108394,
+        "p50": 0.10750889600095714,
+        "p95": 0.2866316730321356,
+        "max": 5.583245706986322
+      },
+      "tool_seconds": {
+        "observed": 0,
+        "missing": 152,
+        "sum": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "overhead_seconds": {
+        "observed": 0,
+        "missing": 152,
+        "sum": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "model_turns_lower_bound": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 475,
+        "p50": 3.0,
+        "p95": 6.0,
+        "max": 10
+      },
+      "tool_count": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 5056,
+        "p50": 32.0,
+        "p95": 51.0,
+        "max": 63
+      },
+      "history_turns": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 764,
+        "p50": 4.0,
+        "p95": 20.0,
+        "max": 24
+      }
+    },
+    "turn_distributions": {
+      "prompt_tokens": {
+        "observed": 466,
+        "missing": 0,
+        "sum": 2576366,
+        "p50": 5516.5,
+        "p95": 8255.5,
+        "max": 9541
+      },
+      "generated_tokens": {
+        "observed": 466,
+        "missing": 0,
+        "sum": 30367,
+        "p50": 50.0,
+        "p95": 165.25,
+        "max": 256
+      },
+      "cached_prompt_tokens": {
+        "observed": 466,
+        "missing": 0,
+        "sum": 1642496,
+        "p50": 4096.0,
+        "p95": 7680.0,
+        "max": 8704
+      },
+      "prefill_seconds": {
+        "observed": 466,
+        "missing": 0,
+        "sum": 1492.3854338298916,
+        "p50": 0.9778980629962462,
+        "p95": 10.658233010250115,
+        "max": 13.969091750004736
+      },
+      "generate_seconds": {
+        "observed": 466,
+        "missing": 0,
+        "sum": 746.1365753790597,
+        "p50": 1.2150512500011246,
+        "p95": 4.071901375498783,
+        "max": 7.256760292002583
+      }
+    },
+    "observed_prefill_fraction_of_elapsed": 0.6570593597357912,
+    "recorded_turns": 466,
+    "length_turns": 4,
+    "length_fraction_recorded_turns": 0.008583690987124463,
+    "cache_hit_fraction_recorded_turns": 0.6716738197424893,
+    "ask_continued_samples": 0,
+    "empty_done_rechecked_samples": 0,
+    "timeout_breakdown": {
+      "recorded_turn_counts": {
+        "8": 1,
+        "6": 2,
+        "5": 2,
+        "4": 2,
+        "9": 1,
+        "3": 1
+      },
+      "inferred_timeout_turn_counts": {
+        "9": 1,
+        "7": 2,
+        "6": 2,
+        "5": 2,
+        "10": 1,
+        "4": 1
+      },
+      "calls_executed": {
+        "observed": 9,
+        "missing": 0,
+        "sum": 44,
+        "p50": 5.0,
+        "p95": 8.2,
+        "max": 9
+      },
+      "samples_with_exact_repeated_calls": 1,
+      "samples_with_length": 4,
+      "last_recorded_prompt_tokens": {
+        "observed": 9,
+        "missing": 0,
+        "sum": 62655,
+        "p50": 7411.0,
+        "p95": 8612.4,
+        "max": 8762
+      }
+    },
+    "elapsed_pearson": {
+      "tool_count": 0.6211818394704669,
+      "history_turns": 0.12301296062924189,
+      "history_characters": 0.05596397696170644
+    },
+    "limitations": [
+      "Tool execution and overhead were not timed separately; unattributed includes both and missing generation time.",
+      "Timeout attempt prompt tokens/step were not recorded; inferred turns are estimates and last prompt is from the preceding completed turn.",
+      "MLX prefill/decode telemetry is stream-estimated; negative residuals are kept visible, not clamped.",
+      "Correlations are descriptive, not causal; no labels or hidden state are accessed for analysis."
+    ],
+    "source_sha256": "d528c6ae52696b84a44cd09cc4b6a655ba47eb21bb3a66d6af11fdbff70c8f8f",
+    "run_provenance": "outputs/e1-native-dev-a-gold-01.run.json"
+  },
+  "outputs/e2-ask-continues-dev-a-gold-01.jsonl": {
+    "samples": 152,
+    "timeouts": 15,
+    "sample_distributions": {
+      "elapsed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 1981.159,
+        "p50": 10.14195,
+        "p95": 30.03331,
+        "max": 30.385
+      },
+      "asr_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 0.0,
+        "p50": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "prefill_observed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 1297.2080730410235,
+        "p50": 7.879753124496347,
+        "p95": 13.527931436552898,
+        "max": 19.533409956005926
+      },
+      "decode_observed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 661.1431697520384,
+        "p50": 2.386057541498303,
+        "p95": 17.298393853655213,
+        "max": 20.16433545799373
+      },
+      "unattributed_seconds": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 22.807757206938163,
+        "p50": 0.10498268849562664,
+        "p95": 0.34923850993846606,
+        "max": 0.9149709180121413
+      },
+      "tool_seconds": {
+        "observed": 0,
+        "missing": 152,
+        "sum": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "overhead_seconds": {
+        "observed": 0,
+        "missing": 152,
+        "sum": null,
+        "p50": null,
+        "p95": null,
+        "max": null
+      },
+      "model_turns_lower_bound": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 634,
+        "p50": 3.0,
+        "p95": 10.0,
+        "max": 10
+      },
+      "tool_count": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 5056,
+        "p50": 32.0,
+        "p95": 51.0,
+        "max": 63
+      },
+      "history_turns": {
+        "observed": 152,
+        "missing": 0,
+        "sum": 764,
+        "p50": 4.0,
+        "p95": 20.0,
+        "max": 24
+      }
+    },
+    "turn_distributions": {
+      "prompt_tokens": {
+        "observed": 619,
+        "missing": 0,
+        "sum": 2691456,
+        "p50": 4329.0,
+        "p95": 6209.900000000001,
+        "max": 9315
+      },
+      "generated_tokens": {
+        "observed": 619,
+        "missing": 0,
+        "sum": 24877,
+        "p50": 24.0,
+        "p95": 118.0,
+        "max": 256
+      },
+      "cached_prompt_tokens": {
+        "observed": 619,
+        "missing": 0,
+        "sum": 1908224,
+        "p50": 3584.0,
+        "p95": 5632.0,
+        "max": 8192
+      },
+      "prefill_seconds": {
+        "observed": 619,
+        "missing": 0,
+        "sum": 1286.5363036670387,
+        "p50": 0.8463028749974911,
+        "p95": 7.563701200301148,
+        "max": 11.132510542003729
+      },
+      "generate_seconds": {
+        "observed": 619,
+        "missing": 0,
+        "sum": 637.1395353350308,
+        "p50": 0.5920037910036626,
+        "p95": 3.342293362499186,
+        "max": 7.0145637079986045
+      }
+    },
+    "observed_prefill_fraction_of_elapsed": 0.6547723191530934,
+    "recorded_turns": 619,
+    "length_turns": 7,
+    "length_fraction_recorded_turns": 0.011308562197092083,
+    "cache_hit_fraction_recorded_turns": 0.7544426494345718,
+    "ask_continued_samples": 24,
+    "empty_done_rechecked_samples": 0,
+    "timeout_breakdown": {
+      "recorded_turn_counts": {
+        "3": 5,
+        "2": 1,
+        "8": 3,
+        "6": 1,
+        "7": 2,
+        "5": 1,
+        "9": 1,
+        "4": 1
+      },
+      "inferred_timeout_turn_counts": {
+        "4": 5,
+        "3": 1,
+        "9": 3,
+        "7": 1,
+        "8": 2,
+        "6": 1,
+        "10": 1,
+        "5": 1
+      },
+      "calls_executed": {
+        "observed": 15,
+        "missing": 0,
+        "sum": 5,
+        "p50": 0.0,
+        "p95": 1.0,
+        "max": 1
+      },
+      "samples_with_exact_repeated_calls": 0,
+      "samples_with_length": 3,
+      "last_recorded_prompt_tokens": {
+        "observed": 15,
+        "missing": 0,
+        "sum": 86949,
+        "p50": 5707.0,
+        "p95": 6979.2,
+        "max": 7136
+      }
+    },
+    "elapsed_pearson": {
+      "tool_count": 0.5308502378071769,
+      "history_turns": 0.3693771139108392,
+      "history_characters": 0.33511543523641085
+    },
+    "limitations": [
+      "Tool execution and overhead were not timed separately; unattributed includes both and missing generation time.",
+      "Timeout attempt prompt tokens/step were not recorded; inferred turns are estimates and last prompt is from the preceding completed turn.",
+      "MLX prefill/decode telemetry is stream-estimated; negative residuals are kept visible, not clamped.",
+      "Correlations are descriptive, not causal; no labels or hidden state are accessed for analysis."
+    ],
+    "source_sha256": "32b3cc1aef60ed51d91887c3efe7864e930a1aecae080ac3184355e9c4557aba",
+    "run_provenance": "outputs/e2-ask-continues-dev-a-gold-01.run.json"
+  }
+}

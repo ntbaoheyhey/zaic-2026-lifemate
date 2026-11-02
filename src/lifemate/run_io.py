@@ -90,7 +90,13 @@ class RunStore:
 
     def prepare(self):
         paths = (self.output, self.trace, self.meta_path, self.asr_path)
-        if not self.resume:
+        if self.resume and self.expected["config"].get("split") != "train":
+            raise ValueError(
+                "--resume is for train development runs only; test runtime recovery is not established"
+            )
+        # A fresh development run may use the same resumable command from its
+        # first launch. Any existing artifact still requires matching run.json.
+        if not self.resume or not any(p.exists() for p in paths):
             if any(p.exists() for p in paths):
                 raise ValueError(
                     "Output exists; choose a new name or explicit --resume"
@@ -102,10 +108,6 @@ class RunStore:
             return
         # Interrupted test inference can have already executed actions without a
         # durable trace. Do not silently recreate a test environment to retry it.
-        if self.expected["config"].get("split") != "train":
-            raise ValueError(
-                "--resume is for train development runs only; test runtime recovery is not established"
-            )
         if not self.meta_path.exists():
             raise ValueError("Cannot resume without run.json")
         self.meta = json.loads(self.meta_path.read_text())

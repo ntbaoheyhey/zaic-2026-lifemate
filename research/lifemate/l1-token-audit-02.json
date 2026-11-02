@@ -1,0 +1,54 @@
+{
+  "kind": "CPU token audit; no model evaluation",
+  "samples": 152,
+  "fixed_system_tokens": 376,
+  "prompt_mean_before": 5231.013157894737,
+  "prompt_mean_after": 4274.664473684211,
+  "tokens_saved_mean": 956.3486842105264,
+  "reduction_fraction": 0.18282284049834363,
+  "provenance": {
+    "commit": "0533044e3b9ba5b47365aa0ddb38329519c3dcfb",
+    "source_sha256": {
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+      "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/cli.py": "0f04e627bf455fcec277cf65bc3b85edd87a30132537db77cd2b1796018d12bd",
+      "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/native_agent.py": "d3f80c0d5e6a5dd8d4256556a4547abe30ec22e8fd1a232fbd429a1723220374",
+      "src/lifemate/pipeline.py": "81675d43c9543e24fe57674c9a208e6c3f8d1f93ad3b93c259f4925c600060f7",
+      "src/lifemate/run_io.py": "d6abe8af1a6c6478b6c4382f2e3122853cda1f6246b750af60ba70a08e513d1a",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "/Users/bao/Documents/ChatGPT/zaic/scripts/audit_compact_spec.py": "fcf9a2a3b8279b6efd2e8935061c994bca96825066c8651b45785c2d4167f6de",
+      "scripts/build_trajectories.py": "a719da5845295537b7af592d67e223c8d47f8b913f0724b729fba049a0f4c235"
+    },
+    "data_sha256": {
+      "/Users/bao/Downloads/train+public_test/train/train.jsonl": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+      "/Users/bao/Downloads/train+public_test/train/train_tools_catalog.json": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0",
+      "outputs/dev-ab.json": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+      "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+    },
+    "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+    "model": {
+      "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "directory": "qwen3.5-4b-4bit",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_parameter_count": 4659865088,
+      "license": "Apache-2.0 (upstream Qwen model)"
+    },
+    "tokenizer_sha256": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "transformers_version": "5.22.1",
+    "tokenizers_version": "0.23.3",
+    "system_sha256": "8b95626a16d7b940a272b0785b64af09a4a3b2ed10437392872d7c351e97a8ef",
+    "rendering": "tokenize=False, add_generation_prompt=True, enable_thinking=False; encode add_special_tokens=False"
+  },
+  "note": "First-turn prompt only, no generated content. Schema annotations removed; SYSTEM and top-level tool descriptions unchanged. No quality/latency claim."
+}

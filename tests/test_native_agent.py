@@ -7,7 +7,13 @@ from unittest.mock import patch
 from test_baseline import CATALOG, FakeEnv, ScriptedBackend, item
 
 from lifemate.backends import TransformersBackend
-from lifemate.native_agent import SYSTEM, build_messages, parse_native_plan, run_agent
+from lifemate.native_agent import (
+    SYSTEM,
+    build_messages,
+    compact_schema,
+    parse_native_plan,
+    run_agent,
+)
 from lifemate.pipeline import run_sample
 
 
@@ -35,6 +41,71 @@ class NativeBackend(ScriptedBackend):
 
 
 class NativeTests(unittest.TestCase):
+    def test_compact_schema_retains_constraints_and_property_names(self):
+        schema = {
+            "type": "object",
+            "description": "verbose",
+            "required": ["description"],
+            "properties": {
+                "description": {
+                    "type": "string",
+                    "description": "annotation",
+                    "enum": ["red", "blue"],
+                    "x-ref": "demo.values",
+                    "x-match": "exact",
+                },
+                "items": {
+                    "type": "array",
+                    "items": {"type": "integer", "minimum": 0, "description": "count"},
+                },
+            },
+            "additionalProperties": False,
+            "default": {"description": "value"},
+        }
+        before = copy.deepcopy(schema)
+        result = compact_schema(schema)
+        self.assertEqual(schema, before)
+        self.assertNotIn("description", result)
+        self.assertIn("description", result["properties"])
+        self.assertEqual(result["required"], ["description"])
+        self.assertEqual(result["default"], {"description": "value"})
+        self.assertEqual(result["properties"]["description"]["enum"], ["red", "blue"])
+        self.assertEqual(result["properties"]["description"]["x-ref"], "demo.values")
+        self.assertEqual(result["properties"]["description"]["x-match"], "exact")
+        self.assertEqual(
+            result["properties"]["items"]["items"], {"type": "integer", "minimum": 0}
+        )
+
+    def test_compact_flag_changes_only_rendered_schema_annotations(self):
+        self.catalog["light.set"]["parameters"]["properties"]["id"]["description"] = (
+            "Device identifier"
+        )
+        original = copy.deepcopy(self.catalog)
+        a, b = NativeBackend(["Finished"]), NativeBackend(["Finished"])
+        run_agent(self.sample, self.catalog, FakeEnv(), a)
+        run_agent(self.sample, self.catalog, FakeEnv(), b, compact_tool_spec=True)
+        self.assertEqual(a.messages, b.messages)
+        self.assertEqual(self.catalog, original)
+        for old, new in zip(a.tools[0], b.tools[0], strict=True):
+            self.assertEqual(
+                new["function"]["parameters"],
+                compact_schema(old["function"]["parameters"]),
+            )
+            self.assertEqual(
+                new["function"].get("description"), old["function"].get("description")
+            )
+        with self.assertRaises(ValueError):
+            run_sample(
+                {},
+                "train",
+                ".",
+                self.catalog,
+                FakeEnv(),
+                b,
+                controller="baseline",
+                compact_tool_spec=True,
+            )
+
     def test_control_brevity_rule_survives_native_format_conversion(self):
         self.assertIn("không Markdown và không giải thích", SYSTEM)
         self.assertNotIn("MỘT JSON", SYSTEM)

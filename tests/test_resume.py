@@ -108,6 +108,37 @@ class ResumeTests(unittest.TestCase):
             with RunStore(out, metadata(), ["a", "b", "c"], resume=True) as store:
                 self.assertEqual(store.completed, ["a", "b", "c"])
 
+    def test_fresh_development_resume_and_orphans_without_metadata(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "fresh.jsonl"
+            with RunStore(out, metadata(), ["a"], resume=True) as store:
+                store.append(prediction("a"), trace("a"))
+            with RunStore(out, metadata(), ["a"], resume=True) as store:
+                self.assertEqual(store.completed, ["a"])
+        for suffix in (".jsonl", ".traces.jsonl", ".asr.json"):
+            with self.subTest(suffix=suffix), tempfile.TemporaryDirectory() as folder:
+                out = Path(folder) / "orphan.jsonl"
+                artifact = out.with_suffix(suffix)
+                artifact.write_bytes(b"preserve")
+                with (
+                    self.assertRaisesRegex(ValueError, "without run.json"),
+                    RunStore(out, metadata(), ["a"], resume=True),
+                ):
+                    pass
+                self.assertEqual(artifact.read_bytes(), b"preserve")
+
+    def test_fresh_public_resume_is_still_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            meta = metadata()
+            meta["config"]["split"] = "public_test"
+            out = Path(folder) / "public.jsonl"
+            with (
+                self.assertRaisesRegex(ValueError, "development"),
+                RunStore(out, meta, ["a"], resume=True),
+            ):
+                pass
+            self.assertFalse(out.exists())
+
     def test_mismatched_provenance_never_repairs_existing_output(self):
         for key in [
             "config",

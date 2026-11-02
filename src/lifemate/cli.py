@@ -114,11 +114,22 @@ def main():
             p.add_argument("--timeout", type=float, default=30)
             p.add_argument("--max-steps", type=int, default=10)
             p.add_argument("--max-tokens", type=int, default=256)
+            p.add_argument(
+                "--compact-tool-spec",
+                action="store_true",
+                help="Experimental native schema annotation removal; constraints unchanged",
+            )
             p.add_argument("--context-limit", type=int, default=16384)
         else:
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
     args = parser.parse_args()
+    if (
+        args.command == "infer"
+        and args.compact_tool_spec
+        and args.controller != "native"
+    ):
+        parser.error("--compact-tool-spec supports native only")
     if (
         args.command == "infer"
         and args.ask_continues
@@ -332,6 +343,7 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 controller=args.controller,
                 ask_continues=getattr(args, "ask_continues", False),
                 recheck_empty_done=getattr(args, "recheck_empty_done", False),
+                compact_tool_spec=getattr(args, "compact_tool_spec", False),
             )
             store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
             print(

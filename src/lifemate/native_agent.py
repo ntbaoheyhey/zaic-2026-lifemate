@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import re
 import time
@@ -21,6 +22,35 @@ SYSTEM = (
     + "Không tự thêm optional argument không cần thiết.\nTrước khi kết thúc,"
     + CONTROL_SYSTEM.split("Trước khi kết thúc,", 1)[1]
 )
+
+
+def compact_schema(schema):
+    """Remove schema annotations only; retain property names and all constraints."""
+    if not isinstance(schema, dict):
+        return copy.deepcopy(schema)
+    result = {
+        k: copy.deepcopy(v)
+        for k, v in schema.items()
+        if k not in {"description", "title", "examples", "$comment"}
+    }
+    for key in ("properties", "patternProperties", "$defs", "definitions"):
+        if key in result:
+            result[key] = {k: compact_schema(v) for k, v in result[key].items()}
+    for key in (
+        "items",
+        "additionalProperties",
+        "not",
+        "if",
+        "then",
+        "else",
+        "contains",
+    ):
+        if key in result:
+            result[key] = compact_schema(result[key])
+    for key in ("allOf", "anyOf", "oneOf", "prefixItems"):
+        if key in result:
+            result[key] = [compact_schema(v) for v in result[key]]
+    return result
 
 
 def build_messages(item):
@@ -198,6 +228,7 @@ def run_agent(
     *,
     ask_continues=False,
     recheck_empty_done=False,
+    compact_tool_spec=False,
 ):
     started = time.monotonic()
     if hasattr(backend, "tokenizer"):
@@ -230,6 +261,17 @@ def run_agent(
         for name in sorted(allowed)
         if name in catalog
     ]
+    if compact_tool_spec:
+        tools = [
+            {
+                "type": "function",
+                "function": {
+                    **tool["function"],
+                    "parameters": compact_schema(tool["function"]["parameters"]),
+                },
+            }
+            for tool in tools
+        ]
     messages = build_messages(item)
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
