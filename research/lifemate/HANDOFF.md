@@ -1,10 +1,10 @@
-# HANDOFF — 2026-11-03T04:21:00+07:00, commit ce4759e
+# HANDOFF — 2026-11-03T04:34:00+07:00, commit 9d70d2c
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T8 đang chạy E9 smoke 10 mẫu trên C1+L3; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
-Supervisor PID 49118, worker PID 49119; bắt đầu 2026-11-03T04:20:59+07:00. Đã kiểm PID, command và start time.
+T8 đang chạy E9 full 152 dev-A gold so với C1+L3; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
+Supervisor PID 55550, worker PID 55553; bắt đầu 2026-11-03T04:32:35+07:00. Đã kiểm PID, command và start time.
 Worker: lifemate.cli infer, native, --block-repeated-calls --ask-policy-fix; các flag khác tắt.
-Log outputs/logs/e9-v4-smoke-01-worker.log; output outputs/e9-v4-smoke-01.jsonl và .run.json.
-E9 smoke đủ 10 mẫu, không lỗi thực thi, actual call giữ nguyên; chuẩn bị full 152 so với C1+L3.
+Log outputs/logs/e9-v4-dev-a-gold-01-worker.log; output outputs/e9-v4-dev-a-gold-01.jsonl và .run.json.
+E9 smoke đủ 10 mẫu, không timeout/lỗi, actual call giữ nguyên; full dự kiến 35–45 phút.
 Giữ nguyên source, config, model và dữ liệu trong provenance; làm việc CPU độc lập khi smoke chạy.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
@@ -35,7 +35,7 @@ T5 bị chặn bởi tài nguyên Metal ở cả BF16/4-bit. T6 chuyển sang CU
 T8 lấp slot trống: E9 rồi E10/E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
 T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và không đổi source; cần số CUDA thật.
 T11 còn thiếu bundle audio→prediction offline và chạy thử thật trên acc5; chưa coi là hoàn tất.
-ASR gốc đã pin revision/license; helper tải đúng allowlist và có converter giữ byte tensor. 612 tên/shape khớp model meta; chưa tải weights/chạy CUDA.
+ASR gốc đã pin revision/license; helper tải đúng allowlist và có converter giữ byte tensor. 612 tên/shape khớp model meta; đang tải checkpoint ASR gốc đúng pin bằng I/O, chưa load model/chạy CUDA.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical charges và provenance.
 Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.
