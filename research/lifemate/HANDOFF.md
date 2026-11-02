@@ -1,61 +1,64 @@
-# HANDOFF — cập nhật 2026-11-02T07:56:01+07:00, native source 23a7884; run commit 6952eea
+# HANDOFF — PAUSED theo yêu cầu người dùng, 2026-11-02T08:39:01+07:00
 ## Giai đoạn và cổng hiện tại
-G0 đã qua; P1 xong; P2 iteration1 E1 native, full dev-A gold đang chạy.
-Nhánh codex/lifemate-autopilot; draft PR #6 vào codex/lifemate-baseline, chưa merge.
-Repo /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
-## Cấu hình tốt nhất hiện tại
-baseline, flags tắt, Qwen3.5-4B MLX4bit + Qwen3-ASR-0.6B8bit; chưa fine-tune.
-Control dev-A gold16.2171052632/100 proxy,12 timeout,P95=30.0255s; audio chưa đo.
-Control outputs/p0-control-dev-a-gold-01.metrics.json; noop7.2368421053/100.
-Native chưa có điểm full152; không dùng smoke/parity/replay làm bằng chứng tăng điểm.
+TẠM DỪNG. Không tự chạy tiếp tới khi user yêu cầu tiếp tục.
+G0 đã qua; P1 xong; P2 iteration1 E1 đã hoàn tất/chấm điểm; E2 CHƯA code/chạy.
+Nhánh codex/lifemate-autopilot; draft PR #6 vào codex/lifemate-baseline; chưa merge.
+Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
+## Cấu hình tốt nhất hiện tại theo tiêu chí giữ/bỏ
+Retained baseline, flags tắt, Qwen3.5-4B MLX4bit + Qwen3-ASR-0.6B8bit.
+Control dev-A gold16.2171052632/100;12 timeout;P95=30.0255s; audio dev-A chưa đo.
+Native có điểm cao hơn nhưng KHÔNG được promote vì không qua latency guard §6.2.
+Baseline CLI vẫn mặc định; chưa fine-tune, chưa G1/G2/G3.
 ## Job đang chạy
-E1-native-dev-A-gold-01: supervisor PID85768, worker PID85777; active=True.
-Snapshot 2026-11-02T07:56:01+07:00: 2/152, ETA khoảng2324s.
-Log outputs/logs/e1-native-dev-a-gold-01-worker.log; output outputs/e1-native-dev-a-gold-01.jsonl; command/identity trong state.
-Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
+Không có job model. E1 exit0 lúc08:33:22 ngày02/11/2026 UTC+7.
+Supervisor85768 và worker85777 không còn tồn tại; không cần kill hay resume inference.
+Không khởi chạy E2 hoặc model khác trong trạng thái paused.
 ## Bước vừa xong
-E1 native: tools=, history tool_calls/role tool, parser function=/parameter= theo template đã kiểm.
-Giữ quy tắc control, no-Markdown/no-explanation; baseline CLI default không đổi.
-Smoke-02 đủ10/10 không timeout/execution error. Smoke-01 superseded, không chấm score.
-Native parity-01 qua36/36 outputs, predictions identical,29 cache-hit events,0 invalid.
-Report research/lifemate/e1-native-parity-01.json; diagnostic120s không phải timing gate30s.
-P4 metadata dedup: loại1 gần trùng;1026 train+54 train-heldout (5% nhóm transcript).
-Gold trajectory:1080 mẫu,2472 actual calls;77 empty,108 ask_plus_action.
-Mỗi renderer có3370 train+182 train-heldout steps; parser roundtrip7104/7104 qua.
-Native train P95=8087;137 train+24 heldout steps >8192 cần lọc trước P5.
+E1 native full152 cùng IDs control:29.0883458647/100, tăng12.8712406015 điểm.
+Paired bootstrap1000 CI95[7.1925516917,18.8347431078];34 thắng,8 thua,110 hòa.
+9 timeout/152=5.92%,0 execution error,P95=30.0214s.
+Has_write16.6517 ->29.2621; empty full-score5 ->7; rare subset27 ->22.8.
+Iteration gate fail duy nhất P95<=25s; G1-pre fail latency (timeout<=2%,P95<=25s).
+Không dùng dev-B confirm vì chưa đủ cổng. Giữ native như candidate thử nghiệm có tín hiệu chất lượng.
+Aggregate research/lifemate/e1-native-dev-a-summary.json; journal đã append E1.
+Artifacts outputs/e1-native-dev-a-gold-01.[jsonl,traces.jsonl,run.json,metrics.json].
+Paired outputs/e1-native-vs-control-01.json; gates outputs/e1-native-iteration-gate-01.json và e1-native-g1-pre-01.json.
+Native smoke02 đủ10 không timeout/error; cache parity36/36 outputs,29 hits,0 invalid.
+Native inference source23a7884, full run commit6952eea; không sửa source sau run.
+P4 gold prep: loại1 near-duplicate;1026 train+54 train-heldout theo nhóm transcript.
+1080 samples replay/2472 calls;77 empty,108 ask_plus_action.
+Mỗi renderer baseline/native:3370 train+182 heldout assistant examples; roundtrip7104/7104 qua.
+Native trainP95=8087tokens;137 train+24 heldout examples>8192 phải lọc trước P5.
 P4 reports research/lifemate/p4-training-partition-01.json và p4-gold-trajectories-01.json.
-Raw data outputs/p4-gold-trajectories-01; chưa ASR augmentation, G3 chưa qua.
-105 tests qua không skip với LIFEMATE_DATA_ROOT; Ruff lint/format toàn repo sạch.
-Format2 script research cũ giữ AST ngoài thứ tự import, không chạy lại audit dataset cũ.
-## Bước tiếp theo
-Chờ E1-native-dev-A-gold-01 đủ152; job đã launch qua detach/supervisor, không chạy trùng.
-infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A
---controller native --backend mlx --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256.
-Sau run đủ152: evaluate -> outputs/e1-native-dev-a-gold-01.metrics.json.
-diagnose_runs --runs control.metrics.json candidate.metrics.json -> outputs/e1-native-vs-control-01.json.
-check_gates iteration, rồi G1-pre --noop-score 7.2368421052631575. Chưa tự coi G1 đã qua.
-Chỉ dùng dev-B nếu đủ cổng; reserve trước mọi run, paired control/candidate tính riêng.
-E2 ask-continues và E3 recheck-empty-done CHƯA code; áp dụng winner thực đo, có thể baseline.
-Nếu baseline vẫn tốt nhất sau E1-E3: dừng P2 hỏi theo §6.4; tiếp tục P4 độc lập.
-P4 tiếp: ASR train khi model slot trống, slot filtering, final leakage audit và loader completion-only.
-MLX stock PromptCompletionDataset bọc template lại; không đưa rendered strings thẳng vào loader này.
-## Giả thuyết đang mở và bằng chứng
-D2 format lệch đã xác minh, tác động score native chưa đo.
-Train151/151 ask cuối chuỗi; ask+action không chứng minh phải tiếp tục sau ask.
-Truncation control7/512=1.367%, chưa đủ điều kiện E4 trên control.
+Raw trajectories outputs/p4-gold-trajectories-01; ASR augmentation/final audit chưa làm; G3 chưa qua.
+105 tests qua không skip, Ruff lint/format toàn repo qua lần kiểm code cuối.
+## Bước tiếp theo — CHỈ SAU KHI USER RESUME
+Đọc AGENTS/HANDOFF/state, kiểm PID; không chạy lại E1 đã đủ152 và có metrics.
+E2 --ask-continues áp dụng retained baseline theo §6.1, không mặc định chọn native theo score riêng.
+Hypothesis: không dừng ngay sau ask có thể hoàn tất phần còn khả thi; chặn ask lặp cùng tool_name.
+Flag chưa có code/test; phải implement, full tests/Ruff, smoke10 rồi full152 cùng IDs/control/config.
+E3 --recheck-empty-done cũng chưa code; làm sau E2 theo winner được giữ.
+Nếu baseline vẫn tốt nhất sau E1-E3, dừng P2 hỏi theo §6.4, tiếp tục P4 độc lập.
+P4 còn train ASR/slot filtering/final leak audit và completion-only loader.
+MLX stock PromptCompletionDataset bọc template lại; không dùng rendered strings trực tiếp với loader này.
+Khi resume, có thể bật lại automation hiện hữu30phút; không tạo lịch trùng.
+## Giả thuyết và giới hạn
+Native cải thiện proxy có bằng chứng thống kê, nhưng chưa đạt latency; chưa điểm leaderboard/CUDA/A30.
+Train151/151 ask cuối chuỗi; E2 là thí nghiệm, không khẳng định nguyên nhân lỗi.
+Control truncation7/512=1.367%, chưa đủ điều kiện E4.
 ## Lỗi đã gặp và cách xử lý
-Bare nohup không giữ job ổn định; dùng detach_job có session riêng và PID handshake.
-Parity baseline attempt01 lệch1/26; sửa chunk512 boundary, attempt02 trùng26/26.
-Native source/model/config đổi phải output mới; resume chỉ khi toàn bộ provenance giống.
-## Compaction và checkpoint
-CLI0.166.0; context window từng quan sát258400; setting180880 scope total, runtime áp dụng chưa xác minh.
+Dùng detach_job/launch_job, một model job; bare nohup từng không giữ worker.
+Cache baseline attempt01 lệch1/26; chunk512 fix cho parity02 trùng26/26.
+Source/config/data đổi phải output mới; không overwrite/resume khác provenance.
+## Compaction và lịch
+CLI0.166.0; observed context258400; setting180880 scope total, runtime adoption chưa xác minh.
 Receipt ~/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json.
-Chỉ native/documented compaction; không app-server mới hoặc sửa transcript; lưu file không phải compact.
-Scheduled mỗi30phút ACTIVE: lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t; không helpers/subagents.
-Prompt research/lifemate/periodic-handoff-prompt.md; giữ pause/quyết định bắt buộc nếu có.
+Không tạo app-server hoặc sửa history; lưu file không phải native compaction.
+Automation lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t đã kiểm statusPAUSED, interval30phút.
+Không helper/subagent; không merge/force-push/chi tiền.
 ## Cần người quyết
-Chưa có. Không merge/force-push/chi tiền/thêm model ngoài danh sách.
-## Số lần đã dùng dev-B / validation
-Dev-B1/6 (G0 gold replay), validation0/2; chỉ gate_passed=[G0].
-P4 đã đọc id/audio_text held-out để dedup metadata; không labels/results/model eval.
-outputs/splits.json bất biến SHA256 5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4.
+User đã yêu cầu tạm dừng; chỉ tiếp tục khi user cho resume. Không có câu hỏi kỹ thuật mới.
+## Ngân sách held-out
+Dev-B1/6 (G0 replay), validation0/2; gate_passed=[G0]. Không tăng bộ đếm ở checkpoint.
+P4 held-out chỉ id/audio_text metadata dedup, không labels/results/model eval.
+splits.json SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.
