@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T17:04:51+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T17:18:04+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -15,11 +15,16 @@ So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
-Không còn job model: supervisor95959/worker95960 đã dừng và xác minh PID biến mất.
-E2n giữ 87/152 output và 87 trace; malformed=0+0.
-State giữ pause/identity/hashes; đã xác minh PID95959/95960 không tồn tại; không có model job.
-E2n chỉ resume ở T002 sau kiểm provenance/cặp output-trace; T001 không khởi model.
-Log outputs/logs/e2n-dev-a-gold-01-worker.log; không chấm E2n partial thành kết quả full.
+T002 WAITING: E2n-dev-A-gold-01 đã resume từ87/152, cùng provenance và reservation.
+Supervisor 9057; worker 9058; started 2026-11-02T17:16:42+07:00.
+PID+command+start time đã khớp state lúc 2026-11-02T17:18:04+07:00; job dùng src/lifemate bất biến.
+Worker log outputs/logs/e2n-dev-a-gold-01-worker.log; supervisor log cùng prefix-supervisor.log.
+Command nguyên trạng tại state.running_jobs[0].cmd / e2n-experiment-plan.json commands.full; --resume --ask-continues.
+Output outputs/e2n-dev-a-gold-01.jsonl + .traces.jsonl + .run.json; không sửa/ghi đè source hoặc output.
+26 preflight checks qua; source/model/data/config/selection giống87 partial; bytes87 giữ nguyên; repairs0.
+Report research/lifemate/e2n-resume-t002-01.json; evidence .codex-orchestrator/verification/T002-resume-01/.
+Recheck khoảng1200s; chưa chấm partial, chưa quyết định E2n; best C1/discards1/ngân sách giữ nguyên.
+Sau đủ152: evaluate, diagnose C1/bootstrap1000, v3 iteration gate, đếm ask_continued; quyết định+commit+push.
 ## Bước vừa xong
 A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
 E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
@@ -63,7 +68,7 @@ Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cur
 ## Bước tiếp theo
 T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
 Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
-Queue orchestrator: T001 hoàn tất cleanup → T002 E2n → T003 E3n; T004/006 policy CPU, T008 G1.
+Queue orchestrator: T001 DONE; T002 E2n WAITING detached → T003 E3n; T004/006 policy CPU, T008 G1.
 T005/T007 chạy E9/E10 sau implementation và khi ngân sách/plateau cho phép; queue.json chỉ đọc.
 Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
 scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
@@ -91,15 +96,15 @@ Bare nohup từng mất worker; dùng detach_job/launch_job + PID identity/start
 Cache aligned512 có parity:baseline26/26,native36/36. Không tái chạy E1/E2/E3 cũ.
 Ruff ở .venv/bin/ruff; Python ở .venv-full/bin/python; no-dev-leak cần LIFEMATE_DATA_ROOT.
 ## Lịch và hạn (mục 4)
-Hôm nay02/11 VN:A0/CUDA prep/L1 xong;E2n đã dừng theo user,giữ output partial.
+Hôm nay02/11 VN:A0/CUDA prep/L1 xong;T002 resume E2n từ87 cùng provenance theo GOAL§0.
 Ngày VN02/11 chưa trễ hạn;RESUME theo GOAL§0;không tạo automation/heartbeat.
 03/11 latency;03–05/11 P2<=10 vòng mới gồm<=4 L;plateau3 discard thì sang việc tiếp.
 04/11 đêm train ASR;05/11 G1;06/11 audio G2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
 Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
 ## Hàng đợi job
-State queue: E2n paused-partial87/152 (T002 sẽ resume);E3n/P4 ASR planned,đủ điều kiện+model slot trống mới khởi.
-L-analysis/L1 đã chấm/discard,không chạy lại;E2n partial chưa quyết định;consecutive discards1.
+State queue: E2n running-resumed (T002 WAITING);E3n/P4 ASR planned,chỉ khởi khi slot trống+đủ điều kiện.
+L-analysis/L1 đã chấm/discard,không chạy lại;E2n chưa quyết định;consecutive discards1;P2 mới2/10.
 Sau L-run đủ điều kiện:E2n ask-continues, E3n recheck-empty-done trên best native.
 P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
 ## Compaction
