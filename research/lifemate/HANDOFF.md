@@ -1,6 +1,6 @@
-# HANDOFF — cập nhật 2026-11-02T21:04:34+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T21:18:37+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
-P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
+P2 FROZEN vì3 discard;best C1;T008 G1 đã chốt FAIL latency;tiếp P3/P4/G3 theo v3,không đợi approval.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
 Nguồn research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau; không điểm dừng hỏi người.
 Orchestrator gọi tuần tự codex exec hợp lệ; worker không tự gọi Codex/subagent/helper/AI khác.
@@ -11,23 +11,25 @@ C1=native E1,Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OF
 Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio/CUDA chưa đo.
 So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 timeout12,P9530.0255;v3 relative guard qua;CLI baseline giữ đến G1.
-Native rare22.8 so27.0 trên25 mẫu;G1 pair2/6,baseline scored80/80,candidate completed/unscored;eligibility không phải G1 pass.
+Native rare22.8 so27.0/25 mẫu;G1 FAIL dev-B latency;C1 fallback có risk,CLI baseline;dev-B2/6,validation0/2.
 ## Job model và xác nhận G1
-T008 C1 EXIT0 at20:44:55 VN;supervisor52551/worker52552(start20:24:52)absent;T006 checked identity/process table.
-Worker outputs/logs/g1-c1-dev-b-gold-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only.
-Candidate outputs/g1-c1-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;counts80/80 predictions,80/80 traces;not evaluated by T006.
-Control44118/44121 absent,exit0,end19:52:55 VN;80/80 complete;28 integrity checks PASS;actual190 calls preserved.
-Control score24.518939/100,timeouts2,nearest-rank P9527.8943s;summary g1-control-dev-b-gold-summary-02.json.
-Original summary01 preserved;P95 interpolation27.89681 corrected to gate-standard nearest rank;no rerun/use.
-Control aggregate journaled once;summary02 correction separate;candidate launch journaled,completed aggregate pending.
-Pair G1-baseline-C1-dev-B-gold-01 baseline+C1,same80 dev-B gold=1 use;historical1+pair1=dev-B2/6,validation0/2.
-Plan g1-confirmation-plan-01.json;reservation g1-reservation-01.json;candidate launch g1-c1-launch-01.json.
-Candidate source commite03ce05,clean at launch;13 source hashes match baseline;11 model hashes/data/IDs pinned;--resume.
-Source lock released after both members exited;T006 verified13 live hashes against outputs/g1-source-01/lifemate before fix.
-G1-preflight5 dev-A checks PASS;G1 PENDING,CLI baseline retained;candidate comparison/default switch remains.
-225 full unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-candidate-01/;recheck1800s.
-Control completion commite03ce05 pushed;candidate launch commit/push receipt state.t008_verification/T008 handoff.
-Next T008 verify/score existing candidate against pinned source snapshot (live source has T006 fix),bootstrap1000 seed2026,v3+legacy G1;never rerun.
+T008 G1 DECIDED FAIL;report g1-decision-01.json;v3+legacy gate g1-v3-gate-01.json/g1-legacy-gate-01.json.
+Baseline24.518939 vs C1 31.500000:delta+6.981061,CI95[-1.352746,15.299053],13 higher/6 lower/61 equal.
+Bootstrap1000 seed2026,timeout-adjusted gold train proxy;80 paired IDs;không official/audio/CUDA quality claim.
+5 dev-A checks PASS;dev-B gain>=5 PASS;timeouts4>2 FAIL;P9529.3970>27.8943+1=28.8943 FAIL.
+G1 không qua;CLI baseline giữ theo T008 conditional switch;C1 vẫn frozen fallback,flags OFF,risk ghi state/report.
+Không rerun cùng config/dev-B;không mở lại P2;tiếp existing T009/T010 G3,T011 G2;G1 đã chốt đủ điều kiện quyết định cho P5.
+Candidate52551/52552(start20:24:52)absent,exit0 at20:44:55 VN;control44118/44121 absent,exit0 at19:52:55.
+Artifacts outputs/g1-{control,c1}-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;80/80 mỗi member,actual calls190/202.
+Logs outputs/logs/g1-c1-dev-b-gold-01-worker.log/supervisor.log;tail -n5 only;không job G1 còn chạy.
+Candidate35 integrity checks PASS;13 source+11 model hashes/data/80 IDs pinned;evaluate từ outputs/g1-source-01 snapshot.
+Live T006 source khác sau inference,giữ bất biến trong lượt T008;ASR source lock còn theo T009,không sửa src.
+Summaries g1-control-dev-b-gold-summary-02.json và g1-c1-dev-b-gold-summary-01.json;old outputs giữ nguyên.
+Pair G1-baseline-C1-dev-B-gold-01=1 use;historical1+pair1=dev-B2/6,validation0/2;reservation+both aggregate journal once.
+Plan g1-confirmation-plan-01.json;reservation g1-reservation-01.json;control summary01/P95 correction02 giữ lịch sử.
+Dev-B CI qua0,gain nhỏ hơn dev-A:possible overfit/sampling variation,chưa kết luận;failure đo được là latency.
+228 full unittest/no skips,Ruff lint+format106 files PASS;evidence .codex-orchestrator/verification/T008-final-01/.
+T008 commit/push receipt trong state.t008_verification và .codex-orchestrator/handoffs/T008.md;no new model/held-out use.
 ## Bước vừa xong
 T005 DONE:skip E9 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard,plateau đã freeze C1.
 Report e9-dev-a-skip-01.json;journal T005-E9-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
@@ -70,13 +72,13 @@ Mỗi renderer3370 train+182 loss-heldout;gold export audit1080 sources PASS,exa
 Loader completion-only;loss exclusive-end,token-weighted eval,không padding;MLX default_loss cũ sai padding.
 Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final training config.
 Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
-T009 P4-train-ASR-01 RUNNING;launch2026-11-02T21:02:22+07:00;supervisor62063/worker62064;PID/start/command verified.
+T009 ASR EXIT0 at21:13:58 VN;62063/62064(start21:02:22)absent,T008 checked;T009 final audit/journal PENDING.
 Full provenance mới:1080 original-train sources/3516 audio hashes,10 model files,15 source files;checkpoint match.
 Command state.queue:transcribe_training.py --root dataset --manifest outputs/p4-training-partition-01/manifest.json --asr-model models/qwen3-asr-0.6b-8bit --output-dir outputs/p4-train-asr-01 --resume.
-Checkpoint/transcripts/report outputs/p4-train-asr-01/;683/3516 audio at2026-11-02T21:04:34+07:00;final coverage/report/journal/push PENDING.
+Checkpoint/transcripts/report outputs/p4-train-asr-01/;worker reports3516/3516;T009 verifies final coverage/provenance;G3 chưa qua.
 Worker outputs/logs/p4-train-asr-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only;recheck900s.
-SOURCE LOCK ASR:giữ mọi src/lifemate/*.py +scripts/transcribe_training.py +scripts/build_trajectories.py/model/audio/manifest bất biến.
-T008 có thể chấm G1 snapshot;hoãn đổi CLI/default/source live tới ASR exit;prepare future source edits outside live tree.
+ASR pinned source giữ nguyên để T009 final verify:src/lifemate/*.py,transcribe_training.py,build_trajectories.py/model/audio/manifest.
+T008 G1 snapshot FAIL latency;CLI baseline,C1 explicit fallback;không đổi source;T009 sở hữu completion audit.
 Launch report p4-train-asr-launch-01.json;journal P4-train-ASR-01-launch-01;chưa final run record,không G3/quality claim.
 Evidence .codex-orchestrator/verification/T009-launch-01/;provenance.json pins all hashes;228 unittest/no skips,Ruff106 PASS.
 Dev-B2/6,validation0/2;splits và read-only queue.json giữ nguyên;source commitdd6b571;no source edits.
@@ -91,8 +93,8 @@ Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligne
 Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
-P2 frozen;T008 G1 candidate exited0/unscored,reserved2/6;T006 complete;T009 ASR launched early on free slot;no added charge.
-T009 ASR đang chạy độc quyền;T010 G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không duplicate tasks.
+P2 frozen;T008 G1 failed latency,both80/80 scored,journaled;dev-B2/6;T009 ASR exited0,audit pending.
+Model slot trống sau T009 exit;T009 final verify,T010 G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không duplicate.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;freeze16/11;hết hạn freeze best,chuyển tiếp,không claim unmet gate.

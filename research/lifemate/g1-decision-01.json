@@ -1,0 +1,377 @@
+{
+  "task": "T008",
+  "at": "2026-11-02T21:18:37+07:00",
+  "rule_version": "v3 sections2.1,7.3; stricter pre-registered dev-B latency guard retained",
+  "pair_id": "G1-baseline-C1-dev-B-gold-01",
+  "status": "DECIDED",
+  "passed": false,
+  "decision": "FAIL_G1_RELATIVE_LATENCY",
+  "reason": "The dev-B score gain is +6.981061 points and clears +5, but timeouts increase from 2 to 4 and P95 increases from 27.8943s to 29.3970s (limit 28.8943s). The pre-registered v3 relative guards therefore fail. No configuration is promoted; CLI remains baseline under T008 conditional-switch acceptance. Keep frozen C1 as the v3 fallback for subsequent permitted development with explicit G1 risk.",
+  "checks": {
+    "dev_a_gain_at_least_ten": {
+      "passed": true,
+      "observed": 12.871240601503759,
+      "minimum": 10
+    },
+    "dev_a_ci95_lower_positive": {
+      "passed": true,
+      "ci95": [
+        7.192551691729324,
+        18.834743107769423
+      ]
+    },
+    "dev_a_has_write_improved": {
+      "passed": true,
+      "control": 16.65165165165165,
+      "candidate": 29.262119262119263
+    },
+    "dev_a_at_least_twice_noop": {
+      "passed": true,
+      "candidate": 29.088345864661655,
+      "noop": 7.2368421052631575,
+      "minimum": 14.473684210526315
+    },
+    "dev_a_relative_latency": {
+      "passed": true,
+      "control_timeouts": 12,
+      "candidate_timeouts": 9,
+      "control_p95_seconds": 30.0255,
+      "candidate_p95_seconds": 30.0214,
+      "p95_limit_seconds": 31.0255
+    },
+    "dev_b_same_direction_and_gain_at_least_five": {
+      "passed": true,
+      "observed": 6.9810606060606055,
+      "minimum": 5
+    },
+    "dev_b_timeouts_not_increased": {
+      "passed": false,
+      "control": 2,
+      "candidate": 4
+    },
+    "dev_b_p95_at_most_control_plus_one_second": {
+      "passed": false,
+      "control_seconds": 27.8943,
+      "candidate_seconds": 29.397,
+      "limit_seconds": 28.8943,
+      "excess_over_limit_seconds": 0.5026999999999973
+    }
+  },
+  "dev_a": {
+    "report": "outputs/e1-native-vs-control-01.json",
+    "sha256": "d93419e94966f93076c09005c5fc83dda4a60d33f6bdc851cc51bce9e0295dae",
+    "paired": {
+      "samples": 152,
+      "delta_points": 12.871240601503759,
+      "ci95": [
+        7.192551691729324,
+        18.834743107769423
+      ],
+      "bootstrap_repeats": 1000,
+      "seed": 2026,
+      "higher": 34,
+      "lower": 8,
+      "equal": 110,
+      "state_fixed": 32,
+      "state_regressed": 5
+    },
+    "control_score": 16.217105263157894,
+    "candidate_score": 29.088345864661655
+  },
+  "dev_b": {
+    "partition": "dev-B",
+    "mode": "gold-transcript-train-diagnostic",
+    "samples_per_member": 80,
+    "runs": [
+      {
+        "run": "g1-control-dev-b-gold-01",
+        "mode": "gold-transcript-train-diagnostic",
+        "samples": 80,
+        "score": 24.51893939393939,
+        "semantic_proxy_score": 24.51893939393939,
+        "state_match_rate": 0.4,
+        "timeouts": 2,
+        "execution_errors": 0,
+        "groups": {
+          "ask_plus_action": {
+            "samples": 10,
+            "score": 5.0,
+            "state_matches": 1,
+            "full_score_samples": 0
+          },
+          "contains_write_including_ask": {
+            "samples": 55,
+            "score": 24.12121212121212,
+            "state_matches": 17,
+            "full_score_samples": 8
+          },
+          "has_write": {
+            "samples": 50,
+            "score": 26.53333333333333,
+            "state_matches": 17,
+            "full_score_samples": 8
+          },
+          "read_only": {
+            "samples": 12,
+            "score": 32.07070707070707,
+            "state_matches": 11,
+            "full_score_samples": 3
+          },
+          "empty": {
+            "samples": 6,
+            "score": 33.33333333333333,
+            "state_matches": 3,
+            "full_score_samples": 2
+          },
+          "dev-A-rare": {
+            "samples": 8,
+            "score": 59.77272727272728,
+            "state_matches": 6,
+            "full_score_samples": 3
+          },
+          "ask_only": {
+            "samples": 2,
+            "score": 0.0,
+            "state_matches": 0,
+            "full_score_samples": 0
+          }
+        },
+        "step0_empty_stop": {
+          "empty|history=True": 1
+        },
+        "call_recall": {
+          "read": {
+            "matched": 34,
+            "gold": 88,
+            "recall": 0.38636363636363635
+          },
+          "write": {
+            "matched": 31,
+            "gold": 89,
+            "recall": 0.34831460674157305
+          },
+          "meta": {
+            "matched": 1,
+            "gold": 12,
+            "recall": 0.08333333333333333
+          }
+        },
+        "validation_errors": {
+          "json_or_output_shape": 53,
+          "ungrounded_reference": 9,
+          "argument_schema": 1
+        },
+        "heuristic_taxonomy": {
+          "missing_meta": 11,
+          "missing_read": 41,
+          "missing_write": 40,
+          "extra_or_mismatched_write": 36,
+          "tool_name_not_in_gold": 29,
+          "possible_fuzzy_argument_mismatch": 16,
+          "possible_nonfuzzy_argument_mismatch": 33,
+          "timeout": 2,
+          "extra_optional_argument": 16,
+          "extra_or_mismatched_read": 23,
+          "extra_or_mismatched_meta": 12,
+          "unmatched_missing_info": 12,
+          "possible_premature_stop": 3
+        },
+        "recorded_model_steps": 311,
+        "finish_reason_known_steps": 311,
+        "truncated_steps": 2,
+        "truncation_rate_known_steps": 0.006430868167202572,
+        "median_seconds": 9.081800000000001,
+        "p95_seconds": 27.8943
+      },
+      {
+        "run": "g1-c1-dev-b-gold-01",
+        "mode": "gold-transcript-train-diagnostic",
+        "samples": 80,
+        "score": 31.500000000000007,
+        "semantic_proxy_score": 31.500000000000007,
+        "state_match_rate": 0.4875,
+        "timeouts": 4,
+        "execution_errors": 0,
+        "groups": {
+          "ask_plus_action": {
+            "samples": 10,
+            "score": 0.0,
+            "state_matches": 0,
+            "full_score_samples": 0
+          },
+          "contains_write_including_ask": {
+            "samples": 55,
+            "score": 30.06060606060606,
+            "state_matches": 23,
+            "full_score_samples": 8
+          },
+          "has_write": {
+            "samples": 50,
+            "score": 33.06666666666666,
+            "state_matches": 23,
+            "full_score_samples": 8
+          },
+          "read_only": {
+            "samples": 12,
+            "score": 63.888888888888886,
+            "state_matches": 11,
+            "full_score_samples": 7
+          },
+          "empty": {
+            "samples": 6,
+            "score": 16.666666666666664,
+            "state_matches": 4,
+            "full_score_samples": 1
+          },
+          "dev-A-rare": {
+            "samples": 8,
+            "score": 67.91666666666667,
+            "state_matches": 7,
+            "full_score_samples": 2
+          },
+          "ask_only": {
+            "samples": 2,
+            "score": 0.0,
+            "state_matches": 1,
+            "full_score_samples": 0
+          }
+        },
+        "step0_empty_stop": {
+          "empty|history=True": 1,
+          "read_only|history=True": 1,
+          "ask_only|history=False": 1
+        },
+        "call_recall": {
+          "read": {
+            "matched": 55,
+            "gold": 88,
+            "recall": 0.625
+          },
+          "write": {
+            "matched": 42,
+            "gold": 89,
+            "recall": 0.47191011235955055
+          },
+          "meta": {
+            "matched": 0,
+            "gold": 12,
+            "recall": 0.0
+          }
+        },
+        "validation_errors": {
+          "ungrounded_reference": 4,
+          "argument_schema": 2,
+          "json_or_output_shape": 1
+        },
+        "heuristic_taxonomy": {
+          "extra_or_mismatched_write": 45,
+          "missing_meta": 12,
+          "missing_read": 30,
+          "tool_name_not_in_gold": 28,
+          "missing_write": 36,
+          "possible_nonfuzzy_argument_mismatch": 37,
+          "extra_optional_argument": 21,
+          "extra_or_mismatched_read": 27,
+          "possible_fuzzy_argument_mismatch": 19,
+          "timeout": 4,
+          "extra_or_mismatched_meta": 1,
+          "unmatched_missing_info": 1,
+          "possible_history_replay": 2,
+          "possible_premature_stop": 2
+        },
+        "recorded_model_steps": 253,
+        "finish_reason_known_steps": 253,
+        "truncated_steps": 3,
+        "truncation_rate_known_steps": 0.011857707509881422,
+        "median_seconds": 13.611,
+        "p95_seconds": 29.397
+      }
+    ],
+    "paired": {
+      "samples": 80,
+      "delta_points": 6.9810606060606055,
+      "ci95": [
+        -1.3527462121212122,
+        15.299053030303025
+      ],
+      "bootstrap_repeats": 1000,
+      "seed": 2026,
+      "higher": 13,
+      "lower": 6,
+      "equal": 61,
+      "state_fixed": 10,
+      "state_regressed": 3
+    },
+    "report": "outputs/g1-baseline-vs-c1-dev-b-01.json",
+    "sha256": "6d05ff4e5c765485c654155e4045da21908ebbc81dd13ac0fac8d94306adf4c3",
+    "bootstrap_note": "1000 paired resamples, seed2026; timeout-adjusted scores. Dev-B CI lower>0 is reported but is not an extra v3 confirmation threshold."
+  },
+  "gate_reports": {
+    "v3": "research/lifemate/g1-v3-gate-01.json",
+    "legacy": "research/lifemate/g1-legacy-gate-01.json"
+  },
+  "legacy_passed": false,
+  "member_summaries": {
+    "control": "research/lifemate/g1-control-dev-b-gold-summary-02.json",
+    "candidate": "research/lifemate/g1-c1-dev-b-gold-summary-01.json"
+  },
+  "budget": {
+    "dev_b_uses": 2,
+    "historical_uses": 1,
+    "g1_pair_uses": 1,
+    "validation_uses": 0,
+    "new_uses_this_completion": 0
+  },
+  "default_decision": {
+    "changed": false,
+    "controller": "baseline",
+    "experimental_flags": [],
+    "why": "User T008 requires a switch if G1 passes; this candidate fails. No source changes."
+  },
+  "fallback": {
+    "config": "C1 native, all optional flags OFF",
+    "g1_passed": false,
+    "risk": "Unconfirmed dev-B latency; use explicit --controller native for permitted downstream C1 work. Baseline CLI default is preserved.",
+    "instruction": "v3 section7.3: continue permitted P3/P4/P5 with C1 risk fallback; do not rerun the same configuration on dev-B."
+  },
+  "analysis": {
+    "measured": "Dev-A delta+12.871241; dev-B delta+6.981061, CI95[-1.352746,15.299053],13 higher/6 lower/61 equal. Score direction agrees; both dev-B relative latency checks fail.",
+    "inference": "Gain attenuates on dev-B and its CI includes zero: possible dev-A overfitting or sampling variation, not established by80 samples. The gate failure is measured latency, not a demonstrated negative score gain.",
+    "unknown": "Audio quality, official score, CUDA P95 and hard-watchdog compliance remain unmeasured. No CUDA/G5 pass inferred from M3."
+  },
+  "provenance": {
+    "plan": "research/lifemate/g1-confirmation-plan-01.json",
+    "reservation": "research/lifemate/g1-reservation-01.json",
+    "source_snapshot": "outputs/g1-source-01/lifemate",
+    "data_sha256": {
+      "dataset": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+      "manifest": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+      "splits": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+      "ordered_selection": "9f3de4609dbf9f0c41ca6f28eadd0ec7faa1843da499fbf41ab7815268134ceb"
+    },
+    "model": {
+      "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "directory": "qwen3.5-4b-4bit",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "base_parameter_count": 4659865088,
+      "license": "Apache-2.0 (upstream Qwen model)"
+    },
+    "tensor_audit": "research/lifemate/p0-model-tensor-audit.json",
+    "evaluation_scripts_sha256": {
+      "scripts/diagnose_runs.py": "69edeacfcd5eadb43193cb951205954104afba89ce5f21b48f50493f7317e86a",
+      "scripts/check_gates.py": "c0d5d5584affbdee8a3a49c7e671e63480629774ba2971c788be50091a22b826"
+    },
+    "reporting_source_commit": "17712f339131b91f23fa17714a1d960607f1a179"
+  },
+  "tests": {
+    "unittest": 228,
+    "skips": 0,
+    "ruff": "PASS",
+    "format": "PASS",
+    "source_unchanged": true
+  },
+  "evidence": ".codex-orchestrator/verification/T008-final-01",
+  "next_action": "Proceed with existing T009/T010 G3 and T011 G2; G1 is decided and failed, not pending. Do not reopen P2 or repeat either dev-B member. T008 needs no further model job or default switch."
+}
