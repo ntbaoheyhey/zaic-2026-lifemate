@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T17:18:04+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T17:29:37+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -66,6 +66,13 @@ Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate
 P5 checkpoint storage CPU đã xong:186 unittest/no skip,Ruff sạch;chưa tích hợp full trainer.
 Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cursor/BF16 được giữ.
 ## Bước tiếp theo
+T004 WAITING: E9 --ask-policy-fix default OFF,native-only; đã chuẩn bị ngoài source job.
+Patch research/lifemate/e9-ask-policy-fix-prepared.patch; report e9-ask-policy-preparation-01.json.
+Isolated outputs/t004-e9-prep-01:202 tests/no skip+Ruff PASS;live195+Ruff PASS;src chưa đổi.
+Train1081 audit:151/151 ask cuối;91/151 params thuộc required;required-only theo v3,không suy chất lượng.
+T004 evidence .codex-orchestrator/verification/T004-e9-01/;PID9057/9058,start17:16:42 vẫn khớp.
+Sau E2n xong152 và không job dùng src:kiểm hash+git apply --check,apply patch,full tests/Ruff,commit/push.
+T004 recheck600s;không launch job/held-out/P2 use;T005 inference vẫn theo budget/plateau.
 T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
 Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
 Queue orchestrator: T001 DONE; T002 E2n WAITING detached → T003 E3n; T004/006 policy CPU, T008 G1.

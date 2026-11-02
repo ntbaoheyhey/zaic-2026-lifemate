@@ -1,0 +1,104 @@
+{
+  "id": "T004-E9-preparation-01",
+  "status": "WAITING-source-in-use",
+  "goal_link": "criterion 2",
+  "base_commit": "791c2b2d0d9a3df22d22679ee1c95276e7ee6a5e",
+  "flag": "--ask-policy-fix",
+  "default": false,
+  "controller": "native-only",
+  "scope": "SYSTEM prompt only; CLI -> pipeline -> native; no runtime call rewriting",
+  "patch": "research/lifemate/e9-ask-policy-fix-prepared.patch",
+  "patch_sha256": "5badf388076159361053e611746e806e1d9fb28f62c4f2f952cf9f4222dc34f8",
+  "isolated_source": "outputs/t004-e9-prep-01",
+  "changed_files_sha256": {
+    "src/lifemate/cli.py": "863bb849742bf60dd368c9b372215358df0a719b3256b2e699e9ae6cc3080240",
+    "src/lifemate/pipeline.py": "8e4b7b30f75ebb3a73d05be1976f7277c7a09541cf6de3c852f49268d7d3abbb",
+    "src/lifemate/native_agent.py": "242626f10681b14ac4c9101a2a63b7e4958c4ebf4dfc0603f3c728d46fee954f",
+    "tests/test_ask_policy_fix.py": "d86127276a861e518bd75f0b618f56e5e139d4667cc46d6e7f7a69ec771423e2"
+  },
+  "live_source_modified": false,
+  "train_statistics": {
+    "kind": "original-train-label-aggregate-no-inference",
+    "source_partition": "outputs/splits.json:train",
+    "source_sha256": {
+      "splits": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+      "dataset": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+      "catalog": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0",
+      "audit_script": "b13e55f37e6c856e3c02c0e73e9c035513ceeaa8df9841c0232b702c421e1547"
+    },
+    "selection_sha256": "8560717f0a9c60d7c122b8673873df33db29d30b9a7e4db2148d64c182b184e4",
+    "counts": {
+      "train_samples": 1081,
+      "gold_calls": 2477,
+      "ask_samples": 151,
+      "ask_only_samples": 42,
+      "ask_plus_action_samples": 109,
+      "ask_calls": 151,
+      "ask_last": 151,
+      "schema_auditable_asks": 151,
+      "asked_params": 151,
+      "asked_required_params": 91
+    },
+    "heldout_access": "No held-out labels/results inspected; only original-train rows contribute. File bytes hashed for provenance.",
+    "limits": "Order/schema counts do not establish semantic missingness, derivability, model quality or latency. Required-only and grounding rules are prescribed by v3 section 7.1."
+  },
+  "policy_basis": {
+    "ask_last": "151/151 original-train asks occur last; reproducible aggregate audit",
+    "required_only": "Explicit v3 section 7.1 requirement. Only 91/151 asked fields are declared required; no gold-derived exceptions added.",
+    "grounding": "Explicit v3 rule: use input/context/history/read results first, never invent unresolved values. No semantic missingness labels were created."
+  },
+  "implementation": {
+    "default_off": "Original SYSTEM prompt and execution preserved byte-for-byte at the API boundary when omitted or false. Baseline CLI remains default.",
+    "routing": "Native-only guard before data/ASR access; run.json config records ask_policy_fix, and changed flag fails strict resume before model load.",
+    "accounting": "Actual calls, observation barriers, one environment per sample, existing stop/continuation flags and input whitelist preserved."
+  },
+  "validation": {
+    "staged_unittest": {
+      "tests": 202,
+      "skips": 0,
+      "result": "PASS",
+      "log": ".codex-orchestrator/verification/T004-e9-01/stage-unittest-03.log"
+    },
+    "new_tests": 7,
+    "no_dev_leak": "2 tests PASS with LIFEMATE_DATA_ROOT, including enabled SYSTEM constant",
+    "ruff_check": "PASS; stage-ruff-check-03.log",
+    "ruff_format": "PASS; stage-ruff-format-03.log",
+    "root_tests": {
+      "tests": 195,
+      "skips": 0,
+      "result": "PASS",
+      "log": ".codex-orchestrator/verification/T004-e9-01/root-unittest.log"
+    },
+    "root_ruff": "Lint and format PASS; 103 files already formatted; root-ruff-check.log/root-ruff-format.log",
+    "patch_check": "git apply --check PASS; patch-check-02.log"
+  },
+  "evidence_dir": ".codex-orchestrator/verification/T004-e9-01",
+  "pending": [
+    "Wait for all model jobs using live source to finish; verify PID identity/start time and complete outputs.",
+    "Revalidate patch base hashes and git apply --check, then integrate and rerun full suite/no-dev-leak/Ruff on real repository.",
+    "Commit and push integrated implementation; only then mark T004 DONE."
+  ],
+  "limitations": [
+    "Synthetic scripted tests establish prompt/routing/accounting contracts, not semantic model compliance or quality/latency.",
+    "No inference, ASR, training, held-out evaluation or P2 iteration performed.",
+    "E9 inference belongs to T005 and remains gated by P2 budget/plateau."
+  ],
+  "heldout": {
+    "dev_b_uses": 1,
+    "validation_uses": 0,
+    "unchanged": true
+  },
+  "initial_failures_resolved": [
+    "Staged suite initially ran from repository cwd, causing synthetic G1 source-hash mismatch; corrected cwd/PYTHONPATH.",
+    "New test mock captured a loop variable; replaced with Mock and asserted one ToolEnv.",
+    "macOS temporary path alias mismatch in assertion; compare resolved path."
+  ],
+  "waiting": {
+    "job": "E2n-dev-A-gold-01",
+    "pid": 9057,
+    "worker_pid": 9058,
+    "start": "2026-11-02T17:16:42+07:00",
+    "verified_at": "2026-11-02T17:29:37+07:00",
+    "recheck_after_s": 600
+  }
+}
