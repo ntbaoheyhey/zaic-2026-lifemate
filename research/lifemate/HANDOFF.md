@@ -1,11 +1,11 @@
-# HANDOFF — 2026-11-03T05:19:10+07:00, commit a909dc3
+# HANDOFF — 2026-11-03T06:03:48+07:00, commit 4d1fee3
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T8 đang chạy E10 full 152 dev-A gold, chỉ normalize-arguments trên C1+L3; E9 tắt.
-Supervisor PID 70215, worker PID 70217; bắt đầu 2026-11-03T05:19:09+07:00. Đã kiểm PID, command và start time.
+T8: E10 đã chấm và discard, delta 0, CI [0; 0], timeout 6→7; giữ C1+L3.
+E10 PID 70215/70217 đã kết thúc, exit 0 lúc 05:56:01 VN; đã kiểm command/start identity, hiện không có model job chạy.
 E9 score 26,725146 so với C1+L3 29,515977; delta −2,790831, CI [−6,068961; 0,107939].
 Log outputs/logs/e10-v4-dev-a-gold-01-worker.log; output outputs/e10-v4-dev-a-gold-01.jsonl và .run.json.
-E9 timeout 13 so với 6, vượt guard +3; empty mất một mẫu full-score. V4 controller round 1, discard liên tiếp 1.
-E10 smoke đủ 10 mẫu, không lỗi thực thi, actual call giữ nguyên; full dự kiến 35–45 phút. Source đang chạy giữ bất biến.
+E9 timeout 13 so với 6, vượt guard +3; empty mất một mẫu full-score. V4 controller round 2, discard liên tiếp 2.
+Best C1+L3 chưa đo audio; tiếp kiểm G2 cấu hình này trong lúc chuẩn bị E5 train-only trên CPU.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
@@ -33,7 +33,8 @@ Kiểm gần nhất: 273 unittest, 5 Torch CPU loss/gradient checks, Ruff lint v
 4-bit cũng lỗi Metal resource limit (499000), 0 optimizer step và không checkpoint; đã ghi summary/journal.
 T5 bị chặn bởi tài nguyên Metal ở cả BF16/4-bit. T6 chuyển sang CUDA acc2/acc3; T7 chờ adapter thật.
 E9 đã ghi research/lifemate/e9-v4-summary.json và đúng một dòng journal; giữ C1+L3.
-T8 tiếp E10/E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
+E10 đã ghi research/lifemate/e10-v4-summary.json và một journal row; E6 local cần hỗ trợ template JSON trước chạy.
+T8 tiếp E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
 T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và không đổi source; cần số CUDA thật.
 T11 đã chuẩn bị job audio→prediction offline cho acc5: 152 dev-A, 534 audio, 764 hashes; chưa chạy GPU nên chưa hoàn tất.
 ASR gốc đã tải và chuyển đổi giữ byte: 938.008.576 phần tử, 612 tên/shape khớp model meta; unique native 782.426.112.
