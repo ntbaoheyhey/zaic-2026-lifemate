@@ -2,7 +2,7 @@
 
 Cập nhật 2026-11-03T06:39:29+07:00, HEAD 5c5e095. Dự án đang chạy theo [prompt v4](codex-mega-prompt-v4.md), nhánh codex/lifemate-autopilot, [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7) vào main. Không có yêu cầu dừng mới. Báo cáo này thay trạng thái tạm dừng cũ; lịch sử và quyết định cũ trong journal được giữ nguyên.
 
-Cấu hình làm việc tốt nhất hiện tại là **C1+L3**, chưa phải ứng viên nộp đã xác minh. C1+L3 live audio đang chạy để kiểm G2 cho best; source được giữ bất biến. Chưa có kết quả CUDA, adapter hoàn tất hoặc validation. Dev-B **2/6**, validation **0/2**; historical charges không thay đổi.
+Cấu hình làm việc tốt nhất hiện tại là **C1+L3**, chưa phải ứng viên nộp đã xác minh. C1+L3 live audio đã hoàn tất: 14,427831 điểm, G2 vẫn trượt timeout; E5/E6 đã tích hợp và E5 là job kế tiếp. Chưa có kết quả CUDA, adapter hoàn tất hoặc validation. Dev-B **2/6**, validation **0/2**; historical charges không thay đổi.
 
 ## Kết quả đã đo và luật chọn
 
@@ -12,7 +12,7 @@ Các điểm dưới đây là proxy nội bộ, không phải leaderboard. Dev-
 |---|---:|---:|---|---|---|
 | G0 baseline | 16,217105 | 7,719298 | Gold 12; audio 4 | Gold 30,0255; audio 24,5846 | Control |
 | C1 native, flag tắt | 29,088346 | 14,098884 | Gold 9; audio 8 | Gold 30,0214; audio 30,0188 | Promote theo v4; G2 trượt timeout |
-| C1+L3 | 29,515977 | Chưa đo | Gold 6 | Gold 29,9205 | Best làm việc |
+| C1+L3 | 29,515977 | 14,427831 | Gold 6; audio 8 | Gold 29,9205; audio 30,0193 | Best làm việc; G2 fail timeout |
 | C1+L4, L3 tắt | 29,351504 | Chưa đo | Gold 9 | Gold 30,0843 | Discard, không cải thiện latency |
 | C1+L3+E9 | 26,725146 | Chưa đo | Gold 13 | Gold 30,0223 | Discard: delta −2,790831; timeout tăng 7 |
 | C1+L3+E10 | 29,515977 | Chưa đo | Gold 7 | Gold 28,4831 | Discard: delta 0, CI [0; 0] |
@@ -41,26 +41,26 @@ ASR frontend đã đối chiếu với Qwen gốc: 78 câu tổng hợp cho toke
 
 | Tài khoản | Job hiện giao | Artifact local | Trạng thái |
 |---|---|---|---|
-| acc1 | T9 C1+L3 gold latency/parity | outputs/kaggle/t9-latency-c1l3/dataset | 152 dev-A, 10 parity references, 229 hashes; chưa chạy |
+| acc1 | T9 C1+L3 gold latency/parity | outputs/kaggle/t9-latency-c1l3/dataset-02 | 152 dev-A, 10 parity references, 229 hashes; chưa chạy |
 | acc2 | T6-K LoRA LR 1e-4 | outputs/kaggle/t6k-lora-c1l3-main/dataset-02 | 3.389+162 train, 8 hashes; chưa chạy |
 | acc3 | T6-K LoRA LR 5e-5 | outputs/kaggle/t6k-lora-c1l3-lr5e5/dataset-02 | Chỉ đổi LR, GPU/dtype phải khớp acc2; chưa chạy |
 | acc4 | T7 gold/audio adapter | Chưa có adapter | Chưa chuẩn bị job đánh giá |
-| acc5 | T11 C1+L3 live audio | outputs/kaggle/audio-c1l3-v4-01/dataset-03 | 152 dev-A, 534 audio, 764 hashes; chưa chạy |
+| acc5 | T11 C1+L3 live audio | outputs/kaggle/audio-c1l3-v4-01/dataset-04 | 152 dev-A, 534 audio, 764 hashes; chưa chạy |
 | acc6 | Dự phòng | Chưa giao | Không tự dùng vượt quota |
 
 Các job đều phải private. Không có Kaggle CLI/credential được cấu hình ở lần kiểm hiện tại; không có file results mới. Chỉ train đã lọc hoặc dev-A được upload; không dev-B/validation, supervision label hoặc final_state. Credential ở ngoài repo. Xem [phân công và README](../../kaggle/ACCOUNTS.md).
 
-Bản acc5 dataset-03 là bản khuyến nghị, đã bỏ transcript gold, pin Transformers 5.13.0, dùng frontend ASR sửa theo Qwen gốc. Chỉ src/lifemate/asr.py khác source gold snapshot, đã ghi trong manifest. Watchdog 30 giây bao trùm ToolEnv, ASR của current/history audio, LLM và actual calls; load/reload model được đo riêng. Bộ nhớ peak bao gồm ASR. Các bản dataset cũ giữ nguyên để tra cứu.
+Bản acc5 dataset-04 là bản khuyến nghị, đã bỏ transcript gold, pin Transformers 5.13.0, dùng frontend ASR sửa theo Qwen gốc. Chỉ src/lifemate/asr.py khác source gold snapshot, đã ghi trong manifest. Watchdog 30 giây bao trùm ToolEnv, ASR của current/history audio, LLM và actual calls; load/reload model được đo riêng. Bộ nhớ peak bao gồm ASR. Các bản dataset cũ giữ nguyên để tra cứu.
 
 T9/T11 chưa hoàn tất cho đến khi có số GPU thật. Ngưỡng CUDA: P95 ≤25 giây, timeout ≤2%, watchdog 30 giây; không suy tốc độ CUDA từ M3. Bundle hiện xuất JSONL runtime id/tool_calls/state_hash, chưa phải Docker/portal package đã đối chiếu hướng dẫn BTC. Chưa có kết quả G4/validation hoặc ứng viên cuối.
 
 ## Việc tiếp theo và kiểm chứng
 
-C1+L3 full audio có supervisor 81931, worker 81932, bắt đầu 2026-11-03T06:12:17+07:00; theo dõi outputs/logs/l3-v4-dev-a-audio-01-worker.log và chấm với E7 cùng baseline audio khi đủ 152 mẫu. Tiếp E5 few-shot train-only và E6 trong allowlist; dừng nhánh controller sau 5 discard liên tiếp. Không sửa source job đang dùng.
+C1+L3 full audio đã chấm: delta +6,708533 so baseline, CI [2,629037;11,245265], nhưng timeout8>4+3. So E7 delta+0,328947, CI lower0; audio/gold48,88%. Không dùng thêm held-out. Tiếp E5 smoke rồi full152; source chỉ đổi khi model slot trống. Tiếp E5 few-shot train-only và E6 trong allowlist; dừng nhánh controller sau 5 discard liên tiếp. Không sửa source job đang dùng.
 
-Kiểm HEAD gần nhất: 277 unittest với LIFEMATE_DATA_ROOT, 5 Torch CPU checks, Ruff lint/format và notebook compilation xanh. Các test chứng minh chức năng/guard, không chứng minh model quality hoặc tốc độ GPU. HANDOFF giữ dưới 80 dòng; state cập nhật atomic. Mỗi model run có một dòng journal, tối đa một summary; historical charges và output cũ được bảo toàn.
+Kiểm HEAD gần nhất: 289 unittest với LIFEMATE_DATA_ROOT, 5 Torch CPU checks, Ruff lint/format và notebook compilation xanh. Các test chứng minh chức năng/guard, không chứng minh model quality hoặc tốc độ GPU. HANDOFF giữ dưới 80 dòng; state cập nhật atomic. Mỗi model run có một dòng journal, tối đa một summary; historical charges và output cũ được bảo toàn.
 
-E5 bank-v4-02 đã chuẩn bị 530 trajectory từ train gốc, loại 54 loss-heldout, 75 chuỗi quá 4 call và 421 ví dụ quá 896 token. Bank-01 bị loại vì API tokenizer trả mapping làm phép đếm ban đầu sai; chưa có model run nào dùng bank đó. Runtime E5 và JSON protocol cho E6 đang ở outputs/e5-prepared, chưa tích hợp khi job audio còn chạy. Staged suite hiện 277 test cũ và 9 test mới xanh; parser XML khớp 472 lượt C1+L3 cũ. Token-only audit 152 dev-A đều chọn được 3 ví dụ, thêm tối đa 2.047/2.048 token, prompt tối đa 10.729; đó không phải model evaluation. E6 local đã kiểm template JSON và tensor conservative cả ASR 4.949.214.720, chưa load/chạy model.
+E5 bank-v4-02 đã chuẩn bị 530 trajectory từ train gốc, loại 54 loss-heldout, 75 chuỗi quá 4 call và 421 ví dụ quá 896 token. Bank-01 bị loại vì API tokenizer trả mapping làm phép đếm ban đầu sai; chưa có model run nào dùng bank đó. Runtime E5 và JSON protocol cho E6 đã tích hợp sau khi job audio kết thúc; các file stage chỉ còn để tra cứu. Suite tích hợp hiện 289 tests xanh; parser XML khớp 472 lượt C1+L3 cũ. Token-only audit 152 dev-A đều chọn được 3 ví dụ, thêm tối đa 2.047/2.048 token, prompt tối đa 10.729; đó không phải model evaluation. E6 local đã kiểm template JSON và tensor conservative cả ASR 4.949.214.720, chưa load/chạy model.
 
 Người dùng có thể chạy job private theo README khi tài khoản chưa được cấu hình cho agent. Nếu có CLI/credential hợp lệ, việc upload/chạy/tải kết quả đã được ủy quyền. Kết quả về outputs/kaggle/<job-id>/results/ để chấm local. Sau CUDA, T10 mới mở tối đa hai ứng viên, mỗi ứng viên một lần validation audio; không đổi cấu hình sau khi xem kết quả. Xem [checklist nộp bài](../../docs/submission-checklist.md). Người dùng tự nộp portal; phiên này không nộp.
 

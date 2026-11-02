@@ -1,4 +1,4 @@
-"""Qwen3.5 native tool protocol, verified from the pinned local chat template."""
+"""Native tool protocols verified from the pinned checkpoint chat template."""
 
 from __future__ import annotations
 
@@ -164,9 +164,37 @@ def _parameter(text, schema, *, normalize_arguments=False):
         ) from None
 
 
-def parse_native_plan(text, catalog, *, normalize_arguments=False):
+def native_protocol(template):
+    if isinstance(template, str):
+        if "<function=" in template and "<parameter=" in template:
+            return "xml"
+        if all(
+            marker in template for marker in ("<tool_call>", '"name"', '"arguments"')
+        ):
+            return "json"
+    raise ValueError(
+        "Native controller requires a verified function=/parameter= or JSON tool_call template"
+    )
+
+
+def strict_json_pairs(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError("Duplicate JSON tool-call key")
+        value[key] = item
+    return value
+
+
+def reject_json_constant(value):
+    raise ValueError(f"Nonfinite JSON tool-call constant: {value}")
+
+
+def parse_native_plan(text, catalog, *, normalize_arguments=False, protocol="xml"):
     """Consume complete terminal call blocks; native template permits a preamble."""
     text = text.strip()
+    if protocol not in {"xml", "json"}:
+        raise ValueError("Unsupported native tool protocol")
     first = text.find("<tool_call>")
     if first < 0:
         return [], text
@@ -204,6 +232,30 @@ def parse_native_plan(text, catalog, *, normalize_arguments=False):
     while position < len(text):
         position = expect("<tool_call>", position)
         position = whitespace(position)
+        if protocol == "json":
+            decoder = json.JSONDecoder(
+                object_pairs_hook=strict_json_pairs, parse_constant=reject_json_constant
+            )
+            action, position = decoder.raw_decode(text, position)
+            if (
+                not isinstance(action, dict)
+                or set(action) != {"name", "arguments"}
+                or not isinstance(action["name"], str)
+                or not action["name"]
+                or not isinstance(action["arguments"], dict)
+            ):
+                raise ValueError(
+                    "JSON tool calls require only name and arguments object"
+                )
+            position = whitespace(expect("</tool_call>", position))
+            actions.append(action)
+            if len(actions) > 16:
+                raise ValueError("Too many native proposals in one turn")
+            if position < len(text) and not text.startswith("<tool_call>", position):
+                raise ValueError(
+                    "Native tool-call response must not have a trailing suffix"
+                )
+            continue
         function = re.compile(r"<function=([^>\s]+)>").match(text, position)
         if function is None:
             raise ValueError("Expected native function= block")
@@ -274,16 +326,9 @@ def run_agent(
     ):
         raise ValueError("soft-stop-seconds must be a finite nonnegative number")
     started = time.monotonic()
+    protocol = "xml"
     if hasattr(backend, "tokenizer"):
-        template = getattr(backend.tokenizer, "chat_template", None)
-        if (
-            not isinstance(template, str)
-            or "<function=" not in template
-            or "<parameter=" not in template
-        ):
-            raise ValueError(
-                "Native controller requires the verified function=/parameter= template"
-            )
+        protocol = native_protocol(getattr(backend.tokenizer, "chat_template", None))
     if hasattr(backend, "start_sample"):
         backend.start_sample()
     allowed = {
@@ -372,7 +417,10 @@ def run_agent(
             base_event["soft_stop_requested"] = True
         try:
             plan, preamble = parse_native_plan(
-                reply, catalog, normalize_arguments=normalize_arguments
+                reply,
+                catalog,
+                normalize_arguments=normalize_arguments,
+                protocol=protocol,
             )
             if not plan and getattr(backend, "last_finish_reason", None) == "length":
                 raise ValueError("Truncated assistant text is not a completion signal")

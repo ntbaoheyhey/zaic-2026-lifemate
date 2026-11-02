@@ -1,16 +1,16 @@
-# HANDOFF — 2026-11-03T06:15:08+07:00, commit 24ad374
+# HANDOFF — 2026-11-03T06:56:04+07:00, commit cdb3269
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T2 follow-up: C1+L3 đang chạy full 152 dev-A live audio để kiểm G2; E5 chuẩn bị trên CPU.
-Supervisor PID 81931, worker PID 81932; bắt đầu 2026-11-03T06:12:17+07:00. Đã kiểm PID, command và start time.
+C1+L3 audio đã đủ 152 mẫu và chấm; G2 fail do timeout. E5/E6 đã tích hợp, chuẩn bị E5 smoke.
+Job audio PID 81931/81932 đã kết thúc, exit 0 lúc 06:50:17 VN; đã kiểm không còn model job.
 E9 score 26,725146 so với C1+L3 29,515977; delta −2,790831, CI [−6,068961; 0,107939].
 Log outputs/logs/l3-v4-dev-a-audio-01-worker.log; output outputs/l3-v4-dev-a-audio-01.jsonl và .run.json.
 E9 timeout 13 so với 6, vượt guard +3; empty mất một mẫu full-score. V4 controller round 2, discard liên tiếp 2.
-Giữ nguyên source job đang dùng. CPU đã chuẩn bị E5/E6; chờ source audio được giải phóng để tích hợp và chạy smoke.
+E5 dùng outputs/e5-fewshot-bank-v4-02, thêm tối đa 2048 token và 2–3 ví dụ; các thay đổi E9/E10/L4 tắt.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
 C1+L3: native, --block-repeated-calls, models/qwen3.5-4b-4bit; chưa có adapter.
-Dev-A gold 29,515977, timeout 6, P95 29,9205 s. Audio, dev-B và CUDA của C1+L3 chưa đo.
+Dev-A gold 29,515977, timeout 6, P95 29,9205 s. Audio C1+L3 14,427831 đã đo; dev-B và CUDA chưa đo.
 CLI mặc định native, flag tùy chọn tắt; baseline còn chọn được bằng --controller baseline.
 C1 control không L3: gold 29,088346; audio 14,098884; dev-B 31,5. Không gán số này cho C1+L3.
 G1 v3 trượt latency vẫn được giữ trong lịch sử; G1 v4 đã chốt C1 từ số cũ, không dùng thêm dev-B.
@@ -28,14 +28,14 @@ Không thử kết hợp L3+L4 vì L4 không được giữ. Best vẫn là C1+L
 T5 runner có pin BF16, tensor audit, checkpoint resume; base 4.659.865.088, adapter dự kiến 16.232.448 tham số.
 T6-K đã chuẩn bị hai job riêng cho acc2/acc3, chỉ khác LR 1e-4 và 5e-5; chưa có số train CUDA.
 BF16 lỗi Metal resource limit (499000), 0 optimizer step, không checkpoint; summary và một dòng journal đã lưu.
-Kiểm gần nhất: 280 unittest, 5 Torch CPU loss/gradient checks, Ruff lint và format xanh.
+Kiểm gần nhất: 289 unittest, 5 Torch CPU loss/gradient checks, Ruff lint và format xanh.
 ## Task kế tiếp và hàng đợi job
 4-bit cũng lỗi Metal resource limit (499000), 0 optimizer step và không checkpoint; đã ghi summary/journal.
 T5 bị chặn bởi tài nguyên Metal ở cả BF16/4-bit. T6 chuyển sang CUDA acc2/acc3; T7 chờ adapter thật.
 E9 đã ghi research/lifemate/e9-v4-summary.json và đúng một dòng journal; giữ C1+L3.
-E10 đã ghi research/lifemate/e10-v4-summary.json và một journal row; E6 local đã có JSON protocol trong patch; parser XML khớp 472 lượt cũ, không chạy model khi audit.
+E10 đã ghi research/lifemate/e10-v4-summary.json và một journal row; E6 local đã tích hợp JSON protocol; parser XML khớp 472 lượt cũ, không chạy model khi audit.
 E5 bank đã có: outputs/e5-fewshot-bank-v4-02, 530 train-only trajectories, 54 loss-heldout loại hết, chưa model evaluation.
-E5/E6 patch ở outputs/e5-prepared/integration.patch; staged suite 277 + 9 test mới xanh, Ruff xanh; chỉ áp sau job audio.
+E5/E6 đã tích hợp sau khi job audio kết thúc; không áp lại integration.patch. Full 289 tests + 5 Torch CPU, Ruff xanh.
 Bank-01 bỏ do đếm nhầm mapping tokenizer; chưa dùng model. Bank-02 đúng token; token-only 152 dev-A đều chọn 3 ví dụ, max +2047 token.
 T8 tiếp E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
 T9 bản mới có 152 dev-A, 10 parity references, 229 file pins; initial-state kiểm qua ToolEnv, cần số CUDA thật.
@@ -45,6 +45,8 @@ ASR đã đối chiếu 78 câu tokenizer và 4 audio tổng hợp với Qwen g�
 Đã sửa prompt ASR theo Qwen gốc và metadata/RoPE; research/lifemate/asr-portability-audit-v4-01.json. CUDA/parity thực chưa đo.
 Header/hash checkpoint thật đã kiểm: LLM 4.659.865.088 + ASR conservative 938.008.576 = 5.597.873.664, dưới 6B.
 T12 báo cáo tiến độ v4 đã cập nhật đủ 85 dòng journal; docs/submission-checklist.md đã có, cổng cuối vẫn chờ CUDA/validation.
+C1+L3 audio: delta +6,708533 so baseline, CI [2,629037; 11,245265], timeout 8 so với 4; G2 fail.
+Audio/gold 48,88%; research/lifemate/l3-audio-v4-summary.json, một journal row, không thêm held-out.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical charges và provenance.
 Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.

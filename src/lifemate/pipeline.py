@@ -29,10 +29,14 @@ def run_sample(
     ask_policy_fix=False,
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
+    fewshot_bank=None,
+    fewshot_token_budget=2048,
 ):
     """One existing environment; includes all history ASR in sample timing."""
     if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
         raise ValueError("Unknown controller")
+    if fewshot_bank is not None and controller != "native":
+        raise ValueError("Few-shot demonstrations support native only")
     if ask_policy_fix and controller != "native":
         raise ValueError("ask-policy-fix supports native only")
     if (block_repeated_calls or soft_stop_seconds) and controller != "native":
@@ -50,6 +54,7 @@ def run_sample(
     started = time.monotonic()
     asr_start = started
     mapping, segments = None, []
+    fewshot_backend = None
     try:
         if asr is not None:
             mapping, segments = transcribe_row(
@@ -57,6 +62,17 @@ def run_sample(
             )
         asr_seconds = time.monotonic() - asr_start if asr is not None else 0.0
         item = make_input(row, split, mapping if asr is not None else transcripts)
+        if fewshot_bank is not None:
+            from .fewshot import FewShotBackend
+
+            fewshot_backend = FewShotBackend(
+                backend,
+                fewshot_bank,
+                item,
+                source_id=row["id"],
+                token_budget=fewshot_token_budget,
+            )
+            backend = fewshot_backend
         remaining = timeout - (time.monotonic() - started)
         if remaining <= 0:
             raise TimeoutError("Sample budget exhausted before agent")
@@ -120,6 +136,8 @@ def run_sample(
     trace["timing_scope"] = (
         "audio-history-plus-agent" if asr is not None else "agent-only"
     )
+    if fewshot_backend is not None:
+        trace["fewshot"] = fewshot_backend.statistics()
     if hasattr(backend, "memory_stats"):
         trace["memory"] = backend.memory_stats()
     return prediction, trace, mapping

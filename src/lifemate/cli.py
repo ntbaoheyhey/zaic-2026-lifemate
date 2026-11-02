@@ -142,11 +142,20 @@ def main():
                 help="Experimental native prompt: ask last, only for required arguments unresolved by input/history/read results",
             )
             p.add_argument("--context-limit", type=int, default=16384)
+            p.add_argument(
+                "--fewshot-bank",
+                help="Verified original-train native demonstration bank",
+            )
+            p.add_argument("--fewshot-token-budget", type=int, default=2048)
         else:
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
     args = parser.parse_args()
     if args.command == "infer":
+        if args.fewshot_bank and args.controller != "native":
+            parser.error("--fewshot-bank supports native only")
+        if args.fewshot_token_budget <= 0:
+            parser.error("--fewshot-token-budget must be positive")
         if not math.isfinite(args.soft_stop_seconds) or args.soft_stop_seconds < 0:
             parser.error("--soft-stop-seconds must be finite and nonnegative")
         if (
@@ -297,6 +306,12 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
         return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path else None
 
     config = {k: v for k, v in vars(args).items() if k != "resume"}
+    fewshot_bank = None
+    if getattr(args, "fewshot_bank", None):
+        from .fewshot import FewShotBank
+
+        fewshot_bank = FewShotBank(args.fewshot_bank)
+        config["fewshot_provenance"] = fewshot_bank.pin
     identifiers = [r["id"] for r in rows]
     metadata = {
         "mode": "live-audio"
@@ -385,6 +400,8 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 ask_policy_fix=getattr(args, "ask_policy_fix", False),
                 block_repeated_calls=getattr(args, "block_repeated_calls", False),
                 soft_stop_seconds=getattr(args, "soft_stop_seconds", 0.0),
+                fewshot_bank=fewshot_bank,
+                fewshot_token_budget=getattr(args, "fewshot_token_budget", 2048),
             )
             store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
             print(
