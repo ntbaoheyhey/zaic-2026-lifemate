@@ -1,8 +1,8 @@
-# HANDOFF — 2026-11-03T02:50:59+07:00, commit e0265c6
+# HANDOFF — 2026-11-03T03:02:44+07:00, commit 017bac4
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 T4 đang chấm L3 đã hoàn tất và chạy L4 smoke riêng trên C1. Nguồn chỉ thị: research/lifemate/codex-mega-prompt-v4.md.
-L4 smoke10 đang chạy: PID 37383/37384, start 2026-11-03T02:50:59+07:00; dự kiến2–4 phút.
-Log outputs/logs/l4-v4-smoke-01-worker.log; output outputs/l4-v4-smoke-01.jsonl; giữ source live bất biến.
+L4 full152 đang chạy: PID 40719/40720, start 2026-11-03T03:02:44+07:00; dự kiến35–45 phút.
+Log outputs/logs/l4-v4-dev-a-gold-01-worker.log; output outputs/l4-v4-dev-a-gold-01.jsonl; source live giữ bất biến.
 E7 output và snapshot G2 giữ nguyên; score/decision nằm ở research/lifemate/e7-c1-audio-summary-v4-01.json.
 Làm trực tiếp trong một chat, không dùng điều phối phiên, helper hoặc subagent. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Không merge hoặc force-push.
@@ -37,7 +37,7 @@ T8 không áp plateau v3; dừng nhánh sau5 discard liên tiếp. Mỗi run m�
 CPU đang viết scripts/train_lora_cuda.py cho T6-K; còn review/test trước commit, không chạy GPU trên Mac.
 L4 preregister X=8s từ ceil(P75=7.9061s) của466 model turns C1, gồm prefill+decode.
 L3 KEEP: gold+0.427632, CI[0;1.118421], timeout9→6; research/lifemate/l3-v4-summary.json.
-L4 smoke đang chạy riêng trên C1, L3 tắt; nếu L4 được giữ mới thử kết hợp theo v4.
+L4 smoke10 PASS; full152 chạy riêng trên C1, L3 tắt. Nếu L4 được giữ mới thử kết hợp theo v4.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B2/6; validation0/2, khóa tới T10 có kết quả CUDA. Historical charges giữ nguyên.
 Mỗi model run đúng1 journal row và tối đa1 summary; provenance ở run.json; không tạo giấy tờ launch/plan riêng.
