@@ -1,4 +1,4 @@
-# HANDOFF — 2026-11-03T04:34:00+07:00, commit b7508e4
+# HANDOFF — 2026-11-03T04:34:00+07:00, commit 2972f24
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 T8 đang chạy E9 full 152 dev-A gold so với C1+L3; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
 Supervisor PID 55550, worker PID 55553; bắt đầu 2026-11-03T04:32:35+07:00. Đã kiểm PID, command và start time.
@@ -37,6 +37,7 @@ T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và khôn
 T11 đã chuẩn bị job audio→prediction offline cho acc5: 152 dev-A, 534 audio, 764 hashes; chưa chạy GPU nên chưa hoàn tất.
 ASR gốc đã tải và chuyển đổi giữ byte: 938.008.576 phần tử, 612 tên/shape khớp model meta; unique native 782.426.112.
 Processor synthetic 1 giây audio chạy CPU được; còn warning regex/rope/kwargs, cần parity trước khi chốt. Không load model ASR/CUDA.
+Header/hash checkpoint thật đã kiểm: LLM 4.659.865.088 + ASR conservative 938.008.576 = 5.597.873.664, dưới 6B.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical charges và provenance.
 Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.
