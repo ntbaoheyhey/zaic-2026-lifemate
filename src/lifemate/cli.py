@@ -101,6 +101,11 @@ def main():
                 action="store_true",
                 help="Resume a train development run with identical provenance",
             )
+            p.add_argument(
+                "--ask-continues",
+                action="store_true",
+                help="Experimental: continue after a missing-info question; block repeated asks for the same tool_name",
+            )
             p.add_argument("--timeout", type=float, default=30)
             p.add_argument("--max-steps", type=int, default=10)
             p.add_argument("--max-tokens", type=int, default=256)
@@ -109,6 +114,12 @@ def main():
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
     args = parser.parse_args()
+    if (
+        args.command == "infer"
+        and args.ask_continues
+        and args.controller not in {"baseline", "native"}
+    ):
+        parser.error("--ask-continues supports baseline and native controllers only")
     if (
         getattr(args, "partition", None) in {"dev-A", "dev-B"}
         and args.limit is not None
@@ -306,6 +317,7 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 asr=asr,
                 transcripts=transcripts,
                 controller=args.controller,
+                ask_continues=getattr(args, "ask_continues", False),
             )
             store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
             print(

@@ -22,10 +22,13 @@ def run_sample(
     asr=None,
     transcripts=None,
     controller="baseline",
+    ask_continues=False,
 ):
     """One existing environment; includes all history ASR in sample timing."""
     if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
         raise ValueError("Unknown controller")
+    if ask_continues and controller not in {"baseline", "native"}:
+        raise ValueError("ask-continues supports baseline and native controllers only")
     started = time.monotonic()
     asr_start = started
     mapping, segments = None, []
@@ -49,6 +52,8 @@ def run_sample(
             if controller in {"baseline", "native"}
             else {"history_format": controller.removeprefix("batch-")}
         )
+        if ask_continues:
+            options["ask_continues"] = True
         prediction, trace = agent(
             item, catalog, env, backend, max_steps, remaining, max_tokens, **options
         )

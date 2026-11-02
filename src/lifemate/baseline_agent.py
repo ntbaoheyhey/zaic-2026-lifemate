@@ -27,6 +27,14 @@ Không tự thêm lời chào, lời giải thích, ngoặc trang trí hoặc th
 """
 
 
+SYSTEM_ASK_CONTINUES = (
+    "Đã gửi câu hỏi thiếu thông tin. Không hỏi lại cho cùng tool_name trong yêu cầu này. "
+    "Kiểm tra và hoàn tất các phần còn lại nếu đã đủ thông tin; "
+    "không tự đoán giá trị đang thiếu hoặc thực hiện lại hành động đã xong. "
+    "Nếu không còn phần nào khả thi thì kết thúc."
+)
+
+
 def evidence_strings(value):
     if isinstance(value, str):
         yield value
@@ -111,7 +119,17 @@ def parse_action(text):
     return value
 
 
-def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_tokens=256):
+def run_agent(
+    item,
+    catalog,
+    env,
+    backend,
+    max_steps=10,
+    timeout=30.0,
+    max_tokens=256,
+    *,
+    ask_continues=False,
+):
     started = time.monotonic()
     if hasattr(backend, "start_sample"):
         backend.start_sample()  # model KV cache only; never reset ToolEnv
@@ -130,6 +148,7 @@ def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_token
     ]
     messages = build_messages(item, specs)
     evidence = set(evidence_strings(item))
+    asked_targets = set()
     trace = []
     reason = "max_steps"
     for step in range(max_steps):
@@ -198,6 +217,17 @@ def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_token
             validation = env.validate(name, args)
             if not validation["ok"]:
                 raise ValueError(validation["error"])
+            if ask_continues and name == "sys.ask_missing_info":
+                target = args.get("tool_name")
+                if not isinstance(target, str) or not target:
+                    raise ValueError(
+                        "Missing-info tool_name must be a nonempty string."
+                    )
+                if target in asked_targets:
+                    raise ValueError(
+                        "Already asked for this tool_name; do not repeat the question. "
+                        "Complete other feasible work or finish."
+                    )
             validate_references(name, args, catalog, evidence)
         except (ValueError, TypeError) as error:
             event["validation_error"] = str(error)
@@ -221,8 +251,12 @@ def run_agent(item, catalog, env, backend, max_steps=10, timeout=30.0, max_token
             )
         trace.append(event)
         if event.get("executed", {}).get("name") == "sys.ask_missing_info":
-            reason = "ask_missing_info"
-            break
+            if not ask_continues:
+                reason = "ask_missing_info"
+                break
+            asked_targets.add(event["executed"]["arguments"]["tool_name"])
+            event["ask_continued"] = True
+            messages.append({"role": "user", "content": SYSTEM_ASK_CONTINUES})
     elapsed = time.monotonic() - started
     return {"tool_calls": env.get_tool_calls(), "state_hash": env.get_state_hash()}, {
         "elapsed_seconds": round(elapsed, 4),

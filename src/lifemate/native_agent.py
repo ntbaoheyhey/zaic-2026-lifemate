@@ -7,7 +7,7 @@ import re
 import time
 
 from .baseline_agent import SYSTEM as CONTROL_SYSTEM
-from .baseline_agent import evidence_strings, validate_references
+from .baseline_agent import SYSTEM_ASK_CONTINUES, evidence_strings, validate_references
 from .telemetry import generation_metrics
 
 SYSTEM = (
@@ -190,6 +190,8 @@ def run_agent(
     timeout=30.0,
     max_tokens=256,
     max_calls=10,
+    *,
+    ask_continues=False,
 ):
     started = time.monotonic()
     if hasattr(backend, "tokenizer"):
@@ -227,6 +229,7 @@ def run_agent(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
     )
     trace, reason = [], "max_steps"
+    asked_targets = set()
     for step in range(max_steps):
         if time.monotonic() - started >= timeout:
             reason = "timeout"
@@ -286,6 +289,7 @@ def run_agent(
             break
         proposals, observations = [], []
         finish = False
+        ask_sent = False
         turn_evidence = set(evidence)
         for index, action in enumerate(plan):
             event = {
@@ -315,6 +319,17 @@ def run_agent(
                 validation = env.validate(name, args)
                 if not validation["ok"]:
                     raise ValueError(validation["error"])
+                if ask_continues and name == "sys.ask_missing_info":
+                    target = args.get("tool_name")
+                    if not isinstance(target, str) or not target:
+                        raise ValueError(
+                            "Missing-info tool_name must be a nonempty string."
+                        )
+                    if target in asked_targets:
+                        raise ValueError(
+                            "Already asked for this tool_name; do not repeat the question. "
+                            "Complete other feasible work or finish."
+                        )
                 # A later proposal may not guess an ID that only becomes known
                 # after a write in the same response. Replan with that observation.
                 validate_references(name, args, catalog, turn_evidence)
@@ -367,7 +382,18 @@ def run_agent(
                 }
             )
             if name == "sys.ask_missing_info":
-                reason, finish = "ask_missing_info", True
+                if not ask_continues:
+                    reason, finish = "ask_missing_info", True
+                else:
+                    asked_targets.add(args["tool_name"])
+                    ask_sent = True
+                    event.update(
+                        {
+                            "ask_continued": True,
+                            "observation_barrier": True,
+                            "deferred_proposals": len(plan) - index - 1,
+                        }
+                    )
                 trace.append(event)
                 break
             if (
@@ -391,6 +417,8 @@ def run_agent(
                 {"role": "assistant", "content": preamble, "tool_calls": proposals}
             )
             messages.extend(observations)
+            if ask_sent:
+                messages.append({"role": "user", "content": SYSTEM_ASK_CONTINUES})
     elapsed = time.monotonic() - started
     return {"tool_calls": env.get_tool_calls(), "state_hash": env.get_state_hash()}, {
         "elapsed_seconds": round(elapsed, 4),

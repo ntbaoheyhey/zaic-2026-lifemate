@@ -1,7 +1,7 @@
-# HANDOFF — PAUSED theo yêu cầu người dùng, 2026-11-02T08:39:01+07:00
+# HANDOFF — cập nhật 2026-11-02T09:52:23+07:00, E2 implementation complete
 ## Giai đoạn và cổng hiện tại
-TẠM DỪNG. Không tự chạy tiếp tới khi user yêu cầu tiếp tục.
-G0 đã qua; P1 xong; P2 iteration1 E1 đã hoàn tất/chấm điểm; E2 CHƯA code/chạy.
+User đã resume; tiếp tục P2 trực tiếp trong chat chính, không helper/subagent.
+G0 đã qua; P1 xong; P2 iteration2 E2 đã code/test, smoke pending; E1 đã hoàn tất/chấm điểm, không chạy lại.
 Nhánh codex/lifemate-autopilot; draft PR #6 vào codex/lifemate-baseline; chưa merge.
 Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
 ## Cấu hình tốt nhất hiện tại theo tiêu chí giữ/bỏ
@@ -10,9 +10,8 @@ Control dev-A gold16.2171052632/100;12 timeout;P95=30.0255s; audio dev-A chưa �
 Native có điểm cao hơn nhưng KHÔNG được promote vì không qua latency guard §6.2.
 Baseline CLI vẫn mặc định; chưa fine-tune, chưa G1/G2/G3.
 ## Job đang chạy
-Không có job model. E1 exit0 lúc08:33:22 ngày02/11/2026 UTC+7.
-Supervisor85768 và worker85777 không còn tồn tại; không cần kill hay resume inference.
-Không khởi chạy E2 hoặc model khác trong trạng thái paused.
+Không còn job được ghi nhận; kiểm last_job/output trước khi chạy tiếp.
+Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
 E1 native full152 cùng IDs control:29.0883458647/100, tăng12.8712406015 điểm.
 Paired bootstrap1000 CI95[7.1925516917,18.8347431078];34 thắng,8 thua,110 hòa.
@@ -31,17 +30,21 @@ Mỗi renderer baseline/native:3370 train+182 heldout assistant examples; roundt
 Native trainP95=8087tokens;137 train+24 heldout examples>8192 phải lọc trước P5.
 P4 reports research/lifemate/p4-training-partition-01.json và p4-gold-trajectories-01.json.
 Raw trajectories outputs/p4-gold-trajectories-01; ASR augmentation/final audit chưa làm; G3 chưa qua.
-105 tests qua không skip, Ruff lint/format toàn repo qua lần kiểm code cuối.
-## Bước tiếp theo — CHỈ SAU KHI USER RESUME
+114 tests qua không skip, Ruff lint/format toàn repo qua.
+E2 tests: no early stop, duplicate ask guard, invalid retry/history, turn/deadline limits, native barrier, CLI/provenance.
+## Bước tiếp theo
 Đọc AGENTS/HANDOFF/state, kiểm PID; không chạy lại E1 đã đủ152 và có metrics.
 E2 --ask-continues áp dụng retained baseline theo §6.1, không mặc định chọn native theo score riêng.
 Hypothesis: không dừng ngay sau ask có thể hoàn tất phần còn khả thi; chặn ask lặp cùng tool_name.
-Flag chưa có code/test; phải implement, full tests/Ruff, smoke10 rồi full152 cùng IDs/control/config.
+E2 flag đã implement cho baseline/native; mặc định False giữ nguyên control.
+114 unittest qua (không skip), Ruff lint/format toàn repo qua; CLI --help xác nhận flag.
+Run E2-ask-continues-smoke-01: explicit smoke10 manifest, baseline --ask-continues, timeout30.
+Sau smoke operational pass, full152 outputs/e2-ask-continues-dev-a-gold-01.jsonl; compare G0 control.
 E3 --recheck-empty-done cũng chưa code; làm sau E2 theo winner được giữ.
 Nếu baseline vẫn tốt nhất sau E1-E3, dừng P2 hỏi theo §6.4, tiếp tục P4 độc lập.
 P4 còn train ASR/slot filtering/final leak audit và completion-only loader.
 MLX stock PromptCompletionDataset bọc template lại; không dùng rendered strings trực tiếp với loader này.
-Khi resume, có thể bật lại automation hiện hữu30phút; không tạo lịch trùng.
+Automation hiện hữu đã bật lại ACTIVE mỗi30phút; không tạo lịch trùng.
 ## Giả thuyết và giới hạn
 Native cải thiện proxy có bằng chứng thống kê, nhưng chưa đạt latency; chưa điểm leaderboard/CUDA/A30.
 Train151/151 ask cuối chuỗi; E2 là thí nghiệm, không khẳng định nguyên nhân lỗi.
@@ -54,10 +57,10 @@ Source/config/data đổi phải output mới; không overwrite/resume khác pro
 CLI0.166.0; observed context258400; setting180880 scope total, runtime adoption chưa xác minh.
 Receipt ~/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json.
 Không tạo app-server hoặc sửa history; lưu file không phải native compaction.
-Automation lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t đã kiểm statusPAUSED, interval30phút.
+Automation lifemate-l-u-handoff-v-ti-p-t-c-m-i-30-ph-t đã kiểm statusACTIVE, interval30phút.
 Không helper/subagent; không merge/force-push/chi tiền.
 ## Cần người quyết
-User đã yêu cầu tạm dừng; chỉ tiếp tục khi user cho resume. Không có câu hỏi kỹ thuật mới.
+Không có; user đã resume. Giữ nguyên quy tắc gate và ngân sách.
 ## Ngân sách held-out
 Dev-B1/6 (G0 replay), validation0/2; gate_passed=[G0]. Không tăng bộ đếm ở checkpoint.
 P4 held-out chỉ id/audio_text metadata dedup, không labels/results/model eval.
