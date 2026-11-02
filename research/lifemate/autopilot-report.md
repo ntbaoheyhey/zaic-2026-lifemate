@@ -1,6 +1,6 @@
-# LifeMate — báo cáo dừng P2 theo §6.4
+# LifeMate — báo cáo tiến độ khi tạm dừng theo yêu cầu
 
-Cập nhật 2026-11-02T12:26:00+07:00. P2 dừng sau E1–E3; chưa hoàn thành chương trình hay có ứng viên nộp bài. Không còn model job chạy. Cần quyết định trước khi mở thêm thí nghiệm controller. [PR #6](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/6) giữ draft vào `codex/lifemate-baseline`.
+Cập nhật 2026-11-02T12:33:17+07:00. **Đã tạm dừng theo yêu cầu của bạn. Không có model job đang chạy.** E1–E3 đã hoàn tất và chấm đủ152 mẫu mỗi lượt. Bạn đã cho phép tối đa2 thí nghiệm tối ưu độ trễ native, giữ nguyên mọi cổng, rồi yêu cầu dừng trước khi triển khai; hiện0/2 thí nghiệm được bắt đầu. Chỉ tiếp tục khi bạn yêu cầu resume. Chưa hoàn thành chương trình hay có ứng viên nộp bài. [PR #6](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/6) giữ draft vào `codex/lifemate-baseline`.
 
 ## Kết quả đã đo
 
@@ -74,10 +74,12 @@ Bảng lấy từ toàn bộ `experiments.jsonl` tại thời điểm dừng. Đ
 | P4-slot-audit-implementation-01 | synthetic-tests | — | prepared | Train ASR slot-presence filtering implemented and tested; no model quality claim; G3 remains pending |
 | E3-recheck-empty-done-dev-A-gold-01 | dev-A | 16.2171 | discard | Zero paired gain across all152 cases; timeout increased12 to15, P95=30.0334s. Flag remains OFF. Baseline retained after E1-E3 triggers section6.4 stop and user decision. |
 
-## Quyết định cần người và bước tiếp theo
+## Quyết định đã chốt và việc làm sau khi bạn tiếp tục
 
-Theo §6.4, cần chọn hướng sau khi baseline vẫn retained. Đề xuất **cho phép tối đa2 thí nghiệm riêng tối ưu độ trễ trên native**, bắt đầu phân tích timing/truncation từ traces sẵn có, mỗi run đổi1 yếu tố và giữ nguyên mọi gate/held-out budget. Native đã có bằng chứng tăng điểm; mục tiêu là bảo toàn tín hiệu này khi giảm độ trễ. Chưa có bằng chứng các tối ưu đó sẽ đạt cổng, không tự hạ deadline hoặc nới tiêu chí.
+Điều kiện dừng §6.4 đã được thực thi. Bạn đã chọn **cho phép tối đa2 thí nghiệm riêng tối ưu độ trễ native, giữ nguyên mọi gate**. Ngay sau đó, bạn yêu cầu dừng và ghi báo cáo; quyền này được lưu nhưng chưa sử dụng (0/2). Hiện không còn câu hỏi quyết định pending.
 
-Lựa chọn khác: giữ P2 dừng, ưu tiên hoàn tất P4; chỉ bước vào P5 khi G3 qua và ghi nhận điều kiện plateau. P4 độc lập được §6.4 cho phép, nhưng heartbeat sẽ giữ trạng thái chờ quyết định theo chỉ dẫn checkpoint mới nhất. Chưa bắt đầu job ASR/training mới.
+Khi bạn yêu cầu tiếp tục: trước hết phân tích timing/truncation từ traces sẵn có để xác định prefill, decode, số lượt hay retry đang chiếm thời gian. Sau đó chốt tối đa2 thay đổi, mỗi thí nghiệm đổi1 yếu tố và dùng cùng ID/control/provenance. Giữ nguyên tiêu chí tăng điểm, timeout và P95; không tự hạ deadline để tạo số đo đẹp hay nới cổng. Native đã có bằng chứng tăng điểm, nhưng chưa có bằng chứng các tối ưu mới sẽ đạt gate.
 
-Giả thuyết còn mở: bottleneck native nằm ở prefill, decode, số lượt hay retry (cần phân tích timing); ASR làm mất slot bao nhiêu (chưa đo); LoRA cải thiện tool-use bao nhiêu (chưa train). Không lấy static review, test hay gold replay làm bằng chứng tăng điểm.
+P4 còn: ASR trên original train, lọc slot/trajectory ASR, final leakage audit và thống kê cuối; tích hợp custom exclusive-end loss trước training. P5 chỉ bắt đầu khi đủ điều kiện. Toàn bộ việc này đang tạm dừng; lịch checkpoint chỉ lưu trạng thái, không tự khởi động lại.
+
+Giả thuyết chưa kiểm chứng: nguồn latency native; tỷ lệ slot bị ASR làm mất; lợi ích của LoRA. Không lấy static review, unit test hoặc gold replay làm bằng chứng tăng điểm.
