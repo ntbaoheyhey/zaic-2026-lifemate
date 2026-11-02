@@ -1,10 +1,10 @@
-# HANDOFF — cập nhật 2026-11-02T14:51:23+07:00, PAUSED theo user
+# HANDOFF — cập nhật 2026-11-02T14:54:42+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
-P2, PAUSED: user nhắn tạm dừng trong phiên hiện tại; chỉ RESUME trực tiếp mới tiếp tục.
+P2, RUNNING: user gửi resume trong phiên này; bỏ PAUSED, tiếp E2n với provenance y nguyên.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
 Không helper/subagent. User đã yêu cầu RESUME và bảo toàn WIP.
 Chỉ làm trong phiên này; không gọi AI/phiên khác/API AI ngoài. Kaggle chỉ chuẩn bị artifact.
-Đã đọc toàn bộ prompt v3; L1 PID+command+start time khớp state, không khởi chạy trùng.
+L1 đã xong/chấm/discard,không chạy lại;E2n resume đã kiểm PID+command+start time.
 Branch codex/lifemate-autopilot; draft PR#6 vào codex/lifemate-baseline, không merge.
 Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
 ## Cấu hình tốt nhất hiện tại
@@ -14,10 +14,10 @@ So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
-Không còn job model: E2n supervisor88515/worker88516 đã dừng, identity/start time kiểm trước SIGTERM.
-E2n-dev-A-gold-01 interrupted-user-pause; output 50/152,trace 50 records;không chấm partial.
-Giữ outputs/e2n-dev-a-gold-01.* và log outputs/logs/e2n-dev-a-gold-01-worker.log; không ghi đè.
-Khi RESUME: kiểm job và provenance trước; tiếp E2n --resume nếu source/model/data còn y nguyên.
+E2n-dev-A-gold-01 resumed: supervisor PID95959,worker PID95960;identity/start time đã xác minh.
+Resume 2026-11-02T14:54:07+07:00 từ50/152 cặp output/trace nguyên vẹn;không chạy lại50 mẫu đã xong.
+Log outputs/logs/e2n-dev-a-gold-01-worker.log;output outputs/e2n-dev-a-gold-01.jsonl.
+Source/model/data hashes khớp plan;PID/command/artifacts trong state;giữ src/lifemate bất biến.
 ## Bước vừa xong
 A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
 E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
@@ -28,7 +28,7 @@ PR#6 đã cập nhật; giữ draft. A0 commit b034b00 đã push lên origin.
 Latency CPU đã review/test: native prefill65.706%,length4/466=0.858%; không đủ E4n>3%.
 E2 baseline ask_continued kích hoạt24/152; không sửa journal/summary cũ.
 L1 token audit: prompt mean5231.01→4274.66 (-18.282%); SYSTEM376 token.
-Không suy ra chất lượng/tốc độ từ token audit; L1 smoke10/full152 đã xong, full chưa chấm.
+Không suy ra chất lượng/tốc độ từ token audit;L1 full152 đã chấm/discard,giữ C1.
 Tool/overhead không đo riêng; timeout prompt không ghi nên báo unknown, không bịa.
 P4 scripts/asr_slot_audit.py đã code/test8; toàn suite138 unittest/Ruff qua, không skip.
 Lọc mọi non-fuzzy scalar target theo ASR user turns; gold-absent không gọi là ASR-loss.
@@ -57,8 +57,8 @@ P4 ASR export audit hoàn tất code/test:178 unittest PASS/no skip,Ruff PASS.
 Report p4-asr-export-audit-implementation-01.json; audit thực chưa chạy vì ASR còn queued.
 Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate counts/groups/tokens;G3 chưa qua.
 ## Bước tiếp theo
-Chỉ làm sau RESUME mới. C799e83 đã commit/push ASR audit;181 unittest PASS/no skip,Ruff PASS.
-WIP chưa commit: scripts/prepare_lora_plan.py,tests/test_lora_plan.py,p5-lora-static-plan-01.json.
+ASR audit c799e83 đã push;LoRA static plan code/report đã hoàn tất,không phải G3/G4.
+P5 static plan đã kiểm181 unittest/Ruff;report p5-lora-static-plan-01.json;chưa training.
 Static LoRA:124 modules/16 layers,16,232,448 adapter params dự kiến;scale2=alpha32/rank16;chưa train.
 Stock MLX resume chỉ adapter, chưa optimizer/RNG/data position; cần xử lý trước training thật.
 P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff lint+format PASS.
@@ -77,14 +77,14 @@ Bare nohup từng mất worker; dùng detach_job/launch_job + PID identity/start
 Cache aligned512 có parity:baseline26/26,native36/36. Không tái chạy E1/E2/E3 cũ.
 Ruff ở .venv/bin/ruff; Python ở .venv-full/bin/python; no-dev-leak cần LIFEMATE_DATA_ROOT.
 ## Lịch và hạn (mục 4)
-Hôm nay02/11 VN:A0/CUDA prep/L1 xong;E2n bị ngắt theo user;chờ RESUME.
-Ngày VN02/11 chưa trễ hạn; hiện PAUSED theo yêu cầu mới của user, không tự resume.
+Hôm nay02/11 VN:A0/CUDA prep/L1 xong;E2n tiếp từ50/152 theo RESUME mới.
+Ngày VN02/11 chưa trễ hạn;RUNNING theo RESUME;không tạo automation/heartbeat.
 03/11 latency;03–05/11 P2<=10 vòng mới gồm<=4 L;plateau3 discard thì sang việc tiếp.
 04/11 đêm train ASR;05/11 G1;06/11 audio G2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
 Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
 ## Hàng đợi job
-State queue: E2n interrupted-user-pause; E3n/P4 ASR planned, không tự khởi chạy.
+State queue: E2n running;E3n/P4 ASR planned,chỉ khởi khi model slot trống và đủ điều kiện.
 L-analysis/L1 đã chấm/discard,không chạy lại;E2n partial chưa quyết định;consecutive discards1.
 Sau L-run đủ điều kiện:E2n ask-continues, E3n recheck-empty-done trên best native.
 P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
