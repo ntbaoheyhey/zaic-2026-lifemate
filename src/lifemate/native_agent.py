@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import copy
 import json
+import math
 import re
 import time
 
@@ -263,7 +264,15 @@ def run_agent(
     compact_tool_spec=False,
     normalize_arguments=False,
     ask_policy_fix=False,
+    block_repeated_calls=False,
+    soft_stop_seconds=0.0,
 ):
+    if (
+        not isinstance(soft_stop_seconds, (int, float))
+        or not math.isfinite(soft_stop_seconds)
+        or soft_stop_seconds < 0
+    ):
+        raise ValueError("soft-stop-seconds must be a finite nonnegative number")
     started = time.monotonic()
     if hasattr(backend, "tokenizer"):
         template = getattr(backend.tokenizer, "chat_template", None)
@@ -312,10 +321,24 @@ def run_agent(
     )
     trace, reason = [], "max_steps"
     asked_targets = set()
+    executed_signatures = set()
+    soft_stop_requested = False
     for step in range(max_steps):
         if time.monotonic() - started >= timeout:
             reason = "timeout"
             break
+        if (
+            soft_stop_seconds
+            and not soft_stop_requested
+            and started + timeout - time.monotonic() < soft_stop_seconds
+        ):
+            messages.append(
+                {
+                    "role": "user",
+                    "content": "Thời gian xử lý sắp hết. Kết thúc ngay bằng câu trả lời ngắn dựa trên kết quả đã có. Không gọi thêm công cụ.",
+                }
+            )
+            soft_stop_requested = True
         try:
             reply = backend.complete(
                 messages, tools=tools, max_tokens=max_tokens, deadline=started + timeout
@@ -345,6 +368,8 @@ def run_agent(
             **generation_metrics(backend),
             "executed_call_count": len(env.get_tool_calls()),
         }
+        if soft_stop_requested:
+            base_event["soft_stop_requested"] = True
         try:
             plan, preamble = parse_native_plan(
                 reply, catalog, normalize_arguments=normalize_arguments
@@ -367,6 +392,16 @@ def run_agent(
                 }
             )
             continue
+        if plan and soft_stop_requested:
+            reason = "soft_stop"
+            trace.append(
+                {
+                    **base_event,
+                    "not_executed": "soft stop",
+                    "proposals_blocked": len(plan),
+                }
+            )
+            break
         if not plan:
             if recheck_empty_done and step == 0 and not env.get_tool_calls():
                 trace.append({**base_event, "empty_done_rechecked": True})
@@ -444,6 +479,43 @@ def run_agent(
                     }
                 )
                 break
+            signature = (
+                (
+                    name,
+                    json.dumps(
+                        args,
+                        sort_keys=True,
+                        ensure_ascii=False,
+                        separators=(",", ":"),
+                        allow_nan=False,
+                    ),
+                )
+                if block_repeated_calls
+                else None
+            )
+            if block_repeated_calls and signature in executed_signatures:
+                result = {
+                    "ok": False,
+                    "not_executed": True,
+                    "error": "This identical call was already executed in this sample. Use its result or finish.",
+                }
+                observations.append(
+                    {
+                        "role": "tool",
+                        "name": name,
+                        "tool_call_id": call_id,
+                        "content": json.dumps(result, ensure_ascii=False),
+                    }
+                )
+                trace.append(
+                    {
+                        **event,
+                        "repeated_call_blocked": True,
+                        "deferred_proposals": len(plan) - index - 1,
+                    }
+                )
+                break
+            before_calls = len(env.get_tool_calls()) if block_repeated_calls else 0
             try:
                 result = env.call(name, args)
             except Exception as error:  # noqa: BLE001 - retain runtime's actual call log
@@ -456,6 +528,8 @@ def run_agent(
                     }
                 )
                 break
+            if block_repeated_calls and len(env.get_tool_calls()) > before_calls:
+                executed_signatures.add(signature)
             evidence.update(evidence_strings(result))
             observations.append(
                 {

@@ -27,12 +27,16 @@ def run_sample(
     compact_tool_spec=False,
     normalize_arguments=False,
     ask_policy_fix=False,
+    block_repeated_calls=False,
+    soft_stop_seconds=0.0,
 ):
     """One existing environment; includes all history ASR in sample timing."""
     if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
         raise ValueError("Unknown controller")
     if ask_policy_fix and controller != "native":
         raise ValueError("ask-policy-fix supports native only")
+    if (block_repeated_calls or soft_stop_seconds) and controller != "native":
+        raise ValueError("latency controls support native only")
     if normalize_arguments and controller != "native":
         raise ValueError("normalize-arguments supports native only")
     if compact_tool_spec and controller != "native":
@@ -76,6 +80,10 @@ def run_sample(
             options["compact_tool_spec"] = True
         if ask_policy_fix:
             options["ask_policy_fix"] = True
+        if block_repeated_calls:
+            options["block_repeated_calls"] = True
+        if soft_stop_seconds:
+            options["soft_stop_seconds"] = soft_stop_seconds
         prediction, trace = agent(
             item, catalog, env, backend, max_steps, remaining, max_tokens, **options
         )

@@ -6,6 +6,7 @@ import argparse
 import hashlib
 import importlib.metadata
 import json
+import math
 import os
 import random
 import statistics
@@ -77,6 +78,18 @@ def parameter_budget(llm_count, asr_count, adapter_count):
     }
 
 
+def real_parameter_count(path):
+    """Count all unquantized artifact tensors; retain the packed MLX audit."""
+    if read(Path(path) / "config.json").get("quantization"):
+        return audit(path)["conservative_elements_including_auxiliary"]
+    tensors, _ = read_headers(path)
+    if any(
+        spec["dtype"] not in {"BF16", "F16", "F32", "F64"} for spec in tensors.values()
+    ):
+        raise ValueError("Unquantized checkpoint contains unsupported tensor storage")
+    return sum(math.prod(spec["shape"]) for spec in tensors.values())
+
+
 def attach_adapters(model, plan):
     from mlx.utils import tree_flatten
     from mlx_lm.tuner.lora import LoRALinear
@@ -137,7 +150,10 @@ def prepare(args):
         rank=args.rank,
         alpha=args.alpha,
     )
-    llm_audit, asr_audit = audit(args.model), audit(args.asr)
+    llm_count, asr_count = (
+        real_parameter_count(args.model),
+        real_parameter_count(args.asr),
+    )
     counts = {
         "declared": parameter_budget(
             entry["base_parameter_count"],
@@ -145,8 +161,8 @@ def prepare(args):
             plan["planned_adapter_parameters"],
         ),
         "real_conservative": parameter_budget(
-            llm_audit["conservative_elements_including_auxiliary"],
-            asr_audit["conservative_elements_including_auxiliary"],
+            llm_count,
+            asr_count,
             plan["planned_adapter_parameters"],
         ),
     }

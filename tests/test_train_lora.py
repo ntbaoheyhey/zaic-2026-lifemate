@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -14,6 +15,23 @@ spec.loader.exec_module(runner)
 
 
 class RunnerMetadataTests(unittest.TestCase):
+    def test_unquantized_count_does_not_use_packed_audit(self):
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "config.json").write_text("{}")
+            headers = {
+                "weight": {"shape": [3, 4], "dtype": "BF16"},
+                "norm": {"shape": [4], "dtype": "F32"},
+            }
+            with (
+                patch.object(runner, "read_headers", return_value=(headers, [])),
+                patch.object(runner, "audit") as packed,
+            ):
+                self.assertEqual(runner.real_parameter_count(folder), 16)
+                packed.assert_not_called()
+                headers["weight"]["dtype"] = "U32"
+                with self.assertRaises(ValueError):
+                    runner.real_parameter_count(folder)
+
     def test_hf_and_mlx_prefix_normalization_and_collision(self):
         tensor = {"shape": [2, 4], "dtype": "BF16"}
         old = {"model.language_model.layers.16.mlp.up_proj.weight": tensor}

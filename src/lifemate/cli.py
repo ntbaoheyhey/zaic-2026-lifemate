@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import subprocess
 import time
@@ -111,6 +112,17 @@ def main():
                 action="store_true",
                 help="Experimental: one reminder on turn0 completion without actual calls",
             )
+            p.add_argument(
+                "--block-repeated-calls",
+                action="store_true",
+                help="Experimental native identical-call guard",
+            )
+            p.add_argument(
+                "--soft-stop-seconds",
+                type=float,
+                default=0.0,
+                help="Experimental native remaining-time threshold; zero disables",
+            )
             p.add_argument("--timeout", type=float, default=30)
             p.add_argument("--max-steps", type=int, default=10)
             p.add_argument("--max-tokens", type=int, default=256)
@@ -134,6 +146,13 @@ def main():
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
     args = parser.parse_args()
+    if args.command == "infer":
+        if not math.isfinite(args.soft_stop_seconds) or args.soft_stop_seconds < 0:
+            parser.error("--soft-stop-seconds must be finite and nonnegative")
+        if (
+            args.block_repeated_calls or args.soft_stop_seconds
+        ) and args.controller != "native":
+            parser.error("Latency controls support --controller native only")
     if args.command == "infer" and args.ask_policy_fix and args.controller != "native":
         parser.error("--ask-policy-fix supports native only")
     if (
@@ -364,6 +383,8 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 compact_tool_spec=getattr(args, "compact_tool_spec", False),
                 normalize_arguments=getattr(args, "normalize_arguments", False),
                 ask_policy_fix=getattr(args, "ask_policy_fix", False),
+                block_repeated_calls=getattr(args, "block_repeated_calls", False),
+                soft_stop_seconds=getattr(args, "soft_stop_seconds", 0.0),
             )
             store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
             print(
