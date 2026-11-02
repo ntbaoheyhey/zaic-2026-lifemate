@@ -6,7 +6,11 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from completion_dataset import RawCompletionDataset, load_completion_dataset
+from completion_dataset import (
+    RawCompletionDataset,
+    completion_target_mask,
+    load_completion_dataset,
+)
 
 
 class Tokenizer:
@@ -36,10 +40,24 @@ class CompletionDatasetTests(unittest.TestCase):
         row = example()
         data = RawCompletionDataset([row], Tokenizer(), {"t"})
         tokens, offset = data.process(data[0])
-        # MLX default_loss shifts targets by one and compares target index >= offset.
-        supervised = [tokens[i] for i in range(1, len(tokens)) if i >= offset]
+        mask = completion_target_mask(offset, len(tokens), len(tokens))
+        supervised = [
+            token for token, active in zip(tokens[1:], mask, strict=True) if active
+        ]
         self.assertEqual(bytes(supervised).decode(), row["completion"])
         self.assertEqual(bytes(tokens[:offset]).decode(), row["prompt"])
+
+    def test_padding_and_prompt_tokens_are_never_supervised(self):
+        # Token0/1 are prompt; token2/3 are completion incl EOS; token4+ are padding.
+        self.assertEqual(
+            completion_target_mask(2, 4, 8),
+            [False, True, True, False, False, False, False],
+        )
+        self.assertEqual(sum(completion_target_mask(2, 4, 8)), 2)
+        self.assertEqual(sum(completion_target_mask(2, 4, 4)), 2)
+        for values in [(0, 4, 8), (4, 4, 8), (2, 8, 4)]:
+            with self.subTest(values=values), self.assertRaises(ValueError):
+                completion_target_mask(*values)
 
     def test_long_examples_are_dropped_whole_without_touching_original(self):
         short = example()

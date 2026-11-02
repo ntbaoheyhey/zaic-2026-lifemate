@@ -11,6 +11,21 @@ import json
 from pathlib import Path
 
 
+def completion_target_mask(prompt_offset, sequence_length, padded_length):
+    """Boolean mask for causal target indices 1..padded_length-1.
+
+    The exclusive sequence end is important: index sequence_length is already
+    padding. This CPU reference must also be respected by the eventual loss.
+    """
+    if not all(type(v) is int for v in (prompt_offset, sequence_length, padded_length)):
+        raise TypeError("Mask dimensions must be integers")
+    if not 0 < prompt_offset < sequence_length <= padded_length:
+        raise ValueError("Require prompt < complete sequence <= padded batch")
+    return [
+        prompt_offset <= index < sequence_length for index in range(1, padded_length)
+    ]
+
+
 class RawCompletionDataset:
     def __init__(self, rows, tokenizer, allowed_source_ids, max_seq_length=8192):
         if type(max_seq_length) is not int or max_seq_length < 2:

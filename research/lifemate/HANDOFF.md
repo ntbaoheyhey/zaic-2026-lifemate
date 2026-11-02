@@ -11,13 +11,15 @@ Native có điểm cao hơn nhưng KHÔNG được promote vì không qua latenc
 Baseline CLI vẫn mặc định; chưa fine-tune, chưa G1/G2/G3.
 ## Job đang chạy
 E2-ask-continues-dev-A-gold-01: supervisor PID10559, worker PID10561; active=True.
-Snapshot 2026-11-02T10:06:14+07:00: 42/152, ETA khoảng1529s.
+Snapshot 2026-11-02T10:14:46+07:00: 77/152, ETA khoảng1054s.
 Log outputs/logs/e2-ask-continues-dev-a-gold-01-worker.log; output outputs/e2-ask-continues-dev-a-gold-01.jsonl; command/identity trong state.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
 P4 raw completion dataset adapter đã code/test, không bọc chat template lần hai.
 Chỉ mask completion, chặn sai original-train subset, drop whole samples quá dài; chưa train.
-120 tests/Ruff toàn repo qua; real-data loader audit chờ E2 xong để tránh ảnh hưởng timing.
+121 tests/Ruff toàn repo qua; real-data loader audit chờ E2 xong để tránh ảnh hưởng timing.
+Synthetic audit MLX0.32.2 default_loss đếm thêm padding target khi dùng <=length; xem p4-loss-mask-audit.json.
+CPU mask reference dùng index<length đã test; cần custom MLX loss trước P5, không sửa dependency/không train.
 E2 smoke01 đủ10, timeout0/error0,2 mẫu có ask-continue,10 repeated asks bị chặn.
 Không chấm score smoke; nguồn a675ac4,114 tests/Ruff qua.
 E1 native full152 cùng IDs control:29.0883458647/100, tăng12.8712406015 điểm.

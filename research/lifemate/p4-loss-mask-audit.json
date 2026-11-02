@@ -1,0 +1,15 @@
+{
+  "kind": "Synthetic CPU audit of installed MLX loss arithmetic; no model/data evaluation",
+  "mlx_lm_version": "0.32.2",
+  "trainer_sha256": "0b6027fdb11803e951ceee52c83a81f82daa922ea8c6b7ca6888953461064e8e",
+  "synthetic_dimensions": {
+    "prompt_tokens": 2,
+    "sequence_tokens": 4,
+    "padded_tokens": 8
+  },
+  "installed_default_supervised_targets": 3,
+  "correct_completion_targets": 2,
+  "finding": "Installed default_loss uses target_index <= sequence_length; the first padding target is counted when a sequence is padded. The exclusive end must be respected by the eventual training loss.",
+  "cpu_reference": "scripts/completion_dataset.py:completion_target_mask",
+  "status": "Reference and tests ready; custom MLX loss/integration still required at P5; no training started."
+}
