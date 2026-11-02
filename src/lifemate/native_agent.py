@@ -25,6 +25,18 @@ SYSTEM = (
     + CONTROL_SYSTEM.split("Trước khi kết thúc,", 1)[1]
 )
 
+# E9: original train has 151/151 asks last (p1-diagnosis.md). This is a
+# prompt-only experiment; execution, validation and call accounting stay intact.
+SYSTEM_ASK_POLICY_FIX = """Quy tắc hỏi thông tin thiếu cho yêu cầu cuối:
+Đối chiếu schema của tool đích: chỉ hỏi khi còn thiếu argument thuộc required.
+Trước khi hỏi, tìm giá trị trong input/yêu cầu, context, history và kết quả read.
+Nếu tool đọc phù hợp có thể cung cấp giá trị, gọi và đọc kết quả trước khi quyết định hỏi; không đọc thừa.
+Chỉ dùng sys.ask_missing_info khi argument required vẫn không suy ra được từ các nguồn đó.
+Không hỏi cho argument optional hoặc giá trị đã có hay suy ra chắc chắn được. Không đoán hoặc bịa giá trị còn thiếu.
+Hoàn tất mọi phần độc lập đã đủ thông tin trước; đặt sys.ask_missing_info ở cuối chuỗi tool call của yêu cầu.
+tool_name là tool đích; params chỉ gồm tên các argument required còn thiếu, theo đúng schema.
+"""
+
 
 def compact_schema(schema):
     """Remove schema annotations only; retain property names and all constraints."""
@@ -55,13 +67,14 @@ def compact_schema(schema):
     return result
 
 
-def build_messages(item):
+def build_messages(item, *, ask_policy_fix=False):
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
     messages = [
         {
             "role": "system",
             "content": SYSTEM
+            + ("\n" + SYSTEM_ASK_POLICY_FIX if ask_policy_fix else "")
             + "\nCURRENT CONTEXT:\n"
             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
         }
@@ -244,6 +257,7 @@ def run_agent(
     recheck_empty_done=False,
     compact_tool_spec=False,
     normalize_arguments=False,
+    ask_policy_fix=False,
 ):
     started = time.monotonic()
     if hasattr(backend, "tokenizer"):
@@ -287,7 +301,7 @@ def run_agent(
             }
             for tool in tools
         ]
-    messages = build_messages(item)
+    messages = build_messages(item, ask_policy_fix=ask_policy_fix)
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
     )

@@ -1,0 +1,120 @@
+{
+  "id": "T004-E9-integration-01",
+  "status": "implemented-cpu-verified",
+  "at": "2026-11-02T18:05:45+07:00",
+  "goal_link": "criterion 2",
+  "base_commit": "124485c34e6a50154e7e84f4f81687664432a380",
+  "preparation_commit": "bbab8b9d33c95b0dfc90b00ac3ffdd04f6145e04",
+  "preparation_report": "research/lifemate/e9-ask-policy-preparation-01.json",
+  "changed_files_sha256": {
+    "src/lifemate/cli.py": "cf4d01dc375d55ef6c278fd98ebfe610606f8757e39942e1ae3edbd36f6bb071",
+    "src/lifemate/pipeline.py": "7c4655c52512f30956935d382c181eb7d1af6333bdadb718f376d0f655d7108d",
+    "src/lifemate/native_agent.py": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+    "tests/test_ask_policy_fix.py": "5f3103320b6f87207b7006d20c236594131c981a48925f6e4d24e2d880acbf29"
+  },
+  "flag": "--ask-policy-fix",
+  "default": false,
+  "controller": "native-only",
+  "scope": "SYSTEM prompt only; CLI -> pipeline -> native; no runtime call rewriting",
+  "policy": {
+    "ask_last": "Finish independently feasible work before asking; supported by 151/151 original-train asks appearing last.",
+    "required_only": "Ask only for arguments declared required by the target schema. This is the explicit v3 section 7.1 rule; 91/151 train asked parameters are declared required, so no claim of universal gold agreement.",
+    "grounding": "Use input/request, context, history and relevant read results first. Ask only when the required value remains unresolved; no guessing, optional asks or redundant reads.",
+    "tool_specificity": "The only concrete tool name in the policy is sys.ask_missing_info. tool_name and params follow the provided schema."
+  },
+  "train_statistics": {
+    "kind": "original-train-label-aggregate-no-inference",
+    "source_partition": "outputs/splits.json:train",
+    "source_sha256": {
+      "splits": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+      "dataset": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+      "catalog": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0",
+      "audit_script": "b13e55f37e6c856e3c02c0e73e9c035513ceeaa8df9841c0232b702c421e1547"
+    },
+    "selection_sha256": "8560717f0a9c60d7c122b8673873df33db29d30b9a7e4db2148d64c182b184e4",
+    "counts": {
+      "train_samples": 1081,
+      "gold_calls": 2477,
+      "ask_samples": 151,
+      "ask_only_samples": 42,
+      "ask_plus_action_samples": 109,
+      "ask_calls": 151,
+      "ask_last": 151,
+      "schema_auditable_asks": 151,
+      "asked_params": 151,
+      "asked_required_params": 91
+    },
+    "heldout_access": "No held-out labels/results inspected; only original-train rows contribute. File bytes hashed for provenance.",
+    "limits": "Order/schema counts do not establish semantic missingness, derivability, model quality or latency. Required-only and grounding rules are prescribed by v3 section 7.1."
+  },
+  "statistics_reuse": "Existing audit reused after verifying identical dataset/catalog/split/audit-script hashes. No new label audit or inference.",
+  "integration": {
+    "method": "Manually integrated the prepared additions onto current E10 source; did not overwrite shared files from the old stage.",
+    "e10": "Independent default-off flags; normalization parser/module unchanged. Regression checks all four boolean combinations.",
+    "default_off": "Original SYSTEM AST and messages unchanged when omitted/false; baseline remains the CLI default until G1.",
+    "provenance": "run.json records ask_policy_fix and normalize_arguments independently. Changing ask_policy_fix rejects strict resume before loading a model.",
+    "accounting": "One ToolEnv per sample; actual calls, observations, validation, input whitelist and ask-continues behavior preserved."
+  },
+  "source_safety": {
+    "previous_job": "E2n-dev-A-gold-01",
+    "pid": 9057,
+    "worker_pid": 9058,
+    "start": "2026-11-02T17:16:42+07:00",
+    "ended": "2026-11-02T17:33:10+07:00",
+    "verified_absent_before_edit": true,
+    "run_status": "complete",
+    "running_jobs": [],
+    "output_artifacts_unchanged": true,
+    "model_started": false
+  },
+  "validation": {
+    "full_unittest": {
+      "result": "PASS",
+      "tests": 219,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/unittest.log"
+    },
+    "new_tests": {
+      "result": "PASS",
+      "tests": 8,
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/ask-policy-02.log"
+    },
+    "no_dev_leak": {
+      "result": "PASS",
+      "tests": 2,
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/no-dev-leak.log"
+    },
+    "ruff_check": {
+      "result": "PASS",
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/ruff-check.log"
+    },
+    "ruff_format": {
+      "result": "PASS",
+      "files": 106,
+      "log": ".codex-orchestrator/verification/T004-e9-integration-01/ruff-format.log"
+    },
+    "cli_help": ".codex-orchestrator/verification/T004-e9-integration-01/cli-help.log",
+    "integrity": ".codex-orchestrator/verification/T004-e9-integration-01/precommit-integrity.json",
+    "commands": [
+      "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests",
+      "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p 'test_ask_policy_fix.py' -v",
+      "LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests -p 'test_no_dev_leak.py' -v",
+      ".venv/bin/ruff check .",
+      ".venv/bin/ruff format --check .",
+      ".venv-full/bin/python -m lifemate.cli infer --help"
+    ]
+  },
+  "heldout": {
+    "dev_b_uses": 1,
+    "validation_uses": 0,
+    "unchanged": true,
+    "p2_iterations_consumed": 0
+  },
+  "limitations": [
+    "Synthetic CPU tests establish prompt/routing/accounting contracts only. Semantic model compliance, quality and latency are not measured.",
+    "No model, ASR, training, held-out evaluation, new model/data or weight download.",
+    "Existing T005 owns E9 inference and remains subject to P2 budget/plateau; T004 launches no job.",
+    "Prepared patch and preparation report are historical artifacts, preserved unchanged; do not apply the old patch over integrated source."
+  ],
+  "evidence_dir": ".codex-orchestrator/verification/T004-e9-integration-01"
+}

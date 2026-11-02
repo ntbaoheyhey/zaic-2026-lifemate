@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T17:53:51+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T18:05:45+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -21,6 +21,13 @@ outputs/logs/e2n-dev-a-gold-01-worker.log;outputs/e2n-dev-a-gold-01.jsonl + .tra
 T002 đã evaluate/bootstrap1000 seed2026/v3 gate:discard;original87 bytes+provenance giữ nguyên,152 trace pairs khớp.
 Không relaunch E2n;best C1 giữ nguyên,discards2;P2 mới2/10,latency1/4,dev-B1/6,validation0/2.
 ## Bước vừa xong
+T004 E9 --ask-policy-fix native-only default OFF đã tích hợp CLI→pipeline→native sau E2n exit; giữ E10 độc lập OFF.
+SYSTEM:ask cuối sau phần khả thi;chỉ required chưa suy ra từ input/context/history/read;không bịa giá trị/optional asks.
+Train audit giữ nguyên:151/151 ask cuối,91/151 params required;required-only theo v3§7.1,không suy chất lượng.
+8 tests E9 mới;full219/no skips,no-dev-leak2,Ruff lint+format PASS;evidence .codex-orchestrator/verification/T004-e9-integration-01/.
+Report e9-ask-policy-integration-01.json;journal T004-E9-integration-01;state.t004_verification giữ receipt commit/push.
+Không model/held-out/P2 use;baseline CLI giữ đến G1;T005 inference chỉ khi budget/plateau cho phép.
+Patch/preparation report cũ giữ lịch sử;đã tích hợp thủ công trên E10,không áp dụng lại patch cũ.
 T002 E2n:score29.0883458647,delta0,CI95[0,0],paired152 equal;ask_continued0 events/0 samples (C1 cũng0).
 Timeout8 so C1=9;P9530.0123s so30.0214s;empty7/11 và rare22.8 giữ nguyên;v3 gain FAIL,latency PASS.
 Discard theo v3§3.2.6,flag OFF,C1 giữ;consecutive discards1→2,plateau3 chưa tới;không suy CUDA/audio.
@@ -73,17 +80,10 @@ Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate
 P5 checkpoint storage CPU đã xong:186 unittest/no skip,Ruff sạch;chưa tích hợp full trainer.
 Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cursor/BF16 được giữ.
 ## Bước tiếp theo
-T004 E9 --ask-policy-fix default OFF,native-only; đã chuẩn bị ngoài source job, chưa tích hợp.
-Patch research/lifemate/e9-ask-policy-fix-prepared.patch; report e9-ask-policy-preparation-01.json.
-Isolated outputs/t004-e9-prep-01:202 tests/no skip+Ruff PASS;live195+Ruff PASS;src chưa đổi.
-Train1081 audit:151/151 ask cuối;91/151 params thuộc required;required-only theo v3,không suy chất lượng.
-T004 evidence .codex-orchestrator/verification/T004-e9-01/;old PID9057/9058 đã kết thúc17:33:10 VN.
-T004 phải rebase patch trên E10:git apply --check FAIL tại cli/pipeline/native;giữ2 flags độc lập OFF,full tests/Ruff.
-Không copy đè shared files từ E9 stage;T004 tích hợp sau rebase;T005 inference vẫn theo budget/plateau.
 T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
 Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
-Queue orchestrator: T001/T002/T006 DONE;T003 E3n tiếp theo;T004 E9 rebase;T008 G1;queue.json chỉ đọc.
-T005/T007 chạy E9/E10 sau implementation và khi ngân sách/plateau cho phép; queue.json chỉ đọc.
+Queue orchestrator: T001/T002/T004/T006 implementation DONE;T003 E3n tiếp theo;T008 G1;queue.json chỉ đọc.
+T005/T007 chạy E9/E10 khi ngân sách/plateau cho phép;implementation cả hai đã xong; queue.json chỉ đọc.
 Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
 scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
 Có accumulation/final-short-group, token-weighted eval, patience, provenance/cursor/nonfinite guards.

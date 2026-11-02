@@ -124,11 +124,18 @@ def main():
                 action="store_true",
                 help="Experimental native schema-directed number/bool and enum normalization",
             )
+            p.add_argument(
+                "--ask-policy-fix",
+                action="store_true",
+                help="Experimental native prompt: ask last, only for required arguments unresolved by input/history/read results",
+            )
             p.add_argument("--context-limit", type=int, default=16384)
         else:
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
     args = parser.parse_args()
+    if args.command == "infer" and args.ask_policy_fix and args.controller != "native":
+        parser.error("--ask-policy-fix supports native only")
     if (
         args.command == "infer"
         and args.normalize_arguments
@@ -356,6 +363,7 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 recheck_empty_done=getattr(args, "recheck_empty_done", False),
                 compact_tool_spec=getattr(args, "compact_tool_spec", False),
                 normalize_arguments=getattr(args, "normalize_arguments", False),
+                ask_policy_fix=getattr(args, "ask_policy_fix", False),
             )
             store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
             print(
