@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T21:18:37+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T21:38:08+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 FROZEN vì3 discard;best C1;T008 G1 đã chốt FAIL latency;tiếp P3/P4/G3 theo v3,không đợi approval.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -23,7 +23,7 @@ Candidate52551/52552(start20:24:52)absent,exit0 at20:44:55 VN;control44118/44121
 Artifacts outputs/g1-{control,c1}-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;80/80 mỗi member,actual calls190/202.
 Logs outputs/logs/g1-c1-dev-b-gold-01-worker.log/supervisor.log;tail -n5 only;không job G1 còn chạy.
 Candidate35 integrity checks PASS;13 source+11 model hashes/data/80 IDs pinned;evaluate từ outputs/g1-source-01 snapshot.
-Live T006 source khác sau inference,giữ bất biến trong lượt T008;ASR source lock còn theo T009,không sửa src.
+Live T006 source khác sau G1 inference;T009 đã verify ASR source hash và release source lock sau exit0.
 Summaries g1-control-dev-b-gold-summary-02.json và g1-c1-dev-b-gold-summary-01.json;old outputs giữ nguyên.
 Pair G1-baseline-C1-dev-B-gold-01=1 use;historical1+pair1=dev-B2/6,validation0/2;reservation+both aggregate journal once.
 Plan g1-confirmation-plan-01.json;reservation g1-reservation-01.json;control summary01/P95 correction02 giữ lịch sử.
@@ -72,19 +72,21 @@ Mỗi renderer3370 train+182 loss-heldout;gold export audit1080 sources PASS,exa
 Loader completion-only;loss exclusive-end,token-weighted eval,không padding;MLX default_loss cũ sai padding.
 Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final training config.
 Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
-T009 ASR EXIT0 at21:13:58 VN;62063/62064(start21:02:22)absent,T008 checked;T009 final audit/journal PENDING.
-Full provenance mới:1080 original-train sources/3516 audio hashes,10 model files,15 source files;checkpoint match.
-Command state.queue:transcribe_training.py --root dataset --manifest outputs/p4-training-partition-01/manifest.json --asr-model models/qwen3-asr-0.6b-8bit --output-dir outputs/p4-train-asr-01 --resume.
-Checkpoint/transcripts/report outputs/p4-train-asr-01/;worker reports3516/3516;T009 verifies final coverage/provenance;G3 chưa qua.
-Worker outputs/logs/p4-train-asr-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only;recheck900s.
-ASR pinned source giữ nguyên để T009 final verify:src/lifemate/*.py,transcribe_training.py,build_trajectories.py/model/audio/manifest.
-T008 G1 snapshot FAIL latency;CLI baseline,C1 explicit fallback;không đổi source;T009 sở hữu completion audit.
-Launch report p4-train-asr-launch-01.json;journal P4-train-ASR-01-launch-01;chưa final run record,không G3/quality claim.
-Evidence .codex-orchestrator/verification/T009-launch-01/;provenance.json pins all hashes;228 unittest/no skips,Ruff106 PASS.
-Dev-B2/6,validation0/2;splits và read-only queue.json giữ nguyên;source commitdd6b571;no source edits.
-ASR slot audit/augmentation/export audit code+tests xong;chưa audit thực vì chưa ASR;lọc non-fuzzy gold-present scalars.
+T009 ASR COMPLETE verified:1080/1080 sources,3516/3516 ordered nonempty transcripts;1026 train+54 train-heldout.
+Exit0 at21:13:58 VN;supervisor62063/worker62064(start21:02:22)absent;không rerun/model job mới ở completion.
+29 integrity checks PASS:3516 audio/10 model/15 source hashes current=launch=checkpoint=report;mapping consistent.
+Aggregate research/lifemate/p4-train-asr-completion-01.json;journal final P4-train-ASR-01 appended once.
+Artifacts outputs/p4-train-asr-01/{checkpoint,transcripts,report}.json giữ nguyên,gitignored;hashes trong report.
+ASR657.932s,supervisor695.933s,one load0.806s;offline preparation only,không live/CUDA/quality claim.
+Worker outputs/logs/p4-train-asr-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only.
+ASR source lock RELEASED sau final hashes verified;source commitdd6b571,launch commit17712f3 preserved.
+228 full unittest/no skips,Ruff lint+format106 PASS;evidence .codex-orchestrator/verification/T009-final-01/.
+Commit/push receipt state.t009_verification và .codex-orchestrator/handoffs/T009.md;T010 owns remaining G3.
+Diagnostic deviation:initial schema command printed train mapping;no tuning/committed raw data;then counts/hashes only.
+Dev-B2/6,validation0/2;splits và read-only queue.json giữ nguyên;không source/config/test changes.
+ASR slot audit/augmentation/export audit code+tests xong;train ASR sẵn sàng,T010 chạy audit thật;lọc non-fuzzy gold-present scalars.
 Reports p4-asr-augmentation-implementation-01.json,p4-asr-export-audit-implementation-01.json.
-G3 chưa qua:thiếu train ASR,slot audit thật,final export/leakage/token audit và render theo best sau G1.
+G3 chưa qua:train ASR đã verify;T010 còn slot audit thật,ASR variants,final export/leakage/token audit và best rendering.
 Static LoRA p5-lora-static-plan-01.json:124 modules/16 layers,16,232,448 params;rank16/alpha32/scale2;ASR c799e83.
 ## CUDA và giới hạn bằng chứng
 CUDA prep outputs/cuda-latency-c1-02:224 files/152 dev-A,no labels/final_state;report cuda-latency-preparation-01.json.
@@ -93,12 +95,12 @@ Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligne
 Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
-P2 frozen;T008 G1 failed latency,both80/80 scored,journaled;dev-B2/6;T009 ASR exited0,audit pending.
-Model slot trống sau T009 exit;T009 final verify,T010 G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không duplicate.
+P2 frozen;T008 G1 failed latency,both80/80 scored,journaled;dev-B2/6;T009 ASR complete/audited/journaled.
+Model slot trống;T009 complete,T010 G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không duplicate.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
-03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
+03/11 latency;05/11 G1;train ASR xong sớm02/11(hạn04/11 đêm);06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;freeze16/11;hết hạn freeze best,chuyển tiếp,không claim unmet gate.
-Queue.json orchestrator READ-ONLY;không job mới trong T003 completion;chỉ làm đúng một task rồi exit.
+Queue.json orchestrator READ-ONLY;không job mới trong T009 completion;chỉ làm đúng một task rồi exit.
 ## Kỷ luật và kiểm tra
 Test:LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests.
 Ruff:.venv/bin/ruff check . và .venv/bin/ruff format --check .;228 tests PASS,no skips (T006 integration).
