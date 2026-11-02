@@ -1,0 +1,240 @@
+{
+ "tasks": [
+  {
+   "title": "RESUME-0: resume from user pause and clean up WIP",
+   "priority": "P0",
+   "detail": "GOAL.md sections 0-1. Verify branch/worktree/no running job (PID+command+start time). Set state running via scripts/autopilot_state.py (user_paused=false, resumed_at), keep counters. Add the GOAL section 0 authorization line to HANDOFF. Keep the user-edited research/lifemate/codex-cli-resume-prompt.md verbatim (commit it unchanged). Finish scripts/completion_trainer.py only if it can be made lint-clean with tests in this session; otherwise leave it untracked and note it.",
+   "acceptance_criteria": [
+    "outputs/autopilot-state.json status=running, user_paused=false, dev-B 1, validation 0 unchanged",
+    "HANDOFF records the orchestrator authorization and the current queue",
+    "Full unittest suite and Ruff lint + format --check pass on the committed HEAD",
+    "Commit pushed to origin/codex/lifemate-autopilot; no WIP lost"
+   ],
+   "depends_on": [],
+   "goal_link": "criterion 1"
+  },
+  {
+   "title": "E2n: finish native ask-continues on dev-A gold and decide",
+   "priority": "P0",
+   "detail": "Resume E2n-dev-A-gold-01 from 87/152 with identical provenance (detached, --resume). When complete: evaluate on the 152 dev-A ids, diagnose_runs vs C1, paired bootstrap 1000, check_gates v3 latency. Count how often ask_continues fires. Keep/discard per v3 3.2 step 6; update best/plateau/queue/journal/HANDOFF; commit.",
+   "acceptance_criteria": [
+    "Output has 152/152 samples with matching traces and the same provenance as the 87 partial",
+    "Summary json with score, delta vs C1, CI95, timeouts, P95 and activation count committed",
+    "Journal decision line appended; state best/plateau counters updated",
+    "Tests + Ruff green, commit pushed"
+   ],
+   "depends_on": [
+    "RESUME-0: resume from user pause and clean up WIP"
+   ],
+   "goal_link": "criterion 2"
+  },
+  {
+   "title": "E3n: native recheck-empty-done on dev-A gold and decide",
+   "priority": "P0",
+   "detail": "On the best native config after E2n: smoke 10 (crash only) then full 152 dev-A gold detached with --resume; evaluate, bootstrap 1000 vs best, check_gates v3; keep/discard; journal/state/HANDOFF; commit.",
+   "acceptance_criteria": [
+    "152/152 output with run.json provenance",
+    "Summary json with delta vs best, CI95, timeouts, P95 committed",
+    "Journal decision + state updated",
+    "Tests + Ruff green, commit pushed"
+   ],
+   "depends_on": [
+    "E2n: finish native ask-continues on dev-A gold and decide"
+   ],
+   "goal_link": "criterion 2"
+  },
+  {
+   "title": "E9: implement ask-policy fix flag (CPU only)",
+   "priority": "P1",
+   "detail": "v3 7.1 E9: ask at the end, only when a required argument cannot be derived from input/history/read results; built from train statistics; no hard-coded tool names except sys.ask_missing_info. Default OFF, unit tests, no-dev-leak test green. Do not edit source that a running model job uses (prepare and commit only when no job uses it, or keep in a separate module).",
+   "acceptance_criteria": [
+    "Flag implemented, default OFF, wired CLI->pipeline->native",
+    "New unit tests cover the policy and default-off behaviour",
+    "tests/test_no_dev_leak.py and full suite + Ruff pass",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "RESUME-0: resume from user pause and clean up WIP"
+   ],
+   "goal_link": "criterion 2"
+  },
+  {
+   "title": "E9: run ask-policy fix on dev-A gold and decide",
+   "priority": "P1",
+   "detail": "Only if P2 rounds < 10, plateau not reached and before 05/11 end. Smoke 10, full 152 detached, evaluate, bootstrap vs best, check_gates v3; keep/discard; journal/state/HANDOFF. If the limits forbid it, record the skip and mark DONE with that evidence.",
+   "acceptance_criteria": [
+    "Either a 152-sample run with summary + journal decision, or a recorded skip reason under the v3 limits",
+    "State and HANDOFF updated, commit pushed"
+   ],
+   "depends_on": [
+    "E9: implement ask-policy fix flag (CPU only)",
+    "E3n: native recheck-empty-done on dev-A gold and decide"
+   ],
+   "goal_link": "criterion 2"
+  },
+  {
+   "title": "E10: implement deterministic argument normalisation flag (CPU only)",
+   "priority": "P1",
+   "detail": "v3 7.1 E10: coerce number/bool, case/space-insensitive enum match by the tool JSON schema before validation; never invent values. Default OFF, tests.",
+   "acceptance_criteria": [
+    "Flag implemented, default OFF, tests for coercion and enum matching",
+    "Full suite + Ruff + no-dev-leak pass",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "RESUME-0: resume from user pause and clean up WIP"
+   ],
+   "goal_link": "criterion 2"
+  },
+  {
+   "title": "E10: run argument normalisation on dev-A gold and decide",
+   "priority": "P1",
+   "detail": "Same rules as E9 run (limits, smoke, 152, gates, journal). Record skip if limits forbid.",
+   "acceptance_criteria": [
+    "152-sample run with summary + journal decision, or recorded skip reason",
+    "State/HANDOFF updated, commit pushed"
+   ],
+   "depends_on": [
+    "E10: implement deterministic argument normalisation flag (CPU only)",
+    "E9: run ask-policy fix on dev-A gold and decide"
+   ],
+   "goal_link": "criterion 2"
+  },
+  {
+   "title": "G1: dev-B confirmation pair and default switch",
+   "priority": "P0",
+   "detail": "v3 7.3 by 05/11 (or 06/11 morning at the latest): freeze the best P2 config, reserve the G1 pair (one dev-B use, 2/6) with scripts/reserve_g1_pair.py, run baseline + best on 80 dev-B gold, evaluate, decide G1. If passed switch CLI defaults to the winner with tests. Never rerun dev-B for the same config.",
+   "acceptance_criteria": [
+    "Reservation + both runs journaled, dev-B counter exactly 2",
+    "G1 decision with all v3 7.3 checks recorded in research/lifemate/",
+    "If passed: CLI default switched with tests; full suite + Ruff green",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "E3n: native recheck-empty-done on dev-A gold and decide"
+   ],
+   "goal_link": "criterion 3"
+  },
+  {
+   "title": "P4: run ASR on the full train partition",
+   "priority": "P0",
+   "detail": "Queue P4-train-ASR-01 (scripts/transcribe_training.py --resume), detached, ideally overnight 04/11. Check provenance first; one model job at a time.",
+   "acceptance_criteria": [
+    "Transcripts for all 1080 sources / 3516 audio files with provenance hashes",
+    "Aggregate report committed, journal line appended",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "E2n: finish native ask-continues on dev-A gold and decide"
+   ],
+   "goal_link": "criterion 4"
+  },
+  {
+   "title": "G3: finish P4 data (slot audit, ASR variants, leakage, tokens, render)",
+   "priority": "P0",
+   "detail": "v3 9.1 items 2-6 on real ASR output; render trajectories with the G1 best prompt/flags; write research/lifemate/p4-g3.json.",
+   "acceptance_criteria": [
+    "Slot audit and ASR export audit run on real train ASR with keep/drop counts",
+    "Leakage audit: no label/final_state strings, no near-duplicate of dev-A/dev-B/validation (Jaccard 3-gram > 0.8)",
+    "Token P50/P95/max for native format recorded",
+    "research/lifemate/p4-g3.json committed; tests + Ruff green"
+   ],
+   "depends_on": [
+    "P4: run ASR on the full train partition",
+    "G1: dev-B confirmation pair and default switch"
+   ],
+   "goal_link": "criterion 4"
+  },
+  {
+   "title": "P3/G2: audio evaluation E7 + E8 on dev-A",
+   "priority": "P1",
+   "detail": "v3 section 8: best config with live audio on 152 dev-A vs control audio on the same ids, ASR time separate; E8 asr_slot_audit on dev-A; E11 only if E8 shows numbers/dates/money are a large lost group. Decide G2.",
+   "acceptance_criteria": [
+    "E7 and control-audio runs with summaries and bootstrap",
+    "E8 report with gold-absent vs asr-lost",
+    "G2 decision recorded in journal + research/lifemate/",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "G1: dev-B confirmation pair and default switch"
+   ],
+   "goal_link": "criterion 5"
+  },
+  {
+   "title": "P5: finish LoRA trainer with tests",
+   "priority": "P1",
+   "detail": "Complete scripts/completion_trainer.py: custom exclusive-end loss, checkpoint storage resume (optimizer/RNG/data position), eval on train-heldout, early stopping. Synthetic CPU tests only.",
+   "acceptance_criteria": [
+    "Trainer lint-clean and covered by unit tests incl. resume",
+    "Full suite + Ruff green",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "RESUME-0: resume from user pause and clean up WIP"
+   ],
+   "goal_link": "criterion 6"
+  },
+  {
+   "title": "P5/G4: LoRA smoke, training run and adapter evaluation",
+   "priority": "P1",
+   "detail": "v3 9.2: smoke 50 steps (tok/s, s/step, peak memory, loss), training overnight detached, evaluate base+adapter on dev-A gold and audio, G4 checks; dev-B audio (3/6) only if all other G4 checks pass. Max 3 tuning attempts, else keep the no-fine-tune config and record why.",
+   "acceptance_criteria": [
+    "Smoke metrics recorded",
+    "Training run (or recorded reason it could not run) with adapter + provenance",
+    "G4 decision recorded with every checklist item",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "P5: finish LoRA trainer with tests",
+    "G3: finish P4 data (slot audit, ASR variants, leakage, tokens, render)"
+   ],
+   "goal_link": "criterion 6"
+  },
+  {
+   "title": "Track L CUDA: rebuild bundle for final best, watchdog 30s, user Kaggle steps",
+   "priority": "P1",
+   "detail": "v3 6.3: rebuild outputs/cuda-latency bundle for the current best, hard 30 s watchdog in the submission path with tests, update docs/kaggle-latency.md and HANDOFF 'Viec nguoi dung lam sau'. Do not run Kaggle unless the user allowed it.",
+   "acceptance_criteria": [
+    "Bundle rebuilt and verified for the current best (no dev-B/validation/label/final_state)",
+    "Watchdog implemented with tests",
+    "Docs + HANDOFF user steps updated",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "G1: dev-B confirmation pair and default switch"
+   ],
+   "goal_link": "criterion 7"
+  },
+  {
+   "title": "G5: choose <=2 candidates and run validation once each",
+   "priority": "P0",
+   "detail": "From 13/11: pick at most two candidates that passed G2 (and G4 if fine-tuned); one validation audio run each, no tuning after; tensor count of artifacts. Choose final candidate.",
+   "acceptance_criteria": [
+    "validation counter <= 2 with each use journaled",
+    "Final candidate chosen and justified, not worse on dev-B",
+    "Real tensor count < 5B LLM / < 6B total recorded",
+    "Commit pushed"
+   ],
+   "depends_on": [
+    "P3/G2: audio evaluation E7 + E8 on dev-A"
+   ],
+   "goal_link": "criterion 8",
+   "not_before": "2026-11-13T00:00:00+07:00"
+  },
+  {
+   "title": "Final bundle, checklist, report and PR #6 update (no submission)",
+   "priority": "P0",
+   "detail": "v3 section 10 by 15/11 23:59: submission bundle/Docker per BTC docs if available, watchdog, docs/submission-checklist.md, research/lifemate/autopilot-report.md final, PR #6 description. Do not submit, do not merge.",
+   "acceptance_criteria": [
+    "Checklist and final report committed with all 7 report sections",
+    "PR #6 description updated, still draft, not merged",
+    "Full suite + Ruff green on pushed HEAD"
+   ],
+   "depends_on": [
+    "G5: choose <=2 candidates and run validation once each",
+    "Track L CUDA: rebuild bundle for final best, watchdog 30s, user Kaggle steps"
+   ],
+   "goal_link": "criterion 9"
+  }
+ ]
+}

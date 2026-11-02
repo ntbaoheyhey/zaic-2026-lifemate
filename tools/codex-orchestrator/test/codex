@@ -1,0 +1,60 @@
+#!/usr/bin/env python3
+"""Fake `codex exec` for testing orch-lifemate.py. Behaviour is chosen by tags in the task title."""
+import json, os, re, subprocess, sys, time
+argv = sys.argv[1:]
+assert argv[0] == "exec" and argv[-1] == "-", argv
+repo = argv[argv.index("-C") + 1]
+last = argv[argv.index("-o") + 1]
+prompt = sys.stdin.read()
+role = re.search(r"ROLE: (\w+)", prompt).group(1)
+out = re.search(r"OUTPUT_FILE: (\S+)", prompt).group(1)
+m = re.search(r"TASK (T\d+) \[P\d\]: (.*)", prompt)
+tid, title = (m.group(1), m.group(2)) if m else ("-", "")
+cnt_dir = os.environ["FAKE_STATE"]; os.makedirs(cnt_dir, exist_ok=True)
+def bump(key):
+    p = os.path.join(cnt_dir, re.sub(r"\W", "_", key)); n = int(open(p).read()) + 1 if os.path.exists(p) else 1
+    open(p, "w").write(str(n)); return n
+def w(obj):
+    os.makedirs(os.path.dirname(out), exist_ok=True); json.dump(obj, open(out, "w"))
+print(f"OpenAI Codex (fake) role={role} task={tid} flags={argv[1:-5]}")
+if "[rate]" in title and bump("rate" + tid) == 1:
+    print("ERROR: exceeded retry limit, last status: 429 Too Many Requests"); sys.exit(1)
+if "[capacity]" in title and role == "VERIFIER" and bump("cap" + tid) <= 2:
+    print("ERROR: The selected model is temporarily at capacity. Please try again shortly or select a different model."); sys.exit(1)
+if "[slow]" in title: time.sleep(float(os.environ.get("FAKE_SLOW", "4")))
+T = lambda t, **k: {"title": t, "detail": "d", "acceptance_criteria": ["c"], "priority": "P1", "why": "w", "goal_link": "criterion 2", **k}
+if role == "PLANNER":
+    w({"tasks": [T("plan A [followup]"), T("plan B [failonce]", depends_on=["plan A [followup]"]), T("plan C [corrective]"),
+                 {"title": "no criteria task"}]})
+elif role == "WORKER":
+    if "[nofile]" in title: sys.exit(0)
+    if "[wait]" in title and bump("wait" + tid) == 1:
+        w({"status": "WAITING", "summary": "job pid 123 running", "recheck_after_s": 1}); sys.exit(0)
+    if "[blocked]" in title:
+        w({"status": "BLOCKED", "summary": "needs user"}); sys.exit(0)
+    if "[stuck]" not in title:
+        with open(os.path.join(repo, "work.txt"), "a") as f: f.write(f"{tid} {time.time()}\n")
+        subprocess.run(["git", "-C", repo, "commit", "-qam", f"{tid}"], check=True) if subprocess.run(["git","-C",repo,"add","work.txt"]).returncode == 0 else None
+    fu = [T(f"follow-up of {tid}"), {"title": "no link followup", "acceptance_criteria": ["x"]}] if "[followup]" in title else []
+    w({"status": "DONE", "summary": f"did {tid}", "evidence": ["work.txt"], "followups": fu})
+    os.makedirs(os.path.join(os.path.dirname(os.path.dirname(out)), "handoffs"), exist_ok=True)
+    open(os.path.join(os.path.dirname(os.path.dirname(out)), "handoffs", tid + ".md"), "w").write("handoff\n")
+elif role == "VERIFIER":
+    n = bump("verify" + tid)
+    if "[stuck]" in title:
+        w({"verdict": "FAIL", "reasons": ["criterion c not met: tests fail"], "corrective_tasks": []})
+    elif "[failonce]" in title and n == 1:
+        w({"verdict": "FAIL", "reasons": ["first try wrong"], "corrective_tasks": []})
+    elif "[corrective]" in title and n == 1:
+        w({"verdict": "FAIL", "reasons": ["missing prerequisite"], "corrective_tasks": [T(f"prereq for {tid}"), T("bad", goal_link="")]})
+    else:
+        w({"verdict": "PASS", "criteria": [{"criterion": "c", "result": "PASS", "evidence": "ok"}], "reasons": []})
+elif role == "AUDITOR":
+    n = bump("audit"); mode = os.environ.get("FAKE_AUDIT", "gap_then_complete")
+    if mode == "complete" or (mode == "gap_then_complete" and n >= 2):
+        w({"complete": True, "criteria": [{"criterion": "1", "status": "PASS", "evidence": "x"}], "gaps": [], "summary": "all good"})
+    elif mode == "same_gaps":
+        w({"complete": False, "criteria": [], "gaps": [T(f"gap X{n} [stuck]") if n == 1 else T("gap X1 [stuck]")]})
+    else:
+        w({"complete": False, "criteria": [{"criterion": "1", "status": "FAIL"}], "gaps": [T("gap task [wait]")]})
+open(last, "w").write("done\n")
