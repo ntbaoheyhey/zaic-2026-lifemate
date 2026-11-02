@@ -1,7 +1,8 @@
 # HANDOFF — 2026-11-03T01:00:32+07:00, commit d507982
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T0 hoàn tất: 243 unittest, Ruff lint và format xanh; đang commit/push. Nguồn duy nhất: research/lifemate/codex-mega-prompt-v4.md.
-Không có job model đang chạy; kiểm scripts/job_status.py và PID/start time trước launch.
+T0 đã push aa9439d; T1 chốt G3 trong lúc E7 smoke chạy. Nguồn duy nhất: research/lifemate/codex-mega-prompt-v4.md.
+E7 smoke v4-02: PID 7708/7709, start 2026-11-03T01:03:37+07:00; dự kiến 2–5 phút.
+Log outputs/logs/e7-c1-audio-smoke-v4-02-worker.log; output outputs/e7-c1-dev-a-audio-smoke-v4-02.jsonl; nguồn snapshot G2 và live source giữ bất biến.
 Làm trực tiếp trong một chat, không dùng điều phối phiên, helper hoặc subagent. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Không merge hoặc force-push.
 Dữ liệu đọc qua LIFEMATE_DATA_ROOT; models/ theo configs/models.json.
@@ -16,12 +17,12 @@ T0 xong: v4_assess, CLI native, 243 tests xanh; legacy/v3 giữ nguyên; researc
 Regate E1 được giữ; E2n, E3n và L1 vẫn discard. Journal G1-v4-decision-01 đã append.
 ASR train T009 hoàn tất 1080 nguồn/3516 audio, được người dùng chấp nhận; không chạy lại.
 G2 baseline audio có đủ152 prediction/trace,534 ASR và provenance khớp; chưa chấm, không rerun.
-G3 artifacts T017 có đủ slot,ASR variants,leakage,tokens/render/bundle; thiếu p4-g3.json và chốt gate.
+T1 xong: G3 PASS, research/lifemate/p4-g3.json; ready3389 train+162 loss-heldout, cap8072, không rerun.
 Trainer CPU đã có completion loss,checkpoint/RNG/optimizer; runner thật và smoke50 còn thiếu.
 ## Task kế tiếp và hàng đợi job
 T2 E7 được ưu tiên ngay sau T0; dùng snapshot outputs/g2-source-01 và command trong state.queue.
 Giữ snapshot bất biến; source live và launcher cũng giữ nguyên trong lúc job chạy để resume an toàn.
-T1 chốt G3 bằng bundle outputs/p4-g3-bundle-01 trong lúc E7 chạy; không tạo lại ASR/export nếu hashes khớp.
+T1 đã dùng lại bundle outputs/p4-g3-bundle-01; hashes khớp, không tạo lại ASR/export.
 Sau đó T4 L3/L4, T5 smoke, T6 train nếu phù hợp, T7 adapter eval, T8 controller, T10 validation.
 T8 không áp plateau v3; dừng nhánh sau5 discard liên tiếp. Mỗi run một yếu tố và cùng IDs với control.
 CPU làm T1/T3, chuẩn bị patch tiếp theo ngoài source đang chạy, chuẩn bị jobs Kaggle.
