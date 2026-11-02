@@ -1,0 +1,42 @@
+{
+  "kind": "CPU implementation audit; no ASR/model inference or training",
+  "at": "2026-11-02T14:30:11+07:00",
+  "tests": 174,
+  "skipped_tests": 0,
+  "ruff_lint": "passed",
+  "ruff_format": "passed",
+  "checks": [
+    "all user speech replaced only by ASR",
+    "original targets and actual observations immutable",
+    "missing transcript fails; ASR-lost non-fuzzy slots filtered",
+    "audited replay and train partition hashes verified",
+    "ASR weights/config/tokenizer bytes pinned before first run and checked at export",
+    "compact renderer native-only with unchanged rules/constraints/targets"
+  ],
+  "source_sha256": {
+    "scripts/build_trajectories.py": "f9dc59291aadef14c1a44101c0af2803e8fc4a8d82ee14811229b0755ae84050",
+    "scripts/build_asr_trajectories.py": "ba0623c0453ca688d8ff85c6912cbcc04f0c88335d0023d531a9bc30b03b8962",
+    "scripts/transcribe_training.py": "598240b5426df497882959581f7a34eac3f00ed5c51503b74f5eedf3fd38f805",
+    "tests/test_asr_trajectories.py": "d5b3451211d5f7da41ee70a074e5be58f75703e209573a3674408226702ffa6e",
+    "tests/test_training_asr.py": "2fe675800799dc0ab0517c4b0c4ba178e17274bfb8da7bc93afaf6828ac3f60b"
+  },
+  "asr_model_sha256": {
+    "chat_template.json": "75a8cfca24f00de72d796fbfed6858fc9614ef3dabd8696684cc3bc03a9c58ff",
+    "config.json": "5d104a945fed08728ab010f12bf3ce5ab4d0794bba276d81bff5bd83ae9d2be0",
+    "download-manifest.json": "e85966112ae6a3ddd4ab8f43289eefd032b44ae47bc75383d1eeceded7465a5b",
+    "generation_config.json": "1da527824d81e07118facff437e03f2e24a23311e3bdeb2368973fe77e5f275c",
+    "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+    "model.safetensors": "b5bfe4abc1b4c6e58b633096682ec2b6297298add1527119936107d211adf0e8",
+    "model.safetensors.index.json": "caa32ece76c395ba241533eb4aceb0efbc72488ef3d8d2fd3c677ce068dad57d",
+    "preprocessor_config.json": "45e120a4eda2c20c5d7f2ea9354e63536bf35e27aa573fb7cdf78017b378770d",
+    "tokenizer_config.json": "4942d005604266809309cabc9f4e9cb89ce855d59b14681fdc0e1cc62ea26c4c",
+    "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "g3_passed": false,
+  "remaining": [
+    "Run original-train ASR",
+    "Final G1 renderer",
+    "ASR export and combined causal/leakage audit"
+  ]
+}

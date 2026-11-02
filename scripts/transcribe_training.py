@@ -31,6 +31,23 @@ def digest(path):
     return result.hexdigest()
 
 
+def model_fingerprints(model):
+    """Bind ASR preparation to actual local weights, config and tokenizer bytes."""
+    model = Path(model)
+    files = sorted(
+        p
+        for p in model.iterdir()
+        if p.is_file()
+        and (
+            p.suffix in {".safetensors", ".json", ".jinja", ".model"}
+            or p.name in {"vocab.txt", "merges.txt"}
+        )
+    )
+    if not any(p.suffix == ".safetensors" for p in files):
+        raise ValueError("ASR checkpoint has no local safetensors weights")
+    return {p.name: digest(p) for p in files}
+
+
 def training_selection(root, manifest_path, original_path):
     original = json.loads(original_path.read_text())
     prepared = json.loads(manifest_path.read_text())
@@ -65,6 +82,7 @@ def prepare_provenance(root, manifest, original, model, language, references, sa
         "dataset_sha256": digest(root / "train/train.jsonl"),
         "model_path": str(model),
         "model": model_info,
+        "model_sha256": model_fingerprints(model),
         "language": language,
         "backend": "mlx",
         "source_sha256": {

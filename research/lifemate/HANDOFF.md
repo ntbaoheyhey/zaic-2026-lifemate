@@ -1,6 +1,6 @@
-# HANDOFF — cập nhật 2026-11-02T13:59:46+07:00, RUNNING theo RESUME
+# HANDOFF — cập nhật 2026-11-02T14:30:11+07:00, RUNNING theo lệnh RESUME mới
 ## Giai đoạn và cổng hiện tại
-P2, running theo lệnh RESUME; L1 smoke đã xong, tiếp tục full gold. Chỉ G0 đã qua; G1-pre eligibility qua theo v3, G1 cần dev-B.
+P2, RUNNING: user đã gửi RESUME trong phiên hiện tại; bỏ PAUSED. Chỉ G0 đã qua; G1-pre eligibility qua theo v3, G1 cần dev-B.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
 Không helper/subagent. User đã yêu cầu RESUME và bảo toàn WIP.
 Chỉ làm trong phiên này; không gọi AI/phiên khác/API AI ngoài. Kaggle chỉ chuẩn bị artifact.
@@ -14,10 +14,10 @@ So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
-L1-compact-spec-dev-A-gold-01: supervisor PID73453, worker PID73454, identity/start time đã kiểm.
-Snapshot 2026-11-02T13:48:58+07:00: 67/152, active=True; log outputs/logs/l1-compact-spec-dev-a-gold-01-worker.log.
-Output outputs/l1-compact-spec-dev-a-gold-01.jsonl; exact command+identity trong state; --resume provenance nghiêm.
-Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
+Không còn job model: L1 supervisor đã exit0 lúc14:07:11 VN; state không còn PID đang chạy.
+L1 full152/152 hoàn tất; 6 timeout, 0 execution error; chưa evaluate/diagnose/bootstrap/gate.
+Output outputs/l1-compact-spec-dev-a-gold-01.jsonl và run/traces giữ nguyên.
+Đã kiểm ps command/start time: không có job model; không chạy lại L1.
 ## Bước vừa xong
 A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
 E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
@@ -28,7 +28,7 @@ PR#6 đã cập nhật; giữ draft. A0 commit b034b00 đã push lên origin.
 Latency CPU đã review/test: native prefill65.706%,length4/466=0.858%; không đủ E4n>3%.
 E2 baseline ask_continued kích hoạt24/152; không sửa journal/summary cũ.
 L1 token audit: prompt mean5231.01→4274.66 (-18.282%); SYSTEM376 token.
-Không suy ra chất lượng/tốc độ từ token audit; L1 smoke10 đã xong; full152 chuẩn bị chạy.
+Không suy ra chất lượng/tốc độ từ token audit; L1 smoke10/full152 đã xong, full chưa chấm.
 Tool/overhead không đo riêng; timeout prompt không ghi nên báo unknown, không bịa.
 P4 scripts/asr_slot_audit.py đã code/test8; toàn suite138 unittest/Ruff qua, không skip.
 Lọc mọi non-fuzzy scalar target theo ASR user turns; gold-absent không gọi là ASR-loss.
@@ -54,15 +54,12 @@ Bundle outputs/cuda-latency-c1-02 verified224 files/152 dev-A; label/final_state
 HF base revisions/licence/date đã kiểm qua metadata, không chạy model remote.
 Report cuda-latency-preparation-01.json; docs/kaggle-latency.md; G5 chưa có evidence.
 ## Bước tiếp theo
-Review WIP cũ+mới hoàn tất:162 unittest PASS/no skip; Ruff lint+format PASS.
-L1 CLI→pipeline→native đã test; default baseline/flagOFF giữ nguyên; strict resume từ chối đổi flag.
---resume hỗ trợ lần đầu khi chưa có bất kỳ artifact; orphan vẫn từ chối; public/private bị khóa.
-Token audit02 tái hiện số01, thêm revision/tokenizer hashes/source/data; không ghi đè01.
-Plan:research/lifemate/l1-experiment-plan.json; commands exact trong state queue.
-L1 code đã commit84070a9; smoke10 exit0, journal xong; chạy full152 --resume.
-Loss/G1 reservation đã commit9fcc6ed; ASR-resume preflight/test xong.
-Sau full:evaluate+diagnose/bootstrap1000+check_gates latency đối chiếu C1; journal/quyết định.
-Không sửa src/lifemate trong lúc job chạy; CPU scripts/tests độc lập được phép.
+P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff lint+format PASS.
+Report research/lifemate/p4-asr-augmentation-implementation-01.json; chưa chạy ASR/export thực.
+Thêm hash weights/config/tokenizer ASR cho provenance; source src/lifemate không đổi.
+Chấm L1 full152 + diagnose_runs + bootstrap1000 + check_gates latency so C1.
+Sau quyết định L1: E2n smoke10/full152, E3n trên best native; không chạy lại L1.
+Giữ nguyên user-edited codex-cli-resume-prompt.md; không helpers/subagents/AI ngoài phiên.
 ## Giả thuyết và giới hạn
 Đã đo: native tăng điểm có CI dương và ít timeout hơn baseline; chưa biết audio/CUDA.
 Native truncation4/466; L1 lợi chất lượng/latency chưa biết. L2 SYSTEM376<512 chunk;
@@ -73,15 +70,15 @@ Bare nohup từng mất worker; dùng detach_job/launch_job + PID identity/start
 Cache aligned512 có parity:baseline26/26,native36/36. Không tái chạy E1/E2/E3 cũ.
 Ruff ở .venv/bin/ruff; Python ở .venv-full/bin/python; no-dev-leak cần LIFEMATE_DATA_ROOT.
 ## Lịch và hạn (mục 4)
-Hôm nay02/11 VN:A0 hoàn tất, track L CPU xong/WIP; RUNNING sau lệnh RESUME.
-Không có việc trễ hạn; lịch đang tiếp tục.
+Hôm nay02/11 VN:A0/CUDA prep xong; L1 full xong; RESUME mới lúc14:25 VN.
+Tại checkpoint chưa trễ hạn; hiện RUNNING theo RESUME mới. Đã kiểm ngày VN02/11; không trễ hạn.
 03/11 latency;03–05/11 P2<=10 vòng mới gồm<=4 L;plateau3 discard thì sang việc tiếp.
 04/11 đêm train ASR;05/11 G1;06/11 audio G2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
 Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
 ## Hàng đợi job
-State queue có id/command/reason/conditions; RUNNING, tiếp tục khi đủ điều kiện.
-L-analysis complete; smoke10 complete; L1 full152 running. Sau đó evaluate và E2n/E3n.
+State queue có id/command/reason/conditions; RUNNING; lấy job đủ điều kiện sau khi chấm L1.
+L-analysis/smoke10 complete; L1 full152 complete chưa chấm. E2n/E3n/P4 ASR còn planned.
 Sau L-run đủ điều kiện:E2n ask-continues, E3n recheck-empty-done trên best native.
 P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
 ## Compaction

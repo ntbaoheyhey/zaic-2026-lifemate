@@ -6,10 +6,34 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from transcribe_training import transcribe_resumable
+from transcribe_training import model_fingerprints, transcribe_resumable
 
 
 class TrainingASRTests(unittest.TestCase):
+    def test_model_weights_and_tokenizer_changes_invalidate_resume(self):
+        with tempfile.TemporaryDirectory() as folder:
+            model = Path(folder) / "model"
+            model.mkdir()
+            weights = model / "model.safetensors"
+            tokenizer = model / "tokenizer.json"
+            with self.assertRaisesRegex(ValueError, "weights"):
+                model_fingerprints(model)
+            weights.write_bytes(b"synthetic weights")
+            tokenizer.write_text("{}")
+            original = model_fingerprints(model)
+            backend = Mock()
+            backend.transcribe.side_effect = ["first", "second"]
+            output = Path(folder) / "output"
+            self.run_asr(output, backend, provenance={"model_sha256": original})
+            for path in (weights, tokenizer):
+                before = path.read_bytes()
+                path.write_bytes(before + b"changed")
+                changed = model_fingerprints(model)
+                self.assertNotEqual(changed, original)
+                with self.assertRaisesRegex(ValueError, "provenance"):
+                    self.run_asr(output, None, provenance={"model_sha256": changed})
+                path.write_bytes(before)
+
     def run_asr(self, directory, backend, *, resume=True, provenance=None):
         return transcribe_resumable(
             directory,

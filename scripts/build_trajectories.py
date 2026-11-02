@@ -91,11 +91,20 @@ def render_pair(messages, assistant, tools, tokenizer):
     }
 
 
-def step_examples(trajectory, catalog, controller, tokenizer):
+def step_examples(
+    trajectory, catalog, controller, tokenizer, *, compact_tool_spec=False
+):
     if controller not in {"baseline", "native"}:
         raise ValueError("Unsupported controller")
     item = trajectory["item"]
     specs = allowed_specs(item, catalog)
+    if compact_tool_spec:
+        if controller != "native":
+            raise ValueError("Compact tool spec is native-only")
+        specs = [
+            {**spec, "parameters": native_agent.compact_schema(spec["parameters"])}
+            for spec in specs
+        ]
     tools = (
         [{"type": "function", "function": spec} for spec in specs]
         if controller == "native"
