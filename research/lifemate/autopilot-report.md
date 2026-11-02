@@ -1,8 +1,8 @@
 # LifeMate — báo cáo tiến độ v4
 
-Cập nhật 2026-11-03T05:23:53+07:00, HEAD a909dc3. Dự án đang chạy theo [prompt v4](codex-mega-prompt-v4.md), nhánh codex/lifemate-autopilot, [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7) vào main. Không có yêu cầu dừng mới. Báo cáo này thay trạng thái tạm dừng cũ; lịch sử và quyết định cũ trong journal được giữ nguyên.
+Cập nhật 2026-11-03T06:39:29+07:00, HEAD 5c5e095. Dự án đang chạy theo [prompt v4](codex-mega-prompt-v4.md), nhánh codex/lifemate-autopilot, [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7) vào main. Không có yêu cầu dừng mới. Báo cáo này thay trạng thái tạm dừng cũ; lịch sử và quyết định cũ trong journal được giữ nguyên.
 
-Cấu hình làm việc tốt nhất hiện tại là **C1+L3**, chưa phải ứng viên nộp đã xác minh. E10 full đang chạy; source được giữ bất biến. Chưa có kết quả CUDA, adapter hoàn tất hoặc validation. Dev-B **2/6**, validation **0/2**; historical charges không thay đổi.
+Cấu hình làm việc tốt nhất hiện tại là **C1+L3**, chưa phải ứng viên nộp đã xác minh. C1+L3 live audio đang chạy để kiểm G2 cho best; source được giữ bất biến. Chưa có kết quả CUDA, adapter hoàn tất hoặc validation. Dev-B **2/6**, validation **0/2**; historical charges không thay đổi.
 
 ## Kết quả đã đo và luật chọn
 
@@ -15,15 +15,15 @@ Các điểm dưới đây là proxy nội bộ, không phải leaderboard. Dev-
 | C1+L3 | 29,515977 | Chưa đo | Gold 6 | Gold 29,9205 | Best làm việc |
 | C1+L4, L3 tắt | 29,351504 | Chưa đo | Gold 9 | Gold 30,0843 | Discard, không cải thiện latency |
 | C1+L3+E9 | 26,725146 | Chưa đo | Gold 13 | Gold 30,0223 | Discard: delta −2,790831; timeout tăng 7 |
-| C1+L3+E10 | Đang chạy | Chưa đo | Chưa chốt | Chưa chốt | Chờ đủ 152 mẫu và chấm |
+| C1+L3+E10 | 29,515977 | Chưa đo | Gold 7 | Gold 28,4831 | Discard: delta 0, CI [0; 0] |
 
 C1 dev-B gold đạt 31,500000 so baseline 24,518939, delta +6,981061. Đó là số của C1 không L3; C1+L3 chưa có dev-B. G1 v3 trượt latency vẫn nằm trong lịch sử. V4 giữ C1 từ bằng chứng đã có, không tiêu thêm ngân sách; E2n, E3n và L1 vẫn bị loại sau regate.
 
 V4 giữ một thay đổi khi delta và CI lower đều dương, hoặc delta ít nhất +2 điểm; empty không giảm quá 2 mẫu và timeout M3 không tăng quá 3. P95 M3 chỉ cảnh báo. Với thay đổi chỉ giảm latency, CI lower phải lớn hơn −1 và timeout giảm ít nhất 3 hoặc P95 giảm ít nhất 2 giây; vẫn giữ guard empty/timeout.
 
-L3 delta +0,427632, CI [0; 1,118421] và timeout 9→6 nên được giữ theo luật latency. L4 không đạt luật này. E9 delta −2,790831, CI [−6,068961; 0,107939], empty mất một full-score và timeout 6→13 nên bị loại. Vòng controller v4 đã chốt 1, discard liên tiếp 1/5; không áp plateau v3.
+L3 delta +0,427632, CI [0; 1,118421] và timeout 9→6 nên được giữ theo luật latency. L4 không đạt luật này. E9 delta −2,790831, CI [−6,068961; 0,107939], empty mất một full-score và timeout 6→13 nên bị loại. E10 không đổi cả 152 điểm; P95 chỉ giảm 1,4374 giây và timeout tăng 1, nên không đạt cả luật latency. Vòng controller v4 đã chốt 2, discard liên tiếp 2/5; không áp plateau v3.
 
-Nguồn: [regate v4](v4-regate.json), [E7/G2](e7-c1-audio-summary-v4-01.json), [L3](l3-v4-summary.json), [L4](l4-v4-summary.json), [E9](e9-v4-summary.json). E10 smoke 10 mẫu đã qua kiểm crash/actual calls; smoke không phải bằng chứng chất lượng.
+Nguồn: [regate v4](v4-regate.json), [E7/G2](e7-c1-audio-summary-v4-01.json), [L3](l3-v4-summary.json), [L4](l4-v4-summary.json), [E9](e9-v4-summary.json), [E10](e10-v4-summary.json). Smoke không phải bằng chứng chất lượng.
 
 ## Dữ liệu, training và tham số
 
@@ -56,15 +56,17 @@ T9/T11 chưa hoàn tất cho đến khi có số GPU thật. Ngưỡng CUDA: P95
 
 ## Việc tiếp theo và kiểm chứng
 
-E10 full có supervisor 70215, worker 70217, bắt đầu 2026-11-03T05:19:09+07:00; theo dõi outputs/logs/e10-v4-dev-a-gold-01-worker.log và chấm với C1+L3 khi đủ 152 mẫu. Tiếp E5 few-shot train-only và E6 trong allowlist; dừng nhánh controller sau 5 discard liên tiếp. Không sửa source job đang dùng.
+C1+L3 full audio có supervisor 81931, worker 81932, bắt đầu 2026-11-03T06:12:17+07:00; theo dõi outputs/logs/l3-v4-dev-a-audio-01-worker.log và chấm với E7 cùng baseline audio khi đủ 152 mẫu. Tiếp E5 few-shot train-only và E6 trong allowlist; dừng nhánh controller sau 5 discard liên tiếp. Không sửa source job đang dùng.
 
-Kiểm gần nhất: 273 unittest với LIFEMATE_DATA_ROOT, 5 Torch CPU checks, Ruff lint/format và notebook compilation xanh. Các test chứng minh chức năng/guard, không chứng minh model quality hoặc tốc độ GPU. HANDOFF giữ dưới 80 dòng; state cập nhật atomic. Mỗi model run có một dòng journal, tối đa một summary; historical charges và output cũ được bảo toàn.
+Kiểm HEAD gần nhất: 277 unittest với LIFEMATE_DATA_ROOT, 5 Torch CPU checks, Ruff lint/format và notebook compilation xanh. Các test chứng minh chức năng/guard, không chứng minh model quality hoặc tốc độ GPU. HANDOFF giữ dưới 80 dòng; state cập nhật atomic. Mỗi model run có một dòng journal, tối đa một summary; historical charges và output cũ được bảo toàn.
+
+E5 bank-v4-02 đã chuẩn bị 530 trajectory từ train gốc, loại 54 loss-heldout, 75 chuỗi quá 4 call và 421 ví dụ quá 896 token. Bank-01 bị loại vì API tokenizer trả mapping làm phép đếm ban đầu sai; chưa có model run nào dùng bank đó. Runtime E5 và JSON protocol cho E6 đang ở outputs/e5-prepared, chưa tích hợp khi job audio còn chạy. Staged suite hiện 277 test cũ và 9 test mới xanh; parser XML khớp 472 lượt C1+L3 cũ. Token-only audit 152 dev-A đều chọn được 3 ví dụ, thêm tối đa 2.047/2.048 token, prompt tối đa 10.729; đó không phải model evaluation. E6 local đã kiểm template JSON và tensor conservative cả ASR 4.949.214.720, chưa load/chạy model.
 
 Người dùng có thể chạy job private theo README khi tài khoản chưa được cấu hình cho agent. Nếu có CLI/credential hợp lệ, việc upload/chạy/tải kết quả đã được ủy quyền. Kết quả về outputs/kaggle/<job-id>/results/ để chấm local. Sau CUDA, T10 mới mở tối đa hai ứng viên, mỗi ứng viên một lần validation audio; không đổi cấu hình sau khi xem kết quả. Xem [checklist nộp bài](../../docs/submission-checklist.md). Người dùng tự nộp portal; phiên này không nộp.
 
 ## Toàn bộ lịch sử journal
 
-Bảng sau phản ánh nguyên decision của 85 dòng journal, gồm audit, reservation, smoke, lỗi và kết quả âm; quyết định cũ không bị sửa theo v4. Dấu — nghĩa là dòng journal không lưu một score scalar trực tiếp. Bảng kết quả và summary ở trên là kết luận hiện hành; gold replay 100 điểm chỉ kiểm scorer/runtime.
+Bảng giữ nguyên decision gốc của 87 dòng journal, gồm audit, reservation, smoke, lỗi và kết quả âm. Dấu — nghĩa là dòng không lưu score scalar trực tiếp. Các summary phía trên là kết luận hiện hành; gold replay 100 điểm chỉ kiểm scorer/runtime.
 
 | ID | Partition | Decision gốc | Score ghi trực tiếp |
 |---|---|---|---:|
@@ -153,3 +155,5 @@ Bảng sau phản ánh nguyên decision của 85 dòng journal, gồm audit, res
 | E9-v4-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |
 | E9-v4-dev-A-gold-01 | dev-A | discard-score-regression-and-timeouts | 26.725146 |
 | E10-v4-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |
+| E10-v4-dev-A-gold-01 | dev-A | discard-no-score-gain | 29.515977 |
+| L3-v4-audio-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |

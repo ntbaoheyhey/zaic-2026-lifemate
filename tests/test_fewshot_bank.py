@@ -84,6 +84,17 @@ class FewShotBankTests(unittest.TestCase):
         self.assertEqual(examples, [])
         self.assertEqual(counts["too_long_no_truncation"], 1)
 
+    def test_tokenizer_mapping_counts_input_tokens_not_mapping_fields(self):
+        class MappingTokenizer:
+            def apply_chat_template(self, messages, **kwargs):
+                return {"input_ids": [0] * 100, "attention_mask": [1] * 100}
+
+        examples, counts = build_examples(
+            [replay_fixture("a")], {"a"}, MappingTokenizer(), token_cap=10
+        )
+        self.assertEqual(examples, [])
+        self.assertEqual(counts["too_long_no_truncation"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()

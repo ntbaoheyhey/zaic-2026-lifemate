@@ -9,6 +9,7 @@ import copy
 import hashlib
 import json
 from collections import Counter
+from collections.abc import Mapping
 from pathlib import Path
 
 from lifemate.native_agent import build_messages
@@ -119,7 +120,12 @@ def build_examples(trajectories, allowed, tokenizer, token_cap=896, max_calls=4)
             tokenize=True,
             add_generation_prompt=False,
             enable_thinking=False,
+            return_dict=False,
         )
+        if isinstance(tokens, Mapping):
+            tokens = tokens["input_ids"]
+        if not isinstance(tokens, list) or any(not isinstance(t, int) for t in tokens):
+            raise ValueError("Tokenizer must expose a single flat token sequence")
         if len(tokens) > token_cap:
             counts["too_long_no_truncation"] += 1
             continue
