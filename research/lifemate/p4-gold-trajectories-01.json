@@ -1,0 +1,85 @@
+{
+  "kind": "Gold training preparation only; replay is not model quality; G3 pending ASR and final audit",
+  "counts": {
+    "source_samples": 1080,
+    "gold_calls": 2472,
+    "empty_samples": 77,
+    "ask_plus_action_samples": 108
+  },
+  "tokens": {
+    "baseline-train": {
+      "count": 3370,
+      "p50": 4242.0,
+      "p95": 6182,
+      "max": 7745,
+      "above_8192": 0
+    },
+    "baseline-train-heldout": {
+      "count": 182,
+      "p50": 4748.0,
+      "p95": 6700,
+      "max": 7300,
+      "above_8192": 0
+    },
+    "native-train": {
+      "count": 3370,
+      "p50": 5567.0,
+      "p95": 8087,
+      "max": 9603,
+      "above_8192": 137
+    },
+    "native-train-heldout": {
+      "count": 182,
+      "p50": 6269.0,
+      "p95": 8770,
+      "max": 9425,
+      "above_8192": 24
+    }
+  },
+  "input_mode": "gold",
+  "g3_passed": false,
+  "loss_mask": "Serialized prompt is an exact token prefix; mask prompt_tokens. Completion contains one assistant turn including EOS.",
+  "loader_warning": "Raw rendered strings require a raw prompt/completion loader; stock MLX PromptCompletionDataset wraps strings in another chat template. Do not use it unchanged.",
+  "remaining": [
+    "Train ASR augmentation and slot filtering",
+    "Final G3 leakage audit",
+    "Choose renderer after P2",
+    "Training loader with exact completion-only masking"
+  ],
+  "provenance": {
+    "commit": "e69d97198547daae3eed76d8aa66bf7dda47af7b",
+    "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "prepared_manifest_sha256": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+    "source_sha256": {
+      "/Users/bao/Documents/ChatGPT/zaic/scripts/build_trajectories.py": "a719da5845295537b7af592d67e223c8d47f8b913f0724b729fba049a0f4c235",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+      "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+      "src/lifemate/baseline_agent.py": "04c6dbb14c050f0ca0507ae247bb714fbb17c8cc912629fa4a32fcdd547e2cb1",
+      "src/lifemate/cli.py": "84f377260a4a5f945cefbfe779259399ddfb09b88b50bec2e4b9eba6984fb067",
+      "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/native_agent.py": "8e58280d0811c3d85156c07b33e856dae58c23f245281a2456c03717a7c530e2",
+      "src/lifemate/pipeline.py": "3036eb3bd0e3248aeac19d7e0bf4e1309abb02c52d2746bfbd46a32c4f9f3478",
+      "src/lifemate/run_io.py": "d6abe8af1a6c6478b6c4382f2e3122853cda1f6246b750af60ba70a08e513d1a",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+    },
+    "tokenizer_files_sha256": {
+      "download-manifest.json": "6176a12cf16e7992f116d163c2ef5802cb33d9be92bb0e34aff432ced7086651",
+      "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+      "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    }
+  },
+  "roundtrip_audit": {
+    "kind": "Train serialization/parser round-trip, not model evaluation",
+    "counts": {
+      "baseline": 3552,
+      "native": 3552
+    },
+    "mismatches": 0,
+    "passed": true
+  }
+}
