@@ -28,7 +28,7 @@ Không thử kết hợp L3+L4 vì L4 không được giữ. Best vẫn là C1+L
 T5 runner có pin BF16, tensor audit, checkpoint resume; base 4.659.865.088, adapter dự kiến 16.232.448 tham số.
 T6-K đã chuẩn bị hai job riêng cho acc2/acc3, chỉ khác LR 1e-4 và 5e-5; chưa có số train CUDA.
 BF16 lỗi Metal resource limit (499000), 0 optimizer step, không checkpoint; summary và một dòng journal đã lưu.
-Kiểm gần nhất: 277 unittest, 5 Torch CPU loss/gradient checks, Ruff lint và format xanh.
+Kiểm gần nhất: 280 unittest, 5 Torch CPU loss/gradient checks, Ruff lint và format xanh.
 ## Task kế tiếp và hàng đợi job
 4-bit cũng lỗi Metal resource limit (499000), 0 optimizer step và không checkpoint; đã ghi summary/journal.
 T5 bị chặn bởi tài nguyên Metal ở cả BF16/4-bit. T6 chuyển sang CUDA acc2/acc3; T7 chờ adapter thật.
@@ -38,7 +38,7 @@ E5 bank đã có: outputs/e5-fewshot-bank-v4-02, 530 train-only trajectories, 54
 E5/E6 patch ở outputs/e5-prepared/integration.patch; staged suite 277 + 9 test mới xanh, Ruff xanh; chỉ áp sau job audio.
 Bank-01 bỏ do đếm nhầm mapping tokenizer; chưa dùng model. Bank-02 đúng token; token-only 152 dev-A đều chọn 3 ví dụ, max +2047 token.
 T8 tiếp E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
-T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và không đổi source; cần số CUDA thật.
+T9 bản mới có 152 dev-A, 10 parity references, 229 file pins; initial-state kiểm qua ToolEnv, cần số CUDA thật.
 T11 đã chuẩn bị job audio→prediction offline cho acc5: 152 dev-A, 534 audio, 764 hashes; chưa chạy GPU nên chưa hoàn tất.
 ASR gốc đã tải và chuyển đổi giữ byte: 938.008.576 phần tử, 612 tên/shape khớp model meta; unique native 782.426.112.
 ASR đã đối chiếu 78 câu tokenizer và 4 audio tổng hợp với Qwen gốc; token IDs/mask khớp, FFT lệch tối đa 1,94e-5.
@@ -50,12 +50,14 @@ Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical ch
 Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.
 ## Job Kaggle (job, tài khoản, trạng thái)
 Chưa có CLI hoặc credential ở lần kiểm hiện tại; chưa upload/chạy GPU. Thư mục results chưa có file mới.
-Acc1: kaggle/jobs/t9-latency-c1l3/README.md, dataset mới ở outputs/kaggle/t9-latency-c1l3/dataset.
+Acc1: kaggle/jobs/t9-latency-c1l3/README.md, dataset mới ở outputs/kaggle/t9-latency-c1l3/dataset-02.
 Acc2: kaggle/jobs/t6k-lora-c1l3-main/README.md; dataset-02 có 3389+162 ví dụ train gốc, 8 hash đã kiểm.
 Acc3: kaggle/jobs/t6k-lora-c1l3-lr5e5/README.md; dataset-02 đã kiểm, chỉ đổi LR; GPU/dtype phải khớp acc2.
 Hai runner có completion-only loss, checkpoint optimizer/RNG và resume; unit test không chứng minh GPU chạy được.
-Acc5: kaggle/jobs/audio-c1l3-v4-01/README.md, dùng dataset-03 với ASR đã sửa và Transformers 5.13.0; 764 hashes đã kiểm.
+Acc5: kaggle/jobs/audio-c1l3-v4-01/README.md, dùng dataset-04 với ASR đã sửa và Transformers 5.13.0; 764 file pins và 152 initial-state hashes qua ToolEnv; chưa chạy CUDA.
 Acc4 chờ adapter; acc6 dự phòng. Credential luôn nằm ngoài repo.
+Portal Rule/Submission Guidance đã đọc: A30, offline, output result/submission.jsonl; Docker/entrypoint chưa xác minh.
+Verifier CUDA không đọc environment bytes; initial hash kiểm bằng chính ToolEnv của mẫu.
 ## Đã bỏ qua vì bị cấm (mục 1.2)
 Không merge/force-push, chi tiền, thêm model/data ngoài allowlist, nộp portal hoặc hai model job trên Mac.
 Heartbeat mỗi giờ được user 03/11 cho phép trong chat này; lịch 30 phút cũ vẫn PAUSED. Không thêm lịch khác.

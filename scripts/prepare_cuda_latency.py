@@ -12,7 +12,7 @@ from pathlib import Path
 
 from transcribe_training import digest
 
-from lifemate.data import make_input, read_jsonl
+from lifemate.data import load_runtime, make_input, read_jsonl
 from lifemate.run_io import atomic_json
 
 OPTION_FLAGS = (
@@ -220,10 +220,18 @@ def main():
     )
     shutil.copy2("configs/models.json", args.output_dir / "models-allowlist.json")
     atomic_json(args.output_dir / "mlx-parity10.json", predictions[:10])
+    runtime = load_runtime(args.root, "train")
+    initial_hashes = {}
+    for sid in ids:
+        env = runtime.ToolEnv("train", sid, root=args.root)
+        initial_hashes[sid] = env.get_state_hash()
+        if env.get_tool_calls():
+            raise ValueError("Initial hash audit must not execute tool calls")
     bundle = {
         "kind": "Private local dev-A gold latency/parity bundle; no upload or model execution",
         "samples": len(ids),
         "parity_samples": 10,
+        "initial_state_hashes": initial_hashes,
         "config": options,
         "best": {
             key: state["best"].get(key)

@@ -6,7 +6,7 @@ C1 được giữ theo luật v4; quyết định G1 v3 trượt latency vẫn c
 Chưa có số CUDA thật; không suy tốc độ CUDA từ M3 hoặc test CPU.
 
 Job acc1: `kaggle/jobs/t9-latency-c1l3/README.md`.
-Bundle mới: `outputs/kaggle/t9-latency-c1l3/dataset`.
+Bundle mới: `outputs/kaggle/t9-latency-c1l3/dataset-02`.
 Các bundle C1 cũ được giữ nguyên để tra cứu, không đại diện cho best hiện tại.
 
 Bundle chỉ gồm 152 dev-A gold, 10 prediction MLX đầu để kiểm parity trong cùng run,

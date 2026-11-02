@@ -13,7 +13,6 @@ from cuda_latency import digest, verify_bundle, write_new
 from submission_runtime import (
     CudaSubmissionSample,
     HardWatchdog,
-    RecordedEnvironment,
     run_guarded_samples,
 )
 
@@ -72,9 +71,7 @@ class CudaAudioSample(CudaSubmissionSample):
         from lifemate.pipeline import run_sample
 
         self.reset_memory_peak()
-        env = RecordedEnvironment(
-            self.runtime.ToolEnv("train", row["id"], root=self.root), publish
-        )
+        env = self.sample_environment(row["id"], publish)
         config = {k: v for k, v in self.config.items() if k != "context_limit"}
         prediction, trace, _ = run_sample(
             row,
@@ -215,6 +212,7 @@ def main():
             "model": str(args.model.resolve()),
             "asr_model": str(args.asr_model.resolve()),
             "config": config,
+            "initial_state_hashes": bundle.get("initial_state_hashes"),
         },
     )
     with RunStore(output, metadata, ids, resume=args.resume) as store:

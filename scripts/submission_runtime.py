@@ -249,6 +249,7 @@ class CudaSubmissionSample:
 
         self.root = Path(settings["root"])
         self.config = settings["config"]
+        self.initial_state_hashes = settings.get("initial_state_hashes")
         self.catalog = tools_from_catalog(self.root, "train")
         self.runtime = load_runtime(self.root, "train")
         self.backend = TransformersBackend(
@@ -274,12 +275,17 @@ class CudaSubmissionSample:
         self.backend.start_sample = start_sample
         self.backend.memory_stats = memory_stats
 
+    def sample_environment(self, sample_id, publish):
+        env = self.runtime.ToolEnv("train", sample_id, root=self.root)
+        expected = getattr(self, "initial_state_hashes", None)
+        if expected is not None and env.get_state_hash() != expected.get(sample_id):
+            raise ValueError("Initial state differs from the ToolEnv preparation hash")
+        return RecordedEnvironment(env, publish)
+
     def __call__(self, row, publish):
         from lifemate.pipeline import run_sample
 
-        env = RecordedEnvironment(
-            self.runtime.ToolEnv("train", row["id"], root=self.root), publish
-        )
+        env = self.sample_environment(row["id"], publish)
         config = {k: v for k, v in self.config.items() if k != "context_limit"}
         prediction, trace, _ = run_sample(
             row, "train", self.root, self.catalog, env, self.backend, **config

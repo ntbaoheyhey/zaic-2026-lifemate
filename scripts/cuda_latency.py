@@ -30,7 +30,17 @@ def verify_bundle(directory, *, audio=False):
         raise ValueError("Bundle input mode does not match the runner")
     for relative, expected in bundle["files_sha256"].items():
         path = (directory / relative).resolve()
-        if not path.is_relative_to(directory) or digest(path) != expected:
+        parts = Path(relative).parts
+        runtime_state = (
+            len(parts) == 5
+            and parts[:3] == ("data", "train", "train_environment")
+            and parts[4] == "state.json"
+        )
+        if not path.is_relative_to(directory) or not path.is_file():
+            raise ValueError("Bundle file provenance mismatch")
+        # Inference must never open environment files outside ToolEnv, even
+        # for hashing. The worker checks the initial hash through that API.
+        if not runtime_state and digest(path) != expected:
             raise ValueError("Bundle file provenance mismatch")
     actual_files = {
         str(path.relative_to(directory))
@@ -99,6 +109,21 @@ def verify_bundle(directory, *, audio=False):
                 audio_path(directory / "data", "train", relative)
                 audio_files.add(str(Path("data/train") / relative))
     ids = manifest["partitions"]["dev-A"]
+    runtime_states = {
+        Path(relative).parts[3]
+        for relative in actual_files
+        if len(Path(relative).parts) == 5
+        and Path(relative).parts[:3] == ("data", "train", "train_environment")
+        and Path(relative).parts[4] == "state.json"
+    }
+    if runtime_states and (
+        runtime_states != set(ids)
+        or set(bundle.get("initial_state_hashes", {})) != set(ids)
+        or not all(
+            isinstance(v, str) and v for v in bundle["initial_state_hashes"].values()
+        )
+    ):
+        raise ValueError("Every runtime environment needs an initial hash from ToolEnv")
     for relative in actual_files:
         parts = Path(relative).parts
         if parts[:1] == ("data",):
@@ -256,15 +281,10 @@ def main():
         "device": device,
         "config": bundle["config"],
     }
-    plan_path = output.with_suffix(".cuda-plan.json")
     summary_path = output.with_suffix(".cuda-summary.json")
     if summary_path.exists():
         raise ValueError("CUDA run already summarized; do not run again")
-    if plan_path.exists():
-        if not args.resume or json.loads(plan_path.read_text()) != plan:
-            raise ValueError("CUDA resume plan mismatch")
-    else:
-        write_new(plan_path, plan)
+    # RunStore pins this provenance in run.json and verifies it before resume.
     from submission_runtime import (
         CudaSubmissionSample,
         HardWatchdog,
@@ -299,6 +319,7 @@ def main():
             "root": str(bundle_dir / "data"),
             "model": str(model),
             "config": cfg,
+            "initial_state_hashes": bundle.get("initial_state_hashes"),
         },
     )
     with RunStore(output, metadata, ids, resume=args.resume) as store:
