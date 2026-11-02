@@ -1,10 +1,10 @@
-# HANDOFF — 2026-11-03T04:15:43+07:00, commit d5bd469
+# HANDOFF — 2026-11-03T04:21:00+07:00, commit ce4759e
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T5 đang chạy LoRA smoke 4-bit 50 bước sau khi BF16 lỗi tài nguyên Metal; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
-Supervisor PID 48045, worker PID 48046; bắt đầu 2026-11-03T04:15:42+07:00. Đã kiểm PID, command và start time.
-Worker: scripts/train_lora.py --model models/qwen3.5-4b-4bit --precision 4bit --stop-after 50.
-Log outputs/logs/lora-4bit-smoke-v4-01-worker.log; provenance outputs/lora-4bit-smoke-v4-01/run.json.
-Chưa có tốc độ bước thực nên chưa ước lượng thời gian xong. Không khởi thêm model job trên Mac.
+T8 đang chạy E9 smoke 10 mẫu trên C1+L3; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
+Supervisor PID 49118, worker PID 49119; bắt đầu 2026-11-03T04:20:59+07:00. Đã kiểm PID, command và start time.
+Worker: lifemate.cli infer, native, --block-repeated-calls --ask-policy-fix; các flag khác tắt.
+Log outputs/logs/e9-v4-smoke-01-worker.log; output outputs/e9-v4-smoke-01.jsonl và .run.json.
+Dự kiến smoke vài phút; chỉ khi đủ 10 mẫu và không lỗi mới chạy E9 full 152 so với C1+L3.
 Giữ nguyên source, config, model và dữ liệu trong provenance; làm việc CPU độc lập khi smoke chạy.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
@@ -30,12 +30,12 @@ T6-K đã chuẩn bị hai job riêng cho acc2/acc3, chỉ khác LR 1e-4 và 5e-
 BF16 lỗi Metal resource limit (499000), 0 optimizer step, không checkpoint; summary và một dòng journal đã lưu.
 Kiểm gần nhất: 263 unittest, 3 Torch CPU loss/gradient checks, Ruff lint và format xanh.
 ## Task kế tiếp và hàng đợi job
-Chấm smoke 4-bit: loss, giây/bước, token/s và peak memory. Adapter này không dùng trực tiếp cho bundle CUDA.
-T6 chuyển train chính sang Kaggle nếu Mac quá chậm; sau đó T7 adapter gold/audio và guard G4.
+4-bit cũng lỗi Metal resource limit (499000), 0 optimizer step và không checkpoint; đã ghi summary/journal.
+T5 bị chặn bởi tài nguyên Metal ở cả BF16/4-bit. T6 chuyển sang CUDA acc2/acc3; T7 chờ adapter thật.
 T8 lấp slot trống: E9 rồi E10/E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
 T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và không đổi source; cần số CUDA thật.
 T11 còn thiếu bundle audio→prediction offline và chạy thử thật trên acc5; chưa coi là hoàn tất.
-ASR HF cần kiểm pin/backend của repo được allowlist; không dùng biến thể ngoài configs/models.json.
+ASR gốc đã kiểm metadata/pin/license; config thinker_config cần chuyển đổi cho Transformers, helper -hf chưa hợp lệ. Không sửa source đang chạy.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical charges và provenance.
 Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.
