@@ -10,7 +10,7 @@
   authorized. Workers never call Codex/helpers/subagents themselves.
   T009 train ASR is accepted; historical transcript printing was log hygiene,
   not a contest violation. Do not rerun ASR or block downstream work over it.
-- Work on `codex/lifemate-autopilot`; one current draft PR into `main` (see HANDOFF/state).
+- Work on `codex/lifemate-autopilot`; one draft PR #7 into `main` (see HANDOFF/state).
 - Never merge into main, force-push, spend money, or add unlisted
   models/datasets. Skip forbidden work, record reason, continue permitted work.
   Apply stricter contest rules if sources conflict; model comparison is E6.

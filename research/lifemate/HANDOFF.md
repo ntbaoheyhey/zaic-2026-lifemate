@@ -1,8 +1,8 @@
-# HANDOFF — 2026-11-03T00:42:25+07:00; orchestrator v2 READY, chưa khởi chạy
+# HANDOFF — 2026-11-03T00:44:38+07:00; orchestrator v2 READY, chưa khởi chạy
 ## Chỉ thị hiện hành và Git
 Nguồn mới: research/lifemate/codex-orchestrator-v2-prompt.md (bản user03/11),GOAL .codex-orchestrator-v2/GOAL.md.
 GOALv2 > codex-cli-resume-prompt.md > mega-prompt-v3.md > v2.1;luật thi/held-out giữ nguyên.
-Nhánh codex/lifemate-autopilot; một draft PR mới vào main,số/URL cập nhật sau commit/push đầu tiên.
+Nhánh codex/lifemate-autopilot;draft PR #7 vào main: https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7;không merge.
 PR lịch sử đã MERGED vào main02/11 23:54:07 VN;user tự rebase/push nhánh mới;blocker remote cũ đã hết.
 Không merge main/force-push/rewrite history/chi tiền/thêm model-data;không submit contest portal.
 User cho orchestrator gọi tuần tự codex exec;Worker không gọi Codex/subagent/helper/AI khác.
@@ -15,7 +15,7 @@ Thư mục v2 excluded bằng .git/info/exclude;không commit. Lượt1 .codex-o
 Script tools/codex-orchestrator có capacity fix;đã sửa Ruff/format,PR routing,verifier discard semantics.
 Test fake dùng CODEX_BIN tuyệt đối tới codex giả,không gọi agent thật;32 passed,0 failed.
 Full235 unittest PASS/no skips;Ruff check PASS,format112 PASS;code src/lifemate không đổi.
-Evidence research/lifemate/orchestrator-v2-preparation.json và orchestrator-v2-preflight.json.
+Evidence orchestrator-v2-preparation.json và orchestrator-v2-preflight.json trongresearch/lifemate;prepcommit242ed47 đãpush.
 Logs outputs/logs/orchestrator-v2-{fake-tests-01,unittest-final-01,ruff-final-01,format-final-01}.log.
 Journal G1-recheck-v2-01 + ORCH-v2-preparation-01 appended;không sửa dòng cũ.
 ## Best và G1
