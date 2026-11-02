@@ -1,11 +1,11 @@
-# HANDOFF — 2026-11-03T06:03:48+07:00, commit 4d1fee3
+# HANDOFF — 2026-11-03T06:15:08+07:00, commit 24ad374
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T8: E10 đã chấm và discard, delta 0, CI [0; 0], timeout 6→7; giữ C1+L3.
-E10 PID 70215/70217 đã kết thúc, exit 0 lúc 05:56:01 VN; đã kiểm command/start identity, hiện không có model job chạy.
+T2 follow-up: C1+L3 đang chạy full 152 dev-A live audio để kiểm G2; E5 chuẩn bị trên CPU.
+Supervisor PID 81931, worker PID 81932; bắt đầu 2026-11-03T06:12:17+07:00. Đã kiểm PID, command và start time.
 E9 score 26,725146 so với C1+L3 29,515977; delta −2,790831, CI [−6,068961; 0,107939].
-Log outputs/logs/e10-v4-dev-a-gold-01-worker.log; output outputs/e10-v4-dev-a-gold-01.jsonl và .run.json.
+Log outputs/logs/l3-v4-dev-a-audio-01-worker.log; output outputs/l3-v4-dev-a-audio-01.jsonl và .run.json.
 E9 timeout 13 so với 6, vượt guard +3; empty mất một mẫu full-score. V4 controller round 2, discard liên tiếp 2.
-Best C1+L3 chưa đo audio; tiếp kiểm G2 cấu hình này trong lúc chuẩn bị E5 train-only trên CPU.
+Giữ nguyên source job đang dùng. CPU chuẩn bị bank few-shot E5 chỉ từ train gốc; E6 cần adapter protocol JSON.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
@@ -28,12 +28,14 @@ Không thử kết hợp L3+L4 vì L4 không được giữ. Best vẫn là C1+L
 T5 runner có pin BF16, tensor audit, checkpoint resume; base 4.659.865.088, adapter dự kiến 16.232.448 tham số.
 T6-K đã chuẩn bị hai job riêng cho acc2/acc3, chỉ khác LR 1e-4 và 5e-5; chưa có số train CUDA.
 BF16 lỗi Metal resource limit (499000), 0 optimizer step, không checkpoint; summary và một dòng journal đã lưu.
-Kiểm gần nhất: 273 unittest, 5 Torch CPU loss/gradient checks, Ruff lint và format xanh.
+Kiểm gần nhất: 276 unittest, 5 Torch CPU loss/gradient checks, Ruff lint và format xanh.
 ## Task kế tiếp và hàng đợi job
 4-bit cũng lỗi Metal resource limit (499000), 0 optimizer step và không checkpoint; đã ghi summary/journal.
 T5 bị chặn bởi tài nguyên Metal ở cả BF16/4-bit. T6 chuyển sang CUDA acc2/acc3; T7 chờ adapter thật.
 E9 đã ghi research/lifemate/e9-v4-summary.json và đúng một dòng journal; giữ C1+L3.
 E10 đã ghi research/lifemate/e10-v4-summary.json và một journal row; E6 local cần hỗ trợ template JSON trước chạy.
+E5 bank đã có: outputs/e5-fewshot-bank-v4-01, 951 train-only trajectories, 54 loss-heldout loại hết, chưa model evaluation.
+E5 runtime đang soạn tại outputs/e5-prepared; chỉ tích hợp sau khi source job audio được giải phóng.
 T8 tiếp E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
 T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và không đổi source; cần số CUDA thật.
 T11 đã chuẩn bị job audio→prediction offline cho acc5: 152 dev-A, 534 audio, 764 hashes; chưa chạy GPU nên chưa hoàn tất.
