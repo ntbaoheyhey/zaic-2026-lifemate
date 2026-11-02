@@ -14,6 +14,41 @@ from transcribe_training import digest
 from lifemate.data import make_input, read_jsonl
 from lifemate.run_io import atomic_json
 
+OPTION_FLAGS = (
+    "ask_continues",
+    "recheck_empty_done",
+    "compact_tool_spec",
+    "normalize_arguments",
+    "ask_policy_fix",
+)
+
+
+def best_options(state, source_run, reference):
+    best, cfg = state["best"], source_run["config"]
+    flags = [key for key in OPTION_FLAGS if cfg.get(key, False)]
+    if (
+        best["controller"] != cfg["controller"]
+        or sorted(best["flags"]) != sorted(flags)
+        or Path(best["gold_output"]).resolve() != Path(reference).resolve()
+        or Path(best["model"]).resolve() != Path(cfg["model"]).resolve()
+    ):
+        raise ValueError("Reference does not match current best configuration")
+    if cfg["timeout"] != 30:
+        raise ValueError("Submission watchdog requires the fixed 30-second budget")
+    return {
+        **{key: cfg.get(key, False) for key in OPTION_FLAGS},
+        **{
+            key: cfg[key]
+            for key in (
+                "controller",
+                "timeout",
+                "max_steps",
+                "max_tokens",
+                "context_limit",
+            )
+        },
+    }
+
 
 def sanitize(row):
     item = make_input(row, "train")
@@ -73,6 +108,7 @@ def main():
     p.add_argument("--reference", required=True, type=Path)
     p.add_argument("--original-manifest", default="outputs/splits.json", type=Path)
     p.add_argument("--dev-ab", default="outputs/dev-ab.json", type=Path)
+    p.add_argument("--state", default="outputs/autopilot-state.json", type=Path)
     p.add_argument(
         "--model-key", choices=["qwen3.5-4b", "qwen3-4b"], default="qwen3.5-4b"
     )
@@ -88,6 +124,8 @@ def main():
     source_run = json.loads(ref_meta_path.read_text())
     predictions = read_jsonl(args.reference)
     ids = validate_selection(original, dev_ab, source_run, predictions)
+    state = json.loads(args.state.read_text())
+    options = best_options(state, source_run, args.reference)
     if digest(args.root / "train/train.jsonl") != original["dataset_sha256"]:
         raise ValueError("Original dataset hash mismatch")
     if source_run.get("manifest_sha256") != digest(args.dev_ab):
@@ -146,30 +184,27 @@ def main():
     )
     shutil.copy2("pyproject.toml", args.output_dir / "pyproject.toml")
     (args.output_dir / "scripts").mkdir()
-    shutil.copy2("scripts/cuda_latency.py", args.output_dir / "scripts/cuda_latency.py")
-    atomic_json(args.output_dir / "mlx-parity10.json", predictions[:10])
-    cfg = source_run["config"]
-    options = {
-        key: cfg.get(key, False)
-        for key in ("ask_continues", "recheck_empty_done", "compact_tool_spec")
-    }
-    options.update(
-        {
-            key: cfg[key]
-            for key in (
-                "controller",
-                "timeout",
-                "max_steps",
-                "max_tokens",
-                "context_limit",
-            )
-        }
+    for name in ("cuda_latency.py", "submission_runtime.py"):
+        shutil.copy2(Path("scripts") / name, args.output_dir / "scripts" / name)
+    (args.output_dir / "docs").mkdir()
+    shutil.copy2("docs/kaggle-latency.md", args.output_dir / "docs/kaggle-latency.md")
+    (args.output_dir / "notebooks").mkdir()
+    shutil.copy2(
+        "notebooks/kaggle-latency.ipynb",
+        args.output_dir / "notebooks/kaggle-latency.ipynb",
     )
+    shutil.copy2("configs/models.json", args.output_dir / "models-allowlist.json")
+    atomic_json(args.output_dir / "mlx-parity10.json", predictions[:10])
     bundle = {
         "kind": "Private local dev-A gold latency/parity bundle; no upload or model execution",
         "samples": len(ids),
         "parity_samples": 10,
         "config": options,
+        "best": {
+            key: state["best"].get(key)
+            for key in ("id", "controller", "flags", "g1_passed", "g1_risk")
+        },
+        "watchdog": {"seconds": 30, "kind": "spawn-process-sigkill"},
         "model": {
             "repo_id": allowed["base_model"],
             "revision": allowed["base_revision"],
@@ -191,6 +226,9 @@ def main():
         "restrictions": "No dev-B, validation, labels, final states, audio or credentials. Runtime-only initial states are accessible to ToolEnv. Never make this dataset/notebook output public. User currently authorizes preparation only, no remote AI/model jobs.",
     }
     atomic_json(args.output_dir / "bundle.json", bundle)
+    from cuda_latency import verify_bundle
+
+    verify_bundle(args.output_dir)
     print(
         json.dumps(
             {

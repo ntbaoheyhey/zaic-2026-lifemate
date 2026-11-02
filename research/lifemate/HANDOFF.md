@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T22:41:06+07:00, RUNNING; T011 audio WAITING
+# HANDOFF — cập nhật 2026-11-02T23:05:16+07:00, RUNNING; T014 CUDA prep DONE; T011 audio WAITING
 ## Giai đoạn và cổng hiện tại
 P2 FROZEN vì3 discard;best C1;T008 G1 đã chốt FAIL latency;tiếp P3/P4/G3 theo v3,không đợi approval.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -28,7 +28,6 @@ Summaries g1-control-dev-b-gold-summary-02.json và g1-c1-dev-b-gold-summary-01.
 Pair G1-baseline-C1-dev-B-gold-01=1 use;historical1+pair1=dev-B2/6,validation0/2;reservation+both aggregate journal once.
 Plan g1-confirmation-plan-01.json;reservation g1-reservation-01.json;control summary01/P95 correction02 giữ lịch sử.
 Dev-B CI qua0,gain nhỏ hơn dev-A:possible overfit/sampling variation,chưa kết luận;failure đo được là latency.
-228 full unittest/no skips,Ruff lint+format106 files PASS;evidence .codex-orchestrator/verification/T008-final-01/.
 T008 commit/push receipt trong state.t008_verification và .codex-orchestrator/handoffs/T008.md;no new model/held-out use.
 ## T011 P3/G2 audio (criterion5) — WAITING
 T011 control RUNNING:G2-control-dev-A-audio-01;supervisor70042/worker70043,start2026-11-02T22:39:21+07:00;PID+identity matched.
@@ -45,11 +44,9 @@ Prep29dafad pushed;launch commit/push receipt in state.t011_verification and .co
 ## Bước vừa xong
 T007 DONE:skip E10 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard;P2 frozen C1,normalize-arguments OFF.
 Report e10-dev-a-skip-01.json;journal T007-E10-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
-228 unittest/no skips,Ruff lint+format106 PASS;evidence .codex-orchestrator/verification/T007-e10-skip-01/.
 Không job model còn chạy;dev-B2/6,validation0/2;commit/push receipt trong state.t007_verification và T007 handoff.
 T005 DONE:skip E9 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard,plateau đã freeze C1.
 Report e9-dev-a-skip-01.json;journal T005-E9-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
-225 unittest/no skips,Ruff lint+format PASS106 files;evidence .codex-orchestrator/verification/T005-e9-skip-01/.
 T003 E3n complete/discard:timeout-adjusted score29.9107142857,delta+0.8223684211,CI95[0,1.8421052632].
 Bootstrap1000 seed2026;3 higher,0 lower,149 equal;recheck16 events/16 samples;actual calls preserved152/152.
 Timeout5 soC1=9;P9528.0837 so30.0214;empty7/11,rare22.8 unchanged;v3 gain FAIL,empty/latency PASS.
@@ -101,7 +98,6 @@ Artifacts outputs/p4-train-asr-01/{checkpoint,transcripts,report}.json giữ ngu
 ASR657.932s,supervisor695.933s,one load0.806s;offline preparation only,không live/CUDA/quality claim.
 Worker outputs/logs/p4-train-asr-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only.
 ASR source lock RELEASED sau final hashes verified;source commitdd6b571,launch commit17712f3 preserved.
-228 full unittest/no skips,Ruff lint+format106 PASS;evidence .codex-orchestrator/verification/T009-final-01/.
 Commit/push receipt state.t009_verification và .codex-orchestrator/handoffs/T009.md;T010 owns remaining G3.
 Diagnostic deviation:initial schema command printed train mapping;no tuning/committed raw data;then counts/hashes only.
 Dev-B2/6,validation0/2;splits và read-only queue.json giữ nguyên;không source/config/test changes.
@@ -110,21 +106,25 @@ Reports p4-asr-augmentation-implementation-01.json,p4-asr-export-audit-implement
 G3 chưa qua:train ASR đã verify;T010 còn slot audit thật,ASR variants,final export/leakage/token audit và best rendering.
 Static LoRA p5-lora-static-plan-01.json:124 modules/16 layers,16,232,448 params;rank16/alpha32/scale2;ASR c799e83.
 ## CUDA và giới hạn bằng chứng
-CUDA prep outputs/cuda-latency-c1-02:224 files/152 dev-A,no labels/final_state;report cuda-latency-preparation-01.json.
-Docs/kaggle-latency.md;HF revisions/license/date đã kiểm;chưa model remote/CUDA/audio/watchdog measurement.
-Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligned cache chunk:L2 chưa đủ điều kiện.
-Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
-G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
+T014 criterion7 READY preparation:outputs/cuda-latency-c1-06;229 hashed files/152 dev-A;20/20 audit PASS;C1/native/flags OFF.
+Report cuda-latency-preparation-02.json;bundle hash7aae8042…6383;no dev-B/validation/supervision labels/final_state/audio/weights.
+Observed history application fields named label retained;metadata audit only;ToolEnv initial states never enter agent input.
+Submission runtime spawned process+SIGKILL hard30s;all actual calls journaled before dispatch;one ToolEnv/sample;no timeout retry.
+In-flight tool keeps call,unknown completion/state null;durable outcomes resume;unresolved attempt blocks without replay.
+CPU synthetic30s test elapsed30.003055s;235 tests/no skips,Ruff109 PASS;no CUDA/model quality or G5 claim.
+Docs/kaggle-latency.md + notebooks/kaggle-latency.ipynb ready;older02–05 bundles preserved;03 superseded,04/05 validator drafts rejected.
+T011 live src+snapshot+launch scripts unchanged;no new model job;dev-B2/6,validation0/2;commit/push receipt state.t014_verification/T014 handoff.
+G5 still needs measured CUDA P95<=25s,timeouts<=2%,audio/parity/final tensor audit;G1 failed,CLI baseline;legacy gates preserved.
 ## Hàng đợi và lịch
 P2 frozen;T008 G1 failed latency,both80/80 scored,journaled;dev-B2/6;T009 ASR complete/audited/journaled.
 Model slot:T011 control70042/70043 active;candidate next after exit;T009 SAFETY BLOCKED;T010 G3/T013 separate,không rerun T009.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;train ASR xong sớm02/11(hạn04/11 đêm);06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;freeze16/11;hết hạn freeze best,chuyển tiếp,không claim unmet gate.
-Queue.json orchestrator READ-ONLY;không job mới trong T009 completion;chỉ làm đúng một task rồi exit.
+Queue.json orchestrator READ-ONLY;T014 CPU-only preparation,không model/cloud job mới;chỉ làm đúng một task rồi exit.
 ## Kỷ luật và kiểm tra
 Test:LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests.
-Ruff:.venv/bin/ruff check . và .venv/bin/ruff format --check .;228 tests PASS,no skips (T006 integration).
+Ruff:.venv/bin/ruff check . và .venv/bin/ruff format --check .;T014235 tests/no skips,109 files PASS.
 Bare nohup từng mất worker;dùng detach_job/launch_job với --resume,log+PID/identity/start trong state.
 Automation30phút PAUSED;không timer/heartbeat/backup schedule mới,bỏ stale deliveries;save sau mỗi bước.
 User-edited codex-cli-resume-prompt.md unchanged SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f.
@@ -134,8 +134,10 @@ Receipt ~/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json.
 Lưu handoff trước native compaction;save file không phải compaction;không app-server mới/sửa history.
 ## Việc người dùng làm sau
 Viec nguoi dung lam sau: T009 review handling of historical disclosure;worker cannot retract tool output;safety FAIL remains.
-Người dùng chạy notebookGPU bằng tài khoản Kaggle khi sẵn sàng;chỉ chuẩn bị bundle/docs,không cloud run trong scope này.
-Rebuild CUDA bundle theo best cuối;không dừng việc Mac và không gọi prep là đo CUDA.
+T014:User manually uploads outputs/cuda-latency-c1-06 + notebooks/kaggle-latency.ipynb to PRIVATE Kaggle;see docs/kaggle-latency.md.
+Choose one free GPU,set private dataset path;Internet only setup/pinned download,then OFF for one152-ID gold run;first10 parity same run.
+Download private summary/plan/run/predictions/traces/.watchdog/package list;review GPU/P95/timeouts/overruns/parity;do not retry unresolved IDs.
+No Kaggle/cloud run authorized or performed here;CUDA/audio/G5 unmeasured;rebuild fresh bundle only if best changes.
 ## Đã bỏ qua vì vượt giới hạn
 Da bo qua vi vuot gioi han: T005/E9 smoke+full inference sau3 discard liên tiếp(v3§7.2);P2 vẫn3/10,latency1/4;freeze C1.
 Da bo qua vi vuot gioi han: T007/E10 smoke10+full152 sau3 discard(v3§7.2);P2 vẫn3/10,latency1/4;freeze C1.

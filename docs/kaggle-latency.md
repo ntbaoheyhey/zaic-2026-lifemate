@@ -1,57 +1,81 @@
-# Đo CUDA LifeMate (chuẩn bị offline)
+# LifeMate CUDA latency — private, manual Kaggle run
 
-Phiên hiện tại **chỉ chuẩn bị artifact**, theo yêu cầu không gọi AI ở nơi khác.
-Chưa chạy Kaggle, chưa đo CUDA, chưa qua G5. Các lệnh GPU dưới đây dành cho
-người dùng chạy sau khi quyết định sử dụng tài khoản Kaggle của mình.
+**Prepared only: no upload, download or GPU run performed.** Current frozen best
+is **C1/native, Qwen3.5-4B, no adapter, all optional flags off**. C1 failed G1
+relative latency; the normal CLI still defaults to baseline. This bundle selects
+C1 explicitly. CUDA/audio performance and G5 remain unverified.
 
-Bundle chỉ có 152 mẫu dev-A gold đã bỏ label/final_state, catalog và runtime;
-initial state giữ riêng để ToolEnv mở. Không có dev-B, validation hay audio.
-README của BTC cấm phát tán dữ liệu: dataset, notebook và output phải private,
-chỉ trong phạm vi đội thi; không đẩy bundle lên GitHub. Không thêm model/dataset.
+Use **`outputs/cuda-latency-c1-06`** (see
+`research/lifemate/cuda-latency-preparation-02.json` for hashes and audit).
+It contains 152 dev-A gold inputs, the first 10 MLX predictions for parity, source,
+and ToolEnv-only initial states. No dev-B/validation, supervision labels, final states, audio,
+weights or credentials. Initial states never enter agent input. All uploads,
+notebooks and outputs must stay **private to the contest team**; do not publish
+or commit the bundle. Past observable tool arguments/results are retained, including
+application fields named `label`; these are not supervision labels. No cloud
+execution is authorized in the worker task.
 
-Tạo bundle local từ **run gold hoàn chỉnh của cấu hình đã chốt** (C1 hiện tại
-chỉ dùng để kiểm tra phần chuẩn bị; phải tạo bundle mới nếu cấu hình đổi):
+1. On your own Kaggle account, create a **private dataset** from the bundle and
+   a **private GPU notebook** from `notebooks/kaggle-latency.ipynb`. Select one
+   visible GPU and record its type (T4/P100/etc.). Use only free resources you
+   choose to use. Set the dataset path in the notebook, then copy its unchanged
+   contents into `/kaggle/working/lifemate`. This task has not done these steps.
+2. With Internet enabled **only for setup**, run the installation/download cell.
+   It fetches only the allowlisted HF base model/revision pinned in `bundle.json`.
+   Keep `/kaggle/working/requirements-measured.txt`. Do not replace model revisions.
+3. **Disable notebook Internet**, then run the offline measurement cell below.
+   Run once on all 152 IDs; parity uses the first 10 from that same run, never a
+   second best-of-N pass. BF16 is selected when supported, otherwise FP16.
+4. Download private artifacts: `.cuda-summary.json`, `.cuda-plan.json`, `.run.json`,
+   predictions, traces, the entire `.watchdog/` directory, and the package list.
+   Return the aggregate summary for review. Inspect GPU/dtype, P50/P95, timeouts,
+   errors, peak allocation, parity differences, watchdog overruns and uncertain
+   calls. No quality tuning or held-out evaluation is part of this notebook.
 
-```sh
-.venv-full/bin/python scripts/prepare_cuda_latency.py \
-  --root '/Users/bao/Downloads/train+public_test' \
-  --reference outputs/e1-native-dev-a-gold-01.jsonl \
-  --output-dir outputs/cuda-latency-c1-01
-```
-
-Script không chạy model hay upload. Nó khóa hash các file, dev-A IDs, reference
-MLX, config và checkpoint HF gốc/revision từ `configs/models.json`. Parity dùng
-10 ID đầu của **cùng lượt CUDA 152 mẫu**, tránh chạy thêm một lượt để chọn kết quả.
-
-Trong Kaggle với một GPU, copy bundle sang `/kaggle/working/lifemate`, giữ nguyên
-nội dung, rồi dùng ba cell shell sau. Bật Internet chỉ để cài package/tải checkpoint;
-tắt Internet trước cell inference. Lưu `pip freeze` cùng kết quả để tái lập.
+Equivalent notebook commands (run from the copied bundle):
 
 ```sh
 cd /kaggle/working/lifemate
 python -m pip install -e '.[cuda]'
 python -m pip freeze > /kaggle/working/requirements-measured.txt
-python scripts/cuda_latency.py download --bundle . \
-  --model /kaggle/working/hf-model
-```
-
-```sh
-cd /kaggle/working/lifemate
+python scripts/cuda_latency.py download --bundle . --model /kaggle/working/hf-model
+# Disable notebook Internet before the next command.
 CUDA_VISIBLE_DEVICES=0 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 \
-python scripts/cuda_latency.py run --bundle . \
-  --model /kaggle/working/hf-model \
+python scripts/cuda_latency.py run --bundle . --model /kaggle/working/hf-model \
   --output /kaggle/working/cuda-dev-a-01.jsonl --resume
 ```
 
-Đọc `cuda-dev-a-01.cuda-summary.json`: tên GPU, dtype (bf16 nếu hỗ trợ, còn lại
-fp16), P50/P95/max, timeout, lỗi thực thi, đỉnh CUDA allocation, số mẫu khác
-ordered calls/state hash. Giữ `.run.json`, `.cuda-plan.json`, predictions/traces
-riêng tư. Resume chỉ khi source/config/checkpoint/GPU provenance giống nhau.
+The submission runtime (`scripts/submission_runtime.py`) uses a spawned process
+and **SIGKILL at a 30 s per-sample deadline**, independent of Python/CUDA stopping
+criteria. Model startup/reload is measured separately; ToolEnv construction,
+generation, tools, state hashing and CUDA synchronization are inside the deadline.
+Actual elapsed time includes dispatch, result transfer and termination overhead;
+it is never clipped to 30 s. A killed process is reloaded only for the **next ID**.
+All calls appended by the supplied ToolEnv, including rejected or interrupted
+calls, survive in durable progress before dispatch. If killed inside a tool, its
+invocation stays in the prediction and private trace, with unknown completion
+and state (`null`); never claim exact parity or a valid final state for it. The
+observer requires the pinned runtime’s Session.calls contract and fails closed
+if that contract changes; it never opens a second ToolEnv.
 
-Khác MLX có thể do 4-bit so với bf16/fp16; báo cáo còn ghi source đã đổi từ run
-reference. Phải điều tra sai khác, không gọi đó là parity đã qua. Không dùng điểm
-chất lượng ở đây để tune; chấm và held-out vẫn ở Mac theo budget đã đặt chỗ.
+Resume only the final cell with unchanged bundle/checkpoint/GPU provenance and
+all original artifacts present. Durable outcomes are reused, including timeouts.
+An unresolved attempt after a notebook/parent crash **blocks without replay**;
+retain the files for inspection, never delete them to retry that ID.
 
-Runner hiện đo deadline **cooperative**, không chứng nhận watchdog cứng 30s hay
-audio. G5 còn cần watchdog đã kiểm thử, CUDA audio của cấu hình cuối, đếm tensor
-artifact cuối và các cổng chất lượng. Không suy tốc độ A30 từ T4/P100/M3.
+G5 still needs measured CUDA P95 <=25 s, timeouts <=2%, final audio/ASR latency,
+MLX/CUDA parity review, final combined tensor counts, and quality gates. Gold
+latency excludes ASR. CPU watchdog tests prove process enforcement only; they
+prove no model quality, CUDA speed or A30 performance.
+
+Rebuild locally only if the best changes, with a **fresh output directory**:
+
+```sh
+.venv-full/bin/python scripts/prepare_cuda_latency.py \
+  --root '/Users/bao/Downloads/train+public_test' \
+  --reference outputs/e1-native-dev-a-gold-01.jsonl \
+  --output-dir outputs/cuda-latency-c1-NEXT
+```
+
+The builder rejects a reference that differs from `state.best`, pins all source,
+configuration and model provenance, and preserves every older bundle.

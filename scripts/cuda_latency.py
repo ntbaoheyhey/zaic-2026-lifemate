@@ -1,7 +1,7 @@
 """Pinned CUDA dev-A latency/parity runner. Preparation does not execute this.
 
-This measures the existing cooperative deadline. It does NOT certify the G5
-hard watchdog or audio latency, and never accesses dev-B/validation labels.
+Uses the submission process watchdog. This gold-only preparation does not
+certify CUDA/audio latency or G5, and never accesses dev-B/validation labels.
 """
 
 from __future__ import annotations
@@ -12,7 +12,6 @@ import json
 import math
 import os
 import statistics
-import sys
 from pathlib import Path
 
 
@@ -31,6 +30,16 @@ def verify_bundle(directory):
         path = (directory / relative).resolve()
         if not path.is_relative_to(directory) or digest(path) != expected:
             raise ValueError("Bundle file provenance mismatch")
+    actual_files = {
+        str(path.relative_to(directory))
+        for path in directory.rglob("*")
+        if path.is_file()
+        and "__pycache__" not in path.parts
+        and not any(part.endswith(".egg-info") for part in path.parts)
+        and path.name != "bundle.json"
+    }
+    if actual_files != set(bundle["files_sha256"]):
+        raise ValueError("Unlisted or missing files in bundle")
     manifest = json.loads((directory / "dev-a.json").read_text())
     if (
         set(manifest["partitions"]) != {"dev-A"}
@@ -50,6 +59,49 @@ def verify_bundle(directory):
         set(row) - {"id", "audio", "audio_text", "context", "history"} for row in rows
     ):
         raise ValueError("Unknown top-level sample fields in latency bundle")
+
+    def forbidden(value, path=()):
+        if isinstance(value, dict):
+            # "label" is also a legitimate application argument/result field.
+            # These are observed history, not the row's supervision label.
+            observed_payload = path[:5] == (
+                "history",
+                "[]",
+                "tool_calls",
+                "[]",
+                "arguments",
+            ) or path[:4] == ("history", "[]", "tool_results", "[]")
+            return (
+                "final_state" in value
+                or ("label" in value and not observed_payload)
+                or any(forbidden(v, (*path, k)) for k, v in value.items())
+            )
+        if isinstance(value, list):
+            return any(forbidden(v, (*path, "[]")) for v in value)
+        return False
+
+    if any(forbidden(row) for row in rows):
+        raise ValueError("Forbidden nested label/final_state in agent input")
+    ids = manifest["partitions"]["dev-A"]
+    for relative in actual_files:
+        parts = Path(relative).parts
+        if parts[:1] == ("data",):
+            safe = relative in {
+                "data/train/train.jsonl",
+                "data/train/train_tools_catalog.json",
+                "data/train/zaic_tools/README.md",
+            }
+            safe |= parts[:3] == ("data", "train", "zaic_tools") and relative.endswith(
+                ".py"
+            )
+            safe |= (
+                len(parts) == 5
+                and parts[:3] == ("data", "train", "train_environment")
+                and parts[3] in ids
+                and parts[4] == "state.json"
+            )
+            if not safe:
+                raise ValueError("Non-dev-A runtime resource in bundle")
     return bundle, manifest["partitions"]["dev-A"]
 
 
@@ -66,7 +118,7 @@ def summarize(predictions, traces, reference, ids):
         for a, b in zip(reference, predictions[:10], strict=True)
     )
     states_equal = sum(
-        a["state_hash"] == b["state_hash"]
+        b["state_hash"] is not None and a["state_hash"] == b["state_hash"]
         for a, b in zip(reference, predictions[:10], strict=True)
     )
     memory = [t.get("memory", {}).get("cuda_peak_allocated_gib") for t in traces]
@@ -91,10 +143,20 @@ def summarize(predictions, traces, reference, ids):
         "device": "cuda",
         "input_mode": "gold",
         "deadline_seconds": 30,
-        "watchdog_seconds": None,
+        "watchdog_seconds": 30
+        if all(
+            t.get("watchdog_seconds") == 30
+            and t.get("watchdog_kind") == "spawn-process-sigkill"
+            for t in traces
+        )
+        else None,
+        "watchdog_firings": sum(bool(t.get("watchdog_fired")) for t in traces),
+        "uncertain_tool_calls": sum(
+            t.get("pending_tool_call") is not None for t in traces
+        ),
         "g5_passed": False,
         "limitations": [
-            "Cooperative deadline only: hard watchdog not certified",
+            "Process watchdog configured; inspect observed overruns and uncertain tool calls",
             "Gold only; live ASR cost excluded",
             "No quality scores or held-out evaluation",
             "GPU measured here is not an A30 unless explicitly reported as such",
@@ -167,6 +229,12 @@ def main():
     plan = {
         "bundle_sha256": digest(bundle_dir / "bundle.json"),
         "runner_sha256": digest(Path(__file__)),
+        "watchdog_sha256": digest(Path(__file__).with_name("submission_runtime.py")),
+        "model_files_sha256": {
+            str(f.relative_to(model)): digest(f)
+            for f in sorted(model.rglob("*"))
+            if f.is_file() and ".cache" not in f.parts
+        },
         "model": model_info,
         "device": device,
         "config": bundle["config"],
@@ -180,56 +248,52 @@ def main():
             raise ValueError("CUDA resume plan mismatch")
     else:
         write_new(plan_path, plan)
-    from lifemate import backends, cli
+    from submission_runtime import (
+        CudaSubmissionSample,
+        HardWatchdog,
+        run_guarded_samples,
+    )
 
-    class MeasuredBackend(backends.TransformersBackend):
-        def __init__(self, *args, **kwargs):
-            super().__init__(*args, **kwargs)
-            if any(
-                parameter.device.type != "cuda" for parameter in self.model.parameters()
-            ):
-                raise RuntimeError("CPU/disk offload invalidates this GPU measurement")
+    from lifemate.data import read_jsonl
+    from lifemate.run_io import RunStore, timestamp
 
-        def start_sample(self):
-            torch.cuda.synchronize()
-            torch.cuda.reset_peak_memory_stats()
-
-        def memory_stats(self):
-            torch.cuda.synchronize()
-            return {
-                "cuda_peak_allocated_gib": torch.cuda.max_memory_allocated() / 1024**3,
-                "cuda_peak_reserved_gib": torch.cuda.max_memory_reserved() / 1024**3,
-            }
-
-    backends.TransformersBackend = MeasuredBackend
     cfg = bundle["config"]
-    if cfg["timeout"] != 30:
-        raise ValueError("CUDA measurement keeps the 30-second sample deadline")
-    command = [
-        "lifemate",
-        "infer",
-        "--root",
-        str(bundle_dir / "data"),
-        "--manifest",
-        str(bundle_dir / "dev-a.json"),
-        "--partition",
-        "dev-A",
-        "--backend",
-        "transformers",
-        "--model",
-        str(model),
-        "--output",
-        str(output),
-    ]
-    for key in ("controller", "timeout", "max_steps", "max_tokens", "context_limit"):
-        command.extend(["--" + key.replace("_", "-"), str(cfg[key])])
-    for key in ("ask_continues", "recheck_empty_done", "compact_tool_spec"):
-        if cfg[key]:
-            command.append("--" + key.replace("_", "-"))
-    if args.resume:
-        command.append("--resume")
-    sys.argv = command
-    cli.main()
+    if cfg["timeout"] != 30 or bundle.get("watchdog") != {
+        "seconds": 30,
+        "kind": "spawn-process-sigkill",
+    }:
+        raise ValueError("CUDA measurement requires the 30-second process watchdog")
+    metadata = {
+        "mode": "gold-transcript-train-diagnostic",
+        "config": {"split": "train", **plan},
+        "source_sha256": bundle["files_sha256"],
+        "models": model_info,
+        "dataset_sha256": digest(bundle_dir / "data/train/train.jsonl"),
+        "selection_sha256": hashlib.sha256("\n".join(ids).encode()).hexdigest(),
+        "manifest_sha256": digest(bundle_dir / "dev-a.json"),
+        "transcripts_sha256": None,
+        "samples": len(ids),
+        "resume_note": "Reuse durable watchdog outcomes; unresolved attempts block without sample retry",
+    }
+    rows = read_jsonl(bundle_dir / "data/train/train.jsonl")
+    watchdog = HardWatchdog(
+        CudaSubmissionSample,
+        {
+            "root": str(bundle_dir / "data"),
+            "model": str(model),
+            "config": cfg,
+        },
+    )
+    with RunStore(output, metadata, ids, resume=args.resume) as store:
+        run_guarded_samples(rows, store, watchdog, output.with_suffix(".watchdog"))
+        store.update_metadata(
+            {
+                "status": "complete",
+                "completed_at": timestamp(),
+                "model_load_seconds": store.meta.get("model_load_seconds", [])
+                + watchdog.load_seconds,
+            }
+        )
     predictions = [json.loads(line) for line in output.read_text().splitlines()]
     traces = [
         json.loads(line)

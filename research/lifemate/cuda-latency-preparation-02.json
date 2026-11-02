@@ -1,0 +1,113 @@
+{
+  "id": "T014-CUDA-preparation-02",
+  "at": "2026-11-02T23:05:16+07:00",
+  "criterion": "7",
+  "kind": "CPU-only preparation and synthetic watchdog verification; no cloud/model/held-out evaluation",
+  "parent_commit": "22dc2bbac2080fc5d95f5beb72124ccca2294178",
+  "working_tree_dirty_at_build": true,
+  "bundle": "outputs/cuda-latency-c1-06",
+  "bundle_sha256": "7aae80423c50003d01df9e8919e85d3c3860407acd75fe80cc87e098a9f46383",
+  "samples": 152,
+  "files_verified": 229,
+  "checks": {
+    "complete_dev_a": true,
+    "no_dev_b": true,
+    "no_validation": true,
+    "no_supervision_labels_or_final_states": true,
+    "one_initial_state_per_id": true,
+    "runtime_state_only_initial": true,
+    "no_audio_weights_or_credentials": true,
+    "current_best_options": true,
+    "best_c1_native_flags_off": true,
+    "g1_failure_retained": true,
+    "watchdog_30": true,
+    "reference_hash": true,
+    "first_ten_single_run": true,
+    "all_source_exact": true,
+    "runner_watchdog_docs_notebook_exact": true,
+    "all_protected_files_unchanged": true,
+    "heldout_counters_unchanged": true,
+    "notebook_unexecuted_syntax_valid": true,
+    "old_bundles_preserved": true,
+    "all_hashed": true
+  },
+  "best": {
+    "id": "C1",
+    "controller": "native",
+    "flags": [],
+    "g1_passed": false,
+    "cli_default": "baseline"
+  },
+  "model": {
+    "repo_id": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "base_parameter_count": 4659865088,
+    "license": "Apache-2.0 (upstream Qwen model)"
+  },
+  "model_release_license_evidence": "research/lifemate/cuda-latency-preparation-01.json",
+  "source_changes_since_mlx_run": [
+    "argument_normalization.py",
+    "baseline_agent.py",
+    "cli.py",
+    "native_agent.py",
+    "pipeline.py",
+    "run_io.py"
+  ],
+  "watchdog": {
+    "elapsed_seconds": 30.003055000008317,
+    "watchdog_seconds": 30.0,
+    "watchdog_kind": "spawn-process-sigkill",
+    "watchdog_fired": true,
+    "deadline_overrun_seconds": 0.0030550000083167106,
+    "actual_calls_complete": true,
+    "cpu_synthetic_only": true,
+    "cuda_measured": false,
+    "preserved_calls": 1
+  },
+  "watchdog_source": "scripts/submission_runtime.py",
+  "notebook": "notebooks/kaggle-latency.ipynb",
+  "instructions": "docs/kaggle-latency.md",
+  "tests": {
+    "unittest": 235,
+    "skips": 0,
+    "ruff": "pass",
+    "format": "pass",
+    "formatted_files": 109,
+    "evidence_directory": ".codex-orchestrator/verification/T014-final-01"
+  },
+  "preserved_preliminary_builds": [
+    {
+      "id": "T014-CUDA-bundle-c1-03",
+      "bundle": "outputs/cuda-latency-c1-03",
+      "decision": "superseded",
+      "run_json": "outputs/cuda-latency-c1-03.run.json"
+    },
+    {
+      "id": "T014-CUDA-bundle-c1-04",
+      "bundle": "outputs/cuda-latency-c1-04",
+      "decision": "verification-rejected",
+      "run_json": "outputs/cuda-latency-c1-04.run.json"
+    },
+    {
+      "id": "T014-CUDA-bundle-c1-05",
+      "bundle": "outputs/cuda-latency-c1-05",
+      "decision": "verification-rejected",
+      "run_json": "outputs/cuda-latency-c1-05.run.json"
+    }
+  ],
+  "run_json": "outputs/cuda-latency-c1-06.run.json",
+  "metadata_note": "Supervision label/final_state fields are absent. Five legitimate label application fields in observed history arguments/results are preserved; aggregate schema-path audit only, no content displayed.",
+  "resume_policy": "Durable outcomes reused; unresolved attempt stops without rerunning ID; fixed model/source/config/GPU provenance.",
+  "limitations": [
+    "No Kaggle upload, checkpoint download or CUDA/model inference performed.",
+    "Synthetic CPU process test: 30.003055s including termination overhead; not CUDA speed or model quality.",
+    "Bundle is gold-only; final audio/ASR, CUDA P95<=25s/timeouts<=2%, parity and combined final tensor audit remain unmeasured.",
+    "Calls recorded at original Session.calls append before dispatch; a killed in-flight tool keeps its call but completion/state are unknown, never fabricated.",
+    "C1 G1 failed relative latency; normal CLI baseline default retained."
+  ],
+  "dev_b_uses": 2,
+  "validation_uses": 0,
+  "new_heldout_uses": 0,
+  "cuda_measured": false,
+  "g5_passed": false
+}

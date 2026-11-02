@@ -8,11 +8,42 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cuda_latency import digest, summarize, verify_bundle
-from prepare_cuda_latency import sanitize, validate_selection
+from prepare_cuda_latency import best_options, sanitize, validate_selection
 from test_trajectories import fixture
 
 
 class CudaLatencyTests(unittest.TestCase):
+    def test_bundle_pins_current_best_and_rejects_stale_reference_or_flags(self):
+        cfg = {
+            "model": "models/test",
+            "controller": "native",
+            "timeout": 30,
+            "max_steps": 10,
+            "max_tokens": 256,
+            "context_limit": 16384,
+        }
+        state = {
+            "best": {
+                "model": "models/test",
+                "controller": "native",
+                "flags": [],
+                "gold_output": "outputs/test.jsonl",
+            }
+        }
+        options = best_options(state, {"config": cfg}, "outputs/test.jsonl")
+        self.assertFalse(options["ask_policy_fix"])
+        self.assertFalse(options["normalize_arguments"])
+        for change in (
+            {"controller": "baseline"},
+            {"ask_policy_fix": True},
+            {"model": "models/other"},
+            {"timeout": 31},
+        ):
+            with self.assertRaises(ValueError):
+                best_options(state, {"config": {**cfg, **change}}, "outputs/test.jsonl")
+        with self.assertRaises(ValueError):
+            best_options(state, {"config": cfg}, "outputs/stale.jsonl")
+
     def test_input_whitelist_drops_labels_state_and_unlisted_context(self):
         row, _ = fixture()
         row["history"] = [
@@ -106,6 +137,53 @@ class CudaLatencyTests(unittest.TestCase):
             }
             (root / "bundle.json").write_text(json.dumps({"files_sha256": files}))
             self.assertEqual(verify_bundle(root)[1], ids)
+            (root / "unlisted.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "Unlisted"):
+                verify_bundle(root)
+            (root / "unlisted.json").unlink()
+            original_data = data.read_text()
+            data.write_text(
+                original_data.replace(
+                    '{"id": "sample-0"}',
+                    '{"id": "sample-0", "history": [{"label": "blocked"}]}',
+                )
+            )
+            files["data/train/train.jsonl"] = digest(data)
+            manifest = json.loads((root / "dev-a.json").read_text())
+            manifest["dataset_sha256"] = digest(data)
+            (root / "dev-a.json").write_text(json.dumps(manifest))
+            files["dev-a.json"] = digest(root / "dev-a.json")
+            (root / "bundle.json").write_text(json.dumps({"files_sha256": files}))
+            with self.assertRaisesRegex(ValueError, "Forbidden nested"):
+                verify_bundle(root)
+            # A domain field named label in past tool arguments/results is an
+            # observed input, not a supervision label. Keep it intact.
+            first = {
+                "id": "sample-0",
+                "history": [
+                    {
+                        "role": "assistant",
+                        "tool_calls": [
+                            {
+                                "name": "synthetic.write",
+                                "arguments": {"label": "observed"},
+                            }
+                        ],
+                        "tool_results": [
+                            {"ok": True, "items": [{"label": "observed"}]}
+                        ],
+                    }
+                ],
+            }
+            lines = original_data.splitlines()
+            lines[0] = json.dumps(first)
+            data.write_text("\n".join(lines) + "\n")
+            files["data/train/train.jsonl"] = digest(data)
+            manifest["dataset_sha256"] = digest(data)
+            (root / "dev-a.json").write_text(json.dumps(manifest))
+            files["dev-a.json"] = digest(root / "dev-a.json")
+            (root / "bundle.json").write_text(json.dumps({"files_sha256": files}))
+            self.assertEqual(verify_bundle(root)[1], ids)
             data.write_text(data.read_text() + "\n")
             with self.assertRaisesRegex(ValueError, "provenance"):
                 verify_bundle(root)
@@ -141,6 +219,13 @@ class CudaLatencyTests(unittest.TestCase):
         self.assertEqual(report["parity"]["state_hash_equal"], 9)
         self.assertFalse(report["g5_passed"])
         self.assertIsNone(report["watchdog_seconds"])
+        for trace in traces:
+            trace.update(watchdog_seconds=30, watchdog_kind="spawn-process-sigkill")
+        predictions[1]["state_hash"] = reference[1]["state_hash"] = None
+        guarded = summarize(predictions, traces, reference, ids)
+        self.assertEqual(guarded["watchdog_seconds"], 30)
+        self.assertEqual(guarded["parity"]["state_hash_equal"], 9)
+        self.assertFalse(guarded["g5_passed"])
         with self.assertRaises(ValueError):
             summarize(predictions, traces[:-1], reference, ids)
         traces[0]["elapsed_seconds"] = float("nan")
