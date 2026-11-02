@@ -44,7 +44,8 @@
 - Trước code commit: full unittest với LIFEMATE_DATA_ROOT, Ruff lint và format.
 - Không commit data/audio/weights/raw/secret; journal aggregate là ngoại lệ.
 - Đường dẫn mới trong code/docs/test phải tương đối; dữ liệu qua LIFEMATE_DATA_ROOT.
-- Không đặt lịch/heartbeat/backup định kỳ; dùng cơ chế nén context sẵn có.
+- Ngoại lệ user03/11: heartbeat mỗi1 giờ trong chat này để lưu HANDOFF rồi tiếp tục.
+  Không tự thêm lịch khác hoặc backup định kỳ; tôn trọng pause/stop mới nhất.
 - Lỗi lặp ba lần: ghi blocker, chuyển task khác, quay lại đúng một lần.
 - Kaggle private: chỉ train đã lọc hoặc dev-A, không dev-B/validation/nhãn/final_state.
 - Có credential thì tự chạy tài khoản được cấp; thiếu thì chuẩn bị job và tiếp việc khác.

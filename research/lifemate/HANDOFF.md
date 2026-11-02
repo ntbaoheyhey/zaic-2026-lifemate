@@ -1,4 +1,4 @@
-# HANDOFF — 2026-11-03T01:00:32+07:00, commit d507982
+# HANDOFF — 2026-11-03T01:36:31+07:00, commit e3bfabd
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 T0 đã push aa9439d; T1 chốt G3 trong lúc E7 smoke chạy. Nguồn duy nhất: research/lifemate/codex-mega-prompt-v4.md.
 E7 full152 chạy: PID 9967/9968, start 2026-11-03T01:08:01+07:00; dự kiến 35–50 phút.
@@ -20,6 +20,8 @@ G2 baseline audio đã chấm: 7.719298/100,4 timeout,P9524.5846s; không rerun.
 E7 smoke10 PASS về crash:1 timeout/0 lỗi; full152 đã launch; smoke không là evidence chất lượng.
 T1 xong: G3 PASS, research/lifemate/p4-g3.json; ready3389 train+162 loss-heldout, cap8072, không rerun.
 Trainer CPU đã có completion loss,checkpoint/RNG/optimizer; runner thật và smoke50 còn thiếu.
+Đang tải checkpoint HF BF16 đúng allowlist; PID12144, log outputs/logs/v4-qwen35-bf16-download-01.log.
+Download là I/O, không load model; đối chiếu start01:17:37 VN và command thực vì Python đã exec từ đường dẫn .venv.
 ## Task kế tiếp và hàng đợi job
 T2 E7 được ưu tiên ngay sau T0; dùng snapshot outputs/g2-source-01 và command trong state.queue.
 Giữ snapshot bất biến; source live và launcher cũng giữ nguyên trong lúc job chạy để resume an toàn.
@@ -40,7 +42,9 @@ Chưa upload hoặc chạy GPU. Đã kiểm229 hashes và compile notebook; ch�
 T6-K train dùng checkpoint HF gốc; T11 cần audio→prediction offline, watchdog và chạy thử thực trên acc5.
 ## Đã bỏ qua vì bị cấm (mục 1.2)
 Không chạy điều phối phiên cũ, không helper/AI khác, không hai model job cùng lúc, không nộp portal.
-Tác vụ định kỳ cũ đã PAUSED; không tạo lịch/heartbeat mới. Không thêm model/data hoặc chi tiền.
+Lịch30 phút cũ vẫn PAUSED. User03/11 đã yêu cầu và bật heartbeat1 giờ trong chính chat này.
+Heartbeat lưu HANDOFF/state rồi tiếp tục v4; tôn trọng pause/stop mới nhất, không khởi trùng job.
+ID lịch: lifemate-l-u-handoff-v-ti-p-t-c-m-i-gi. Không thêm model/data ngoài allowlist hoặc chi tiền.
 ## Việc người dùng làm sau
 Acc1 có thể chạy job T9 theo README tiếng Việt; kết quả đặt ở outputs/kaggle/t9-latency-c1/results/.
 Chỉ dữ liệu train đã lọc và dev-A được đưa lên Kaggle; không dev-B,validation,nhãn hoặc final_state.
