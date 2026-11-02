@@ -1,6 +1,6 @@
-# HANDOFF — cập nhật 2026-11-02T07:54:59+07:00, native source 23a7884
+# HANDOFF — cập nhật 2026-11-02T07:56:01+07:00, native source 23a7884; run commit 6952eea
 ## Giai đoạn và cổng hiện tại
-G0 đã qua; P1 xong; P2 iteration1 E1 native, full dev-A gold sắp chạy.
+G0 đã qua; P1 xong; P2 iteration1 E1 native, full dev-A gold đang chạy.
 Nhánh codex/lifemate-autopilot; draft PR #6 vào codex/lifemate-baseline, chưa merge.
 Repo /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
 ## Cấu hình tốt nhất hiện tại
@@ -9,9 +9,10 @@ Control dev-A gold16.2171052632/100 proxy,12 timeout,P95=30.0255s; audio chưa �
 Control outputs/p0-control-dev-a-gold-01.metrics.json; noop7.2368421053/100.
 Native chưa có điểm full152; không dùng smoke/parity/replay làm bằng chứng tăng điểm.
 ## Job đang chạy
-Không còn job model tại checkpoint này; native parity đã exit0.
-Phải chạy scripts/job_status.py --write-handoff trước job mới; kiểm PID identity/start time.
-Không sửa src/lifemate hoặc chạy model thứ hai khi job model hoạt động.
+E1-native-dev-A-gold-01: supervisor PID85768, worker PID85777; active=True.
+Snapshot 2026-11-02T07:56:01+07:00: 2/152, ETA khoảng2324s.
+Log outputs/logs/e1-native-dev-a-gold-01-worker.log; output outputs/e1-native-dev-a-gold-01.jsonl; command/identity trong state.
+Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
 E1 native: tools=, history tool_calls/role tool, parser function=/parameter= theo template đã kiểm.
 Giữ quy tắc control, no-Markdown/no-explanation; baseline CLI default không đổi.
@@ -27,12 +28,12 @@ Raw data outputs/p4-gold-trajectories-01; chưa ASR augmentation, G3 chưa qua.
 105 tests qua không skip với LIFEMATE_DATA_ROOT; Ruff lint/format toàn repo sạch.
 Format2 script research cũ giữ AST ngoài thứ tự import, không chạy lại audit dataset cũ.
 ## Bước tiếp theo
-Launch E1-native-dev-A-gold-01 bằng detach_job/launch_job, output outputs/e1-native-dev-a-gold-01.jsonl.
+Chờ E1-native-dev-A-gold-01 đủ152; job đã launch qua detach/supervisor, không chạy trùng.
 infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A
---controller native --backend mlx --model models/qwen3.5-4b-4bit --timeout30 --max-tokens256.
+--controller native --backend mlx --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256.
 Sau run đủ152: evaluate -> outputs/e1-native-dev-a-gold-01.metrics.json.
 diagnose_runs --runs control.metrics.json candidate.metrics.json -> outputs/e1-native-vs-control-01.json.
-check_gates iteration, rồi G1-pre --noop-score7.2368421052631575. Chưa tự coi G1 đã qua.
+check_gates iteration, rồi G1-pre --noop-score 7.2368421052631575. Chưa tự coi G1 đã qua.
 Chỉ dùng dev-B nếu đủ cổng; reserve trước mọi run, paired control/candidate tính riêng.
 E2 ask-continues và E3 recheck-empty-done CHƯA code; áp dụng winner thực đo, có thể baseline.
 Nếu baseline vẫn tốt nhất sau E1-E3: dừng P2 hỏi theo §6.4; tiếp tục P4 độc lập.
