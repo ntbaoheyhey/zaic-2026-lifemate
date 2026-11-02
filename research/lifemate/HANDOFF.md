@@ -8,7 +8,7 @@ dev-A gold control: 16.2171/100 proxy; audio dev-A chưa đo.
 Metrics outputs/p0-control-dev-a-gold-01.metrics.json; control source/meta khớp parity-02.
 ## Job đang chạy
 E1-native-parity-01: supervisor PID82074, worker PID82075; active=True.
-Snapshot 2026-11-02T07:46:44+07:00: None/None, ETA khoảngNones.
+Snapshot 2026-11-02T07:49:27+07:00: None/None, ETA khoảngNones.
 Log outputs/logs/e1-native-parity-01-worker.log; output outputs/e1-native-parity-01.parity.json; command/identity trong state.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
@@ -40,7 +40,8 @@ Không suy rằng state_match cao = action đúng; has_write control score16.65.
 Ask meta recall0/21; cần đo native trước khi quy lỗi riêng stopping policy.
 E2 vẫn cần thí nghiệm theo yêu cầu; train stats không ủng hộ kết luận phải tiếp tục sau ask.
 ## Lỗi đã gặp và cách xử lý
-Ruff toàn repo phát hiện lỗi có sẵn ở 2 script research; scope src/scripts/tests sạch.
+Đã format/import-sort 2 script research cũ; kiểm AST giữ nguyên logic.
+105 tests và Ruff lint/format toàn repo qua. Không chạy lại audit dataset cũ.
 92 tests/Ruff đã qua tại source commit 23a7884; kiểm lại trước commit tiếp.
 Shell nohup riêng đã không để lại worker control; chưa có metadata/output control.
 Supervisor parity kết thúc không ghi completion; PIDs đã mất, artifact parity hoàn chỉnh.
