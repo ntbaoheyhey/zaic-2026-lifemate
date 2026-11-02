@@ -51,6 +51,25 @@ def synthetic_model(dropout=0.0):
     return TinyModel()
 
 
+def synthetic_lora_model():
+    import mlx.core as mx
+    from mlx import nn
+    from mlx_lm.tuner.lora import LoRALinear
+
+    class TinyLoRAModel(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.projection = LoRALinear(4, 4, r=2, dropout=0.3, scale=2)
+            self.projection.linear.weight = mx.arange(16).reshape(4, 4) / 13
+            self.projection.linear.freeze()
+            self.projection.lora_a = mx.arange(8).reshape(4, 2) / 11
+
+        def __call__(self, inputs):
+            return self.projection(mx.eye(4)[inputs])
+
+    return TinyLoRAModel()
+
+
 class CompletionTrainerTests(unittest.TestCase):
     def setUp(self):
         import mlx.core as mx
@@ -175,6 +194,41 @@ class CompletionTrainerTests(unittest.TestCase):
         self.assertEqual(result["optimizer_steps"], 3)
         self.assertEqual(result["trained_tokens"], 7)
 
+    def test_lora_resume_preserves_frozen_base_and_restores_only_adapters(self):
+        import mlx.core as mx
+        from mlx.utils import tree_flatten
+
+        full_model = synthetic_lora_model()
+        base = mx.array(full_model.projection.linear.weight)
+        initial_adapter = mx.array(full_model.projection.lora_b)
+        mx.eval(base, initial_adapter)
+        full = self.run_epoch(full_model, "full-lora")
+        self.run_epoch(synthetic_lora_model(), "split-lora", stop_after=3)
+        resume = Path(self.root.name) / "split-lora/step-000003"
+        identity = json.loads((resume / "checkpoint.json").read_text())["provenance"]
+        _, trees = load_checkpoint(resume, provenance=identity)
+        self.assertEqual(
+            {key for key, _ in tree_flatten(trees["adapter"])},
+            {"projection.lora_a", "projection.lora_b"},
+        )
+        resumed_model = synthetic_lora_model()
+        resumed_model.projection.lora_a += 7
+        resumed_model.projection.lora_b += 9
+        resumed = self.run_epoch(resumed_model, "split-lora", resume=resume)
+        self.assertEqual(resumed, full)
+        self.assert_tree_equal(resumed_model.parameters(), full_model.parameters())
+        self.assert_tree_equal(full_model.projection.linear.weight, base)
+        self.assertGreater(
+            mx.abs(full_model.projection.lora_b - initial_adapter).sum().item(), 0
+        )
+        _, expected = load_checkpoint(
+            Path(self.root.name) / "full-lora/step-000005", provenance=identity
+        )
+        _, actual = load_checkpoint(
+            Path(self.root.name) / "split-lora/step-000005", provenance=identity
+        )
+        self.assert_tree_equal(actual, expected)
+
     def test_evaluation_weights_completion_tokens_and_restores_mode(self):
         import mlx.core as mx
         from mlx import nn
@@ -233,6 +287,103 @@ class CompletionTrainerTests(unittest.TestCase):
         self.assertEqual(resumed, progress)
         evaluate.assert_not_called()
         callback.assert_not_called()
+
+    def test_resumed_early_stopping_keeps_patience_and_best_checkpoint(self):
+        self.train = SyntheticDataset(20)
+        options = {"checkpoint_every": 1, "patience": 2}
+        # Improvement at step 3 must reset patience; a tie at step 4 is stale.
+        losses = [3, 4, 2, 2, 5]
+        with patch("completion_trainer.evaluate_completions", side_effect=losses):
+            full = self.run_epoch(synthetic_model(0.3), "full-early", **options)
+        with patch("completion_trainer.evaluate_completions", side_effect=losses[:4]):
+            partial = self.run_epoch(
+                synthetic_model(0.3), "split-early", stop_after=4, **options
+            )
+        self.assertFalse(partial["finished"])
+        self.assertEqual(partial["stale_evaluations"], 1)
+        best = Path(self.root.name) / "split-early/step-000003"
+        best_before = {p.name: p.read_bytes() for p in best.iterdir()}
+        with patch("completion_trainer.evaluate_completions", side_effect=losses[4:]):
+            resumed = self.run_epoch(
+                synthetic_model(0.3),
+                "split-early",
+                resume=Path(self.root.name) / "split-early/step-000004",
+                **options,
+            )
+        self.assertEqual(resumed, full)
+        self.assertTrue(resumed["finished"])
+        self.assertEqual(resumed["optimizer_steps"], 5)
+        self.assertEqual(resumed["best_step"], 3)
+        self.assertEqual(resumed["best_loss"], 2)
+        self.assertEqual(best_before, {p.name: p.read_bytes() for p in best.iterdir()})
+        identity = json.loads((best / "checkpoint.json").read_text())["provenance"]
+        _, expected = load_checkpoint(
+            Path(self.root.name) / "full-early/step-000005", provenance=identity
+        )
+        _, actual = load_checkpoint(
+            Path(self.root.name) / "split-early/step-000005", provenance=identity
+        )
+        self.assert_tree_equal(actual, expected)
+
+    def test_training_and_heldout_overlap_fails_before_processing_or_update(self):
+        for overlap in ("id", "source_id"):
+            with self.subTest(overlap=overlap):
+                self.train, self.heldout = (
+                    SyntheticDataset(),
+                    SyntheticDataset(2, "heldout"),
+                )
+                if overlap == "source_id":
+                    for dataset in (self.train, self.heldout):
+                        for row in dataset.rows:
+                            row["source_id"] = row["id"]
+                self.heldout.rows[0][overlap] = self.train.rows[0][overlap]
+                model = synthetic_model()
+                with (
+                    patch.object(self.train, "process") as process,
+                    patch.object(model, "update") as update,
+                    self.assertRaisesRegex(ValueError, "overlap"),
+                ):
+                    self.run_epoch(model)
+                process.assert_not_called()
+                update.assert_not_called()
+        self.assertEqual(list(Path(self.root.name).iterdir()), [])
+
+    def test_resume_rejects_changed_source_membership(self):
+        for dataset in (self.train, self.heldout):
+            for row in dataset.rows:
+                row["source_id"] = row["id"]
+        self.run_epoch(synthetic_model(), stop_after=1)
+        self.train.rows[0]["source_id"] = "changed-train-source"
+        with self.assertRaisesRegex(ValueError, "provenance"):
+            self.run_epoch(
+                synthetic_model(), resume=Path(self.root.name) / "run/step-000001"
+            )
+
+    def test_multiple_examples_per_source_stay_in_their_partition(self):
+        for name, dataset in (("train", self.train), ("heldout", self.heldout)):
+            for row in dataset.rows:
+                row["source_id"] = f"synthetic-{name}-source"
+        result = self.run_epoch(synthetic_model())
+        self.assertTrue(result["finished"])
+        self.assertEqual(result["cursor"], len(self.train))
+
+    def test_missing_or_invalid_ids_fail_before_training(self):
+        for key, value, message in (
+            ("id", None, "example IDs"),
+            ("id", "", "example IDs"),
+            ("id", 4, "example IDs"),
+            ("source_id", "one-source", "Complete source IDs"),
+            ("source_id", "", "Complete source IDs"),
+            ("source_id", 4, "Complete source IDs"),
+        ):
+            self.train = SyntheticDataset()
+            self.train.rows[0][key] = value
+            with (
+                self.subTest(key=key, value=value),
+                self.assertRaisesRegex(ValueError, message),
+            ):
+                self.run_epoch(synthetic_model())
+        self.assertEqual(list(Path(self.root.name).iterdir()), [])
 
     def test_resume_rejects_changed_provenance_config_and_example_order(self):
         self.run_epoch(synthetic_model(), stop_after=1)

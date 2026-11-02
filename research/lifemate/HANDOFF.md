@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T18:45:07+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T18:55:26+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -84,23 +84,23 @@ Report cuda-latency-preparation-01.json; docs/kaggle-latency.md; G5 chưa có ev
 P4 ASR export audit hoàn tất code/test:178 unittest PASS/no skip,Ruff PASS.
 Report p4-asr-export-audit-implementation-01.json; audit thực chưa chạy vì ASR còn queued.
 Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate counts/groups/tokens;G3 chưa qua.
-P5 checkpoint storage CPU đã xong:186 unittest/no skip,Ruff sạch;chưa tích hợp full trainer.
+P5 checkpoint storage CPU đã xong:186 unittest/no skip,Ruff sạch;đã tích hợp trainer T001/T012.
 Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cursor/BF16 được giữ.
 ## Bước tiếp theo
-T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
-Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
-Queue orchestrator: T001/T002/T004 DONE;T006 WAITING fix;T003 E3n WAITING detached;T008 G1 next after decision;queue.json read-only.
-T005/T007 chạy E9/E10 khi ngân sách/plateau cho phép;E9 integrated,E10 parent fix WAITING; queue.json chỉ đọc.
-Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
-scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
-Có accumulation/final-short-group, token-weighted eval, patience, provenance/cursor/nonfinite guards.
-User-edited codex-cli-resume-prompt.md giữ nguyên byte;SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f.
-WIP gốc được giữ ở evidence/completion_trainer.py.before; không mất code; không launch model.
-ASR audit c799e83 đã push;LoRA static plan code/report đã hoàn tất,không phải G3/G4.
-P5 static plan đã kiểm181 unittest/Ruff;report p5-lora-static-plan-01.json;chưa training.
-Static LoRA:124 modules/16 layers,16,232,448 adapter params dự kiến;scale2=alpha32/rank16;chưa train.
-Custom trainer giữ optimizer/RNG/data position; chưa real LoRA, BF16/memory/smoke50; G1/G3 vẫn bắt buộc.
-T012/T013 tiếp runner/provenance thật và training; không cần làm lại cleanup library của T001.
+T001 RESUME-0: trainer library/9 CPU tests committed ca78707;report p5-completion-trainer-01.json preserved.
+T012 trainer COMPLETE CPU-only:225 unittest/no skips;25 completion tests incl15 trainer;Ruff lint+format PASS.
+Report p5-completion-trainer-02.json;journal T012-P5-trainer-CPU-01;evidence .codex-orchestrator/verification/T012-trainer-01/.
+Reject train/train-heldout example/source overlap before processing;pin ordered source IDs for exact resume.
+Synthetic MLX LoRALinear:resume adapters/Adam/RNG/cursor bit-identical;frozen base unchanged/excluded from checkpoint.
+Early-stop resume keeps patience/reset/ties/best checkpoint;exclusive-end loss/token-weighted eval remain tested.
+Commit/push receipt:state.t012_verification + .codex-orchestrator/handoffs/T012.md;no model job/held-out use.
+Older checkpoints reject changed provenance;no real training checkpoint;do not bypass resume checks.
+E3n29817/29818 start18:25:39 still running;src/lifemate unchanged;T006 staged fix WAITING;queue.json read-only.
+Queue:T001/T002/T004/T012 complete;T003/T006/T009 WAITING;T005/T007 budget/plateau;T008 G1 after P2.
+T009/010 ASR/G3;T011 audio;T013 runner/provenance,train loader,BF16/memory,smoke50,LoRA/G4 requires G1/G3.
+T014 CUDA;T015 G5;T016 bundle;tests are not model-quality/CUDA/G3/G4 evidence;T001 WIP backup preserved.
+User-edited codex-cli-resume-prompt.md unchanged SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f.
+Static LoRA p5-lora-static-plan-01.json:124 modules/16 layers,16,232,448 adapter params;scale2=alpha32/rank16;ASR c799e83.
 P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff lint+format PASS.
 Report research/lifemate/p4-asr-augmentation-implementation-01.json; chưa chạy ASR/export thực.
 Thêm hash weights/config/tokenizer ASR cho provenance; source src/lifemate không đổi.

@@ -80,7 +80,10 @@ def train_epoch(
     stop_after is an absolute optimizer-step boundary for smoke/interruption.
     Checkpoints contain dropout RNG, immutable example order, optimizer moments,
     learning-rate config, eval history and cursor. No uncommitted gradients are
-    checkpointed. Caller pins source/model/tokenizer/data/runtime in provenance.
+    checkpointed. Train and train-heldout must be disjoint by example and source;
+    source_id may be omitted only for synthetic datasets in both partitions.
+    Caller uses the original-train loader and pins source/model/tokenizer/data/
+    runtime in provenance; ID checks alone cannot establish original membership.
     """
     import mlx.core as mx
     from mlx import nn, optimizers
@@ -97,16 +100,35 @@ def train_epoch(
         raise ValueError("Both training partitions must be nonempty")
     if not isinstance(provenance, dict) or not provenance:
         raise ValueError("Pinned training provenance required")
-    ids = {}
+    ids, example_sets, sources = {}, {}, {}
     for name, dataset in (("train", train_dataset), ("train-heldout", heldout_dataset)):
-        keys = [dataset[i]["id"] for i in range(len(dataset))]
+        keys = [dataset[i].get("id") for i in range(len(dataset))]
+        if any(not isinstance(key, str) or not key for key in keys):
+            raise ValueError("Nonempty training example IDs required")
         if len(set(keys)) != len(keys):
             raise ValueError("Duplicate training example IDs")
+        example_sets[name] = set(keys)
         ids[name] = hashlib.sha256(json.dumps(keys).encode()).hexdigest()
+        sources[name] = [dataset[i].get("source_id") for i in range(len(dataset))]
+    if example_sets["train"] & example_sets["train-heldout"]:
+        raise ValueError("Training and train-heldout example IDs overlap")
+    if any(key is not None for keys in sources.values() for key in keys):
+        if any(
+            not isinstance(key, str) or not key
+            for keys in sources.values()
+            for key in keys
+        ):
+            raise ValueError("Complete source IDs required for both partitions")
+        if set(sources["train"]) & set(sources["train-heldout"]):
+            raise ValueError("Training and train-heldout source IDs overlap")
     total_steps = math.ceil(len(train_dataset) / accumulation)
     identity = {
         "caller": provenance,
         "ordered_ids": ids,
+        "ordered_source_ids": {
+            name: hashlib.sha256(json.dumps(keys).encode()).hexdigest()
+            for name, keys in sources.items()
+        },
         "trainer": {
             "seed": seed,
             "accumulation": accumulation,
