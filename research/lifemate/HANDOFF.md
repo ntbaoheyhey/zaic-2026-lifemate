@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T21:53:26+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T22:09:04+07:00, RUNNING; T009 SAFETY BLOCKED
 ## Giai đoạn và cổng hiện tại
 P2 FROZEN vì3 discard;best C1;T008 G1 đã chốt FAIL latency;tiếp P3/P4/G3 theo v3,không đợi approval.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -72,9 +72,9 @@ Mỗi renderer3370 train+182 loss-heldout;gold export audit1080 sources PASS,exa
 Loader completion-only;loss exclusive-end,token-weighted eval,không padding;MLX default_loss cũ sai padding.
 Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final training config.
 Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
-T009 ASR COMPLETE verified:1080/1080 sources,3516/3516 ordered nonempty transcripts;1026 train+54 train-heldout.
-T009 attempt2:previous worker dumped raw train mapping,vi phạm AGENTS;không thể thu hồi output cũ;không lặp lại.
-Aggregate-only recheck35/35 PASS;1080 sources/3516 audio,provenance+artifact hashes unchanged;no model/held-out run.
+T009 artifacts COMPLETE verified:1080 sources/3516 audio;task BLOCKED attempt3 vì historical raw-transcript disclosure.
+T009 attempt3:verifier safety FAIL vẫn giữ;attempt2 aggregate PASS không xoá disclosure cũ;không gọi task DONE.
+Attempt3 aggregate35/35 PASS;228 unittest/no skips,Ruff106 PASS;evidence .codex-orchestrator/verification/T009-safety-blocked-03/.
 Report p4-train-asr-output-safety-recheck-02.json;evidence .codex-orchestrator/verification/T009-recheck-02/.
 Original final report+launch/final journal giữ nguyên một lần;228 unittest/no skips,Ruff106 PASS;T010 scope unchanged.
 Metadata diagnostic quoting failed3 lần;đã dừng cách đó,chuyển bounded aggregate report;không ảnh hưởng artifacts.
@@ -101,7 +101,7 @@ Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model qu
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
 P2 frozen;T008 G1 failed latency,both80/80 scored,journaled;dev-B2/6;T009 ASR complete/audited/journaled.
-Model slot trống;T009 complete,T010 G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không duplicate.
+Model slot trống;T009 artifacts complete/task SAFETY BLOCKED;T010 G3,T011 audio,T013 LoRA/G4;không duplicate/rerun T009.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;train ASR xong sớm02/11(hạn04/11 đêm);06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;freeze16/11;hết hạn freeze best,chuyển tiếp,không claim unmet gate.
@@ -117,6 +117,7 @@ CLI0.166.0;observed context258400;setting180880 scope total;runtime chưa xác m
 Receipt ~/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json.
 Lưu handoff trước native compaction;save file không phải compaction;không app-server mới/sửa history.
 ## Việc người dùng làm sau
+Viec nguoi dung lam sau: T009 review handling of historical disclosure;worker cannot retract tool output;safety FAIL remains.
 Người dùng chạy notebookGPU bằng tài khoản Kaggle khi sẵn sàng;chỉ chuẩn bị bundle/docs,không cloud run trong scope này.
 Rebuild CUDA bundle theo best cuối;không dừng việc Mac và không gọi prep là đo CUDA.
 ## Đã bỏ qua vì vượt giới hạn
