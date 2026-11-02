@@ -67,12 +67,19 @@ def prepare(gold, root, output, registry, state):
         "count_model_tensors.py",
     ):
         shutil.copy2(Path("scripts") / name, output / "scripts" / name)
+    changed_source = []
+    for path in sorted(Path("src/lifemate").glob("*.py")):
+        relative = str(Path("src/lifemate") / path.name)
+        if digest(path) != bundle["files_sha256"].get(relative):
+            changed_source.append(relative)
+        shutil.copy2(path, output / relative)
     (output / "models-allowlist.json").write_text(json.dumps(registry, indent=2) + "\n")
     bundle.update(
         kind="Private dev-A audio deployment candidate; no quality or CUDA pass claimed",
         input_mode="audio",
         audio_files=len(references),
         parity_samples=0,
+        source_changes_since_gold_snapshot=changed_source,
         asr={
             "repo_id": entry["base_model"],
             "revision": entry["base_revision"],

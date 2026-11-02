@@ -30,7 +30,20 @@ def native_config(original):
     text = dict(thinker["text_config"])
     if not text.get("tie_word_embeddings"):
         raise ValueError("Expected the audited tied ASR text embeddings")
-    return {
+    rope = text.get("rope_scaling")
+    if rope is not None:
+        if rope.get("rope_type", rope.get("type")) != "default":
+            raise ValueError(
+                "Only the audited default ASR rotary configuration is supported"
+            )
+        # The upstream ASR get_rope_index repeats the same positions on all
+        # three axes. Its interleaving therefore equals ordinary 1D RoPE.
+        text["rope_scaling"] = {
+            k: v
+            for k, v in rope.items()
+            if k not in {"interleaved", "mrope_interleaved", "mrope_section", "type"}
+        }
+    result = {
         "architectures": ["Qwen3ASRForConditionalGeneration"],
         "model_type": "qwen3_asr",
         "audio_config": audio,
@@ -39,6 +52,11 @@ def native_config(original):
         "tie_word_embeddings": True,
         "dtype": thinker.get("dtype", "bfloat16"),
     }
+    if "transformers_version" in original:
+        # Without this metadata, native Transformers' local tokenizer heuristic
+        # incorrectly identifies this non-Mistral checkpoint as Mistral.
+        result["transformers_version"] = original["transformers_version"]
+    return result
 
 
 def native_name(name):

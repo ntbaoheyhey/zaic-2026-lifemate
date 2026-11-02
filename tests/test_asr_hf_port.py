@@ -132,6 +132,31 @@ class ASRHFPortTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             native_config({"model_type": "qwen3_asr", "text_config": {}})
 
+    def test_preserves_source_version_and_translates_only_audited_default_rope(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, _, _ = self.fixture(Path(tmp))
+            cfg = json.loads((source / "config.json").read_text())
+            cfg["transformers_version"] = "4.57.6"
+            text = cfg["thinker_config"]["text_config"]
+            text["rope_theta"] = 1_000_000
+            text["rope_scaling"] = {
+                "rope_type": "default",
+                "type": "default",
+                "mrope_section": [24, 20, 20],
+                "mrope_interleaved": True,
+                "interleaved": True,
+            }
+            converted = native_config(cfg)
+            self.assertEqual(converted["transformers_version"], "4.57.6")
+            self.assertEqual(
+                converted["text_config"]["rope_scaling"], {"rope_type": "default"}
+            )
+            self.assertEqual(converted["text_config"]["rope_theta"], 1_000_000)
+            self.assertIn("mrope_section", text["rope_scaling"])
+            text["rope_scaling"]["rope_type"] = "dynamic"
+            with self.assertRaises(ValueError):
+                native_config(cfg)
+
     def test_downloader_uses_only_pinned_original_allowlist_repository(self):
         entry = {
             "base_model": "allowed/original",

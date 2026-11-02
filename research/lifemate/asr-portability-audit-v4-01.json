@@ -1,0 +1,126 @@
+{
+  "kind": "CPU metadata, tokenizer and synthetic processor compatibility audit; no model inference/evaluation",
+  "at": "2026-11-03T05:16:06+07:00",
+  "source": {
+    "repo_id": "Qwen/Qwen3-ASR-0.6B",
+    "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+    "license": "Apache-2.0",
+    "reference_package": "qwen-asr 0.0.6",
+    "reference_package_sha256": "b9c55a38413298f3a990a4475467399daec6e8f4172363053fc42e2166c2dfd3"
+  },
+  "tokenizer": {
+    "versions": [
+      "transformers 4.57.6",
+      "transformers 5.13.0"
+    ],
+    "synthetic_cases": 78,
+    "all_token_ids_identical": true,
+    "ids_sha256": "ac29bcc50920c19f27869b5181753f6d0c7b23efd38d3ca76994698618d2eedd",
+    "equal_backend_components": [
+      "version",
+      "truncation",
+      "padding",
+      "added_tokens",
+      "normalizer",
+      "pre_tokenizer",
+      "decoder",
+      "model"
+    ],
+    "post_processor_note": "Serialized post-processors differ; single-request input IDs and masks match. No inference quality claim."
+  },
+  "original_helper_mismatch": "Transformers 5.13.0 convenience ASR helper uses different prompt semantics from the original Qwen frontend; use explicit empty system + user audio template, then append forced-language prefix.",
+  "processor_cases": [
+    {
+      "case": 0,
+      "samples": 1600,
+      "ids_equal": true,
+      "attention_mask_equal": true,
+      "valid_audio_frames_equal": true,
+      "old_frames": 50,
+      "new_padded_frames": 100,
+      "valid_features_max_abs_diff": 1.9311904907226562e-05
+    },
+    {
+      "case": 1,
+      "samples": 16000,
+      "ids_equal": true,
+      "attention_mask_equal": true,
+      "valid_audio_frames_equal": true,
+      "old_frames": 100,
+      "new_padded_frames": 100,
+      "valid_features_max_abs_diff": 1.6450881958007812e-05
+    },
+    {
+      "case": 2,
+      "samples": 32000,
+      "ids_equal": true,
+      "attention_mask_equal": true,
+      "valid_audio_frames_equal": true,
+      "old_frames": 200,
+      "new_padded_frames": 200,
+      "valid_features_max_abs_diff": 1.6450881958007812e-05
+    },
+    {
+      "case": 3,
+      "samples": 24001,
+      "ids_equal": true,
+      "attention_mask_equal": true,
+      "valid_audio_frames_equal": true,
+      "old_frames": 150,
+      "new_padded_frames": 200,
+      "valid_features_max_abs_diff": 1.6450881958007812e-05
+    }
+  ],
+  "max_valid_feature_absolute_difference": 1.9311904907226562e-05,
+  "feature_note": "Native extractor pads to chunk multiples; valid frame counts match. Small FFT differences observed between Torch and NumPy; real transcript/CUDA parity remains untested.",
+  "rotary": {
+    "reference": "qwen-asr 0.0.6 get_rope_index and Qwen3ASRThinkerTextRotaryEmbedding",
+    "native": "Qwen3RotaryEmbedding in Transformers 5.13.0",
+    "position_cases": [
+      [
+        0,
+        13
+      ],
+      [
+        0,
+        8072
+      ],
+      [
+        8072,
+        1
+      ],
+      [
+        32767,
+        1
+      ]
+    ],
+    "cos_sin_exact_equal": true,
+    "weights_loaded": false
+  },
+  "checkpoint": {
+    "path": "models/hf-qwen3-asr-native-v4-02",
+    "tensor_elements_conservative": 938008576,
+    "native_meta_unique_parameters": 782426112,
+    "byte_preservation": {
+      "payload_sha256": "57e9b6e4fa35eb9729b8f95f4afe1b8bdcfd5dd398ca5eca284d5cdf70dca260",
+      "tensor_count": 612,
+      "tied_values_equal": true
+    },
+    "converter_sha256": "7e941879c62b5d391f8af953fb1fac211ac464d6abb8429f7a7afbe0e0127da7"
+  },
+  "validation": {
+    "unittest": 273,
+    "torch_cpu_checks": 5,
+    "ruff": "passed",
+    "logs": [
+      "outputs/logs/asr-compat-full-tests-02.log",
+      "outputs/logs/asr-compat-torch-tests-02.log"
+    ]
+  },
+  "cuda_verified": false,
+  "quality_claim": false,
+  "budget_change": {
+    "dev_b": 0,
+    "validation": 0
+  }
+}

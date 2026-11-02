@@ -1,11 +1,11 @@
-# HANDOFF — 2026-11-03T04:34:00+07:00, commit 2972f24
+# HANDOFF — 2026-11-03T05:16:06+07:00, commit 782cb27
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T8 đang chạy E9 full 152 dev-A gold so với C1+L3; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
-Supervisor PID 55550, worker PID 55553; bắt đầu 2026-11-03T04:32:35+07:00. Đã kiểm PID, command và start time.
-Worker: lifemate.cli infer, native, --block-repeated-calls --ask-policy-fix; các flag khác tắt.
+T8 đã chấm E9 đủ 152 mẫu và discard; E10 smoke là job model kế tiếp.
+E9 PID 55550/55553 đã kết thúc đúng identity, exit 0 lúc 05:11:45 VN; hiện slot model trống.
+E9 score 26,725146 so với C1+L3 29,515977; delta −2,790831, CI [−6,068961; 0,107939].
 Log outputs/logs/e9-v4-dev-a-gold-01-worker.log; output outputs/e9-v4-dev-a-gold-01.jsonl và .run.json.
-E9 smoke đủ 10 mẫu, không timeout/lỗi, actual call giữ nguyên; full dự kiến 35–45 phút.
-Giữ nguyên source, config, model và dữ liệu trong provenance; làm việc CPU độc lập khi smoke chạy.
+E9 timeout 13 so với 6, vượt guard +3; empty mất một mẫu full-score. V4 controller round 1, discard liên tiếp 1.
+E10 chỉ bật --normalize-arguments trên C1+L3, E9 tắt; smoke 10 rồi full 152.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
@@ -28,15 +28,17 @@ Không thử kết hợp L3+L4 vì L4 không được giữ. Best vẫn là C1+L
 T5 runner có pin BF16, tensor audit, checkpoint resume; base 4.659.865.088, adapter dự kiến 16.232.448 tham số.
 T6-K đã chuẩn bị hai job riêng cho acc2/acc3, chỉ khác LR 1e-4 và 5e-5; chưa có số train CUDA.
 BF16 lỗi Metal resource limit (499000), 0 optimizer step, không checkpoint; summary và một dòng journal đã lưu.
-Kiểm gần nhất: 272 unittest, 3 Torch CPU loss/gradient checks, Ruff lint và format xanh.
+Kiểm gần nhất: 273 unittest, 5 Torch CPU loss/gradient checks, Ruff lint và format xanh.
 ## Task kế tiếp và hàng đợi job
 4-bit cũng lỗi Metal resource limit (499000), 0 optimizer step và không checkpoint; đã ghi summary/journal.
 T5 bị chặn bởi tài nguyên Metal ở cả BF16/4-bit. T6 chuyển sang CUDA acc2/acc3; T7 chờ adapter thật.
-T8 lấp slot trống: E9 rồi E10/E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
+E9 đã ghi research/lifemate/e9-v4-summary.json và đúng một dòng journal; giữ C1+L3.
+T8 tiếp E10/E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
 T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và không đổi source; cần số CUDA thật.
 T11 đã chuẩn bị job audio→prediction offline cho acc5: 152 dev-A, 534 audio, 764 hashes; chưa chạy GPU nên chưa hoàn tất.
 ASR gốc đã tải và chuyển đổi giữ byte: 938.008.576 phần tử, 612 tên/shape khớp model meta; unique native 782.426.112.
-Processor synthetic 1 giây audio chạy CPU được; còn warning regex/rope/kwargs, cần parity trước khi chốt. Không load model ASR/CUDA.
+ASR đã đối chiếu 78 câu tokenizer và 4 audio tổng hợp với Qwen gốc; token IDs/mask khớp, FFT lệch tối đa 1,94e-5.
+Đã sửa prompt ASR theo Qwen gốc và metadata/RoPE; research/lifemate/asr-portability-audit-v4-01.json. CUDA/parity thực chưa đo.
 Header/hash checkpoint thật đã kiểm: LLM 4.659.865.088 + ASR conservative 938.008.576 = 5.597.873.664, dưới 6B.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical charges và provenance.
@@ -47,7 +49,7 @@ Acc1: kaggle/jobs/t9-latency-c1l3/README.md, dataset mới ở outputs/kaggle/t9
 Acc2: kaggle/jobs/t6k-lora-c1l3-main/README.md; dataset-02 có 3389+162 ví dụ train gốc, 8 hash đã kiểm.
 Acc3: kaggle/jobs/t6k-lora-c1l3-lr5e5/README.md; dataset-02 đã kiểm, chỉ đổi LR; GPU/dtype phải khớp acc2.
 Hai runner có completion-only loss, checkpoint optimizer/RNG và resume; unit test không chứng minh GPU chạy được.
-Acc5: kaggle/jobs/audio-c1l3-v4-01/README.md; dataset-02 đã bỏ gold transcript, watchdog 30 giây gồm ASR và LLM.
+Acc5: kaggle/jobs/audio-c1l3-v4-01/README.md; cần rebuild dataset mới với frontend ASR đã sửa, giữ dataset-02 lịch sử.
 Acc4 chờ adapter; acc6 dự phòng. Credential luôn nằm ngoài repo.
 ## Đã bỏ qua vì bị cấm (mục 1.2)
 Không merge/force-push, chi tiền, thêm model/data ngoài allowlist, nộp portal hoặc hai model job trên Mac.

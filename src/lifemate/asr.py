@@ -97,10 +97,22 @@ class TransformersASR:
                 )
                 / 32768
             )
-        inputs = self.processor.apply_transcription_request(
-            audio=audio,
-            language=self.language,
+        # Match the original Qwen-ASR frontend. The convenience transcription
+        # helper changed its prompt semantics between Transformers 5.13 releases.
+        messages = [
+            {"role": "system", "content": ""},
+            {"role": "user", "content": [{"type": "audio", "audio": ""}]},
+        ]
+        prompt = self.processor.apply_chat_template(
+            messages, add_generation_prompt=True, tokenize=False
+        )
+        if self.language:
+            prompt += f"language {self.language}<asr_text>"
+        inputs = self.processor(
+            text=[prompt],
+            audio=[audio],
             return_tensors="pt",
+            padding=True,
             audio_kwargs={"sampling_rate": 16000},
         ).to(self.model.device, self.model.dtype)
 
