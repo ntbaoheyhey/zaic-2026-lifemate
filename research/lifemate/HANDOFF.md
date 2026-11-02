@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T20:51:42+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T21:04:34+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -70,13 +70,16 @@ Mỗi renderer3370 train+182 loss-heldout;gold export audit1080 sources PASS,exa
 Loader completion-only;loss exclusive-end,token-weighted eval,không padding;MLX default_loss cũ sai padding.
 Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final training config.
 Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
-ASR preflight1080 nguồn/3516 audio;P4-train-ASR-01 planned,chưa launch,chưa checkpoint/transcripts/report run.
-Command trong state.queue:transcribe_training.py --root dataset --manifest outputs/p4-training-partition-01/manifest.json --asr-model models/qwen3-asr-0.6b-8bit --output-dir outputs/p4-train-asr-01 --resume.
-T009 WAITING 2026-11-02T20:35:54+07:00:G1 candidate52551/52552 start20:24:52 PID+command+start match;43/80 rows,không chấm.
-Control44118/44121 absent;T008 owns G1 completion;ASR planned,0/3516 audio,1080 sources;report+journal+result push PENDING.
-Evidence .codex-orchestrator/verification/T009-wait-03/acceptance.json;recheck900s;wait-01/02 giữ lịch sử.
-Trước ASR kiểm slot và full source/model/audio provenance mới;historical preflight không đủ;--resume command giữ nguyên.
-T009 chỉ docs/state:không model/held-out use;không journal run giả;source/splits/journal/queue.json giữ nguyên;không rerun tests.
+T009 P4-train-ASR-01 RUNNING;launch2026-11-02T21:02:22+07:00;supervisor62063/worker62064;PID/start/command verified.
+Full provenance mới:1080 original-train sources/3516 audio hashes,10 model files,15 source files;checkpoint match.
+Command state.queue:transcribe_training.py --root dataset --manifest outputs/p4-training-partition-01/manifest.json --asr-model models/qwen3-asr-0.6b-8bit --output-dir outputs/p4-train-asr-01 --resume.
+Checkpoint/transcripts/report outputs/p4-train-asr-01/;683/3516 audio at2026-11-02T21:04:34+07:00;final coverage/report/journal/push PENDING.
+Worker outputs/logs/p4-train-asr-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only;recheck900s.
+SOURCE LOCK ASR:giữ mọi src/lifemate/*.py +scripts/transcribe_training.py +scripts/build_trajectories.py/model/audio/manifest bất biến.
+T008 có thể chấm G1 snapshot;hoãn đổi CLI/default/source live tới ASR exit;prepare future source edits outside live tree.
+Launch report p4-train-asr-launch-01.json;journal P4-train-ASR-01-launch-01;chưa final run record,không G3/quality claim.
+Evidence .codex-orchestrator/verification/T009-launch-01/;provenance.json pins all hashes;228 unittest/no skips,Ruff106 PASS.
+Dev-B2/6,validation0/2;splits và read-only queue.json giữ nguyên;source commitdd6b571;no source edits.
 ASR slot audit/augmentation/export audit code+tests xong;chưa audit thực vì chưa ASR;lọc non-fuzzy gold-present scalars.
 Reports p4-asr-augmentation-implementation-01.json,p4-asr-export-audit-implementation-01.json.
 G3 chưa qua:thiếu train ASR,slot audit thật,final export/leakage/token audit và render theo best sau G1.
@@ -88,8 +91,8 @@ Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligne
 Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
-P2 frozen;T008 control scored,C1 candidate exited0/unscored,reserved2/6;T006 fix complete;recheck slot before T009;no added charge.
-T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;T006 done,không tạo duplicate tasks.
+P2 frozen;T008 G1 candidate exited0/unscored,reserved2/6;T006 complete;T009 ASR launched early on free slot;no added charge.
+T009 ASR đang chạy độc quyền;T010 G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không duplicate tasks.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;freeze16/11;hết hạn freeze best,chuyển tiếp,không claim unmet gate.
