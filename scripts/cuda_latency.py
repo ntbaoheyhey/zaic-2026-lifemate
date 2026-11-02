@@ -23,9 +23,11 @@ def digest(path):
     return h.hexdigest()
 
 
-def verify_bundle(directory):
+def verify_bundle(directory, *, audio=False):
     directory = Path(directory).resolve()
     bundle = json.loads((directory / "bundle.json").read_text())
+    if (bundle.get("input_mode", "gold") == "audio") != audio:
+        raise ValueError("Bundle input mode does not match the runner")
     for relative, expected in bundle["files_sha256"].items():
         path = (directory / relative).resolve()
         if not path.is_relative_to(directory) or digest(path) != expected:
@@ -82,6 +84,20 @@ def verify_bundle(directory):
 
     if any(forbidden(row) for row in rows):
         raise ValueError("Forbidden nested label/final_state in agent input")
+    audio_files = set()
+    if audio:
+        from lifemate.asr import audio_path, audio_references
+
+        for row in rows:
+            if "audio_text" in row or any(
+                "audio_text" in turn or "text" in turn
+                for turn in row.get("history", [])
+                if turn.get("role") == "user"
+            ):
+                raise ValueError("Live-audio bundle must not contain gold transcripts")
+            for relative in audio_references(row):
+                audio_path(directory / "data", "train", relative)
+                audio_files.add(str(Path("data/train") / relative))
     ids = manifest["partitions"]["dev-A"]
     for relative in actual_files:
         parts = Path(relative).parts
@@ -100,6 +116,7 @@ def verify_bundle(directory):
                 and parts[3] in ids
                 and parts[4] == "state.json"
             )
+            safe |= relative in audio_files
             if not safe:
                 raise ValueError("Non-dev-A runtime resource in bundle")
     return bundle, manifest["partitions"]["dev-A"]

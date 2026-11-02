@@ -1,4 +1,4 @@
-# HANDOFF — 2026-11-03T04:34:00+07:00, commit 9d70d2c
+# HANDOFF — 2026-11-03T04:34:00+07:00, commit b7508e4
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 T8 đang chạy E9 full 152 dev-A gold so với C1+L3; nguồn chỉ thị research/lifemate/codex-mega-prompt-v4.md.
 Supervisor PID 55550, worker PID 55553; bắt đầu 2026-11-03T04:32:35+07:00. Đã kiểm PID, command và start time.
@@ -28,14 +28,15 @@ Không thử kết hợp L3+L4 vì L4 không được giữ. Best vẫn là C1+L
 T5 runner có pin BF16, tensor audit, checkpoint resume; base 4.659.865.088, adapter dự kiến 16.232.448 tham số.
 T6-K đã chuẩn bị hai job riêng cho acc2/acc3, chỉ khác LR 1e-4 và 5e-5; chưa có số train CUDA.
 BF16 lỗi Metal resource limit (499000), 0 optimizer step, không checkpoint; summary và một dòng journal đã lưu.
-Kiểm gần nhất: 267 unittest, 3 Torch CPU loss/gradient checks, Ruff lint và format xanh.
+Kiểm gần nhất: 272 unittest, 3 Torch CPU loss/gradient checks, Ruff lint và format xanh.
 ## Task kế tiếp và hàng đợi job
 4-bit cũng lỗi Metal resource limit (499000), 0 optimizer step và không checkpoint; đã ghi summary/journal.
 T5 bị chặn bởi tài nguyên Metal ở cả BF16/4-bit. T6 chuyển sang CUDA acc2/acc3; T7 chờ adapter thật.
 T8 lấp slot trống: E9 rồi E10/E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
 T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và không đổi source; cần số CUDA thật.
-T11 còn thiếu bundle audio→prediction offline và chạy thử thật trên acc5; chưa coi là hoàn tất.
-ASR gốc đã pin revision/license; helper tải đúng allowlist và có converter giữ byte tensor. 612 tên/shape khớp model meta; đang tải checkpoint ASR gốc đúng pin bằng I/O, chưa load model/chạy CUDA.
+T11 đã chuẩn bị job audio→prediction offline cho acc5: 152 dev-A, 534 audio, 764 hashes; chưa chạy GPU nên chưa hoàn tất.
+ASR gốc đã tải và chuyển đổi giữ byte: 938.008.576 phần tử, 612 tên/shape khớp model meta; unique native 782.426.112.
+Processor synthetic 1 giây audio chạy CPU được; còn warning regex/rope/kwargs, cần parity trước khi chốt. Không load model ASR/CUDA.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical charges và provenance.
 Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.
@@ -45,11 +46,12 @@ Acc1: kaggle/jobs/t9-latency-c1l3/README.md, dataset mới ở outputs/kaggle/t9
 Acc2: kaggle/jobs/t6k-lora-c1l3-main/README.md; dataset-02 có 3389+162 ví dụ train gốc, 8 hash đã kiểm.
 Acc3: kaggle/jobs/t6k-lora-c1l3-lr5e5/README.md; dataset-02 đã kiểm, chỉ đổi LR; GPU/dtype phải khớp acc2.
 Hai runner có completion-only loss, checkpoint optimizer/RNG và resume; unit test không chứng minh GPU chạy được.
-Acc4 chờ adapter; acc5 chờ bundle cuối; acc6 dự phòng. Credential luôn nằm ngoài repo.
+Acc5: kaggle/jobs/audio-c1l3-v4-01/README.md; dataset-02 đã bỏ gold transcript, watchdog 30 giây gồm ASR và LLM.
+Acc4 chờ adapter; acc6 dự phòng. Credential luôn nằm ngoài repo.
 ## Đã bỏ qua vì bị cấm (mục 1.2)
 Không merge/force-push, chi tiền, thêm model/data ngoài allowlist, nộp portal hoặc hai model job trên Mac.
 Heartbeat mỗi giờ được user 03/11 cho phép trong chat này; lịch 30 phút cũ vẫn PAUSED. Không thêm lịch khác.
 Tôn trọng pause/stop mới nhất; hiện user_paused=false. Không tự khôi phục sau một yêu cầu dừng mới.
 ## Việc người dùng làm sau
-Acc1/acc2/acc3 có thể upload bundle và notebook private theo README; kết quả về outputs/kaggle/<job-id>/results/.
+Acc1/acc2/acc3/acc5 có thể upload bundle và notebook private theo README; kết quả về outputs/kaggle/<job-id>/results/.
 Chỉ train đã lọc và dev-A được đưa lên Kaggle; không dev-B/validation hoặc raw label/final_state.
