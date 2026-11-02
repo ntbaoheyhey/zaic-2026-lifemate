@@ -1,41 +1,100 @@
-Đây là lệnh RESUME trong Codex CLI cho dự án LifeMate. Người dùng đã dừng chat trong Codex app để chuyển sang CLI; trạng thái paused hiện tại là checkpoint chuyển phiên, không phải yêu cầu tiếp tục chờ. Sau khi đọc và kiểm tra trạng thái, chuyển sang running bằng scripts/autopilot_state.py và tiếp tục trực tiếp trong phiên CLI này.
+# LifeMate — RESUME sau lần tạm dừng 02/11/2026
 
-Workspace: /Users/bao/Documents/ChatGPT/zaic
-Branch: codex/lifemate-autopilot
-Draft PR duy nhất: #6 vào codex/lifemate-baseline
+Chỉ thực hiện prompt này khi người dùng trực tiếp yêu cầu RESUME/tiếp tục hoặc gửi lệnh đọc và thực hiện file này. Việc tạo/lưu file không tự hủy trạng thái PAUSED.
 
-Trước mọi thao tác, đọc theo thứ tự:
-1. research/lifemate/HANDOFF.md
-2. outputs/autopilot-state.json
-3. AGENTS.md
-4. research/lifemate/codex-mega-prompt-v3.md (toàn bộ)
-Chỉ đọc phần v2.1 còn được v3 viện dẫn khi cần. V3 là chỉ thị hiện hành, thay các điểm mâu thuẫn của v2.1. Kiểm PID, command và start time của job nền trước khi chạy gì; không chỉ kiểm PID tồn tại. Không khởi chạy một phiên Codex khác, helper hay subagent.
+Đây là lệnh RESUME: tiếp tục làm việc ngay trong chính phiên đang nhận lệnh. Không chỉ đưa kế hoạch rồi dừng. Không gọi helper, subagent, phiên Codex/AI khác hoặc dịch vụ inference ngoài. Không chạy AI/model trên Kaggle trong phạm vi lệnh này; chỉ chuẩn bị artifact và hướng dẫn offline.
 
-Tình trạng bàn giao đã xác minh lúc dừng:
-- Không có model job đang chạy. Không có inference/ASR/training mới trong phiên vừa rồi.
-- A0 đã hoàn tất, commit b034b00 đã push. Prompt v3, AGENTS, legacy/v3 gates, re-gate, journal và PR #6 đã cập nhật.
-- C1 native E1 là best: dev-A gold 29.0883458647/100, delta so baseline +12.8712406015, CI95 [7.1925516917,18.8347431078], timeout9 so12, P95 30.0214 so30.0255s. G1-pre qua; chỉ G0 là gate đã qua. CLI vẫn default baseline đến G1.
-- Dev-B 1/6, validation 0/2. P2 v3 mới0/10, latency run0/4. Không chạy lại E1/E2/E3 baseline cũ.
-- Automation30phút đã PAUSED qua tool; không bật lại, không tạo automation/heartbeat/lịch checkpoint mới, không tạo backup theo giờ. Bỏ qua delivery cũ nếu còn.
+## Workspace và nguồn chỉ thị
 
-Công việc đang dở nằm NGAY TRONG WORKTREE, chưa commit, phải bảo toàn:
-- src/lifemate/native_agent.py, pipeline.py, cli.py và tests/test_native_agent.py: flag --compact-tool-spec mặc định OFF, native-only; chỉ bỏ description/title/examples/$comment trong schema, giữ top-level tool description, tên property, required/enum/x-ref/x-match và constraints. SYSTEM không đổi. Cần review kỹ và hoàn tất kiểm thử CLI/pipeline trước dùng.
-- scripts/latency_breakdown.py và tests/test_latency_breakdown.py: dedup telemetry theo model step, lưu per-sample details trong outputs; tool time/overhead riêng và prompt của lượt timeout chưa được telemetry ghi thì phải báo unknown.
-- research/lifemate/latency-breakdown-01.json và l1-token-audit-01.json là aggregate CPU audit mới; outputs/latency-breakdown-01.details.json là chi tiết gitignored, không commit.
-- Số đo: native prefill65.706% tổng elapsed; truncation4/466=0.858% nên E4n chưa đủ điều kiện >3%; baseline E2 ask_continued24/152. L1 giảm prompt trung bình5231.01→4274.66 token (-18.282%); SYSTEM376 token. Đây chưa phải bằng chứng model quality hay latency improvement.
-- 148 unittest đã PASS với LIFEMATE_DATA_ROOT, không skip. Ruff còn đúng2 lỗi ở lần kiểm gần nhất: I001 import order trong native_agent.py; RUF100 unused noqa:E402 ở tests/test_latency_breakdown.py. Dừng trước khi sửa vì user yêu cầu. Không commit code lỗi. Log /tmp/lifemate-l1-tests.log có thể còn.
+- Workspace: `/Users/bao/Documents/ChatGPT/zaic`.
+- Branch: `codex/lifemate-autopilot`.
+- Draft PR duy nhất: #6 vào `codex/lifemate-baseline`; không merge.
+- Dataset: `/Users/bao/Downloads/train+public_test`.
+- Trước mọi thao tác triển khai, đọc theo thứ tự:
+  1. `research/lifemate/HANDOFF.md`.
+  2. `outputs/autopilot-state.json`.
+  3. `AGENTS.md`.
+  4. Toàn bộ `research/lifemate/codex-mega-prompt-v3.md`.
+- V3 là chỉ thị hiện hành; chỉ đọc phần v2.1 còn được viện dẫn khi cần. Ràng buộc người dùng mới nhất được ưu tiên.
+- So sánh checkpoint dưới đây với trạng thái thật; không dùng thông tin cũ để ghi đè tiến độ mới hơn.
 
-Việc đầu tiên khi resume:
-1. Kiểm worktree và job; không git reset/clean, không overwrite outputs hoặc chạy pull đè WIP.
-2. Review và hoàn thiện WIP, sửa2 lỗi Ruff, bổ sung provenance cần thiết của token audit (model/tokenizer revision, source/data hashes), kiểm flag hoạt động xuyên CLI→pipeline→native và default không đổi.
-3. Chạy LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests; .venv/bin/ruff check .; .venv/bin/ruff format --check .
-4. Cập nhật atomic state/HANDOFF (<=150 dòng), journal aggregate rồi commit bước đã hoàn tất. L-analysis đã có output: cập nhật queue, không chạy ghi đè.
-5. Theo v3 track L: L1 được số đo prefill/token audit hỗ trợ. Ghi hypothesis/config/control C1/provenance; smoke10 chỉ bắt crash, rồi full152 dev-A gold bằng detach_job.py/launch_job.py, --resume, output mới. Chấm và paired bootstrap1000 với C1, check_gates gate latency theo v3, ghi quyết định. Sau đó E2n/E3n trên best native theo queue/lịch/plateau.
+## Checkpoint đã lưu
 
-Tiếp tục toàn bộ chương trình v3 tới mục10 hoặc freeze16/11/2026, hoàn thành sớm nếu có thể; không chỉ đưa kế hoạch rồi kết thúc. Không cần hỏi duyệt ở checkpoint. Giữ lịch VN và khi tới hạn freeze best để sang bước sau; không đánh dấu gate chưa đủ bằng chứng là passed. Không helpers/subagents. Chỉ1 model job/Mac; CPU-only work được làm trong lúc model chạy, nhưng không sửa source/provenance mà job đang dùng.
+PAUSED theo user lúc 02/11/2026 14:10:36 giờ Việt Nam. Không còn job model được ghi nhận đang chạy.
 
-Giữ mọi luật dữ liệu/contest trong AGENTS và v3: train-only cho training/few-shot; không labels/final_state/hidden environment vào agent; một ToolEnv/mẫu; không external inference API; splits.json bất biến; models chỉ trong configs/models.json, budget tensor<5B/<6B; reserve held-out trước chạy. V3§7.3 cho G1 baseline/candidate pair một dev-B use, cần hỗ trợ reservation có test trước dùng; không giảm historical counters. Validation khóa tới G5 và tối đa2 lần audio.
+L1 `--compact-tool-spec` đã hoàn tất, KHÔNG chạy lại:
+- Run: `L1-compact-spec-dev-A-gold-01`.
+- Supervisor exit 0 lúc 14:07:11 VN; elapsed 2119.896 giây.
+- 152/152 mẫu, 6 timeout, 0 execution error.
+- Output: `outputs/l1-compact-spec-dev-a-gold-01.jsonl`.
+- Metadata/trace: cùng prefix `.run.json`, `.traces.jsonl`.
+- Log: `outputs/logs/l1-compact-spec-dev-a-gold-01-worker.log`.
+- Chưa evaluate, diagnose, bootstrap, check_gates hoặc quyết định giữ/bỏ. Sáu timeout chưa đủ chứng minh L1 tốt hơn; phải kiểm điểm và CI.
+- Smoke L1 đã xong trước đó; không chạy lại smoke hoặc inference L1 đã hoàn tất.
 
-Không chi tiền, thêm model/dataset, merge baseline/main hay force-push. Việc vượt giới hạn thì bỏ qua/ghi lý do và tiếp tục việc được phép. Không credential Kaggle thì chuẩn bị artifact/hướng dẫn đầy đủ, không dừng chờ. Giữ các kết quả âm và outputs cũ. Lưu HANDOFF+state sau mỗi bước, trước compaction; chỉ native/documented compaction, không app-server khác hay sửa history. Nếu user nhắn dừng/pause, lưu handoff rồi dừng.
+Best vẫn là C1 = native E1, Qwen3.5-4B MLX4bit, flags OFF:
+- Dev-A gold 29.0883458647/100; 9 timeout; P95 30.0214 giây.
+- Control: `outputs/e1-native-dev-a-gold-01.jsonl` và `.metrics.json`.
+- So G0 baseline: +12.8712406015 điểm, CI95 [7.1925516917, 18.8347431078].
+- Chỉ G0 đã qua; G1-pre đủ điều kiện nhưng G1 chưa qua. CLI vẫn mặc định baseline đến G1.
+- Dev-B 1/6, validation 0/2. P2 v3 mới 1/10; latency 1/4; consecutive discards 0.
 
-Ưu tiên tiến độ trong HANDOFF/journal/PR thay vì chat dài. Chỉ báo ngắn khi cần theo yêu cầu giao diện, khi người dùng hỏi, hoặc khi hoàn tất. Bắt đầu kiểm tra và thực hiện ngay.
+## Code chưa commit — phải bảo toàn
+
+- `scripts/build_trajectories.py`: thêm tham số `compact_tool_spec=False` cho renderer, native-only; giữ mặc định cũ.
+- `scripts/build_asr_trajectories.py`: tạo biến thể train ASR từ replay gold đã audit; không tạo model/ToolEnv mới. Kiểm checkpoint ASR hoàn chỉnh, partition/data/audio/model hashes; thay mọi lượt user bằng ASR; giữ nguyên target và observations; lọc slot thiếu; không dùng gold để sửa transcript.
+- `tests/test_asr_trajectories.py`: 4 test tổng hợp cho thay toàn bộ user turns, giữ observations, slot mất/missing transcript, input/target leakage và compact renderer.
+- `research/lifemate/HANDOFF.md` cũng có thay đổi chưa commit để ghi PAUSED.
+- Kiểm gần nhất: 173 unittest PASS, không skip; Ruff lint và format đều PASS. Chưa chạy ASR train hoặc export biến thể thực. WIP cần review/provenance/journal trước commit.
+- Không sửa `src/lifemate` trong lúc L1 chạy; source L1 đã được kiểm không đổi.
+- Không `git reset`, `git clean`, stash mất dấu WIP, checkout đè file, pull đè code hoặc overwrite output.
+
+## Việc đã hoàn tất và push
+
+HEAD đã push tại checkpoint: `78f68ed` — chuẩn bị bundle CUDA riêng tư, không chạy remote.
+- `scripts/prepare_cuda_latency.py`, `scripts/cuda_latency.py`, `tests/test_cuda_latency.py`.
+- `docs/kaggle-latency.md`, `research/lifemate/cuda-latency-preparation-01.json`.
+- Bundle local `outputs/cuda-latency-c1-02`: 224 file đã verify, 152 dev-A gold; không dev-B/validation/label/final_state. Initial states riêng cho ToolEnv; không đưa vào agent.
+- HF base revisions/licence/ngày phát hành đã kiểm bằng metadata; không thêm model.
+- Chưa đo CUDA, hard watchdog hoặc CUDA audio; G5 chưa có evidence. Rebuild bundle theo cấu hình cuối nếu best đổi. Không upload dữ liệu.
+
+P4 đã có partition 1026 train + 54 train-heldout, replay gold 1080 nguồn/2472 calls, loader completion-only và exclusive-end loss có test, gold leakage audit qua.
+- Manifest: `outputs/p4-training-partition-01/manifest.json`.
+- Replay/export: `outputs/p4-gold-trajectories-01`.
+- Audit: `research/lifemate/p4-gold-export-audit-01.json`.
+- Train ASR còn planned; source renderer vừa đổi nên kiểm provenance hiện tại trước lần chạy đầu. G3 chưa qua.
+
+## Thứ tự thực hiện khi RESUME
+
+1. Kiểm nhánh, worktree và job thật. Với job được ghi nhận, đối chiếu PID + command + start time; không chỉ kiểm PID tồn tại. Không launch trùng. Sau khi kiểm tra, dùng `scripts/autopilot_state.py`/`update_state` chuyển `status=running`, `user_paused=false`, ghi `resumed_at`; giữ nguyên lịch sử và counters.
+2. Review/hoàn thiện WIP ASR augmentation. Không coi test tổng hợp là bằng chứng model quality hoặc G3. Trước code commit chạy đủ:
+
+   ```sh
+   LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests
+   .venv/bin/ruff check .
+   .venv/bin/ruff format --check .
+   ```
+
+   Lưu report aggregate, append journal, atomic state/HANDOFF rồi commit bước hoàn tất. Không commit code lỗi.
+3. Chấm L1 output hiện có bằng CLI `evaluate` trên đúng 152 dev-A trong `outputs/dev-ab.json`; dùng traces để timeout/lỗi được tính đúng. Chạy `scripts/diagnose_runs.py` với metrics C1 và L1, paired bootstrap 1000; chạy `scripts/check_gates.py --gate latency` theo v3. Giữ chi tiết trong `outputs/`; chỉ aggregate đưa vào research/journal. Nếu metrics/report đã tồn tại ở phiên sau, kiểm provenance rồi tái sử dụng, không ghi đè hay chạy model lại.
+4. Quyết định giữ/bỏ đúng v3: guard tương đối timeout <= control, P95 <= control+1s, empty không giảm quá 2 mẫu; tiêu chí gain hoặc nhánh latency có CI lower > -1 và timeout giảm >=3 hoặc P95 giảm >=2s. Không promote chỉ từ token audit/số timeout. Cập nhật best, plateau, queue, journal, HANDOFF và commit.
+5. Tiếp E2n `--ask-continues`, rồi E3n `--recheck-empty-done` trên best native sau L1. Mỗi vòng chỉ đổi một yếu tố, smoke10 bắt crash, rồi full152 gold, provenance cố định, output mới, `--resume`; dùng `detach_job.py`/`launch_job.py`. Không chạy lại E2/E3 baseline cũ. Commands/conditions nằm trong state queue; khóa lại đúng best flags trước launch.
+6. Trong lúc một job model chạy, làm CPU-only P4/audit/Kaggle prep và báo cáo; không sửa source/provenance job đang dùng. ASR và training cũng là job model, không chạy đồng thời trên Mac. Train ASR dùng queue `P4-train-ASR-01`, rồi slot audit/ASR export/final leakage audit và render theo best sau G1.
+7. Tiếp toàn bộ chương trình v3 tới mục10 hoặc freeze16/11/2026, hoàn thành sớm nếu được. Tính lịch theo ngày VN thực tế; tới hạn đóng băng best và chuyển bước. Không đánh dấu cổng thiếu bằng chứng là passed. Sau15/11 23:59 không đổi model/controller. Không dừng ở checkpoint để xin duyệt.
+
+## Ràng buộc giữ nguyên
+
+- Chỉ làm trực tiếp trong phiên này; không helpers/subagents/AI ngoài phiên, không external inference API. Local model inference/ASR/training của dự án được phép khi RESUME, theo queue và chỉ1 job model/Mac.
+- Không chi tiền, thêm model/dataset ngoài allowlist, merge baseline/main hoặc force-push. Vượt giới hạn thì ghi lý do/bỏ qua và tiếp tục việc được phép.
+- Training/few-shot/trajectories chỉ từ train gốc. Agent không nhận label/final_state/hidden environment. Một ToolEnv mỗi mẫu inference, giữ mọi actual calls.
+- `outputs/splits.json` bất biến; SHA256 `5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4`.
+- Models theo `configs/models.json`; LLM<5B, tổng inference<6B; kiểm declared và tensor thật.
+- Dev-B tối đa6; reserve trước chạy. G1 baseline/candidate pair tính1 use theo v3§7.3, journal từng run, không giảm historical counters. Pair reservation đã có code/test.
+- Validation khóa tới P7/G5 đủ điều kiện; tối đa2 ứng viên, mỗi ứng viên một lần audio; không tune sau khi xem.
+- Automation30phút đã PAUSED; không bật lại, không tạo automation/heartbeat/checkpoint schedule hoặc backup theo giờ. Bỏ qua delivery cũ.
+- HANDOFF<=150 dòng, lưu sau mỗi bước và trước compaction; state atomic. Chỉ compaction native/documented, không mở app-server khác hay sửa history. Không coi lưu file là đã compact.
+- Log chỉ tail5/aggregate; diagnostic stdout<=40 dòng; không dump raw transcript/trace. Data/audio/weights/outputs thô giữ gitignored.
+- Bảo toàn kết quả âm và output cũ. Không suy CUDA/A30 speed từ M3. Không tuyên bố chất lượng từ unit tests/replay/smoke.
+- Nếu user nhắn dừng/pause: lưu state/HANDOFF, dừng công việc, không tự resume.
+
+Bắt đầu kiểm tra và thực hiện ngay khi người dùng gửi lệnh RESUME này.
