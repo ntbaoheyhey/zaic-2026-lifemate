@@ -1,0 +1,82 @@
+{
+  "gate": "G1-pre",
+  "passed": true,
+  "checks": {
+    "gain_at_least_ten": true,
+    "paired_ci_lower_positive": true,
+    "has_write_improved": true,
+    "at_least_twice_noop": true,
+    "dev_a_latency": true
+  },
+  "delta_points": 12.871240601503759,
+  "ci95": [
+    7.192551691729324,
+    18.834743107769423
+  ],
+  "candidate_score": 29.088345864661655,
+  "note": "Numeric evidence only; no state mutation or held-out use. G1-pre is eligibility for dev-B, not a G1 pass. Absolute CUDA latency remains mandatory at G5.",
+  "rule_version": "v3",
+  "groups": {
+    "empty": {
+      "control": {
+        "samples": 11,
+        "score": 45.45454545454545,
+        "state_matches": 9,
+        "full_score_samples": 5
+      },
+      "candidate": {
+        "samples": 11,
+        "score": 63.63636363636363,
+        "state_matches": 10,
+        "full_score_samples": 7
+      }
+    },
+    "has_write": {
+      "control": {
+        "samples": 111,
+        "score": 16.65165165165165,
+        "state_matches": 29,
+        "full_score_samples": 15
+      },
+      "candidate": {
+        "samples": 111,
+        "score": 29.262119262119263,
+        "state_matches": 52,
+        "full_score_samples": 22
+      }
+    },
+    "ask_plus_action": {
+      "control": {
+        "samples": 14,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      },
+      "candidate": {
+        "samples": 14,
+        "score": 12.38095238095238,
+        "state_matches": 6,
+        "full_score_samples": 0
+      }
+    },
+    "dev-A-rare": {
+      "control": {
+        "samples": 25,
+        "score": 27.0,
+        "state_matches": 13,
+        "full_score_samples": 5
+      },
+      "candidate": {
+        "samples": 25,
+        "score": 22.8,
+        "state_matches": 14,
+        "full_score_samples": 3
+      }
+    }
+  },
+  "absolute_latency_observation": {
+    "control": false,
+    "candidate": false,
+    "cuda_g5_verified": false
+  }
+}

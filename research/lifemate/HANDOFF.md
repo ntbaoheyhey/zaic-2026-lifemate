@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T19:21:05+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T19:36:35+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -11,15 +11,17 @@ C1=native E1,Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OF
 Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio/CUDA chưa đo.
 So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 timeout12,P9530.0255;v3 relative guard qua;CLI baseline giữ đến G1.
-Native rare22.8 so27.0 trên25 mẫu; G1 chưa chạy dev-B; không gọi eligibility là G1 pass.
+Native rare22.8 so27.0 trên25 mẫu; G1 đã reserve pair2/6,chưa chạy; eligibility không phải G1 pass.
 ## Job đang chạy
-Không có model job trong state; E3n supervisor29817/worker29818 đều absent,đã kiểm PID+command+start.
-E3n start2026-11-02T18:25:39+07:00,end19:02:33 VN,returncode0;152/152 predictions+traces.
-Command/provenance:research/lifemate/e3n-launch-01.json và e3n-experiment-plan.json; --resume được dùng.
-Worker outputs/logs/e3n-dev-a-gold-01-worker.log;supervisor outputs/logs/e3n-dev-a-gold-01-supervisor.log;tail -n5 only.
-Outputs e3n-dev-a-gold-01.jsonl/.traces.jsonl/.run.json;source snapshot outputs/e3n-source-01/lifemate giữ nguyên.
-Source13 files khớp plan/snapshot/inference commit3082316;source đã hết khóa nhưng không sửa trong T003.
-Trước job kế tiếp luôn kiểm lại slot+PID identity/start;không relaunch E3n/E2n.
+T008 preflight xác nhận slot trống; E3n supervisor29817/worker29818 absent bằng PID+command+start.
+G1 pair G1-baseline-C1-dev-B-gold-01 reserved; baseline+C1 cùng80 dev-B gold =1 use,dev-B2/6.
+Plan research/lifemate/g1-confirmation-plan-01.json;reservation g1-reservation-01.json;3 reservation events journaled.
+Chưa launch;control trước,candidate sau qua resumed T008;không scheduler/không chạy lại completed member.
+Source13 files/model11 hashes/data/80 ordered IDs pinned;outputs/g1-source-01/lifemate là snapshot.
+KHÓA src/lifemate qua CẢ HAI member vì reserved fingerprints gồm live source;T006 chỉ stage ngoài đến pair xong.
+G1-preflight-gate-01.json:5 dev-A checks PASS;G1 pending;không quality claim từ tests/preflight.
+225 unittest/no skips,Ruff lint+format106 files PASS;evidence .codex-orchestrator/verification/T008-launch-01/.
+E3n outputs/source/logs giữ nguyên;không relaunch E3n/E2n;CLI baseline cho đến quyết định G1.
 ## Bước vừa xong
 T003 E3n complete/discard:timeout-adjusted score29.9107142857,delta+0.8223684211,CI95[0,1.8421052632].
 Bootstrap1000 seed2026;3 higher,0 lower,149 equal;recheck16 events/16 samples;actual calls preserved152/152.
@@ -42,7 +44,7 @@ Report e9-ask-policy-integration-01.json;8 E9 tests;không model/held-out use;kh
 T006 E10 default-OFF implementation49a6e38;parent allOf/patternProperties bug fix còn staged,không áp dụng trong T003.
 Patch .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch;manifest ở cùng thư mục.
 3 regression tests/8 parent keywords;old32 failed subtests;staged222/no skips,Ruff/no-dev-leak2 PASS.
-T006 tiếp theo:kiểm manifest/apply sau khi xác nhận E3n exit,full suite+Ruff+leak,commit/push;không chạy T007 vì plateau.
+T006 tiếp theo:stage ngoài cho đến G1 pair xong;source đang khóa vì reservation;full suite+Ruff+leak trước commit/push.
 Report e10-parent-schema-fix-preparation-02.json;giữ patch/output cũ,E9 và default OFF.
 T001 RESUME/trainer library9 CPU tests committed ca78707;WIP backup giữ nguyên.
 T012 trainer CPU complete225 tests/no skips,25 completion tests incl15 trainer;Ruff PASS;commit979d2d7 pushed.
@@ -61,7 +63,7 @@ Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final train
 Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
 ASR preflight1080 nguồn/3516 audio;P4-train-ASR-01 planned,chưa launch,chưa checkpoint/transcripts/report run.
 Command trong state.queue:transcribe_training.py --root dataset --manifest outputs/p4-training-partition-01/manifest.json --asr-model models/qwen3-asr-0.6b-8bit --output-dir outputs/p4-train-asr-01 --resume.
-T009 slot đã được giải phóng;phải kiểm script/model/data provenance hiện tại,không dùng preflight13:40 mù.
+T009 chưa launch;T008 sở hữu slot G1 tiếp theo;phải kiểm PID/provenance hiện tại,không dùng preflight13:40 mù.
 T009 wait evidence .codex-orchestrator/verification/T009-wait-01/acceptance.json là lịch sử;không relaunch T003.
 ASR slot audit/augmentation/export audit code+tests xong;chưa audit thực vì chưa ASR;lọc non-fuzzy gold-present scalars.
 Reports p4-asr-augmentation-implementation-01.json,p4-asr-export-audit-implementation-01.json.
@@ -74,7 +76,7 @@ Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligne
 Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
-P2 freeze xong sớm;existing T008 G1 baseline+best80 dev-B pair;reserve/journal trước chạy,không dùng ở T003.
+P2 freeze sớm;T008 G1 baseline+C1 pair đã reserve/journal,use2/6;launch control rồi candidate tuần tự,không charge thêm.
 T006 CPU fix,T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không tạo duplicate tasks.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
@@ -97,7 +99,7 @@ Rebuild CUDA bundle theo best cuối;không dừng việc Mac và không gọi p
 Da bo qua vi vuot gioi han: thêm P2 E9/E10 inference sau3 discard liên tiếp;freeze C1 và chuyển existing G1/P3/P4.
 Không chi tiền/thêm model-data/merge/force-push;không submit contest portal.
 ## Ngân sách held-out
-Dev-B1/6,validation0/2 không đổi;P2 cũ3,v3 mới3/10;latency1/4;consecutive discards3,plateau reached.
+Dev-B2/6 gồm historical1+G1 pair1;validation0/2;P2 cũ3,v3 mới3/10;latency1/4;discards3,plateau frozen.
 G1 baseline+candidate pair=1 use theo v3§7.3;pair khác tính từng run,journal đủ từng member.
 Training/few-shot/trajectories chỉ original train;agent input không label/final_state/hidden env;one ToolEnv/sample.
 splits SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.

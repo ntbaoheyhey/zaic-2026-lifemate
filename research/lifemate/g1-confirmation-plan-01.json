@@ -1,0 +1,257 @@
+{
+  "pair_id": "G1-baseline-C1-dev-B-gold-01",
+  "at": "2026-11-02T19:34:19+07:00",
+  "task": "T008",
+  "members": {
+    "control": {
+      "id": "G1-control-dev-B-gold-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-ab.json",
+        "--partition",
+        "dev-B",
+        "--backend",
+        "mlx",
+        "--controller",
+        "baseline",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--resume",
+        "--output",
+        "outputs/g1-control-dev-b-gold-01.jsonl"
+      ]
+    },
+    "candidate": {
+      "id": "G1-C1-dev-B-gold-01",
+      "command": [
+        ".venv-full/bin/python",
+        "-m",
+        "lifemate.cli",
+        "infer",
+        "--root",
+        "/Users/bao/Downloads/train+public_test",
+        "--manifest",
+        "outputs/dev-ab.json",
+        "--partition",
+        "dev-B",
+        "--backend",
+        "mlx",
+        "--controller",
+        "native",
+        "--model",
+        "models/qwen3.5-4b-4bit",
+        "--timeout",
+        "30",
+        "--max-tokens",
+        "256",
+        "--resume",
+        "--output",
+        "outputs/g1-c1-dev-b-gold-01.jsonl"
+      ]
+    }
+  },
+  "factor": "controller baseline -> native C1 only; all experimental flags OFF",
+  "frozen_best": {
+    "controller": "native",
+    "flags": [],
+    "model": "models/qwen3.5-4b-4bit",
+    "dev_a_gold": 29.088345864661655,
+    "dev_a_audio": null,
+    "gold_metrics": "outputs/e1-native-dev-a-gold-01.metrics.json",
+    "id": "C1",
+    "gold_output": "outputs/e1-native-dev-a-gold-01.jsonl",
+    "g1_passed": false
+  },
+  "p2_frozen": {
+    "new_iterations": 3,
+    "max_iterations": 10,
+    "consecutive_discards": 3,
+    "deadline": "2026-11-05T23:59:59+07:00",
+    "plateau_reached": true,
+    "last_decision": "E3n discarded; P2 frozen on C1",
+    "last_decision_at": "2026-11-02T19:21:05+07:00",
+    "frozen": true,
+    "frozen_at": "2026-11-02T19:21:05+07:00",
+    "frozen_best": "C1",
+    "status": "frozen-after-three-consecutive-discards"
+  },
+  "rule_version": "v3 section7.3",
+  "partition": "dev-B",
+  "samples": 80,
+  "mode": "gold-transcript-train-diagnostic",
+  "source_commit": "09c7b64e40e574e285d91363d35082e5291c8449",
+  "source_sha256": {
+    "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+    "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+    "src/lifemate/argument_normalization.py": "8c41879351ceb39a050628f1538559b8d10eebaec794be78a59d19f36ac49059",
+    "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+    "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+    "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+    "src/lifemate/cli.py": "cf4d01dc375d55ef6c278fd98ebfe610606f8757e39942e1ae3edbd36f6bb071",
+    "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+    "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+    "src/lifemate/native_agent.py": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+    "src/lifemate/pipeline.py": "7c4655c52512f30956935d382c181eb7d1af6333bdadb718f376d0f655d7108d",
+    "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+    "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+  },
+  "source_snapshot": "outputs/g1-source-01/lifemate",
+  "source_note": "Same committed source as E3n, all optional flags OFF. Controller diff vs E1 reviewed: additions are gated OFF. Existing tests are software checks, not new quality evidence. Keep live source frozen through BOTH pair members because launch fingerprints include it.",
+  "model": {
+    "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+    "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+    "directory": "qwen3.5-4b-4bit",
+    "base_model": "Qwen/Qwen3.5-4B",
+    "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "base_parameter_count": 4659865088,
+    "license": "Apache-2.0 (upstream Qwen model)"
+  },
+  "model_sha256": {
+    "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+    "config.json": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+    "download-manifest.json": "6176a12cf16e7992f116d163c2ef5802cb33d9be92bb0e34aff432ced7086651",
+    "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+    "model.safetensors.index.json": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a",
+    "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+    "processor_config.json": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b",
+    "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+    "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+    "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+  },
+  "tensor_audit": "research/lifemate/p0-model-tensor-audit.json",
+  "data_sha256": {
+    "dataset": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+    "manifest": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+    "splits": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "ordered_selection": "9f3de4609dbf9f0c41ca6f28eadd0ec7faa1843da499fbf41ab7815268134ceb"
+  },
+  "reservation_fingerprints": {
+    "control": "5cdb31624d95a74cfdbaae68668ba397aaec01b5b296f79b0c6c2eac84a61665",
+    "candidate": "1ad9093667a86315081d07425af2b95e771c59181b6700752704ac3f30d8293f"
+  },
+  "dev_a_report": "outputs/e1-native-vs-control-01.json",
+  "dev_a_report_sha256": "d93419e94966f93076c09005c5fc83dda4a60d33f6bdc851cc51bce9e0295dae",
+  "dev_a_eligibility": {
+    "gate": "G1-pre",
+    "passed": true,
+    "checks": {
+      "gain_at_least_ten": true,
+      "paired_ci_lower_positive": true,
+      "has_write_improved": true,
+      "at_least_twice_noop": true,
+      "dev_a_latency": true
+    },
+    "delta_points": 12.871240601503759,
+    "ci95": [
+      7.192551691729324,
+      18.834743107769423
+    ],
+    "candidate_score": 29.088345864661655,
+    "note": "Numeric evidence only; no state mutation or held-out use. G1-pre is eligibility for dev-B, not a G1 pass. Absolute CUDA latency remains mandatory at G5.",
+    "rule_version": "v3",
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 45.45454545454545,
+          "state_matches": 9,
+          "full_score_samples": 5
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 63.63636363636363,
+          "state_matches": 10,
+          "full_score_samples": 7
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 16.65165165165165,
+          "state_matches": 29,
+          "full_score_samples": 15
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 29.262119262119263,
+          "state_matches": 52,
+          "full_score_samples": 22
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 3,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 12.38095238095238,
+          "state_matches": 6,
+          "full_score_samples": 0
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 27.0,
+          "state_matches": 13,
+          "full_score_samples": 5
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 22.8,
+          "state_matches": 14,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "absolute_latency_observation": {
+      "control": false,
+      "candidate": false,
+      "cuda_g5_verified": false
+    }
+  },
+  "noop_score": 7.2368421052631575,
+  "dev_b_required": {
+    "delta_points_at_least": 5,
+    "same_direction_as_dev_a": true,
+    "candidate_timeouts_at_most_control": true,
+    "candidate_p95_at_most_control_plus_seconds": 1
+  },
+  "scoring": "evaluate with recorded traces; diagnose uses score_with_recorded_timeouts; bootstrap1000 seed2026; keep legacy gate separately",
+  "budget_before": {
+    "dev_b_uses": 1,
+    "validation_uses": 0
+  },
+  "budget_after_reservation": {
+    "dev_b_uses": 2,
+    "validation_uses": 0
+  },
+  "budget_policy": "Pair is exactly one use; journal reservation before either launch and aggregate result per member after completion. Never rerun a completed member/config; resume only identical provenance.",
+  "launch_order": [
+    "control",
+    "candidate"
+  ],
+  "execution": "Separate detached supervisors, one model job at a time; candidate launched by resumed T008 after control completion. No scheduler.",
+  "tests": {
+    "unittest": 225,
+    "skips": 0,
+    "ruff": "PASS",
+    "ruff_format": "PASS",
+    "evidence": ".codex-orchestrator/verification/T008-launch-01"
+  },
+  "decision": "PENDING confirmation; CLI remains baseline; no G1 pass asserted"
+}
