@@ -7,7 +7,12 @@ import re
 import time
 
 from .baseline_agent import SYSTEM as CONTROL_SYSTEM
-from .baseline_agent import SYSTEM_ASK_CONTINUES, evidence_strings, validate_references
+from .baseline_agent import (
+    SYSTEM_ASK_CONTINUES,
+    SYSTEM_RECHECK_EMPTY_DONE,
+    evidence_strings,
+    validate_references,
+)
 from .telemetry import generation_metrics
 
 SYSTEM = (
@@ -192,6 +197,7 @@ def run_agent(
     max_calls=10,
     *,
     ask_continues=False,
+    recheck_empty_done=False,
 ):
     started = time.monotonic()
     if hasattr(backend, "tokenizer"):
@@ -284,6 +290,11 @@ def run_agent(
             )
             continue
         if not plan:
+            if recheck_empty_done and step == 0 and not env.get_tool_calls():
+                trace.append({**base_event, "empty_done_rechecked": True})
+                messages.append({"role": "assistant", "content": reply})
+                messages.append({"role": "user", "content": SYSTEM_RECHECK_EMPTY_DONE})
+                continue
             reason = "final_text"
             trace.append({**base_event, "final_text": True})
             break

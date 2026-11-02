@@ -34,6 +34,13 @@ SYSTEM_ASK_CONTINUES = (
     "Nếu không còn phần nào khả thi thì kết thúc."
 )
 
+SYSTEM_RECHECK_EMPTY_DONE = (
+    "Bạn đang kết thúc mà chưa gọi tool nào cho yêu cầu cuối. "
+    "Hãy kiểm tra lại đúng một lần xem có phần nào cần thực hiện với tool được cung cấp. "
+    "Chỉ thực hiện khi có yêu cầu và đủ thông tin; không bịa hành động hoặc tham số. "
+    "Nếu không cần hoặc không có tool phù hợp thì vẫn kết thúc."
+)
+
 
 def evidence_strings(value):
     if isinstance(value, str):
@@ -129,6 +136,7 @@ def run_agent(
     max_tokens=256,
     *,
     ask_continues=False,
+    recheck_empty_done=False,
 ):
     started = time.monotonic()
     if hasattr(backend, "start_sample"):
@@ -205,6 +213,13 @@ def run_agent(
                     break
                 raise
             if action.get("done") is True:
+                if recheck_empty_done and step == 0 and not env.get_tool_calls():
+                    event["empty_done_rechecked"] = True
+                    trace.append(event)
+                    messages.append(
+                        {"role": "user", "content": SYSTEM_RECHECK_EMPTY_DONE}
+                    )
+                    continue
                 reason = "done"
                 trace.append(event)
                 break

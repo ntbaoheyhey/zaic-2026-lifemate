@@ -1,7 +1,7 @@
-# HANDOFF — cập nhật 2026-11-02T11:02:13+07:00, E2 discarded; E3 implementation pending
+# HANDOFF — cập nhật 2026-11-02T11:31:48+07:00, E3 code/tests complete; smoke pending
 ## Giai đoạn và cổng hiện tại
 User đã resume; tiếp tục P2 trực tiếp trong chat chính, không helper/subagent.
-G0 đã qua; P1 xong; P2 iteration3 E3 implementation pending; E2 discarded; E1 đã hoàn tất/chấm điểm, không chạy lại.
+G0 đã qua; P1 xong; P2 iteration3 E3 code/test complete; smoke pending; E2 discarded; E1 đã hoàn tất/chấm điểm, không chạy lại.
 Nhánh codex/lifemate-autopilot; draft PR #6 vào codex/lifemate-baseline; chưa merge.
 Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
 ## Cấu hình tốt nhất hiện tại theo tiêu chí giữ/bỏ
@@ -13,6 +13,9 @@ Baseline CLI vẫn mặc định; chưa fine-tune, chưa G1/G2/G3.
 Không còn job được ghi nhận; kiểm last_job/output trước khi chạy tiếp.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
+E3 đã code cho baseline/native, flag OFF mặc định;130 tests/Ruff qua, chưa model smoke.
+P4 raw loader audit thật đã qua: baseline3552 kept; native3391 kept/drop161 vượt8192.
+Report p4-completion-loader-audit-01.json; G3 vẫn chưa qua vì ASR chưa có.
 E2 full152 chấm xong:16.2171/100, delta0 CI[0,0], cả152 điểm bằng control.
 Timeout15 so với control12, P95=30.0343,0 execution error; discard, giữ ask-continues OFF.
 Report research/lifemate/e2-ask-continues-dev-a-summary.json, journal đã append.
@@ -47,9 +50,9 @@ E2 tests: no early stop, duplicate ask guard, invalid retry/history, turn/deadli
 User yêu cầu GIỮ LƯỢT HIỆN TẠI MỞ và theo dõi trực tiếp đến khi job xong; không chỉ kết thúc chờ heartbeat.
 Không helper/subagent. Poll <=60s, chấm ngay khi complete152, không chạy trùng model.
 E1/E2 đã complete và có metrics; không chạy lại.
-E3 --recheck-empty-done chưa code: chỉ nhắc một lần khi step0 kết thúc với0 actual calls.
+E3 --recheck-empty-done đã code/test: chỉ nhắc một lần khi step0 kết thúc với0 actual calls.
 Áp dụng baseline, ask-continues OFF; giữ timeout30/steps10/tokens256 và cùng152 IDs.
-Implement/test + smoke10, rồi full152; paired compare control và gate iteration/G1-pre.
+Commit source; smoke E3-recheck-empty-done-smoke-01 rồi full E3-recheck-empty-done-dev-A-gold-01; paired/gates theo control.
 Nếu baseline vẫn retained sau E3: DỪNG P2 theo §6.4, hỏi user; tiếp tục P4 độc lập được phép.
 P4 còn train ASR/slot filtering/final leak audit và completion-only loader.
 MLX stock PromptCompletionDataset bọc template lại; đã có scripts/completion_dataset.py, cần real-data audit sau E2.

@@ -106,6 +106,11 @@ def main():
                 action="store_true",
                 help="Experimental: continue after a missing-info question; block repeated asks for the same tool_name",
             )
+            p.add_argument(
+                "--recheck-empty-done",
+                action="store_true",
+                help="Experimental: one reminder on turn0 completion without actual calls",
+            )
             p.add_argument("--timeout", type=float, default=30)
             p.add_argument("--max-steps", type=int, default=10)
             p.add_argument("--max-tokens", type=int, default=256)
@@ -120,6 +125,14 @@ def main():
         and args.controller not in {"baseline", "native"}
     ):
         parser.error("--ask-continues supports baseline and native controllers only")
+    if (
+        args.command == "infer"
+        and args.recheck_empty_done
+        and args.controller not in {"baseline", "native"}
+    ):
+        parser.error(
+            "--recheck-empty-done supports baseline and native controllers only"
+        )
     if (
         getattr(args, "partition", None) in {"dev-A", "dev-B"}
         and args.limit is not None
@@ -318,6 +331,7 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 transcripts=transcripts,
                 controller=args.controller,
                 ask_continues=getattr(args, "ask_continues", False),
+                recheck_empty_done=getattr(args, "recheck_empty_done", False),
             )
             store.append({"id": row["id"], **pred}, {"id": row["id"], **trace}, mapping)
             print(
