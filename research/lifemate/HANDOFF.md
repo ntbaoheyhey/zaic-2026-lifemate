@@ -4,7 +4,7 @@ T8 đang chạy E9 smoke 10 mẫu trên C1+L3; nguồn chỉ thị research/life
 Supervisor PID 49118, worker PID 49119; bắt đầu 2026-11-03T04:20:59+07:00. Đã kiểm PID, command và start time.
 Worker: lifemate.cli infer, native, --block-repeated-calls --ask-policy-fix; các flag khác tắt.
 Log outputs/logs/e9-v4-smoke-01-worker.log; output outputs/e9-v4-smoke-01.jsonl và .run.json.
-Dự kiến smoke vài phút; chỉ khi đủ 10 mẫu và không lỗi mới chạy E9 full 152 so với C1+L3.
+E9 smoke đủ 10 mẫu, không lỗi thực thi, actual call giữ nguyên; chuẩn bị full 152 so với C1+L3.
 Giữ nguyên source, config, model và dữ liệu trong provenance; làm việc CPU độc lập khi smoke chạy.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
@@ -28,14 +28,14 @@ Không thử kết hợp L3+L4 vì L4 không được giữ. Best vẫn là C1+L
 T5 runner có pin BF16, tensor audit, checkpoint resume; base 4.659.865.088, adapter dự kiến 16.232.448 tham số.
 T6-K đã chuẩn bị hai job riêng cho acc2/acc3, chỉ khác LR 1e-4 và 5e-5; chưa có số train CUDA.
 BF16 lỗi Metal resource limit (499000), 0 optimizer step, không checkpoint; summary và một dòng journal đã lưu.
-Kiểm gần nhất: 263 unittest, 3 Torch CPU loss/gradient checks, Ruff lint và format xanh.
+Kiểm gần nhất: 267 unittest, 3 Torch CPU loss/gradient checks, Ruff lint và format xanh.
 ## Task kế tiếp và hàng đợi job
 4-bit cũng lỗi Metal resource limit (499000), 0 optimizer step và không checkpoint; đã ghi summary/journal.
 T5 bị chặn bởi tài nguyên Metal ở cả BF16/4-bit. T6 chuyển sang CUDA acc2/acc3; T7 chờ adapter thật.
 T8 lấp slot trống: E9 rồi E10/E5/E6 theo taxonomy; dừng nhánh sau 5 discard liên tiếp, không áp plateau v3.
 T9 đã build C1+L3 mới: 152 dev-A, 10 parity references, 229 hashes và không đổi source; cần số CUDA thật.
 T11 còn thiếu bundle audio→prediction offline và chạy thử thật trên acc5; chưa coi là hoàn tất.
-ASR gốc đã kiểm metadata/pin/license; config thinker_config cần chuyển đổi cho Transformers, helper -hf chưa hợp lệ. Không sửa source đang chạy.
+ASR gốc đã pin revision/license; helper tải đúng allowlist và có converter giữ byte tensor. 612 tên/shape khớp model meta; chưa tải weights/chạy CUDA.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical charges và provenance.
 Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.

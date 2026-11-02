@@ -4,33 +4,33 @@ import argparse
 import json
 from pathlib import Path
 
-MODELS = {
-    "qwen3-4b": (
-        "Qwen/Qwen3-4B-Instruct-2507",
-        "cdbee75f17c01a7cc42f958dc650907174af0554",
-        4022468096,
-    ),
-    "qwen3.5-4b": (
-        "Qwen/Qwen3.5-4B",
-        "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
-        4659865088,
-    ),
-    "qwen3-asr": (
-        "Qwen/Qwen3-ASR-0.6B-hf",
-        "7f1569a48a89f3e3f4dc3a5c9d28bddd903bc76c",
-        782426112,
-    ),
-}
+
+def model_spec(key, registry):
+    entry = registry[key]
+    revision = entry.get("base_revision", "")
+    if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+        raise ValueError("Original HF checkpoint requires a pinned allowlist revision")
+    return (
+        entry["base_model"],
+        revision,
+        entry["base_parameter_count"],
+        entry["license"],
+    )
 
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", choices=MODELS, required=True)
+    parser.add_argument(
+        "--model", choices=["qwen3-4b", "qwen3.5-4b", "qwen3-asr"], required=True
+    )
     parser.add_argument("--output")
+    parser.add_argument("--registry", type=Path, default=Path("configs/models.json"))
     args = parser.parse_args()
     from huggingface_hub import snapshot_download
 
-    repo, revision, count = MODELS[args.model]
+    repo, revision, count, license_name = model_spec(
+        args.model, json.loads(args.registry.read_text())
+    )
     path = Path(
         snapshot_download(
             repo,
@@ -52,7 +52,7 @@ def main():
                 "repo_id": repo,
                 "revision": revision,
                 "base_parameter_count": count,
-                "license": "Apache-2.0",
+                "license": license_name,
             },
             indent=2,
         )
