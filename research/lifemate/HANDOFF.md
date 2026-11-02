@@ -1,8 +1,8 @@
 # HANDOFF — 2026-11-03T01:00:32+07:00, commit d507982
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 T0 đã push aa9439d; T1 chốt G3 trong lúc E7 smoke chạy. Nguồn duy nhất: research/lifemate/codex-mega-prompt-v4.md.
-E7 smoke v4-02: PID 7708/7709, start 2026-11-03T01:03:37+07:00; dự kiến 2–5 phút.
-Log outputs/logs/e7-c1-audio-smoke-v4-02-worker.log; output outputs/e7-c1-dev-a-audio-smoke-v4-02.jsonl; nguồn snapshot G2 và live source giữ bất biến.
+E7 full152 chạy: PID 9967/9968, start 2026-11-03T01:08:01+07:00; dự kiến 35–50 phút.
+Log outputs/logs/e7-c1-dev-a-audio-01-worker.log; output outputs/e7-c1-dev-a-audio-01.jsonl; source snapshot G2 và live giữ bất biến.
 Làm trực tiếp trong một chat, không dùng điều phối phiên, helper hoặc subagent. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Không merge hoặc force-push.
 Dữ liệu đọc qua LIFEMATE_DATA_ROOT; models/ theo configs/models.json.
@@ -16,7 +16,8 @@ G1 v3 fail latency được giữ nguyên trong lịch sử; G1 v4 promote C1, k
 T0 xong: v4_assess, CLI native, 243 tests xanh; legacy/v3 giữ nguyên; research/lifemate/v4-regate.json.
 Regate E1 được giữ; E2n, E3n và L1 vẫn discard. Journal G1-v4-decision-01 đã append.
 ASR train T009 hoàn tất 1080 nguồn/3516 audio, được người dùng chấp nhận; không chạy lại.
-G2 baseline audio có đủ152 prediction/trace,534 ASR và provenance khớp; chưa chấm, không rerun.
+G2 baseline audio đã chấm: 7.719298/100,4 timeout,P9524.5846s; không rerun.
+E7 smoke10 PASS về crash:1 timeout/0 lỗi; full152 đã launch; smoke không là evidence chất lượng.
 T1 xong: G3 PASS, research/lifemate/p4-g3.json; ready3389 train+162 loss-heldout, cap8072, không rerun.
 Trainer CPU đã có completion loss,checkpoint/RNG/optimizer; runner thật và smoke50 còn thiếu.
 ## Task kế tiếp và hàng đợi job
@@ -25,7 +26,8 @@ Giữ snapshot bất biến; source live và launcher cũng giữ nguyên trong 
 T1 đã dùng lại bundle outputs/p4-g3-bundle-01; hashes khớp, không tạo lại ASR/export.
 Sau đó T4 L3/L4, T5 smoke, T6 train nếu phù hợp, T7 adapter eval, T8 controller, T10 validation.
 T8 không áp plateau v3; dừng nhánh sau5 discard liên tiếp. Mỗi run một yếu tố và cùng IDs với control.
-CPU làm T1/T3, chuẩn bị patch tiếp theo ngoài source đang chạy, chuẩn bị jobs Kaggle.
+CPU làm T3, chuẩn bị T4 trong outputs/v4-t4-prepared, rồi jobs Kaggle; không sửa live source.
+L4 preregister X=8s từ ceil(P75=7.9061s) của466 model turns C1, gồm prefill+decode.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B2/6; validation0/2, khóa tới T10 có kết quả CUDA. Historical charges giữ nguyên.
 Mỗi model run đúng1 journal row và tối đa1 summary; provenance ở run.json; không tạo giấy tờ launch/plan riêng.
