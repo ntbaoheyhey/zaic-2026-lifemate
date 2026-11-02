@@ -1,4 +1,4 @@
-# HANDOFF — 2026-11-03T05:19:10+07:00, commit 1d0e353
+# HANDOFF — 2026-11-03T05:19:10+07:00, commit a909dc3
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 T8 đang chạy E10 full 152 dev-A gold, chỉ normalize-arguments trên C1+L3; E9 tắt.
 Supervisor PID 70215, worker PID 70217; bắt đầu 2026-11-03T05:19:09+07:00. Đã kiểm PID, command và start time.
@@ -40,6 +40,7 @@ ASR gốc đã tải và chuyển đổi giữ byte: 938.008.576 phần tử, 61
 ASR đã đối chiếu 78 câu tokenizer và 4 audio tổng hợp với Qwen gốc; token IDs/mask khớp, FFT lệch tối đa 1,94e-5.
 Đã sửa prompt ASR theo Qwen gốc và metadata/RoPE; research/lifemate/asr-portability-audit-v4-01.json. CUDA/parity thực chưa đo.
 Header/hash checkpoint thật đã kiểm: LLM 4.659.865.088 + ASR conservative 938.008.576 = 5.597.873.664, dưới 6B.
+T12 báo cáo tiến độ v4 đã cập nhật đủ 85 dòng journal; docs/submission-checklist.md đã có, cổng cuối vẫn chờ CUDA/validation.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau CUDA. Giữ nguyên historical charges và provenance.
 Mỗi model run đúng một dòng journal và tối đa một summary; held-out reserve và journal trước chạy.

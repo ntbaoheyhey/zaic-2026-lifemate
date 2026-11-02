@@ -1,85 +1,155 @@
-# LifeMate — báo cáo tiến độ khi tạm dừng theo yêu cầu
+# LifeMate — báo cáo tiến độ v4
 
-Cập nhật 2026-11-02T12:33:17+07:00. **Đã tạm dừng theo yêu cầu của bạn. Không có model job đang chạy.** E1–E3 đã hoàn tất và chấm đủ152 mẫu mỗi lượt. Bạn đã cho phép tối đa2 thí nghiệm tối ưu độ trễ native, giữ nguyên mọi cổng, rồi yêu cầu dừng trước khi triển khai; hiện0/2 thí nghiệm được bắt đầu. Chỉ tiếp tục khi bạn yêu cầu resume. Chưa hoàn thành chương trình hay có ứng viên nộp bài. [PR #6](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/6) giữ draft vào `codex/lifemate-baseline`.
+Cập nhật 2026-11-03T05:23:53+07:00, HEAD a909dc3. Dự án đang chạy theo [prompt v4](codex-mega-prompt-v4.md), nhánh codex/lifemate-autopilot, [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7) vào main. Không có yêu cầu dừng mới. Báo cáo này thay trạng thái tạm dừng cũ; lịch sử và quyết định cũ trong journal được giữ nguyên.
 
-## Kết quả đã đo
+Cấu hình làm việc tốt nhất hiện tại là **C1+L3**, chưa phải ứng viên nộp đã xác minh. E10 full đang chạy; source được giữ bất biến. Chưa có kết quả CUDA, adapter hoàn tất hoặc validation. Dev-B **2/6**, validation **0/2**; historical charges không thay đổi.
 
-Cùng 152 ID dev-A, Qwen3.5-4B MLX4bit, gold transcript, 30 giây/mẫu, greedy, max_tokens256, max_steps10, context16384. Đây là điểm proxy nội bộ, không phải leaderboard. E2/E3 dựa trên retained baseline, không cộng tiếp vào native vì native chưa qua latency guard.
+## Kết quả đã đo và luật chọn
 
-| Run | Điểm /100 | Delta so control | CI95 paired | Timeout /152 | P95 giây | Quyết định |
-|---|---:|---:|---|---:|---:|---|
-| Control G0 | 16.2171 | — | — | 12 | 30.0255 | Mốc so sánh, retained |
-| E1-native-dev-A-gold-01 | 29.0883 | +12.8712 | [7.1926, 18.8347] | 9 | 30.0214 | not-promoted-latency |
-| E2-ask-continues-dev-A-gold-01 | 16.2171 | +0.0000 | [0.0000, 0.0000] | 15 | 30.0343 | discard |
-| E3-recheck-empty-done-dev-A-gold-01 | 16.2171 | +0.0000 | [0.0000, 0.0000] | 15 | 30.0334 | discard |
+Các điểm dưới đây là proxy nội bộ, không phải leaderboard. Dev-A có 152 ID cố định. Mỗi thí nghiệm chỉ đổi một yếu tố; không dùng lại dev-B để chọn cùng cấu hình.
 
-E1 native tăng 12.8712 điểm, 34 mẫu tăng/8 giảm/110 bằng; nhóm has_write tăng từ16.6517 lên29.2621. Cận dưới CI95 dương nhưng P95>25s, timeout9/152>2%. E1 không được promote theo §6.2/G1. E2 và E3 đều có delta0, CI[0,0], cả152 điểm bằng control và timeout tăng12→15. E3 nhắc kiểm tra lại ở8 mẫu; không cải thiện điểm.
+| Cấu hình/run | Dev-A gold /100 | Dev-A audio /100 | Timeout M3 | P95 M3 giây | Quyết định hiện tại |
+|---|---:|---:|---|---|---|
+| G0 baseline | 16,217105 | 7,719298 | Gold 12; audio 4 | Gold 30,0255; audio 24,5846 | Control |
+| C1 native, flag tắt | 29,088346 | 14,098884 | Gold 9; audio 8 | Gold 30,0214; audio 30,0188 | Promote theo v4; G2 trượt timeout |
+| C1+L3 | 29,515977 | Chưa đo | Gold 6 | Gold 29,9205 | Best làm việc |
+| C1+L4, L3 tắt | 29,351504 | Chưa đo | Gold 9 | Gold 30,0843 | Discard, không cải thiện latency |
+| C1+L3+E9 | 26,725146 | Chưa đo | Gold 13 | Gold 30,0223 | Discard: delta −2,790831; timeout tăng 7 |
+| C1+L3+E10 | Đang chạy | Chưa đo | Chưa chốt | Chưa chốt | Chờ đủ 152 mẫu và chấm |
 
-Quy tắc “control vẫn tốt nhất sau E1–E3” được hiểu theo tiêu chí giữ/bỏ đầy đủ, không chỉ xếp điểm. Baseline vẫn retained; không tự nới latency hoặc chuyển E4–E6. Đây cũng là3 vòng liên tiếp không được giữ. Điều kiện chuyển tiếp khi E1–E6 đã chạy hết chưa thỏa.
+C1 dev-B gold đạt 31,500000 so baseline 24,518939, delta +6,981061. Đó là số của C1 không L3; C1+L3 chưa có dev-B. G1 v3 trượt latency vẫn nằm trong lịch sử. V4 giữ C1 từ bằng chứng đã có, không tiêu thêm ngân sách; E2n, E3n và L1 vẫn bị loại sau regate.
 
-## E0 và xác minh template
+V4 giữ một thay đổi khi delta và CI lower đều dương, hoặc delta ít nhất +2 điểm; empty không giảm quá 2 mẫu và timeout M3 không tăng quá 3. P95 M3 chỉ cảnh báo. Với thay đổi chỉ giảm latency, CI lower phải lớn hơn −1 và timeout giảm ít nhất 3 hoặc P95 giảm ít nhất 2 giây; vẫn giữ guard empty/timeout.
 
-Do-nothing=7.2368/100, state match36/152; control=16.2171, state match53/152. State match đơn lẻ không đủ chứng minh hoàn thành nhiệm vụ. Gold replay A/B đạt100/100 là kiểm runtime/scorer, không phải chất lượng model. Control truncation7/512=1.3672%, chưa đáp ứng điều kiện>3% để chạy E4 trên retained baseline.
+L3 delta +0,427632, CI [0; 1,118421] và timeout 9→6 nên được giữ theo luật latency. L4 không đạt luật này. E9 delta −2,790831, CI [−6,068961; 0,107939], empty mất một full-score và timeout 6→13 nên bị loại. Vòng controller v4 đã chốt 1, discard liên tiếp 1/5; không áp plateau v3.
 
-Template local nhận `tools=`, history `tool_calls`, role `tool`, dạng `tool_call/function=/parameter=`. Test tổng hợp xác minh giữ `x-ref`, `x-match`, `required`, marker decode; không có label sentinel. Native cache parity36/36 model outputs,29 cache hits, prediction giống nhau. Baseline parity sau sửa ranh giới chunk512 đạt26/26; lần đầu25/26 đã ghi kết quả âm. Nguồn: `p1-native-template-evidence.json`, `p1-diagnosis.md`, `e1-native-parity-01.json`.
+Nguồn: [regate v4](v4-regate.json), [E7/G2](e7-c1-audio-summary-v4-01.json), [L3](l3-v4-summary.json), [L4](l4-v4-summary.json), [E9](e9-v4-summary.json). E10 smoke 10 mẫu đã qua kiểm crash/actual calls; smoke không phải bằng chứng chất lượng.
 
-## Cổng và cấu hình hiện giữ
+## Dữ liệu, training và tham số
 
-- G0 qua: split cố định, scorer/replay, parity, resume/provenance, control152.
-- G1 chưa qua: native thiếu latency; E2/E3 không tăng điểm. Không dùng dev-B xác nhận khi chưa đủ điều kiện.
-- G2 chưa chạy: chưa so audio của ứng viên đủ điều kiện.
-- G3 chưa qua: mới gold preparation, loader và slot-audit code; thiếu train ASR, lọc/trajectory ASR, final leakage audit và thống kê cuối.
-- G4 chưa chạy: chưa fine-tune; custom exclusive-end MLX loss còn cần tích hợp.
-- G5 chưa chạy: validation, CUDA/A30, adapter portability và bundle nộp chưa xác minh.
+G3 PASS với bundle đã kiểm hash: 3.389 train và 162 loss-heldout, cap 8.072, completion-only loss. Training và trajectory chỉ từ train gốc. T009 ASR đã được người dùng chấp nhận: 1.080 nguồn, 3.516 audio; không chạy lại. E8 dev-A ghi 19/46 slot gold-present bị mất và 331 gold-absent; E11 không đủ điều kiện vì nhóm số/tiền/ngày không phải nhóm mất lớn nhất.
 
-Retained: controller baseline, `ask_continues=false`, `recheck_empty_done=false`, Qwen3.5-4B MLX4bit; ASR đã chọn Qwen3-ASR-0.6B8bit nhưng các điểm trên là gold-only. Không adapter/model phụ. Declared total5,597,873,664; tensor audit conservative cả quant auxiliary5,471,715,840; LLM riêng dưới5B. Đây là audit artifact local, chưa chứng nhận bản CUDA cuối.
+BF16 và 4-bit LoRA smoke đều lỗi Metal resource limit (499000) trong gradient trước bước optimizer đầu tiên. Không có adapter hoặc checkpoint, không có tốc độ bước/loss để ước lượng epoch. Đây là blocker runtime, không phải bằng chứng fine-tune làm giảm chất lượng. Hai job CUDA chuẩn bị cho acc2/acc3 dùng checkpoint HF gốc; chỉ khác LR 1e-4 và 5e-5, phải giữ cùng GPU/dtype để so một yếu tố. T7/G4 chờ adapter thật; tối đa 3 lần điều chỉnh nếu quality không qua.
 
-MLX allocator peak quan sát trong traces (GiB, không phải tổng RAM/RSS): control=3.5; E1=3.582; E2=3.5; E3=3.5. Chưa đo peak training hay audio+LLM cho ứng viên cuối.
+Best hiện dùng controller native, flag --block-repeated-calls, Qwen3.5-4B MLX 4-bit và chưa adapter. CLI mặc định native nhưng flag L3 không tự bật; cần flag explicit. CUDA dùng checkpoint HF gốc cùng allowlist/revision. ASR gốc Qwen/Qwen3-ASR-0.6B đã pin và port sang native Transformers bằng đổi tên tensor/config, giữ nguyên payload bytes.
 
-## P4 đã chuẩn bị
+Header và hash checkpoint thật: LLM 4.659.865.088 phần tử; ASR conservative 938.008.576; tổng **5.597.873.664**, dưới 6B, LLM dưới 5B. Model meta native ASR có 782.426.112 tham số duy nhất do embedding/head buộc chung. Không có adapter thực để cộng. Đây là audit artifact local, chưa thay thế kiểm model thực sau load trên CUDA.
 
-Original train1081, bỏ1 near-duplicate;1026 train+54 train-heldout theo nhóm transcript. Replay1080 mẫu,2472 calls, một ToolEnv/mẫu; mỗi renderer baseline/native có3370 train+182 loss-heldout assistant examples. Parser round-trip7104/7104. Raw completion loader tránh bọc template lần2, mask prompt/padding; audit tokenizer thật baseline giữ3552, native giữ3391/bỏ161 vượt8192. 8192 là cap audit, chưa phải cấu hình P5 cuối.
+ASR frontend đã đối chiếu với Qwen gốc: 78 câu tổng hợp cho token IDs giống nhau; bốn waveform tổng hợp cho input IDs, attention mask và số frame hợp lệ giống nhau. Sai khác feature lớn nhất khoảng 1,94e-5 giữa FFT Torch và NumPy. RoPE khớp tuyệt đối ở các ca prefill/decode đã kiểm. Đã sửa prompt để tránh semantics khác nhau của convenience helper giữa các bản Transformers. Xem [audit ASR](asr-portability-audit-v4-01.json). Chưa đo transcript parity bằng model hoặc chất lượng CUDA.
 
-MLX0.32.2 default loss có exclusive-end bug trong mask padding được tái hiện bằng synthetic CPU; chưa sửa dependency, cần custom loss trước training. Slot audit đã có8 test, phân biệt gold-absent và ASR-lost, kiểm cả history user; chỉ số/chữ tiếng Việt cơ bản. Lọc bảo thủ có thể loại tham chiếu suy ra, enum, ngày tương đối dù ASR đúng; không quy những trường hợp gold-absent thành lỗi ASR. Chưa chạy ASR audit thật. Toàn repo138 unittest pass, không skip; Ruff lint/format pass.
+## Kaggle và bundle
 
-## Ngân sách và truy cập dữ liệu
+| Tài khoản | Job hiện giao | Artifact local | Trạng thái |
+|---|---|---|---|
+| acc1 | T9 C1+L3 gold latency/parity | outputs/kaggle/t9-latency-c1l3/dataset | 152 dev-A, 10 parity references, 229 hashes; chưa chạy |
+| acc2 | T6-K LoRA LR 1e-4 | outputs/kaggle/t6k-lora-c1l3-main/dataset-02 | 3.389+162 train, 8 hashes; chưa chạy |
+| acc3 | T6-K LoRA LR 5e-5 | outputs/kaggle/t6k-lora-c1l3-lr5e5/dataset-02 | Chỉ đổi LR, GPU/dtype phải khớp acc2; chưa chạy |
+| acc4 | T7 gold/audio adapter | Chưa có adapter | Chưa chuẩn bị job đánh giá |
+| acc5 | T11 C1+L3 live audio | outputs/kaggle/audio-c1l3-v4-01/dataset-03 | 152 dev-A, 534 audio, 764 hashes; chưa chạy |
+| acc6 | Dự phòng | Chưa giao | Không tự dùng vượt quota |
 
-Dev-B1/6 (G0 gold replay), validation0/2. Không thay `outputs/splits.json` (SHA256 `5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4`). Held-out id/audio_text chỉ dùng metadata dedup, ghi riêng; không lấy held-out làm few-shot/training. Dữ liệu/audio/weights/raw traces giữ gitignored. Không model mới, chi tiền, helper/subagent, merge hay force-push.
+Các job đều phải private. Không có Kaggle CLI/credential được cấu hình ở lần kiểm hiện tại; không có file results mới. Chỉ train đã lọc hoặc dev-A được upload; không dev-B/validation, supervision label hoặc final_state. Credential ở ngoài repo. Xem [phân công và README](../../kaggle/ACCOUNTS.md).
 
-## Nhật ký đầy đủ của chương trình v2.1
+Bản acc5 dataset-03 là bản khuyến nghị, đã bỏ transcript gold, pin Transformers 5.13.0, dùng frontend ASR sửa theo Qwen gốc. Chỉ src/lifemate/asr.py khác source gold snapshot, đã ghi trong manifest. Watchdog 30 giây bao trùm ToolEnv, ASR của current/history audio, LLM và actual calls; load/reload model được đo riêng. Bộ nhớ peak bao gồm ASR. Các bản dataset cũ giữ nguyên để tra cứu.
 
-Bảng lấy từ toàn bộ `experiments.jsonl` tại thời điểm dừng. Điểm replay là audit, smoke/parity/synthetic không phải model score.
+T9/T11 chưa hoàn tất cho đến khi có số GPU thật. Ngưỡng CUDA: P95 ≤25 giây, timeout ≤2%, watchdog 30 giây; không suy tốc độ CUDA từ M3. Bundle hiện xuất JSONL runtime id/tool_calls/state_hash, chưa phải Docker/portal package đã đối chiếu hướng dẫn BTC. Chưa có kết quả G4/validation hoặc ứng viên cuối.
 
-| ID | Partition | Score nếu có | Quyết định | Kết quả/lý do |
-|---|---|---:|---|---|
-| p0-cache-parity-01-cached | dev-A | — | investigate | 25/26 exact model outputs; final predictions identical; G0 exact parity not met |
-| p0-cache-parity-01-uncached | dev-A | — | investigate | 25/26 exact model outputs; final predictions identical; G0 exact parity not met |
-| P0-gold-replay-A-01 | dev-A | 100.0000 | pass-audit | All gold targets replay and state hashes match; not model accuracy |
-| P0-gold-replay-B-01 | dev-B | 100.0000 | pass-audit | All gold targets replay and state hashes match; not model accuracy |
-| p0-cache-parity-02-cached | dev-A | — | pass-parity | 26/26 model outputs exact; predictions identical; no timeout/error; genuine cache hits observed |
-| p0-cache-parity-02-uncached | dev-A | — | pass-parity | 26/26 model outputs exact; predictions identical; no timeout/error; genuine cache hits observed |
-| P0-control-dev-A-gold-01 | dev-A | 16.2171 | reference | Complete 152-ID baseline for P2; no improvement claim |
-| E0-noop-dev-A-01 | dev-A | 7.2368 | diagnostic-reference | Control is better by 8.9803 points; noop still matches initial target state on 36/152 |
-| E1-native-smoke-01 | dev-A | — | superseded-implementation | Static policy audit found no-Markdown/no-explanation instruction was lost during removal of manual JSON format; restore it before E1 evaluation. Smoke not used to choose quality winner. |
-| E1-native-smoke-02 | dev-A | — | operational-pass | Complete prediction/trace pairs; no quality selection from smoke. Native cache parity pending. |
-| P4-training-partition-01 | train | — | prepared | Removed one near-duplicate; 1026 train and 54 train-heldout. No held-out evaluation and G3 remains pending. |
-| P4-gold-trajectories-01 | train | — | gold-prepared | 1080 source samples replayed once; 3552 assistant examples per renderer; parser round-trip 7104/7104. ASR and final G3 audit pending. Not a model-quality measurement. |
-| E1-native-parity-01 | dev-A | — | parity-pass | 36/36 exact model outputs and identical predictions. Diagnostic timeout120s; not quality or 30s latency evidence. |
-| E1-native-dev-A-gold-01 | dev-A | 29.0883 | not-promoted-latency | Significant score gain, but P95 exceeds25s and timeout rate exceeds2%; baseline remains the retained control under prompt6.2. |
-| E2-ask-continues-smoke-01 | dev-A | — | operational-pass | Complete10 pairs, zero execution errors/timeouts; feature exercised. No quality selection from smoke. |
-| P4-loss-mask-audit-01 | synthetic-no-contest-data | — | training-integration-required | Installed default_loss uses target_index <= sequence_length; the first padding target is counted when a sequence is padded. The exclusive end must be respected by the eventual training loss. |
-| E2-ask-continues-dev-A-gold-01 | dev-A | 16.2171 | discard | Zero paired score gain for all152 cases; timeouts increased12 to15 and P95 exceeds25s. Keep flag off and retained baseline. |
-| P4-completion-loader-audit-01 | train | — | loader-audited | Validated every retained example with pinned tokenizer. Baseline kept3552; native kept3391/drop161 above8192. No model training and G3 still pending ASR. |
-| E3-recheck-empty-done-smoke-01 | dev-A | — | operational-pass | Complete10 prediction/trace pairs without execution errors. Smoke is not quality evidence; the recheck branch is covered by synthetic unit tests. |
-| P4-slot-audit-implementation-01 | synthetic-tests | — | prepared | Train ASR slot-presence filtering implemented and tested; no model quality claim; G3 remains pending |
-| E3-recheck-empty-done-dev-A-gold-01 | dev-A | 16.2171 | discard | Zero paired gain across all152 cases; timeout increased12 to15, P95=30.0334s. Flag remains OFF. Baseline retained after E1-E3 triggers section6.4 stop and user decision. |
+## Việc tiếp theo và kiểm chứng
 
-## Quyết định đã chốt và việc làm sau khi bạn tiếp tục
+E10 full có supervisor 70215, worker 70217, bắt đầu 2026-11-03T05:19:09+07:00; theo dõi outputs/logs/e10-v4-dev-a-gold-01-worker.log và chấm với C1+L3 khi đủ 152 mẫu. Tiếp E5 few-shot train-only và E6 trong allowlist; dừng nhánh controller sau 5 discard liên tiếp. Không sửa source job đang dùng.
 
-Điều kiện dừng §6.4 đã được thực thi. Bạn đã chọn **cho phép tối đa2 thí nghiệm riêng tối ưu độ trễ native, giữ nguyên mọi gate**. Ngay sau đó, bạn yêu cầu dừng và ghi báo cáo; quyền này được lưu nhưng chưa sử dụng (0/2). Hiện không còn câu hỏi quyết định pending.
+Kiểm gần nhất: 273 unittest với LIFEMATE_DATA_ROOT, 5 Torch CPU checks, Ruff lint/format và notebook compilation xanh. Các test chứng minh chức năng/guard, không chứng minh model quality hoặc tốc độ GPU. HANDOFF giữ dưới 80 dòng; state cập nhật atomic. Mỗi model run có một dòng journal, tối đa một summary; historical charges và output cũ được bảo toàn.
 
-Khi bạn yêu cầu tiếp tục: trước hết phân tích timing/truncation từ traces sẵn có để xác định prefill, decode, số lượt hay retry đang chiếm thời gian. Sau đó chốt tối đa2 thay đổi, mỗi thí nghiệm đổi1 yếu tố và dùng cùng ID/control/provenance. Giữ nguyên tiêu chí tăng điểm, timeout và P95; không tự hạ deadline để tạo số đo đẹp hay nới cổng. Native đã có bằng chứng tăng điểm, nhưng chưa có bằng chứng các tối ưu mới sẽ đạt gate.
+Người dùng có thể chạy job private theo README khi tài khoản chưa được cấu hình cho agent. Nếu có CLI/credential hợp lệ, việc upload/chạy/tải kết quả đã được ủy quyền. Kết quả về outputs/kaggle/<job-id>/results/ để chấm local. Sau CUDA, T10 mới mở tối đa hai ứng viên, mỗi ứng viên một lần validation audio; không đổi cấu hình sau khi xem kết quả. Xem [checklist nộp bài](../../docs/submission-checklist.md). Người dùng tự nộp portal; phiên này không nộp.
 
-P4 còn: ASR trên original train, lọc slot/trajectory ASR, final leakage audit và thống kê cuối; tích hợp custom exclusive-end loss trước training. P5 chỉ bắt đầu khi đủ điều kiện. Toàn bộ việc này đang tạm dừng; lịch checkpoint chỉ lưu trạng thái, không tự khởi động lại.
+## Toàn bộ lịch sử journal
 
-Giả thuyết chưa kiểm chứng: nguồn latency native; tỷ lệ slot bị ASR làm mất; lợi ích của LoRA. Không lấy static review, unit test hoặc gold replay làm bằng chứng tăng điểm.
+Bảng sau phản ánh nguyên decision của 85 dòng journal, gồm audit, reservation, smoke, lỗi và kết quả âm; quyết định cũ không bị sửa theo v4. Dấu — nghĩa là dòng journal không lưu một score scalar trực tiếp. Bảng kết quả và summary ở trên là kết luận hiện hành; gold replay 100 điểm chỉ kiểm scorer/runtime.
+
+| ID | Partition | Decision gốc | Score ghi trực tiếp |
+|---|---|---|---:|
+| p0-cache-parity-01-cached | dev-A | investigate | — |
+| p0-cache-parity-01-uncached | dev-A | investigate | — |
+| P0-gold-replay-A-01 | dev-A | pass-audit | 100.000000 |
+| P0-gold-replay-B-01 | dev-B | pass-audit | 100.000000 |
+| p0-cache-parity-02-cached | dev-A | pass-parity | — |
+| p0-cache-parity-02-uncached | dev-A | pass-parity | — |
+| P0-control-dev-A-gold-01 | dev-A | reference | 16.217105 |
+| E0-noop-dev-A-01 | dev-A | diagnostic-reference | 7.236842 |
+| E1-native-smoke-01 | dev-A | superseded-implementation | — |
+| E1-native-smoke-02 | dev-A | operational-pass | — |
+| P4-training-partition-01 | train | prepared | — |
+| P4-gold-trajectories-01 | train | gold-prepared | — |
+| E1-native-parity-01 | dev-A | parity-pass | — |
+| E1-native-dev-A-gold-01 | dev-A | not-promoted-latency | 29.088346 |
+| E2-ask-continues-smoke-01 | dev-A | operational-pass | — |
+| P4-loss-mask-audit-01 | synthetic-no-contest-data | training-integration-required | — |
+| E2-ask-continues-dev-A-gold-01 | dev-A | discard | 16.217105 |
+| P4-completion-loader-audit-01 | train | loader-audited | — |
+| E3-recheck-empty-done-smoke-01 | dev-A | operational-pass | — |
+| P4-slot-audit-implementation-01 | synthetic-tests | prepared | — |
+| E3-recheck-empty-done-dev-A-gold-01 | dev-A | discard | 16.217105 |
+| A0-E1-v3-regate-01 | dev-A | promoted-under-v3-latency-rule | 29.088346 |
+| L-analysis-01 | dev-A | analysis-complete | — |
+| L1-token-audit-02 | dev-A | analysis-complete | — |
+| L1-compact-spec-smoke-01 | dev-A | smoke-complete | — |
+| P4-exclusive-end-loss-01 | train-synthetic-cpu | implementation-verified | — |
+| G1-pair-reservation-implementation-01 | synthetic-state | implementation-verified | — |
+| P4-training-asr-preflight-01 | train-metadata | ready-for-queued-model-run | — |
+| P4-gold-export-audit-01 | train | gold-export-audit-pass | — |
+| CUDA-latency-preparation-01 | dev-A-preparation-only | prepared-not-executed | — |
+| P4-ASR-augmentation-implementation-01 | train-implementation-only | implemented-tested-not-run | — |
+| L1-compact-spec-dev-A-gold-01 | dev-A | discard | 26.296992 |
+| E2n-smoke-01 | dev-A | crash-smoke-pass | — |
+| P4-ASR-export-audit-implementation-01 | none-synthetic | implementation-tested-not-executed-on-ASR | — |
+| E2n-dev-A-gold-01-user-pause-01 | dev-A | interrupted-user-pause | — |
+| P5-LoRA-static-plan-01 | none-header-only | static-plan-complete-training-not-started | — |
+| E2n-dev-A-gold-01-resume-01 | dev-A | resume-same-provenance | — |
+| P5-checkpoint-storage-01 | synthetic-CPU | implementation-tested | — |
+| RESUME-0-T001 | synthetic-CPU | resume-authorized-and-trainer-library-tested | — |
+| E2n-dev-A-gold-01-resume-02-T002 | dev-A | resume-same-provenance | — |
+| T004-E9-preparation-01 | original-train-aggregate-and-synthetic-cpu | prepared-WAITING-source-in-use | — |
+| T006-E10-implementation-01 | none-cpu-synthetic | implemented-default-off-cpu-verified | — |
+| E2n-dev-A-gold-01 | dev-A | discard | 29.088346 |
+| T004-E9-integration-01 | cpu-only-implementation | implemented-default-off | — |
+| E3n-smoke-01 | dev-A | crash-smoke-pass | — |
+| T006-E10-parent-schema-preparation-02 | CPU-synthetic-only | prepared-awaiting-source-release | — |
+| T012-P5-trainer-CPU-01 | synthetic-CPU | trainer-complete-CPU-only | — |
+| E3n-dev-A-gold-01 | dev-A | discard | — |
+| G1-baseline-C1-dev-B-gold-01-reservation | dev-B | reserved-before-either-run | — |
+| G1-control-dev-B-gold-01-reservation | dev-B | reserved-not-started | — |
+| G1-C1-dev-B-gold-01-reservation | dev-B | reserved-not-started | — |
+| G1-control-dev-B-gold-01-launch-01 | dev-B | detached-started-not-evaluated | — |
+| T005-E9-skip-01 | dev-A | skip-after-v3-plateau | — |
+| G1-control-dev-B-gold-01 | dev-B | reference-complete-g1-pending | 24.518939 |
+| G1-control-P95-definition-01 | dev-B | aggregate-timing-definition-corrected | — |
+| G1-C1-dev-B-gold-01-launch-01 | dev-B | detached-started-not-evaluated | — |
+| T006-E10-parent-schema-integration-03 | none (synthetic CPU tests) | integrate-default-off-parent-schema-correction | — |
+| P4-train-ASR-01-launch-01 | train | detached-started-completion-pending | — |
+| G1-C1-dev-B-gold-01 | dev-B | g1-failed-relative-latency | 31.500000 |
+| G1-baseline-C1-dev-B-gold-01-decision-01 | dev-B | G1-FAIL-retain-C1-risk-no-default-switch | — |
+| P4-train-ASR-01 | train | complete-verified | — |
+| T007-E10-skip-01 | dev-A | skip-after-v3-plateau | — |
+| T011-G2-audio-preparation-01 | dev-A-metadata | prepared-not-evaluated | — |
+| G2-control-dev-A-audio-01-reservation-01 | dev-A | reserved-before-launch | — |
+| G2-control-dev-A-audio-01-launch-01 | dev-A | detached-started-completion-pending | — |
+| T014-CUDA-bundle-c1-03 | dev-A-preparation-only | superseded | — |
+| T014-CUDA-bundle-c1-04 | dev-A-preparation-only | verification-rejected | — |
+| T014-CUDA-bundle-c1-05 | dev-A-preparation-only | verification-rejected | — |
+| T014-CUDA-bundle-c1-06 | dev-A-preparation-only | ready-not-executed | — |
+| G1-recheck-v2-01 | none-existing-artifacts-only | G1-fail-relative-latency-reconfirmed | — |
+| ORCH-v2-preparation-01 | none-existing-artifacts-only | ready-for-manual-start-not-launched | — |
+| G1-v4-decision-01 | existing-metrics-only | promote-C1-under-v4-score-rule | — |
+| G3-v4-final-01 | original-train-only | G3-pass | — |
+| G2-control-dev-A-audio-01 | dev-A | audio-control-reference | 7.719298 |
+| E7-C1-dev-A-audio-smoke-v4-02 | dev-A-smoke10 | crash-smoke-pass-with-one-timeout | — |
+| E7-C1-dev-A-audio-01 | dev-A | G2-fail-timeout-guard | 14.098884 |
+| L3-v4-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |
+| L3-v4-dev-A-gold-01 | dev-A | keep-latency-improvement | 29.515977 |
+| L4-v4-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |
+| L4-v4-dev-A-gold-01 | dev-A | discard-no-latency-gain | 29.351504 |
+| LoRA-bf16-smoke-v4-01 | train | failed-Metal-resource-limit | — |
+| LoRA-4bit-smoke-v4-01 | train | failed-Metal-resource-limit-move-training-to-Kaggle | — |
+| E9-v4-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |
+| E9-v4-dev-A-gold-01 | dev-A | discard-score-regression-and-timeouts | 26.725146 |
+| E10-v4-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |
