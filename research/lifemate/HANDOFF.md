@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T20:27:46+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T20:35:54+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -72,11 +72,11 @@ Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final train
 Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
 ASR preflight1080 nguồn/3516 audio;P4-train-ASR-01 planned,chưa launch,chưa checkpoint/transcripts/report run.
 Command trong state.queue:transcribe_training.py --root dataset --manifest outputs/p4-training-partition-01/manifest.json --asr-model models/qwen3-asr-0.6b-8bit --output-dir outputs/p4-train-asr-01 --resume.
-T009 WAITING 2026-11-02T19:46:44+07:00:G1 control44118/44121 start19:37:59 PID+command+start match;43/80 rows,không chấm.
-ASR vẫn planned,0/3516 audio,không checkpoint/transcripts;1080 sources;report+journal+result push còn PENDING.
-Evidence .codex-orchestrator/verification/T009-wait-02/acceptance.json;recheck1800s;wait-01 giữ lịch sử.
-E3n29817/29818 absent;không relaunch;trước ASR kiểm slot và full source/model/audio provenance mới.
-T009 chỉ docs/state:không model/held-out use;không thêm journal run giả;source/splits/journal/queue.json giữ nguyên.
+T009 WAITING 2026-11-02T20:35:54+07:00:G1 candidate52551/52552 start20:24:52 PID+command+start match;43/80 rows,không chấm.
+Control44118/44121 absent;T008 owns G1 completion;ASR planned,0/3516 audio,1080 sources;report+journal+result push PENDING.
+Evidence .codex-orchestrator/verification/T009-wait-03/acceptance.json;recheck900s;wait-01/02 giữ lịch sử.
+Trước ASR kiểm slot và full source/model/audio provenance mới;historical preflight không đủ;--resume command giữ nguyên.
+T009 chỉ docs/state:không model/held-out use;không journal run giả;source/splits/journal/queue.json giữ nguyên;không rerun tests.
 ASR slot audit/augmentation/export audit code+tests xong;chưa audit thực vì chưa ASR;lọc non-fuzzy gold-present scalars.
 Reports p4-asr-augmentation-implementation-01.json,p4-asr-export-audit-implementation-01.json.
 G3 chưa qua:thiếu train ASR,slot audit thật,final export/leakage/token audit và render theo best sau G1.
