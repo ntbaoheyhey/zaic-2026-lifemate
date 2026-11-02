@@ -1,11 +1,11 @@
-# HANDOFF — 2026-11-03T05:17:08+07:00, commit 6bad0dd
+# HANDOFF — 2026-11-03T05:19:10+07:00, commit 1d0e353
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T8 đang chạy E10 smoke 10 mẫu, chỉ normalize-arguments trên C1+L3; E9 đã discard.
-Supervisor PID 69026, worker PID 69027; bắt đầu 2026-11-03T05:16:08+07:00. Đã kiểm PID, command và start time.
+T8 đang chạy E10 full 152 dev-A gold, chỉ normalize-arguments trên C1+L3; E9 tắt.
+Supervisor PID 70215, worker PID 70217; bắt đầu 2026-11-03T05:19:09+07:00. Đã kiểm PID, command và start time.
 E9 score 26,725146 so với C1+L3 29,515977; delta −2,790831, CI [−6,068961; 0,107939].
-Log outputs/logs/e10-v4-smoke-01-worker.log; output outputs/e10-v4-smoke-01.jsonl và .run.json.
+Log outputs/logs/e10-v4-dev-a-gold-01-worker.log; output outputs/e10-v4-dev-a-gold-01.jsonl và .run.json.
 E9 timeout 13 so với 6, vượt guard +3; empty mất một mẫu full-score. V4 controller round 1, discard liên tiếp 1.
-E10 chỉ bật --normalize-arguments trên C1+L3, E9 tắt; smoke 10 rồi full 152.
+E10 smoke đủ 10 mẫu, không lỗi thực thi, actual call giữ nguyên; full dự kiến 35–45 phút. Source đang chạy giữ bất biến.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
