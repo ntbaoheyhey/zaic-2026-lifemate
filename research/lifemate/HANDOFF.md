@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T18:05:45+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T18:25:51+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -15,12 +15,17 @@ So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
-Không còn job model: E2n supervisor9057/worker9058 đã exit; start17:16:42, ended17:33:10 VN,returncode0.
-E2n đủ152/152,run.json complete;state.running_jobs=[];PID/start/source đã kiểm trước khi tích hợp E10.
-outputs/logs/e2n-dev-a-gold-01-worker.log;outputs/e2n-dev-a-gold-01.jsonl + .traces.jsonl + .run.json giữ nguyên.
-T002 đã evaluate/bootstrap1000 seed2026/v3 gate:discard;original87 bytes+provenance giữ nguyên,152 trace pairs khớp.
-Không relaunch E2n;best C1 giữ nguyên,discards2;P2 mới2/10,latency1/4,dev-B1/6,validation0/2.
+T003 E3n full152 RUNNING detached;supervisor29817/worker29818;start2026-11-02T18:25:39+07:00;PID+command+start verified.
+Command: .venv-full/bin/python -m lifemate.cli infer --root /Users/bao/Downloads/train+public_test --manifest outputs/dev-ab.json --partition dev-A --backend mlx --controller native --model models/qwen3.5-4b-4bit --timeout 30 --max-tokens 256 --resume --output outputs/e3n-dev-a-gold-01.jsonl --recheck-empty-done
+Worker log outputs/logs/e3n-dev-a-gold-01-worker.log;supervisor outputs/logs/e3n-dev-a-gold-01-supervisor.log;inspect tail -n5 only.
+Artifacts outputs/e3n-dev-a-gold-01.jsonl + .traces.jsonl + .run.json;report e3n-launch-01.json.
+Source frozen (13 files):plan e3n-experiment-plan.json;copy outputs/e3n-source-01/lifemate;do not edit while active.
+T003 WAITING;recheck2700s;after152 evaluate/bootstrap1000 seed2026/v3 gate;no full score/decision yet.
+E2n complete/discarded,never rerun;C1 remains best;dev-B1/6,validation0/2,discards2;P2 new3/10 reserved.
 ## Bước vừa xong
+T003 E3n smoke10 crash PASS;no quality claim;219 unittest/no skips,Ruff lint+format PASS.
+Plan e3n-experiment-plan.json;smoke e3n-smoke-01.json;source snapshot outputs/e3n-source-01/lifemate.
+Only --recheck-empty-done vs C1;E9/E10/ask-continues/compact flags OFF;no source edits.
 T004 E9 --ask-policy-fix native-only default OFF đã tích hợp CLI→pipeline→native sau E2n exit; giữ E10 độc lập OFF.
 SYSTEM:ask cuối sau phần khả thi;chỉ required chưa suy ra từ input/context/history/read;không bịa giá trị/optional asks.
 Train audit giữ nguyên:151/151 ask cuối,91/151 params required;required-only theo v3§7.1,không suy chất lượng.
@@ -82,7 +87,7 @@ Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cur
 ## Bước tiếp theo
 T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
 Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
-Queue orchestrator: T001/T002/T004/T006 implementation DONE;T003 E3n tiếp theo;T008 G1;queue.json chỉ đọc.
+Queue orchestrator: T001/T002/T004/T006 DONE;T003 E3n WAITING detached;T008 G1 next after decision;queue.json read-only.
 T005/T007 chạy E9/E10 khi ngân sách/plateau cho phép;implementation cả hai đã xong; queue.json chỉ đọc.
 Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
 scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
@@ -117,9 +122,9 @@ Ngày VN02/11 chưa trễ hạn;RESUME theo GOAL§0;không tạo automation/hear
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
 Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
 ## Hàng đợi job
-State: E2n complete/discarded;E3n/P4 ASR planned,chỉ khởi khi slot trống+đủ điều kiện.
-L1/E2n đã chấm/discard,không chạy lại;consecutive discards2;P2 mới2/10;thêm1 discard thì freeze best.
-T003:E3n recheck-empty-done trên C1;smoke10+freeze provenance trước full152,không launch trong T002.
+State:E3n running occupies model slot;P4 ASR planned;CPU-only work allowed with immutable source.
+L1/E2n đã chấm/discard,không chạy lại;consecutive discards2;P2 mới3/10 (E3n reserved);thêm1 discard thì freeze best.
+T003:E3n smoke10 PASS;full152 running;after full evaluate/bootstrap1000/v3 gate;third discard freezes P2.
 P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
 ## Compaction
 CLI0.166.0; observed context258400; setting180880 scope total; runtime chưa xác minh.
@@ -132,7 +137,7 @@ Người dùng sẽ cần chạy notebook GPU bằng tài khoản Kaggle; không
 ## Đã bỏ qua vì vượt giới hạn
 Không có. Không chi tiền/thêm model-data/merge/force-push/vượt ngân sách.
 ## Ngân sách held-out
-Dev-B1/6 (G0 replay),validation0/2;P2 cũ3,v3 mới2/10 (L1/E2n complete);latency1/4;consecutive discards2.
+Dev-B1/6 (G0 replay),validation0/2;P2 cũ3,v3 mới3/10 (L1/E2n complete,E3n reserved);latency1/4;consecutive discards2.
 V3§7.3 cho G1 baseline+candidate cặp=1 use; các pair khác tính từng run, journal đủ.
 P4 held-out chỉ metadata id/audio_text để dedup, không labels/results/evaluation.
 splits SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.
