@@ -1,7 +1,7 @@
-# HANDOFF — cập nhật 2026-11-02T10:06:14+07:00, E2 full dev-A running; inference source a675ac4
+# HANDOFF — cập nhật 2026-11-02T11:02:13+07:00, E2 discarded; E3 implementation pending
 ## Giai đoạn và cổng hiện tại
 User đã resume; tiếp tục P2 trực tiếp trong chat chính, không helper/subagent.
-G0 đã qua; P1 xong; P2 iteration2 E2 smoke xong, full dev-A đang chạy; E1 đã hoàn tất/chấm điểm, không chạy lại.
+G0 đã qua; P1 xong; P2 iteration3 E3 implementation pending; E2 discarded; E1 đã hoàn tất/chấm điểm, không chạy lại.
 Nhánh codex/lifemate-autopilot; draft PR #6 vào codex/lifemate-baseline; chưa merge.
 Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
 ## Cấu hình tốt nhất hiện tại theo tiêu chí giữ/bỏ
@@ -10,11 +10,13 @@ Control dev-A gold16.2171052632/100;12 timeout;P95=30.0255s; audio dev-A chưa �
 Native có điểm cao hơn nhưng KHÔNG được promote vì không qua latency guard §6.2.
 Baseline CLI vẫn mặc định; chưa fine-tune, chưa G1/G2/G3.
 ## Job đang chạy
-E2-ask-continues-dev-A-gold-01: supervisor PID10559, worker PID10561; active=True.
-Snapshot 2026-11-02T10:14:46+07:00: 77/152, ETA khoảng1054s.
-Log outputs/logs/e2-ask-continues-dev-a-gold-01-worker.log; output outputs/e2-ask-continues-dev-a-gold-01.jsonl; command/identity trong state.
+Không còn job được ghi nhận; kiểm last_job/output trước khi chạy tiếp.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
+E2 full152 chấm xong:16.2171/100, delta0 CI[0,0], cả152 điểm bằng control.
+Timeout15 so với control12, P95=30.0343,0 execution error; discard, giữ ask-continues OFF.
+Report research/lifemate/e2-ask-continues-dev-a-summary.json, journal đã append.
+E2 full152 complete/exit0, timeout15, execution_error0; chưa chấm score.
 P4 raw completion dataset adapter đã code/test, không bọc chat template lần hai.
 Chỉ mask completion, chặn sai original-train subset, drop whole samples quá dài; chưa train.
 121 tests/Ruff toàn repo qua; real-data loader audit chờ E2 xong để tránh ảnh hưởng timing.
@@ -44,19 +46,11 @@ E2 tests: no early stop, duplicate ask guard, invalid retry/history, turn/deadli
 ## Bước tiếp theo
 User yêu cầu GIỮ LƯỢT HIỆN TẠI MỞ và theo dõi trực tiếp đến khi job xong; không chỉ kết thúc chờ heartbeat.
 Không helper/subagent. Poll <=60s, chấm ngay khi complete152, không chạy trùng model.
-Đọc AGENTS/HANDOFF/state, kiểm PID; không chạy lại E1 đã đủ152 và có metrics.
-E2 --ask-continues áp dụng retained baseline theo §6.1, không mặc định chọn native theo score riêng.
-Hypothesis: không dừng ngay sau ask có thể hoàn tất phần còn khả thi; chặn ask lặp cùng tool_name.
-E2 flag đã implement cho baseline/native; mặc định False giữ nguyên control.
-114 unittest qua (không skip), Ruff lint/format toàn repo qua; CLI --help xác nhận flag.
-E2-ask-continues-smoke-01 đã complete, không chạy lại.
-Đã launch E2-ask-continues-dev-A-gold-01 full152; chờ đủ152, không chạy trùng; outputs/e2-ask-continues-dev-a-gold-01.jsonl; compare G0 control.
---controller baseline --ask-continues --manifest outputs/dev-ab.json --partition dev-A --timeout 30.
-Sau full run: evaluate -> outputs/e2-ask-continues-dev-a-gold-01.metrics.json.
-Paired diagnose với p0-control-dev-a-gold-01.metrics.json -> outputs/e2-ask-continues-vs-control-01.json.
-check_gates iteration và G1-pre --noop-score 7.2368421052631575; không promote khi chưa đạt.
-E3 --recheck-empty-done chưa code; làm sau E2 theo winner được giữ.
-Nếu baseline vẫn tốt nhất sau E1-E3, dừng P2 hỏi theo §6.4, tiếp tục P4 độc lập.
+E1/E2 đã complete và có metrics; không chạy lại.
+E3 --recheck-empty-done chưa code: chỉ nhắc một lần khi step0 kết thúc với0 actual calls.
+Áp dụng baseline, ask-continues OFF; giữ timeout30/steps10/tokens256 và cùng152 IDs.
+Implement/test + smoke10, rồi full152; paired compare control và gate iteration/G1-pre.
+Nếu baseline vẫn retained sau E3: DỪNG P2 theo §6.4, hỏi user; tiếp tục P4 độc lập được phép.
 P4 còn train ASR/slot filtering/final leak audit và completion-only loader.
 MLX stock PromptCompletionDataset bọc template lại; đã có scripts/completion_dataset.py, cần real-data audit sau E2.
 Automation hiện hữu đã bật lại ACTIVE mỗi30phút; không tạo lịch trùng.
