@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T14:54:42+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T15:00:39+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: user gửi resume trong phiên này; bỏ PAUSED, tiếp E2n với provenance y nguyên.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -15,7 +15,7 @@ G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đ
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
 E2n-dev-A-gold-01 resumed: supervisor PID95959,worker PID95960;identity/start time đã xác minh.
-Resume 2026-11-02T14:54:07+07:00 từ50/152 cặp output/trace nguyên vẹn;không chạy lại50 mẫu đã xong.
+E2n hiện 74/152;PID95959/95960+command+start time vừa đối chiếu;source hashes y nguyên.
 Log outputs/logs/e2n-dev-a-gold-01-worker.log;output outputs/e2n-dev-a-gold-01.jsonl.
 Source/model/data hashes khớp plan;PID/command/artifacts trong state;giữ src/lifemate bất biến.
 ## Bước vừa xong
@@ -56,6 +56,8 @@ Report cuda-latency-preparation-01.json; docs/kaggle-latency.md; G5 chưa có ev
 P4 ASR export audit hoàn tất code/test:178 unittest PASS/no skip,Ruff PASS.
 Report p4-asr-export-audit-implementation-01.json; audit thực chưa chạy vì ASR còn queued.
 Kiểm đầy đủ hash provenance, causal examples, slot filters và aggregate counts/groups/tokens;G3 chưa qua.
+P5 checkpoint storage CPU đã xong:186 unittest/no skip,Ruff sạch;chưa tích hợp full trainer.
+Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cursor/BF16 được giữ.
 ## Bước tiếp theo
 ASR audit c799e83 đã push;LoRA static plan code/report đã hoàn tất,không phải G3/G4.
 P5 static plan đã kiểm181 unittest/Ruff;report p5-lora-static-plan-01.json;chưa training.
