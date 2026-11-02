@@ -1,0 +1,32 @@
+{
+  "kind": "Synthetic CPU correctness audit; no training or model-quality claim",
+  "at": "2026-11-02T13:34:49+07:00",
+  "mlx_lm": "0.32.2",
+  "device": "cpu",
+  "sequence_length": 4,
+  "prompt_offset": 2,
+  "padded_length": 8,
+  "exclusive_end_tokens": 2,
+  "legacy_inclusive_end_tokens": 3,
+  "loss": 1.3862943649291992,
+  "loss_with_poisoned_first_padding": 1.3862943649291992,
+  "legacy_loss_with_poisoned_first_padding": 11.290400505065918,
+  "tests": {
+    "full_suite": 158,
+    "skipped": 0,
+    "ruff": "pass",
+    "format": "pass"
+  },
+  "source_sha256": {
+    "scripts/completion_loss.py": "aeb84f5f45088ce519940d59f434518b946187ff73dae78688fb8f7916590c8c",
+    "scripts/completion_dataset.py": "41513dd2227f183b7513642f9143ee8f29c26316f8930023af24ffaaf1b0201b",
+    "tests/test_completion_loss.py": "19c7ab388045924558b1a973c7a3bc4ec8fa39f6293a91010a0af7b53a7d50fe"
+  },
+  "g3_passed": false,
+  "remaining": [
+    "train ASR",
+    "ASR-filtered trajectories",
+    "final leakage audit",
+    "final controller serialization"
+  ]
+}
