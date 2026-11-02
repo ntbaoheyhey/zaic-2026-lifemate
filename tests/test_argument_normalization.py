@@ -38,6 +38,16 @@ SAMPLE = {
     "context": {"installed_apps": {"demo": {"tools": ["demo.configure"]}}},
     "history": [],
 }
+PARENT_CONSTRAINTS = (
+    {"allOf": [{"type": "object"}]},
+    {"anyOf": [{"type": "object"}]},
+    {"oneOf": [{"type": "object"}]},
+    {"not": {"type": "array"}},
+    {"if": {"type": "object"}, "then": {}},
+    {"$ref": "#/$defs/config", "$defs": {"config": {"type": "object"}}},
+    {"$dynamicRef": "#/$defs/config", "$defs": {"config": {"type": "object"}}},
+    {"patternProperties": {"^(quantity|ratio)$": {"type": "number"}}},
+)
 
 
 class StrictEnv:
@@ -183,6 +193,93 @@ class NormalizationTests(unittest.TestCase):
 
 
 class NativeNormalizationTests(unittest.TestCase):
+    def test_skipped_parent_schemas_preserve_native_scalar_decoding(self):
+        for constraint in PARENT_CONSTRAINTS:
+            catalog = copy.deepcopy(CATALOG)
+            catalog["demo.configure"]["parameters"].update(constraint)
+            for boolean in ("false", "TrUe"):
+                with self.subTest(parent=constraint, boolean=boolean):
+                    raw = xml(
+                        "demo.configure",
+                        quantity="3",
+                        ratio="0.25",
+                        enabled=boolean,
+                        mode="ACTIVE",
+                    )
+                    expected = parse_native_plan(raw, catalog)
+                    actual = parse_native_plan(raw, catalog, normalize_arguments=True)
+                    self.assertEqual(actual, expected)
+                    args = actual[0][0]["arguments"]
+                    self.assertIs(type(args["quantity"]), int)
+                    self.assertIs(type(args["ratio"]), float)
+                    self.assertIs(type(args["enabled"]), bool)
+
+    def test_skipped_parent_schemas_preserve_validation_execution_and_history(self):
+        for constraint in PARENT_CONSTRAINTS:
+            catalog = copy.deepcopy(CATALOG)
+            catalog["demo.configure"]["parameters"].update(constraint)
+            before = copy.deepcopy(catalog)
+            observed = []
+            for enabled in (False, True):
+                with self.subTest(parent=constraint, enabled=enabled):
+                    raw = xml(
+                        "demo.configure",
+                        quantity="3",
+                        ratio="0.25",
+                        enabled="false",
+                        mode="ACTIVE",
+                    )
+                    backend, env = NativeBackend([raw, "Finished"]), StrictEnv()
+                    prediction, trace = run_agent(
+                        SAMPLE, catalog, env, backend, normalize_arguments=enabled
+                    )
+                    observed.append((prediction, backend.messages, backend.tools))
+                    expected = {
+                        "quantity": 3,
+                        "ratio": 0.25,
+                        "enabled": False,
+                        "mode": "ACTIVE",
+                    }
+                    self.assertEqual(env.validations, [expected])
+                    self.assertEqual(
+                        prediction["tool_calls"],
+                        [{"name": "demo.configure", "arguments": expected}],
+                    )
+                    self.assertEqual(env.get_tool_calls(), prediction["tool_calls"])
+                    self.assertEqual(
+                        trace["trace"][0]["executed"], prediction["tool_calls"][0]
+                    )
+            with self.subTest(parent=constraint):
+                self.assertEqual(observed[0], observed[1])
+            self.assertEqual(catalog, before)
+
+    def test_skipped_parent_schemas_do_not_coerce_quoted_scalars_or_enums(self):
+        for constraint in PARENT_CONSTRAINTS:
+            catalog = copy.deepcopy(CATALOG)
+            catalog["demo.configure"]["parameters"].update(constraint)
+            raw = xml(
+                "demo.configure", quantity='"3"', enabled='"false"', mode="quietmode"
+            )
+            with self.subTest(parent=constraint):
+                self.assertEqual(
+                    parse_native_plan(raw, catalog, normalize_arguments=True),
+                    parse_native_plan(raw, catalog),
+                )
+                env = StrictEnv()
+                prediction, trace = run_agent(
+                    SAMPLE,
+                    catalog,
+                    env,
+                    NativeBackend([raw, "Finished"]),
+                    normalize_arguments=True,
+                )
+                self.assertEqual(
+                    env.validations,
+                    [{"quantity": "3", "enabled": "false", "mode": "quietmode"}],
+                )
+                self.assertEqual(prediction["tool_calls"], [])
+                self.assertIn("validation_error", trace["trace"][0])
+
     def test_existing_typed_calls_and_prompts_are_unchanged_when_enabled(self):
         raw = xml(
             "demo.configure", quantity="3", ratio="0.25", enabled="false", mode="ACTIVE"

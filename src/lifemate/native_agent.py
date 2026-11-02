@@ -8,7 +8,7 @@ import re
 import time
 
 from .argument_normalization import normalize_arguments as normalize_tool_arguments
-from .argument_normalization import scalar_coercion_schema
+from .argument_normalization import object_coercion_schema, scalar_coercion_schema
 from .baseline_agent import SYSTEM as CONTROL_SYSTEM
 from .baseline_agent import (
     SYSTEM_ASK_CONTINUES,
@@ -209,7 +209,12 @@ def parse_native_plan(text, catalog, *, normalize_arguments=False):
         name = function[1]
         position = function.end()
         arguments = {}
-        properties = catalog.get(name, {}).get("parameters", {}).get("properties", {})
+        parameters = catalog.get(name, {}).get("parameters", {})
+        properties = parameters.get("properties", {})
+        # Defer scalar decoding only when normalization will visit the property.
+        normalize_parameters = normalize_arguments and object_coercion_schema(
+            parameters
+        )
         while True:
             position = whitespace(position)
             if text.startswith("</function>", position):
@@ -227,7 +232,7 @@ def parse_native_plan(text, catalog, *, normalize_arguments=False):
             arguments[key] = _parameter(
                 text[start:end],
                 properties.get(key, {}),
-                normalize_arguments=normalize_arguments,
+                normalize_arguments=normalize_parameters,
             )
             position = end + len("</parameter>")
         position = expect("</function>", position)

@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T20:35:54+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T20:51:42+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -11,11 +11,11 @@ C1=native E1,Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OF
 Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio/CUDA chưa đo.
 So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 timeout12,P9530.0255;v3 relative guard qua;CLI baseline giữ đến G1.
-Native rare22.8 so27.0 trên25 mẫu;G1 pair2/6,baseline scored80/80,candidate running;eligibility không phải G1 pass.
+Native rare22.8 so27.0 trên25 mẫu;G1 pair2/6,baseline scored80/80,candidate completed/unscored;eligibility không phải G1 pass.
 ## Job model và xác nhận G1
-T008 C1 RUNNING:supervisor52551/worker52552,start2026-11-02T20:24:52+07:00;exact PID+command+start verified.
+T008 C1 EXIT0 at20:44:55 VN;supervisor52551/worker52552(start20:24:52)absent;T006 checked identity/process table.
 Worker outputs/logs/g1-c1-dev-b-gold-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only.
-Candidate outputs/g1-c1-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;counts10/80 predictions,10/80 traces;not evaluated.
+Candidate outputs/g1-c1-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;counts80/80 predictions,80/80 traces;not evaluated by T006.
 Control44118/44121 absent,exit0,end19:52:55 VN;80/80 complete;28 integrity checks PASS;actual190 calls preserved.
 Control score24.518939/100,timeouts2,nearest-rank P9527.8943s;summary g1-control-dev-b-gold-summary-02.json.
 Original summary01 preserved;P95 interpolation27.89681 corrected to gate-standard nearest rank;no rerun/use.
@@ -23,11 +23,11 @@ Control aggregate journaled once;summary02 correction separate;candidate launch 
 Pair G1-baseline-C1-dev-B-gold-01 baseline+C1,same80 dev-B gold=1 use;historical1+pair1=dev-B2/6,validation0/2.
 Plan g1-confirmation-plan-01.json;reservation g1-reservation-01.json;candidate launch g1-c1-launch-01.json.
 Candidate source commite03ce05,clean at launch;13 source hashes match baseline;11 model hashes/data/IDs pinned;--resume.
-KHÓA src/lifemate through candidate completion;outputs/g1-source-01/lifemate snapshot;T006 stage externally.
+Source lock released after both members exited;T006 verified13 live hashes against outputs/g1-source-01/lifemate before fix.
 G1-preflight5 dev-A checks PASS;G1 PENDING,CLI baseline retained;candidate comparison/default switch remains.
 225 full unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-candidate-01/;recheck1800s.
 Control completion commite03ce05 pushed;candidate launch commit/push receipt state.t008_verification/T008 handoff.
-Next T008 verify candidate identity/completion,score once,bootstrap1000 seed2026,v3+legacy G1,conditional tested defaults;never rerun either config.
+Next T008 verify/score existing candidate against pinned source snapshot (live source has T006 fix),bootstrap1000 seed2026,v3+legacy G1;never rerun.
 ## Bước vừa xong
 T005 DONE:skip E9 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard,plateau đã freeze C1.
 Report e9-dev-a-skip-01.json;journal T005-E9-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
@@ -50,11 +50,11 @@ Summary l1-compact-spec-dev-a-summary.json;không chạy lại L1/E2n/E3n.
 T004 E9 default-OFF --ask-policy-fix native-only đã tích hợp CLI→pipeline→native;commit3082316 pushed.
 Train audit151/151 ask cuối,91/151 params required;SYSTEM chỉ required chưa suy ra,input/history/read;không bịa giá trị.
 Report e9-ask-policy-integration-01.json;8 E9 tests;không model/held-out use;không chạy T005 sau plateau.
-T006 E10 default-OFF implementation49a6e38;parent allOf/patternProperties bug fix còn staged,không áp dụng trong T003.
-Patch .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch;manifest ở cùng thư mục.
-3 regression tests/8 parent keywords;old32 failed subtests;staged222/no skips,Ruff/no-dev-leak2 PASS.
-T006 tiếp theo:stage ngoài cho đến G1 pair xong;source đang khóa vì reservation;full suite+Ruff+leak trước commit/push.
-Report e10-parent-schema-fix-preparation-02.json;giữ patch/output cũ,E9 và default OFF.
+T006 E10 parent-schema fix integrated after G1 exit:ordinary typed decoding retained when parent normalization skips.
+3 regressions/8 parent keywords;before32 failures,after19 normalization PASS;228 full unittest/no skips,Ruff106/no-dev-leak2 PASS.
+Flag --normalize-arguments remains OFF;E9/default controller unchanged;no inference/model/held-out use or quality claim.
+Report e10-parent-schema-fix-integration-03.json;evidence .codex-orchestrator/verification/T006-e10-parent-schema-03/.
+Commit/push receipt state.t006_parent_schema_fix and .codex-orchestrator/handoffs/T006.md;preparation18da40c/patch preserved.
 T001 RESUME/trainer library9 CPU tests committed ca78707;WIP backup giữ nguyên.
 T012 trainer CPU complete225 tests/no skips,25 completion tests incl15 trainer;Ruff PASS;commit979d2d7 pushed.
 Report p5-completion-trainer-02.json;journal T012-P5-trainer-CPU-01;state.t012_verification giữ receipt.
@@ -88,15 +88,15 @@ Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligne
 Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
-P2 frozen;T008 control complete+scored,C1 candidate running,reserved2/6;other model jobs wait;no additional charge.
-T006 CPU fix,T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không tạo duplicate tasks.
+P2 frozen;T008 control scored,C1 candidate exited0/unscored,reserved2/6;T006 fix complete;recheck slot before T009;no added charge.
+T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;T006 done,không tạo duplicate tasks.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;freeze16/11;hết hạn freeze best,chuyển tiếp,không claim unmet gate.
 Queue.json orchestrator READ-ONLY;không job mới trong T003 completion;chỉ làm đúng một task rồi exit.
 ## Kỷ luật và kiểm tra
 Test:LIFEMATE_DATA_ROOT='/Users/bao/Downloads/train+public_test' .venv-full/bin/python -m unittest discover -s tests.
-Ruff:.venv/bin/ruff check . và .venv/bin/ruff format --check .;225 tests PASS,no skips.
+Ruff:.venv/bin/ruff check . và .venv/bin/ruff format --check .;228 tests PASS,no skips (T006 integration).
 Bare nohup từng mất worker;dùng detach_job/launch_job với --resume,log+PID/identity/start trong state.
 Automation30phút PAUSED;không timer/heartbeat/backup schedule mới,bỏ stale deliveries;save sau mỗi bước.
 User-edited codex-cli-resume-prompt.md unchanged SHA256 a274f8524abfd708ec360846f0f58db909e75855e52084baeb7acbd403e3d77f.

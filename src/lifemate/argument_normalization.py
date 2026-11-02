@@ -11,6 +11,15 @@ _NUMBER = re.compile(r"[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:[eE][+-]?[0-9]+)?
 _UNRESOLVED = {"$ref", "$dynamicRef", "allOf", "anyOf", "oneOf", "not", "if"}
 
 
+def object_coercion_schema(schema):
+    """Whether normalization traverses this object's declared properties."""
+    return (
+        isinstance(schema, dict)
+        and not _UNRESOLVED.intersection(schema)
+        and "patternProperties" not in schema
+    )
+
+
 def scalar_coercion_schema(schema):
     """Whether native scalar text can safely bypass ordinary JSON decoding."""
     if not isinstance(schema, dict) or _UNRESOLVED.intersection(schema):
@@ -81,7 +90,7 @@ def normalize_arguments(value, schema):
         properties = schema.get("properties", {})
         additional = schema.get("additionalProperties", {})
         # Overlapping pattern constraints need resolution, not a guessed branch.
-        if "patternProperties" in schema:
+        if not object_coercion_schema(schema):
             return copy.deepcopy(value)
         return {
             key: normalize_arguments(child, properties.get(key, additional))
