@@ -1,6 +1,6 @@
-# HANDOFF — 2026-11-03T01:36:31+07:00, commit e3bfabd
+# HANDOFF — 2026-11-03T01:42:39+07:00, commit b4bacdc
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T0 đã push aa9439d; T1 chốt G3 trong lúc E7 smoke chạy. Nguồn duy nhất: research/lifemate/codex-mega-prompt-v4.md.
+T2 E7 đang chạy; T4 đã chuẩn bị ngoài source, T5 runner đã có code/test. Nguồn duy nhất: research/lifemate/codex-mega-prompt-v4.md.
 E7 full152 chạy: PID 9967/9968, start 2026-11-03T01:08:01+07:00; dự kiến 35–50 phút.
 Log outputs/logs/e7-c1-dev-a-audio-01-worker.log; output outputs/e7-c1-dev-a-audio-01.jsonl; source snapshot G2 và live giữ bất biến.
 Làm trực tiếp trong một chat, không dùng điều phối phiên, helper hoặc subagent. Không có hạn ngày.
@@ -19,7 +19,9 @@ ASR train T009 hoàn tất 1080 nguồn/3516 audio, được người dùng ch�
 G2 baseline audio đã chấm: 7.719298/100,4 timeout,P9524.5846s; không rerun.
 E7 smoke10 PASS về crash:1 timeout/0 lỗi; full152 đã launch; smoke không là evidence chất lượng.
 T1 xong: G3 PASS, research/lifemate/p4-g3.json; ready3389 train+162 loss-heldout, cap8072, không rerun.
-Trainer CPU đã có completion loss,checkpoint/RNG/optimizer; runner thật và smoke50 còn thiếu.
+T5 runner scripts/train_lora.py đã có: BF16/4bit pin, tensor budget, LoRA124 modules, checkpoint resume.
+247 unittest và Ruff xanh; chưa load model hoặc chạy smoke50. Khi chạy phải giữ nguyên source/provenance.
+T3 đã xếp top5 nhóm gold trong state; đang chờ E7 để xếp audio và chọn thứ tự T8.
 Đang tải checkpoint HF BF16 đúng allowlist; PID12144, log outputs/logs/v4-qwen35-bf16-download-01.log.
 Download là I/O, không load model; đối chiếu start01:17:37 VN và command thực vì Python đã exec từ đường dẫn .venv.
 ## Task kế tiếp và hàng đợi job
