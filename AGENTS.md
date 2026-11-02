@@ -3,23 +3,29 @@
 - Trước khi làm gì, đọc `research/lifemate/HANDOFF.md` và
   `outputs/autopilot-state.json`. Kiểm tra job nền còn chạy không trước khi
   khởi chạy job mới.
-- User instruction source: `research/lifemate/codex-mega-prompt-v2.1.md`.
+- User instruction source: `research/lifemate/codex-mega-prompt-v3.md`.
+  v3 supersedes v2.1 where they differ; RESUME authorized 2026-11-02.
 - Work on `codex/lifemate-autopilot`; one draft PR into `codex/lifemate-baseline`.
-- Never merge into baseline/main or force-push without explicit user approval.
-- Do not spend money, add unlisted models/datasets, or change recorded contest
-  rules without asking. Existing listed-model comparison is limited to E6.
+- Never merge into baseline/main, force-push, spend money, or add unlisted
+  models/datasets. Skip forbidden work, record reason, continue permitted work.
+  Apply stricter contest rules if sources conflict; model comparison is E6.
 - Agent input excludes labels, final_state and hidden environment files.
 - One ToolEnv per inference sample; preserve all actual calls; no external API.
 - Training/few-shot/trajectories come ONLY from the original train partition.
 - Keep `outputs/splits.json` unchanged. Validation is locked until G5:
   one audio run per final candidate, at most two candidates, all uses recorded.
 - At most six dev-B uses; reserve each use before starting a replay/inference
-  run and record it in the experiment journal. Paired runs count separately.
+  run and record it in the experiment journal. v3 section7.3 counts the G1
+  baseline/candidate pair as one use. Other pairs count separately; preserve
+  historical charges. Journal every member of the G1 pair.
 - Split creation and train deduplication are metadata audits, not model evals;
   track access separately, never tune on held-out labels/results.
 - LLM <5B; all inference models/adapters <6B. Audit declared and real counts.
 - External models/data must predate 2026-10-26 and have suitable licences.
-- Preserve the baseline CLI default until a candidate passes its gate.
+- Preserve baseline CLI default until G1; then adopt tested winner defaults.
+- v3 P2/P3/P5 latency: candidate timeouts <= control, P95 <= control+1s.
+  G5 requires measured CUDA P95 <=25s, timeouts <=2%, hard watchdog30s.
+  Keep legacy gate functions/results; never infer CUDA speed from M3.
 - Each experiment changes one factor, uses identical IDs to its control, and
   records config, source/model/data provenance, score, timing and decision.
 - Never overwrite old outputs. Resume only with identical provenance.
@@ -46,6 +52,16 @@
 - Use only documented/native compaction. Never start another Codex app-server
   or edit session history to compact. Existing threshold is documented in HANDOFF.
 - Repeated same failure three times: record blocker, switch to independent work.
-- Follow P0–P7 gates, P2 <=15 iterations and plateau/stop rules in the prompt.
-- Ask only for decisions enumerated in prompt §1.3; record them in HANDOFF and
-  continue independent authorized work. Do not infer permission from silence.
+- v3 P2: <=10 new iterations including <=4 latency runs; three discarded
+  consecutively means freeze best and move on. No approval checkpoints.
+- v3 section1.3: plateau/control wins/G4 fails3/Kaggle unavailable -> record
+  decision and continue next permitted work; never wait for approval.
+- Disable the30min automation and periodic backups; ignore stale deliveries.
+  No new automation, heartbeat or checkpoint schedule. Save after each step.
+- CPU-only code/tests/audits may proceed during a model job; keep the running
+  source immutable (prepare future src edits outside it until job completes).
+- Queue jobs with id/command/reason/conditions in state; HANDOFF includes queue
+  and schedule. VN deadlines: Nov2 A0; Nov3 latency; Nov5 P2/G1; Nov6 P3/G2/G3;
+  Nov4 night train ASR; Nov6–9 LoRA; Nov10 G4; Nov11–12 CUDA; Nov13 validation;
+  Nov14–15 bundle; freeze Nov16. Finish early when possible. At a deadline,
+  freeze best and advance; do not claim unmet gates passed.
