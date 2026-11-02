@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T20:23:46+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T20:27:46+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -11,21 +11,23 @@ C1=native E1,Qwen3.5-4B MLX4bit; ASR Qwen3-ASR-0.6B8bit; chưa adapter; flags OF
 Dev-A gold29.0883458647/100;9 timeout;P95=30.0214s; audio/CUDA chưa đo.
 So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 timeout12,P9530.0255;v3 relative guard qua;CLI baseline giữ đến G1.
-Native rare22.8 so27.0 trên25 mẫu;G1 pair reserve2/6,baseline80/80,candidate pending;eligibility không phải G1 pass.
+Native rare22.8 so27.0 trên25 mẫu;G1 pair2/6,baseline scored80/80,candidate running;eligibility không phải G1 pass.
 ## Job model và xác nhận G1
-T008 G1 baseline process COMPLETE:supervisor44118/worker44121,start19:37:59,end19:52:55 VN,exit0;PIDs absent.
-Pair G1-baseline-C1-dev-B-gold-01 đã reserve baseline+C1,cùng80 dev-B gold=1 use;dev-B2/6,validation0/2.
-Worker outputs/logs/g1-control-dev-b-gold-01-worker.log;supervisor cùng prefix-supervisor.log;tail -n5 only.
-Control80/80 verified+evaluated:score24.518939,timeout2,P9527.8968s;28 integrity checks PASS;actual190 calls preserved.
-Plan research/lifemate/g1-confirmation-plan-01.json;reservation g1-reservation-01.json;launch g1-control-launch-01.json.
-Inference source commitbf4b9bf,clean lúc launch;13 source/11 model hashes/data/80 IDs pinned;--resume.
-KHÓA src/lifemate qua CẢ HAI member vì reservation gồm live source;outputs/g1-source-01/lifemate snapshot;T006 stage ngoài.
-Candidate G1-C1-dev-B-gold-01 reserved-not-started;T008 resumed sau control complete;không scheduler/không charge thêm.
-Control completed-run aggregate journaled once;summary g1-control-dev-b-gold-summary-01.json;candidate aggregate pending;không rerun control.
-G1-preflight-gate-01.json:5 dev-A checks PASS;G1 PENDING;CLI baseline;không claim chất lượng từ partial/tests.
-225 unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-candidate-01/;candidate launch pending.
-Reservation commitbf4b9bf pushed;launch commit/push receipt state.t008_verification và T008 handoff.
-G1/E3n PIDs absent lúc T005 kiểm;không relaunch E3n/E2n;T008 sở hữu candidate tiếp theo,source vẫn khóa.
+T008 C1 RUNNING:supervisor52551/worker52552,start2026-11-02T20:24:52+07:00;exact PID+command+start verified.
+Worker outputs/logs/g1-c1-dev-b-gold-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only.
+Candidate outputs/g1-c1-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;counts10/80 predictions,10/80 traces;not evaluated.
+Control44118/44121 absent,exit0,end19:52:55 VN;80/80 complete;28 integrity checks PASS;actual190 calls preserved.
+Control score24.518939/100,timeouts2,nearest-rank P9527.8943s;summary g1-control-dev-b-gold-summary-02.json.
+Original summary01 preserved;P95 interpolation27.89681 corrected to gate-standard nearest rank;no rerun/use.
+Control aggregate journaled once;summary02 correction separate;candidate launch journaled,completed aggregate pending.
+Pair G1-baseline-C1-dev-B-gold-01 baseline+C1,same80 dev-B gold=1 use;historical1+pair1=dev-B2/6,validation0/2.
+Plan g1-confirmation-plan-01.json;reservation g1-reservation-01.json;candidate launch g1-c1-launch-01.json.
+Candidate source commite03ce05,clean at launch;13 source hashes match baseline;11 model hashes/data/IDs pinned;--resume.
+KHÓA src/lifemate through candidate completion;outputs/g1-source-01/lifemate snapshot;T006 stage externally.
+G1-preflight5 dev-A checks PASS;G1 PENDING,CLI baseline retained;candidate comparison/default switch remains.
+225 full unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-candidate-01/;recheck1800s.
+Control completion commite03ce05 pushed;candidate launch commit/push receipt state.t008_verification/T008 handoff.
+Next T008 verify candidate identity/completion,score once,bootstrap1000 seed2026,v3+legacy G1,conditional tested defaults;never rerun either config.
 ## Bước vừa xong
 T005 DONE:skip E9 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard,plateau đã freeze C1.
 Report e9-dev-a-skip-01.json;journal T005-E9-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
@@ -86,7 +88,7 @@ Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligne
 Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
-P2 freeze sớm;T008 control complete+scored,candidate queued,reserved2/6;launch candidate on pinned source,không charge thêm.
+P2 frozen;T008 control complete+scored,C1 candidate running,reserved2/6;other model jobs wait;no additional charge.
 T006 CPU fix,T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không tạo duplicate tasks.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
