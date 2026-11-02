@@ -250,7 +250,7 @@ class AskPolicyFixTests(unittest.TestCase):
                     str(output),
                     *flags,
                 ]
-                backend = NativeBackend(["Finished" if flags else '{"done":true}'])
+                backend = NativeBackend(["Finished"])
                 env = FakeEnv()
                 make_env = Mock(return_value=env)
                 with (
@@ -276,22 +276,17 @@ class AskPolicyFixTests(unittest.TestCase):
                     config = json.loads(output.with_suffix(".run.json").read_text())[
                         "config"
                     ]
-                    self.assertEqual(
-                        config["controller"], "native" if flags else "baseline"
-                    )
+                    self.assertEqual(config["controller"], "native")
                     self.assertIs(config["ask_policy_fix"], "--ask-policy-fix" in flags)
                     self.assertIs(
                         config["normalize_arguments"], "--normalize-arguments" in flags
                     )
-                    if flags:
-                        native.assert_called_once()
-                        for option in ("ask_policy_fix", "normalize_arguments"):
-                            self.assertIs(
-                                native.call_args.kwargs.get(option, False),
-                                config[option],
-                            )
-                    else:
-                        native.assert_not_called()
+                    native.assert_called_once()
+                    for option in ("ask_policy_fix", "normalize_arguments"):
+                        self.assertIs(
+                            native.call_args.kwargs.get(option, False),
+                            config[option],
+                        )
                     self.assertEqual(
                         SYSTEM_ASK_POLICY_FIX in backend.messages[0][0]["content"],
                         config["ask_policy_fix"],

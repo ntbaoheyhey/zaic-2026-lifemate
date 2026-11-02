@@ -76,8 +76,8 @@ def main():
             p.add_argument(
                 "--controller",
                 choices=["baseline", "batch-reference", "batch-turns", "native"],
-                default="baseline",
-                help="baseline is the best measured audio control; batch variants are experimental",
+                default="native",
+                help="native C1 is the v4 score-selected default; baseline remains available",
             )
             p.add_argument(
                 "--model",
