@@ -1,0 +1,52 @@
+{
+  "id": "CUDA-latency-preparation-01",
+  "at": "2026-11-02T13:59:46+07:00",
+  "kind": "CPU-only private local bundle preparation; no inference, no upload",
+  "bundle": "outputs/cuda-latency-c1-02",
+  "bundle_sha256": "9c3ca02102874a91d539ff3fb01ee9bd03b8c6e127fc962c092e6e632524fdd0",
+  "samples": 152,
+  "files_verified": 224,
+  "reference": {
+    "predictions_sha256": "193f8b2e3b1a241c88acfab1d9b014e4f3a7b65f3d4e6697ffae14eb23e29765",
+    "run_sha256": "92e0eba2169f24a9a56bd1820375e43a0c6c0e2f740392e171ee484a17c01032",
+    "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "dev_ab_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+    "source_changes_since_mlx_run": [
+      "baseline_agent.py",
+      "cli.py",
+      "native_agent.py",
+      "pipeline.py",
+      "run_io.py"
+    ]
+  },
+  "model_revision_checks": [
+    {
+      "model": "qwen3.5-4b",
+      "repo": "Qwen/Qwen3.5-4B",
+      "verified_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "last_modified": "2026-03-02T00:52:52.000Z",
+      "license": "apache-2.0"
+    },
+    {
+      "model": "qwen3-4b",
+      "repo": "Qwen/Qwen3-4B-Instruct-2507",
+      "verified_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "last_modified": "2025-09-17T06:56:53.000Z",
+      "license": "apache-2.0"
+    }
+  ],
+  "tests": {
+    "unittest": 169,
+    "skips": 0,
+    "ruff": "pass",
+    "format": "pass"
+  },
+  "limitations": [
+    "CUDA execution untested: user forbids AI/model jobs elsewhere in this session",
+    "Only cooperative deadline; hard watchdog remains required",
+    "Gold latency excludes ASR; no G5 evidence",
+    "Rebuild bundle from final best configuration"
+  ],
+  "heldout_uses": 0,
+  "g5_passed": false
+}

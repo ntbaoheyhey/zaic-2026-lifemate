@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T13:48:58+07:00, RUNNING theo RESUME
+# HANDOFF — cập nhật 2026-11-02T13:59:46+07:00, RUNNING theo RESUME
 ## Giai đoạn và cổng hiện tại
 P2, running theo lệnh RESUME; L1 smoke đã xong, tiếp tục full gold. Chỉ G0 đã qua; G1-pre eligibility qua theo v3, G1 cần dev-B.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -49,6 +49,10 @@ Report p4-loss-mask-audit.json; chưa patch dependency hoặc train.
 P4 gold export audit:1080 sources/2472 calls replay một lần,7104 examples khớp causal reconstruction.
 Không trùng held-out theo exact/Jaccard>0.8; metadata-only, không tốn held-out use.
 Report p4-gold-export-audit-01.json;165 tests PASS/no skip,Ruff PASS;G3 vẫn thiếu ASR/final G1 render.
+CUDA prep WIP đã review:169 tests PASS/no skip, Ruff sạch; source L1 giữ nguyên.
+Bundle outputs/cuda-latency-c1-02 verified224 files/152 dev-A; label/final_state bị loại.
+HF base revisions/licence/date đã kiểm qua metadata, không chạy model remote.
+Report cuda-latency-preparation-01.json; docs/kaggle-latency.md; G5 chưa có evidence.
 ## Bước tiếp theo
 Review WIP cũ+mới hoàn tất:162 unittest PASS/no skip; Ruff lint+format PASS.
 L1 CLI→pipeline→native đã test; default baseline/flagOFF giữ nguyên; strict resume từ chối đổi flag.
@@ -85,7 +89,8 @@ CLI0.166.0; observed context258400; setting180880 scope total; runtime chưa xá
 Receipt ~/.codex/handoffs/context-compact/config-20261101T170809-4f639e30.json.
 Chỉ native compaction sau lưu handoff; không app-server khác hoặc sửa history.
 ## Việc người dùng làm sau
-Kaggle CLI/credential chưa có; chuẩn bị artifact/hướng dẫn offline, chưa đo CUDA.
+Đã chuẩn bị bundle/scripts+docs/kaggle-latency.md; chưa đo CUDA/watchdog/audio.
+User chỉ cho làm trong phiên này: không chạy Kaggle; phải rebuild bundle theo best cuối.
 Người dùng sẽ cần chạy notebook GPU bằng tài khoản Kaggle; không dừng việc Mac.
 ## Đã bỏ qua vì vượt giới hạn
 Không có. Không chi tiền/thêm model-data/merge/force-push/vượt ngân sách.
