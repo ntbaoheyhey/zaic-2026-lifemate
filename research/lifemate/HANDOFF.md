@@ -1,7 +1,7 @@
-# HANDOFF — cập nhật 2026-11-02T09:52:23+07:00, E2 implementation complete
+# HANDOFF — cập nhật 2026-11-02T09:56:02+07:00, E2 smoke complete
 ## Giai đoạn và cổng hiện tại
 User đã resume; tiếp tục P2 trực tiếp trong chat chính, không helper/subagent.
-G0 đã qua; P1 xong; P2 iteration2 E2 đã code/test, smoke pending; E1 đã hoàn tất/chấm điểm, không chạy lại.
+G0 đã qua; P1 xong; P2 iteration2 E2 smoke xong, full dev-A pending; E1 đã hoàn tất/chấm điểm, không chạy lại.
 Nhánh codex/lifemate-autopilot; draft PR #6 vào codex/lifemate-baseline; chưa merge.
 Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
 ## Cấu hình tốt nhất hiện tại theo tiêu chí giữ/bỏ
@@ -13,6 +13,8 @@ Baseline CLI vẫn mặc định; chưa fine-tune, chưa G1/G2/G3.
 Không còn job được ghi nhận; kiểm last_job/output trước khi chạy tiếp.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
+E2 smoke01 đủ10, timeout0/error0,2 mẫu có ask-continue,10 repeated asks bị chặn.
+Không chấm score smoke; nguồn a675ac4,114 tests/Ruff qua.
 E1 native full152 cùng IDs control:29.0883458647/100, tăng12.8712406015 điểm.
 Paired bootstrap1000 CI95[7.1925516917,18.8347431078];34 thắng,8 thua,110 hòa.
 9 timeout/152=5.92%,0 execution error,P95=30.0214s.
@@ -38,9 +40,11 @@ E2 --ask-continues áp dụng retained baseline theo §6.1, không mặc định
 Hypothesis: không dừng ngay sau ask có thể hoàn tất phần còn khả thi; chặn ask lặp cùng tool_name.
 E2 flag đã implement cho baseline/native; mặc định False giữ nguyên control.
 114 unittest qua (không skip), Ruff lint/format toàn repo qua; CLI --help xác nhận flag.
-Run E2-ask-continues-smoke-01: explicit smoke10 manifest, baseline --ask-continues, timeout30.
-Sau smoke operational pass, full152 outputs/e2-ask-continues-dev-a-gold-01.jsonl; compare G0 control.
-E3 --recheck-empty-done cũng chưa code; làm sau E2 theo winner được giữ.
+E2-ask-continues-smoke-01 đã complete, không chạy lại.
+Launch E2-ask-continues-dev-A-gold-01 full152 outputs/e2-ask-continues-dev-a-gold-01.jsonl; compare G0 control.
+--controller baseline --ask-continues --manifest outputs/dev-ab.json --partition dev-A --timeout 30.
+Sau full run: evaluate, paired diagnose với p0-control-dev-a-gold-01.metrics.json, check iteration/G1-pre.
+E3 --recheck-empty-done chưa code; làm sau E2 theo winner được giữ.
 Nếu baseline vẫn tốt nhất sau E1-E3, dừng P2 hỏi theo §6.4, tiếp tục P4 độc lập.
 P4 còn train ASR/slot filtering/final leak audit và completion-only loader.
 MLX stock PromptCompletionDataset bọc template lại; không dùng rendered strings trực tiếp với loader này.
