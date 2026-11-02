@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T19:36:35+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T19:40:32+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2 controller đã FROZEN vì3 discard liên tiếp; best C1; G1 chưa qua, T008 sở hữu xác nhận tiếp theo.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -13,15 +13,19 @@ So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 timeout12,P9530.0255;v3 relative guard qua;CLI baseline giữ đến G1.
 Native rare22.8 so27.0 trên25 mẫu; G1 đã reserve pair2/6,chưa chạy; eligibility không phải G1 pass.
 ## Job đang chạy
-T008 preflight xác nhận slot trống; E3n supervisor29817/worker29818 absent bằng PID+command+start.
-G1 pair G1-baseline-C1-dev-B-gold-01 reserved; baseline+C1 cùng80 dev-B gold =1 use,dev-B2/6.
-Plan research/lifemate/g1-confirmation-plan-01.json;reservation g1-reservation-01.json;3 reservation events journaled.
-Chưa launch;control trước,candidate sau qua resumed T008;không scheduler/không chạy lại completed member.
-Source13 files/model11 hashes/data/80 ordered IDs pinned;outputs/g1-source-01/lifemate là snapshot.
-KHÓA src/lifemate qua CẢ HAI member vì reserved fingerprints gồm live source;T006 chỉ stage ngoài đến pair xong.
-G1-preflight-gate-01.json:5 dev-A checks PASS;G1 pending;không quality claim từ tests/preflight.
-225 unittest/no skips,Ruff lint+format106 files PASS;evidence .codex-orchestrator/verification/T008-launch-01/.
-E3n outputs/source/logs giữ nguyên;không relaunch E3n/E2n;CLI baseline cho đến quyết định G1.
+T008 G1 baseline RUNNING:supervisor44118/worker44121,start2026-11-02T19:37:59+07:00;PID+command+start match.
+Pair G1-baseline-C1-dev-B-gold-01 đã reserve baseline+C1,cùng80 dev-B gold=1 use;dev-B2/6,validation0/2.
+Worker outputs/logs/g1-control-dev-b-gold-01-worker.log;supervisor cùng prefix-supervisor.log;tail -n5 only.
+Output outputs/g1-control-dev-b-gold-01.jsonl/.traces.jsonl/.run.json;current counts9/80,chưa chấm.
+Plan research/lifemate/g1-confirmation-plan-01.json;reservation g1-reservation-01.json;launch g1-control-launch-01.json.
+Inference source commitbf4b9bf,clean lúc launch;13 source/11 model hashes/data/80 IDs pinned;--resume.
+KHÓA src/lifemate qua CẢ HAI member vì reservation gồm live source;outputs/g1-source-01/lifemate snapshot;T006 stage ngoài.
+Candidate G1-C1-dev-B-gold-01 reserved-not-started;T008 resumed sau control complete;không scheduler/không charge thêm.
+Reservation+2 member events và control launch journaled;completed-run aggregate từng member còn pending;không rerun completed config.
+G1-preflight-gate-01.json:5 dev-A checks PASS;G1 PENDING;CLI baseline;không claim chất lượng từ partial/tests.
+225 unittest/no skips,Ruff106 files PASS;evidence .codex-orchestrator/verification/T008-launch-01/;recheck1200s.
+Reservation commitbf4b9bf pushed;launch commit/push receipt state.t008_verification và T008 handoff.
+E3n29817/29818 absent;outputs/source/logs cũ giữ nguyên;không relaunch E3n/E2n;one model slot occupied.
 ## Bước vừa xong
 T003 E3n complete/discard:timeout-adjusted score29.9107142857,delta+0.8223684211,CI95[0,1.8421052632].
 Bootstrap1000 seed2026;3 higher,0 lower,149 equal;recheck16 events/16 samples;actual calls preserved152/152.
@@ -63,7 +67,7 @@ Native token audit3391 kept/drop161>8192;8192 cap audit chưa phải final train
 Reports p4-gold-export-audit-01.json,p4-exclusive-end-loss-01.json,p4-loss-mask-audit.json.
 ASR preflight1080 nguồn/3516 audio;P4-train-ASR-01 planned,chưa launch,chưa checkpoint/transcripts/report run.
 Command trong state.queue:transcribe_training.py --root dataset --manifest outputs/p4-training-partition-01/manifest.json --asr-model models/qwen3-asr-0.6b-8bit --output-dir outputs/p4-train-asr-01 --resume.
-T009 chưa launch;T008 sở hữu slot G1 tiếp theo;phải kiểm PID/provenance hiện tại,không dùng preflight13:40 mù.
+T009 chưa launch;T008 G1 đang chiếm slot;phải kiểm PID/provenance hiện tại,không dùng preflight13:40 mù.
 T009 wait evidence .codex-orchestrator/verification/T009-wait-01/acceptance.json là lịch sử;không relaunch T003.
 ASR slot audit/augmentation/export audit code+tests xong;chưa audit thực vì chưa ASR;lọc non-fuzzy gold-present scalars.
 Reports p4-asr-augmentation-implementation-01.json,p4-asr-export-audit-implementation-01.json.
@@ -76,7 +80,7 @@ Native prefill65.706%,length4/466=0.858%:E4n ineligible<=3%;SYSTEM376<512 aligne
 Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model quality.
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
-P2 freeze sớm;T008 G1 baseline+C1 pair đã reserve/journal,use2/6;launch control rồi candidate tuần tự,không charge thêm.
+P2 freeze sớm;T008 control đang chạy,candidate queued,reserved2/6;T008 resumed chấm+launch candidate khi slot trống,không charge thêm.
 T006 CPU fix,T009/010 ASR/G3,T011 audio,T013 LoRA/G4,T014 CUDA,T015 G5,T016 bundle;không tạo duplicate tasks.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;04/11 đêm train ASR;06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
