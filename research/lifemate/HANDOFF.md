@@ -14,10 +14,8 @@ So G0 baseline16.2171052632:delta+12.8712406015,CI[7.1925516917,18.8347431078].
 G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đến G1.
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
-Không còn job model: L1 supervisor đã exit0 lúc14:07:11 VN; state không còn PID đang chạy.
-L1 full152/152 hoàn tất; 6 timeout,0 error; đã evaluate/diagnose/bootstrap1000/gate: discard.
-Output outputs/l1-compact-spec-dev-a-gold-01.jsonl và run/traces giữ nguyên.
-Đã kiểm ps command/start time: không có job model; không chạy lại L1.
+E2n smoke exit0,10/10,0 timeout/error; chuẩn bị full152 ngay.
+L1 đã chấm/discard; C1 giữ nguyên; không chạy lại L1.
 ## Bước vừa xong
 A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
 E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
@@ -58,7 +56,7 @@ P4 ASR augmentation WIP đã review/hoàn tất; 174 unittest PASS/no skip,Ruff 
 Report research/lifemate/p4-asr-augmentation-implementation-01.json; chưa chạy ASR/export thực.
 Thêm hash weights/config/tokenizer ASR cho provenance; source src/lifemate không đổi.
 L1 đã chấm,discard; summary l1-compact-spec-dev-a-summary.json; C1 giữ nguyên.
-Sau quyết định L1: E2n smoke10/full152, E3n trên best native; không chạy lại L1.
+E2n plan e2n-experiment-plan.json: native C1 + ask-continues duy nhất; smoke10 rồi full152.
 Giữ nguyên user-edited codex-cli-resume-prompt.md; không helpers/subagents/AI ngoài phiên.
 ## Giả thuyết và giới hạn
 Đã đo: native tăng điểm có CI dương và ít timeout hơn baseline; chưa biết audio/CUDA.
@@ -92,7 +90,7 @@ Người dùng sẽ cần chạy notebook GPU bằng tài khoản Kaggle; không
 ## Đã bỏ qua vì vượt giới hạn
 Không có. Không chi tiền/thêm model-data/merge/force-push/vượt ngân sách.
 ## Ngân sách held-out
-Dev-B1/6 (G0 replay),validation0/2; P2 cũ3, v3 mới1/10; latency1/4; consecutive discards1.
+Dev-B1/6 (G0 replay),validation0/2; P2 cũ3, v3 mới2/10 (E2n reserved); latency1/4; consecutive discards1.
 V3§7.3 cho G1 baseline+candidate cặp=1 use; các pair khác tính từng run, journal đủ.
 P4 held-out chỉ metadata id/audio_text để dedup, không labels/results/evaluation.
 splits SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.
