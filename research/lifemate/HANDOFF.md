@@ -1,16 +1,17 @@
-# HANDOFF — 2026-11-03T02:10:01+07:00, commit cabe4b2
+# HANDOFF — 2026-11-03T02:50:59+07:00, commit e0265c6
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T2 E7 đang chạy; T4 đã chuẩn bị ngoài source, T5 runner đã có code/test. Nguồn duy nhất: research/lifemate/codex-mega-prompt-v4.md.
-L3 full152 đang chạy: PID 27654/27655, start 2026-11-03T02:10:01+07:00; dự kiến35–45 phút.
-Log outputs/logs/l3-v4-dev-a-gold-01-worker.log; output outputs/l3-v4-dev-a-gold-01.jsonl; source live giữ bất biến.
+T4 đang chấm L3 đã hoàn tất và chạy L4 smoke riêng trên C1. Nguồn chỉ thị: research/lifemate/codex-mega-prompt-v4.md.
+L4 smoke10 đang chạy: PID 37383/37384, start 2026-11-03T02:50:59+07:00; dự kiến2–4 phút.
+Log outputs/logs/l4-v4-smoke-01-worker.log; output outputs/l4-v4-smoke-01.jsonl; giữ source live bất biến.
 E7 output và snapshot G2 giữ nguyên; score/decision nằm ở research/lifemate/e7-c1-audio-summary-v4-01.json.
 Làm trực tiếp trong một chat, không dùng điều phối phiên, helper hoặc subagent. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Không merge hoặc force-push.
 Dữ liệu đọc qua LIFEMATE_DATA_ROOT; models/ theo configs/models.json.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
-C1: native, flags tùy chọn tắt, Qwen3.5-4B MLX4bit và Qwen3-ASR-0.6B8bit, chưa adapter.
+Best làm việc C1+L3: native, --block-repeated-calls, Qwen3.5-4B MLX4bit; chưa adapter.
+Dev-A gold29.515977, timeout6, P9529.9205s; audio/dev-B/CUDA của cấu hình này chưa đo.
 CLI đã đổi mặc định native theo v4; baseline vẫn chọn được bằng --controller baseline.
-Dev-A gold 29.088346; audio14.098884, gain6.379585 so control, CI[2.255183,10.980961]. Dev-B gold 31.5, gain +6.981061 so baseline.
+C1 không L3 là control cố định: gold29.088346, audio14.098884, dev-B31.5; không gán số này cho C1+L3.
 V4 chọn theo điểm, empty giảm tối đa2, timeout M3 tăng tối đa3; CUDA thật vẫn cần kiểm T9.
 G1 v3 fail latency được giữ nguyên trong lịch sử; G1 v4 promote C1, không dùng thêm dev-B.
 ## Task đã xong (mỗi task một dòng, kèm kết quả chính)
@@ -28,14 +29,15 @@ T3 hoàn tất top5 gold/audio; tiếp T8 theo E9 rồi E10 và các giả thuy�
 Checkpoint HF BF16 đã tải đúng pin;4,659,865,088 tensor elements, LoRA dự kiến16,232,448/124modules.
 Download là I/O, không load model; đối chiếu start01:17:37 VN và command thực vì Python đã exec từ đường dẫn .venv.
 ## Task kế tiếp và hàng đợi job
-T2 E7 được ưu tiên ngay sau T0; dùng snapshot outputs/g2-source-01 và command trong state.queue.
+E7 đã chốt, không chạy lại. L3 full152 exit0; đang chấm từ outputs/l3-v4-dev-a-gold-01.*.
 Giữ snapshot bất biến; source live và launcher cũng giữ nguyên trong lúc job chạy để resume an toàn.
 T1 đã dùng lại bundle outputs/p4-g3-bundle-01; hashes khớp, không tạo lại ASR/export.
 Sau đó T4 L3/L4, T5 smoke, T6 train nếu phù hợp, T7 adapter eval, T8 controller, T10 validation.
 T8 không áp plateau v3; dừng nhánh sau5 discard liên tiếp. Mỗi run một yếu tố và cùng IDs với control.
-CPU làm T3, chuẩn bị T4 trong outputs/v4-t4-prepared, rồi jobs Kaggle; không sửa live source.
+CPU đang viết scripts/train_lora_cuda.py cho T6-K; còn review/test trước commit, không chạy GPU trên Mac.
 L4 preregister X=8s từ ceil(P75=7.9061s) của466 model turns C1, gồm prefill+decode.
-T4 flags đã tích hợp,258 tests/Ruff xanh; L3 smoke10 PASS,full152 đang chạy; L4 riêng soC1 kế tiếp.
+L3 KEEP: gold+0.427632, CI[0;1.118421], timeout9→6; research/lifemate/l3-v4-summary.json.
+L4 smoke đang chạy riêng trên C1, L3 tắt; nếu L4 được giữ mới thử kết hợp theo v4.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B2/6; validation0/2, khóa tới T10 có kết quả CUDA. Historical charges giữ nguyên.
 Mỗi model run đúng1 journal row và tối đa1 summary; provenance ở run.json; không tạo giấy tờ launch/plan riêng.
