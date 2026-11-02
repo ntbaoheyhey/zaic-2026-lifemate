@@ -1,7 +1,8 @@
-# HANDOFF — 2026-11-03T01:54:22+07:00, commit e540d6a
+# HANDOFF — 2026-11-03T02:10:01+07:00, commit cabe4b2
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 T2 E7 đang chạy; T4 đã chuẩn bị ngoài source, T5 runner đã có code/test. Nguồn duy nhất: research/lifemate/codex-mega-prompt-v4.md.
-E7 đã hoàn tất152/152, exit0. Không còn model job; T4 L3 smoke là job kế tiếp sau test/commit.
+L3 full152 đang chạy: PID 27654/27655, start 2026-11-03T02:10:01+07:00; dự kiến35–45 phút.
+Log outputs/logs/l3-v4-dev-a-gold-01-worker.log; output outputs/l3-v4-dev-a-gold-01.jsonl; source live giữ bất biến.
 E7 output và snapshot G2 giữ nguyên; score/decision nằm ở research/lifemate/e7-c1-audio-summary-v4-01.json.
 Làm trực tiếp trong một chat, không dùng điều phối phiên, helper hoặc subagent. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Không merge hoặc force-push.
@@ -34,7 +35,7 @@ Sau đó T4 L3/L4, T5 smoke, T6 train nếu phù hợp, T7 adapter eval, T8 cont
 T8 không áp plateau v3; dừng nhánh sau5 discard liên tiếp. Mỗi run một yếu tố và cùng IDs với control.
 CPU làm T3, chuẩn bị T4 trong outputs/v4-t4-prepared, rồi jobs Kaggle; không sửa live source.
 L4 preregister X=8s từ ceil(P75=7.9061s) của466 model turns C1, gồm prefill+decode.
-T4 flags đã tích hợp sau E7 exit; toàn bộ258 unittest và Ruff xanh, mặc định flags vẫn tắt.
+T4 flags đã tích hợp,258 tests/Ruff xanh; L3 smoke10 PASS,full152 đang chạy; L4 riêng soC1 kế tiếp.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B2/6; validation0/2, khóa tới T10 có kết quả CUDA. Historical charges giữ nguyên.
 Mỗi model run đúng1 journal row và tối đa1 summary; provenance ở run.json; không tạo giấy tờ launch/plan riêng.
