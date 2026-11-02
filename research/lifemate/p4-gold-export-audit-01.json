@@ -1,0 +1,162 @@
+{
+  "kind": "CPU training export/leakage audit; not model quality or G3",
+  "controller_flags": {
+    "baseline": [],
+    "native": []
+  },
+  "input_mode": "gold",
+  "heldout_access": "id/audio_text metadata only for dedup; zero inference/replay on held-out",
+  "overlap": {
+    "scope": "Current user-request metadata, NFC/casefold/word 3-grams; exact equality also rejected for short texts",
+    "threshold_strictly_greater_than": 0.8,
+    "selected_train_samples": 1080,
+    "heldout_metadata_samples": 464,
+    "matches": 0,
+    "matches_by_partition": {
+      "dev-A": 0,
+      "dev-B": 0,
+      "validation": 0
+    },
+    "maximum_jaccard_or_exact": 0.8,
+    "passed": true
+  },
+  "g3_passed": false,
+  "remaining": [
+    "Train ASR/filter/export audit",
+    "Final G1 controller/flags rendering"
+  ],
+  "method": "Rebuild whitelisted inputs and current targets with one fresh ToolEnv per original-train source. Compare actual replay observations and every serialized export byte/field to causal reconstruction. Legitimate input/observation/previous-action strings may overlap targets; no label/final_state envelope or future observations allowed.",
+  "exports": {
+    "counts": {
+      "source_samples": 1080,
+      "replayed_calls": 2472
+    },
+    "examples_verified": 7104,
+    "tokens": {
+      "baseline-train": {
+        "count": 3370,
+        "p50": 4242.0,
+        "p95": 6182,
+        "max": 7745,
+        "above_8192": 0
+      },
+      "baseline-train-heldout": {
+        "count": 182,
+        "p50": 4748.0,
+        "p95": 6700,
+        "max": 7300,
+        "above_8192": 0
+      },
+      "native-train": {
+        "count": 3370,
+        "p50": 5567.0,
+        "p95": 8087,
+        "max": 9603,
+        "above_8192": 137
+      },
+      "native-train-heldout": {
+        "count": 182,
+        "p50": 6269.0,
+        "p95": 8770,
+        "max": 9425,
+        "above_8192": 24
+      }
+    },
+    "passed": true
+  },
+  "passed": true,
+  "provenance": {
+    "commit": "5891d7d8756c14d60692a7e225c272c822ad325e",
+    "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+    "selected_ids_sha256": "235e18a7021663cd3d6c8726a4c3b72d065db1301dd83d4f9ac64a26f1c8cf41",
+    "files_sha256": {
+      "outputs/p4-training-partition-01/manifest.json": "f02164ef4f2c3d487c33aaea449a6592e401dba6d65fd0e794a80567ae4a58b7",
+      "outputs/splits.json": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+      "outputs/dev-ab.json": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+      "/Users/bao/Downloads/train+public_test/train/train_tools_catalog.json": "a994984bb580d7e0d60166641858901d428549682ba3614dbf9269037a33cce0",
+      "outputs/p4-gold-trajectories-01/baseline-train-heldout.jsonl": "603f321f791bf516a2701d3943c6ba9e7c581873695332da13e647dc548d5ab0",
+      "outputs/p4-gold-trajectories-01/baseline-train.jsonl": "cdc2d5c88348a162650282c138e9dbc01971d3614795bd8d39c1d6e99c069523",
+      "outputs/p4-gold-trajectories-01/native-train-heldout.jsonl": "69d4bb74077d17716ac0bc24261a4ee97dcb2575e9d99f70ad5b2a2da551426e",
+      "outputs/p4-gold-trajectories-01/native-train.jsonl": "8b2b9059bb4c23d970fc73e1a816b2e24393a3152ebe6444945a91af2d41d719",
+      "outputs/p4-gold-trajectories-01/replay.jsonl": "8b5dbff9f69501bfdb95395aa6bbc9a9bbfea1601f117b608c15df442c0077ff",
+      "outputs/p4-gold-trajectories-01/report.json": "701ab7569e27b89654667f6d8b67df53b6ba78559bf762f5a380fecc16daef6a",
+      "outputs/p4-gold-trajectories-01/roundtrip-audit.json": "e3ad12a0af433222b7965c2dceb6b39ba7a060797d764fbc3e8962ba0561fe5e",
+      "outputs/p4-gold-trajectories-01/roundtrip-details.json": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "/Users/bao/Documents/ChatGPT/zaic/scripts/audit_training.py": "4b1cfc277bc9c6e0e33ee1de86938395e8efe3c423c2f5557cee0f9c6f16d033",
+      "scripts/build_trajectories.py": "a719da5845295537b7af592d67e223c8d47f8b913f0724b729fba049a0f4c235",
+      "scripts/prepare_training_partition.py": "a19a2b08d5d5487ee90493a99c2c07facb97581dc235a8aba7281202420de9f8",
+      "scripts/transcribe_training.py": "ef55d20359a7256341869a8555b44c565086b7a47934ae0bdd2e4d84507d5007",
+      "src/lifemate/__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "src/lifemate/agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "src/lifemate/asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+      "src/lifemate/backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+      "src/lifemate/baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "src/lifemate/cli.py": "0f04e627bf455fcec277cf65bc3b85edd87a30132537db77cd2b1796018d12bd",
+      "src/lifemate/data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+      "src/lifemate/evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "src/lifemate/native_agent.py": "d3f80c0d5e6a5dd8d4256556a4547abe30ec22e8fd1a232fbd429a1723220374",
+      "src/lifemate/pipeline.py": "81675d43c9543e24fe57674c9a208e6c3f8d1f93ad3b93c259f4925c600060f7",
+      "src/lifemate/run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "src/lifemate/telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/__init__.py": "8b7349bf1ee40275052893f8cc2ee7041448f120c82f745b89039c0ceed5215f",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/__main__.py": "2ec33d3b8df9dc9b33ea963e41a5d53828651fd6225cbf4a25be4e2eea105029",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/__init__.py": "853f9bef8f7c867e52e5487146ecfa4ba0343eb581f3f7c422a5e514b6f355c9",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/alarm.py": "e6d27bf70ab804541b84ded9a25ce10144ec5fc0356feeff207bfe6b29bd8dc2",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/appliances.py": "3899a1d197bd37041d0dad4c1435a57052efea0d85e66081dfbd03ffacee73cc",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/banking.py": "e5de19b9301aa0cd70a3983f7db29d9e3dba4302429faa931e75309c346a9850",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/base.py": "8ca32532be54f08ad99a6c1bfda528bd1273ed5cce85151da49b0ddf37434a21",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/bike_rental.py": "6ca7d756ce917f02bb940e1787feac3fb816c309931f94f4043209bda23d8193",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/bill_payment.py": "8ebb535c3d648637d93db056e033651c50a8da524aa6e07fc1a11364b203f79f",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/calculator.py": "c2f7c4b4161c3c00ccadf4531e1d782ccb075e491d25e0f2c927dd849c03562e",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/calendar.py": "f94c0e4f7a2e8b5fc4df1103a96b1ee4f90e9f7fb11b66158a1c50984cb74816",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/chat_ott.py": "c93042f3567f871b58d626d79c27c7ce8b937001292ea253d052f23957c66424",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/contacts.py": "6c441ce3111edc9e71d3d7d0b3978ba029f8d7430d27930ca3f1bead8416d2e6",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/door_lock.py": "5e87160350f0ce25a5a05b2e256b509e48ca4ef33a16651d3b1a744be0794ba2",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/email.py": "60fb25fa81f731cb91395178660fca431ee68ef9cf629ed0680afed6102d5034",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/ewallet.py": "4f6e04b311c6f1fdf37ad3f9588b9c8739b376dfa73c4f51b1d388779188cd08",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/exchange_rate.py": "93cae56e25d904b0df7695443b4cedc498ee9dad8fdbb9a40f8734cbc494a930",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/fitness.py": "7fc0c107248eefcde26fd8fd57137f516659207beb4c66391a95de7077978619",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/flights.py": "42d5a21ef291118bac5c18fd32838c185e340cd2e0747c389bc434853d88bf47",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/food_delivery.py": "ad6872fdc58a1b950751b9ee597d860010560c9a705abd59744a62d449db05b4",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/fuel_price.py": "1e3087b7b3cb8ec648d919a97a76b2961a0c2300caa0abec51bfeb00592b3978",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/gold_price.py": "c4c078bbb20449298a6c7b5cf2c62b55b9f1ddec1dfbc56650a5ea80d3e8131b",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/home_automation.py": "24536b857058457210d3dc608d0547cd0072df3d78c86175fb8c7fe2ff307869",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/home_energy.py": "496da7c5561e1d6dab4f20f054dd5d594c811ad25ddd530362fc6f61c6798c07",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/home_security.py": "8b2e644b2ac4e52a0c97f83cb3779abc9a34122b837d9dd17e87a2f78355d298",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/household_chores.py": "6e4a402a93b46096acaaa5376fce8cb1a91ef6c267e95f70f9b9f48419b82cca",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/learning.py": "6fda55bcee72362e8403fc59603e7ff03c84a71127313ccb573adb406231ad01",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/library.py": "fa405400ea9702262d07d848f89b3aaabd897261c12a153e5f249cc771d22491",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/lottery.py": "ff817a8759d262e4cce287e06a7a34b5272bbaf284bdc4a1bd915f7c6db82022",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/loyalty.py": "27d8803303baafc6c6073e72c8dfa24d29afb090868f5770b8d79f22e94c0193",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/maps.py": "c0662bf66df8bbc5eadb3260097418f08afdc5553361b4f901befd79e74d5d09",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/medication.py": "7b2719044e5947e4a97aeb2d3ff31a443598595b77a0e79b7f03aed6a9fec39c",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/music.py": "6a5cece7e96d5694683eab94c6bf6914c4de89bc735d1e5843858a89e2e20fc9",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/news.py": "271dcc2eca8983e2f17eda429abd6b4abc126f3cbc8db8d7601dd71ad9f4836f",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/notes.py": "54c2e3adb240789dff8b63f5a6260a968cbada4504cc30e9a456c514ab32438e",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/package_tracking.py": "0be203dc3303336b727144fd0cfb33d20693e7ce5d5dfd9d7e9e54f456848e7b",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/phone.py": "c282dc6d2e6ae1b15faf4e2dc934af73b6a13e0fdb20fc79b4cd7defa7b96921",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/podcast_radio.py": "c2af88d6c0f21ba6e1478fb10695b9564159729297c0a7a6f0a03997ff0ab8e9",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/reminders.py": "b81b5c83c86b0d9d7af81b62d0028496426f9f985587945742ffd400c494006f",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/ride_hailing.py": "4912952ebb155fe1475800991c54f898c6e6a913154434ccd6bf71d0c9c75f28",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/robot_vacuum.py": "8157d95694fcf0d8103a4326711f1a1d3332df3b916fe6458e5b6455ba133f61",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/shopping_list.py": "2b5d9f7ba0df28d7a8c893c2969491dcac85391c090857988fb22a7d3da42c5c",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/smart_home.py": "fd838ef309a8a9bc1bdf3ea1d6ef1e0e342baa2e3d10ce7311e1803d1cfd9a06",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/sms.py": "8423ecb1236792ba1a2939aaa26ed3e940962d025c11df5f47d7afb79a7c7595",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/subscriptions.py": "52621f7db0a0520315a391dc0f7b3441f0014ad84fe1d7704fda3fe66694850f",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/sys.py": "589f05e6593acf6bbbee5fa4857afbeb9781083c28fa9bd28f1d395e7576a9d9",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/tasks.py": "0bd3ddee2958e5b98f61ebabe30b73f37168850a4f10568b774702ad5390431f",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/tv.py": "c99388e1064ea093220b79c736a5036c5c7338eb68e5b68b533ba46033af7930",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/video_meeting.py": "2bf855119a1b1b8dfdbd7fab0891a28b97a8f3fd51631d43f794de61f1917687",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/apps/weather.py": "b86b5d16d132c068066d099bbf26343c437f78f13d4ae930491b641f7c47d2be",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/executor.py": "5fa21059528350069f3eb38041fc8e327859d8a538711d34574c4810f689986c",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/utils.py": "2262c9fe7cb17b1d1cd18dacd2a84a74cc443d76c47c1ba29c004729e1115d1e",
+      "/Users/bao/Downloads/train+public_test/train/zaic_tools/validate.py": "776469cbf6f3c53f05612c7a9a97a7e8f48bd0da7bc6b1721cbebb26a70f271d"
+    },
+    "tokenizer_files_sha256": {
+      "download-manifest.json": "6176a12cf16e7992f116d163c2ef5802cb33d9be92bb0e34aff432ced7086651",
+      "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+      "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715"
+    }
+  }
+}

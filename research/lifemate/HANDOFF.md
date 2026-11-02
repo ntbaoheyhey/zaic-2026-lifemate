@@ -1,9 +1,10 @@
-# HANDOFF — cập nhật 2026-11-02T13:34:49+07:00, RUNNING theo RESUME
+# HANDOFF — cập nhật 2026-11-02T13:48:58+07:00, RUNNING theo RESUME
 ## Giai đoạn và cổng hiện tại
 P2, running theo lệnh RESUME; L1 smoke đã xong, tiếp tục full gold. Chỉ G0 đã qua; G1-pre eligibility qua theo v3, G1 cần dev-B.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
 Không helper/subagent. User đã yêu cầu RESUME và bảo toàn WIP.
-Đã đọc toàn bộ prompt v3; đã kiểm PID+command+start time, không có model job.
+Chỉ làm trong phiên này; không gọi AI/phiên khác/API AI ngoài. Kaggle chỉ chuẩn bị artifact.
+Đã đọc toàn bộ prompt v3; L1 PID+command+start time khớp state, không khởi chạy trùng.
 Branch codex/lifemate-autopilot; draft PR#6 vào codex/lifemate-baseline, không merge.
 Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
 ## Cấu hình tốt nhất hiện tại
@@ -14,7 +15,7 @@ G0 có12 timeout,P95=30.0255; v3 guard tương đối qua. CLI baseline giữ đ
 Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 evidence.
 ## Job đang chạy
 L1-compact-spec-dev-A-gold-01: supervisor PID73453, worker PID73454, identity/start time đã kiểm.
-Snapshot 2026-11-02T13:34:49+07:00: 10/152, active=True; log outputs/logs/l1-compact-spec-dev-a-gold-01-worker.log.
+Snapshot 2026-11-02T13:48:58+07:00: 67/152, active=True; log outputs/logs/l1-compact-spec-dev-a-gold-01-worker.log.
 Output outputs/l1-compact-spec-dev-a-gold-01.jsonl; exact command+identity trong state; --resume provenance nghiêm.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
@@ -45,6 +46,9 @@ G1 pair reservation đã integration-test supervisor: cặp chỉ1 use, chưa d�
 P4 transcribe_training.py --resume đã test4, preflight1080 nguồn/3516 audio hashes.
 Report p4-training-asr-preflight-01.json; queue P4-train-ASR-01, chưa chạy ASR.
 Report p4-loss-mask-audit.json; chưa patch dependency hoặc train.
+P4 gold export audit:1080 sources/2472 calls replay một lần,7104 examples khớp causal reconstruction.
+Không trùng held-out theo exact/Jaccard>0.8; metadata-only, không tốn held-out use.
+Report p4-gold-export-audit-01.json;165 tests PASS/no skip,Ruff PASS;G3 vẫn thiếu ASR/final G1 render.
 ## Bước tiếp theo
 Review WIP cũ+mới hoàn tất:162 unittest PASS/no skip; Ruff lint+format PASS.
 L1 CLI→pipeline→native đã test; default baseline/flagOFF giữ nguyên; strict resume từ chối đổi flag.
