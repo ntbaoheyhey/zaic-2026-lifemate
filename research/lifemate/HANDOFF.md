@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T18:31:04+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T18:45:07+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -39,12 +39,14 @@ Discard theo v3§3.2.6,flag OFF,C1 giữ;consecutive discards1→2,plateau3 chư
 Summary e2n-ask-continues-dev-a-summary.json;gate e2n-dev-a-gate-01.json;journal E2n-dev-A-gold-01 appended.
 29 integrity checks;211 unittest/no skips+Ruff PASS;evidence .codex-orchestrator/verification/T002-final-01/.
 T002 commit/push và acceptance ở state.t002_verification + .codex-orchestrator/handoffs/T002.md.
-T006 E10: --normalize-arguments native-only default OFF;schema number/bool + unique enum case/space matching.
-Không suy giá trị/default/required;ambiguous enum giữ nguyên;runtime validation/reference/call accounting vẫn bắt buộc.
-Nested properties/items hỗ trợ;compound/ref schemas bảo toàn;flag vào provenance,đổi flag không resume được.
-Report research/lifemate/e10-argument-normalization-01.json;16 tests mới,full211/no skips,Ruff/no-dev-leak PASS.
-Evidence .codex-orchestrator/verification/T006-e10-01/;commit task E10,hash/push ở state.t006_verification và T006 handoff.
-Chuẩn bị isolated khi E2n chạy,tích hợp sau exit;không model/held-out/P2 use;T007 eval theo budget/plateau.
+T006 E10 correction WAITING: verifier found parent allOf/patternProperties skips left valid scalars as text.
+Isolated fix shares parent traversal predicate;ordinary number/bool decoding retained;default flag OFF.
+Patch .codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch;live source unchanged.
+3 regression tests across8 parent keywords;old code32 failed subtests;staged222/no skips,Ruff/no-dev-leak2 PASS.
+Live219/no skips,Ruff/no-dev-leak2 PASS;report e10-parent-schema-fix-preparation-02.json;no model/held-out use.
+E3n29817/29818 start18:25:39 still running;recheck1800s;do not apply patch until both identities exit.
+After exit:verify patch-manifest/apply,full suite+Ruff+leak,commit/push;T006 not DONE;T007 budget/plateau applies.
+Original49a6e38 implementation preserved;receipt/state.t006_parent_schema_fix;prior outputs and E9 unchanged.
 A0: git pull ff-only đồng bộ; lưu v3; đổi AGENTS; re-gate E1/E2/E3 không chạy model.
 E1 promote dưới luật v3; E2/E3 baseline vẫn discard (delta0,timeouts15).
 research/lifemate/v3-regate.json giữ cả legacy/v3; journal append quyết định mới.
@@ -87,8 +89,8 @@ Report p5-checkpoint-storage-01.json;Adam synthetic resume bit-identical,RNG/cur
 ## Bước tiếp theo
 T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
 Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
-Queue orchestrator: T001/T002/T004/T006 DONE;T003 E3n WAITING detached;T008 G1 next after decision;queue.json read-only.
-T005/T007 chạy E9/E10 khi ngân sách/plateau cho phép;implementation cả hai đã xong; queue.json chỉ đọc.
+Queue orchestrator: T001/T002/T004 DONE;T006 WAITING fix;T003 E3n WAITING detached;T008 G1 next after decision;queue.json read-only.
+T005/T007 chạy E9/E10 khi ngân sách/plateau cho phép;E9 integrated,E10 parent fix WAITING; queue.json chỉ đọc.
 Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
 scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
 Có accumulation/final-short-group, token-weighted eval, patience, provenance/cursor/nonfinite guards.

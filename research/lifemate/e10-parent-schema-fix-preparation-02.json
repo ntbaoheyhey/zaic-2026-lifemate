@@ -1,0 +1,117 @@
+{
+  "id": "T006-E10-parent-schema-preparation-02",
+  "at": "2026-11-02T18:45:07+07:00",
+  "status": "WAITING",
+  "goal_link": "GOAL.md criterion 2",
+  "source_base_commit": "eaf0d759fd46cb102c1f18b01316fb896bfea024",
+  "original_implementation_commit": "49a6e3885138bc41eb3670098ac1918551353467",
+  "issue": "Default-off E10 defers scalar decoding even when normalization skips the parent parameters schema; valid native numeric/bool arguments then fail validation.",
+  "change": "Share the object traversal eligibility predicate between parser and normalizer. Preserve ordinary typed decoding when parent normalization is skipped.",
+  "default": false,
+  "parent_schema_coverage": [
+    "allOf",
+    "anyOf",
+    "oneOf",
+    "not",
+    "if",
+    "$ref",
+    "$dynamicRef",
+    "patternProperties"
+  ],
+  "new_tests": 3,
+  "regression_scope": [
+    "typed integer/number/bool parsing",
+    "validation, execution, history, actual-call accounting",
+    "no new coercion of quoted scalars/enums in skipped parent schemas"
+  ],
+  "patch": ".codex-orchestrator/verification/T006-e10-parent-schema-02/parent-schema-fix.patch",
+  "patch_sha256": "aa46eabb74cf4dd8ed4b20f66d40c891fbaa6fd5c960131249c8c5141f618cd0",
+  "file_manifest": {
+    "src/lifemate/argument_normalization.py": {
+      "original": "8c41879351ceb39a050628f1538559b8d10eebaec794be78a59d19f36ac49059",
+      "patched": "6f5bf3e18b48c42a1f3275d47ca85a6d2387398638a2b26de3e551da4ffb6e9f"
+    },
+    "src/lifemate/native_agent.py": {
+      "original": "8d791501a972e852e3985128a520848256158c51a6ca9e3cb356085968d1c17c",
+      "patched": "34b110e7e381a5ec77e211ddfb6f2ffaa0d0242123b437133e78ee9e1adbb5e3"
+    },
+    "tests/test_argument_normalization.py": {
+      "original": "dbd07d79f07c912e288b69954e5ca3d51c3d3d1a1116113e49c35a6bc3313cae",
+      "patched": "548217ae94dbd448a491d9d4d36ba9cef57afe9655a6018187b56ce65202100e"
+    }
+  },
+  "live_source_modified": false,
+  "patch_applies_to_live_source": true,
+  "verification": {
+    "pre_fix_regression": {
+      "result": "EXPECTED_FAIL",
+      "tests": 19,
+      "failed_subtests": 32,
+      "errors": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/regression-before-02.log"
+    },
+    "staged_regression": {
+      "result": "PASS",
+      "tests": 19,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/regression-after-02.log"
+    },
+    "staged_full_suite": {
+      "result": "PASS",
+      "tests": 222,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/unittest-staged-03.log"
+    },
+    "staged_ruff": {
+      "result": "PASS",
+      "logs": [
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-staged-check-02.log",
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-staged-format-02.log"
+      ]
+    },
+    "staged_no_dev_leak": {
+      "result": "PASS",
+      "tests": 2,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/no-dev-leak-staged.log"
+    },
+    "live_full_suite": {
+      "result": "PASS",
+      "tests": 219,
+      "skips": 0,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/unittest-live.log"
+    },
+    "live_ruff": {
+      "result": "PASS",
+      "logs": [
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-live-check.log",
+        ".codex-orchestrator/verification/T006-e10-parent-schema-02/ruff-live-format.log"
+      ]
+    },
+    "live_no_dev_leak": {
+      "result": "PASS",
+      "tests": 2,
+      "log": ".codex-orchestrator/verification/T006-e10-parent-schema-02/no-dev-leak-live.log"
+    }
+  },
+  "staging_note": "Run the isolated full suite from its staged directory with absolute PYTHONPATH to staged/src; launcher provenance tests use cwd. Scripts are copied unchanged for test imports. Earlier harness failures are retained in logs.",
+  "waiting_on": {
+    "id": "E3n-dev-A-gold-01",
+    "pid": 29817,
+    "worker_pid": 29818,
+    "started": "2026-11-02T18:25:39+07:00",
+    "log": "outputs/logs/e3n-dev-a-gold-01-worker.log",
+    "output": "outputs/e3n-dev-a-gold-01.jsonl"
+  },
+  "recheck_after_s": 1800,
+  "remaining": [
+    "Verify E3n supervisor/worker identity and completion before touching source.",
+    "Check patch manifest against live files, apply patch after job exit, rerun full suite + Ruff + no-dev-leak.",
+    "Update state/HANDOFF, commit and push integrated fix; T006 remains WAITING until this is done."
+  ],
+  "model_jobs_started": 0,
+  "heldout_uses_added": 0,
+  "integrity_checks": 24,
+  "limitations": [
+    "Synthetic CPU tests establish contracts only; no model quality, timing or CUDA claim.",
+    "No E10 inference; existing T007 owns any later evaluation under budget/plateau rules."
+  ]
+}
