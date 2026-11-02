@@ -1,7 +1,7 @@
-# HANDOFF — cập nhật 2026-11-02T09:56:02+07:00, E2 smoke complete
+# HANDOFF — cập nhật 2026-11-02T09:56:58+07:00, E2 full dev-A running; source a675ac4
 ## Giai đoạn và cổng hiện tại
 User đã resume; tiếp tục P2 trực tiếp trong chat chính, không helper/subagent.
-G0 đã qua; P1 xong; P2 iteration2 E2 smoke xong, full dev-A pending; E1 đã hoàn tất/chấm điểm, không chạy lại.
+G0 đã qua; P1 xong; P2 iteration2 E2 smoke xong, full dev-A đang chạy; E1 đã hoàn tất/chấm điểm, không chạy lại.
 Nhánh codex/lifemate-autopilot; draft PR #6 vào codex/lifemate-baseline; chưa merge.
 Workspace /Users/bao/Documents/ChatGPT/zaic; dataset /Users/bao/Downloads/train+public_test.
 ## Cấu hình tốt nhất hiện tại theo tiêu chí giữ/bỏ
@@ -10,7 +10,9 @@ Control dev-A gold16.2171052632/100;12 timeout;P95=30.0255s; audio dev-A chưa �
 Native có điểm cao hơn nhưng KHÔNG được promote vì không qua latency guard §6.2.
 Baseline CLI vẫn mặc định; chưa fine-tune, chưa G1/G2/G3.
 ## Job đang chạy
-Không còn job được ghi nhận; kiểm last_job/output trước khi chạy tiếp.
+E2-ask-continues-dev-A-gold-01: supervisor PID10559, worker PID10561; active=True.
+Snapshot 2026-11-02T09:56:58+07:00: 2/152, ETA khoảng1242s.
+Log outputs/logs/e2-ask-continues-dev-a-gold-01-worker.log; output outputs/e2-ask-continues-dev-a-gold-01.jsonl; command/identity trong state.
 Không sửa src/lifemate hoặc chạy model khác khi job model đang hoạt động.
 ## Bước vừa xong
 E2 smoke01 đủ10, timeout0/error0,2 mẫu có ask-continue,10 repeated asks bị chặn.
@@ -25,7 +27,7 @@ Aggregate research/lifemate/e1-native-dev-a-summary.json; journal đã append E1
 Artifacts outputs/e1-native-dev-a-gold-01.[jsonl,traces.jsonl,run.json,metrics.json].
 Paired outputs/e1-native-vs-control-01.json; gates outputs/e1-native-iteration-gate-01.json và e1-native-g1-pre-01.json.
 Native smoke02 đủ10 không timeout/error; cache parity36/36 outputs,29 hits,0 invalid.
-Native inference source23a7884, full run commit6952eea; không sửa source sau run.
+E1 native inference source23a7884, run commit6952eea. E2 source a675ac4 thêm flag tắt mặc định; không resume E1.
 P4 gold prep: loại1 near-duplicate;1026 train+54 train-heldout theo nhóm transcript.
 1080 samples replay/2472 calls;77 empty,108 ask_plus_action.
 Mỗi renderer baseline/native:3370 train+182 heldout assistant examples; roundtrip7104/7104 qua.
@@ -41,9 +43,11 @@ Hypothesis: không dừng ngay sau ask có thể hoàn tất phần còn khả t
 E2 flag đã implement cho baseline/native; mặc định False giữ nguyên control.
 114 unittest qua (không skip), Ruff lint/format toàn repo qua; CLI --help xác nhận flag.
 E2-ask-continues-smoke-01 đã complete, không chạy lại.
-Launch E2-ask-continues-dev-A-gold-01 full152 outputs/e2-ask-continues-dev-a-gold-01.jsonl; compare G0 control.
+Đã launch E2-ask-continues-dev-A-gold-01 full152; chờ đủ152, không chạy trùng; outputs/e2-ask-continues-dev-a-gold-01.jsonl; compare G0 control.
 --controller baseline --ask-continues --manifest outputs/dev-ab.json --partition dev-A --timeout 30.
-Sau full run: evaluate, paired diagnose với p0-control-dev-a-gold-01.metrics.json, check iteration/G1-pre.
+Sau full run: evaluate -> outputs/e2-ask-continues-dev-a-gold-01.metrics.json.
+Paired diagnose với p0-control-dev-a-gold-01.metrics.json -> outputs/e2-ask-continues-vs-control-01.json.
+check_gates iteration và G1-pre --noop-score 7.2368421052631575; không promote khi chưa đạt.
 E3 --recheck-empty-done chưa code; làm sau E2 theo winner được giữ.
 Nếu baseline vẫn tốt nhất sau E1-E3, dừng P2 hỏi theo §6.4, tiếp tục P4 độc lập.
 P4 còn train ASR/slot filtering/final leak audit và completion-only loader.
