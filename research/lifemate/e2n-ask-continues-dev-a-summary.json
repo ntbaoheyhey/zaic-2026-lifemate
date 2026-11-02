@@ -1,0 +1,500 @@
+{
+  "kind": "Full dev-A gold TRAIN PROXY comparison; not official scorer or competition score",
+  "run_id": "E2n-dev-A-gold-01",
+  "at": "2026-11-02T17:53:51+07:00",
+  "partition": "dev-A",
+  "factor": "ask_continues only on native C1",
+  "control": {
+    "run": "e1-native-dev-a-gold-01",
+    "mode": "gold-transcript-train-diagnostic",
+    "samples": 152,
+    "score": 29.088345864661655,
+    "semantic_proxy_score": 29.735275689223055,
+    "state_match_rate": 0.5263157894736842,
+    "timeouts": 9,
+    "execution_errors": 0,
+    "groups": {
+      "has_write": {
+        "samples": 111,
+        "score": 29.262119262119263,
+        "state_matches": 52,
+        "full_score_samples": 22
+      },
+      "contains_write_including_ask": {
+        "samples": 116,
+        "score": 28.345648604269293,
+        "state_matches": 53,
+        "full_score_samples": 22
+      },
+      "dev-A-rare": {
+        "samples": 25,
+        "score": 22.8,
+        "state_matches": 14,
+        "full_score_samples": 3
+      },
+      "ask_plus_action": {
+        "samples": 14,
+        "score": 12.38095238095238,
+        "state_matches": 6,
+        "full_score_samples": 0
+      },
+      "read_only": {
+        "samples": 9,
+        "score": 33.33333333333333,
+        "state_matches": 9,
+        "full_score_samples": 2
+      },
+      "empty": {
+        "samples": 11,
+        "score": 63.63636363636363,
+        "state_matches": 10,
+        "full_score_samples": 7
+      },
+      "ask_only": {
+        "samples": 7,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      }
+    },
+    "step0_empty_stop": {
+      "has_write|history=True": 4,
+      "empty|history=False": 4,
+      "empty|history=True": 3,
+      "ask_only|history=True": 2,
+      "has_write|history=False": 1,
+      "ask_plus_action|history=True": 1,
+      "ask_plus_action|history=False": 1
+    },
+    "call_recall": {
+      "read": {
+        "matched": 61,
+        "gold": 143,
+        "recall": 0.42657342657342656
+      },
+      "write": {
+        "matched": 87,
+        "gold": 175,
+        "recall": 0.49714285714285716
+      },
+      "meta": {
+        "matched": 0,
+        "gold": 21,
+        "recall": 0.0
+      }
+    },
+    "validation_errors": {
+      "json_or_output_shape": 3,
+      "ungrounded_reference": 14,
+      "argument_schema": 5
+    },
+    "heuristic_taxonomy": {
+      "extra_or_mismatched_write": 78,
+      "missing_write": 69,
+      "possible_fuzzy_argument_mismatch": 32,
+      "possible_nonfuzzy_argument_mismatch": 72,
+      "extra_or_mismatched_read": 66,
+      "missing_read": 68,
+      "tool_name_not_in_gold": 49,
+      "extra_optional_argument": 39,
+      "missing_meta": 21,
+      "possible_premature_stop": 10,
+      "timeout": 9,
+      "possible_history_replay": 1
+    },
+    "recorded_model_steps": 466,
+    "finish_reason_known_steps": 466,
+    "truncated_steps": 4,
+    "truncation_rate_known_steps": 0.008583690987124463,
+    "median_seconds": 13.26285,
+    "p95_seconds": 30.0214
+  },
+  "candidate": {
+    "run": "e2n-dev-a-gold-01",
+    "mode": "gold-transcript-train-diagnostic",
+    "samples": 152,
+    "score": 29.088345864661655,
+    "semantic_proxy_score": 29.61466165413534,
+    "state_match_rate": 0.5197368421052632,
+    "timeouts": 8,
+    "execution_errors": 0,
+    "groups": {
+      "has_write": {
+        "samples": 111,
+        "score": 29.262119262119263,
+        "state_matches": 51,
+        "full_score_samples": 22
+      },
+      "contains_write_including_ask": {
+        "samples": 116,
+        "score": 28.345648604269293,
+        "state_matches": 52,
+        "full_score_samples": 22
+      },
+      "dev-A-rare": {
+        "samples": 25,
+        "score": 22.8,
+        "state_matches": 14,
+        "full_score_samples": 3
+      },
+      "ask_plus_action": {
+        "samples": 14,
+        "score": 12.38095238095238,
+        "state_matches": 6,
+        "full_score_samples": 0
+      },
+      "read_only": {
+        "samples": 9,
+        "score": 33.33333333333333,
+        "state_matches": 9,
+        "full_score_samples": 2
+      },
+      "empty": {
+        "samples": 11,
+        "score": 63.63636363636363,
+        "state_matches": 10,
+        "full_score_samples": 7
+      },
+      "ask_only": {
+        "samples": 7,
+        "score": 0.0,
+        "state_matches": 3,
+        "full_score_samples": 0
+      }
+    },
+    "step0_empty_stop": {
+      "has_write|history=True": 4,
+      "empty|history=False": 4,
+      "empty|history=True": 3,
+      "ask_only|history=True": 2,
+      "has_write|history=False": 1,
+      "ask_plus_action|history=True": 1,
+      "ask_plus_action|history=False": 1
+    },
+    "call_recall": {
+      "read": {
+        "matched": 61,
+        "gold": 143,
+        "recall": 0.42657342657342656
+      },
+      "write": {
+        "matched": 88,
+        "gold": 175,
+        "recall": 0.5028571428571429
+      },
+      "meta": {
+        "matched": 0,
+        "gold": 21,
+        "recall": 0.0
+      }
+    },
+    "validation_errors": {
+      "json_or_output_shape": 3,
+      "ungrounded_reference": 14,
+      "argument_schema": 5
+    },
+    "heuristic_taxonomy": {
+      "extra_or_mismatched_write": 78,
+      "missing_write": 69,
+      "possible_fuzzy_argument_mismatch": 33,
+      "possible_nonfuzzy_argument_mismatch": 72,
+      "extra_or_mismatched_read": 66,
+      "missing_read": 68,
+      "tool_name_not_in_gold": 49,
+      "extra_optional_argument": 39,
+      "missing_meta": 21,
+      "possible_premature_stop": 10,
+      "timeout": 8,
+      "possible_history_replay": 1
+    },
+    "recorded_model_steps": 469,
+    "finish_reason_known_steps": 469,
+    "truncated_steps": 4,
+    "truncation_rate_known_steps": 0.008528784648187633,
+    "median_seconds": 14.014,
+    "p95_seconds": 30.0123
+  },
+  "paired": {
+    "samples": 152,
+    "delta_points": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 0,
+    "lower": 0,
+    "equal": 152,
+    "state_fixed": 1,
+    "state_regressed": 2
+  },
+  "activation": {
+    "e1-native": {
+      "samples": 152,
+      "activated_samples": 0,
+      "activation_events": 0,
+      "executed_ask_calls": 0
+    },
+    "e2n": {
+      "samples": 152,
+      "activated_samples": 0,
+      "activation_events": 0,
+      "executed_ask_calls": 0
+    }
+  },
+  "activation_definition": "Trace events with ask_continued == true; activated_samples counts traces containing at least one such event. Executed ask calls are counted separately from saved actual calls.",
+  "gate": {
+    "gate": "iteration",
+    "passed": false,
+    "checks": {
+      "gain": false,
+      "empty_regression_at_most_two": true,
+      "timeouts_not_increased": true,
+      "relative_latency": true
+    },
+    "delta_points": 0.0,
+    "ci95": [
+      0.0,
+      0.0
+    ],
+    "candidate_score": 29.088345864661655,
+    "note": "Numeric evidence only; no state mutation or held-out use. G1-pre is eligibility for dev-B, not a G1 pass. Absolute CUDA latency remains mandatory at G5.",
+    "rule_version": "v3",
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 63.63636363636363,
+          "state_matches": 10,
+          "full_score_samples": 7
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 63.63636363636363,
+          "state_matches": 10,
+          "full_score_samples": 7
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 29.262119262119263,
+          "state_matches": 52,
+          "full_score_samples": 22
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 29.262119262119263,
+          "state_matches": 51,
+          "full_score_samples": 22
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 12.38095238095238,
+          "state_matches": 6,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 12.38095238095238,
+          "state_matches": 6,
+          "full_score_samples": 0
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 22.8,
+          "state_matches": 14,
+          "full_score_samples": 3
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 22.8,
+          "state_matches": 14,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "absolute_latency_observation": {
+      "control": false,
+      "candidate": false,
+      "cuda_g5_verified": false
+    }
+  },
+  "decision": "discard",
+  "reason": "Discard under v3 section3.2 step6: no score gain (delta0, CI95[0,0], all152 paired scores equal). Empty guard and relative latency pass; ask_continues fires0 times. Keep C1 and leave the flag OFF.",
+  "kept": false,
+  "best_after": "C1",
+  "flag_default_after": false,
+  "p2_v3_after": {
+    "new_iterations": 2,
+    "max_iterations": 10,
+    "consecutive_discards": 2,
+    "plateau_threshold": 3,
+    "plateau_reached": false,
+    "latency_runs": 1,
+    "max_latency_runs": 4
+  },
+  "heldout": {
+    "dev_b_uses": 1,
+    "validation_uses": 0,
+    "new_uses": 0
+  },
+  "completion": {
+    "samples": 152,
+    "paired_traces": 152,
+    "original_87_bytes_preserved": true,
+    "provenance_fields_identical": true,
+    "resume_repairs": [],
+    "integrity_checks_passed": 29,
+    "supervisor_pid": 9057,
+    "worker_pid": 9058,
+    "started": "2026-11-02T17:16:42+07:00",
+    "ended": "2026-11-02T17:33:10+07:00",
+    "returncode": 0
+  },
+  "config": {
+    "command": "infer",
+    "root": "/Users/bao/Downloads/train+public_test",
+    "manifest": "outputs/dev-ab.json",
+    "partition": "dev-A",
+    "limit": null,
+    "output": "outputs/e2n-dev-a-gold-01.jsonl",
+    "split": "train",
+    "backend": "mlx",
+    "no_prefix_cache": false,
+    "controller": "native",
+    "model": "/Users/bao/Documents/ChatGPT/zaic/models/qwen3.5-4b-4bit",
+    "transcripts": null,
+    "asr_model": null,
+    "asr_language": "Vietnamese",
+    "asr_backend": "mlx",
+    "ask_continues": true,
+    "recheck_empty_done": false,
+    "timeout": 30.0,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "compact_tool_spec": false,
+    "context_limit": 16384
+  },
+  "provenance": {
+    "original_inference_commit": "e110b1baf59acb3d22f38cbd26c6c4e8dc9be8aa",
+    "resume_commit": "ca78707e012c2819248c89e0f7eeb7c3c939aa45",
+    "analysis_commit": "49a6e3885138bc41eb3670098ac1918551353467",
+    "source_sha256": {
+      "__init__.py": "cb682ef5367caf94d4d54d6fd6865fdcee59d553ca7a4371012e885e4d15ddfb",
+      "agent.py": "9dc9d9f88a95a556caac605da59655762b990729713ff51e9f5c2177ebcffa77",
+      "asr.py": "a958ea99e8281bc27515ba445e366561c101d53d32ae912ed34d57234be9c1ca",
+      "backends.py": "60293064cba6a4b8ba63ab5438856117ad756cd385d3f02a5ee194a3e62fd4d1",
+      "baseline_agent.py": "3df6e91e03ca336562d95d8d5f198dd30557e58084cfbd3f8326a631e0668439",
+      "cli.py": "0f04e627bf455fcec277cf65bc3b85edd87a30132537db77cd2b1796018d12bd",
+      "data.py": "089690e919b62fc8916ad1c1c7021371d20bf28eb967079b5631772fe067065c",
+      "evaluate.py": "908c63ca2cac6dff52d0e14de94ceb304ff983312ce5b558c1d2eae930c1e9b1",
+      "native_agent.py": "d3f80c0d5e6a5dd8d4256556a4547abe30ec22e8fd1a232fbd429a1723220374",
+      "pipeline.py": "81675d43c9543e24fe57674c9a208e6c3f8d1f93ad3b93c259f4925c600060f7",
+      "run_io.py": "766ff6394e3792aba85c6e617754b2e8c14c5608e373d579f5fe00913cea05be",
+      "telemetry.py": "257b35de96c06151c6e82724badf497c478e9f7cfdca69725f54362e3237b5ec"
+    },
+    "source_note": "Inference source stayed immutable until completion. Later T006 source edits are not part of this run; original source is verified against the resume commit.",
+    "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+    "manifest_sha256": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+    "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+    "splits_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "models": {
+      "llm": {
+        "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+        "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+        "directory": "qwen3.5-4b-4bit",
+        "base_model": "Qwen/Qwen3.5-4B",
+        "base_parameter_count": 4659865088,
+        "license": "Apache-2.0 (upstream Qwen model)"
+      },
+      "asr": {},
+      "declared_parameters": 4659865088,
+      "status": "declared manifest check; not an independent tensor audit"
+    },
+    "llm_model": {
+      "repo_id": "mlx-community/Qwen3.5-4B-4bit",
+      "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+      "directory": "qwen3.5-4b-4bit",
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_parameter_count": 4659865088,
+      "license": "Apache-2.0 (upstream Qwen model)"
+    },
+    "model_sha256": {
+      "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+      "config.json": "f3efc81b2ea8d96a45301037d3ccccbcccdef44a961845c87f286aaddbc6eaaa",
+      "download-manifest.json": "6176a12cf16e7992f116d163c2ef5802cb33d9be92bb0e34aff432ced7086651",
+      "model.safetensors": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db",
+      "model.safetensors.index.json": "52e534c41f7b97708329c85f762e5882bf48bd5955a422c6ae74eba321e6048a",
+      "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516",
+      "processor_config.json": "14932921ca485d458a04dafd8069fbb0a4505622a48208d19ed247115801385b",
+      "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+      "tokenizer_config.json": "e98f1901ac6f0adff67b1d540bfa0c36ac1a0cf59eb72ed78146ef89aafa1182",
+      "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+      "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003"
+    },
+    "reservation_fingerprint": "9d8d385581be8e2566a582fded174a59f38d87ca2ae50b44ed75c106e09c2b00"
+  },
+  "artifacts": {
+    "outputs/e1-native-dev-a-gold-01.jsonl": {
+      "bytes": 51215,
+      "sha256": "193f8b2e3b1a241c88acfab1d9b014e4f3a7b65f3d4e6697ffae14eb23e29765",
+      "samples": 152
+    },
+    "outputs/e1-native-dev-a-gold-01.traces.jsonl": {
+      "bytes": 492158,
+      "sha256": "d528c6ae52696b84a44cd09cc4b6a655ba47eb21bb3a66d6af11fdbff70c8f8f",
+      "samples": 152
+    },
+    "outputs/e2n-dev-a-gold-01.jsonl": {
+      "bytes": 51861,
+      "sha256": "456bff657a2126096b9d6fb83a33a1ad189c1646410e85ec2c015ddb4ab3bf90",
+      "samples": 152
+    },
+    "outputs/e2n-dev-a-gold-01.traces.jsonl": {
+      "bytes": 497284,
+      "sha256": "ea77058f8385c182b459c85c782c7d5a0cb60416d4a26dc85748e712c96031f6",
+      "samples": 152
+    },
+    "outputs/e2n-dev-a-gold-01.run.json": {
+      "sha256": "9c386cbde45e93659485208c85209ac4dffc30437c06e7c2d2234ba59b37f334"
+    },
+    "outputs/e2n-dev-a-gold-01.metrics.json": {
+      "sha256": "b54775e1d7a7427110da9d45115903dc9e50af1227cb1f89c7133e219eee01e3"
+    },
+    "outputs/e2n-vs-c1-dev-a-diagnosis-01.json": {
+      "sha256": "7693e0fd1f5a80c8017bcc5484ad7ea5117162f054c59847050b8b23afade224"
+    },
+    "research/lifemate/e2n-dev-a-gate-01.json": {
+      "sha256": "4e777aa94436f0fff47f92e2c54005bad1aef70b31ce7a86741a843cfe181c72"
+    }
+  },
+  "evidence_directory": ".codex-orchestrator/verification/T002-final-01",
+  "commands": ".codex-orchestrator/verification/T002-final-01/commands.txt",
+  "tests": {
+    "unittest": 211,
+    "skips": 0,
+    "ruff_lint": "pass",
+    "ruff_format": "pass",
+    "formatted_files": 105,
+    "note": "One subprocess ResourceWarning occurred; all tests completed OK. Synthetic tests are not quality evidence."
+  },
+  "measured": [
+    "All 152 effective paired scores equal; CI95[0,0] from 1000 bootstrap resamples, seed2026.",
+    "Candidate8 vs control9 recorded timeouts; P9530.0123s vs30.0214s.",
+    "Candidate and control have0 continuation activations and0 executed ask calls.",
+    "Empty full-score7/11 and dev-A-rare22.8/100 unchanged."
+  ],
+  "interpretation": "No observed benefit from ask_continues on this native run. Since the branch never fired, small timing/state differences do not demonstrate a benefit from continuation.",
+  "limitations": [
+    "Gold-transcript train-proxy evaluation only; audio and official scorer quality remain unmeasured.",
+    "Latency is measured on the Mac using MLX; it is not CUDA/A30 evidence and does not pass G5.",
+    "Zero activations does not establish whether the branch helps when ask is generated."
+  ],
+  "next_task": "T003 E3n (existing queue item), subject to one model slot, smoke/provenance checks, budget and plateau. No new job launched by T002."
+}

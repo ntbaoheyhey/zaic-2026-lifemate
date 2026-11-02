@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T17:41:57+07:00, RUNNING
+# HANDOFF — cập nhật 2026-11-02T17:53:51+07:00, RUNNING
 ## Giai đoạn và cổng hiện tại
 P2, RUNNING: GOAL.md mục0 hủy pause15:03:42 VN; RESUME qua orchestrator được user duyệt.
 Nguồn: research/lifemate/codex-mega-prompt-v3.md thay v2.1 khi khác nhau.
@@ -18,9 +18,15 @@ Native rare22.8 so27.0 trên25 mẫu; luôn theo dõi, chưa có CUDA/A30 eviden
 Không còn job model: E2n supervisor9057/worker9058 đã exit; start17:16:42, ended17:33:10 VN,returncode0.
 E2n đủ152/152,run.json complete;state.running_jobs=[];PID/start/source đã kiểm trước khi tích hợp E10.
 outputs/logs/e2n-dev-a-gold-01-worker.log;outputs/e2n-dev-a-gold-01.jsonl + .traces.jsonl + .run.json giữ nguyên.
-T002 vẫn cần evaluate/bootstrap1000/v3 gate/ask_continued và quyết định;T006 không chấm E2n.
-Không relaunch E2n;best C1 và ngân sách/discards chưa đổi;không suy quality từ completion.
+T002 đã evaluate/bootstrap1000 seed2026/v3 gate:discard;original87 bytes+provenance giữ nguyên,152 trace pairs khớp.
+Không relaunch E2n;best C1 giữ nguyên,discards2;P2 mới2/10,latency1/4,dev-B1/6,validation0/2.
 ## Bước vừa xong
+T002 E2n:score29.0883458647,delta0,CI95[0,0],paired152 equal;ask_continued0 events/0 samples (C1 cũng0).
+Timeout8 so C1=9;P9530.0123s so30.0214s;empty7/11 và rare22.8 giữ nguyên;v3 gain FAIL,latency PASS.
+Discard theo v3§3.2.6,flag OFF,C1 giữ;consecutive discards1→2,plateau3 chưa tới;không suy CUDA/audio.
+Summary e2n-ask-continues-dev-a-summary.json;gate e2n-dev-a-gate-01.json;journal E2n-dev-A-gold-01 appended.
+29 integrity checks;211 unittest/no skips+Ruff PASS;evidence .codex-orchestrator/verification/T002-final-01/.
+T002 commit/push và acceptance ở state.t002_verification + .codex-orchestrator/handoffs/T002.md.
 T006 E10: --normalize-arguments native-only default OFF;schema number/bool + unique enum case/space matching.
 Không suy giá trị/default/required;ambiguous enum giữ nguyên;runtime validation/reference/call accounting vẫn bắt buộc.
 Nested properties/items hỗ trợ;compound/ref schemas bảo toàn;flag vào provenance,đổi flag không resume được.
@@ -76,7 +82,7 @@ T004 phải rebase patch trên E10:git apply --check FAIL tại cli/pipeline/nat
 Không copy đè shared files từ E9 stage;T004 tích hợp sau rebase;T005 inference vẫn theo budget/plateau.
 T001 RESUME-0: trainer library hoàn tất,195 unittest/no skips,Ruff lint+format PASS.
 Report p5-completion-trainer-01.json; evidence .codex-orchestrator/verification/T001-20261102T165752/.
-Queue orchestrator: T001 DONE; T002 E2n WAITING detached → T003 E3n; T004/006 policy CPU, T008 G1.
+Queue orchestrator: T001/T002/T006 DONE;T003 E3n tiếp theo;T004 E9 rebase;T008 G1;queue.json chỉ đọc.
 T005/T007 chạy E9/E10 sau implementation và khi ngân sách/plateau cho phép; queue.json chỉ đọc.
 Sau đó T009/010 ASR/G3, T011 audio, T012/013 trainer/G4, T014 CUDA, T015 G5, T016 bundle.
 scripts/completion_trainer.py có9 CPU tests; RNG MLX0.32.4 restore in-place, exact resume/dropout/Adam.
@@ -104,16 +110,16 @@ Bare nohup từng mất worker; dùng detach_job/launch_job + PID identity/start
 Cache aligned512 có parity:baseline26/26,native36/36. Không tái chạy E1/E2/E3 cũ.
 Ruff ở .venv/bin/ruff; Python ở .venv-full/bin/python; no-dev-leak cần LIFEMATE_DATA_ROOT.
 ## Lịch và hạn (mục 4)
-Hôm nay02/11 VN:A0/CUDA prep/L1 xong;T002 resume E2n từ87 cùng provenance theo GOAL§0.
+Hôm nay02/11 VN:A0/CUDA prep/L1/E2n xong;E2n discard,C1 giữ;T003 E3n theo queue.
 Ngày VN02/11 chưa trễ hạn;RESUME theo GOAL§0;không tạo automation/heartbeat.
 03/11 latency;03–05/11 P2<=10 vòng mới gồm<=4 L;plateau3 discard thì sang việc tiếp.
 04/11 đêm train ASR;05/11 G1;06/11 audio G2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;16/11 freeze.
 Xong sớm thì làm sớm; tới hạn freeze best và chuyển tiếp, không tự đánh dấu gate qua.
 ## Hàng đợi job
-State: E2n complete,await T002 scoring;E3n/P4 ASR planned,chỉ khởi khi slot trống+đủ điều kiện.
-L-analysis/L1 đã chấm/discard,không chạy lại;E2n chưa quyết định;consecutive discards1;P2 mới2/10.
-Sau L-run đủ điều kiện:E2n ask-continues, E3n recheck-empty-done trên best native.
+State: E2n complete/discarded;E3n/P4 ASR planned,chỉ khởi khi slot trống+đủ điều kiện.
+L1/E2n đã chấm/discard,không chạy lại;consecutive discards2;P2 mới2/10;thêm1 discard thì freeze best.
+T003:E3n recheck-empty-done trên C1;smoke10+freeze provenance trước full152,không launch trong T002.
 P4 ASR/full loss/leakage và Kaggle prep độc lập theo lịch; không chờ người.
 ## Compaction
 CLI0.166.0; observed context258400; setting180880 scope total; runtime chưa xác minh.
@@ -126,7 +132,7 @@ Người dùng sẽ cần chạy notebook GPU bằng tài khoản Kaggle; không
 ## Đã bỏ qua vì vượt giới hạn
 Không có. Không chi tiền/thêm model-data/merge/force-push/vượt ngân sách.
 ## Ngân sách held-out
-Dev-B1/6 (G0 replay),validation0/2; P2 cũ3, v3 mới2/10 (E2n reserved); latency1/4; consecutive discards1.
+Dev-B1/6 (G0 replay),validation0/2;P2 cũ3,v3 mới2/10 (L1/E2n complete);latency1/4;consecutive discards2.
 V3§7.3 cho G1 baseline+candidate cặp=1 use; các pair khác tính từng run, journal đủ.
 P4 held-out chỉ metadata id/audio_text để dedup, không labels/results/evaluation.
 splits SHA2565ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4 bất biến.
