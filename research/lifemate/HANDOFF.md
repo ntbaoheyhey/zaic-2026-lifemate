@@ -1,9 +1,9 @@
-# HANDOFF — 2026-11-03T05:16:06+07:00, commit 782cb27
+# HANDOFF — 2026-11-03T05:17:08+07:00, commit 6bad0dd
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-T8 đã chấm E9 đủ 152 mẫu và discard; E10 smoke là job model kế tiếp.
-E9 PID 55550/55553 đã kết thúc đúng identity, exit 0 lúc 05:11:45 VN; hiện slot model trống.
+T8 đang chạy E10 smoke 10 mẫu, chỉ normalize-arguments trên C1+L3; E9 đã discard.
+Supervisor PID 69026, worker PID 69027; bắt đầu 2026-11-03T05:16:08+07:00. Đã kiểm PID, command và start time.
 E9 score 26,725146 so với C1+L3 29,515977; delta −2,790831, CI [−6,068961; 0,107939].
-Log outputs/logs/e9-v4-dev-a-gold-01-worker.log; output outputs/e9-v4-dev-a-gold-01.jsonl và .run.json.
+Log outputs/logs/e10-v4-smoke-01-worker.log; output outputs/e10-v4-smoke-01.jsonl và .run.json.
 E9 timeout 13 so với 6, vượt guard +3; empty mất một mẫu full-score. V4 controller round 1, discard liên tiếp 1.
 E10 chỉ bật --normalize-arguments trên C1+L3, E9 tắt; smoke 10 rồi full 152.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
@@ -49,7 +49,7 @@ Acc1: kaggle/jobs/t9-latency-c1l3/README.md, dataset mới ở outputs/kaggle/t9
 Acc2: kaggle/jobs/t6k-lora-c1l3-main/README.md; dataset-02 có 3389+162 ví dụ train gốc, 8 hash đã kiểm.
 Acc3: kaggle/jobs/t6k-lora-c1l3-lr5e5/README.md; dataset-02 đã kiểm, chỉ đổi LR; GPU/dtype phải khớp acc2.
 Hai runner có completion-only loss, checkpoint optimizer/RNG và resume; unit test không chứng minh GPU chạy được.
-Acc5: kaggle/jobs/audio-c1l3-v4-01/README.md; cần rebuild dataset mới với frontend ASR đã sửa, giữ dataset-02 lịch sử.
+Acc5: kaggle/jobs/audio-c1l3-v4-01/README.md, dùng dataset-03 với ASR đã sửa và Transformers 5.13.0; 764 hashes đã kiểm.
 Acc4 chờ adapter; acc6 dự phòng. Credential luôn nằm ngoài repo.
 ## Đã bỏ qua vì bị cấm (mục 1.2)
 Không merge/force-push, chi tiền, thêm model/data ngoài allowlist, nộp portal hoặc hai model job trên Mac.
