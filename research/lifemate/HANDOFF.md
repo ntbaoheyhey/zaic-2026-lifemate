@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T22:36:28+07:00, RUNNING; T011 audio PREPARED
+# HANDOFF — cập nhật 2026-11-02T22:41:06+07:00, RUNNING; T011 audio WAITING
 ## Giai đoạn và cổng hiện tại
 P2 FROZEN vì3 discard;best C1;T008 G1 đã chốt FAIL latency;tiếp P3/P4/G3 theo v3,không đợi approval.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -30,14 +30,18 @@ Plan g1-confirmation-plan-01.json;reservation g1-reservation-01.json;control sum
 Dev-B CI qua0,gain nhỏ hơn dev-A:possible overfit/sampling variation,chưa kết luận;failure đo được là latency.
 228 full unittest/no skips,Ruff lint+format106 files PASS;evidence .codex-orchestrator/verification/T008-final-01/.
 T008 commit/push receipt trong state.t008_verification và .codex-orchestrator/handoffs/T008.md;no new model/held-out use.
-## T011 P3/G2 audio (criterion5)
-T011 prepared:baseline audio→C1 native audio,152 dev-A IDs/534 WAV;live ASR current+history,all flags OFF.
-Plan g2-audio-plan-01.json;source snapshot outputs/g2-source-01 immutable;local provenance g2-audio-provenance-01.json.
-13 source+7 scripts+21 model+53 runtime hashes pinned;gold/control same152 IDs;no raw content printed.
-Tensor audit g2-model-tensor-audit-01.json:declared5,597,873,664;conservative5,471,715,840<6B;LLM<5B.
-Queue G2-control-dev-A-audio-01 then E7-C1-dev-A-audio-01;detached --resume only;Mac slot free before launch.
-No audio scores/E8/G2 yet;E8 uses candidate ASR;E11 only if numeric/date/money losses large;do not infer CUDA.
+## T011 P3/G2 audio (criterion5) — WAITING
+T011 control RUNNING:G2-control-dev-A-audio-01;supervisor70042/worker70043,start2026-11-02T22:39:21+07:00;PID+identity matched.
+Live baseline audio152 dev-A/534 WAV,current+history ASR;separate ASR time,total30s budget;all optional flags OFF.
+Plan g2-audio-plan-01.json;launch g2-control-audio-launch-01.json;command/PID/log/artifacts in state.running_jobs.
+Worker outputs/logs/g2-control-dev-a-audio-01-worker.log;supervisor same prefix-supervisor.log;tail -n5 only.
+Source outputs/g2-source-01 IMMUTABLE;live src/lifemate+launch/resume scripts locked until control exit for same fingerprint.
+13 source+7 scripts+21 model+53 runtime hashes pinned;original splits unchanged;same152 gold IDs;no raw content printed.
+Tensor audit g2-model-tensor-audit-01.json:declared5.598B/conservative5.472B<6B,LLM<5B;allowlisted release/licence checked.
+Queue E7-C1-dev-A-audio-01 after control exits;same snapshot/IDs/budgets;resume only identical provenance,never duplicate run.
+No score/bootstrap/E8/G2 yet;E8 from candidate ASR;E11 conditional numeric/date/money losses;recheck2400s(~23:20 VN).
 228 full unittest/no skips,Ruff106 PASS;evidence .codex-orchestrator/verification/T011-launch-01/;dev-B2/6,validation0/2.
+Prep29dafad pushed;launch commit/push receipt in state.t011_verification and .codex-orchestrator/handoffs/T011.md.
 ## Bước vừa xong
 T007 DONE:skip E10 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard;P2 frozen C1,normalize-arguments OFF.
 Report e10-dev-a-skip-01.json;journal T007-E10-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
@@ -113,7 +117,7 @@ Không suy CUDA/A30 từM3;unit tests/replay/parity/smoke không phải model qu
 G5 cần CUDA P95<=25s,timeouts<=2%,hard watchdog30s;legacy functions/results giữ nguyên.
 ## Hàng đợi và lịch
 P2 frozen;T008 G1 failed latency,both80/80 scored,journaled;dev-B2/6;T009 ASR complete/audited/journaled.
-Model slot trống;T009 artifacts complete/task SAFETY BLOCKED;T010 G3,T011 audio,T013 LoRA/G4;không duplicate/rerun T009.
+Model slot:T011 control70042/70043 active;candidate next after exit;T009 SAFETY BLOCKED;T010 G3/T013 separate,không rerun T009.
 T005/T007 P2 inference skip vì plateau;E6 chỉ xét đường được phép sauG1 trước08/11,không tự mở lại P2.
 03/11 latency;05/11 G1;train ASR xong sớm02/11(hạn04/11 đêm);06/11 audioG2/G3;06–09/11 LoRA;10/11 G4.
 11–12/11 CUDA;13/11 validation;14–15/11 bundle;freeze16/11;hết hạn freeze best,chuyển tiếp,không claim unmet gate.
