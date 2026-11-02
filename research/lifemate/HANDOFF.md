@@ -1,4 +1,4 @@
-# HANDOFF — cập nhật 2026-11-02T22:09:04+07:00, RUNNING; T009 SAFETY BLOCKED
+# HANDOFF — cập nhật 2026-11-02T22:17:52+07:00, RUNNING; T009 SAFETY BLOCKED
 ## Giai đoạn và cổng hiện tại
 P2 FROZEN vì3 discard;best C1;T008 G1 đã chốt FAIL latency;tiếp P3/P4/G3 theo v3,không đợi approval.
 RESUME qua orchestrator được user duyệt theo GOAL§0; pause15:03:42 VN đã kết thúc.
@@ -31,6 +31,10 @@ Dev-B CI qua0,gain nhỏ hơn dev-A:possible overfit/sampling variation,chưa k�
 228 full unittest/no skips,Ruff lint+format106 files PASS;evidence .codex-orchestrator/verification/T008-final-01/.
 T008 commit/push receipt trong state.t008_verification và .codex-orchestrator/handoffs/T008.md;no new model/held-out use.
 ## Bước vừa xong
+T007 DONE:skip E10 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard;P2 frozen C1,normalize-arguments OFF.
+Report e10-dev-a-skip-01.json;journal T007-E10-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
+228 unittest/no skips,Ruff lint+format106 PASS;evidence .codex-orchestrator/verification/T007-e10-skip-01/.
+Không job model còn chạy;dev-B2/6,validation0/2;commit/push receipt trong state.t007_verification và T007 handoff.
 T005 DONE:skip E9 smoke10/full152 theo v3§1.3/7.2;L1/E2n/E3n=3 discard,plateau đã freeze C1.
 Report e9-dev-a-skip-01.json;journal T005-E9-skip-01;không inference/eval/bootstrap/gate mới,không claim quality.
 225 unittest/no skips,Ruff lint+format PASS106 files;evidence .codex-orchestrator/verification/T005-e9-skip-01/.
@@ -122,7 +126,7 @@ Người dùng chạy notebookGPU bằng tài khoản Kaggle khi sẵn sàng;ch�
 Rebuild CUDA bundle theo best cuối;không dừng việc Mac và không gọi prep là đo CUDA.
 ## Đã bỏ qua vì vượt giới hạn
 Da bo qua vi vuot gioi han: T005/E9 smoke+full inference sau3 discard liên tiếp(v3§7.2);P2 vẫn3/10,latency1/4;freeze C1.
-T007/E10 inference cũng không đủ điều kiện vì plateau;existing G1/P3/P4 tiếp tục,không duplicate task.
+Da bo qua vi vuot gioi han: T007/E10 smoke10+full152 sau3 discard(v3§7.2);P2 vẫn3/10,latency1/4;freeze C1.
 Không chi tiền/thêm model-data/merge/force-push;không submit contest portal.
 ## Ngân sách held-out
 Dev-B2/6 gồm historical1+G1 pair1;validation0/2;P2 cũ3,v3 mới3/10;latency1/4;discards3,plateau frozen.
