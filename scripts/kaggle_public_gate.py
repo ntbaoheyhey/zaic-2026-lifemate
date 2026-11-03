@@ -75,6 +75,7 @@ def frozen_backend_plan(notebook, deployment, gate_run, gate_report, package):
             "cuda_warmup.py",
             "cuda_cached.py",
             "cuda_prefill2048.py",
+            "cuda_exact_cache.py",
         }
         or "scripts/" + settings["ENTRYPOINT"] not in meta["files_sha256"]
     ):

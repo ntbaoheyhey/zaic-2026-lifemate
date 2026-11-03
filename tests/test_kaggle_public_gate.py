@@ -11,13 +11,13 @@ from kaggle_public_gate import frozen_backend_plan, validate_public_smoke
 
 
 class PublicGateTests(unittest.TestCase):
-    def fixture(self, root):
+    def fixture(self, root, entrypoint="cuda_cached.py"):
         package = root / "package"
         (package / "scripts").mkdir(parents=True)
-        source = package / "scripts/cuda_cached.py"
+        source = package / "scripts" / entrypoint
         source.write_text("# frozen synthetic source\n")
         hashes = {
-            "scripts/cuda_cached.py": hashlib.sha256(source.read_bytes()).hexdigest()
+            "scripts/" + entrypoint: hashlib.sha256(source.read_bytes()).hexdigest()
         }
         (package / "package.json").write_text(
             json.dumps(
@@ -30,7 +30,7 @@ class PublicGateTests(unittest.TestCase):
         )
         template = hashlib.sha256((package / "package.json").read_bytes()).hexdigest()
         settings = {
-            "ENTRYPOINT": "cuda_cached.py",
+            "ENTRYPOINT": entrypoint,
             "SAMPLES": 152,
             "ARMS": ["b1"],
             "CUDA_ATTENTION": "memory-efficient",
@@ -94,6 +94,15 @@ class PublicGateTests(unittest.TestCase):
             plan = frozen_backend_plan(*args)
             self.assertEqual(plan["entrypoint"], "scripts/cuda_cached.py")
             self.assertEqual(plan["cuda_attention"], "memory-efficient")
+
+    def test_exact_cache_release_still_requires_its_measured_source(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args = self.fixture(Path(tmp), "cuda_exact_cache.py")
+            plan = frozen_backend_plan(*args)
+            self.assertEqual(plan["entrypoint"], "scripts/cuda_exact_cache.py")
+            (args[-1] / plan["entrypoint"]).write_text("# changed cache\n")
+            with self.assertRaises(ValueError):
+                frozen_backend_plan(*args)
 
     def test_source_notebook_and_gate_drift_block_preparation(self):
         for change in ("source", "notebook", "failed-gate", "smoke", "extra-file"):

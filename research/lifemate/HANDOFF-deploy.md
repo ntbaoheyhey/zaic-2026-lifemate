@@ -10,7 +10,7 @@ Chunk2048 T4/FP16: điểm12,5 so Mac15,0; 4/20 timeout, 0 lỗi, 2 mẫu0call, 
 ## Submission public trên Kaggle
 Chưa chạy. pub-l5-01 của A: 634 mẫu, 5 timeout, 149 mẫu không call. Không đọc prediction public.
 ## Docker
-Chưa build; daemon chưa chạy. Đã xác minh digest image pytorch2.11/cu130 linux/amd64 trong deploy-state.
+Chưa build; image pytorch2.11/cu130 amd64 có Python3.12, Kaggle đo3.13.16; cần runtime gate đúng image trước đóng gói.
 Đã thêm --cuda-dtype float16 cho LLM+ASR; 477 unittest/Ruff PASS, chưa đo CUDA flag mới. Không đổi snapshot chunk2048.
 ## Đã xong / Kế tiếp
 Exact-cache smoke20 đã đóng băng từ EOS2/EOS20, chỉ đổi cache, chunk512; preflight4 và 488 unittest/Ruff331 PASS.
@@ -22,7 +22,7 @@ Cả EOS20 và chunk2048 đã journal đúng một dòng/run; cuda.json giữ đ
 Chunk2048 không cải thiện prefill đầu (6,6722 so6,3893 giây), lượt sau chậm1,4397 so0,4986 do cache làm tròn thô hơn; xem snapshot tại đúng prefix ổn định.
 Report giữ fingerprint BEST/package/template, runtime, đối chiếu call/hash; không tạo summary thứ hai.
 C2 v7-c-prefill2048-a152-01 BLOCKED do parent smoke4timeout; đã preflight4 nhưng không upload/push. Giữ nguyên artifact.
-Public runner đã tích hợp frozen gate, shard317, smoke5 riêng và exact runtime; preflight4 tổng hợp, 482 unittest và Ruff327 PASS. Chưa chạy public.
+Public runner hỗ trợ exact-cache sau cổng152, giữ kiểm source/runtime; 489 unittest và Ruff331 PASS. Chưa chạy public.
 Đã merge A tại a2f62f6; 486 unittest và Ruff329 PASS. Public chưa gửi; snapshot CUDA giữ nguyên.
 A4 gold152 đang chạy bên A từ03:19:56; ASR FT đã bỏ vì timeout5 so1. C không sửa source hoặc state của A.
 Không chạy model Mac, không dùng acc2/acc4/acc5, không dùng dev-B/validation, không ghi BEST.
