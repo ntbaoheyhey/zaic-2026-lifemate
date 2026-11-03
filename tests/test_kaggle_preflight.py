@@ -7,10 +7,57 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from kaggle_inputs import prepare_input, sha256_file
 from kaggle_preflight import preflight, setup_cell
-from prepare_kaggle_v5_audio import measurement_selection
+from prepare_kaggle_v5_audio import (
+    apply_best_snapshot,
+    linear_kernel_plan,
+    measurement_selection,
+)
 
 
 class KagglePreflightTests(unittest.TestCase):
+    def test_audio_snapshot_preserves_new_best_flags_and_rejects_bank_drift(self):
+        meta = {
+            "model_key": "synthetic",
+            "best_id": "old",
+            "fewshot": {"source_pin": {"hash": "same"}},
+        }
+        best = {
+            "id": "new",
+            "commit": "new-commit",
+            "controller": "native",
+            "flags": [
+                "--block-repeated-calls",
+                "--fewshot-token-budget",
+                "2048",
+                "--min-generation-seconds",
+                "3",
+            ],
+            "inference": {
+                "timeout": 30,
+                "max_steps": 10,
+                "max_tokens": 256,
+                "context_limit": 16384,
+            },
+            "llm": {"model_key": "synthetic", "adapter": None},
+            "asr": {
+                "model_key": "qwen3-asr",
+                "context": "none",
+                "postprocess": "none",
+                "language": "Vietnamese",
+                "max_tokens": 256,
+            },
+        }
+        updated = apply_best_snapshot(meta, best, {"hash": "same"})
+        self.assertEqual(updated["config"]["min_generation_seconds"], 3)
+        self.assertEqual(updated["config"]["fewshot_token_budget"], 2048)
+        self.assertEqual(updated["best_id"], "new")
+        self.assertEqual(meta["best_id"], "old")
+        with self.assertRaisesRegex(ValueError, "audited package"):
+            apply_best_snapshot(meta, best, {"hash": "different"})
+        plan = linear_kernel_plan("fla")
+        self.assertEqual(plan["arm"], "b1-fla")
+        self.assertFalse(any("causal-conv1d" in name for name in plan["requirements"]))
+
     def test_asr_eval_exact_setup_passes_four_layouts_without_loading_weights(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

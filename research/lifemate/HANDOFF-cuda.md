@@ -1,7 +1,7 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:39 VN, merge nền 91db2d4
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:42 VN, commit nền 2b2b3f5
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Tiếp tục CUDA theo v5.1; người dùng đã dừng trình duyệt và yêu cầu bỏ qua sharing.
-Acc1 K1 B1 hết 15 phút khi build causal-conv1d, chưa inference; chuyển thử FLA-only.
+Acc1 K1 L5/FLA-only đã qua preflight, chờ gửi; không build causal-conv1d trên GPU.
 Acc2 đã gửi K3 NF4 smoke lúc 20:34:40; kiểm từ 20:44:40, timeout 15 phút.
 Acc5 K5 resume RUNNING lúc 20:32:17; kiểm tiếp từ 20:42:17, timeout job 3 giờ.
 Đây là thời điểm gửi, chưa xác nhận thời điểm bắt đầu GPU; không push trùng.
@@ -17,7 +17,7 @@ K5 base 782.426.112 và adapter 5.046.272 tham số; đây chỉ là smoke, chư
 K0: CLI 2.2.5, 5 tài khoản dùng được; draft PR #8.
 V5.1 đã lưu; ưu tiên K1 rồi K2 audio. Preflight thật bốn bố cục trước mỗi notebook mới.
 K1 sửa BatchEncoding; SDPA memory-efficient opt-in đã kiểm CPU, giữ mặc định auto.
-K1 B1 smoke riêng giữ cùng hai ID/FP16/SDPA, chỉ thêm kernel nhanh cho linear-attention.
+K1 đổi sang best L5, FLA 0.6.0 + convolution Torch fallback; ghi rõ backend b1-fla.
 K3 cap6144 giữ 1044 train/48 heldout; bỏ 1347 gold+59 ASR train và 43 gold heldout.
 K3 map không chồng đã qua forward; bậc NF4 giữ GPU/cap/layer/LR, compute FP16 và LoRA FP32.
 K5 resume checkpoint-5 đã kiểm trainer/data/config cùng optimizer/scheduler/scaler/RNG.
@@ -25,7 +25,7 @@ K5 input eval chỉ ID/audio: 108 nguồn/350 audio heldout train, 152 nguồn/5
 Acc3 đã gửi ASR base smoke lúc 20:37:50; kiểm từ 20:47:50. Nhánh LLM vẫn chờ acc2 qua 50.
 Scorer ASR local kiểm cùng GPU/dtype/source; chưa có quality eval hoặc adapter được giữ.
 Journal có 14 run; không ghi đè outcome hoặc chạy lại T009.
-402 unittest với LIFEMATE_DATA_ROOT và Ruff xanh; các kiểm CPU trước vẫn giữ.
+403 unittest với LIFEMATE_DATA_ROOT và Ruff xanh; các kiểm CPU trước vẫn giữ.
 Checklist/triển khai đã sửa đúng E5, K1/K2/K7/K10; image v4 chưa tương đương CUDA 2.11.
 ## Task kế tiếp
 K1 B1 smoke qua mới gửi full20, rồi K2 đủ 152 audio trước gold.

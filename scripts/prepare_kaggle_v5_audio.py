@@ -1,6 +1,7 @@
 """Prepare a private paired-backend audio job without uploading any weights."""
 
 import argparse
+import copy
 import json
 import shutil
 import subprocess
@@ -10,6 +11,43 @@ from pathlib import Path
 from cuda_latency import digest, verify_bundle
 from kaggle_preflight import setup_cell
 from prepare_kaggle_v5_train import cell
+from prepare_submission_package import best_config
+from submission_entrypoint import runtime_config
+
+from lifemate.fewshot import FewShotBank
+
+
+def apply_best_snapshot(meta, best, bank_pin):
+    if (
+        best["llm"]["model_key"] != meta["model_key"]
+        or best["llm"]["adapter"] is not None
+        or best["asr"]["model_key"] != "qwen3-asr"
+        or best["asr"]["context"] != "none"
+        or best["asr"]["postprocess"] != "none"
+        or best["asr"]["language"] != "Vietnamese"
+        or best["asr"]["max_tokens"] != 256
+        or bank_pin != meta["fewshot"]["source_pin"]
+    ):
+        raise ValueError("Best model/ASR/bank requires a new audited package template")
+    config, _ = best_config(best)
+    config.update(best["inference"])
+    result = copy.deepcopy(meta)
+    result.update(
+        best_id=best["id"], best_commit=best["commit"], config=runtime_config(config)
+    )
+    return result
+
+
+def linear_kernel_plan(mode):
+    if mode not in {"fla", "fla-causal"}:
+        raise ValueError("Unknown linear-attention kernel configuration")
+    requirements = ["flash-linear-attention==0.6.0", "fla-core==0.6.0"]
+    if mode == "fla-causal":
+        requirements.append("causal-conv1d==1.7.0")
+    return {
+        "arm": "b1-fla" if mode == "fla" else "b1-fast",
+        "requirements": requirements,
+    }
 
 
 def measurement_selection(samples, backends, smoke):
@@ -29,10 +67,14 @@ def main():
     parser.add_argument("--samples", type=int, choices=(20, 152), default=20)
     parser.add_argument("--backends", choices=("both", "b0", "b1"), default="both")
     parser.add_argument(
+        "--linear-kernels", choices=("fla", "fla-causal"), default="fla-causal"
+    )
+    parser.add_argument(
         "--cuda-attention", choices=("auto", "memory-efficient"), default="auto"
     )
     args = parser.parse_args()
     selection = measurement_selection(args.samples, args.backends, args.smoke)
+    kernel_plan = linear_kernel_plan(args.linear_kernels)
     job_id = args.job_id
     if not job_id.replace("-", "").isalnum() or len(job_id) > 32:
         parser.error("Use a short alphanumeric job slug")
@@ -52,8 +94,8 @@ def main():
         shutil.copy2(Path("scripts") / source.name, source)
     meta = json.loads((package / "package.json").read_text())
     best = json.loads(Path("research/lifemate/BEST.json").read_text())
-    if best["id"] != meta["best_id"] or best["llm"]["adapter"] is not None:
-        raise ValueError("Snapshot is stale relative to BEST")
+    bank_pin = FewShotBank(best["fewshot_bank"], "outputs/splits.json").pin
+    meta = apply_best_snapshot(meta, best, bank_pin)
     meta.update(
         requires_model_download=True,
         source_commit=subprocess.check_output(
@@ -159,8 +201,13 @@ if "b0" in ARMS:
     b0 = measure("b0-torch")
 if "b1" in ARMS:
     with (WORK / "b1-install.log").open("x") as log:
-        run_stage([sys.executable, "-m", "pip", "install", "--no-build-isolation", "flash-linear-attention==0.6.0", "causal-conv1d==1.7.0"], stdout=log, stderr=subprocess.STDOUT, check=True)
-    b1 = measure("b1-fast")
+        binary = ["--only-binary=:all:"] if LINEAR_KERNELS == "fla" else ["--no-build-isolation"]
+        run_stage([sys.executable, "-m", "pip", "install", *binary, *FAST_REQUIREMENTS], stdout=log, stderr=subprocess.STDOUT, check=True)
+        check = "from transformers.models.qwen3_5 import modeling_qwen3_5 as m; assert m.chunk_gated_delta_rule is not None and m.fused_recurrent_gated_delta_rule is not None; print({'chunk':m.chunk_gated_delta_rule.__module__, 'recurrent':m.fused_recurrent_gated_delta_rule.__module__, 'compiled_causal_conv':m.causal_conv1d_fn is not None})"
+        if LINEAR_KERNELS == "fla":
+            check += "; assert m.causal_conv1d_fn is None"
+        run_stage([sys.executable, "-c", check], env=offline, stdout=log, stderr=subprocess.STDOUT, check=True)
+    b1 = measure(FAST_ARM)
 if len(ARMS) == 2:
     assert b0["gpu_name"] == b1["gpu_name"] and b0["dtype"] == b1["dtype"]
     assert b0["torch_version"] == b1["torch_version"]
@@ -171,6 +218,11 @@ if len(ARMS) == 2:
     cells[0]["source"].append("SAMPLES = " + repr(selection["samples"]) + "\n")
     cells[0]["source"].append("ARMS = " + repr(selection["arms"]) + "\n")
     cells[0]["source"].append("CUDA_ATTENTION = " + repr(args.cuda_attention) + "\n")
+    cells[0]["source"].append("LINEAR_KERNELS = " + repr(args.linear_kernels) + "\n")
+    cells[0]["source"].append(
+        "FAST_REQUIREMENTS = " + repr(kernel_plan["requirements"]) + "\n"
+    )
+    cells[0]["source"].append("FAST_ARM = " + repr(kernel_plan["arm"]) + "\n")
     notebook = {
         "cells": cells,
         "metadata": {
@@ -225,7 +277,7 @@ if len(ARMS) == 2:
         "3. Setup nhận archive hoặc payload đã giải nén; từ chối nhiều gói input.\n"
         "4. Tải checkpoint HF đúng pin và kiểm hash; không upload weights Mac.\n"
         "5. T4 dùng FP16 theo compute capability; cả hai nhánh dùng cùng GPU0 và 20 ID audio.\n"
-        "6. Đo B0 Torch, sau đó cài FLA 0.6.0 và causal-conv1d 1.7.0 để đo B1.\n"
+        f"6. Backend B1 là {kernel_plan['arm']}: {args.linear_kernels}; FLA 0.6.0, convolution Torch fallback khi chọn fla.\n"
         f"7. Tải output về `outputs/kaggle/{job_id}/results/`, chấm local; giữ log khi lỗi.\n"
         "8. Chưa coi smoke/parity là quality gate; cần K2 audio đủ 152 ID trước chọn bundle.\n"
     )

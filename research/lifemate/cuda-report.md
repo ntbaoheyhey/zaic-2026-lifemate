@@ -47,7 +47,7 @@ Input eval CPU đã kiểm 108 nguồn/350 audio heldout và 152 nguồn/534 aud
 Model chỉ nhận ID/audio; CER/WER/recall tên-số được chấm local sau inference.
 Giữ ASR khi CER giảm, recall tên tăng và P95 tăng tối đa một giây; còn cần agent audio.
 
-402 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
+403 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
 Đây là bằng chứng triển khai, không chứng minh chất lượng hoặc tốc độ GPU.
 Quota mới nhất: acc1 4,76/30; acc2 0,29/30; acc3 0,16/30; acc5 0,18/30 giờ.
 Validation 0/2; không dùng dev-B, public prediction hay leaderboard để tuning.
@@ -59,3 +59,7 @@ K10 chưa được kích hoạt: chỉ làm sau K7 và khi người dùng nhắn
 Bậc 2 K3 vẫn OOM, nên bậc 3 dùng NF4/compute FP16 với bitsandbytes 0.50.2
 (MIT, wheel có CUDA 13). Giữ cap6144, hai T4, 16 layer cuối và LR 1e-4.
 Đếm hình dạng tensor gốc để không coi byte NF4 là số tham số; K4 phải dùng base FP16/bf16.
+
+K1 B1 trước đó hết ngân sách khi build causal-conv1d 1.7.0; release không có
+wheel Torch 2.11/Python 3.13. Bản kế tiếp dùng FLA 0.6.0 với convolution Torch fallback,
+ghi tên b1-fla; giữ Torch 2.11 và đưa đủ cờ best L5 vào snapshot mới.

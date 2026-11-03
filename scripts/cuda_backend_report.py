@@ -99,7 +99,7 @@ def main():
     ids = json.loads(args.manifest.read_text())["partitions"]["dev-A"][:20]
     reference = read_rows(args.mac)
     arms, records = {}, []
-    for arm in ("b0-torch", "b1-fast"):
+    for arm in ("b0-torch", "b1-fast", "b1-fla"):
         prediction = args.results / f"{arm}.jsonl"
         if not prediction.exists():
             continue
