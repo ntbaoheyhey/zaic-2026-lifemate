@@ -1,10 +1,11 @@
 # LifeMate — checklist trước khi nộp
 
 Trạng thái 04/11/2026, v7 ba phiên A/B/C: chưa có bundle solution đã xác minh.
-Best nguồn là C1+L3+E5+L5, min-generation-seconds=3. C2 exact-cache đã đo đủ
+Best nguồn đã đổi sang C1+L3+E5+L5+ASR2, min-generation-seconds=3; ASR2 chưa
+qua cổng CUDA152. Trên BEST cũ C1+L3+E5+L5, C2 exact-cache đã đo đủ
 152 dev-A audio trên T4/FP16: 12,7193 điểm so với Mac 14,8183, 12 timeout và
-0 lỗi thực thi; chưa qua cổng. Phép thử tiếp theo chỉ giảm few-shot 2048 xuống
-1024, giữ nguyên BEST và watchdog 30 giây. Báo cáo hiện hành ở
+0 lỗi thực thi; chưa qua cổng. Smoke few-shot1024 của bản cũ hết timeout20 nhưng chưa có chất lượng152;
+đã dừng mở rộng để đo ASR2 đúng BEST mới, giữ watchdog30. Báo cáo hiện hành ở
 [autopilot-report](../research/lifemate/autopilot-report.md). Deploy theo
 [prompt v7 C](../research/lifemate/codex-v7-C.md); A giữ Mac và BEST theo
 [prompt v7 A](../research/lifemate/codex-v7-A.md). C chưa khuyến nghị Docker nào.
