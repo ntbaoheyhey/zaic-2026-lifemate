@@ -1,6 +1,7 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:45:18+07:00, commit nền ef6d716
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:45:18+07:00, commit nền 7ec8f60
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M2 smoke ASR-only đã xong, exit 0; 10 mẫu/33 audio, không thiếu transcript. Chuẩn bị full control.
+M2 control ASR-only đang chạy: supervisor PID 11970, worker PID 11971, bắt đầu 2026-11-03T15:45:37+07:00.
+Log outputs/logs/m2-control-asr-v5-01-worker.log; output outputs/m2-control-asr-v5-01, dự kiến vài phút.
 Đã kiểm PID, command và start time bằng job_status và ps; remote khớp nhánh Mac.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md. user_paused=false trong p2_v5; không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
