@@ -2,7 +2,7 @@
 
 - Nguồn chỉ thị là `research/lifemate/codex-mega-prompt-v5-phien2.md`.
 - Ưu tiên mới 03/11: fine-tune Qwen3.5-4B và Qwen3-ASR trước; giữ các job prompt/controller chưa chạy ở trạng thái chờ. Không gộp dev/validation vào train.
-- Đây là yêu cầu tiếp tục mới; không còn pause ngày 03/11. Tôn trọng mọi stop mới.
+- Yêu cầu mới nhất 03/11 lúc 22:19 VN: tạm dừng phiên này, giữ job acc3 trên Kaggle chạy tiếp; không khởi chạy job mới cho đến khi người dùng yêu cầu tiếp tục.
 - Làm một mình, trực tiếp, liên tục; không helper, subagent hoặc gọi AI khác.
 - Không dùng thư mục điều phối cũ; giữ nguyên lịch sử của chúng.
 - Không tạo checkpoint, lịch hoặc backup định kỳ ngoài ngoại lệ người dùng mới nhất.

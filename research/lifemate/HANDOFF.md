@@ -1,13 +1,13 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T22:01:36+07:00, commit nền b7157ed
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T22:19:51+07:00, commit nền dc875d8
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-Ưu tiên mới: fine-tune cả LLM và ASR trước; 5 job prompt/controller chưa chạy đã được giữ chờ trong state.
+ĐANG TẠM DỪNG theo người dùng; state user_paused=true. Giữ job acc3 chạy tiếp, không tự khởi chạy bước mới.
 M4 audio hoàn tất 152/152 lúc 20:26:20, returncode=0; supervisor/worker cũ 62266/62267 đã thoát.
 L5 giữ theo v5 latency: audio 14,818296, delta +0,375940, CI95 [0; 1,127820]; timeout 8→1, P95 28,0554 giây.
 R1 smoke 10 đã hoàn tất, 0 execution errors, 0 timeout, actual calls khớp; 5 event gom read.
 R1 full gold xong 152/152, hai PID đã thoát; delta −0,111975, gold-filter-fail, không chạy audio.
 ASR đã fine-tune đủ 396 bước, một epoch; model tại models/p2-asr-ft-396-fp16-v5-02, kiểm đúng 196 lớp gộp.
 Acc2 p2-ft-llm-efficient-s5-v5-01 COMPLETE: 5 update thành công/40 ví dụ, 1.229,84 giây; peak 6,60/5,77 GiB.
-Acc3 p2-ft-llm-fla-s5-v5-01 đã gửi 22:01:36, timeout 3.600 giây; chỉ đổi backend linear attention sang FLA 0.6.0.
+Acc3 p2-ft-llm-fla-s5-v5-01 được giữ chạy: thử 5 update với FLA, cap6144, timeout 3.600 giây; chưa full epoch.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST mới C1+L3+E5+L5: native, block-repeated-calls, min-generation-seconds=3; bank E5-v4-02, budget 2.048 token.
 LLM Qwen3.5-4B 4-bit; ASR Qwen3-ASR 0.6B 8-bit, Vietnamese; không context/postprocess/adapter.
@@ -28,8 +28,11 @@ Yêu cầu mới ưu tiên fine-tune hai model; ASR xong, LLM đã học thử �
 Cap6144 chỉ giữ 1.044 ví dụ/386 nguồn; cap8072 giữ đủ 2.450 ví dụ/803 nguồn trong bundle E5 đã kiểm.
 State p2_v5.m7_read_batch giữ base/patch/integrated hash; không áp lại patch đã tích hợp.
 R1 gold đã journal một dòng và một summary. E13/E5a cùng R1 audio giữ chờ theo ưu tiên người dùng.
-Đo FLA trước; nếu qua, thử cap8072 bằng run mới để giữ nhiều dữ liệu. Không resume checkpoint6144 vào dữ liệu8072.
-Sau khi chốt runtime/cap, dùng prepare_p2_llm_continuation.py để resume đúng hash tới50 rồi hết epoch, không đổi provenance.
+Chỉ sau yêu cầu tiếp tục mới: đọc kết quả FLA; nếu qua mới thử cap8072. Không resume checkpoint6144 vào dữ liệu8072.
+Cap8072 đã upload dataset private trên acc2 nhưng CHƯA push kernel; không chạy khi đang pause.
+Đang sửa chưa commit ba file: prepare_p2_llm_recovery.py, prepare_p2_llm_continuation.py và notebook cap8072 để báo tiến độ.
+Cần full test/Ruff, kiểm preflight, cập nhật kernel copy và run.json hash trước khi launch bản notebook mới.
+Các thay đổi chung khác trong working tree không do phiên này tạo; không ghi đè hoặc commit lẫn.
 Nếu BEST đổi tiếp, sửa cờ kế thừa của các queue chưa chạy; mỗi thí nghiệm một yếu tố, giữ source đang dùng bất biến.
 ## Ngân sách (dev-B x/6)
 Dev-B 2/6; validation 0/2 thuộc Phiên 1. M8 chưa đủ điều kiện: tăng audio so E5 chỉ +0,375940, dưới +3.
@@ -42,4 +45,4 @@ Notebook baseline người dùng gửi v11: Qwen3-4B/baseline, 132/634 timeout (
 pub-baseline-01 abandoned-by-user, không resume; không merge/force-push, chi tiền, thêm model/data hoặc nộp portal.
 Không helper/subagent/AI khác. Không tạo lịch mới; tôn trọng mọi pause/stop mới.
 ## Việc người dùng làm
-Chưa cần thao tác; ASR đã fine-tune và xuất xong, tiếp tục LLM. BEST chưa đổi vì adapter chưa qua quality gate.
+Phiên đang dừng; acc3 tiếp tục độc lập và tự kết thúc lượt thử. Chờ người dùng yêu cầu tiếp tục; BEST chưa đổi.
