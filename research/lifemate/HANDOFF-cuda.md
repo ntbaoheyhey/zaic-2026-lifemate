@@ -2,7 +2,7 @@
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Tiếp tục CUDA theo v5.1; người dùng đã dừng trình duyệt và yêu cầu bỏ qua điều tra sharing.
 K1 smoke 01 lỗi OOM 2,13 GiB trên T4; tokenizer đã sửa, giữ nguyên hai outcome (một timeout, một lỗi).
-Đang chuẩn bị smoke 02 với SDPA tiết kiệm bộ nhớ; có flag tắt mặc định, kiểm CPU tương đương.
+Smoke02 SDPA tiết kiệm bộ nhớ đã qua preflight bốn bố cục; có flag tắt mặc định và kiểm CPU tương đương.
 K3 smoke5 cap6144 lỗi device tại norm đầu decoder; chưa tới optimizer update, không nâng bậc OOM.
 K5 smoke5 COMPLETE, checkpoint đã tải; hiện không còn job GPU đang chạy theo status cuối.
 ## Best đang đóng gói (theo BEST.json, commit)
@@ -24,7 +24,7 @@ Journal có 11 run, đúng một dòng mỗi run; không ghi đè outcome hoặc
 377 unittest với LIFEMATE_DATA_ROOT, Ruff, tokenizer CPU, bốn kiểm mask/gradient ASR xanh.
 ## Task kế tiếp
 K1 smoke02 ≤15 phút qua mới gửi full20; sau đó K2 đủ 152 audio trước gold.
-Sửa K3 map thiết bị bị chồng root/decoder, giữ cap6144 và mọi layer/hyperparameter; chạy smoke5 mới.
+K3 đã sửa map không chồng root/decoder, giữ cap6144 và mọi layer/hyperparameter; chuẩn bị smoke5 mới.
 K5 resume checkpoint-5 trong job full mới sau K1 được gửi; kiểm đầy đủ provenance và RNG/optimizer.
 Acc3 tiếp tục chờ acc2 qua 50 update. K10 chỉ sau K7 và khi người dùng nhắn đúng train full.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)

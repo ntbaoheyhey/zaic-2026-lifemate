@@ -86,11 +86,14 @@ def lr_at(step, total, peak):
 
 
 def layer_device_map(total_layers, gpu_count):
-    """Keep tied embeddings/head together while placing whole decoder layers."""
+    """Disjoint module map; overlapping root keys give child hooks the wrong GPU."""
     if gpu_count != 2 or total_layers < 2:
         raise ValueError("The audited model-parallel layout requires two GPUs")
     return {
-        "": 0,
+        "model.visual": 0,
+        "model.language_model.embed_tokens": 0,
+        "model.language_model.rotary_emb": 0,
+        "lm_head": 0,
         "model.language_model.norm": 1,
         **{
             f"model.language_model.layers.{i}": int(i >= total_layers // 2)
