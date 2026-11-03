@@ -1,7 +1,7 @@
 # HANDOFF v7 Phiên C (Deploy) — 2026-11-04T02:51:14+07:00, commit nền ec8c452
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 acc3 v6-cuda-eos-s20-01 COMPLETE kiểm lúc 02:48:21; kết quả đã tải/chấm local, provenance PASS.
-Không kiểm lại job terminal. C2 acc1 giữ PREPARED, bị chặn bởi timeout smoke20.
+Đang chuẩn bị acc3 v7-c-prefill2048-s20-01: chỉ chunk512→2048, nguyên prompt/model/watchdog; preflight4 PASS.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST C1+L3+E5+L5; audio Mac 14,818296, timeout 1/152, P95 28,0554 giây.
 EOS20 T4/FP16: điểm 12,5 so Mac cùng20 15,0; timeout 2/20, 0 lỗi, 2 mẫu không call, P95 30,2898 giây.
@@ -21,12 +21,12 @@ Phân tích dev-A: cache đã tái dùng, lượt đầu prefill 6–8 giây v�
 Report giữ fingerprint BEST/package/template, runtime, đối chiếu call/hash; không tạo summary thứ hai.
 C2 v7-c-l5-audio152-01 acc1 PREPARED; preflight4 lặp 02:46 PASS; chưa upload/push vì C1 chưa đạt.
 Module chia/gộp shard giữ call timeout, chặn lệch ID/GPU/source/model; chỉ nhận report PASS152 khớp fingerprint run.
-Đã merge A tại 5b642f3; full unittest 473 PASS, Ruff 321 file PASS. Public còn thiếu smoke5/entrypoint EOS, chưa gửi.
+Đã merge A tại 5b642f3; runner chunk2048: full unittest 475 PASS, Ruff 324 file PASS. Public chưa gửi.
 A đang chạy ASR fine-tune dev-A: PID 16909, bắt đầu 02:27:03; giữ nguyên PID 25559 từ 03/11 23:23:41.
 Không chạy model Mac, không dùng acc2/acc4/acc5, không dùng dev-B/validation, không ghi BEST.
 ## Giờ GPU (acc1, acc3)
 Quota kiểm trực tiếp 02:26 VN: acc1 còn 24,04 giờ; acc3 còn 28,54 giờ trước EOS20.
-Inventory 02:27 VN: 10 job acc1 và 11 job acc3 đều terminal trước khi gửi EOS20.
+Inventory acc1 02:52: 96 terminal, 3 QUERY_ERROR notebook cũ; không thấy RUNNING. Trước dùng phải rõ 3 trạng thái.
 Nếu cả hai hết giờ thì chờ reset 07/11 07:00 VN; không mượn tài khoản B.
 ## Việc người dùng làm
 acc3, notebook-zaic26-v6-cuda-eos-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
