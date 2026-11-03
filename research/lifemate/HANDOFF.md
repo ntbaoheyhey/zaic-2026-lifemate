@@ -1,4 +1,4 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T19:43:36+07:00, commit nền 9bd7c5f
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T19:59:49+07:00, commit nền a042e63
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 M4 audio đang chạy: supervisor PID 62266, worker PID 62267; bắt đầu 2026-11-03T19:43:18+07:00.
 Log outputs/logs/m4-l5-audio-v5-01-worker.log; output outputs/m4-l5-audio-v5-01.jsonl; dự kiến khoảng 40–45 phút, cập nhật theo tiến độ thật.
@@ -28,8 +28,10 @@ M4 gold không cần chạy lại; CI lower bằng 0, không dùng làm lý do n
 M4 gold giữ một journal row pending-completion lịch sử; kết quả cuối nằm trong summary đã liên kết.
 Summary gold đã có, không ghi đè hoặc tạo summary thứ hai cho run này.
 M4-L5-audio-v5-01 đang chạy, CHƯA có journal row; khi xong chấm một summary rồi thêm đúng một dòng.
-Sau M4: M5 E13 audio, M6 E5a audio, M7 controller và M8 nếu đủ điều kiện.
-E5 audio không cắt token 0/441; nhóm mất điểm khác chỉ một mẫu optional thừa. Chọn M7 sau E13/E5a; E14/E15 còn thiếu bằng chứng.
+Theo yêu cầu mới xử lý timeout: sau M4 ưu tiên M7 R1, rồi E13/E5a; M8 chỉ khi đủ điều kiện.
+R1 staged tại outputs/m7-read-batch-prepared-v5-01/read-batch.patch; 361 tests và Ruff xanh; CHƯA sửa source đang chạy.
+R1 chỉ gom read có argument đã có trước lượt sinh; vẫn chặn write, ID mới và result lỗi. Gate gold v4 iteration → audio v5 controller.
+State giữ base/patch hash và lệnh R1, E13, E5a. Nếu BEST đổi, cập nhật cờ kế thừa trước launch; không chạy riêng mẫu đã soi để chọn kết quả.
 ## Ngân sách (dev-B x/6)
 Dev-B 2/6; validation 0/2 thuộc Phiên 1. Không thêm held-out ở phiên này.
 ## Kết quả từ Phiên 1 đã đọc

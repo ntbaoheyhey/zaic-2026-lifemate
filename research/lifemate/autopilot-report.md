@@ -29,7 +29,11 @@ Audio là thước đo chính, đối chứng là best hiện tại trên cùng 
 
 Rà lại output E5 đã hoàn tất, không chạy thêm model: gold có 0/471 lượt sinh bị cắt và audio có 0/441. Chưa có lý do tăng giới hạn token. Trên 24 mẫu thuộc nhóm mất điểm "khác" của M1, audio có 18 mẫu thiếu write và 12 mẫu lệch argument không fuzzy; các dấu hiệu có thể trùng nhau và chưa chứng minh nguyên nhân. Chỉ một mẫu trong nhóm này có argument optional thừa, nên chưa ưu tiên thêm một policy loại optional.
 
-M1 đã thấy 22 mẫu audio không gọi tool trong khi gold có call đều kết thúc bằng văn bản không rỗng, không lỗi parser hoặc cắt output. E15 chưa đủ bằng chứng. Lỗi reference đã có phản hồi yêu cầu lấy ID từ tool đọc; không thêm một nhắc lại tương tự khi chưa thấy cơ chế mới. Chạy E13 và E5a trước, rồi dùng lỗi còn lại để chọn M7; không lặp lại các nhánh đã loại chỉ để lấp hàng đợi.
+M1 đã thấy 22 mẫu audio không gọi tool trong khi gold có call đều kết thúc bằng văn bản không rỗng, không lỗi parser hoặc cắt output. E15 chưa đủ bằng chứng. Lỗi reference đã có phản hồi yêu cầu lấy ID từ tool đọc; không thêm một nhắc lại tương tự khi chưa thấy cơ chế mới.
+
+Theo yêu cầu mới soi và thử xử lý timeout, đã kiểm đúng một mẫu dev-A bị timeout ở cả E5 và M4 audio. ASR làm mất điều kiện thời gian; controller còn bỏ các đề xuất read tiếp theo sau mỗi observation barrier, buộc model sinh lại. Rà aggregate trên E5 cho thấy cơ hội gom read có tham số đã được grounding ở 12 mẫu audio/13 lượt và 14 mẫu gold/16 lượt. Đây là cơ hội tĩnh, không phải phép đo chất lượng hoặc tốc độ.
+
+R1 được chuẩn bị riêng với cờ mặc định tắt `--batch-grounded-reads`: chỉ tiếp tục chuỗi tool có kind=read, đủ argument required và reference đã có trước lượt sinh; vẫn dừng trước write, ID mới, tool không khả dụng, result lỗi hoặc chưa xong. Mọi actual call, giới hạn call và deadline được giữ. Bản staged qua 361 kiểm thử (11 mới) và Ruff; source của M4 đang chạy không thay đổi. Sau M4, ưu tiên smoke và gold v4 iteration cho R1, chỉ xác nhận audio theo v5 controller nếu qua. E13/E5a còn trong queue; lỗi ASR chưa được giải quyết và không dùng transcript gold để tự vá input.
 
 ## Kết quả đã đo
 
