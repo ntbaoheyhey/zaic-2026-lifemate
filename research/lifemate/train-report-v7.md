@@ -26,3 +26,5 @@ Notebook và dataset giữ private. Người dùng cần mở Share, thêm group
 Tại lúc dừng, selected checkpoint và hai model LLM đã xác minh đầy đủ. Tải các checkpoint fast còn lại đã dừng, giữ 48 file local và 2 partial; chưa audit đủ. CLI size không khớp bytes thật nên không dùng để xác nhận hoàn tất. Monitor cục bộ đã dừng; main giữ nguyên trạng thái lần kiểm 06:26.
 
 Follow-up mới lưu tại `research/lifemate/codex-v7-B-kaggle-followup.md`: mọi model run và gộp adapter của B chuyển lên Kaggle acc2/acc4/acc5; bỏ yêu cầu MLX mới. Hai mục registry hiện chưa có `kaggle_source` đã xác minh. Bước ưu tiên sau khi được tiếp tục là notebook gộp FP16 trên Kaggle rồi công bố nguồn private cùng hash để A/C dùng trực tiếp. Mọi so sánh chất lượng mới phải cùng T4×2/dtype/pip; các số Mac ở trên chỉ là lịch sử.
+
+Quota đo riêng theo yêu cầu người dùng lúc 04/11 06:46 VN: acc2 còn 22,91/30 giờ, acc4 còn 23,36/30 giờ, acc5 còn 27,64/30 giờ; tổng 73,91 giờ. API ghi reset 07/11 07:00 VN. Phiên và heartbeat vẫn PAUSED; không kiểm status hay chạy job mới.

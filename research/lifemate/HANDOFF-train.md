@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T06:45:28+07:00, commit nền 97b0792
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T06:46:36+07:00, commit nền aa7a775
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
 - ĐÃ DỪNG theo lệnh mới: “đọc rồi lưu handoff rồi dừng”. Đã đọc toàn bộ follow-up, lưu nguyên văn tại research/lifemate/codex-v7-B-kaggle-followup.md. Chờ người dùng cho tiếp tục; không tự kiểm Kaggle hoặc khởi chạy tác vụ.
 - Heartbeat LifeMate v7 B — tiếp tục mỗi giờ, id lifemate-v7-b-ti-p-t-c-m-i-gi, vẫn PAUSED. Chưa bật lại, chưa đổi prompt lịch; khi được resume phải cập nhật prompt theo follow-up trước khi bật đúng lịch này.
@@ -31,8 +31,8 @@
 - Chỉ dùng acc2/acc4/acc5. A dùng acc1, C dùng acc3. Nhường tài khoản phải ghi outputs/handoff/accounts.json; bên nhận chỉ dùng khi có dòng nhường, không tự lấy tài khoản của A/C.
 - Giữ các file fast đã tải, chỉ xử lý bổ sung khi cần kiểm checkpoint; không tải trọng số gộp lớn về Mac. Đọc kết quả A qua git fetch/git show như v7, không journal trùng đánh giá của A.
 ## Giờ GPU (acc2, acc4, acc5)
-- Số cuối: acc2 dùng 7,09/còn 22,91 giờ lúc 06:27; acc5 dùng 2,36/còn 27,64 lúc 06:27. acc4 dùng 2,31/còn 27,69 lúc 02:27 đã cũ; job còn chạy có thể tiếp tục tiêu quota.
-- Fast train wall 5,7361 giờ, không phải quota chính xác từng job. Mỗi tài khoản một GPU job; không gửi job dài khi còn dưới 3 giờ. Reset đã ghi 07/11 07:00 VN; chưa kiểm quota mới trong lượt dừng.
+- Quota đo theo yêu cầu riêng lúc 04/11 06:46 VN: acc2 dùng 7,09/còn 22,91 giờ; acc4 dùng 6,64/còn 23,36 giờ; acc5 dùng 2,36/còn 27,64 giờ. Tổng còn 73,91 giờ. Chỉ gọi quota, không kiểm status hoặc khởi chạy job; phiên vẫn PAUSED.
+- Fast train wall 5,7361 giờ, không phải quota chính xác từng job. Mỗi tài khoản một GPU job; không gửi job dài khi còn dưới 3 giờ. Reset đã ghi 07/11 07:00 VN; đã kiểm quota riêng theo yêu cầu, không resume phiên.
 ## Việc người dùng làm (chia sẻ notebook vào group)
 - Notebook/dataset luôn private. Với các run đã push trước: acc2 fast, acc4 main, acc5 ASR2 smoke/epoch, mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link chỉ ở metadata local hoặc train-state → share_actions, không commit danh tính.
 - Không có yêu cầu Share mới vì chưa push thêm. Chờ người dùng cho tiếp tục; lịch vẫn PAUSED.
