@@ -18,13 +18,14 @@ Audio là thước đo chính, đối chứng là best hiện tại trên cùng 
 | M3 agent audio với A1 bf16 | 15,911654; delta +1,469298; CI [−0,768405; 4,147165]; timeout 9 | Loại theo v5: gain dưới 2 và CI lower không dương; BEST không đổi |
 | M4 L5 gold | 152 mẫu, 32,425856; delta +0,614035, CI [0; 1,622807]; timeout 5→1, P95 29,3629→27,6988 giây | Qua latency gold; chỉ diagnostic, cần full audio trước khi đổi BEST |
 | M4 L5 audio | 14,818296; delta +0,375940, CI [0; 1,127820]; timeout 8→1, P95 30,0176→28,0554 giây | Giữ theo v5 latency; BEST thành C1+L3+E5+L5 |
+| M7 R1 smoke | 10/10 hoàn tất, 0 timeout/lỗi thực thi, actual calls khớp; 5 event gom read | Qua kiểm vận hành; full gold 152 đang chạy, chưa quyết định chất lượng |
 | M6 chuẩn bị E5a | 530 ví dụ train với T009 ASR; max 892 token, giữ call/result/ranking | Chưa chạy agent |
 
 [BEST.json](BEST.json) là cấu hình chuẩn để Phiên 1 đóng gói. Best hiện tại là C1+L3+E5+L5: gold 32,425856; audio 14,818296; 1 timeout audio, P95 28,0554 giây. L5 giữ vì giảm timeout với CI lower >−1; CI lower của delta điểm bằng 0 nên không gọi là tăng điểm có ý nghĩa thống kê. Prompt không đổi, training bundle hiện tại vẫn khớp. Dev-B 2/6; validation 0/2 thuộc Phiên 1.
 
 ## Kết quả CUDA
 
-Đã đọc journal CUDA gồm 12 run: bảy K3 lỗi, bốn K1 lỗi và K5 smoke hoàn tất. K1 smoke mới nhất lỗi watchdog, chưa có memory observation để kết luận là OOM. K5 chạy 5 update FP16 trên T4 trong 31,89195 giây, peak 2,03759 GiB; adapter có 5.046.272 tham số được kiểm từ tensor header. Chưa có CER/recall hoặc phép đo quality/latency inference đầy đủ. Adapter PEFT đã có local nhưng evaluator Mac hiện chỉ nạp checkpoint MLX đầy đủ, còn TransformersASR yêu cầu CUDA; chưa có đường CPU/MPS/MLX adapter đã kiểm. Phiên 1 tiếp tục train và đánh giá CUDA, Mac chưa đánh giá checkpoint smoke này.
+Đã đọc journal CUDA gồm 13 run: tám K3 lỗi, bốn K1 lỗi và K5 smoke hoàn tất. K1 smoke mới nhất lỗi watchdog, chưa có memory observation để kết luận là OOM. K5 chạy 5 update FP16 trên T4 trong 31,89195 giây, peak 2,03759 GiB; adapter có 5.046.272 tham số được kiểm từ tensor header. Chưa có CER/recall hoặc phép đo quality/latency inference đầy đủ. Adapter PEFT đã có local nhưng evaluator Mac hiện chỉ nạp checkpoint MLX đầy đủ, còn TransformersASR yêu cầu CUDA; chưa có đường CPU/MPS/MLX adapter đã kiểm. Phiên 1 tiếp tục train và đánh giá CUDA, Mac chưa đánh giá checkpoint smoke này.
 
 Notebook baseline do người dùng gửi (version 11) đã hoàn tất 634 public samples với 132 timeout (20,82%), 0 execution errors và 0 unknown states; latency_passed=false. Notebook dùng Qwen3-4B với baseline controller, khác BEST Mac Qwen3.5-4B/native/E5, và chỉ thấy GPU 0 dù runtime cấp hai T4. SUBMISSION_READY xác nhận file hợp lệ, không xác nhận latency đạt. Chỉ đọc cấu hình và tổng hợp vận hành; không xem prediction public hoặc dùng số này để chọn policy. BEST Mac vẫn chưa phải bản đã chứng minh đạt trên CUDA.
 
@@ -36,7 +37,7 @@ M1 đã thấy 22 mẫu audio không gọi tool trong khi gold có call đều k
 
 Theo yêu cầu mới soi và thử xử lý timeout, đã kiểm đúng một mẫu dev-A bị timeout ở cả E5 và M4 audio. ASR làm mất điều kiện thời gian; controller còn bỏ các đề xuất read tiếp theo sau mỗi observation barrier, buộc model sinh lại. Rà aggregate trên E5 cho thấy cơ hội gom read có tham số đã được grounding ở 12 mẫu audio/13 lượt và 14 mẫu gold/16 lượt. Đây là cơ hội tĩnh, không phải phép đo chất lượng hoặc tốc độ.
 
-R1 được chuẩn bị riêng với cờ mặc định tắt `--batch-grounded-reads`: chỉ tiếp tục chuỗi tool có kind=read, đủ argument required và reference đã có trước lượt sinh; vẫn dừng trước write, ID mới, tool không khả dụng, result lỗi hoặc chưa xong. Mọi actual call, giới hạn call và deadline được giữ. Sau khi M4 kết thúc, đã xác minh PID thoát và base/patch hash rồi tích hợp R1. Bộ 361 kiểm thử đầy đủ (11 mới) và Ruff đều qua; source không bị sửa trong lúc M4 chạy. Tiếp theo là smoke và gold v4 iteration cho R1, chỉ xác nhận audio theo v5 controller nếu qua. E13/E5a còn trong queue; lỗi ASR chưa được giải quyết và không dùng transcript gold để tự vá input.
+R1 được chuẩn bị riêng với cờ mặc định tắt `--batch-grounded-reads`: chỉ tiếp tục chuỗi tool có kind=read, đủ argument required và reference đã có trước lượt sinh; vẫn dừng trước write, ID mới, tool không khả dụng, result lỗi hoặc chưa xong. Mọi actual call, giới hạn call và deadline được giữ. Sau khi M4 kết thúc, đã xác minh PID thoát và base/patch hash rồi tích hợp R1. Bộ 361 kiểm thử đầy đủ (11 mới) và Ruff đều qua; source không bị sửa trong lúc M4 chạy. Smoke R1 đã qua 10/10 với 5 event gom read và không timeout/lỗi thực thi; full gold v4 iteration đang chạy. Chỉ xác nhận audio theo v5 controller nếu qua. E13/E5a còn trong queue; lỗi ASR chưa được giải quyết và không dùng transcript gold để tự vá input.
 
 ## Kết quả đã đo
 
