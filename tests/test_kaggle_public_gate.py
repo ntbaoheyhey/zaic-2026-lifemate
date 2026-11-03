@@ -8,9 +8,42 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from kaggle_public_gate import frozen_backend_plan, validate_public_smoke
+from kaggle_public_shards import require_public_reference
 
 
 class PublicGateTests(unittest.TestCase):
+    def trial_fixture(self, root):
+        notebook, deployment, run, report, package = self.fixture(root)
+        document = json.loads(notebook.read_text())
+        document["cells"][0]["source"] = [
+            line.replace("SAMPLES = 152", "SAMPLES = 20")
+            for line in document["cells"][0]["source"]
+        ]
+        notebook.write_text(json.dumps(document))
+        deployment["notebook_sha256"] = hashlib.sha256(
+            notebook.read_bytes()
+        ).hexdigest()
+        deployment["samples"] = run["samples"] = report["samples"] = 20
+        report.update(
+            gate={"passed": False, "reasons": ["requires-152-dev-A-audio"]},
+            operational_smoke_passed=False,
+            execution_errors=0,
+            watchdog_seconds=30,
+            timeouts=3,
+        )
+        report["gate_run_fingerprint"] = hashlib.sha256(
+            json.dumps(run, sort_keys=True).encode()
+        ).hexdigest()
+        auth = {
+            "user_approved": True,
+            "scope": "single-ungated-public-trial",
+            "approved_at": "2026-11-04T07:00:00+07:00",
+            "job_id": "synthetic-public",
+            "reference_id": report["id"],
+            "reference_fingerprint": report["gate_run_fingerprint"],
+        }
+        return (notebook, deployment, run, report, package), auth
+
     def fixture(self, root, entrypoint="cuda_cached.py", dtype_policy=None):
         package = root / "package"
         (package / "scripts").mkdir(parents=True)
@@ -97,6 +130,83 @@ class PublicGateTests(unittest.TestCase):
             self.assertEqual(plan["entrypoint"], "scripts/cuda_cached.py")
             self.assertEqual(plan["cuda_attention"], "memory-efficient")
             self.assertIsNone(plan["cuda_dtype"])
+
+    def test_trial_needs_explicit_approval_and_does_not_mark_failed_gate_passed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args, auth = self.trial_fixture(Path(tmp))
+            before = copy.deepcopy(args[3])
+            with self.assertRaises(ValueError):
+                frozen_backend_plan(*args)
+            plan = frozen_backend_plan(*args, trial_authorization=auth)
+            self.assertEqual(plan["entrypoint"], "scripts/cuda_cached.py")
+            self.assertEqual(args[3], before)
+            for change in (
+                {"user_approved": False},
+                {"scope": "all-future-runs"},
+                {"reference_fingerprint": "other-run"},
+                {"reference_id": "other-reference"},
+            ):
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    frozen_backend_plan(*args, trial_authorization={**auth, **change})
+            (args[-1] / plan["entrypoint"]).write_text("# unmeasured change\n")
+            with self.assertRaises(ValueError):
+                frozen_backend_plan(*args, trial_authorization=auth)
+
+    def test_trial_still_blocks_incomplete_or_unverified_execution(self):
+        for change in ("incomplete", "error", "unverified", "watchdog"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                args, auth = self.trial_fixture(Path(tmp))
+                run, report = args[2:4]
+                if change == "incomplete":
+                    run["status"] = "running"
+                    report["gate_run_fingerprint"] = hashlib.sha256(
+                        json.dumps(run, sort_keys=True).encode()
+                    ).hexdigest()
+                    auth["reference_fingerprint"] = report["gate_run_fingerprint"]
+                elif change == "error":
+                    report["execution_errors"] = 1
+                elif change == "unverified":
+                    report["provenance_verified"] = False
+                else:
+                    report["watchdog_seconds"] = 60
+                with self.assertRaises(ValueError):
+                    require_public_reference(run, report, auth)
+
+    def test_trial_smoke_allows_timeouts_but_blocks_changed_models_and_uncertain_calls(
+        self,
+    ):
+        with tempfile.TemporaryDirectory() as tmp:
+            args, auth = self.trial_fixture(Path(tmp))
+            reference, report = args[2:4]
+            smoke = copy.deepcopy(reference)
+            smoke["samples"] = 5
+            summary = {
+                "samples": 5,
+                "execution_errors": 0,
+                "uncertain_tool_calls": 0,
+                "validation": {"unknown_state_hashes": 0},
+                "watchdog_seconds": 30,
+                "timeouts": 2,
+            }
+            self.assertEqual(
+                validate_public_smoke(
+                    summary, smoke, reference, report, trial_authorization=auth
+                ),
+                "PASS_WITH_TIMEOUT_WARNINGS",
+            )
+            with self.assertRaises(ValueError):
+                validate_public_smoke(
+                    {**summary, "uncertain_tool_calls": 1},
+                    smoke,
+                    reference,
+                    report,
+                    trial_authorization=auth,
+                )
+            smoke["models"]["asr"] = "unmeasured"
+            with self.assertRaises(ValueError):
+                validate_public_smoke(
+                    summary, smoke, reference, report, trial_authorization=auth
+                )
 
     def test_explicit_dtype_is_carried_from_the_measured_runtime(self):
         with tempfile.TemporaryDirectory() as tmp:

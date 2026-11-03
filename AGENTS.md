@@ -1,6 +1,6 @@
-# LifeMate v7 — Phiên A, Kaggle; đang tạm dừng
+# LifeMate v7 — Phiên A, Kaggle; khởi tạo public thử theo người dùng
 
-- Chỉ thị mới nhất: người dùng yêu cầu đọc, lưu HANDOFF, chuyển việc submission sang Kaggle rồi dừng; không làm việc mới. State user_paused=true và lịch A PAUSED; chỉ tiếp tục khi người dùng yêu cầu.
+- Chỉ thị mới nhất: người dùng yêu cầu A khởi tạo submission và xác nhận “Tạo bản submission thử trên Kaggle, cho phép bỏ gate hiện tại”. A được chạy đúng một bản private634 ASR2 trên acc3; giữ nguyên model/source/runtime/watchdog30, ghi ungated trial, không đổi BEST. Lịch A vẫn PAUSED, không mở lại nghiên cứu khác.
 - Nguồn: `research/lifemate/codex-v7-kaggle-follow-up.md` ghi đè phần xung đột của `research/lifemate/codex-v7-A.md`; các luật còn lại giữ nguyên. Lệnh dừng mới nhất ưu tiên hơn yêu cầu chạy liên tục trong prompt cũ.
 - A làm một mình ở repo chính, chỉ commit/push `codex/lifemate-autopilot`, cập nhật draft PR #7; không helper/subagent/AI khác, orchestrator, trình duyệt hoặc lịch mới.
 - Mọi model run trên Kaggle. Mac chỉ git, code, test/Ruff, preflight, đóng gói, Kaggle CLI, chấm prediction CPU nhẹ, Docker build và CPU2 kiểm cấu trúc.
@@ -8,7 +8,7 @@
 - Tài khoản: A acc1 đánh giá; B acc2/acc4/acc5 train và merge; C acc3 CUDA, public và Docker. Chỉ mượn khi `outputs/handoff/accounts.json` có dòng nhường hợp lệ.
 - A ghi state/HANDOFF/research của A và hai BEST; B sở hữu `outputs/train-state.json`, `outputs/handoff/models.json`; C sở hữu `outputs/deploy-state.json`, `outputs/handoff/cuda.json`. A chỉ đọc file B/C.
 - Public A giao C qua `outputs/handoff/public-requests.json`: config, best_commit, status=requested. Không tạo public Mac; không tự sửa trạng thái paused hoặc reservation của B/C.
-- Yêu cầu hiện tại pub-asr2-kaggle-request-01 đã bàn giao C/acc3, chưa push notebook do thiếu gate CUDA152 đạt đúng cấu hình. Không khởi chạy đánh giá mới trong lượt dừng này.
+- Yêu cầu pub-asr2-kaggle-request-01 được A tiếp quản riêng cho job v7-a-pub-asr2-trial-01 theo lệnh mới; C không tạo trùng. Ngoại lệ bỏ gate chỉ bản thử này, các bản sau vẫn cần gate; không sửa state/reservation hoặc bật lịch C.
 - Khi A được tiếp tục: control đầu tiên là C1+L3+E5+L5 với ASR/LLM gốc, CUDA sửa EOS, acc1, audio152 dev-A. Dùng smoke20 đã xác nhận từ C; thiếu thì smoke20 trước.
 - Sau control: A1 chỉ ASR FT vòng1 FP16; A3 LLM từ B gold rồi audio và tổ hợp; A4/A5 mỗi lần một yếu tố. B giao `kaggle_source` và hash; merge trên Kaggle, truyền bằng kernel_sources/dataset private, không tải9GB rồi upload lại.
 - Số Mac cũ là lịch sử. Mọi so giữ/bỏ từ nay cùng Kaggle T4×2, dtype và version pip; mọi run ghi platform/gpu/dtype.

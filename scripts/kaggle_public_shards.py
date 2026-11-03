@@ -26,13 +26,25 @@ def shard_ids(ids, index, count=2):
 
 
 def prepare_shard(root, output, index):
+    return _prepare_public(root, output, index)
+
+
+def prepare_full_public(root, output):
+    """Copy the complete input once for an explicitly authorized trial."""
+    return _prepare_public(root, output, None)
+
+
+def _prepare_public(root, output, index):
     """Only input/audio/catalog/runtime and opaque initial environments are copied."""
     root, output = Path(root), Path(output)
     if output.exists():
         raise ValueError("Preserve existing public shard")
     source = root / "public_test"
     rows = read_jsonl(source / "public_test.jsonl")
-    ids = shard_ids([row["id"] for row in rows], index)
+    all_ids = [row["id"] for row in rows]
+    ids = shard_ids(all_ids, 0 if index is None else index)
+    if index is None:
+        ids = all_ids
     membership = set(ids)
     selected = [row for row in rows if row["id"] in membership]
     if any({"label", "final_state", "audio_text"} & row.keys() for row in selected):
@@ -79,8 +91,8 @@ def prepare_shard(root, output, index):
     for sid, directory in environments.items():
         shutil.copytree(directory, target / "public_test_environment" / sid)
     return {
-        "index": index,
-        "count": 2,
+        "index": 0 if index is None else index,
+        "count": 1 if index is None else 2,
         "samples": len(ids),
         "selection_sha256": hashlib.sha256("\n".join(ids).encode()).hexdigest(),
         "dataset_sha256": hashlib.sha256(payload).hexdigest(),
@@ -106,6 +118,38 @@ def require_passed_gate(gate_run, gate_report):
         or gate_report.get("runtime") != gate_run["config"].get("device")
     ):
         raise ValueError("Public inference requires this exact passed CUDA gate")
+
+
+def require_public_reference(run, report, trial_authorization=None):
+    """Keep release gates strict; a user-approved trial preserves its failed gate."""
+    if trial_authorization is None:
+        return require_passed_gate(run, report)
+    auth = trial_authorization
+    fingerprint = hashlib.sha256(json.dumps(run, sort_keys=True).encode()).hexdigest()
+    if (
+        auth.get("user_approved") is not True
+        or auth.get("scope") != "single-ungated-public-trial"
+        or not auth.get("job_id")
+        or not auth.get("approved_at")
+        or auth.get("reference_id") != report.get("id")
+        or auth.get("reference_fingerprint") != fingerprint
+        or report.get("gate_run_fingerprint") != fingerprint
+        or report.get("provenance_verified") is not True
+        or run.get("samples") not in {20, 152}
+        or report.get("samples") != run.get("samples")
+        or run.get("status") != "complete"
+        or run.get("mode") != "live-audio"
+        or run.get("transcripts_sha256") is not None
+        or run["config"].get("split") != "train"
+        or report.get("execution_errors") != 0
+        or report.get("watchdog_seconds") != 30
+        or report.get("package_sha256") != run["config"].get("package_sha256")
+        or report.get("configuration") != run["config"].get("controller")
+        or report.get("runtime") != run["config"].get("device")
+    ):
+        raise ValueError(
+            "Trial needs explicit authorization and verified CUDA evidence"
+        )
 
 
 def merge_actual_shards(shards, ids, gate_run, gate_report):

@@ -10,7 +10,7 @@ from pathlib import Path
 from cuda_latency import digest, verify_bundle
 from kaggle_preflight import preflight, setup_cell
 from kaggle_public_gate import frozen_backend_plan
-from kaggle_public_shards import prepare_shard
+from kaggle_public_shards import prepare_full_public, prepare_shard
 from prepare_kaggle_v5_train import cell
 from submission_entrypoint import verify_package
 
@@ -28,14 +28,29 @@ def main():
     parser.add_argument(
         "--cuda-handoff", type=Path, default=Path("outputs/handoff/cuda.json")
     )
-    parser.add_argument("--shard-index", type=int, choices=(0, 1), required=True)
+    parser.add_argument("--shard-index", type=int, choices=(0, 1))
+    parser.add_argument("--trial-request", type=Path)
+    parser.add_argument("--full-public", action="store_true")
     parser.add_argument("--smoke-only", action="store_true")
     args = parser.parse_args()
     if not args.job_id.replace("-", "").isalnum() or len(args.job_id) > 32:
         raise ValueError("Invalid job identifier")
     deployment = json.loads((args.gate_job / "run.json").read_text())
-    handoff = json.loads(args.cuda_handoff.read_text())
-    reports = [r for r in handoff["runs"] if r["id"] == deployment["id"]]
+    authorization = None
+    if args.trial_request:
+        request = json.loads(args.trial_request.read_text())
+        authorization = request["trial_authorization"]
+        if authorization.get("job_id") != args.job_id:
+            raise ValueError("Trial authorization belongs to a different job")
+        reports = [json.loads(Path(authorization["reference_report"]).read_text())]
+    else:
+        handoff = json.loads(args.cuda_handoff.read_text())
+        reports = [r for r in handoff["runs"] if r["id"] == deployment["id"]]
+    if args.full_public:
+        if authorization is None or args.shard_index is not None:
+            raise ValueError("Full public requires an authorized single-job trial")
+    elif args.shard_index is None:
+        raise ValueError("Select a shard or the full authorized public trial")
     if len(reports) != 1:
         raise ValueError("Require one scored gate in the CUDA handoff")
     report = reports[0]
@@ -45,7 +60,12 @@ def main():
         raise ValueError("BEST changed since the gate; repeat CUDA validation")
     frozen = args.gate_job / "payload/package"
     backend = frozen_backend_plan(
-        args.gate_job / "kernel/notebook.ipynb", deployment, gate_run, report, frozen
+        args.gate_job / "kernel/notebook.ipynb",
+        deployment,
+        gate_run,
+        report,
+        frozen,
+        trial_authorization=authorization,
     )
     if not json.loads((frozen / "package.json").read_text()).get(
         "requires_model_download"
@@ -63,9 +83,13 @@ def main():
         )
     verify_bundle(payload / "dev-a-input", audio=True)
     verify_package(payload / "package")
-    selection = prepare_shard(args.root, payload / "public-input", args.shard_index)
-    if selection["samples"] != 317:
-        raise ValueError("Expected one half of the official 634 public samples")
+    selection = (
+        prepare_full_public(args.root, payload / "public-input")
+        if args.full_public
+        else prepare_shard(args.root, payload / "public-input", args.shard_index)
+    )
+    if selection["samples"] != (634 if args.full_public else 317):
+        raise ValueError("Expected the complete public input or one exact half")
     for name in (
         "kaggle_submission_job.py",
         "kaggle_public_gate.py",
@@ -77,7 +101,10 @@ def main():
     write_json(
         payload / "public-plan.json",
         {
+            "job_id": args.job_id,
             "best_id": best["id"],
+            "trial_authorization": authorization,
+            "quality_gate_passed": report["gate"]["passed"],
             "backend": backend,
             "selection": selection,
             "smoke_only": args.smoke_only,
@@ -87,7 +114,7 @@ def main():
     write_json(
         payload / "kaggle-manifest.json",
         {
-            "kind": "gated-public-audio-v7",
+            "kind": "public-trial-v7" if authorization else "gated-public-audio-v7",
             "best_id": best["id"],
             "files_sha256": {
                 str(p.relative_to(payload)): digest(p)
@@ -105,7 +132,7 @@ def main():
         dataset / "dataset-metadata.json",
         {
             "id": dataset_id,
-            "title": "LifeMate private gated public " + args.job_id,
+            "title": "[Dataset]ZAIC26_" + args.job_id,
             "licenses": [{"name": "other"}],
             "description": "Private inputs, audio, opaque environments and immutable gated source. No labels or final states.",
         },
@@ -119,7 +146,9 @@ def main():
 import os, subprocess
 plan = json.loads((BUNDLE / "public-plan.json").read_text())
 assert plan["smoke_samples"] == 5
-assert plan["selection"]["samples"] == 317
+assert plan["selection"]["samples"] == (634 if plan["selection"]["count"] == 1 else 317)
+assert plan["selection"]["count"] in (1, 2)
+assert plan["selection"]["count"] != 1 or plan.get("trial_authorization")
 """,
     )
     execute = cell("""
@@ -149,7 +178,7 @@ subprocess.run([sys.executable, str(BUNDLE / "setup/kaggle_submission_job.py"),
         kernel / "kernel-metadata.json",
         {
             "id": args.owner + "/notebook-zaic26-" + args.job_id,
-            "title": "LifeMate gated public " + args.job_id,
+            "title": "[Notebook]ZAIC26_" + args.job_id,
             "code_file": "notebook.ipynb",
             "language": "python",
             "kernel_type": "notebook",
@@ -167,6 +196,10 @@ subprocess.run([sys.executable, str(BUNDLE / "setup/kaggle_submission_job.py"),
             "id": args.job_id,
             "status": "prepared",
             "platform": "kaggle",
+            "gpu": report["runtime"].get("gpu_name"),
+            "dtype": report["runtime"].get("dtype"),
+            "trial_authorization": authorization,
+            "quality_gate_passed": report["gate"]["passed"],
             "best_id": best["id"],
             "source_commit": subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], text=True

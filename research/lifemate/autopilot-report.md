@@ -1,5 +1,9 @@
 # LifeMate — báo cáo v7 Phiên A, 2026-11-04T06:47:08+07:00
 
+## Public thử được người dùng cho phép — 04/11/2026
+
+Người dùng yêu cầu khởi tạo submission và xác nhận bỏ gate cho đúng một bản thử private ASR2 trên acc3. Smoke20 đã hoàn tất:3 timeout/20, P9530,298935giây, không lỗi thực thi; gate vẫn chưa đạt. Job v7-a-pub-asr2-trial-01 đang đóng gói634 mẫu, giữ model/source/runtime/watchdog30 đã đo; không đổi BEST, không mở lại nghiên cứu hoặc lịch tự chạy. Code hỗ trợ trial có543 unittest và Ruff lint/format PASS.
+
 Phiên A đã dừng theo người dùng; lịch cũ A đã PAUSED. Từ follow-up mới, mọi model run chuyển lên Kaggle: A acc1, B acc2/acc4/acc5, C acc3; Mac chỉ làm việc hỗ trợ. Số Mac dưới đây giữ làm lịch sử, mọi quyết định giữ/bỏ tiếp theo phải so cùng T4×2, FP16 và phiên bản pip. Chưa chạy control Kaggle mới.
 
 Yêu cầu tạo public ASR2 đã bàn giao qua `outputs/handoff/public-requests.json` cho C/acc3, trạng thái requested. Chưa push job public vì chưa có gate CUDA152 đạt đúng cấu hình; giữ117 mẫu public Mac đã dừng. CPU kiểm tokenizer hoàn tất5.082 chuỗi, không lệch token/decode. Không phát sinh đánh giá hoặc charge mới trong lần dừng này.

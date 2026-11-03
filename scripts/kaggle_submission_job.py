@@ -63,7 +63,7 @@ def main():
     sys.path[:0] = [str(setup), str(package / "scripts"), str(package / "src")]
     from cuda_latency import digest, verify_bundle
     from kaggle_public_gate import validate_public_smoke
-    from kaggle_public_shards import require_passed_gate
+    from kaggle_public_shards import require_public_reference
     from submission_entrypoint import verify_package
 
     manifest = json.loads((payload / "kaggle-manifest.json").read_text())
@@ -89,7 +89,10 @@ def main():
     plan = json.loads((payload / "public-plan.json").read_text())
     gate_run = json.loads((payload / "gate-run.json").read_text())
     gate_report = json.loads((payload / "gate-report.json").read_text())
-    require_passed_gate(gate_run, gate_report)
+    authorization = plan.get("trial_authorization")
+    if authorization is not None and authorization.get("job_id") != plan.get("job_id"):
+        raise ValueError("Trial authorization belongs to a different job")
+    require_public_reference(gate_run, gate_report, authorization)
     if plan["backend"]["gate_run_fingerprint"] != gate_report["gate_run_fingerprint"]:
         raise ValueError("Public backend differs from the passed gate")
     root = payload / "public-input"
@@ -167,7 +170,9 @@ def main():
     )
     summary = json.loads((work / "smoke.summary.json").read_text())
     run = json.loads((work / "smoke.run.json").read_text())
-    outcome = validate_public_smoke(summary, run, gate_run, gate_report)
+    outcome = validate_public_smoke(
+        summary, run, gate_run, gate_report, trial_authorization=authorization
+    )
     print(json.dumps({"smoke": outcome, "timeouts": summary["timeouts"]}), flush=True)
     if plan["smoke_only"]:
         return
@@ -194,6 +199,8 @@ def main():
                 "timeouts": public_summary["timeouts"],
                 "platform": "kaggle",
                 "gpu": device["gpu_name"],
+                "ungated_trial": authorization is not None,
+                "quality_gate_passed": gate_report["gate"]["passed"],
             }
         ),
         flush=True,
