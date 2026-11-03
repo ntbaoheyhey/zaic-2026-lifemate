@@ -1,6 +1,6 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T04:50:18.981627+07:00, commit nền faee7c9
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T05:23:30.169699+07:00, commit nền dd19f65
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
-acc1: v7-c-exactcache-a152-01 RUNNING lúc 04:58 VN; kiểm tiếp sau 05:08:41 VN; đủ152 audio, chưa suy kết quả.
+acc1: exactcache-a152-01 COMPLETE; đã tải/chấm/kiểm provenance. Không còn job GPU C chạy trên acc1.
 acc3: fixedfp16-s2-02 COMPLETE; slug thật kết thúc s2-01. Đã tải và chấm local; acc3 không có job GPU C đang chạy.
 Snapshot riêng từ EOS2/EOS20 chỉ đổi giữ đúng cuối prefix; chunk 512, model, prompt, few-shot và watchdog 30 giây giữ nguyên.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
@@ -8,7 +8,7 @@ BEST C1+L3+E5+L5: audio Mac 14,818296; timeout 1/152; P95 28,0554 giây.
 EOS20 T4/FP16: điểm 12,5 so Mac cùng 20 mẫu 15,0; timeout 2/20, không lỗi, 2 mẫu không call; P95 30,2898 giây.
 Chunk2048 T4/FP16: điểm 12,5; timeout 4/20, không lỗi, 2 mẫu không call; P50 22,1307 / P95 30,2863 giây. Đã bỏ.
 Exact-cache T4/FP16: điểm 12,5 so Mac20 15,0; timeout1/20, lỗi0, không call2, P50 19,8007/P95 29,8809. Smoke vận hành PASS.
-Chưa có cổng CUDA152 PASS; smoke20 không chứng minh điểm đủ152. cuda.json giữ lịch sử, BEST không đổi.
+C2 exact-cache152 T4/FP16 FAIL: điểm12,719298 so Mac14,818296 (−2,098997); timeout12/152, lỗi0, không call23; P50 19,895/P95 30,297 giây.
 ## Submission public trên Kaggle
 Chưa chạy. BEST trùng pub-l5-01 của A (634 mẫu,5 timeout,149 không call); không tạo trùng, không đọc prediction public.
 Public runner giữ đúng dtype đã đo, frozen gate, shard 317, smoke5 và kiểm source/runtime; exact-cache chỉ sau cổng152 tương ứng.
@@ -18,13 +18,13 @@ prepare_cuda_release khóa package/runtime, ghép đúng Python và constraints 
 Explicit FP16 smoke2 T4 PASS: 0 timeout, 0 lỗi, 0 không call; P50 13,499/P95 17,144 giây; policy thực tế float16. Chưa có cổng152.
 Đã seal package FP16 explicit: outputs/release/v7-c-fixedfp16-smoke-package-01, 59 file khớp hash CUDA; SHA a3d82ff50faae845851c3c4577400e45cf5b75aee6db028a8fe4d17ad101c765. Chưa qua gate.
 Docker CPU structural2 PASS: 2 input, 2 audio, không model/prediction; đây là package smoke, final release vẫn cần cổng152 đúng entrypoint.
-Smoke2 fixed-FP16 có đúng một journal row được bổ sung kết quả, giữ metadata submit; provenance/hash/tensor verified. Đã soạn fixedfp16-a152-01 acc3, preflight4 PASS; chưa push, chỉ chạy nếu C2 PASS/BEST giữ nguyên. Release entrypoint152 vẫn còn sau đó.
+Fixed-FP16 smoke2 PASS, full152 fixedfp16-a152-01 đã preflight nhưng BLOCKED vì C2 fail; giữ nguyên artifact, chưa push.
 ## Đã xong / Kế tiếp
 Đã merge origin/codex/lifemate-autopilot tại 3a107c8; chỉ aggregate/HANDOFF, giữ nguyên frozen source các job đang chạy.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
 501 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format341 file PASS; preflight mới chặn title/slug lệch trước upload.
 Exact-cache smoke20/full152 qua preflight4; explicit-FP16 smoke2 đã xong; không chạy model Mac.
-C2 đã gửi sau smoke20 và preflight4 PASS; mỗi run một journal row; report hỗ trợ audit smoke2 nhưng cổng vẫn bắt buộc152.
+Kế tiếp C2: soi5 mẫu dev-A mất điểm nhiều nhất để kiểm port, rồi chỉ giảm few-shot2048→1024; preflight/smoke trước full152, watchdog30 giữ nguyên.
 Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048/exact-cache đã journal đúng một dòng mỗi run.
 Chunk2048 không giảm prefill đầu (6,6722 so 6,3893 giây), lượt sau chậm hơn (1,4397 so 0,4986); đây là căn cứ thử exact-cache.
 A đã loại A4 sau audio; đang chạy ASR2 agent audio152, supervisor PID90141 đã kiểm. BEST vẫn C1+L3+E5+L5, chưa final_candidate.

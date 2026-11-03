@@ -1,0 +1,78 @@
+{
+  "id": "v7-c-exactcache-a152-01",
+  "platform": "kaggle",
+  "best_id": "C1+L3+E5+L5",
+  "best_sha256": "fefc82c2eabef5c37db6e919adc7726a6b07bacf4bb64f51a1ba1c03bd63b9ab",
+  "configuration": {
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 2048,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false
+  },
+  "package_sha256": "c3f9e88cb40ed6c892e529322310762fa81b281d10bf540fc0c2434bbbe0fa73",
+  "gate_run_fingerprint": "5a24f0389dac4796f1603bcb38e83b843ea4377b87634d3589566760d09182b0",
+  "template_sha256": "0b323616acff5e5dc2ccf54577b30c7d954647593084f94d94099f47b38e53dc",
+  "runtime": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "dtype": "float16",
+    "python_version": "3.13.16",
+    "packages": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.12.0",
+      "numpy": "2.1.3"
+    },
+    "seed": 2026,
+    "attention_backend": "memory-efficient"
+  },
+  "source_commit": "9381d99dd797cbb2405ce292cf8bcde546b55e9f",
+  "results": "outputs/kaggle/v7-c-exactcache-a152-01/results",
+  "gpu": "Tesla T4",
+  "dtype": "float16",
+  "samples": 152,
+  "timeouts": 12,
+  "execution_errors": 0,
+  "p50_seconds": 19.89466154050001,
+  "p95_seconds": 30.29707431299994,
+  "zero_call_samples": 23,
+  "cuda_peak_observed_gib": 10.778226375579834,
+  "conservative_tensor_total": 5597873664,
+  "observed_parameter_pairs": [
+    [
+      4539265536,
+      782426112
+    ]
+  ],
+  "watchdog_seconds": 30,
+  "cuda_score_with_recorded_timeouts": 12.390350877192983,
+  "paired_mac_zero_call_samples": 32,
+  "ordered_calls_equal": 35,
+  "state_hash_equal": 81,
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "timeouts-over-3",
+      "audio-score-below-mac-minus-1"
+    ],
+    "cuda_proxy_score": 12.719298245614036,
+    "paired_mac_proxy_score": 14.818295739348374,
+    "delta_points": -2.0989974937343376,
+    "official_score_claim": false
+  },
+  "operational_smoke_passed": false,
+  "provenance_verified": true
+}
