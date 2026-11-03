@@ -32,6 +32,7 @@ BOOLEAN_FLAGS = (
     "normalize_arguments",
     "ask_policy_fix",
     "block_repeated_calls",
+    "asr_aware_prompt",
 )
 
 
@@ -91,6 +92,7 @@ def runtime_config(config):
         "max_tokens",
         "context_limit",
         "soft_stop_seconds",
+        "min_generation_seconds",
         "fewshot_token_budget",
         *BOOLEAN_FLAGS,
     }
@@ -103,6 +105,7 @@ def runtime_config(config):
         "max_tokens": 256,
         "context_limit": 16384,
         "soft_stop_seconds": 0,
+        "min_generation_seconds": 0,
         "fewshot_token_budget": 2048,
         **dict.fromkeys(BOOLEAN_FLAGS, False),
         **config,
@@ -132,14 +135,22 @@ def runtime_config(config):
         or result["soft_stop_seconds"] < 0
     ):
         raise ValueError("Invalid soft-stop budget")
+    if (
+        not isinstance(result["min_generation_seconds"], (int, float))
+        or not math.isfinite(result["min_generation_seconds"])
+        or result["min_generation_seconds"] < 0
+    ):
+        raise ValueError("Invalid minimum generation budget")
     if result["controller"] != "native" and any(
         result[k]
         for k in (
             "compact_tool_spec",
             "normalize_arguments",
             "ask_policy_fix",
+            "asr_aware_prompt",
             "block_repeated_calls",
             "soft_stop_seconds",
+            "min_generation_seconds",
         )
     ):
         raise ValueError("Native-only options cannot be attached to baseline")

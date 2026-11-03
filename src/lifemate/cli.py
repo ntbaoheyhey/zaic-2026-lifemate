@@ -147,11 +147,20 @@ def main():
                 help="Verified original-train native demonstration bank",
             )
             p.add_argument("--fewshot-token-budget", type=int, default=2048)
+            p.add_argument("--min-generation-seconds", type=float, default=0.0)
+            p.add_argument("--asr-aware-prompt", action="store_true")
         else:
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
     args = parser.parse_args()
     if args.command == "infer":
+        if args.asr_aware_prompt and args.controller != "native":
+            parser.error("--asr-aware-prompt supports --controller native only")
+        if (
+            not math.isfinite(args.min_generation_seconds)
+            or args.min_generation_seconds < 0
+        ):
+            parser.error("--min-generation-seconds must be finite and nonnegative")
         if args.fewshot_bank and args.controller != "native":
             parser.error("--fewshot-bank supports native only")
         if args.fewshot_token_budget <= 0:
@@ -159,7 +168,9 @@ def main():
         if not math.isfinite(args.soft_stop_seconds) or args.soft_stop_seconds < 0:
             parser.error("--soft-stop-seconds must be finite and nonnegative")
         if (
-            args.block_repeated_calls or args.soft_stop_seconds
+            args.block_repeated_calls
+            or args.soft_stop_seconds
+            or args.min_generation_seconds
         ) and args.controller != "native":
             parser.error("Latency controls support --controller native only")
     if args.command == "infer" and args.ask_policy_fix and args.controller != "native":
@@ -400,6 +411,8 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 ask_policy_fix=getattr(args, "ask_policy_fix", False),
                 block_repeated_calls=getattr(args, "block_repeated_calls", False),
                 soft_stop_seconds=getattr(args, "soft_stop_seconds", 0.0),
+                min_generation_seconds=getattr(args, "min_generation_seconds", 0.0),
+                asr_aware_prompt=getattr(args, "asr_aware_prompt", False),
                 fewshot_bank=fewshot_bank,
                 fewshot_token_budget=getattr(args, "fewshot_token_budget", 2048),
             )

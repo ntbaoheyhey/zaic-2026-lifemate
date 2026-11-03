@@ -25,7 +25,7 @@ def best_config(best):
         key = flag.removeprefix("--").replace("-", "_")
         if key in BOOLEAN_FLAGS:
             config[key] = True
-        elif key == "soft_stop_seconds":
+        elif key in {"soft_stop_seconds", "min_generation_seconds"}:
             config[key] = float(next(flags))
         elif key == "fewshot_bank":
             bank = Path(next(flags))

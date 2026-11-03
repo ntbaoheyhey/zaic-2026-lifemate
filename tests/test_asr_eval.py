@@ -47,6 +47,19 @@ class ASREvalTests(unittest.TestCase):
         self.assertNotIn("SECRET", context)
         self.assertNotIn("LABEL", context)
 
+    def test_context_budget_changes_only_length_and_default_is_preserved(self):
+        row, catalog = self.fixture()
+        default = visible_asr_context(row, catalog, ["recognized " * 400])
+        self.assertEqual(
+            default, visible_asr_context(row, catalog, ["recognized " * 400], 2048)
+        )
+        short = visible_asr_context(row, catalog, ["recognized " * 400], 512)
+        self.assertLess(len(short), len(default))
+        self.assertLessEqual(len(short), 512 + len("Context:\n\nPrevious speech:\n"))
+        self.assertNotIn("SECRET", short)
+        with self.assertRaises(ValueError):
+            visible_asr_context(row, catalog, [], 0)
+
     def test_history_context_uses_only_already_transcribed_utterances(self):
         row, catalog = self.fixture()
         calls = []

@@ -62,12 +62,14 @@ def model_identity(directory):
     }
 
 
-def transcribe_sample(row, root, backend, catalog, context_mode):
+def transcribe_sample(
+    row, root, backend, catalog, context_mode, context_budget_chars=2048
+):
     segments, prior = [], []
     started = time.monotonic()
     for relative in audio_references(row):
         context = (
-            visible_asr_context(row, catalog, prior)
+            visible_asr_context(row, catalog, prior, context_budget_chars)
             if context_mode == "visible"
             else ""
         )
@@ -164,11 +166,14 @@ def main():
     p.add_argument("--language", default="Vietnamese")
     p.add_argument("--max-tokens", type=int, default=256)
     p.add_argument("--context", choices=["none", "visible"], default="none")
+    p.add_argument("--context-budget-chars", type=int, default=2048)
     p.add_argument("--output-dir", required=True)
     p.add_argument("--resume", action="store_true")
     p.add_argument("--control-summary")
     p.add_argument("--precision-change", action="store_true")
     args = p.parse_args()
+    if args.context_budget_chars < 8:
+        p.error("--context-budget-chars must be at least eight")
     if args.max_tokens <= 0:
         p.error("--max-tokens must be positive")
     output = Path(args.output_dir)
@@ -213,6 +218,7 @@ def main():
         "language": args.language,
         "max_tokens": args.max_tokens,
         "context": args.context,
+        "context_budget_chars": args.context_budget_chars,
         "decoding": "greedy-temperature-0",
         "control_summary_sha256": digest(args.control_summary)
         if args.control_summary
@@ -248,7 +254,14 @@ def main():
             atomic_json(output / "run.json", meta)
             for row in rows[len(records) :]:
                 records.append(
-                    transcribe_sample(row, args.root, backend, catalog, args.context)
+                    transcribe_sample(
+                        row,
+                        args.root,
+                        backend,
+                        catalog,
+                        args.context,
+                        args.context_budget_chars,
+                    )
                 )
                 atomic_json(output / "transcripts.json", records)
                 if len(records) % 20 == 0 or len(records) == len(rows):
@@ -264,7 +277,13 @@ def main():
             "asr": measurement,
             "config": {
                 k: identity[k]
-                for k in ["language", "max_tokens", "context", "decoding"]
+                for k in [
+                    "language",
+                    "max_tokens",
+                    "context",
+                    "context_budget_chars",
+                    "decoding",
+                ]
             },
             "model": args.model,
             "run_json": str(output / "run.json"),

@@ -39,6 +39,14 @@ tool_name là tool đích; params chỉ gồm tên các argument required còn t
 """
 
 
+SYSTEM_ASR_AWARE = (
+    "Lời người dùng đến từ nhận dạng giọng nói nên có thể nghe nhầm tên hoặc số. "
+    "Khi một tên hay giá trị không khớp, hãy dùng công cụ tìm kiếm hoặc liệt kê "
+    "có sẵn để tìm mục gần nhất trước khi hành động. Chỉ dùng dữ liệu quan sát "
+    "được; không tự bịa mục, mã định danh hoặc giá trị còn thiếu.\n"
+)
+
+
 def compact_schema(schema):
     """Remove schema annotations only; retain property names and all constraints."""
     if not isinstance(schema, dict):
@@ -68,7 +76,7 @@ def compact_schema(schema):
     return result
 
 
-def build_messages(item, *, ask_policy_fix=False):
+def build_messages(item, *, ask_policy_fix=False, asr_aware_prompt=False):
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
     messages = [
@@ -76,6 +84,7 @@ def build_messages(item, *, ask_policy_fix=False):
             "role": "system",
             "content": SYSTEM
             + ("\n" + SYSTEM_ASK_POLICY_FIX if ask_policy_fix else "")
+            + ("\n" + SYSTEM_ASR_AWARE if asr_aware_prompt else "")
             + "\nCURRENT CONTEXT:\n"
             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
         }
@@ -318,6 +327,8 @@ def run_agent(
     ask_policy_fix=False,
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
+    min_generation_seconds=0.0,
+    asr_aware_prompt=False,
 ):
     if (
         not isinstance(soft_stop_seconds, (int, float))
@@ -325,6 +336,12 @@ def run_agent(
         or soft_stop_seconds < 0
     ):
         raise ValueError("soft-stop-seconds must be a finite nonnegative number")
+    if (
+        not isinstance(min_generation_seconds, (int, float))
+        or not math.isfinite(min_generation_seconds)
+        or min_generation_seconds < 0
+    ):
+        raise ValueError("min-generation-seconds must be finite and nonnegative")
     started = time.monotonic()
     protocol = "xml"
     if hasattr(backend, "tokenizer"):
@@ -360,7 +377,9 @@ def run_agent(
             }
             for tool in tools
         ]
-    messages = build_messages(item, ask_policy_fix=ask_policy_fix)
+    messages = build_messages(
+        item, ask_policy_fix=ask_policy_fix, asr_aware_prompt=asr_aware_prompt
+    )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
     )
@@ -372,6 +391,20 @@ def run_agent(
         if time.monotonic() - started >= timeout:
             reason = "timeout"
             break
+        if min_generation_seconds:
+            remaining = timeout - (time.monotonic() - started)
+            if remaining < min_generation_seconds:
+                reason = "generation_budget_stop"
+                trace.append(
+                    {
+                        "step": step,
+                        "not_executed": "insufficient generation time",
+                        "remaining_seconds": remaining,
+                        "min_generation_seconds": min_generation_seconds,
+                        "executed_call_count": len(env.get_tool_calls()),
+                    }
+                )
+                break
         if (
             soft_stop_seconds
             and not soft_stop_requested

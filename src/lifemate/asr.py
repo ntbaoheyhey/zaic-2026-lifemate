@@ -57,12 +57,15 @@ class MLXASR:
         return text
 
 
-def visible_asr_context(row, catalog, prior_transcripts):
+def visible_asr_context(row, catalog, prior_transcripts, budget_chars=2048):
     """Only installed tool metadata and already recognized earlier user turns.
 
     Explicit field selection prevents labels, gold text, tool results and hidden
     app metadata from becoming ASR hints. Budgets are fixed before evaluation.
     """
+
+    if type(budget_chars) is not int or budget_chars < 8:
+        raise ValueError("ASR context budget must be at least eight characters")
 
     def enums(schema):
         values = list(schema.get("enum", []))
@@ -88,7 +91,14 @@ def visible_asr_context(row, catalog, prior_transcripts):
             )
     metadata = json.dumps({"apps": list(apps), "tools": tools}, ensure_ascii=False)
     history = "\n".join(prior_transcripts)
-    return "Context:\n" + metadata[:1280] + "\nPrevious speech:\n" + history[-768:]
+    metadata_budget = budget_chars * 5 // 8
+    history_budget = budget_chars - metadata_budget
+    return (
+        "Context:\n"
+        + metadata[:metadata_budget]
+        + "\nPrevious speech:\n"
+        + history[-history_budget:]
+    )
 
 
 class TransformersASR:

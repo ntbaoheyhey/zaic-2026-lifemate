@@ -29,6 +29,8 @@ def run_sample(
     ask_policy_fix=False,
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
+    min_generation_seconds=0.0,
+    asr_aware_prompt=False,
     fewshot_bank=None,
     fewshot_token_budget=2048,
 ):
@@ -39,7 +41,11 @@ def run_sample(
         raise ValueError("Few-shot demonstrations support native only")
     if ask_policy_fix and controller != "native":
         raise ValueError("ask-policy-fix supports native only")
-    if (block_repeated_calls or soft_stop_seconds) and controller != "native":
+    if asr_aware_prompt and controller != "native":
+        raise ValueError("asr-aware-prompt supports native only")
+    if (
+        block_repeated_calls or soft_stop_seconds or min_generation_seconds
+    ) and controller != "native":
         raise ValueError("latency controls support native only")
     if normalize_arguments and controller != "native":
         raise ValueError("normalize-arguments supports native only")
@@ -100,6 +106,10 @@ def run_sample(
             options["block_repeated_calls"] = True
         if soft_stop_seconds:
             options["soft_stop_seconds"] = soft_stop_seconds
+        if min_generation_seconds:
+            options["min_generation_seconds"] = min_generation_seconds
+        if asr_aware_prompt:
+            options["asr_aware_prompt"] = True
         prediction, trace = agent(
             item, catalog, env, backend, max_steps, remaining, max_tokens, **options
         )
