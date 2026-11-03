@@ -19,6 +19,10 @@ def best_config(best):
         "max_tokens": 256,
         "context_limit": 16384,
     }
+    inference = best.get("inference", {})
+    if set(inference) - {"timeout", "max_steps", "max_tokens", "context_limit"}:
+        raise ValueError("Best contains an unpackaged inference option")
+    config.update(inference)
     flags = iter(best.get("flags", []))
     bank = None
     for flag in flags:

@@ -13,6 +13,25 @@ from submission_runtime import CudaSubmissionSample
 
 
 class SubmissionPackageTests(unittest.TestCase):
+    def test_best_inference_limits_survive_packaging_and_keep_hard_watchdog(self):
+        best = {
+            "controller": "native",
+            "flags": ["--min-generation-seconds", "3"],
+            "inference": {
+                "timeout": 30,
+                "max_steps": 6,
+                "max_tokens": 128,
+                "context_limit": 8192,
+            },
+        }
+        config, _ = best_config(best)
+        for key, value in best["inference"].items():
+            self.assertEqual(config[key], value)
+        self.assertEqual(config["min_generation_seconds"], 3)
+        for change in ({"timeout": 60}, {"max_tokens": 8192}, {"unknown": True}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                best_config({**best, "inference": {**best["inference"], **change}})
+
     def test_working_best_flags_are_preserved_and_unknown_flags_fail_closed(self):
         config, bank = best_config(
             {"controller": "native", "flags": ["--block-repeated-calls"]}
