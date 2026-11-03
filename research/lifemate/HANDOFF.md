@@ -1,7 +1,8 @@
-# HANDOFF — 2026-11-03T08:07:32+07:00, commit c90644b
+# HANDOFF — 2026-11-03T10:13:14+07:00, commit 91ea4b2
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 Public submission đang giữ slot Mac: smoke C1+L3+E5 đã xong 5/5, 1 timeout, 0 lỗi thực thi.
-Tiếp pub-c1-01 (634 mẫu); chỉ chạy pub-baseline-01 sau khi bản chính validator PASS. Không chen job v4.
+pub-c1-01 đang chạy 634 mẫu: PID 18860/18861, bắt đầu 2026-11-03T10:10:13+07:00; ETA khoảng 13:53 VN.
+Log outputs/logs/pub-c1-01-worker.log; chỉ chạy baseline sau khi bản chính validator PASS. Không chen job v4.
 Source đóng băng tại outputs/submissions/source-01; ASR live và toàn bộ agent dùng ngân sách 30 s.
 Smoke-01 lỗi Python trước tải model; smoke-02 đã chạy đúng venv. Không xem prediction để chỉnh policy.
 Bộ chuyển đổi/validator đã qua 313 unittest, Ruff lint và format; schema kit v3.2.0 đã xác minh.
