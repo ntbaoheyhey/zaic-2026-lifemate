@@ -222,6 +222,7 @@ class TransformersBackend:
                 f"Context budget exceeded: {size} + {max_tokens} > {self.context_limit}"
             )
         generated_at = time.monotonic()
+        eos = self.completion_eos_ids()
         with torch.inference_mode():
             cache_options = {}
             if getattr(self, "prefix_cache", None) is not None:
@@ -243,14 +244,13 @@ class TransformersBackend:
                 tokens,
                 max_new_tokens=max_tokens,
                 do_sample=False,
+                eos_token_id=eos or None,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
                 logits_processor=LogitsProcessorList([FiniteLogits()]),
                 **cache_options,
             )
         ended_at = time.monotonic()
         self.last_generated_tokens = output.shape[-1] - size
-        eos = self.model.generation_config.eos_token_id
-        eos = eos if isinstance(eos, list) else [eos]
         ended = bool(self.last_generated_tokens and int(output[0, -1]) in eos)
         self.last_finish_reason = (
             "stop"
@@ -271,12 +271,20 @@ class TransformersBackend:
             output[0, size:].tolist(), native=tools is not None
         )
 
+    def completion_eos_ids(self):
+        # Some pinned checkpoints declare only end-of-text in the model config,
+        # while their chat tokenizer uses a different end-of-turn token. Stop at
+        # either boundary so generation cannot invent subsequent dialogue turns.
+        eos = self.model.generation_config.eos_token_id
+        values = list(eos) if isinstance(eos, (list, tuple)) else [eos]
+        values.append(getattr(self.tokenizer, "eos_token_id", None))
+        return list(dict.fromkeys(v for v in values if v is not None))
+
     def decode_completion(self, tokens, native=False):
         if not native:
             return self.tokenizer.decode(tokens, skip_special_tokens=True)
         tokens = list(tokens)
-        eos = self.model.generation_config.eos_token_id
-        eos = eos if isinstance(eos, list) else [eos]
+        eos = self.completion_eos_ids()
         while tokens and tokens[-1] in eos:
             tokens.pop()
         return self.tokenizer.decode(tokens, skip_special_tokens=False)

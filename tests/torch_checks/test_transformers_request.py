@@ -37,3 +37,46 @@ class TransformersRequestTests(unittest.TestCase):
         self.assertIsInstance(tokens, torch.Tensor)
         self.assertEqual(tokens.shape, (1, 1))
         self.assertEqual(backend.last_prompt_tokens, 1)
+
+    def test_chat_eos_stops_generation_before_a_fabricated_followup(self):
+        tokenizer = PreTrainedTokenizerFast(
+            tokenizer_object=Tokenizer(
+                WordLevel(
+                    {"synthetic": 0, "<text_end>": 1, "<turn_end>": 2, "<unk>": 3},
+                    unk_token="<unk>",
+                )
+            ),
+            unk_token="<unk>",
+            eos_token="<turn_end>",
+            chat_template="{{ messages[0]['content'] }}",
+        )
+        backend = TransformersBackend.__new__(TransformersBackend)
+        backend.tokenizer = tokenizer
+        backend.context_limit = 100
+
+        def generate(tokens, *, eos_token_id, **kwargs):
+            output = tokens[0].tolist()
+            for token in (0, 2, 0, 1):
+                output.append(token)
+                if token in eos_token_id:
+                    break
+            return torch.tensor([output])
+
+        backend.model = SimpleNamespace(
+            device=torch.device("cpu"),
+            generation_config=SimpleNamespace(eos_token_id=1),
+            generate=Mock(side_effect=generate),
+        )
+        result = backend.complete(
+            [{"role": "user", "content": "synthetic"}],
+            4,
+            time.monotonic() + 5,
+            tools=[],
+        )
+        self.assertEqual(result, "synthetic")
+        self.assertEqual(backend.last_generated_tokens, 2)
+        self.assertEqual(backend.last_finish_reason, "stop")
+        self.assertEqual(
+            backend.model.generate.call_args.kwargs["eos_token_id"], [1, 2]
+        )
+        self.assertEqual(backend.model.generation_config.eos_token_id, 1)

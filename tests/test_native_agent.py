@@ -403,12 +403,14 @@ class NativeTests(unittest.TestCase):
 
     def test_native_decode_preserves_tool_markers_and_removes_only_terminal_eos(self):
         class Tokenizer:
+            eos_token_id = 98
+
             def decode(self, tokens, skip_special_tokens):
-                vocab = {1: "<tool_call>", 2: "body", 99: "<end>"}
+                vocab = {1: "<tool_call>", 2: "body", 98: "<turn_end>", 99: "<end>"}
                 return "".join(
                     vocab[t]
                     for t in tokens
-                    if not skip_special_tokens or t not in {1, 99}
+                    if not skip_special_tokens or t not in {1, 98, 99}
                 )
 
         backend = TransformersBackend.__new__(TransformersBackend)
@@ -420,3 +422,12 @@ class NativeTests(unittest.TestCase):
             backend.decode_completion([1, 2, 99], native=True), "<tool_call>body"
         )
         self.assertEqual(backend.decode_completion([1, 2, 99]), "body")
+        self.assertEqual(
+            backend.decode_completion([1, 2, 98], native=True), "<tool_call>body"
+        )
+        self.assertEqual(
+            backend.decode_completion([1, 98, 2], native=True),
+            "<tool_call><turn_end>body",
+        )
+        backend.model.generation_config.eos_token_id = [98, 99]
+        self.assertEqual(backend.completion_eos_ids(), [98, 99])
