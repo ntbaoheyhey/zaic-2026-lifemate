@@ -20,14 +20,14 @@ Explicit FP16 smoke2 T4 PASS: 0 timeout, 0 lỗi, 0 không call; P50 13,499/P95 
 Docker CPU structural2 PASS: 2 input, 2 audio, không model/prediction; đây là package smoke, final release vẫn cần cổng152 đúng entrypoint.
 Smoke2 fixed-FP16 có đúng một journal row được bổ sung kết quả, giữ metadata submit; provenance/hash/tensor verified. Đã soạn fixedfp16-a152-01 acc3, preflight4 PASS; chưa push, chỉ chạy nếu C2 PASS/BEST giữ nguyên. Release entrypoint152 vẫn còn sau đó.
 ## Đã xong / Kế tiếp
-Đã merge origin/codex/lifemate-autopilot tại ad33fd3; chỉ aggregate/HANDOFF, giữ nguyên frozen source các job đang chạy.
+Đã merge origin/codex/lifemate-autopilot tại 3a107c8; chỉ aggregate/HANDOFF, giữ nguyên frozen source các job đang chạy.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
 501 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format341 file PASS; preflight mới chặn title/slug lệch trước upload.
 Exact-cache smoke20/full152 qua preflight4; explicit-FP16 smoke2 đã xong; không chạy model Mac.
 C2 đã gửi sau smoke20 và preflight4 PASS; mỗi run một journal row; report hỗ trợ audit smoke2 nhưng cổng vẫn bắt buộc152.
 Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048/exact-cache đã journal đúng một dòng mỗi run.
 Chunk2048 không giảm prefill đầu (6,6722 so 6,3893 giây), lượt sau chậm hơn (1,4397 so 0,4986); đây là căn cứ thử exact-cache.
-A4 audio152 bên A PID84456, start04:04:16 đã kiểm command/start; không public634. B có ASR2 bàn giao nhưng BEST chưa đổi.
+A đã loại A4 sau audio; đang chạy ASR2 agent audio152, supervisor PID90141 đã kiểm. BEST vẫn C1+L3+E5+L5, chưa final_candidate.
 Không sửa source/state/reservation A/B, BEST, lịch sử CUDA, dev-B/validation hoặc outputs/submissions.
 ## Giờ GPU (acc1, acc3)
 Quota sau exact-cache: acc1 còn24,04 giờ; acc3 còn27,66 giờ; kiểm trước upload C2.
