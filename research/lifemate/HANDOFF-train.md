@@ -1,8 +1,8 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T06:04:32+07:00, commit nền 11f6d2e
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T06:12:11+07:00, commit nền b4e661e
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
-- acc2: v6-ft-fast-epoch-01, gửi 2026-11-04T00:32:48+07:00; RUNNING lúc 2026-11-04T05:55:38+07:00. Log mới nhất 123/131 update; chưa có ETA mới đã xác minh.
-- acc4: v6-ft-main-epoch-01, gửi 2026-11-04T00:32:56+07:00; RUNNING lúc 2026-11-04T05:55:49+07:00. Log mới nhất 103/307 update; chưa có ETA mới đã xác minh.
-- Vòng sleep 900 PID94722, start thật 05:56:07, sẽ kiểm hai LLM khoảng 06:11:07; không push lại. Main có thể cần resume khi hết budget 11 giờ.
+- acc2: v6-ft-fast-epoch-01, gửi 2026-11-04T00:32:48+07:00; RUNNING lúc 2026-11-04T06:11:07+07:00. Log 128/131 update lúc 2026-11-04T06:11:27+07:00; chưa có ETA mới đã xác minh.
+- acc4: v6-ft-main-epoch-01, gửi 2026-11-04T00:32:56+07:00; RUNNING lúc 2026-11-04T06:11:10+07:00. Log 108/307 update lúc 2026-11-04T06:11:27+07:00; chưa có ETA mới đã xác minh.
+- Vòng sleep 900 PID97089, start thật 06:11:28, sẽ kiểm hai LLM khoảng 06:26:28; không push lại. Main có thể cần resume khi hết budget 11 giờ.
 - acc5: v7-b-asr2-epoch-01 COMPLETE, đủ 792/792 update. Checkpoint 792 có heldout loss thấp nhất 0,451962; đã tải đủ 46 file, kiểm hash/provenance và journal.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
 - asr-ft-epoch2-01 được A GIỮ lúc 05:48:29: audio152 đạt 18,283873, delta +3,465577; CI95 [−1,732340;8,958893]. Giữ theo nhánh delta ≥2; timeout 1→2 và empty 5→4 đạt guard. Registry evaluated_by_A đã ghi đầy đủ.

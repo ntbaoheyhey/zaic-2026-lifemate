@@ -1,11 +1,11 @@
 # Báo cáo phiên B Train v7
 
-Cập nhật 04/11/2026, 06:05 VN. Phiên B vẫn đang làm B1–B3; chưa đạt điều kiện kết thúc B4.
+Cập nhật 04/11/2026, 06:12 VN. Phiên B vẫn đang làm B1–B3; chưa đạt điều kiện kết thúc B4.
 
 | Run | Tài khoản | Tiến độ đã xác minh | Loss heldout được chọn | Giờ GPU của run | Bàn giao / kết quả |
 |---|---|---|---|---|---|
-| v6-ft-fast-epoch-01 | acc2 | RUNNING lúc 05:55; log 123/131 update | Chờ kết quả terminal | Cập nhật sau job | Chưa giao LLM |
-| v6-ft-main-epoch-01 | acc4 | RUNNING lúc 05:55; log 103/307 update | Chờ kết quả terminal | Cập nhật sau job | Chưa giao LLM |
+| v6-ft-fast-epoch-01 | acc2 | RUNNING lúc 06:11; log 128/131 update | Chờ kết quả terminal | Cập nhật sau job | Chưa giao LLM |
+| v6-ft-main-epoch-01 | acc4 | RUNNING lúc 06:11; log 108/307 update | Chờ kết quả terminal | Cập nhật sau job | Chưa giao LLM |
 | v7-b-asr2-s5-01 | acc5 | COMPLETE, smoke 5 update | Chưa chọn bằng heldout | Khoảng 0,12 | Kiểm vận hành trước continuation |
 | v7-b-asr2-epoch-01 | acc5 | COMPLETE, 792/792 update | 0,4519623816; checkpoint-792 | Khoảng 1,26 | asr-ft-epoch2-01 đã được A giữ |
 
