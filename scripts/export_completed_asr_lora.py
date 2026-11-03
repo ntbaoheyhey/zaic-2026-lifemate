@@ -86,13 +86,13 @@ def export(args):
     if count != record["base_parameters"]:
         raise ValueError("Native base parameter count differs from training")
     model = PeftModel.from_pretrained(base, checkpoint, is_trainable=False)
-    # Check the algebra on a deterministic input before and after each merge.
+    # PEFT safe_merge casts the delta before adding to the base's storage dtype.
     checks = []
     for name, layer in model.named_modules():
         if hasattr(layer, "lora_A") and "default" in layer.lora_A:
             base_weight = layer.get_base_layer().weight
             delta = layer.get_delta_weight("default")
-            expected = (base_weight.float() + delta.float()).to(base_weight.dtype)
+            expected = base_weight.detach().clone() + delta.to(base_weight.dtype)
             if not torch.isfinite(expected).all():
                 raise ValueError("Nonfinite merged adapter tensor")
             checks.append((name, expected))
