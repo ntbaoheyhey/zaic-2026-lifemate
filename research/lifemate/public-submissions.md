@@ -6,7 +6,7 @@ upload; Codex không nộp bài trên portal.
 
 | Bản | Cấu hình | Trạng thái | SHA-256 của submission.jsonl | Điểm public |
 |---|---|---|---|---|
-| pub-l5-01 | C1+L3+E5+L5: BEST chốt lúc bắt đầu; không sinh lượt mới khi còn dưới 3 giây | PASS 634/634; 5 timeout; 149 mẫu 0 call; 0 điền bổ sung | `21f0bf7c91620204302912781e83fa40b7e3b77e6353ce57d8615c6d0846b5a1` | |
+| pub-l5-01 | C1+L3+E5+L5: BEST chốt lúc bắt đầu; không sinh lượt mới khi còn dưới 3 giây | PASS 634/634; 5 timeout; 149 mẫu 0 call; 0 điền bổ sung | `21f0bf7c91620204302912781e83fa40b7e3b77e6353ce57d8615c6d0846b5a1` | 18.87000 |
 | pub-c1-01 | C1+L3+E5: native, chặn call lặp, few-shot train gốc tối đa 2.048 token | PASS 634/634; 37 timeout; 0 điền bổ sung | `5951464a841d040e0fe7b74a4bce2bc0adc4ffed82348cd35d3f2babfcefa25b` | 18.86000 |
 | pub-baseline-01 | Baseline JSON-action; không flag tùy chọn | Đã dừng theo người dùng ở 27/634; chưa có file nộp | Chưa có | |
 
@@ -51,4 +51,9 @@ Cả 19 call thực tế trong 4 mẫu timeout có call đều được giữ; m
 không có call. Không chạy lại hoặc chọn lại kết quả public.
 L5 chỉ chặn bắt đầu lượt sinh mới khi còn dưới 3 giây. Cấu hình không fine-tune;
 tổng khai báo 5.597.873.664, audit tensor kể cả phụ trợ lượng tử hóa 5.471.715.840.
-Mô tả tiếng Anh 664 ký tự, tiếng Việt 572 ký tự. Điểm public của bản này chưa có.
+Mô tả tiếng Anh 664 ký tự, tiếng Việt 572 ký tự. Điểm public người dùng báo: 18.87000.
+
+Người dùng báo pub-l5-01 đạt 18.87000, nhóm SLM, nộp lúc 04/11/2026 02:08:29 (VN).
+So với pub-c1-01 (18.86000), delta là +0,01000 điểm. Timeout giảm 37 xuống 5
+nhưng điểm public gần như không đổi. Đây là ghi nhận cấp cấu hình; không dùng
+điểm hoặc prediction public để chỉnh policy, tạo dữ liệu hay thay BEST.

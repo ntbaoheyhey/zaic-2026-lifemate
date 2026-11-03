@@ -38,6 +38,7 @@ Dev-B 2/6, validation 0/2; không dùng thêm. Tensor logic hiện tại 5.321.6
 ## Reservation của phiên submission
 pub-l5-01 released (04/11 02:03 VN); model-research-asr released; hai llm-backup waiting. Không khởi chạy model MPS mới khi có reservation active; giữ nguyên reservation và metadata của phiên khác.
 pub-l5-01 đã xong: validator PASS 634/634, 5 timeout, 149 mẫu 0 call, 0 điền bổ sung; suất Mac của phiên submission đã giải phóng. File và summary ở outputs/submissions/pub-l5-01/.
+Điểm public pub-l5-01 người dùng báo: 18.87000, SLM, nộp 04/11 lúc 02:08:29 VN; +0,01000 so pub-c1-01. Chỉ ghi nhận, không tuning public.
 
 ## Đã bỏ qua vì bị cấm
 Không MPS job mới khi reservation active; CPU ASR là ngoại lệ đã cho phép và đã xong. Không browser, helper, public Kaggle, portal, Drive, trả phí hoặc merge main. Không tạo lịch mới.
