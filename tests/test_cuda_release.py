@@ -1,0 +1,118 @@
+import copy
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from cuda_release_entrypoint import structural_smoke, verify_runtime
+from prepare_cuda_release import dockerfile, prepare
+
+
+class CudaReleaseTests(unittest.TestCase):
+    def test_runtime_rejects_python_torch_dependency_drift_and_cpu_inference(self):
+        cuda = SimpleNamespace(
+            is_available=Mock(return_value=False), device_count=Mock(return_value=0)
+        )
+        torch = SimpleNamespace(
+            __version__="2.11.0+cu130",
+            version=SimpleNamespace(cuda="13.0"),
+            cuda=cuda,
+        )
+        expected = {
+            "python_version": sys.version.split()[0],
+            "torch_version": torch.__version__,
+            "cuda_version": "13.0",
+            "packages": {"transformers": "5.13.0"},
+        }
+        with (
+            patch.dict(sys.modules, {"torch": torch}),
+            patch("importlib.metadata.version", return_value="5.13.0"),
+        ):
+            self.assertEqual(verify_runtime(expected, structural=True), expected)
+            with self.assertRaisesRegex(ValueError, "one CUDA"):
+                verify_runtime(expected)
+            cuda.is_available.return_value = True
+            cuda.device_count.return_value = 1
+            self.assertEqual(verify_runtime(expected), expected)
+            for key in ("python_version", "torch_version", "cuda_version", "packages"):
+                changed = copy.deepcopy(expected)
+                changed[key] = (
+                    {"transformers": "different"} if key == "packages" else "different"
+                )
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    verify_runtime(changed)
+
+    def test_docker_uses_digest_offline_runtime_and_never_installs_unpinned_torch(self):
+        runtime = {"packages": {"transformers": "5.13.0", "numpy": "2.1.3"}}
+        image = "pytorch/pytorch:2.11.0-cuda13.0-cudnn9-runtime@sha256:" + "a" * 64
+        result = dockerfile(image, runtime)
+        self.assertIn("FROM --platform=linux/amd64 " + image, result)
+        self.assertIn("HF_HUB_OFFLINE=1", result)
+        self.assertIn("transformers==5.13.0", result)
+        self.assertIn("verify_runtime", result)
+        self.assertNotIn("torch==", result)
+        for bad in ("pytorch/pytorch:latest", image + "\nRUN false"):
+            with self.assertRaises(ValueError):
+                dockerfile(bad, runtime)
+
+    def test_structural_smoke_reads_two_rows_without_model_or_prediction(self):
+        rows = [{"id": "synthetic-a"}, {"id": "synthetic-b"}]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            input_file = root / "public_test.jsonl"
+            input_file.write_text("".join(json.dumps(r) + "\n" for r in rows))
+            layout = {"input": input_file, "split": "public_test"}
+            with (
+                patch("submission_entrypoint.verify_package", return_value={}),
+                patch("submission_entrypoint.input_layout", return_value=layout),
+                patch("submission_entrypoint.runtime_root", return_value=root),
+                patch("lifemate.asr.audio_references", return_value=["audio.wav"]),
+                patch("lifemate.asr.audio_path") as paths,
+            ):
+                result = structural_smoke(root, root)
+                self.assertEqual(result["samples"], 2)
+                self.assertFalse(result["model_loaded"])
+                self.assertFalse(result["predictions_written"])
+                self.assertEqual(paths.call_count, 2)
+                rows[0]["label"] = []
+                input_file.write_text("".join(json.dumps(r) + "\n" for r in rows))
+                with self.assertRaisesRegex(ValueError, "supervision"):
+                    structural_smoke(root, root)
+
+    def test_release_refuses_auto_dtype_even_if_t4_reported_float16(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            gate = root / "gate"
+            (gate / "results").mkdir(parents=True)
+            (gate / "run.json").write_text(
+                json.dumps({"id": "synthetic", "best_snapshot": {"id": "BEST"}})
+            )
+            (gate / "results/b1-fla.run.json").write_text(
+                json.dumps({"config": {"device": {"dtype": "float16"}}})
+            )
+            original = Path.read_text
+
+            def read(path, *args, **kwargs):
+                if str(path) == "outputs/BEST.json":
+                    return json.dumps({"id": "BEST"})
+                return original(path, *args, **kwargs)
+
+            with (
+                patch.object(Path, "read_text", read),
+                self.assertRaisesRegex(ValueError, "explicitly fixed FP16"),
+            ):
+                prepare(
+                    gate,
+                    {"runs": [{"id": "synthetic"}]},
+                    root,
+                    "unused",
+                    root / "out",
+                )
+
+
+if __name__ == "__main__":
+    unittest.main()

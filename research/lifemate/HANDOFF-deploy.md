@@ -11,7 +11,7 @@ Chunk2048 T4/FP16: điểm12,5 so Mac15,0; 4/20 timeout, 0 lỗi, 2 mẫu0call, 
 Chưa chạy. pub-l5-01 của A: 634 mẫu, 5 timeout, 149 mẫu không call. Không đọc prediction public.
 ## Docker
 Chưa build; image pytorch2.11/cu130 amd64 có Python3.12, Kaggle đo3.13.16; cần runtime gate đúng image trước đóng gói.
-Đã thêm --cuda-dtype float16 cho LLM+ASR; 477 unittest/Ruff PASS, chưa đo CUDA flag mới. Không đổi snapshot chunk2048.
+Đã có prepare_cuda_release và CPU structural-smoke2: khóa package/runtime, bắt cổng explicit FP16 cho A30; 493 unittest/Ruff335 PASS, chưa build/chạy.
 ## Đã xong / Kế tiếp
 Exact-cache smoke20 đã đóng băng từ EOS2/EOS20, chỉ đổi cache, chunk512; preflight4 và 488 unittest/Ruff331 PASS.
 Đã tạo worktree codex/lifemate-deploy, symlink tương đối outputs/models/data-local và lưu prompt v7 C.
