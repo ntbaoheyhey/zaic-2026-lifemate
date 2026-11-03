@@ -1,6 +1,6 @@
 # HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:41:58+07:00, commit nền a543a2d
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
-acc3: v7-c-exactcache-s20-01 đã gửi 03:32:55 VN; kiểm tiếp từ 03:42:55, budget 1 giờ.
+acc3: v7-c-exactcache-s20-01 RUNNING lúc 03:43:12 VN; kiểm tiếp từ 03:53:12, budget 1 giờ; gửi 03:32:55.
 Snapshot riêng từ EOS2/EOS20 chỉ đổi giữ đúng cuối prefix; chunk 512, model, prompt, few-shot và watchdog 30 giây giữ nguyên.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST C1+L3+E5+L5: audio Mac 14,818296; timeout 1/152; P95 28,0554 giây.
@@ -16,7 +16,7 @@ prepare_cuda_release khóa package/runtime; cuda_release_entrypoint có CPU stru
 Bắt buộc cổng explicit FP16 trước A30 để tránh auto chuyển BF16; code có flag nhưng chưa đo CUDA flag mới.
 Cần base cùng runtime, sealed package đúng hash, cổng152 với release entrypoint và Docker CPU2 trước khuyến nghị.
 ## Đã xong / Kế tiếp
-Đã merge A tại a2f62f6; worktree codex/lifemate-deploy dùng symlink tương đối outputs/models/data-local.
+Đã merge A tại 35247e5 (chỉ HANDOFF); worktree codex/lifemate-deploy dùng symlink tương đối outputs/models/data-local.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
 493 unittest, Ruff lint và format 335 file PASS; mọi thay đổi đã push nhánh deploy.
 Exact-cache smoke20 và bản đủ152 đều preflight bốn bố cục PASS, không chạy model Mac.
