@@ -68,8 +68,8 @@ from huggingface_hub import HfApi, snapshot_download
 
 assert torch.cuda.is_available()
 print({"account": ACCOUNT, "gpu": torch.cuda.get_device_name(0),
-       "gpu_count": torch.cuda.device_count(), "bf16": torch.cuda.is_bf16_supported(),
-       "dtype": "bfloat16" if torch.cuda.is_bf16_supported() else "float16",
+       "gpu_count": torch.cuda.device_count(), "bf16": (torch.cuda.get_device_capability(0)[0] >= 8),
+       "dtype": "bfloat16" if (torch.cuda.get_device_capability(0)[0] >= 8) else "float16",
        "cuda": torch.version.cuda, "torch": torch.__version__,
        "transformers": transformers.__version__, "lr": config["learning_rate"]})
 info = HfApi().model_info(config["model"]["repo_id"],

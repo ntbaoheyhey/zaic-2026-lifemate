@@ -354,7 +354,9 @@ def main():
         "gpu_name": torch.cuda.get_device_name(0),
         "torch_version": torch.__version__,
         "cuda_version": torch.version.cuda,
-        "dtype": "bfloat16" if torch.cuda.is_bf16_supported() else "float16",
+        "dtype": "bfloat16"
+        if torch.cuda.get_device_capability(0)[0] >= 8
+        else "float16",
         "python_version": sys.version.split()[0],
         "packages": {
             name: importlib.metadata.version(name)

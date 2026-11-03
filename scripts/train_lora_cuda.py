@@ -85,6 +85,20 @@ def lr_at(step, total, peak):
     )
 
 
+def layer_device_map(total_layers, gpu_count):
+    """Keep tied embeddings/head together while placing whole decoder layers."""
+    if gpu_count != 2 or total_layers < 2:
+        raise ValueError("The audited model-parallel layout requires two GPUs")
+    return {
+        "": 0,
+        "model.language_model.norm": 1,
+        **{
+            f"model.language_model.layers.{i}": int(i >= total_layers // 2)
+            for i in range(total_layers)
+        },
+    }
+
+
 def completion_loss(model, tokens, offset):
     """Only compute the large vocabulary head at causal completion positions."""
     import torch
@@ -99,7 +113,8 @@ def completion_loss(model, tokens, offset):
     if output.logits.shape[:2] != (1, count):
         raise ValueError("Model does not honor completion-only logits selection")
     loss = F.cross_entropy(
-        output.logits.float().reshape(-1, output.logits.shape[-1]), tokens[offset:]
+        output.logits.float().reshape(-1, output.logits.shape[-1]),
+        tokens[offset:].to(output.logits.device),
     )
     if not torch.isfinite(loss):
         raise ValueError("Nonfinite completion loss")
@@ -212,11 +227,26 @@ def train_job(args):
     torch.manual_seed(config["seed"])
     torch.cuda.manual_seed_all(config["seed"])
     device = torch.device("cuda:0")
-    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    dtype = (
+        torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16
+    )
+    placement = config.get("cuda_placement", "single")
+    if placement not in {"single", "two-gpu-layer-split"}:
+        raise ValueError("Unknown CUDA placement")
+    gpu_count = 2 if placement == "two-gpu-layer-split" else 1
+    if torch.cuda.device_count() < gpu_count:
+        raise ValueError("Requested model-parallel GPUs are not available")
+    if len({torch.cuda.get_device_name(i) for i in range(gpu_count)}) != 1:
+        raise ValueError("Model-parallel run requires matching GPUs")
     provenance = {
         "bundle": manifest,
         "config": config,
         "dtype": str(dtype),
+        "cuda_placement": placement,
+        "gpu_count_used": gpu_count,
+        "gpu_capabilities": [
+            list(torch.cuda.get_device_capability(i)) for i in range(gpu_count)
+        ],
         "model_files": {
             x.name: digest(x)
             for x in args.model.iterdir()
@@ -266,9 +296,22 @@ def train_job(args):
         if hf_config.model_type == "qwen3_5"
         else AutoModelForCausalLM
     )
+    loading = {}
+    if gpu_count == 2:
+        if hf_config.model_type != "qwen3_5":
+            raise ValueError("Two-GPU layout is audited only for Qwen3.5")
+        loading["device_map"] = layer_device_map(
+            hf_config.text_config.num_hidden_layers, gpu_count
+        )
     model = model_class.from_pretrained(
-        args.model, dtype=dtype, local_files_only=True, trust_remote_code=False
-    ).to(device)
+        args.model,
+        dtype=dtype,
+        local_files_only=True,
+        trust_remote_code=False,
+        **loading,
+    )
+    if gpu_count == 1:
+        model = model.to(device)
     base_count = sum(x.numel() for x in model.parameters())
     modules = selected_modules(
         [name for name, m in model.named_modules() if isinstance(m, torch.nn.Linear)],
@@ -382,7 +425,8 @@ def train_job(args):
         scaler.step(optimizer)
         scaler.update()
         update_skipped = scaler.get_scale() < previous_scale
-        torch.cuda.synchronize()
+        for gpu in range(gpu_count):
+            torch.cuda.synchronize(gpu)
         progress.update(
             step=progress["step"] + 1,
             optimizer_updates=progress["optimizer_updates"] + int(not update_skipped),
@@ -440,6 +484,9 @@ def train_job(args):
             "tokens": tokens_seen,
             "seconds": time.monotonic() - tick,
             "peak_gib": torch.cuda.max_memory_allocated() / 2**30,
+            "peak_gib_per_device": [
+                torch.cuda.max_memory_allocated(i) / 2**30 for i in range(gpu_count)
+            ],
         }
         updates.append(update)
         with (args.output / "updates.jsonl").open("a") as handle:
@@ -461,6 +508,10 @@ def train_job(args):
         if elapsed
         else None,
         "peak_memory_gib": torch.cuda.max_memory_allocated() / 2**30,
+        "peak_memory_gib_per_device": [
+            torch.cuda.max_memory_allocated(i) / 2**30 for i in range(gpu_count)
+        ],
+        "gpu_count_used": gpu_count,
         "quality_gate_passed": False,
         "note": "Training loss only; T7 gold/audio evaluation and final tensor/parity checks remain required.",
     }

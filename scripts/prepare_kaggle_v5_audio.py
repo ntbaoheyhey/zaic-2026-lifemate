@@ -1,5 +1,6 @@
 """Prepare a private paired-backend audio job without uploading any weights."""
 
+import argparse
 import json
 import shutil
 import subprocess
@@ -11,7 +12,13 @@ from prepare_kaggle_v5_train import cell
 
 
 def main():
-    job_id = "k1-e5-audio-backends-v5-02"
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--job-id", required=True)
+    parser.add_argument("--dataset-job")
+    args = parser.parse_args()
+    job_id = args.job_id
+    if not job_id.replace("-", "").isalnum() or len(job_id) > 32:
+        parser.error("Use a short alphanumeric job slug")
     root = Path("outputs/kaggle") / job_id
     if root.exists():
         raise ValueError("Preserve previous output; choose another job ID")
@@ -60,7 +67,7 @@ def main():
         archive.add(payload, arcname="payload")
     job = Path("kaggle/jobs") / job_id
     job.mkdir(exist_ok=True)
-    slug = "lifemate-" + job_id
+    slug = "lifemate-" + (args.dataset_job or job_id)
     cells = [
         cell(f'''import json
 import os
@@ -74,12 +81,22 @@ os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 WORK = Path.cwd()
 INPUT = WORK.parent / "input"
 archives = list(INPUT.rglob("bundle.tar.gz"))
-assert len(archives) == 1
+assert len(archives) <= 1, "Multiple input archives"
 TEMP = WORK.parent / "temp" / "{job_id}"
 TEMP.mkdir(parents=True, exist_ok=False)
-with tarfile.open(archives[0]) as archive:
-    archive.extractall(TEMP, filter="data")
 PAYLOAD = TEMP / "payload"
+if archives:
+    with tarfile.open(archives[0]) as archive:
+        archive.extractall(TEMP, filter="data")
+else:
+    candidates = [p.parent.parent for p in INPUT.rglob("package.json")
+                  if p.parent.name == "package"
+                  and (p.parent.parent / "dev-a-input/bundle.json").is_file()
+                  and (p.parent.parent / "setup/materialize_cuda_package.py").is_file()]
+    assert len(candidates) == 1, "Expected exactly one extracted CUDA payload"
+    shutil.copytree(candidates[0], PAYLOAD)
+assert (PAYLOAD / "package/package.json").is_file()
+assert (PAYLOAD / "dev-a-input/bundle.json").is_file()
 PACKAGE = PAYLOAD / "package"
 DATA = PAYLOAD / "dev-a-input"
 SETUP = PAYLOAD / "setup"
@@ -92,7 +109,7 @@ import transformers
 assert torch.cuda.is_available()
 assert tuple(map(int, torch.__version__.split("+")[0].split(".")[:2])) >= (2, 7)
 print({"gpu": torch.cuda.get_device_name(0), "visible_gpus": torch.cuda.device_count(),
-       "bf16": torch.cuda.is_bf16_supported(), "torch": torch.__version__,
+       "bf16": (torch.cuda.get_device_capability(0)[0] >= 8), "torch": torch.__version__,
        "cuda": torch.version.cuda, "transformers": transformers.__version__})
 with (WORK / "setup.log").open("x") as log:
     subprocess.run([sys.executable, str(SETUP / "materialize_cuda_package.py"),
@@ -170,6 +187,22 @@ assert b0["packages"] == b1["packages"]
         + "\n"
     )
     (job / "upload-files.txt").write_text(f"Dataset root: {dataset}\nbundle.tar.gz\n")
+    if args.dataset_job:
+        shutil.copy2(
+            Path("kaggle/jobs") / args.dataset_job / "dataset-metadata.json",
+            job / "dataset-metadata.json",
+        )
+    (job / "README.md").write_text(
+        f"# K1 audio B0/B1 — {job_id}\n\n"
+        f"1. Version dataset private hiện có bằng `{dataset}`; giữ version cũ và quyền nhóm.\n"
+        "2. Điền OWNER vào metadata local, push notebook mới trên acc1 với T4x2; không chi tiền.\n"
+        "3. Setup nhận archive hoặc payload đã giải nén; từ chối nhiều gói input.\n"
+        "4. Tải checkpoint HF đúng pin và kiểm hash; không upload weights Mac.\n"
+        "5. T4 dùng FP16 theo compute capability; cả hai nhánh dùng cùng GPU0 và 20 ID audio.\n"
+        "6. Đo B0 Torch, sau đó cài FLA 0.6.0 và causal-conv1d 1.7.0 để đo B1.\n"
+        f"7. Tải output về `outputs/kaggle/{job_id}/results/`, chấm local; giữ log khi lỗi.\n"
+        "8. Chưa coi smoke/parity là quality gate; cần K2 audio đủ 152 ID trước chọn bundle.\n"
+    )
     print(
         json.dumps(
             {

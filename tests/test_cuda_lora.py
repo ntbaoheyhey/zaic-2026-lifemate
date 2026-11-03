@@ -16,6 +16,16 @@ spec.loader.exec_module(module)
 
 
 class CudaLoraMetadataTests(unittest.TestCase):
+    def test_two_gpu_map_preserves_whole_layers_and_shared_head(self):
+        mapping = module.layer_device_map(32, 2)
+        self.assertEqual(mapping[""], 0)
+        self.assertEqual(mapping["model.language_model.layers.15"], 0)
+        self.assertEqual(mapping["model.language_model.layers.16"], 1)
+        self.assertEqual(mapping["model.language_model.norm"], 1)
+        self.assertNotIn("lm_head", mapping)
+        with self.assertRaises(ValueError):
+            module.layer_device_map(32, 1)
+
     def test_selection_keeps_only_named_projections_in_final_layers(self):
         names = [
             "model.language_model.layers.0.mlp.up_proj",

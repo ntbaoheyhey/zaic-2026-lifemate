@@ -9,6 +9,8 @@ import unicodedata
 import wave
 from pathlib import Path
 
+from .numerics import cuda_dtype
+
 
 def audio_references(row):
     refs = [t["audio"] for t in row.get("history", []) if t.get("role") == "user"]
@@ -114,7 +116,7 @@ class TransformersASR:
         self.processor = AutoProcessor.from_pretrained(
             model_path, local_files_only=True, trust_remote_code=False
         )
-        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        dtype = cuda_dtype(torch)
         self.model = AutoModelForMultimodalLM.from_pretrained(
             model_path,
             device_map="auto",

@@ -3,7 +3,7 @@ from __future__ import annotations
 import copy
 import time
 
-from .numerics import FiniteLogits
+from .numerics import FiniteLogits, cuda_dtype
 from .telemetry import reset_metrics
 
 
@@ -161,7 +161,7 @@ class TransformersBackend:
         self.tokenizer = AutoTokenizer.from_pretrained(
             model, trust_remote_code=False, local_files_only=True
         )
-        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        dtype = cuda_dtype(torch)
         config = AutoConfig.from_pretrained(
             model, local_files_only=True, trust_remote_code=False
         )
