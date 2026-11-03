@@ -1,12 +1,10 @@
-# HANDOFF — 2026-11-03T07:51:41+07:00, commit 94172c9
+# HANDOFF — 2026-11-03T08:07:32+07:00, commit c90644b
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-E5 full 152 đã xong và được giữ theo v4 delta ≥2; chuẩn bị E6 với cùng L3+E5, chỉ đổi model.
-E5 PID 92486/92487 đã kết thúc, exit 0 lúc 07:44:00 VN; đã kiểm không còn model job.
-E9 score 26,725146 so với C1+L3 29,515977; delta −2,790831, CI [−6,068961; 0,107939].
-Log outputs/logs/e5-v4-dev-a-gold-01-worker.log; output outputs/e5-v4-dev-a-gold-01.jsonl và .run.json.
-E9 timeout 13 so với 6, vượt guard +3; empty mất một mẫu full-score. V4 controller round 3, discard liên tiếp 0.
-E5 score 31,811821, delta +2,295844, CI [−3,992899; 8,222144], timeout 6→5; không gọi là tăng có ý nghĩa thống kê.
-Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
+Public submission đang giữ slot Mac: smoke C1+L3+E5 đã xong 5/5, 1 timeout, 0 lỗi thực thi.
+Tiếp pub-c1-01 (634 mẫu); chỉ chạy pub-baseline-01 sau khi bản chính validator PASS. Không chen job v4.
+Source đóng băng tại outputs/submissions/source-01; ASR live và toàn bộ agent dùng ngân sách 30 s.
+Smoke-01 lỗi Python trước tải model; smoke-02 đã chạy đúng venv. Không xem prediction để chỉnh policy.
+Bộ chuyển đổi/validator đã qua 313 unittest, Ruff lint và format; schema kit v3.2.0 đã xác minh.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
 Best C1+L3+E5: native, L3, --fewshot-bank outputs/e5-fewshot-bank-v4-02 --fewshot-token-budget 2048; chưa adapter.
