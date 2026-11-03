@@ -91,7 +91,7 @@ ASR frontend đã đối chiếu với Qwen gốc: 78 câu tokenizer và bốn w
 
 ## Hàng đợi, ngân sách và giới hạn
 
-Public C1 đã hoàn tất 634/634 và người dùng tự nộp; không dùng public prediction hoặc điểm để chọn thay đổi. pub-baseline-01 đã dừng tại 27/634, giữ output dở và đánh dấu abandoned-by-user; không resume. M4 gold đã hoàn tất sau resume; lượt M4 audio sẵn sàng theo queue. PID và trạng thái sống được kiểm bằng scripts/job_status.py. Snapshot public source-01 được giữ nguyên.
+Public C1 đã hoàn tất 634/634 và người dùng tự nộp; không dùng public prediction hoặc điểm để chọn thay đổi. pub-baseline-01 đã dừng tại 27/634, giữ output dở và đánh dấu abandoned-by-user; không resume. M4 gold đã hoàn tất sau resume; lượt M4 audio đang chạy đúng queue với ASR 8-bit không đổi. PID và trạng thái sống được kiểm bằng scripts/job_status.py. Snapshot public source-01 được giữ nguyên.
 
 L5 đã preregister ngưỡng 3 giây = ceil(P75 2,427844) của 319 cached turns E5. Code đã tích hợp sau khi kiểm base hashes, test/Ruff xanh và gold smoke 10/10 hoàn tất. Full gold được khôi phục từ 14 cặp prediction/trace nguyên vẹn và đã hoàn tất 152 mẫu, không sửa provenance. Kết quả chỉ có hai mẫu tăng điểm, không có mẫu giảm; CI lower bằng 0, không gọi là cải thiện điểm có ý nghĩa thống kê. Sau gold sẽ chạy full audio; gate lựa chọn là v5 latency trên audio.
 

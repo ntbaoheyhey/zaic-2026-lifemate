@@ -1,9 +1,9 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T19:42:59+07:00, commit nền d12ee23
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T19:43:36+07:00, commit nền 9bd7c5f
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M4 gold đã hoàn tất 152/152 lúc 19:42:26; supervisor/worker cũ đã thoát, returncode=0.
-Điểm 32,425856, delta +0,614035, CI95 [0; 1,622807]; timeout 5→1, P95 29,3629→27,6988 giây.
-Qua latency gold; chỉ diagnostic. BEST chưa đổi, đang chuẩn bị full audio đúng queue.
-Output outputs/m4-l5-gold-v5-01.jsonl; summary research/lifemate/m4-l5-gold-v5-summary.json.
+M4 audio đang chạy: supervisor PID 62266, worker PID 62267; bắt đầu 2026-11-03T19:43:18+07:00.
+Log outputs/logs/m4-l5-audio-v5-01-worker.log; output outputs/m4-l5-audio-v5-01.jsonl; dự kiến khoảng 40–45 phút, cập nhật theo tiến độ thật.
+Cùng 152 dev-A, ASR 8-bit như BEST; chỉ thêm min-generation-seconds=3. Giữ source đang dùng bất biến.
+M4 gold đã hoàn tất: 32,425856, delta +0,614035, CI [0; 1,622807], timeout 5→1. BEST chưa đổi.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048 token.
 LLM Qwen3.5-4B MLX 4-bit; ASR Qwen3-ASR 0.6B MLX 8-bit, Vietnamese; không context/postprocess/adapter.
@@ -23,11 +23,11 @@ M6 E5a bank có 530 train với T009 ASR, tối đa 892 token; giữ context/cal
 Bộ chấm chỉ dùng gold filter của cùng candidate/code/config/control để nới gate audio; không sửa source model đang chạy.
 Kiểm trước khi lưu: 350 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format xanh.
 ## Task kế tiếp và hàng đợi
-Chạy M4 audio ngay sau commit/push kết quả gold; giữ ASR 8-bit và mọi yếu tố khác như BEST.
+Theo dõi M4 audio, chấm v5 latency khi đủ 152; giữ ASR 8-bit và mọi yếu tố khác như BEST.
 M4 gold không cần chạy lại; CI lower bằng 0, không dùng làm lý do nới gate controller audio.
 M4 gold giữ một journal row pending-completion lịch sử; kết quả cuối nằm trong summary đã liên kết.
 Summary gold đã có, không ghi đè hoặc tạo summary thứ hai cho run này.
-Queue M4-L5-audio-v5-01 sẵn sàng; quyết định giữ/bỏ bằng v5 latency trên 152 audio.
+M4-L5-audio-v5-01 đang chạy, CHƯA có journal row; khi xong chấm một summary rồi thêm đúng một dòng.
 Sau M4: M5 E13 audio, M6 E5a audio, M7 controller và M8 nếu đủ điều kiện.
 E5 audio không cắt token 0/441; nhóm mất điểm khác chỉ một mẫu optional thừa. Chọn M7 sau E13/E5a; E14/E15 còn thiếu bằng chứng.
 ## Ngân sách (dev-B x/6)
