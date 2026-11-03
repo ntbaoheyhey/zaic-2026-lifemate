@@ -1,10 +1,10 @@
-# HANDOFF — 2026-11-03T11:11:42+07:00, commit 50e9456
+# HANDOFF — 2026-11-03T12:06:33+07:00, commit 2a13858
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 Slot model đang do pub-c1-01 của public submission chat giữ; không khởi job trùng hoặc dừng job đó.
 Supervisor PID 18860, worker PID 18861; bắt đầu 2026-11-03T10:10:13+07:00. Đã kiểm command và start time.
 Source bất biến: outputs/submissions/source-01; model và bank02 dùng chung phải giữ nguyên.
 Log outputs/logs/pub-c1-01-worker.log; public 163/634, 29 timeout, 0 lỗi; ETA 14:01 VN.
-State public_submission hiện ước lượng xong khoảng 14:01 VN; theo job_status để cập nhật, không tự resume public.
+State public_submission ước lượng xong khoảng 13:18 VN; baseline chỉ chạy sau khi native validator PASS.
 Làm trực tiếp, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày tự đặt.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
