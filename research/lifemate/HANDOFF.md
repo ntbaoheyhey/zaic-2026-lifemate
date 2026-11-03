@@ -1,6 +1,6 @@
 # HANDOFF v7 Phiên A — 2026-11-04T02:26:09+07:00, commit nền 0afc5fc
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-A0 đã mở lại theo prompt v7; user_paused=false. Không có job model Mac hoặc reservation active tại lần kiểm hiện tại; A1 full152 đã vào queue.
+A0 đã mở lại theo prompt v7; user_paused=false. A1 full152 đang chạy: supervisor PID 16908, worker 16909, bắt đầu 2026-11-04T02:27:03+07:00; đã kiểm command và start time thật.
 Lịch cũ LifeMate v6 mỗi giờ đã ACTIVE, đọc prompt v7 A; không tạo lịch mới. Chỉ dừng khi người dùng nhắn dừng.
 ## BEST
 C1+L3+E5+L5: gold 32,425856; audio 14,818296; timeout 1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
@@ -10,6 +10,7 @@ A0: 457 unittest với DATA_ROOT, Ruff lint/format 311 file PASS; sáu file code
 CLI chỉ chuẩn hoá đường dẫn provenance thành tương đối; không đổi cấu hình hay xử lý model. Full unittest và Ruff PASS trước commit.
 Đã lưu codex-v7-A.md, viết AGENTS v7, sao chép outputs/BEST.json, tạo outputs/handoff; giữ nguyên metadata/reservation lịch sử và ngân sách.
 ## Hàng đợi Mac
+Log outputs/logs/v7-a1-asr-ft-audio-01.log; dự kiến khoảng 43 phút theo control, không phải cam kết. Không sửa source đang chạy.
 A1 v7-a1-asr-ft-audio-01: BEST chỉ đổi ASR, 152 dev-A audio cùng control m4-l5-audio-v5-01; output mới, không lặp smoke đã qua.
 A3 LLM từ B: gold152 qua gate v4 rồi audio152; ưu tiên trước public. A4 thiếu call đọc; A5 E5a rồi E13; A6 chỉ khi đủ gate.
 A2 tạo public khi BEST đổi, tối đa hai/ngày, kiểm cuda.json tránh trùng; không đọc prediction public để tuning.
