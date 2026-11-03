@@ -72,7 +72,7 @@ from pathlib import Path
 
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
 WORK = Path.cwd()
-INPUT = WORK.parent / "input" / "{slug}"
+INPUT = WORK.parent / "input"
 archives = list(INPUT.rglob("bundle.tar.gz"))
 assert len(archives) == 1
 TEMP = WORK.parent / "temp" / "{job_id}"
@@ -144,8 +144,8 @@ assert b0["packages"] == b1["packages"]
         compile("".join(c["source"]), "notebook", "exec")
     (job / "notebook.ipynb").write_text(json.dumps(notebook, indent=1) + "\n")
     metadata = {
-        "id": f"<KAGGLE_OWNER>/lifemate-run-{job_id}",
-        "title": f"LifeMate run {job_id}",
+        "id": f"<KAGGLE_OWNER>/notebook-zaic26-{job_id}",
+        "title": "[Notebook]ZAIC26_" + job_id.replace("-", "_"),
         "code_file": "notebook.ipynb",
         "language": "python",
         "kernel_type": "notebook",
@@ -161,7 +161,7 @@ assert b0["packages"] == b1["packages"]
         json.dumps(
             {
                 "id": f"<KAGGLE_OWNER>/{slug}",
-                "title": "LifeMate E5 private CUDA audio",
+                "title": "[Dataset]ZAIC26_" + job_id.replace("-", "_"),
                 "licenses": [{"name": "other"}],
                 "description": "Audited dev-A audio inputs and train-only demonstrations. No weights or gold dev transcripts. Private only.",
             },

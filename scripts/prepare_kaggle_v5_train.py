@@ -48,7 +48,7 @@ import sys
 from pathlib import Path
 
 WORK = Path.cwd()
-INPUT = WORK.parent / "input" / "{slug}"
+INPUT = WORK.parent / "input"
 manifests = list(INPUT.rglob("manifest.json"))
 assert len(manifests) == 1
 BUNDLE = WORK / "training-job"
@@ -96,13 +96,15 @@ with (WORK / "requirements-measured.txt").open("x") as output:
     )
     kernel = json.loads((old / "kernel-metadata.json").read_text())
     kernel.update(
-        id=f"<KAGGLE_OWNER>/lifemate-run-{job_id}",
-        title=f"LifeMate run {job_id}",
+        id=f"<KAGGLE_OWNER>/notebook-zaic26-{job_id}",
+        title="[Notebook]ZAIC26_" + job_id.replace("-", "_"),
         dataset_sources=[f"<KAGGLE_OWNER>/{slug}"],
     )
     (job / "kernel-metadata.json").write_text(json.dumps(kernel, indent=2) + "\n")
     dataset = json.loads((old / "dataset-metadata.json").read_text())
-    dataset.update(id=f"<KAGGLE_OWNER>/{slug}", title=f"LifeMate {job_id}")
+    dataset.update(
+        id=f"<KAGGLE_OWNER>/{slug}", title="[Dataset]ZAIC26_" + job_id.replace("-", "_")
+    )
     (job / "dataset-metadata.json").write_text(json.dumps(dataset, indent=2) + "\n")
     (job / "upload-files.txt").write_text(
         f"Dataset root: {target}\n"

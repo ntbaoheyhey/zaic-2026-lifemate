@@ -43,3 +43,11 @@ Mục 1.2 cấm upload gold transcript dev/validation. Do đó không upload cá
 latency bundle và không tuyên bố đã đo CUDA gold. Audio và train-only vẫn tiếp tục.
 Nếu private dataset không đọc được từ tài khoản khác, ghi yêu cầu cấp quyền xem
 và tạo bản riêng nếu dung lượng cho phép; không đổi public hoặc quyền chia sẻ.
+
+Ngày 03/11, hai run K3 bản 01 lỗi trước model load do mount dataset lồng nhau.
+Bản 02 tìm manifest dưới input root, yêu cầu đúng một bundle và giữ nguyên dữ liệu,
+LR, GPU yêu cầu cùng versions. Hai lỗi có journal riêng, không có số quality.
+Tên mới dùng `[Notebook]ZAIC26_` và `[Dataset]ZAIC26_`, dưới 50 ký tự.
+Nhóm private `Zalo AI Challenge 2026` đã được xác minh trên web; ba dataset
+K1/K3 đã chia sẻ vào nhóm. Notebook chưa xác minh quyền nhóm vì API public không
+có trường sharing. Người dùng đã dừng điều khiển Safari; không thao tác UI thêm.
