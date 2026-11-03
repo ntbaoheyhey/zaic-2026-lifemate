@@ -11,7 +11,7 @@ A1 ASR FT vòng1: audio17,521075, delta+2,702780; timeout5 so1, BỎ vì vượt
 A4 current-read prompt: gold31,644215; audio13,870614, delta−0,947682, timeout1. BỎ, flag tắt; phân tích aggregate train/gold và optional argument đã lưu.
 ASR2 kiểm đủ hash MLX8/FP16, pin/licence/layer/tensor; ASR152 CER12,871473%, tên17/26, P95 1,912602 giây. ASR/agent smoke2 qua.
 ASR2 agent audio152 đã chấm đúng một summary và một journal row; gate v7 iteration PASS. BEST và outputs/BEST đã cập nhật.
-464 unittest với DATA_ROOT và Ruff PASS ở code commit A gần nhất; merge B/C sẽ chạy full check trước commit code.
+Merge B không xung đột;492 unittest với DATA_ROOT và Ruff lint/format PASS. Ruff ở .venv/bin; lỗi đường dẫn môi trường đã ghi và giải quyết sau một lần quay lại. C kế tiếp.
 ## Hàng đợi Mac
 A2 pub-asr2-01: snapshot mới từ đúng source ASR2 đã đo, smoke5 rồi public634; còn một bản trong giới hạn2/ngày vì pub-l5-01 hoàn tất hôm nay. Kiểm handoff B/C trước launch.
 A3 LLM mới từ B được ưu tiên trước public nếu sẵn: gold152 v4 và guard ask_plus_action/rare rồi audio152. Chưa có LLM handoff.

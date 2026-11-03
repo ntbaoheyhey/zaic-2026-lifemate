@@ -11,12 +11,29 @@ from train_asr_lora_cuda import (
     decoder_modules,
     digest,
     smoke_control,
+    training_epochs,
     verified_data,
     verify_resume,
 )
 
 
 class ASRLoRATrainingTests(unittest.TestCase):
+    def test_epoch_extension_is_explicit_bounded_and_changes_resume_provenance(self):
+        self.assertEqual(training_epochs({}), 1)
+        self.assertEqual(training_epochs({"epochs": 2}), 2)
+        for value in (0, 3, -1, True, 1.5, "2"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                training_epochs({"epochs": value})
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            checkpoint = root / "checkpoint-396"
+            checkpoint.mkdir()
+            (checkpoint / "lifemate-provenance.json").write_text(
+                json.dumps({"config": {"epochs": 1}})
+            )
+            with self.assertRaisesRegex(ValueError, "provenance mismatch"):
+                verify_resume(root / "new", {"config": {"epochs": 2}}, checkpoint)
+
     def bundle(self, root, *, same_audio=False, overlap_sources=False):
         (root / "audio").mkdir()
         (root / "audio/a.wav").write_bytes(b"a")

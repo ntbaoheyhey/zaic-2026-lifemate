@@ -5,7 +5,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build_trajectories import step_examples
-from render_fewshot_training import render_source
+from render_fewshot_training import asr_training_exposures, render_source
 from test_trajectories import Environment, Tokenizer, fixture, replay
 
 from lifemate.fewshot import FewShotBank
@@ -18,6 +18,29 @@ class CountingTokenizer(Tokenizer):
 
 
 class FewShotTrainingTests(unittest.TestCase):
+    def test_asr_weighting_preserves_targets_sources_and_heldout(self):
+        rows = [
+            {"id": "g", "source_id": "a", "input_mode": "gold", "completion": "gold"},
+            {"id": "a", "source_id": "b", "input_mode": "asr", "completion": "asr"},
+        ]
+        before = copy.deepcopy(rows)
+        weighted = asr_training_exposures(rows, "train", 4)
+        self.assertEqual(rows, before)
+        self.assertEqual(weighted[:2], rows)
+        self.assertEqual(len(weighted), 5)
+        self.assertEqual(len({row["id"] for row in weighted}), 5)
+        for row in weighted[2:]:
+            self.assertEqual({**row, "id": "a"}, rows[1])
+        self.assertEqual(asr_training_exposures(rows, "train-heldout", 4), rows)
+        with self.assertRaises(ValueError):
+            asr_training_exposures(rows, "dev-A", 4)
+        with self.assertRaises(ValueError):
+            asr_training_exposures(rows, "train", True)
+        with self.assertRaises(ValueError):
+            asr_training_exposures(
+                rows + [{**rows[0], "id": "a:asr-copy-2"}], "train", 4
+            )
+
     def prepare(self, target="FUTURE_TARGET_SENTINEL"):
         row, catalog = fixture()
         row["label"]["tool_calls"] = [
