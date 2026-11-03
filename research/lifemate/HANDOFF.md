@@ -1,4 +1,4 @@
-# HANDOFF — 2026-11-03T11:09:42+07:00, commit 50e9456
+# HANDOFF — 2026-11-03T11:11:42+07:00, commit 50e9456
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 Slot model đang do pub-c1-01 của public submission chat giữ; không khởi job trùng hoặc dừng job đó.
 Supervisor PID 18860, worker PID 18861; bắt đầu 2026-11-03T10:10:13+07:00. Đã kiểm command và start time.
@@ -35,8 +35,9 @@ Loader khai báo bỏ 15 tensor MTP và buộc lm_head vào embedding; các key/
 Image đang dùng Torch fallback vì thiếu kernel nhanh; không suy latency GPU từ kiểm CPU.
 ## Task kế tiếp và hàng đợi job
 Chờ public reservation được giải phóng trước job model mới; giữ nguyên snapshot, weights và bank đang được public job đọc.
-L5 đã preregister threshold 3 s = ceil(P75 2.427844 s) của 319 cached model turns E5; chỉ chuẩn bị CPU, chưa triển khai/chạy.
-L5 dự định bỏ lượt sinh mới khi thiếu thời gian, không nhắc model sinh thêm; gate cố định v4 latency, không đổi sau kết quả.
+L5 đã preregister threshold 3 s = ceil(P75 2.427844 s) của 319 cached model turns E5; code đã staged, chưa tích hợp/chạy model.
+L5 patch ở outputs/l5-prepared-v4-01/integration.patch; 3 test riêng và 313 tests hiện có xanh. Gate v4 latency cố định.
+Chỉ áp patch sau khi hết public reservation, kiểm base hashes rồi full tests/Ruff; không sửa snapshot source-01.
 Refresh renderer train và các job Kaggle cho E5 bằng ASR/cache đã có; T7/G4 chờ adapter thật.
 Kiểm mới nhất: 313 unittest và 5 Torch CPU checks, Ruff xanh; Docker CPU/meta QA xanh, không phải model/GPU evaluation.
 T12 báo cáo/checklist/PR cần đồng bộ các kết quả mới; không sửa journal lịch sử hoặc output cũ.

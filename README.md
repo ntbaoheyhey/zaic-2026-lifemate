@@ -39,21 +39,23 @@ dev-B đã dùng 2/6, validation 0/2 còn khóa tới khi có số CUDA.
 |---|---:|---:|---|
 | G0 baseline | 16,2171 | 7,7193 | Control |
 | C1 native | 29,0883 | 14,0989 | Promote theo v4 |
-| C1+L3 | 29,5160 | 14,4278 | Best làm việc; gold timeout 9→6 |
+| C1+L3 | 29,5160 | 14,4278 | Control của E5 |
 | C1+L4 | 29,3515 | Chưa đo | Discard, không cải thiện latency |
 | C1+L3+E9 | 26,7251 | Chưa đo | Discard: điểm giảm, timeout 6→13 |
 | C1+L3+E10 | 29,5160 | Chưa đo | Discard: delta 0, CI [0;0] |
+| **C1+L3+E5** | **31,8118** | **14,4424** | **Best gold; G2 vẫn fail timeout** |
+| E6 Qwen3-4B cùng L3+E5 | 27,8305 | Chưa đo | Discard: điểm giảm, timeout 5→10 |
 
 G1 v3 trượt latency vẫn được giữ trong lịch sử; v4 chọn theo điểm và guard timeout,
 coi P95 M3 là cảnh báo. G2 của C1+L3 vẫn trượt: audio hơn baseline 6,71 điểm nhưng
 8 timeout so với 4, vượt guard +3. Audio/gold 48,88%. Chưa có CUDA hoặc validation.
-CLI mặc định native với flag tùy chọn tắt; dùng `--block-repeated-calls` cho C1+L3.
+CLI mặc định native với flag tùy chọn tắt; best hiện dùng `--block-repeated-calls` cùng bank E5 được ghi trong HANDOFF.
 
 G3 đã qua với 3.389 train +162 loss-heldout. LoRA BF16 và 4-bit trên Mac đều lỗi
 Metal trước bước optimizer đầu tiên; các job CUDA đã chuẩn bị nhưng chưa chạy.
-E5 few-shot đang được thử, chưa được giữ: bank-v4-02 có 530 trajectory train-only,
+E5 few-shot được giữ theo v4 delta ≥2 dù CI còn cắt qua 0: bank-v4-02 có 530 trajectory train-only,
 chọn 2–3 ví dụ, thêm tối đa 2.048 token. Native controller nay hiểu cả XML của
-Qwen3.5 và JSON của Qwen3-Instruct; E6 chưa chạy model.
+Qwen3.5 và JSON của Qwen3-Instruct; E6 đã chạy và bị loại. Docker E5 đã build/kiểm CPU/meta, chưa forward CUDA; xem [deployment](docs/deployment.md).
 
 Xem [báo cáo v4](research/lifemate/autopilot-report.md), [HANDOFF](research/lifemate/HANDOFF.md),
 [journal](research/lifemate/experiments.jsonl) và [checklist nộp bài](docs/submission-checklist.md).
