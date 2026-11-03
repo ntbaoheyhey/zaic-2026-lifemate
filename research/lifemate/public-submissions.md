@@ -6,8 +6,8 @@ upload; chưa có bài nào được nộp lên portal bởi Codex.
 
 | Bản | Cấu hình | Trạng thái | SHA-256 của submission.jsonl | Điểm public |
 |---|---|---|---|---|
-| pub-c1-01 | C1+L3+E5: native, chặn call lặp, few-shot train gốc tối đa 2.048 token | Đang chạy; chưa có file nộp đã kiểm | Chưa có | |
-| pub-baseline-01 | Baseline JSON-action; không flag tùy chọn | Chờ bản chính validator PASS | Chưa có | |
+| pub-c1-01 | C1+L3+E5: native, chặn call lặp, few-shot train gốc tối đa 2.048 token | PASS 634/634; 37 timeout; 0 điền bổ sung | `5951464a841d040e0fe7b74a4bce2bc0adc4ffed82348cd35d3f2babfcefa25b` | |
+| pub-baseline-01 | Baseline JSON-action; không flag tùy chọn | Đang chạy; bản chính đã validator PASS | Chưa có | |
 
 Cấu hình chính dùng Qwen3.5-4B MLX 4-bit và Qwen3-ASR-0.6B MLX 8-bit live,
 không adapter. E5 đã được giữ theo luật v4 trên dev-A gold: delta +2,295844
@@ -26,6 +26,11 @@ Các output này chỉ lưu local, không commit. Định dạng đã xác minh 
 validator ở `docs/submission-format.md`.
 
 Thứ tự nộp: `pub-c1-01` trước, `pub-baseline-01` sau. Chọn **Public test data**
-và **Based on small models (<6B)**. Điền điểm public vào cột cuối hoặc gửi lại
+và **Based on small models (<=15B)**. Điền điểm public vào cột cuối hoặc gửi lại
 trong chat. Điểm chỉ dùng để so sánh hai cấu hình tổng thể, không chỉnh từng
 mẫu hoặc tạo dữ liệu train. Không tự tạo thêm biến thể để thử leaderboard.
+
+Ảnh portal người dùng gửi lúc 13:09 ngày 03/11 hiển thị nhóm small models ≤15B.
+Pipeline vẫn giữ giới hạn nội bộ <6B; tổng khai báo 5.597.873.664 tham số.
+Bản chính: P50 15,5176 s, P95 30,0243 s trên M3 Pro; ngân sách phối hợp 30 s.
+37 timeout vẫn có prediction và hash thực tế; không chạy lại hoặc thay call.
