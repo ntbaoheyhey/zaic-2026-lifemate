@@ -1,7 +1,7 @@
 # HANDOFF v7 Phiên A — 2026-11-04T03:19:57+07:00, commit nền 4345d3c
 ## Đang làm (job Mac: PID, log, dự kiến xong)
 A4 gold152 đang chạy: supervisor59796/worker59797, bắt đầu 2026-11-04T03:19:56+07:00; identity PID/command/start đã kiểm. Log outputs/logs/v7-a4-current-read-gold-01.log. Dự kiến khoảng40 phút theo control, chưa đo đủ.
-user_paused=false; lịch cũ v6 ACTIVE. Smoke2 đã qua; source giữ nguyên trong khi gold chạy. Chấm v4 khi đủ152, qua mới audio; BEST chưa đổi.
+user_paused=false; lịch cũ v6 ACTIVE. Smoke2 đã qua; source giữ nguyên trong khi gold chạy. Chấm gold đủ152 để chẩn đoán rồi audio152 theo v7 A4; gate audio2.1 quyết định BEST. Gold-pass prerequisite trong2.2 áp dụng adapter A3. BEST chưa đổi.
 ## BEST
 C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
 ## Đã xong
@@ -13,7 +13,7 @@ A4 CPU: gold80/143 read chưa khớp (35 thiếu tên/số call,45 sai argument)
 464 unittest với DATA_ROOT và Ruff PASS; gồm 4 test A4 về mặc định, CLI, pipeline và actual-call accounting. E5a bank530 ví dụ train gốc, hash transcript T009 đã kiểm; chưa chạy model E5a/E13.
 ## Hàng đợi Mac
 A3 ưu tiên khi B giao LLM: gold152 qua gate v4 và guard ask_plus_action/rare rồi audio152. Chưa có model sẵn.
-A4 prompt đọc bằng chứng hiện tại: smoke rồi gold; qua thì audio, chỉ giữ theo gate v7. E5a rồi E13 sau đó trên BEST.
+A4 prompt đọc bằng chứng hiện tại: smoke rồi gold và audio; chỉ giữ theo gate audio v7. Điều kiện hàng đợi được sửa trước khi tính bất kỳ metric gold nào, theo đúng mụcA4. E5a rồi E13 sau đó trên BEST.
 A2 chỉ khi BEST đổi; tối đa hai/ngày, kiểm cuda.json tránh trùng, ưu tiên đánh giá B đang chờ. Dev-B chỉ khi BEST hơn L5≥3; validation khi B xong và A3 đã đo hết.
 ## Model từ phiên B đã đo / đang chờ
 Chưa có outputs/handoff/models.json tại lần kiểm sau A1. B sở hữu acc2/acc4/acc5; A không gọi/push Kaggle. LLM handoff sẽ có mlx_4bit, fp16_merged, hash và tensor; A kiểm lại trước chạy.
