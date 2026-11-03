@@ -1,9 +1,10 @@
 # HANDOFF Phiên 1 (CUDA) — 03/11/2026 19:31 VN, commit nền cf7af3e
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Đã nhận v5.1; làm một mình trong worktree CUDA. Không điều khiển trình duyệt.
-Ba job bản 03 đều ERROR theo kernels status; không push lại hoặc gửi trùng.
+Ba job bản 03 đều ERROR; đã journal, không gửi lại hoặc gửi trùng.
 K1 sửa lỗi Transformers 5.13 trả BatchEncoding: backend yêu cầu return_dict=False.
-369 unittest và Ruff xanh; chuẩn bị smoke mới 2 mẫu trước lượt đủ 20 mẫu.
+K1 smoke acc1 notebook-zaic26-k1-e5-smoke-v51-01 gửi 19:33:46; kiểm từ 19:43:46 VN.
+Preflight bốn bố cục trên gói thật qua, 369 unittest/Ruff xanh; smoke mỗi backend 2 mẫu.
 ## Best đang đóng gói (theo BEST.json, commit)
 C1+L3+E5, c90644b; remote BEST kiểm lại không đổi. Native, block-repeated-calls, bank E5/2048.
 Mac gold 31,811821; audio 14,442356; P95 30,0176 giây, timeout 8/152.
@@ -25,7 +26,7 @@ Acc3 chờ acc2 qua smoke50. K5 chạy acc5 sau preflight và smoke5 riêng.
 K4 → K6 → K7 → K8 sau khi có số CUDA; K10 chỉ khi người dùng nhắn đúng train full.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)
 Quota CLI: acc1 4,20/30; acc2 0,15/30; acc3 0,16/30 giờ. Reset 07/11 07:00 VN.
-Acc4/acc5 chưa có job GPU; sẽ kiểm quota/status trước push. State không còn job đang chạy.
+Acc4/acc5 chưa có job GPU; sẽ kiểm quota/status trước push. State có K1 smoke đang gửi/chạy trên acc1.
 ## Validation (y/2)
 0/2. Chưa mở; không dùng dev-B của Phiên 2.
 ## Đã bỏ qua vì bị cấm
@@ -34,4 +35,6 @@ Giữ lịch 15 phút hiện có và tôn trọng stop/pause mới. Không tạo
 Gold dev-A private được v5.1 cho phép; nhãn/final_state và gold dev-B/validation vẫn cấm.
 ## Việc người dùng làm
 Ba dataset K1/K3 đã chia sẻ group; notebook cũ chưa xác minh. State có group_sharing.
-Mỗi notebook/dataset mới sẽ có link và yêu cầu mở Share, thêm group Zalo AI Challenge 2026 (quyền xem).
+Acc1: dataset lifemate-k1-e5-audio-backends-v5-02 đã version; kiểm lại Share nhóm.
+Acc1: notebook-zaic26-k1-e5-smoke-v51-01; mở Share, thêm group Zalo AI Challenge 2026 (quyền xem).
+Link cụ thể ở chat và outputs/cuda-state.json group_sharing (danh tính chỉ lưu local).
