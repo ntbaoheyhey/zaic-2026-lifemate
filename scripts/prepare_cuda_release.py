@@ -50,7 +50,7 @@ def dockerfile(base_image, runtime, python_image=None):
         python_stage = f"FROM --platform=linux/amd64 {python_image} AS python-runtime\n"
         python_install = f"""COPY --from=python-runtime /usr/local/ /usr/local/
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libexpat1 libffi8 libssl3t64 libbz2-1.0 liblzma5 zlib1g libsqlite3-0 libreadline8t64 libncursesw6 libuuid1 && rm -rf /var/lib/apt/lists/* && ldconfig
-RUN python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch=={runtime["torch_version"]} --index-url https://download.pytorch.org/whl/{wheel_index}
+RUN python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch=={runtime["torch_version"]} --index-url https://download.pytorch.org/whl/{wheel_index} --extra-index-url https://pypi.org/simple
 """
     requirements = {
         **runtime["packages"],

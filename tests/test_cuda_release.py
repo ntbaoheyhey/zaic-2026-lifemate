@@ -109,6 +109,7 @@ class CudaReleaseTests(unittest.TestCase):
         self.assertIn("COPY --from=python-runtime", result)
         self.assertIn("torch==2.11.0+cu130", result)
         self.assertIn("https://download.pytorch.org/whl/cu130", result)
+        self.assertIn("--extra-index-url https://pypi.org/simple", result)
         with self.assertRaises(ValueError):
             dockerfile(base, runtime, "python:latest")
         with self.assertRaises(ValueError):
