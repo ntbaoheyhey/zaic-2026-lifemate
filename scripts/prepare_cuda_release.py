@@ -11,9 +11,47 @@ from kaggle_public_gate import frozen_backend_plan
 from submission_entrypoint import verify_package
 
 
-def dockerfile(base_image, runtime):
-    if not re.fullmatch(r"[a-z0-9./:_-]+@sha256:[0-9a-f]{64}", base_image):
+def runtime_constraints(freeze, runtime):
+    """Constrain installed dependencies without copying unrelated Kaggle packages."""
+    pins = {}
+    for line in freeze.splitlines():
+        match = re.fullmatch(r"([A-Za-z0-9_.-]+)==([A-Za-z0-9_.+!-]+)", line.strip())
+        if match:
+            name, version = match.groups()
+            key = re.sub(r"[-_.]+", "-", name).lower()
+            if key in pins and pins[key] != version:
+                raise ValueError("Ambiguous dependency versions in CUDA freeze")
+            pins[key] = version
+    expected = {
+        **runtime["packages"],
+        "torch": runtime["torch_version"],
+        "huggingface-hub": "1.10.1",
+        "flash-linear-attention": "0.6.0",
+        "fla-core": "0.6.0",
+    }
+    if any(
+        pins.get(re.sub(r"[-_.]+", "-", k).lower()) != v for k, v in expected.items()
+    ):
+        raise ValueError("CUDA dependency freeze differs from the measured runtime")
+    return "".join(f"{name}=={pins[name]}\n" for name in sorted(pins))
+
+
+def dockerfile(base_image, runtime, python_image=None):
+    image_pattern = r"[a-z0-9./:_-]+@sha256:[0-9a-f]{64}"
+    if not re.fullmatch(image_pattern, base_image):
         raise ValueError("Pin the linux/amd64 CUDA base image by registry digest")
+    python_stage, python_install = "", ""
+    if python_image is not None:
+        if not re.fullmatch(image_pattern, python_image):
+            raise ValueError("Pin the matching CPython stage by registry digest")
+        if not re.fullmatch(r"[0-9.]+\+cu[0-9]+", runtime["torch_version"]):
+            raise ValueError("Require an official CUDA Torch wheel version")
+        wheel_index = runtime["torch_version"].split("+")[1]
+        python_stage = f"FROM --platform=linux/amd64 {python_image} AS python-runtime\n"
+        python_install = f"""COPY --from=python-runtime /usr/local/ /usr/local/
+RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates libexpat1 libffi8 libssl3t64 libbz2-1.0 liblzma5 zlib1g libsqlite3-0 libreadline8t64 libncursesw6 libuuid1 && rm -rf /var/lib/apt/lists/* && ldconfig
+RUN python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt torch=={runtime["torch_version"]} --index-url https://download.pytorch.org/whl/{wheel_index}
+"""
     requirements = {
         **runtime["packages"],
         "huggingface-hub": "1.10.1",
@@ -27,10 +65,11 @@ def dockerfile(base_image, runtime):
     ):
         raise ValueError("Unsupported dependency pin")
     pins = " ".join(f"{name}=={version}" for name, version in requirements.items())
-    return f"""FROM --platform=linux/amd64 {base_image}
+    return f"""{python_stage}FROM --platform=linux/amd64 {base_image}
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false CUDA_VISIBLE_DEVICES=0 LIFEMATE_DATA_ROOT=/input
 WORKDIR /opt/lifemate
-RUN python -m pip uninstall -y causal-conv1d && python -m pip install --no-cache-dir --only-binary=:all: {pins}
+COPY gate-constraints.txt ./
+{python_install}RUN python -m pip uninstall -y causal-conv1d && python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt {pins}
 COPY package/ package/
 COPY release.json cuda_release_entrypoint.py ./
 RUN python -c "import json; from cuda_release_entrypoint import verify_runtime; verify_runtime(json.load(open('release.json'))['runtime'], structural=True)"
@@ -38,7 +77,7 @@ ENTRYPOINT ["python", "/opt/lifemate/cuda_release_entrypoint.py", "--release", "
 """
 
 
-def prepare(gate_job, handoff, sealed_package, base_image, output):
+def prepare(gate_job, handoff, sealed_package, base_image, output, python_image=None):
     gate_job, sealed_package, output = map(Path, (gate_job, sealed_package, output))
     deployment = json.loads((gate_job / "run.json").read_text())
     best = json.loads(Path("outputs/BEST.json").read_text())
@@ -68,7 +107,11 @@ def prepare(gate_job, handoff, sealed_package, base_image, output):
         or package["files_sha256"] != run["source_sha256"]
     ):
         raise ValueError("Offline model/source bytes must match the measured package")
-    docker = dockerfile(base_image, run["config"]["device"])
+    constraints = runtime_constraints(
+        (gate_job / "results/b1-fla-requirements.txt").read_text(),
+        run["config"]["device"],
+    )
+    docker = dockerfile(base_image, run["config"]["device"], python_image)
     if output.exists() or not output.resolve().is_relative_to(
         Path("outputs/release").resolve()
     ):
@@ -91,6 +134,7 @@ def prepare(gate_job, handoff, sealed_package, base_image, output):
         "runtime": run["config"]["device"],
         "package_sha256": report["package_sha256"],
         "base_image": base_image,
+        "python_image": python_image,
         "architecture": "linux/amd64",
         "watchdog_seconds": 30,
         "gpu_docker_gate_passed": False,
@@ -98,6 +142,7 @@ def prepare(gate_job, handoff, sealed_package, base_image, output):
         "status": "prepared-not-validated",
     }
     (output / "release.json").write_text(json.dumps(release, indent=2) + "\n")
+    (output / "gate-constraints.txt").write_text(constraints)
     (output / "Dockerfile").write_text(docker)
     (output / ".dockerignore").write_text("**/__pycache__\n**/*.pyc\n*.tar*\n")
     (output / "README.md").write_text(
@@ -119,6 +164,7 @@ def main():
     parser.add_argument("--gate-job", type=Path, required=True)
     parser.add_argument("--sealed-package", type=Path, required=True)
     parser.add_argument("--base-image", required=True)
+    parser.add_argument("--python-image")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
         "--handoff", type=Path, default=Path("outputs/handoff/cuda.json")
@@ -130,6 +176,7 @@ def main():
         args.sealed_package,
         args.base_image,
         args.output,
+        args.python_image,
     )
     print(json.dumps({"output": str(args.output), "status": release["status"]}))
 

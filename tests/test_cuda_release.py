@@ -9,10 +9,24 @@ from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cuda_release_entrypoint import structural_smoke, verify_runtime
-from prepare_cuda_release import dockerfile, prepare
+from prepare_cuda_release import dockerfile, prepare, runtime_constraints
 
 
 class CudaReleaseTests(unittest.TestCase):
+    def test_dependency_constraints_use_verified_freeze_without_local_urls(self):
+        runtime = {"torch_version": "2.11.0+cu130", "packages": {"numpy": "2.1.3"}}
+        freeze = (
+            "torch==2.11.0+cu130\nnumpy==2.1.3\nhuggingface_hub==1.10.1\n"
+            "flash_linear_attention==0.6.0\nfla-core==0.6.0\nsafetensors==0.8.0\n"
+            "local-only @ file:///private/build"
+        )
+        result = runtime_constraints(freeze, runtime)
+        self.assertIn("safetensors==0.8.0", result)
+        self.assertIn("huggingface-hub==1.10.1", result)
+        self.assertNotIn("file:", result)
+        with self.assertRaises(ValueError):
+            runtime_constraints(freeze.replace("numpy==2.1.3", "numpy==2.4.6"), runtime)
+
     def test_runtime_rejects_python_torch_dependency_drift_and_cpu_inference(self):
         cuda = SimpleNamespace(
             is_available=Mock(return_value=False), device_count=Mock(return_value=0)
@@ -82,6 +96,23 @@ class CudaReleaseTests(unittest.TestCase):
                 input_file.write_text("".join(json.dumps(r) + "\n" for r in rows))
                 with self.assertRaisesRegex(ValueError, "supervision"):
                     structural_smoke(root, root)
+
+    def test_matching_python_stage_pins_the_exact_cuda_torch_wheel(self):
+        runtime = {
+            "torch_version": "2.11.0+cu130",
+            "packages": {"transformers": "5.13.0"},
+        }
+        base = "nvidia/cuda:13.0.2-cudnn-runtime-ubuntu24.04@sha256:" + "a" * 64
+        python = "python:3.13.16-slim-bookworm@sha256:" + "b" * 64
+        result = dockerfile(base, runtime, python)
+        self.assertIn("AS python-runtime", result)
+        self.assertIn("COPY --from=python-runtime", result)
+        self.assertIn("torch==2.11.0+cu130", result)
+        self.assertIn("https://download.pytorch.org/whl/cu130", result)
+        with self.assertRaises(ValueError):
+            dockerfile(base, runtime, "python:latest")
+        with self.assertRaises(ValueError):
+            dockerfile(base, {**runtime, "torch_version": "arbitrary"}, python)
 
     def test_release_refuses_auto_dtype_even_if_t4_reported_float16(self):
         with tempfile.TemporaryDirectory() as temporary:

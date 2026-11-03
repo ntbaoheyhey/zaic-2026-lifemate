@@ -1,6 +1,6 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:41:58+07:00, commit nền a543a2d
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:54:21.155692+07:00, commit nền 96b2062
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
-acc3: v7-c-exactcache-s20-01 RUNNING lúc 03:43:12 VN; kiểm tiếp từ 03:53:12, budget 1 giờ; gửi 03:32:55.
+acc3: v7-c-exactcache-s20-01 COMPLETE lúc 03:53:40 VN; đang tải kết quả và chấm local; gửi 03:32:55.
 Snapshot riêng từ EOS2/EOS20 chỉ đổi giữ đúng cuối prefix; chunk 512, model, prompt, few-shot và watchdog 30 giây giữ nguyên.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST C1+L3+E5+L5: audio Mac 14,818296; timeout 1/152; P95 28,0554 giây.
@@ -11,15 +11,15 @@ Chưa có cổng CUDA152 PASS; cuda.json giữ đầy đủ lịch sử và khô
 Chưa chạy. pub-l5-01 của A có 634 mẫu, 5 timeout và 149 mẫu không call; không đọc prediction public.
 Public runner giữ đúng dtype đã đo, frozen gate, shard 317, smoke5 và kiểm source/runtime; exact-cache chỉ sau cổng152 tương ứng.
 ## Docker
-Chưa build. Image pytorch2.11/cu130 amd64 đã xác minh digest, dùng Python 3.12; Kaggle đang đo Python 3.13.16.
-prepare_cuda_release khóa package/runtime; cuda_release_entrypoint có CPU structural-smoke2 không model/prediction.
+Chưa build. Đã xác minh digest amd64 cho Python 3.13.16 và CUDA13.0.2/cuDNN Ubuntu24.04; image PyTorch cũ lệch Python3.12.
+prepare_cuda_release khóa package/runtime, ghép đúng Python và constraints từ freeze đã đo; CPU structural-smoke2 không model/prediction.
 Bắt buộc cổng explicit FP16 trước A30 để tránh auto chuyển BF16; code có flag nhưng chưa đo CUDA flag mới.
 Cần base cùng runtime, sealed package đúng hash, cổng152 với release entrypoint và Docker CPU2 trước khuyến nghị.
 Smoke2 fixed-FP16 v7-c-fixedfp16-s2-01 đã preflight4, chưa upload/push; chờ parent exact-cache và nhường acc1 cho C2.
 ## Đã xong / Kế tiếp
 Đã merge A tại 35247e5 (chỉ HANDOFF); worktree codex/lifemate-deploy dùng symlink tương đối outputs/models/data-local.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
-495 unittest, Ruff lint và format 336 file PASS; mọi thay đổi đã push nhánh deploy.
+497 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format336 file PASS; chỉ commit/push nhánh deploy.
 Exact-cache smoke20 và bản đủ152 đều preflight bốn bố cục PASS, không chạy model Mac.
 C2 v7-c-exactcache-a152-01 PREPARED trên acc1; chỉ upload/push khi smoke20 PASS, BEST còn đúng và acc1 rảnh.
 Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048 đã journal đúng một dòng mỗi run.
