@@ -1,7 +1,7 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T05:23:30.169699+07:00, commit nền dd19f65
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T05:35:37+07:00, commit nền 464a0fa
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 acc1: exactcache-a152-01 COMPLETE; đã tải/chấm/kiểm provenance. Không còn job GPU C chạy trên acc1.
-acc3: fixedfp16-s2-02 COMPLETE; slug thật kết thúc s2-01. Đã tải và chấm local; acc3 không có job GPU C đang chạy.
+acc3: v7-c-fs1024-s20-01 SUBMITTED lúc 2026-11-04T05:34:52+07:00; T4/FP16,20 mẫu, dự kiến khoảng20 phút. Status cách ít nhất10 phút.
 Snapshot riêng từ EOS2/EOS20 chỉ đổi giữ đúng cuối prefix; chunk 512, model, prompt, few-shot và watchdog 30 giây giữ nguyên.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST C1+L3+E5+L5: audio Mac 14,818296; timeout 1/152; P95 28,0554 giây.
@@ -25,16 +25,18 @@ Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prom
 503 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format341 file PASS; preflight mới chặn title/slug lệch trước upload.
 Exact-cache smoke20/full152 qua preflight4; explicit-FP16 smoke2 đã xong; không chạy model Mac.
 Soi5 mẫu đã xong: 3 khác ASR, 2 cùng ASR/context nhưng hành động khác; chưa chứng minh lỗi template/EOS.
-Đã chuẩn bị fs1024-s20-01: chỉ giảm few-shot2048→1024, frozen exact-cache; preflight4 PASS, chờ kiểm acc3 trước push.
+Đã push fs1024-s20-01: chỉ giảm few-shot2048→1024, frozen exact-cache; preflight4 PASS.
+Fs1024-a152-01 trên acc1 đã chuẩn bị/preflight4 PASS; chỉ push sau smoke PASS, BEST còn nguyên và acc1 rảnh.
 Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048/exact-cache đã journal đúng một dòng mỗi run.
 Chunk2048 không giảm prefill đầu (6,6722 so 6,3893 giây), lượt sau chậm hơn (1,4397 so 0,4986); đây là căn cứ thử exact-cache.
 A đã loại A4 sau audio; đang chạy ASR2 agent audio152, supervisor PID90141 đã kiểm. BEST vẫn C1+L3+E5+L5, chưa final_candidate.
 Không sửa source/state/reservation A/B, BEST, lịch sử CUDA, dev-B/validation hoặc outputs/submissions.
 ## Giờ GPU (acc1, acc3)
-Quota sau exact-cache: acc1 còn24,04 giờ; acc3 còn27,66 giờ; kiểm trước upload C2.
+Quota sau exact-cache: acc1 còn24,04 giờ; acc3 còn27,50 giờ; kiểm trước upload C2.
 Acc1 newest run ERROR đã xác minh; ba lỗi404 là run tháng8–9 quá tuổi phiên12 giờ. Không có GPU job active trên acc1.
 Nếu cả hai hết giờ thì chờ reset 07/11 07:00 VN; không mượn acc2/acc4/acc5.
 ## Việc người dùng làm
+acc3, notebook-zaic26-v7-c-fs1024-s20-01 và dataset lifemate-v7-c-fs1024-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private. Link trong metadata local cùng job.
 acc3, notebook thật notebook-zaic26-v7-c-fixedfp16-s2-01 và dataset v7-c-fixedfp16-s2-02: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
 Link ở metadata local outputs/kaggle/v7-c-fixedfp16-s2-02/{kernel/kernel-metadata.json,dataset/dataset-metadata.json}; không commit danh tính.
 acc1, notebook-zaic26-v7-c-exactcache-a152-01 và dataset cùng job: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
