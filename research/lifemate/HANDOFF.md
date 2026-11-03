@@ -1,43 +1,40 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:05:10+07:00, commit nền e12ecfe
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T20:36:12+07:00, commit nền ebfa4e4
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M3 smoke01 bị CLI từ chối trước khi nạp model vì dùng --limit; chuyển smoke02 sang manifest 10 mẫu có sẵn.
-Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md; user_paused=false. Không tạo lịch định kỳ.
+M4 audio hoàn tất 152/152 lúc 20:26:20, returncode=0; supervisor/worker cũ 62266/62267 đã thoát.
+L5 giữ theo v5 latency: audio 14,818296, delta +0,375940, CI95 [0; 1,127820]; timeout 8→1, P95 28,0554 giây.
+R1 smoke 10 đã hoàn tất, 0 execution errors, 0 timeout, actual calls khớp; 5 event gom read.
+R1 full gold đang chạy: supervisor PID 94948, worker PID 94949; bắt đầu 2026-11-03T20:36:12+07:00.
+Log outputs/logs/m7-r1-gold-v5-01-worker.log; output outputs/m7-r1-gold-v5-01.jsonl; dự kiến khoảng 40–45 phút, theo tiến độ thật. Giữ source bất biến.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
-BEST.json vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048.
-LLM Qwen3.5-4B MLX 4-bit, ASR Qwen3-ASR 0.6B MLX 8-bit, Vietnamese; không context/postprocess/adapter.
-Gold 31,811821; audio 14,442356; timeout 8/152, P95 audio 30,0176 giây. Chưa có chất lượng agent mới.
-Training bundle đúng cấu hình: outputs/e5-training-bundle-v4-01, 2.450 train + 91 loss-heldout.
+BEST mới C1+L3+E5+L5: native, block-repeated-calls, min-generation-seconds=3; bank E5-v4-02, budget 2.048 token.
+LLM Qwen3.5-4B 4-bit; ASR Qwen3-ASR 0.6B 8-bit, Vietnamese; không context/postprocess/adapter.
+Gold 32,425856; audio 14,818296; timeout 1/152, P95 audio 28,0554 giây. CI lower điểm bằng 0, không nói tăng điểm có ý nghĩa thống kê.
+Prompt không đổi; bundle outputs/e5-training-bundle-v4-01 có 2.450 train + 91 loss-heldout, training_render_needed=false.
 ## Task đã xong (mỗi task một dòng, kèm số chính)
-M0: v5 gates giữ legacy/v3/v4; state 11 khóa, archive v4 nguyên vẹn; BEST đúng cấu hình.
-M1: 152 ID, 40 mẫu giảm: khác 24, không call 8, mất thực thể hiện tại 6, chỉ timeout audio 2.
-M1: CER 20,6708%, WER 36,5317%; mất 15/26 slot tên/chuỗi. Không quy mọi lỗi khác cho ASR.
-M2 control: đủ 534 audio, transcript khớp E5 534/534; recall tên 11/26, P95 ASR 1,7761 giây.
-A1: original pin chuyển bf16, 782.426.112 phần tử tensor; models/qwen3-asr-0.6b-bf16-v5-01.
-A1 full 152: CER 20,6176%, WER 36,2171%, recall 11/26, P95 ASR 2,8282; qua ASR filter, chưa promote agent.
-A2 full 152: CER 20,5705%, recall 13/26, P95 ASR 3,1548; discard vì tăng thời gian hơn 1 giây.
-M6 CPU: bank outputs/e5a-audio-fewshot-v5-01 có 530 train, T009 ASR, tối đa 892 token; chưa agent evaluation.
-M6 chỉ đổi speech, giữ context/call/result/ranking. Không chạy lại T009.
-M4 CPU: áp L5 patch đúng base hashes; min-generation-seconds=3 đã đăng ký, mặc định 0; chưa model run.
-M5 CPU: E13 asr-aware-prompt có code/test, mặc định tắt; chưa chạy model hoặc đổi BEST.
-E13 renderer đã có flag và test giữ nguyên target; chưa tạo training bundle cho ứng viên chưa giữ.
-Kiểm mới nhất: 345 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format xanh.
-Tensor ứng viên bf16: LLM 4.670.665.216 + ASR 782.426.112 = 5.453.091.328, dưới giới hạn.
-A2-short: CER 22,3103%, recall tên 14/26, P95 2,3322 giây; discard vì CER tăng.
+M0: v5 gates giữ legacy/v3/v4; state 11 khóa, lịch sử v4 nguyên vẹn.
+M1: 152 ID, 40 mẫu giảm; CER 20,6708%, mất 15/26 slot tên/chuỗi.
+M2: control khớp E5 534/534; chỉ A1 bf16 qua ASR filter; hai context bị loại.
+M3 A1: 15,911654, delta +1,469298, CI [−0,768405; 4,147165], timeout 9; discard theo v5.
+M4 gold: 32,425856, delta +0,614035, CI [0; 1,622807], timeout 5→1; diagnostic pass, một journal row cũ được giữ.
+M4 audio: keep-v5-latency; summary research/lifemate/m4-l5-audio-v5-summary.json, đã journal đúng một dòng.
+R1 đã tích hợp cờ batch-grounded-reads mặc định tắt; 361 tests (11 mới), Ruff xanh; smoke 10/10 qua, chưa quality gate.
+R1 cơ hội tĩnh: 12 mẫu audio/13 lượt, 14 mẫu gold/16 lượt; chưa có quality hoặc speed model mới.
+M5 E13 prompt/renderer đã có code/test, chưa evaluation. M6 E5a có 530 train từ T009 ASR, chưa evaluation.
 ## Task kế tiếp và hàng đợi
-M3 chỉ thay ASR 8-bit thành bf16; giữ nguyên controller, LLM, bank và mọi giới hạn.
-Không có tổ hợp mới vì chỉ một biến thể ASR được giữ; không chạy lại A1 y hệt để chọn số đẹp.
-A3 không chạy lại Vietnamese/greedy; API không beam, transcript control tối đa 60 token so cap 256.
-A4 bỏ vì lỗi tên lớn hơn số/tiền/ngày; A5 đã dedup 534/534 audio, không lặp trong mẫu.
-M3 xong thì M4 L5 gold/audio, M5 E13 audio, M6 E5a audio, M7 controller và M8 nếu đủ điều kiện.
-E14 chưa có trigger trong 309 kết quả tool E5; E15 không có lỗi parser/blank ở 22 mẫu không call.
-Mỗi model run đúng một journal row; source đang dùng bất biến; output cũ không ghi đè.
+Theo yêu cầu mới, ưu tiên R1 ngay sau M4; rồi E13/E5a. Queue giữ đầy đủ ID, command, conditions; đã kế thừa L5.
+State p2_v5.m7_read_batch giữ base/patch/integrated hash; không áp lại patch đã tích hợp.
+R1 smoke đã journal một dòng; full gold CHƯA có journal row. Khi đủ 152, tạo một summary với --input-mode gold --gate iteration.
+R1 full gold dùng v4 iteration; chỉ nếu qua mới audio v5 controller với matching gold summary. Không chọn bằng chạy lại riêng mẫu timeout.
+Nếu BEST đổi tiếp, sửa cờ kế thừa của các queue chưa chạy; mỗi thí nghiệm một yếu tố, giữ source đang dùng bất biến.
 ## Ngân sách (dev-B x/6)
-Dev-B 2/6; M8 chỉ khi best tăng ít nhất 3 điểm audio. Validation 0/2 thuộc Phiên 1, không chạy ở Mac.
+Dev-B 2/6; validation 0/2 thuộc Phiên 1. M8 chưa đủ điều kiện: tăng audio so E5 chỉ +0,375940, dưới +3.
 ## Kết quả từ Phiên 1 đã đọc
-Sau git fetch chưa có origin/codex/lifemate-cuda; không có outputs/kaggle/k5-*/results/.
-Phiên 1 lo Kaggle/CUDA/LoRA/validation/bundle; không sửa .worktrees/ hoặc file của Phiên 1.
+K5 smoke 5 update T4 có adapter 5.046.272 tham số, chưa quality gate; checkpoint tại outputs/kaggle/k5-asr-s5-v51-01/results.
+Mac hiện chưa có loader PEFT/MLX hoặc Torch CPU/MPS đã kiểm cho adapter này; Phiên 1 tiếp tục đánh giá CUDA.
+Chưa có quality/latency inference CUDA đầy đủ. Không sửa file/nhánh/.worktrees của Phiên 1.
+Notebook baseline người dùng gửi v11: Qwen3-4B/baseline, 132/634 timeout (20,82%), latency fail; khác BEST, không dùng public để tuning.
 ## Đã bỏ qua vì bị cấm
-pub-baseline-01 abandoned-by-user, không resume. Không merge/force-push, chi tiền, thêm model/data hoặc nộp portal.
-Không helper/subagent/AI khác hoặc lịch định kỳ. Không dùng public prediction/điểm để tuning.
+pub-baseline-01 abandoned-by-user, không resume; không merge/force-push, chi tiền, thêm model/data hoặc nộp portal.
+Không helper/subagent/AI khác. Không tạo lịch mới; tôn trọng mọi pause/stop mới.
 ## Việc người dùng làm
-Chưa cần thao tác. Người dùng hỏi ETA: vòng ASR vài phút; agent audio đầy đủ khoảng 45–60 phút; các vòng chính vài giờ.
+Chưa cần thao tác; tiếp tục đánh giá R1 và các giả thuyết hợp lệ. BEST trên Mac chưa chứng minh bản Kaggle đạt.

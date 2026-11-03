@@ -1,0 +1,345 @@
+{
+  "id": "M4-L5-gold-v5-01",
+  "kind": "paired-agent-gold",
+  "partition": "dev-A",
+  "decision": "gold-filter-pass",
+  "candidate_commit": "b6320df0c41edb4342b67c6117077d1412224531",
+  "control_best_id": "C1+L3+E5",
+  "control_best_sha256": "86d434ee8cc491f59925e140ba01273a9516ad744b2cf928cbce384f07de0b48",
+  "report": {
+    "partition": "dev-A",
+    "runs": [
+      {
+        "run": "e5-v4-dev-a-gold-01",
+        "mode": "gold-transcript-train-diagnostic",
+        "samples": 152,
+        "score": 31.81182121971595,
+        "semantic_proxy_score": 32.26294903926482,
+        "state_match_rate": 0.5394736842105263,
+        "timeouts": 5,
+        "execution_errors": 0,
+        "groups": {
+          "has_write": {
+            "samples": 111,
+            "score": 32.451022451022446,
+            "state_matches": 54,
+            "full_score_samples": 23
+          },
+          "contains_write_including_ask": {
+            "samples": 116,
+            "score": 31.914340448823207,
+            "state_matches": 55,
+            "full_score_samples": 24
+          },
+          "dev-A-rare": {
+            "samples": 25,
+            "score": 24.977777777777778,
+            "state_matches": 13,
+            "full_score_samples": 4
+          },
+          "ask_plus_action": {
+            "samples": 14,
+            "score": 16.666666666666664,
+            "state_matches": 5,
+            "full_score_samples": 1
+          },
+          "read_only": {
+            "samples": 9,
+            "score": 44.44444444444444,
+            "state_matches": 8,
+            "full_score_samples": 3
+          },
+          "empty": {
+            "samples": 11,
+            "score": 54.54545454545454,
+            "state_matches": 10,
+            "full_score_samples": 6
+          },
+          "ask_only": {
+            "samples": 7,
+            "score": 0.0,
+            "state_matches": 5,
+            "full_score_samples": 0
+          }
+        },
+        "step0_empty_stop": {
+          "has_write|history=True": 7,
+          "empty|history=False": 3,
+          "empty|history=True": 2,
+          "ask_only|history=True": 3,
+          "ask_plus_action|history=True": 1,
+          "has_write|history=False": 2,
+          "ask_plus_action|history=False": 1
+        },
+        "call_recall": {
+          "read": {
+            "matched": 63,
+            "gold": 143,
+            "recall": 0.4405594405594406
+          },
+          "write": {
+            "matched": 95,
+            "gold": 175,
+            "recall": 0.5428571428571428
+          },
+          "meta": {
+            "matched": 1,
+            "gold": 21,
+            "recall": 0.047619047619047616
+          }
+        },
+        "validation_errors": {
+          "ungrounded_reference": 10,
+          "json_or_output_shape": 1,
+          "unavailable_tool": 11
+        },
+        "heuristic_taxonomy": {
+          "extra_or_mismatched_read": 64,
+          "extra_or_mismatched_write": 69,
+          "missing_write": 66,
+          "possible_fuzzy_argument_mismatch": 25,
+          "possible_nonfuzzy_argument_mismatch": 60,
+          "tool_name_not_in_gold": 48,
+          "missing_read": 68,
+          "possible_history_replay": 6,
+          "possible_premature_stop": 14,
+          "extra_optional_argument": 31,
+          "missing_meta": 20,
+          "timeout": 5
+        },
+        "recorded_model_steps": 471,
+        "finish_reason_known_steps": 471,
+        "truncated_steps": 0,
+        "truncation_rate_known_steps": 0.0,
+        "median_seconds": 15.5882,
+        "p95_seconds": 29.3629
+      },
+      {
+        "run": "m4-l5-gold-v5-01",
+        "mode": "gold-transcript-train-diagnostic",
+        "samples": 152,
+        "score": 32.42585630743525,
+        "semantic_proxy_score": 32.42585630743525,
+        "state_match_rate": 0.5394736842105263,
+        "timeouts": 1,
+        "execution_errors": 0,
+        "groups": {
+          "has_write": {
+            "samples": 111,
+            "score": 33.291863291863294,
+            "state_matches": 54,
+            "full_score_samples": 23
+          },
+          "contains_write_including_ask": {
+            "samples": 116,
+            "score": 32.71893814997263,
+            "state_matches": 55,
+            "full_score_samples": 24
+          },
+          "dev-A-rare": {
+            "samples": 25,
+            "score": 24.977777777777778,
+            "state_matches": 13,
+            "full_score_samples": 4
+          },
+          "ask_plus_action": {
+            "samples": 14,
+            "score": 16.666666666666664,
+            "state_matches": 5,
+            "full_score_samples": 1
+          },
+          "read_only": {
+            "samples": 9,
+            "score": 44.44444444444444,
+            "state_matches": 8,
+            "full_score_samples": 3
+          },
+          "empty": {
+            "samples": 11,
+            "score": 54.54545454545454,
+            "state_matches": 10,
+            "full_score_samples": 6
+          },
+          "ask_only": {
+            "samples": 7,
+            "score": 0.0,
+            "state_matches": 5,
+            "full_score_samples": 0
+          }
+        },
+        "step0_empty_stop": {
+          "has_write|history=True": 7,
+          "empty|history=False": 3,
+          "empty|history=True": 2,
+          "ask_only|history=True": 3,
+          "ask_plus_action|history=True": 1,
+          "has_write|history=False": 2,
+          "ask_plus_action|history=False": 1
+        },
+        "call_recall": {
+          "read": {
+            "matched": 63,
+            "gold": 143,
+            "recall": 0.4405594405594406
+          },
+          "write": {
+            "matched": 94,
+            "gold": 175,
+            "recall": 0.5371428571428571
+          },
+          "meta": {
+            "matched": 1,
+            "gold": 21,
+            "recall": 0.047619047619047616
+          }
+        },
+        "validation_errors": {
+          "ungrounded_reference": 10,
+          "json_or_output_shape": 1,
+          "unavailable_tool": 11
+        },
+        "heuristic_taxonomy": {
+          "extra_or_mismatched_read": 64,
+          "extra_or_mismatched_write": 68,
+          "missing_write": 66,
+          "possible_fuzzy_argument_mismatch": 24,
+          "possible_nonfuzzy_argument_mismatch": 60,
+          "tool_name_not_in_gold": 48,
+          "missing_read": 68,
+          "possible_history_replay": 6,
+          "possible_premature_stop": 14,
+          "extra_optional_argument": 30,
+          "missing_meta": 20,
+          "timeout": 1
+        },
+        "recorded_model_steps": 470,
+        "finish_reason_known_steps": 464,
+        "truncated_steps": 0,
+        "truncation_rate_known_steps": 0.0,
+        "median_seconds": 16.10135,
+        "p95_seconds": 27.6988
+      }
+    ],
+    "paired": {
+      "samples": 152,
+      "delta_points": 0.6140350877192983,
+      "ci95": [
+        0.0,
+        1.6228070175438596
+      ],
+      "bootstrap_repeats": 1000,
+      "seed": 2026,
+      "higher": 2,
+      "lower": 0,
+      "equal": 150,
+      "state_fixed": 1,
+      "state_regressed": 1
+    }
+  },
+  "gate": {
+    "gate": "latency",
+    "rule_version": "v4",
+    "passed": true,
+    "checks": {
+      "gain": true,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": true
+    },
+    "delta_points": 0.6140350877192983,
+    "ci95": [
+      0.0,
+      1.6228070175438596
+    ],
+    "candidate_score": 32.42585630743525,
+    "m3_timing_observation": {
+      "control": {
+        "timeouts": 5,
+        "p95_seconds": 29.3629
+      },
+      "candidate": {
+        "timeouts": 1,
+        "p95_seconds": 27.6988
+      }
+    },
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 54.54545454545454,
+          "state_matches": 10,
+          "full_score_samples": 6
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 54.54545454545454,
+          "state_matches": 10,
+          "full_score_samples": 6
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 32.451022451022446,
+          "state_matches": 54,
+          "full_score_samples": 23
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 33.291863291863294,
+          "state_matches": 54,
+          "full_score_samples": 23
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 16.666666666666664,
+          "state_matches": 5,
+          "full_score_samples": 1
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 16.666666666666664,
+          "state_matches": 5,
+          "full_score_samples": 1
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 24.977777777777778,
+          "state_matches": 13,
+          "full_score_samples": 4
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 24.977777777777778,
+          "state_matches": 13,
+          "full_score_samples": 4
+        }
+      }
+    },
+    "cuda_verified": false,
+    "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9."
+  },
+  "run_json": "outputs/m4-l5-gold-v5-01.run.json",
+  "metrics": "outputs/m4-l5-gold-v5-01.metrics.json",
+  "artifacts_sha256": {
+    "research/lifemate/BEST.json": "86d434ee8cc491f59925e140ba01273a9516ad744b2cf928cbce384f07de0b48",
+    "outputs/dev-ab.json": "a0dba58a0a89e991a1e0d1e403fc1db9949cf64eebe4a712dd3d3b7813be9e86",
+    "outputs/e5-v4-dev-a-gold-01.run.json": "c7c3083976cac93b0aa54e00c689f7445426a5f5f15c138e8486b8cdded46c7a",
+    "outputs/e5-v4-dev-a-gold-01.jsonl": "418f68f330424a2965e08ad1f2229e4aa2f60e4181d9b060aed45e91162ee4fe",
+    "outputs/e5-v4-dev-a-gold-01.traces.jsonl": "17fa259bbbddee5996e218fc6759606f2cf0cda3f211cd4ab53dccfe67cfc5f1",
+    "outputs/e5-v4-dev-a-gold-01.metrics.json": "f54ad8ef1a5d97488efad1f0390e62be5282595a0d69de0dab49ff088d2e1bea",
+    "outputs/m4-l5-gold-v5-01.run.json": "2f1dc22495a5110ed73f7d940657a404417387e94e4aa5d27eefcec1cdd193e2",
+    "outputs/m4-l5-gold-v5-01.jsonl": "ee19726444d4d947ef0b1b4f225f5a3312b412b5db87f023e72dc2c1422a30df",
+    "outputs/m4-l5-gold-v5-01.traces.jsonl": "824d0124a607bb087870acfa6e17234c61db1f76598834e4eed789bcf2f855ff",
+    "outputs/m4-l5-gold-v5-01.metrics.json": "a38b39144d1c415bd67b3435695542445cee798fce15f556440ac5e5c6ffe80a"
+  },
+  "analysis_source_sha256": {
+    "scripts/summarize_v5_run.py": "49bc969f5fa71b69855adc7ace095de5821ec10e7f5736ae1cde35955b5e6d86",
+    "scripts/check_gates.py": "827a26972b2ab564d6369f09a74d2b8bdc310b1f6aff25a8f9ba13d31cec44db",
+    "scripts/diagnose_runs.py": "69edeacfcd5eadb43193cb951205954104afba89ce5f21b48f50493f7317e86a"
+  },
+  "limitations": "Internal train proxy on fixed dev-A. Mac latency is observed, CUDA unmeasured. No held-out use or automatic BEST mutation."
+}

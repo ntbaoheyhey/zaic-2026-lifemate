@@ -31,6 +31,7 @@ def run_sample(
     soft_stop_seconds=0.0,
     min_generation_seconds=0.0,
     asr_aware_prompt=False,
+    batch_grounded_reads=False,
     fewshot_bank=None,
     fewshot_token_budget=2048,
 ):
@@ -43,6 +44,8 @@ def run_sample(
         raise ValueError("ask-policy-fix supports native only")
     if asr_aware_prompt and controller != "native":
         raise ValueError("asr-aware-prompt supports native only")
+    if batch_grounded_reads and controller != "native":
+        raise ValueError("batch-grounded-reads supports native only")
     if (
         block_repeated_calls or soft_stop_seconds or min_generation_seconds
     ) and controller != "native":
@@ -110,6 +113,8 @@ def run_sample(
             options["min_generation_seconds"] = min_generation_seconds
         if asr_aware_prompt:
             options["asr_aware_prompt"] = True
+        if batch_grounded_reads:
+            options["batch_grounded_reads"] = True
         prediction, trace = agent(
             item, catalog, env, backend, max_steps, remaining, max_tokens, **options
         )

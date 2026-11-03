@@ -4,7 +4,9 @@
 - Đây là yêu cầu tiếp tục mới; không còn pause ngày 03/11. Tôn trọng mọi stop mới.
 - Làm một mình, trực tiếp, liên tục; không helper, subagent hoặc gọi AI khác.
 - Không dùng thư mục điều phối cũ; giữ nguyên lịch sử của chúng.
-- Không tạo checkpoint, heartbeat, lịch hoặc backup định kỳ.
+- Không tạo checkpoint, lịch hoặc backup định kỳ ngoài ngoại lệ người dùng mới nhất.
+- Ngoại lệ lịch 15 phút của chat CUDA đã bị người dùng thu hồi lúc 20:32 ngày 03/11; không tạo lại.
+- Lịch này phải tôn trọng yêu cầu pause/stop mới nhất; không tự thêm lịch khác.
 - Chỉ làm trên `codex/lifemate-autopilot`, cập nhật draft PR #7 vào `main`.
 - Không merge, force-push, rewrite history, chi tiền hoặc nộp portal.
 - Phiên 1 lo Kaggle, CUDA, LoRA, validation và bundle cuối trên `codex/lifemate-cuda`.
