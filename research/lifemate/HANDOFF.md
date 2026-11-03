@@ -1,6 +1,6 @@
-# HANDOFF v7 Phiên A — 2026-11-04T04:03:54+07:00, commit nền 35247e5
+# HANDOFF v7 Phiên A — 2026-11-04T04:04:16+07:00, commit nền 806fdc1
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-A4 gold152 đã xong exit0 lúc04:03:01; supervisor59796/worker59797 đã thoát, identity kiểm lại. Chuẩn bị audio152. user_paused=false; lịch cũ v6 ACTIVE trỏ chat A v7.
+A4 audio152 đang chạy: supervisor84455/worker84456, bắt đầu 2026-11-04T04:04:16+07:00; PID/command/start thật đã kiểm. Log outputs/logs/v7-a4-current-read-audio-01.log. Dự kiến khoảng45 phút; chưa có metric audio.
 A4 yêu cầu gold rồi audio; điều kiện gold-pass riêng adapter A3. Đã sửa điều kiện hàng đợi trước khi tính metric gold (commit35247e5); gate audio2.1 không đổi.
 ## BEST
 C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
