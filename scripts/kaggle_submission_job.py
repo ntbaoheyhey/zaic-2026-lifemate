@@ -6,7 +6,6 @@ import os
 import shutil
 import subprocess
 import sys
-import tarfile
 from pathlib import Path
 
 
@@ -33,46 +32,72 @@ def stage(command, log, env):
     print(json.dumps({"stage": log.name, "status": "complete"}), flush=True)
 
 
+def inference_command(package, backend):
+    command = [
+        sys.executable,
+        str(Path(package) / backend["entrypoint"]),
+        "--package",
+        str(package),
+        "--cuda-attention",
+        backend["cuda_attention"],
+    ]
+    precision = backend.get("cuda_dtype")
+    if precision is not None:
+        if precision not in {"auto", "float16", "bfloat16"}:
+            raise ValueError("Unsupported frozen CUDA dtype")
+        command += ["--cuda-dtype", precision]
+    return command
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, required=True)
-    parser.add_argument("--input-root", type=Path, required=True)
+    parser.add_argument("--payload", type=Path, required=True)
     parser.add_argument("--work", type=Path, required=True)
     args = parser.parse_args()
-    work = args.work.resolve()
-    temp = work.parent / "temp" / "lifemate-public-submission"
-    temp.mkdir(parents=True, exist_ok=False)
-    with tarfile.open(args.archive) as archive:
-        archive.extractall(temp, filter="data")
-    payload = temp / "payload"
+    payload, work = args.payload.resolve(), args.work.resolve()
     package, setup, smoke = (
         payload / "package",
         payload / "setup",
         payload / "dev-a-input",
     )
-    sys.path[:0] = [str(package / "scripts"), str(package / "src")]
+    sys.path[:0] = [str(setup), str(package / "scripts"), str(package / "src")]
     from cuda_latency import digest, verify_bundle
+    from kaggle_public_gate import validate_public_smoke
+    from kaggle_public_shards import require_passed_gate
     from submission_entrypoint import verify_package
 
-    manifest = json.loads((payload / "bundle.json").read_text())
+    manifest = json.loads((payload / "kaggle-manifest.json").read_text())
     actual = {
         str(p.relative_to(payload))
         for p in payload.rglob("*")
-        if p.is_file() and "__pycache__" not in p.parts and p != payload / "bundle.json"
+        if p.is_file()
+        and "__pycache__" not in p.parts
+        and p != payload / "kaggle-manifest.json"
     }
     if actual != set(manifest["files_sha256"]):
         raise ValueError("Unexpected input bundle contents")
     for name, value in manifest["files_sha256"].items():
+        target = (payload / name).resolve()
+        if not target.is_relative_to(payload):
+            raise ValueError("Input bundle path escapes payload")
         if any(p.endswith("_environment") for p in Path(name).parts):
-            continue  # Only the supplied ToolEnv may inspect hidden state.
-        if digest(payload / name) != value:
+            continue
+        if digest(target) != value:
             raise ValueError("Input bundle hash mismatch")
     verify_package(package)
     verify_bundle(smoke, audio=True)
-    public = list(args.input_root.rglob("public_test.jsonl"))
-    if len(public) != 1 or digest(public[0]) != manifest["public_input_sha256"]:
-        raise ValueError("Expected exactly the pinned official public input")
-    root = public[0].parent.parent
+    plan = json.loads((payload / "public-plan.json").read_text())
+    gate_run = json.loads((payload / "gate-run.json").read_text())
+    gate_report = json.loads((payload / "gate-report.json").read_text())
+    require_passed_gate(gate_run, gate_report)
+    if plan["backend"]["gate_run_fingerprint"] != gate_report["gate_run_fingerprint"]:
+        raise ValueError("Public backend differs from the passed gate")
+    root = payload / "public-input"
+    if (
+        digest(root / "public_test/public_test.jsonl")
+        != plan["selection"]["dataset_sha256"]
+    ):
+        raise ValueError("Public shard differs from the pinned input")
     env = dict(
         os.environ,
         CUDA_VISIBLE_DEVICES="0",
@@ -81,18 +106,29 @@ def main():
         PYTHONDONTWRITEBYTECODE="1",
         PYTHONPATH=os.pathsep.join([str(package / "src"), str(package / "scripts")]),
     )
+    device = gate_run["config"]["device"]
+    import torch
+
+    if (
+        not torch.cuda.is_available()
+        or torch.cuda.device_count() != 1
+        or torch.cuda.get_device_name(0) != device["gpu_name"]
+        or torch.__version__ != device["torch_version"]
+        or torch.version.cuda != device["cuda_version"]
+        or sys.version.split()[0] != device["python_version"]
+    ):
+        raise ValueError("Kaggle GPU/Python/Torch differs from the passed gate")
+    requirements = [
+        f"{name}=={version}" for name, version in device["packages"].items()
+    ]
+    requirements += ["huggingface-hub==1.10.1", *plan["backend"]["requirements"]]
     stage(
-        [
-            sys.executable,
-            "-m",
-            "pip",
-            "install",
-            "transformers==5.13.0",
-            "accelerate==1.12.0",
-            "huggingface-hub==1.10.1",
-            "flash-linear-attention==0.6.0",
-            "fla-core==0.6.0",
-        ],
+        [sys.executable, "-m", "pip", "uninstall", "-y", "causal-conv1d"],
+        work / "remove-causal.log",
+        env,
+    )
+    stage(
+        [sys.executable, "-m", "pip", "install", "--only-binary=:all:", *requirements],
         work / "install.log",
         env,
     )
@@ -103,32 +139,26 @@ def main():
             "--package",
             str(package),
             "--cache",
-            str(temp / "downloads"),
+            str(payload.parent / "downloads"),
         ],
         work / "materialize.log",
         env,
     )
+    if digest(package / "package.json") != gate_run["config"]["package_sha256"]:
+        raise ValueError("Materialized public package differs from the gate")
     shutil.copy2(package / "package.json", work / "package.json")
+    shutil.copy2(payload / "public-plan.json", work / "public-plan.json")
     env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-    base = [
-        sys.executable,
-        str(package / "scripts/kaggle_submission_entrypoint.py"),
-        "--package",
-        str(package),
-        "--cuda-attention",
-        "memory-efficient",
-    ]
+    base = inference_command(package, plan["backend"])
     stage(
         base
         + [
             "--input",
             str(smoke / "data"),
-            "--split",
-            "train",
             "--dev-a-bundle",
             str(smoke),
             "--dev-a-limit",
-            "2",
+            "5",
             "--output",
             str(work / "smoke.jsonl"),
         ],
@@ -136,11 +166,12 @@ def main():
         env,
     )
     summary = json.loads((work / "smoke.summary.json").read_text())
-    print(
-        json.dumps({"smoke": accept_smoke(summary), "timeouts": summary["timeouts"]}),
-        flush=True,
-    )
-    output = work / "public-run" / "predictions.jsonl"
+    run = json.loads((work / "smoke.run.json").read_text())
+    outcome = validate_public_smoke(summary, run, gate_run, gate_report)
+    print(json.dumps({"smoke": outcome, "timeouts": summary["timeouts"]}), flush=True)
+    if plan["smoke_only"]:
+        return
+    output = work / "predictions.jsonl"
     stage(
         base
         + ["--input", str(root), "--split", "public_test", "--output", str(output)],
@@ -148,30 +179,22 @@ def main():
         env,
     )
     public_summary = json.loads(output.with_suffix(".summary.json").read_text())
-    if public_summary["execution_errors"] or public_summary["uncertain_tool_calls"]:
-        raise ValueError(
-            "Preserve failed outcomes; do not release an invalid submission"
-        )
-    from validate_submission import validate
-
-    validation = validate(output, root, traces=output.with_suffix(".traces.jsonl"))
-    if validation["lines"] != manifest["public_samples"]:
-        raise ValueError("Public count differs from the pinned input")
-    submission = work / "submission.jsonl"
-    with submission.open("xb") as handle:
-        handle.write(output.read_bytes())
-    public_summary.update(
-        validation=validation,
-        sha256=digest(submission),
-        best_id=manifest["best_id"],
-        portal_submission_performed=False,
-    )
-    (work / "submission-summary.json").write_text(
-        json.dumps(public_summary, indent=2) + "\n"
-    )
+    if (
+        public_summary["samples"] != plan["selection"]["samples"]
+        or public_summary["execution_errors"]
+        or public_summary["uncertain_tool_calls"]
+        or public_summary["validation"]["unknown_state_hashes"]
+    ):
+        raise ValueError("Preserve failed outcomes; do not release an invalid shard")
     print(
         json.dumps(
-            {"submission_ready": True, **validation, "sha256": digest(submission)}
+            {
+                "shard_complete": True,
+                "samples": public_summary["samples"],
+                "timeouts": public_summary["timeouts"],
+                "platform": "kaggle",
+                "gpu": device["gpu_name"],
+            }
         ),
         flush=True,
     )

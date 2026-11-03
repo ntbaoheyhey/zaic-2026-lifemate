@@ -5,8 +5,9 @@ import time
 
 
 class CudaPrefixCache:
-    def __init__(self, chunk_size=512):
+    def __init__(self, chunk_size=512, *, exact_boundary=False):
         self.chunk_size = chunk_size
+        self.exact_boundary = exact_boundary
         self.clear()
 
     def clear(self):
@@ -18,10 +19,10 @@ class CudaPrefixCache:
         prompt = tokens[0].tolist()
         stable = list(stable)
         boundary = (
-            min(len(stable), len(prompt) - 1) // self.chunk_size * self.chunk_size
-            if prompt[: len(stable)] == stable
-            else 0
+            min(len(stable), len(prompt) - 1) if prompt[: len(stable)] == stable else 0
         )
+        if not self.exact_boundary:
+            boundary = boundary // self.chunk_size * self.chunk_size
         prefix = len(self.tokens)
         if not prefix or prompt[:prefix] != self.tokens or prefix > boundary:
             self.clear()
@@ -33,17 +34,15 @@ class CudaPrefixCache:
             for start in range(prefix, boundary, self.chunk_size):
                 if time.monotonic() >= deadline:
                     raise TimeoutError("Local CUDA prefill deadline exceeded")
+                end = min(start + self.chunk_size, boundary)
                 result = model(
-                    input_ids=tokens[:, start : start + self.chunk_size],
+                    input_ids=tokens[:, start:end],
                     past_key_values=working,
                     use_cache=True,
                     logits_to_keep=1,
                 )
                 working = result.past_key_values
-                if (
-                    working is None
-                    or working.get_seq_length() != start + self.chunk_size
-                ):
+                if working is None or working.get_seq_length() != end:
                     raise ValueError(
                         "CUDA prefix cache length differs from processed tokens"
                     )

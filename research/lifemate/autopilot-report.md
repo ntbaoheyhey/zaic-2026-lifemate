@@ -16,7 +16,7 @@ ASR2 ASR-only: CER **12,871473%**, recall tên **17/26**, P95 **1,912602 giây**
 
 Public hiện có pub-l5-01 PASS634,5 timeout,149 mẫu0call. **pub-asr2-01 đang chuẩn bị**, dùng snapshot mới của đúng source đã đo; chưa có kết quả public mới. C chưa có bản Kaggle cùng cấu hình, nên không trùng. Điểm public không dùng tuning.
 
-Dev-B **2/6**, validation **0/2**; ASR2 đủ điều kiện xác nhận dev-B nhưng chưa charge. Validation chỉ sau B hoàn tất train và A3 đã đo hết; BEST chưa là final_candidate. Code B/C sẽ merge vào draft PR#7 bằng merge, test/Ruff trước commit, không merge main.
+Dev-B **2/6**, validation **0/2**; ASR2 đủ điều kiện xác nhận dev-B nhưng chưa charge. Validation chỉ sau B hoàn tất train và A3 đã đo hết; BEST chưa là final_candidate. Code B/C đã hợp nhất bằng merge không xung đột;531 unittest với DATA_ROOT và Ruff lint/format toàn repo PASS trước commit. Draft PR#7 giữ mở, không merge main.
 
 Người dùng tiếp tục giữ notebook/dataset private, Share group Zalo AI Challenge2026 quyền xem; tự nộp portal khi có public PASS. Chưa khẳng định mốc BTC chưa xác minh. Các phần dưới là lịch sử tại thời điểm v6/v5/v4, không thay thế BEST hiện tại.
 

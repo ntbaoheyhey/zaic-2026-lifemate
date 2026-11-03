@@ -106,7 +106,9 @@ def visible_asr_context(row, catalog, prior_transcripts, budget_chars=2048):
 class TransformersASR:
     """Native Qwen3-ASR HF checkpoint; CUDA path awaits target-hardware testing."""
 
-    def __init__(self, model_path, language="Vietnamese", max_tokens=256):
+    def __init__(
+        self, model_path, language="Vietnamese", max_tokens=256, precision="auto"
+    ):
         import torch
         from transformers import AutoModelForMultimodalLM, AutoProcessor
 
@@ -116,7 +118,7 @@ class TransformersASR:
         self.processor = AutoProcessor.from_pretrained(
             model_path, local_files_only=True, trust_remote_code=False
         )
-        dtype = cuda_dtype(torch)
+        dtype = cuda_dtype(torch, precision=precision)
         self.model = AutoModelForMultimodalLM.from_pretrained(
             model_path,
             device_map="auto",

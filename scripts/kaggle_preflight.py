@@ -5,6 +5,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tarfile
@@ -41,6 +42,12 @@ config = prepared["config"]
 
 def preflight(notebook, dataset):
     notebook, dataset = Path(notebook), Path(dataset)
+    metadata_path = notebook.parent / "kernel-metadata.json"
+    if metadata_path.is_file():
+        metadata = json.loads(metadata_path.read_text())
+        title_slug = re.sub(r"[^a-z0-9]+", "-", metadata["title"].lower()).strip("-")
+        if metadata["id"].rsplit("/", 1)[-1] != title_slug:
+            raise ValueError("Notebook title resolves to a different Kaggle slug")
     document = json.loads(notebook.read_text())
     cells = [c for c in document["cells"] if c["cell_type"] == "code"]
     for cell in cells:

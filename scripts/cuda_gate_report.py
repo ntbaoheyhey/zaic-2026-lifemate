@@ -1,0 +1,271 @@
+"""Score returned dev-A CUDA runs locally; never load a model or inspect public data."""
+
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+from cuda_audio import summarize_audio
+from cuda_latency import digest
+from prepare_kaggle_v5_audio import apply_best_snapshot
+from submission_entrypoint import validate_predictions
+
+from lifemate.data import (
+    load_runtime,
+    read_jsonl,
+    select_rows,
+    tools_from_catalog,
+)
+from lifemate.evaluate import evaluate_train
+from lifemate.fewshot import FewShotBank
+
+
+def verify_evidence(
+    predictions, traces, summary, run, package, best, ids, bank_pin, cuda_overrides=None
+):
+    """Require recorded CUDA evidence and exact paired IDs, including every timeout."""
+    if len(ids) not in {2, 20, 152} or len(set(ids)) != len(ids):
+        raise ValueError("Only smoke2, smoke20 or complete152 dev-A can be reported")
+    validation = validate_predictions(predictions, traces, ids)
+    expected = apply_best_snapshot(package, best, bank_pin, cuda_overrides)
+    if package.get("cuda_runtime_overrides", {}) != (cuda_overrides or {}):
+        raise ValueError("CUDA runtime override differs from the frozen deployment")
+    if any(package.get(k) != expected[k] for k in ("best_id", "best_commit", "config")):
+        raise ValueError("CUDA configuration differs from the frozen BEST")
+    if (
+        set(best["llm"]) - {"model_key", "precision", "adapter"}
+        or set(best["asr"])
+        - {"model_key", "precision", "context", "postprocess", "language", "max_tokens"}
+        or best["llm"].get("adapter")
+    ):
+        raise ValueError("Fine-tuned BEST requires an explicit merged-checkpoint audit")
+    selection_hash = hashlib.sha256("\n".join(ids).encode()).hexdigest()
+    if (
+        run.get("mode") != "live-audio"
+        or run.get("status") != "complete"
+        or run.get("samples") != len(ids)
+        or run.get("selection_sha256") != selection_hash
+        or run.get("transcripts_sha256") is not None
+        or run["config"].get("split") != "train"
+        or run["config"].get("controller") != expected["config"]
+        or run.get("source_sha256") != package["files_sha256"]
+    ):
+        raise ValueError("Incomplete or mismatched run provenance")
+    device = run["config"]["device"]
+    if not device.get("gpu_name") or device.get("dtype") not in {"float16", "bfloat16"}:
+        raise ValueError("A measured CUDA GPU and dtype are required")
+    for key in ("gpu_name", "dtype", "torch_version", "cuda_version", "packages"):
+        if summary.get(key) != device.get(key):
+            raise ValueError("Summary differs from recorded CUDA runtime")
+    counts = []
+    for role, key in (("llm", "model"), ("asr", "asr")):
+        model = run["models"][role]
+        for pin in ("repo_id", "revision"):
+            if model["manifest"][pin] != package[key][pin]:
+                raise ValueError("Checkpoint differs from the pinned package")
+        counts.append(model["tensor_elements_conservative"])
+    if (
+        any(type(n) is not int or n <= 0 for n in counts)
+        or counts[0] >= 5e9
+        or sum(counts) >= 6e9
+    ):
+        raise ValueError("Conservative tensor budget exceeded")
+    if summary.get("conservative_tensor_total") != sum(counts):
+        raise ValueError("Reported tensor total differs from checkpoint audit")
+    measured = summarize_audio(predictions, traces, ids)
+    for key in (
+        "samples",
+        "timeouts",
+        "execution_errors",
+        "p50_seconds",
+        "p95_seconds",
+        "watchdog_seconds",
+        "uncertain_tool_calls",
+        "cuda_peak_observed_gib",
+    ):
+        if summary.get(key) != measured[key]:
+            raise ValueError("Summary differs from per-sample CUDA measurements")
+    pairs = measured["observed_parameter_pairs"]
+    if (
+        measured["watchdog_seconds"] != 30
+        or not pairs
+        or any(a <= 0 or b <= 0 or a >= 5e9 or a + b >= 6e9 for a, b in pairs)
+        or measured["cuda_peak_observed_gib"] is None
+        or not math.isfinite(measured["cuda_peak_observed_gib"])
+        or measured["cuda_peak_observed_gib"] <= 0
+    ):
+        raise ValueError(
+            "Missing hard watchdog, real tensor count or CUDA memory evidence"
+        )
+    measured.update(
+        gpu=device["gpu_name"],
+        dtype=device["dtype"],
+        validation=validation,
+        zero_call_samples=sum(not p["tool_calls"] for p in predictions),
+        conservative_tensor_total=sum(counts),
+    )
+    return measured
+
+
+def decide_gate(measured, cuda_score, mac_score):
+    if any(not math.isfinite(x) or not 0 <= x <= 100 for x in (cuda_score, mac_score)):
+        raise ValueError("Scores must be finite percentages")
+    reasons = []
+    if measured["samples"] != 152:
+        reasons.append("requires-152-dev-A-audio")
+    if measured["timeouts"] > 3:
+        reasons.append("timeouts-over-3")
+    if cuda_score < mac_score - 1:
+        reasons.append("audio-score-below-mac-minus-1")
+    if measured["execution_errors"]:
+        reasons.append("execution-errors")
+    if (
+        measured["uncertain_tool_calls"]
+        or measured["validation"]["unknown_state_hashes"]
+    ):
+        reasons.append("unresolved-actual-calls-or-state")
+    return {
+        "passed": not reasons,
+        "reasons": reasons,
+        "cuda_proxy_score": cuda_score,
+        "paired_mac_proxy_score": mac_score,
+        "delta_points": cuda_score - mac_score,
+        "official_score_claim": False,
+    }
+
+
+def report(results, arm, root, manifest, deployment_run):
+    record = json.loads(Path(deployment_run).read_text())
+    best = record["best_snapshot"]
+    results = Path(results)
+    prediction_path = results / (arm + ".jsonl")
+    predictions = read_jsonl(prediction_path)
+    traces = read_jsonl(prediction_path.with_suffix(".traces.jsonl"))
+    run = json.loads(prediction_path.with_suffix(".run.json").read_text())
+    summary = json.loads(prediction_path.with_suffix(".summary.json").read_text())
+    package = json.loads((results / "package.json").read_text())
+    if digest(results / "package.json") != run["config"]["package_sha256"]:
+        raise ValueError("Returned package hash differs from run provenance")
+    if (
+        len(predictions) != record["samples"]
+        or package.get("template_sha256") != record["frozen_package_sha256"]
+        or run["dataset_sha256"] != record["input_sha256"]
+        or run["manifest_sha256"] != record["bundle_sha256"]
+        or any(
+            run["source_sha256"].get(k) != v
+            for k, v in record["frozen_source_sha256"].items()
+        )
+    ):
+        raise ValueError("Returned source/input differs from the frozen upload")
+    rows = select_rows(root, "train", manifest, "dev-A", len(predictions))
+    ids = [r["id"] for r in rows]
+    bank_pin = FewShotBank(best["fewshot_bank"], "outputs/splits.json").pin
+    measured = verify_evidence(
+        predictions,
+        traces,
+        summary,
+        run,
+        package,
+        best,
+        ids,
+        bank_pin,
+        record.get("cuda_runtime_overrides"),
+    )
+    runtime = load_runtime(root, "train")
+    catalog = tools_from_catalog(root, "train")
+    cuda = evaluate_train(
+        rows, predictions, catalog, runtime, root, {r["id"]: r for r in traces}
+    )
+    mac_path = Path(best["evidence"]["audio_run"]).with_suffix("").with_suffix(".jsonl")
+    mac_rows = {r["id"]: r for r in read_jsonl(mac_path)}
+    mac_predictions = [mac_rows[sid] for sid in ids]
+    mac = evaluate_train(rows, mac_predictions, catalog, runtime, root)
+    if len(ids) == 152 and not math.isclose(
+        mac["score"], best["scores_mac"]["dev_a_audio"], abs_tol=1e-8
+    ):
+        raise ValueError("Paired Mac control differs from BEST score")
+    gate = decide_gate(measured, cuda["score"], mac["score"])
+    return {
+        "id": record["id"],
+        "platform": "kaggle",
+        "best_id": best["id"],
+        "best_sha256": hashlib.sha256(
+            json.dumps(best, sort_keys=True).encode()
+        ).hexdigest(),
+        "configuration": package["config"],
+        "cuda_runtime_overrides": record.get("cuda_runtime_overrides", {}),
+        "comparison_scope": (
+            "v7 C2 authorized CUDA budget variation versus unchanged Mac BEST; "
+            "model, ASR, bank, controller and watchdog remain fixed"
+            if record.get("cuda_runtime_overrides")
+            else "same BEST configuration on CUDA and Mac"
+        ),
+        "package_sha256": run["config"]["package_sha256"],
+        "gate_run_fingerprint": hashlib.sha256(
+            json.dumps(run, sort_keys=True).encode()
+        ).hexdigest(),
+        "template_sha256": package.get("template_sha256"),
+        "runtime": run["config"]["device"],
+        "source_commit": record["source_commit"],
+        "results": str(results),
+        **{
+            k: measured[k]
+            for k in (
+                "gpu",
+                "dtype",
+                "samples",
+                "timeouts",
+                "execution_errors",
+                "p50_seconds",
+                "p95_seconds",
+                "zero_call_samples",
+                "cuda_peak_observed_gib",
+                "conservative_tensor_total",
+                "observed_parameter_pairs",
+                "watchdog_seconds",
+            )
+        },
+        "cuda_score_with_recorded_timeouts": cuda["score_with_recorded_timeouts"],
+        "paired_mac_zero_call_samples": sum(
+            not p["tool_calls"] for p in mac_predictions
+        ),
+        "ordered_calls_equal": sum(
+            p["tool_calls"] == m["tool_calls"]
+            for p, m in zip(predictions, mac_predictions, strict=True)
+        ),
+        "state_hash_equal": sum(
+            p["state_hash"] == m["state_hash"]
+            for p, m in zip(predictions, mac_predictions, strict=True)
+        ),
+        "gate": gate,
+        "operational_smoke_passed": len(ids) in {2, 20}
+        and measured["timeouts"] <= (1 if len(ids) == 20 else 0)
+        and measured["execution_errors"] == 0
+        and measured["zero_call_samples"] < len(ids)
+        and not measured["uncertain_tool_calls"]
+        and not measured["validation"]["unknown_state_hashes"],
+        "provenance_verified": True,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--results", type=Path, required=True)
+    parser.add_argument("--deployment-run", type=Path, required=True)
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, default=Path("outputs/dev-ab.json"))
+    parser.add_argument("--arm", default="b1-fla")
+    args = parser.parse_args()
+    print(
+        json.dumps(
+            report(
+                args.results, args.arm, args.root, args.manifest, args.deployment_run
+            ),
+            ensure_ascii=False,
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
