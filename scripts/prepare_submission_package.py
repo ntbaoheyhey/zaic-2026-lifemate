@@ -1,6 +1,7 @@
 """Create a fresh model-pinned offline deployment candidate without test data."""
 
 import argparse
+import copy
 import json
 import re
 import shutil
@@ -19,17 +20,62 @@ def best_config(best):
         "context_limit": 16384,
     }
     flags = iter(best.get("flags", []))
+    bank = None
     for flag in flags:
         key = flag.removeprefix("--").replace("-", "_")
         if key in BOOLEAN_FLAGS:
             config[key] = True
         elif key == "soft_stop_seconds":
             config[key] = float(next(flags))
+        elif key == "fewshot_bank":
+            bank = Path(next(flags))
+        elif key == "fewshot_token_budget":
+            config[key] = int(next(flags))
         else:
             raise ValueError(
                 "Best contains an unpackaged option; do not silently omit it"
             )
-    return runtime_config(config)
+    if bank is not None and config["controller"] != "native":
+        raise ValueError("Portable demonstrations require the native controller")
+    return runtime_config(config), bank
+
+
+def portable_bank(source, original_manifest, output):
+    from lifemate.fewshot import FewShotBank
+
+    source_bank = FewShotBank(source, original_manifest)
+    original = json.loads(Path(original_manifest).read_text())
+    data = output / "data"
+    data.mkdir()
+    membership = data / "train-membership.json"
+    membership.write_text(
+        json.dumps(
+            {
+                "dataset_sha256": original["dataset_sha256"],
+                "partitions": {"train": original["partitions"]["train"]},
+            },
+            indent=2,
+        )
+        + "\n"
+    )
+    target = data / "fewshot"
+    target.mkdir()
+    shutil.copy2(Path(source) / "examples.jsonl", target / "examples.jsonl")
+    manifest = copy.deepcopy(json.loads((Path(source) / "manifest.json").read_text()))
+    manifest["upstream_original_manifest_sha256"] = manifest["original_manifest_sha256"]
+    manifest["upstream_manifest_sha256"] = source_bank.pin["manifest_sha256"]
+    manifest["original_manifest_sha256"] = digest(membership)
+    (target / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    result = FewShotBank(target, membership)
+    if result.pin["examples_sha256"] != source_bank.pin["examples_sha256"]:
+        raise ValueError("Portable demonstration bytes changed")
+    return {
+        "directory": "data/fewshot",
+        "original_manifest": "data/train-membership.json",
+        "source_pin": source_bank.pin,
+        "runtime_pin": result.pin,
+        "examples": len(result.examples),
+    }
 
 
 def checkpoint_spec(entry):
@@ -74,6 +120,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--state", type=Path, default=Path("outputs/autopilot-state.json"))
     p.add_argument("--registry", type=Path, default=Path("configs/models.json"))
+    p.add_argument(
+        "--original-manifest", type=Path, default=Path("outputs/splits.json")
+    )
     p.add_argument("--model", type=Path, required=True)
     p.add_argument("--asr-model", type=Path, required=True)
     p.add_argument("--base-image-digest", required=True)
@@ -97,7 +146,7 @@ def main():
     )
     if key is None:
         raise ValueError("Working best does not match an allowlisted checkpoint")
-    config = best_config(best)
+    config, bank = best_config(best)
     model, asr = checkpoint_spec(registry[key]), checkpoint_spec(registry["qwen3-asr"])
     lm_info = verify_checkpoint(args.model, model)
     asr_info = verify_checkpoint(args.asr_model, asr, converted=True)
@@ -111,6 +160,7 @@ def main():
     ):
         raise ValueError("Actual tensor budget exceeded")
     args.output.mkdir(parents=True)
+    fewshot = portable_bank(bank, args.original_manifest, args.output) if bank else None
     shutil.copytree(
         "src/lifemate",
         args.output / "src/lifemate",
@@ -150,7 +200,7 @@ ENTRYPOINT ["python", "lifemate/scripts/submission_entrypoint.py", "--package", 
     ).write_text("""# Deployment candidate — chưa xác minh GPU/BTC
 
 1. Đây là snapshot cấu hình best lúc chuẩn bị, chưa phải ứng viên cuối; không tự nộp portal hoặc chia sẻ công khai.
-2. Kiểm package.json và model pins; package chỉ có code và checkpoint hợp lệ, không có test data, environment, prediction hay credential.
+2. Kiểm package.json và model pins; package có code, checkpoint hợp lệ và bank train-only nếu bật few-shot; không có test data, environment, prediction hay credential.
 3. Build trên máy có Docker: docker build --platform linux/amd64 -t lifemate-candidate .
 4. Image dùng base Python đã pin digest và dependency cố định. Cần NVIDIA CUDA để chạy model; Mac chỉ kiểm build/CPU, không chứng minh A30.
 5. Theo contract BTC, mount input vào đúng vị trí và chạy hoàn toàn offline. LIFEMATE_DATA_ROOT trỏ input; output là result/submission.jsonl.
@@ -168,6 +218,7 @@ ENTRYPOINT ["python", "lifemate/scripts/submission_entrypoint.py", "--package", 
         "best_id": best["id"],
         "model_key": key,
         "config": config,
+        "fewshot": fewshot,
         "model": model,
         "asr": asr,
         "model_directory": "models/llm",

@@ -15,6 +15,7 @@ from submission_entrypoint import (
     runtime_config,
     runtime_root,
     validate_predictions,
+    verify_execution_sources,
     verify_package,
 )
 from test_submission_runtime import SyntheticEnv
@@ -32,6 +33,28 @@ def input_fixture(folder, split):
 
 
 class SubmissionEntrypointTests(unittest.TestCase):
+    def test_host_source_must_match_the_frozen_package_before_inference(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "source"
+            scripts = root / "scripts"
+            source.mkdir()
+            scripts.mkdir()
+            code = source / "pipeline.py"
+            runner = scripts / "submission_entrypoint.py"
+            code.write_text("# original\n")
+            runner.write_text("# runner\n")
+            package = {
+                "files_sha256": {
+                    "src/lifemate/pipeline.py": digest(code),
+                    "scripts/submission_entrypoint.py": digest(runner),
+                }
+            }
+            verify_execution_sources(package, source, scripts)
+            code.write_text("# different checkout\n")
+            with self.assertRaisesRegex(ValueError, "Execution source differs"):
+                verify_execution_sources(package, source, scripts)
+
     def test_flat_alias_preserves_input_and_never_opens_environment_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

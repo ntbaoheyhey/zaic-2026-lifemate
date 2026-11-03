@@ -91,6 +91,7 @@ def runtime_config(config):
         "max_tokens",
         "context_limit",
         "soft_stop_seconds",
+        "fewshot_token_budget",
         *BOOLEAN_FLAGS,
     }
     if set(config) - allowed:
@@ -102,6 +103,7 @@ def runtime_config(config):
         "max_tokens": 256,
         "context_limit": 16384,
         "soft_stop_seconds": 0,
+        "fewshot_token_budget": 2048,
         **dict.fromkeys(BOOLEAN_FLAGS, False),
         **config,
     }
@@ -112,7 +114,12 @@ def runtime_config(config):
     if (
         any(
             type(result[k]) is not int or result[k] <= 0
-            for k in ("max_steps", "max_tokens", "context_limit")
+            for k in (
+                "max_steps",
+                "max_tokens",
+                "context_limit",
+                "fewshot_token_budget",
+            )
         )
         or not result["max_tokens"] < result["context_limit"] <= 16384
     ):
@@ -174,7 +181,44 @@ def verify_package(directory):
             or package[name]["base_parameter_count"] != entry["base_parameter_count"]
         ):
             raise ValueError("Package model differs from the pinned allowlist")
+    if package.get("fewshot"):
+        from lifemate.fewshot import FewShotBank
+
+        if package["config"].get("controller", "native") != "native":
+            raise ValueError("Portable demonstrations require the native controller")
+        spec = package["fewshot"]
+        bank_dir = (directory / spec["directory"]).resolve()
+        membership = (directory / spec["original_manifest"]).resolve()
+        if not bank_dir.is_relative_to(directory) or not membership.is_relative_to(
+            directory
+        ):
+            raise ValueError("Few-shot data must stay inside the pinned package")
+        bank = FewShotBank(bank_dir, membership)
+        if (
+            bank.pin != spec["runtime_pin"]
+            or bank.pin["examples_sha256"] != spec["source_pin"]["examples_sha256"]
+        ):
+            raise ValueError("Portable bank differs from the original-train source")
     return package
+
+
+def verify_execution_sources(package, source_directory, script_directory):
+    roots = {
+        "src/lifemate": Path(source_directory).resolve(),
+        "scripts": Path(script_directory).resolve(),
+    }
+    for relative, expected in package["files_sha256"].items():
+        for prefix, root in roots.items():
+            if relative.startswith(prefix + "/"):
+                actual = (root / Path(relative).relative_to(prefix)).resolve()
+                if (
+                    not actual.is_relative_to(root)
+                    or not actual.is_file()
+                    or digest(actual) != expected
+                ):
+                    raise ValueError(
+                        "Execution source differs from the frozen package; use its matching installation/container"
+                    )
 
 
 def validate_predictions(predictions, traces, ids):
@@ -259,6 +303,11 @@ def main():
         for relative in audio_references(row):
             audio_path(root, layout["split"], relative)
     package = verify_package(args.package)
+    import lifemate
+
+    verify_execution_sources(
+        package, Path(lifemate.__file__).parent, Path(__file__).parent
+    )
     model_dir = (args.package / package["model_directory"]).resolve()
     asr_dir = (args.package / package["asr_directory"]).resolve()
     if not all(
@@ -336,6 +385,16 @@ def main():
             "model": str(model_dir),
             "asr_model": str(asr_dir),
             "config": config,
+            "fewshot": {
+                "directory": str(
+                    (args.package / package["fewshot"]["directory"]).resolve()
+                ),
+                "original_manifest": str(
+                    (args.package / package["fewshot"]["original_manifest"]).resolve()
+                ),
+            }
+            if package.get("fewshot")
+            else None,
             "initial_state_hashes": dev_bundle.get("initial_state_hashes")
             if dev_bundle
             else None,

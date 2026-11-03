@@ -257,7 +257,14 @@ class CudaSubmissionSample:
         torch.backends.cudnn.benchmark = False
         self.root = Path(settings["root"])
         self.split = settings.get("split", "train")
-        self.config = settings["config"]
+        self.config = dict(settings["config"])
+        if settings.get("fewshot"):
+            from lifemate.fewshot import FewShotBank
+
+            bank = settings["fewshot"]
+            self.config["fewshot_bank"] = FewShotBank(
+                bank["directory"], bank["original_manifest"]
+            )
         self.initial_state_hashes = settings.get("initial_state_hashes")
         self.catalog = tools_from_catalog(self.root, self.split)
         self.runtime = load_runtime(self.root, self.split)
