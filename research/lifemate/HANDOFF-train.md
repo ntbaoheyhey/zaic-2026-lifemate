@@ -16,6 +16,7 @@
 - Chuẩn bị continuation ASR bằng snapshot payload của smoke, giữ mọi byte source/config/data/dependency thay vì dựng lại từ source mới.
 - scripts/check_training_jobs.py đọc đúng enum/legacy CLI, chỉ acc2/acc4/acc5, khóa state atomic, giữ metadata và cách kiểm 15 phút cả khi lỗi. Không in danh tính/token.
 - Đăng ký ASR có gate CPU152: đúng ID/audio/hash model, CER thấp hơn control FT8 và tên không giảm; kiểm checkpoint heldout, MLX8 và tổng tensor; không nhận latency/agent gain.
+- Audit heldout B1: fast giữ 48/91, main 91/91 do cap khác. Chọn checkpoint trong từng run vẫn hợp lệ; không so trực tiếp hai loss để chọn config B3. Cần cùng heldout train hoặc kết quả cặp của A.
 ## Kế tiếp
 - B1: theo dõi hai job cách 15 phút; tải khi terminal, kiểm checkpoint/hash/provenance và chọn heldout loss thấp nhất.
 - B2: gộp CPU nice, xác minh từng lớp và tensor, chuyển MLX4 cùng quantization control, ghi atomic outputs/handoff/models.json.
