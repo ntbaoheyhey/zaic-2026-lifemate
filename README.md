@@ -25,52 +25,62 @@ Pipeline của nhóm nằm trong `src/lifemate/`:
 | Thành phần | File | Vai trò |
 |---|---|---|
 | ASR | `asr.py` | Qwen3-ASR 0.6B (MLX 8-bit trên Mac) chuyển audio và history thành text |
-| Controller | `baseline_agent.py`, `native_agent.py` | Qwen3.5-4B quyết định gọi tool nào. `baseline` là mặc định CLI, `native` là cấu hình C1 |
+| Controller | `baseline_agent.py`, `native_agent.py` | Qwen3.5-4B quyết định gọi tool nào. `native` là mặc định CLI; baseline vẫn chọn được bằng flag |
 | Chuẩn hoá argument | `argument_normalization.py` | Ép argument theo schema của tool |
 | Runtime và đánh giá | `pipeline.py`, `evaluate.py`, `run_io.py` | Chạy ToolEnv, ghi prediction/trace, chấm proxy |
 | CLI | `cli.py` | Lệnh `lifemate split / infer / evaluate / transcribe / asr-evaluate` |
 
-## Kết quả hiện tại (02/11/2026)
+## Kết quả hiện tại — v4 (03/11/2026)
 
-Điểm dưới đây là **proxy scorer trên train**, chạy trên transcript gold (chưa qua ASR), không phải điểm chính thức của BTC. Split: dev-A 152 mẫu để chọn cấu hình, dev-B 80 mẫu để xác nhận (đã dùng 2/6 lần), validation khoá (0/2).
+Các điểm là proxy nội bộ, không phải leaderboard. Dev-A có 152 ID cố định;
+dev-B đã dùng 2/6, validation 0/2 còn khóa tới khi có số CUDA.
 
-| Run | dev-A gold | Quá giờ / P95 | Kết luận |
-|---|---|---|---|
-| E0 không làm gì | 7,24 | – | mốc dưới |
-| G0 baseline | 16,22 | 12 / 30,03 s | mốc tham chiếu |
-| **C1 = controller native** | **29,09** (+12,87, CI95 [7,19; 18,83]) | 9 / 30,02 s | **tốt nhất** |
-| L1 tool spec rút gọn | 26,30 | 6 / 29,71 s | loại |
-| E2n ask-continues | 29,09 (Δ0) | 8 | loại |
-| E3n recheck-empty-done | 29,91 (+0,82, CI95 chạm 0) | 5 | loại, P2 đóng băng sau 3 lần loại liên tiếp |
+| Cấu hình | Gold /100 | Audio /100 | Quyết định |
+|---|---:|---:|---|
+| G0 baseline | 16,2171 | 7,7193 | Control |
+| C1 native | 29,0883 | 14,0989 | Promote theo v4 |
+| C1+L3 | 29,5160 | 14,4278 | Best làm việc; gold timeout 9→6 |
+| C1+L4 | 29,3515 | Chưa đo | Discard, không cải thiện latency |
+| C1+L3+E9 | 26,7251 | Chưa đo | Discard: điểm giảm, timeout 6→13 |
+| C1+L3+E10 | 29,5160 | Chưa đo | Discard: delta 0, CI [0;0] |
 
-**G1 (xác nhận trên dev-B): trượt vì độ trễ.** C1 đạt 31,50 so với baseline 24,52 (+6,98, vượt ngưỡng +5), nhưng số mẫu quá giờ tăng 2 → 4 và P95 tăng 27,89 → 29,40 s (ngưỡng 28,89 s). Vì vậy CLI vẫn giữ `--controller baseline` làm mặc định; C1 là phương án dự phòng đã đóng băng. Chi tiết: `research/lifemate/g1-decision-01.json`.
+G1 v3 trượt latency vẫn được giữ trong lịch sử; v4 chọn theo điểm và guard timeout,
+coi P95 M3 là cảnh báo. G2 của C1+L3 vẫn trượt: audio hơn baseline 6,71 điểm nhưng
+8 timeout so với 4, vượt guard +3. Audio/gold 48,88%. Chưa có CUDA hoặc validation.
+CLI mặc định native với flag tùy chọn tắt; dùng `--block-repeated-calls` cho C1+L3.
 
-Điểm yếu đo được của C1: gần như không bao giờ hỏi lại đúng lúc (ask recall 0/21), nhóm app hiếm 22,8 điểm, prefill chiếm 65,7% thời gian.
+G3 đã qua với 3.389 train +162 loss-heldout. LoRA BF16 và 4-bit trên Mac đều lỗi
+Metal trước bước optimizer đầu tiên; các job CUDA đã chuẩn bị nhưng chưa chạy.
+E5 few-shot đang được thử, chưa được giữ: bank-v4-02 có 530 trajectory train-only,
+chọn 2–3 ví dụ, thêm tối đa 2.048 token. Native controller nay hiểu cả XML của
+Qwen3.5 và JSON của Qwen3-Instruct; E6 chưa chạy model.
 
-Đang làm tiếp: G2 (audio thật trên dev-A, đã chạy xong control baseline), G3 (dữ liệu huấn luyện: ASR train 1.080 nguồn/3.516 audio đã xong, còn slot audit và export cuối), LoRA trên Qwen3.5-4B (trainer đã test trên CPU, chưa train thật), đo latency CUDA trên A30/Kaggle (bundle đã chuẩn bị, chưa chạy). Nhật ký đầy đủ ở `research/lifemate/HANDOFF.md` và `research/lifemate/experiments.jsonl`.
+Xem [báo cáo v4](research/lifemate/autopilot-report.md), [HANDOFF](research/lifemate/HANDOFF.md),
+[journal](research/lifemate/experiments.jsonl) và [checklist nộp bài](docs/submission-checklist.md).
+Các job private cho acc1/acc2/acc3/acc5 nằm trong [phân công Kaggle](kaggle/ACCOUNTS.md).
 
 ## Cách chạy nhanh
 
 Cần Python 3.11, Mac Apple Silicon (MLX) hoặc GPU CUDA, và bộ kit dữ liệu đặt ngoài repo.
 
 ```bash
-export LIFEMATE_DATA_ROOT=/đường/dẫn/train+public_test
+export LIFEMATE_DATA_ROOT='../train+public_test'
 python3.11 -m venv .venv-full
 .venv-full/bin/python -m pip install -r requirements/mac-audio-tested.txt
 .venv-full/bin/python -m pip install -e .
-.venv-full/bin/lifemate split --output outputs/splits.json
 .venv-full/bin/python scripts/download_mac_model.py --model qwen3.5-4b
 .venv-full/bin/python scripts/download_mac_model.py --model qwen3-asr
 ```
 
-Chạy audio → agent → chấm trên 50 mẫu dev (thêm `--controller native` để thử C1):
+Dùng lại split đã khóa ở outputs/splits.json và outputs/dev-ab.json; không tạo lại split.
+Ví dụ chạy audio trên dev-A với C1+L3 (chỉ chạy khi model slot trống, dùng output mới):
 
 ```bash
-.venv-full/bin/lifemate infer --manifest outputs/splits.json --partition dev --limit 50 \
-  --backend mlx --model models/qwen3.5-4b-4bit \
+.venv-full/bin/lifemate infer --manifest outputs/dev-ab.json --partition dev-A \
+  --backend mlx --model models/qwen3.5-4b-4bit --block-repeated-calls \
   --asr-backend mlx --asr-model models/qwen3-asr-0.6b-8bit \
   --output outputs/my-run.jsonl --timeout 30
-.venv-full/bin/lifemate evaluate --manifest outputs/splits.json --partition dev --limit 50 \
+.venv-full/bin/lifemate evaluate --manifest outputs/dev-ab.json --partition dev-A \
   --predictions outputs/my-run.jsonl --traces outputs/my-run.traces.jsonl \
   --output outputs/my-run.metrics.json
 ```
@@ -84,38 +94,18 @@ Test và lint:
 
 Trên CUDA dùng `pip install -e '.[cuda]'`, xem [docs/first-baseline.md](docs/first-baseline.md) và [docs/kaggle-latency.md](docs/kaggle-latency.md).
 
-## Codex orchestrator (chạy thí nghiệm tự động)
+## Quy trình phát triển hiện tại
 
-Phần lớn thí nghiệm ở trên do một orchestrator chạy liên tục trên một máy Mac của nhóm. Mã nằm ở [`tools/codex-orchestrator/`](tools/codex-orchestrator/): một script Python chỉ dùng stdlib, mỗi vai (Planner, Worker, Verifier, Auditor) là một tiến trình `codex exec` mới, chạy lần lượt từng cái. Bộ nhớ nằm trên đĩa: `GOAL.md` (mục tiêu và luật), `queue.json` (danh sách task), `state.json`, `handoffs/`, `results/`. Codex không sửa queue trực tiếp; nó ghi file kết quả JSON và orchestrator kiểm tra rồi mới gộp vào.
+Nguồn chỉ thị là [prompt v4](research/lifemate/codex-mega-prompt-v4.md) và AGENTS.md.
+Làm trực tiếp trong một chat, một job model trên Mac; đọc HANDOFF/state và kiểm
+PID, command, start time trước khi chạy. Không dùng helper/subagent hoặc khởi
+orchestrator cũ. Các thư mục điều phối trước đây chỉ giữ nguyên làm lịch sử.
+Sau mỗi job hoàn tất: chấm, quyết định, một dòng journal, cập nhật state/HANDOFF,
+test + Ruff trước code commit và push lên codex/lifemate-autopilot; không merge.
 
-Thư mục chạy thật là `.codex-orchestrator/` ở gốc repo. Thư mục này **không lên Git** (chứa log và trace), orchestrator tự thêm nó vào `.git/info/exclude`. `GOAL.snapshot-2026-11-02.md` là bản chụp mục tiêu lúc khởi tạo, chỉ để tham khảo.
-
-```bash
-cd tools/codex-orchestrator
-export REPO=$(git rev-parse --show-toplevel)
-
-# Khởi tạo lần đầu (tạo .codex-orchestrator/, nạp 16 task từ seed)
-python3 orch-lifemate.py init --seed seed.json --goal GOAL.snapshot-2026-11-02.md
-
-# Chạy nền trong tmux, tự dừng trước hạn freeze
-tmux new -d -s lifemate "CODEX_FLAGS='--dangerously-bypass-approvals-and-sandbox' \
-  STOP_AT=2026-11-16T00:00:00+07:00 python3 orch-lifemate.py run 2>&1 | tee -a \$REPO/.codex-orchestrator/orch.out"
-
-# Xem trạng thái
-python3 orch-lifemate.py status
-tail -n 20 $REPO/.codex-orchestrator/logs/orchestrator.log
-
-# Giao thêm việc (orchestrator đổi thành [>] và đưa vào queue với ưu tiên P0)
-echo "- [ ] việc cần làm thêm" >> $REPO/.codex-orchestrator/inbox.md
-
-# Dừng an toàn sau bước hiện tại; chạy tiếp thì xoá STOP rồi chạy lại lệnh tmux
-touch $REPO/.codex-orchestrator/STOP
-# Khẩn cấp: pkill -f orch-lifemate.py
-```
-
-`--dangerously-bypass-approvals-and-sandbox` cho Codex toàn quyền trên máy, chỉ dùng trên máy riêng. Mặc định script dùng `-s workspace-write`. Kiểm thử orchestrator bằng Codex giả: `bash test/run-tests.sh` (30 kiểm tra).
-
-Trạng thái lúc 02/11/2026 23:30: **đang dừng** (đã đặt STOP), 43 lượt chạy, task T017 (dedup dữ liệu G3) dừng giữa chừng sẽ được thử lại khi chạy tiếp.
+E5 chỉ bật bằng `--fewshot-bank outputs/e5-fewshot-bank-v4-02 --fewshot-token-budget 2048`.
+Bank và original-train membership được kiểm hash trước model load; bank-01 không dùng.
+Đây là flag thí nghiệm, không phải cấu hình mặc định hay bằng chứng tăng điểm.
 
 ## Ràng buộc thiết kế
 

@@ -1,11 +1,11 @@
-# HANDOFF — 2026-11-03T06:56:04+07:00, commit cdb3269
+# HANDOFF — 2026-11-03T07:03:31+07:00, commit ee7b670
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-C1+L3 audio đã đủ 152 mẫu và chấm; G2 fail do timeout. E5/E6 đã tích hợp, chuẩn bị E5 smoke.
-Job audio PID 81931/81932 đã kết thúc, exit 0 lúc 06:50:17 VN; đã kiểm không còn model job.
+T8: E5 full 152 dev-A gold đang chạy trên C1+L3, bank-v4-02, budget thêm 2048 token.
+Supervisor PID 92486, worker PID 92487; bắt đầu 2026-11-03T07:02:18+07:00. Đã kiểm PID, command và start time.
 E9 score 26,725146 so với C1+L3 29,515977; delta −2,790831, CI [−6,068961; 0,107939].
-Log outputs/logs/l3-v4-dev-a-audio-01-worker.log; output outputs/l3-v4-dev-a-audio-01.jsonl và .run.json.
+Log outputs/logs/e5-v4-dev-a-gold-01-worker.log; output outputs/e5-v4-dev-a-gold-01.jsonl và .run.json.
 E9 timeout 13 so với 6, vượt guard +3; empty mất một mẫu full-score. V4 controller round 2, discard liên tiếp 2.
-E5 dùng outputs/e5-fewshot-bank-v4-02, thêm tối đa 2048 token và 2–3 ví dụ; các thay đổi E9/E10/L4 tắt.
+E5 smoke 10/10, không timeout/lỗi, max thêm1853 token; full dự kiến 45–60 phút từ smoke, giữ source và bank bất biến.
 Làm trực tiếp trong chat này, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)

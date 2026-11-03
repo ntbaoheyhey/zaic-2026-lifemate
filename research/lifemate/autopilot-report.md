@@ -1,8 +1,8 @@
 # LifeMate — báo cáo tiến độ v4
 
-Cập nhật 2026-11-03T06:39:29+07:00, HEAD 5c5e095. Dự án đang chạy theo [prompt v4](codex-mega-prompt-v4.md), nhánh codex/lifemate-autopilot, [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7) vào main. Không có yêu cầu dừng mới. Báo cáo này thay trạng thái tạm dừng cũ; lịch sử và quyết định cũ trong journal được giữ nguyên.
+Cập nhật 2026-11-03T07:03:31+07:00, HEAD ee7b670. Dự án đang chạy theo [prompt v4](codex-mega-prompt-v4.md), nhánh codex/lifemate-autopilot, [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7) vào main. Không có yêu cầu dừng mới. Báo cáo này thay trạng thái tạm dừng cũ; lịch sử và quyết định cũ trong journal được giữ nguyên.
 
-Cấu hình làm việc tốt nhất hiện tại là **C1+L3**, chưa phải ứng viên nộp đã xác minh. C1+L3 live audio đã hoàn tất: 14,427831 điểm, G2 vẫn trượt timeout; E5/E6 đã tích hợp và E5 là job kế tiếp. Chưa có kết quả CUDA, adapter hoàn tất hoặc validation. Dev-B **2/6**, validation **0/2**; historical charges không thay đổi.
+Cấu hình làm việc tốt nhất hiện tại là **C1+L3**, chưa phải ứng viên nộp đã xác minh. C1+L3 live audio đã hoàn tất: 14,427831 điểm, G2 vẫn trượt timeout; E5/E6 đã tích hợp, E5 full 152 đang chạy sau smoke không timeout/lỗi. Chưa có kết quả CUDA, adapter hoàn tất hoặc validation. Dev-B **2/6**, validation **0/2**; historical charges không thay đổi.
 
 ## Kết quả đã đo và luật chọn
 
@@ -41,11 +41,11 @@ ASR frontend đã đối chiếu với Qwen gốc: 78 câu tổng hợp cho toke
 
 | Tài khoản | Job hiện giao | Artifact local | Trạng thái |
 |---|---|---|---|
-| acc1 | T9 C1+L3 gold latency/parity | outputs/kaggle/t9-latency-c1l3/dataset-02 | 152 dev-A, 10 parity references, 229 hashes; chưa chạy |
+| acc1 | T9 C1+L3 gold latency/parity | outputs/kaggle/t9-latency-c1l3/dataset-02 | 152 dev-A, 10 parity references, 229 file pins +152 initial hashes qua ToolEnv; chưa chạy |
 | acc2 | T6-K LoRA LR 1e-4 | outputs/kaggle/t6k-lora-c1l3-main/dataset-02 | 3.389+162 train, 8 hashes; chưa chạy |
 | acc3 | T6-K LoRA LR 5e-5 | outputs/kaggle/t6k-lora-c1l3-lr5e5/dataset-02 | Chỉ đổi LR, GPU/dtype phải khớp acc2; chưa chạy |
 | acc4 | T7 gold/audio adapter | Chưa có adapter | Chưa chuẩn bị job đánh giá |
-| acc5 | T11 C1+L3 live audio | outputs/kaggle/audio-c1l3-v4-01/dataset-04 | 152 dev-A, 534 audio, 764 hashes; chưa chạy |
+| acc5 | T11 C1+L3 live audio | outputs/kaggle/audio-c1l3-v4-01/dataset-04 | 152 dev-A, 534 audio, 764 file pins +152 initial hashes qua ToolEnv; chưa chạy |
 | acc6 | Dự phòng | Chưa giao | Không tự dùng vượt quota |
 
 Các job đều phải private. Không có Kaggle CLI/credential được cấu hình ở lần kiểm hiện tại; không có file results mới. Chỉ train đã lọc hoặc dev-A được upload; không dev-B/validation, supervision label hoặc final_state. Credential ở ngoài repo. Xem [phân công và README](../../kaggle/ACCOUNTS.md).
@@ -56,7 +56,7 @@ T9/T11 chưa hoàn tất cho đến khi có số GPU thật. Ngưỡng CUDA: P95
 
 ## Việc tiếp theo và kiểm chứng
 
-C1+L3 full audio đã chấm: delta +6,708533 so baseline, CI [2,629037;11,245265], nhưng timeout8>4+3. So E7 delta+0,328947, CI lower0; audio/gold48,88%. Không dùng thêm held-out. Tiếp E5 smoke rồi full152; source chỉ đổi khi model slot trống. Tiếp E5 few-shot train-only và E6 trong allowlist; dừng nhánh controller sau 5 discard liên tiếp. Không sửa source job đang dùng.
+C1+L3 full audio đã chấm: delta +6,708533 so baseline, CI [2,629037;11,245265], nhưng timeout8>4+3. So E7 delta+0,328947, CI lower0; audio/gold48,88%. Không dùng thêm held-out. E5 full152 đang chạy, supervisor 92486, worker 92487, bắt đầu 2026-11-03T07:02:18+07:00; source/bank giữ bất biến. E6 theo sau quyết định E5 với flags của best lúc đó. Tiếp E5 few-shot train-only và E6 trong allowlist; dừng nhánh controller sau 5 discard liên tiếp. Không sửa source job đang dùng.
 
 Kiểm HEAD gần nhất: 289 unittest với LIFEMATE_DATA_ROOT, 5 Torch CPU checks, Ruff lint/format và notebook compilation xanh. Các test chứng minh chức năng/guard, không chứng minh model quality hoặc tốc độ GPU. HANDOFF giữ dưới 80 dòng; state cập nhật atomic. Mỗi model run có một dòng journal, tối đa một summary; historical charges và output cũ được bảo toàn.
 
@@ -66,7 +66,7 @@ Người dùng có thể chạy job private theo README khi tài khoản chưa �
 
 ## Toàn bộ lịch sử journal
 
-Bảng giữ nguyên decision gốc của 87 dòng journal, gồm audit, reservation, smoke, lỗi và kết quả âm. Dấu — nghĩa là dòng không lưu score scalar trực tiếp. Các summary phía trên là kết luận hiện hành; gold replay 100 điểm chỉ kiểm scorer/runtime.
+Bảng giữ nguyên decision gốc của 89 dòng journal, gồm audit, reservation, smoke, lỗi và kết quả âm. Dấu — nghĩa là dòng không lưu score scalar trực tiếp. Các summary phía trên là kết luận hiện hành; gold replay 100 điểm chỉ kiểm scorer/runtime.
 
 | ID | Partition | Decision gốc | Score ghi trực tiếp |
 |---|---|---|---:|
@@ -157,3 +157,5 @@ Bảng giữ nguyên decision gốc của 87 dòng journal, gồm audit, reserva
 | E10-v4-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |
 | E10-v4-dev-A-gold-01 | dev-A | discard-no-score-gain | 29.515977 |
 | L3-v4-audio-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |
+| L3-v4-dev-A-audio-01 | dev-A | G2-fail-timeout-guard | 14.427831 |
+| E5-v4-smoke-01 | dev-A-smoke10 | crash-smoke-pass | — |
