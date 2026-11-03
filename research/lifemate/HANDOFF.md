@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên A — 2026-11-04T05:57:12+07:00, code a0b8f7a
+# HANDOFF v7 Phiên A — 2026-11-04T06:05:40+07:00, code 28ac269
 ## Đang làm (job Mac: PID, log, dự kiến xong)
 Public ASR2 634 đang chạy: supervisor94873/worker94874, bắt đầu 2026-11-04T05:57:12+07:00; PID/command/start thật đã kiểm. Log outputs/logs/pub-asr2-01.log; dự kiến khoảng3 giờ, không là hạn.
 ## BEST
@@ -12,6 +12,7 @@ A4 current-read prompt: gold31,644215; audio13,870614, delta−0,947682, timeout
 ASR2 kiểm đủ hash MLX8/FP16, pin/licence/layer/tensor; ASR152 CER12,871473%, tên17/26, P95 1,912602 giây. ASR/agent smoke2 qua.
 ASR2 agent audio152 đã chấm đúng một summary và một journal row; gate v7 iteration PASS. BEST và outputs/BEST đã cập nhật.
 B merge65f365e đã push sau492 unittest. B+C đủ531 unittest với DATA_ROOT và Ruff lint/format PASS trước commit code. Ruff ở .venv/bin; lỗi đường dẫn đã giải quyết.
+Tiện ích reserve_v7_audio_pair đã qua 539 unittest và Ruff: journal trước charge, cặp chỉ một lượt cả resume, chặn reservation/job đang chạy, giữ metadata khác; chưa charge thật.
 ## Hàng đợi Mac
 A2 pub-asr2-01 đang chạy full634. Smoke5 PASS,0 timeout/lỗi, đủ actual call; source-03 đúng source đo3a107c8. Đây là bản thứ2 nếu hoàn tất hôm nay; B chưa có LLM và C chưa có public trùng trước launch.
 A3 LLM mới từ B được ưu tiên trước public nếu sẵn: gold152 v4 và guard ask_plus_action/rare rồi audio152. Chưa có LLM handoff.
