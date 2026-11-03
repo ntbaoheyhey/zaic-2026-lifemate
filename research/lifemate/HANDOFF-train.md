@@ -1,7 +1,7 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T02:57:37+07:00, commit nền 784d74c
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T03:08:14+07:00, commit nền bda036c
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
-- acc2: v6-ft-fast-epoch-01, gửi 00:32:48 VN; RUNNING xác minh 2026-11-04T02:57:01+07:00. Mốc trước 5/131; ước tính cũ 5,435 giờ chưa tính setup/eval/I/O.
-- acc4: v6-ft-main-epoch-01, gửi 00:32:56 VN; RUNNING xác minh 2026-11-04T02:57:03+07:00. Mốc trước 5/307; ước tính cũ 15,238 giờ, cần resume sau phiên 11 giờ.
+- acc2: v6-ft-fast-epoch-01, gửi 00:32:48 VN; RUNNING xác minh 2026-11-04T02:57:01+07:00. Log trực tiếp 2026-11-04T03:06:29+07:00 xác minh 59/131 update; ước tính cũ 5,435 giờ chưa tính setup/eval/I/O.
+- acc4: v6-ft-main-epoch-01, gửi 00:32:56 VN; RUNNING xác minh 2026-11-04T02:57:03+07:00. Log trực tiếp 2026-11-04T03:07:35+07:00 xác minh 49/307 update; ước tính cũ 15,238 giờ, cần resume sau phiên 11 giờ.
 - Kiểm LLM tiếp không trước 2026-11-04T03:12:01+07:00; không push lại. Giữ nguyên checkpoint, dữ liệu và source đã gửi.
 - acc5: v7-b-asr2-epoch-01 đã gửi private 2026-11-04T02:57:04+07:00, tiếp tục checkpoint-5/792 từ smoke đã qua; kiểm tiếp không trước 2026-11-04T03:12:04+07:00.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
