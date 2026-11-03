@@ -310,6 +310,25 @@ def parse_native_plan(text, catalog, *, normalize_arguments=False, protocol="xml
     return actions, preamble
 
 
+def grounded_read(action, catalog, allowed, evidence):
+    """A batch may use only read arguments grounded before this model turn."""
+    name, args = action["name"], action["arguments"]
+    spec = catalog.get(name, {})
+    schema = spec.get("parameters", {})
+    if (
+        name not in allowed
+        or spec.get("kind") != "read"
+        or set(schema.get("required", [])) - args.keys()
+        or args.keys() - schema.get("properties", {}).keys()
+    ):
+        return False
+    try:
+        validate_references(name, args, catalog, evidence)
+    except (ValueError, TypeError):
+        return False
+    return True
+
+
 def run_agent(
     item,
     catalog,
@@ -329,6 +348,7 @@ def run_agent(
     soft_stop_seconds=0.0,
     min_generation_seconds=0.0,
     asr_aware_prompt=False,
+    batch_grounded_reads=False,
 ):
     if (
         not isinstance(soft_stop_seconds, (int, float))
@@ -644,6 +664,16 @@ def run_agent(
                     )
                 trace.append(event)
                 break
+            if (
+                batch_grounded_reads
+                and catalog[name].get("kind") == "read"
+                and result.get("ok") is True
+                and result.get("done") is not False
+                and index + 1 < len(plan)
+                and grounded_read(plan[index + 1], catalog, allowed, turn_evidence)
+            ):
+                trace.append({**event, "read_batch_continued": True})
+                continue
             if (
                 catalog[name].get("kind", "read") == "read"
                 or result.get("ok") is False

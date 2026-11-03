@@ -33,6 +33,7 @@ BOOLEAN_FLAGS = (
     "ask_policy_fix",
     "block_repeated_calls",
     "asr_aware_prompt",
+    "batch_grounded_reads",
 )
 
 
@@ -148,6 +149,7 @@ def runtime_config(config):
             "normalize_arguments",
             "ask_policy_fix",
             "asr_aware_prompt",
+            "batch_grounded_reads",
             "block_repeated_calls",
             "soft_stop_seconds",
             "min_generation_seconds",

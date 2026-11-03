@@ -36,7 +36,7 @@ M1 đã thấy 22 mẫu audio không gọi tool trong khi gold có call đều k
 
 Theo yêu cầu mới soi và thử xử lý timeout, đã kiểm đúng một mẫu dev-A bị timeout ở cả E5 và M4 audio. ASR làm mất điều kiện thời gian; controller còn bỏ các đề xuất read tiếp theo sau mỗi observation barrier, buộc model sinh lại. Rà aggregate trên E5 cho thấy cơ hội gom read có tham số đã được grounding ở 12 mẫu audio/13 lượt và 14 mẫu gold/16 lượt. Đây là cơ hội tĩnh, không phải phép đo chất lượng hoặc tốc độ.
 
-R1 được chuẩn bị riêng với cờ mặc định tắt `--batch-grounded-reads`: chỉ tiếp tục chuỗi tool có kind=read, đủ argument required và reference đã có trước lượt sinh; vẫn dừng trước write, ID mới, tool không khả dụng, result lỗi hoặc chưa xong. Mọi actual call, giới hạn call và deadline được giữ. Bản staged qua 361 kiểm thử (11 mới) và Ruff; source của M4 đang chạy không thay đổi. Sau M4, ưu tiên smoke và gold v4 iteration cho R1, chỉ xác nhận audio theo v5 controller nếu qua. E13/E5a còn trong queue; lỗi ASR chưa được giải quyết và không dùng transcript gold để tự vá input.
+R1 được chuẩn bị riêng với cờ mặc định tắt `--batch-grounded-reads`: chỉ tiếp tục chuỗi tool có kind=read, đủ argument required và reference đã có trước lượt sinh; vẫn dừng trước write, ID mới, tool không khả dụng, result lỗi hoặc chưa xong. Mọi actual call, giới hạn call và deadline được giữ. Sau khi M4 kết thúc, đã xác minh PID thoát và base/patch hash rồi tích hợp R1. Bộ 361 kiểm thử đầy đủ (11 mới) và Ruff đều qua; source không bị sửa trong lúc M4 chạy. Tiếp theo là smoke và gold v4 iteration cho R1, chỉ xác nhận audio theo v5 controller nếu qua. E13/E5a còn trong queue; lỗi ASR chưa được giải quyết và không dùng transcript gold để tự vá input.
 
 ## Kết quả đã đo
 
@@ -104,7 +104,7 @@ L5 đã preregister ngưỡng 3 giây = ceil(P75 2,427844) của 319 cached turn
 
 Dev-B **2/6**, validation **0/2**. Validation khóa tới T10 có số CUDA thật, tối đa hai ứng viên, mỗi ứng viên một lần audio và không chỉnh sau kết quả. Mọi historical charges/provenance giữ nguyên; mỗi model run một journal row và tối đa một summary.
 
-Bản code gần nhất đã qua 350 unittest với LIFEMATE_DATA_ROOT và Ruff lint/format. Các kiểm tra không chứng minh điểm model hoặc tốc độ GPU. HANDOFF tối đa 60 dòng, state cập nhật atomic. [Checklist](../../docs/submission-checklist.md) còn các bước CUDA, quality, validation, Docker/scorer BTC và nộp do người dùng thực hiện.
+Bản code R1 mới nhất đã qua 361 unittest với LIFEMATE_DATA_ROOT và Ruff lint/format. Các kiểm tra không chứng minh điểm model hoặc tốc độ GPU. HANDOFF tối đa 60 dòng, state cập nhật atomic. [Checklist](../../docs/submission-checklist.md) còn các bước CUDA, quality, validation, Docker/scorer BTC và nộp do người dùng thực hiện.
 
 ## Bảng lịch sử tại thời điểm báo cáo v4
 
