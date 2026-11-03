@@ -1,8 +1,8 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026, commit nền 6740bad
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026, commit nền f28b7ae
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 K3 bản 01 acc2/acc3 lỗi trước model load vì dataset mount lồng nhau; results và journal đã giữ.
-K3 bản 02 đã sửa input discovery, dùng lại dataset 01 nguyên trạng; 354 unittest và Ruff xanh, sẵn sàng push.
-K1 audio B0/B1 bản 02 đã có dataset private; sẵn sàng push, chưa có số CUDA.
+K3 bản 02 acc2/acc3 đã push private v1 lúc 16:51/16:52 VN; cùng dữ liệu và LR, GPU yêu cầu T4x2.
+K1 audio B0/B1 bản 02 acc1 đã push private v1 lúc 16:52 VN; chưa có số CUDA.
 Safari đã dừng điều khiển theo yêu cầu người dùng. Tiếp tục qua CLI và CPU local.
 ## Best đang đóng gói (theo BEST.json, commit)
 C1+L3+E5; remote BEST vẫn c90644b, native, block-repeated-calls, bank E5, budget 2048.
@@ -17,12 +17,12 @@ K3 mount: test thực thi setup cell với mount lồng nhau và từ chối inp
 Tên mới theo [Notebook]ZAIC26_ và [Dataset]ZAIC26_, đều dưới 50 ký tự.
 Nhóm Zalo AI Challenge 2026 private đã kiểm trên web; ba dataset K1/K3 đã chia sẻ.
 ## Task kế tiếp
-Commit/push bản sửa; gửi K3 bản 02 acc2/acc3 và K1 bản 02 acc1 bằng CLI.
+Ba kernel đã gửi bằng CLI; đọc trạng thái sau 17:02 VN, không suy GPU/dtype từ yêu cầu.
 Theo dõi mỗi job cách ít nhất 10 phút; trong lúc chờ chuẩn bị K5 train-only.
 K2 audio đủ 152 ID sau khi chọn backend; gold giữ local theo mục 1.2.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)
 Quota thiết lập: acc1 2,46/30 giờ; acc2–acc5 0/30 giờ. Chưa cập nhật quota sau các run lỗi.
-K3 bản 01 đã kết thúc; chưa có job mới đang chạy được xác nhận.
+K3 bản 01 đã kết thúc. K1 acc1, K3 acc2/acc3 bản 02 đã submitted; chờ trạng thái thực.
 ## Validation (y/2)
 0/2; chỉ mở sau khi có ứng viên đủ số CUDA dev-A audio.
 ## Đã bỏ qua vì bị cấm
