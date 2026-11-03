@@ -9,6 +9,7 @@ Audio là thước đo chính, đối chứng là best hiện tại trên cùng 
 | Task | Đã đo hoặc thực hiện | Quyết định |
 |---|---|---|
 | M0 | 325 unittest và Ruff xanh; state còn 11 khóa, lịch sử v4 lưu nguyên vẹn | Hoàn tất |
+| Smoke và chuyển đổi v5 | Bốn smoke ASR đều qua; chuyển original ASR sang bf16 đúng pin; smoke agent 01 bị CLI từ chối trước load, smoke 02 qua 10/10 | Chỉ kiểm vận hành, không chọn chất lượng từ smoke |
 | M1 | CER 20,6708%; WER 36,5317%; mất 15/26 slot tên/chuỗi, ASR P95 1,8631 giây | Giữ ưu tiên M2; A5 đã có, A4 chưa đủ bằng chứng |
 | M2 control 8-bit | 152 mẫu/534 audio; CER 20,6708%, recall tên/chuỗi 11/26, P95 1,7761 giây | Khớp transcript E5 534/534; control cho A1–A3 |
 | A1 bf16 | CER 20,6176%, WER 36,2171%, recall tên/chuỗi 11/26, P95 2,8282 giây | Qua ASR filter; cần M3 agent audio |
@@ -79,7 +80,7 @@ ASR frontend đã đối chiếu với Qwen gốc: 78 câu tokenizer và bốn w
 | acc5 | deploy-c1l3e5-v4-01 | Best E5, package+bank train-only và input riêng 152 dev-A/534 audio, chưa upload/chạy GPU |
 | acc6 | Dự phòng | Chưa giao |
 
-Không có Kaggle CLI/credential hoặc results mới ở lần kiểm. Dataset/notebook/output phải private, credential ngoài repo; chỉ nhãn acc1–acc6 trong tài liệu. Notebook acc5 mới đọc package/model từ input read-only và dùng PYTHONPATH, tránh copy thêm trọng số; giữ Torch/NumPy GPU-compatible có sẵn, ghi versions thực tế. Xem [README acc5](../../kaggle/jobs/deploy-c1l3e5-v4-01/README.md).
+Ở lần kiểm v4 trước khi chia phiên, chưa có Kaggle CLI/credential hoặc results. Hiện Phiên 1 phụ trách phần này; trạng thái mới nằm trong mục Kết quả CUDA phía trên. Dataset/notebook/output phải private, credential ngoài repo; chỉ nhãn acc1–acc6 trong tài liệu. Notebook acc5 mới đọc package/model từ input read-only và dùng PYTHONPATH, tránh copy thêm trọng số; giữ Torch/NumPy GPU-compatible có sẵn, ghi versions thực tế. Xem [README acc5](../../kaggle/jobs/deploy-c1l3e5-v4-01/README.md).
 
 ## Hàng đợi, ngân sách và giới hạn
 
@@ -91,9 +92,9 @@ Dev-B **2/6**, validation **0/2**. Validation khóa tới T10 có số CUDA th�
 
 HEAD đã kiểm 319 unittest với LIFEMATE_DATA_ROOT, năm Torch CPU checks, Ruff và notebook compilation xanh. Các kiểm tra không chứng minh điểm model hoặc tốc độ GPU. HANDOFF dưới 80 dòng, state cập nhật atomic. [Checklist](../../docs/submission-checklist.md) còn các bước CUDA, quality, validation, Docker/scorer BTC và nộp do người dùng thực hiện.
 
-## Toàn bộ lịch sử journal
+## Bảng lịch sử tại thời điểm báo cáo v4
 
-Giữ nguyên decision của 97 dòng, gồm audit, reservation, smoke, lỗi, run đang chờ và kết quả âm. Dấu — nghĩa là không có score scalar trực tiếp. Gold replay 100 chỉ kiểm scorer/runtime. Kết luận hiện hành nằm trong bảng và summary phía trên.
+Bảng dưới giữ nguyên decision của 97 dòng tại thời điểm báo cáo v4, gồm audit, reservation, smoke, lỗi và kết quả âm. Journal hiện có 111 dòng; các dòng v5 được thêm ở cuối, không sửa 99 dòng lịch sử đầu phiên. Dấu — nghĩa là không có score scalar trực tiếp. Gold replay 100 chỉ kiểm scorer/runtime. Kết luận hiện hành nằm trong bảng và summary phía trên.
 
 | ID | Partition | Decision gốc | Score ghi trực tiếp |
 |---|---|---|---:|

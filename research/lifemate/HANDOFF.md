@@ -1,7 +1,7 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:57:10+07:00, commit nền 6fc3f20
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:58:50+07:00, commit nền 8e44d58
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M3 đã xong đủ 152 mẫu, exit 0 lúc 16:54:37 VN; chấm xong và discard theo v5. Slot model đang rảnh.
-Chuẩn bị M4 L5 gold smoke 10, ngưỡng min-generation-seconds=3 đã đăng ký; không sửa ngưỡng sau kết quả.
+M4 gold smoke đang chạy: supervisor PID 36141, worker PID 36142; bắt đầu 2026-11-03T16:57:40+07:00.
+Log outputs/logs/m4-l5-gold-smoke-v5-01-worker.log; output outputs/m4-l5-gold-smoke-v5-01.jsonl; dự kiến khoảng 3 phút.
 Nguồn chỉ thị v5 Phiên 2; user_paused=false. Người dùng yêu cầu giữ phiên hoạt động và cập nhật job trực tiếp.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048 token.
