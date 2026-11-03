@@ -1,4 +1,4 @@
-# HANDOFF v6 — 2026-11-03T23:22:04+07:00, commit nền 04084ce
+# HANDOFF v6 — 2026-11-03T23:25:33+07:00, commit nền c9a74a6
 ## Đang làm (job Mac: PID, log, dự kiến xong; job Kaggle: tài khoản, slug, gửi lúc)
 A: merge origin/codex/lifemate-cuda đã sạch; 420 unittest, 15 Torch checks và Ruff đều xanh. Phiên này chỉ CPU/Kaggle.
 Mac do phiên submission giữ: PID supervisor 20543, worker 20544, bắt đầu 23:06:27; log outputs/logs/pub-l5-01-worker.log; phiên đó ước lượng xong 04/11 lúc 02:45.
@@ -13,7 +13,8 @@ FLA cap6144 đo 5 update, trung vị ổn định 149,514 giây so Torch 238,715
 B: converter ASR đã có kiểm hash, đảo tên tensor không đổi payload, bf16/8bit và kiểm tổng tham số; chưa chạy model.
 D: tải FLA cũ, P95 31,026 giây và timeout 2/2; đã journal, chưa qua latency.
 D: acc1 v6-cuda-warm-s2-01 gửi 23:21:43; warmup tổng hợp trước watchdog, chưa hỏi status trước 23:31:43.
-C: resume từ checkpoint cuối đã lưu, giữ best qua nhiều phiên; 431 unittest và Ruff lint/format xanh. Chưa đo quality.
+C: resume giữ best qua nhiều phiên; exporter CPU FP16 kiểm từng lớp LoRA, converter MLX 4-bit khớp control đã có code.
+C6: 436 unittest, 17 Torch checks và Ruff xanh; chưa gộp/chuyển model thật vì Mac có reservation.
 ## Kế tiếp
 A3: đã kiểm 23 job và tải ba kết quả; ASR control train-heldout 108 mẫu/350 audio, CER 19,9005%, WER 35,2383%.
 C: acc3 v6-ft-llm-fla-cap8072-s5-01 đã gửi 23:16:33; không hỏi status trước 23:26:33. Eval mỗi 50 update, checkpoint mỗi 5.
