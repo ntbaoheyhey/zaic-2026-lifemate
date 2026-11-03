@@ -24,6 +24,7 @@ Chưa có phép đo chất lượng CUDA hoàn tất, adapter được chấp nh
 | k1-e5-smoke-v51-02 | acc1 | SDPA memory-efficient: 2 timeout, 0 execution error; peak chưa quan sát |
 | k3-e5-s5-v51-02 | acc2 | Map GPU đã qua forward; OOM backward 2,21 GiB trên GPU0 |
 | k1-e5-b1-smoke-v51-01 | acc1 | Hết 15 phút khi build causal-conv1d, 0 mẫu inference |
+| k5-asr-heldout-b0-s5-v51-01 | acc3 | ASR gốc smoke 2/2 nguồn, peak 1,52844 GiB; chưa chấm quality |
 
 K1 đã sửa việc Transformers 5.13 mặc định trả BatchEncoding: backend yêu cầu tensor
 rõ ràng. Regression CPU dùng tokenizer thật và model mock; không load model trên Mac.
@@ -49,7 +50,7 @@ Giữ ASR khi CER giảm, recall tên tăng và P95 tăng tối đa một giây;
 
 403 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
 Đây là bằng chứng triển khai, không chứng minh chất lượng hoặc tốc độ GPU.
-Quota mới nhất: acc1 4,76/30; acc2 0,29/30; acc3 0,16/30; acc5 0,18/30 giờ.
+Quota mới nhất: acc1 4,76/30; acc2 0,29/30; acc3 0,20/30; acc5 0,18/30 giờ.
 Validation 0/2; không dùng dev-B, public prediction hay leaderboard để tuning.
 V5.1 cho phép gold dev-A private sau audio; nhãn/final_state/gold dev-B và validation vẫn cấm.
 Mọi dataset/notebook private. CLI 2.2.5 không có cờ group/share; người dùng yêu cầu bỏ qua sharing.

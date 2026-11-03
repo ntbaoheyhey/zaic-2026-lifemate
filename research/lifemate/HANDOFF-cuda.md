@@ -1,4 +1,4 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:45 VN, commit nền 90e4e68
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:49 VN, commit nền 7fda669
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Tiếp tục CUDA theo v5.1; người dùng đã dừng trình duyệt và yêu cầu bỏ qua sharing.
 Acc1 đã gửi K1 L5/FLA-only lúc 20:44:30; kiểm từ 20:54:30, timeout 15 phút.
@@ -22,9 +22,9 @@ K3 cap6144 giữ 1044 train/48 heldout; bỏ 1347 gold+59 ASR train và 43 gold 
 K3 map không chồng đã qua forward; bậc NF4 giữ GPU/cap/layer/LR, compute FP16 và LoRA FP32.
 K5 resume checkpoint-5 đã kiểm trainer/data/config cùng optimizer/scheduler/scaler/RNG.
 K5 input eval chỉ ID/audio: 108 nguồn/350 audio heldout train, 152 nguồn/534 audio dev-A.
-Acc3 đã gửi ASR base smoke lúc 20:37:50; kiểm từ 20:47:50. Nhánh LLM vẫn chờ acc2 qua 50.
+Acc3 ASR base smoke COMPLETE: 2/2 nguồn, peak 1,52844 GiB; chuẩn bị đủ heldout train.
 Scorer ASR local kiểm cùng GPU/dtype/source; chưa có quality eval hoặc adapter được giữ.
-Journal có 14 run; không ghi đè outcome hoặc chạy lại T009.
+Journal có 15 run; không ghi đè outcome hoặc chạy lại T009.
 403 unittest với LIFEMATE_DATA_ROOT và Ruff xanh; các kiểm CPU trước vẫn giữ.
 Checklist/triển khai đã sửa đúng E5, K1/K2/K7/K10; image v4 chưa tương đương CUDA 2.11.
 ## Task kế tiếp
@@ -33,7 +33,7 @@ K3 smoke5 qua thì resume 50 update acc2; acc3 tiếp tục chờ mốc 50 updat
 K5 train trên 3166 audio train gốc; sau đó smoke/eval ASR heldout, dev-A và agent audio.
 K10 chỉ sau K7 và khi người dùng nhắn đúng train full; chưa được kích hoạt.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)
-Acc1 4,76/30; acc2 0,29/30; acc3 0,16/30; acc5 0,18/30 giờ; acc4 chưa dùng.
+Acc1 4,76/30; acc2 0,29/30; acc3 0,20/30; acc5 0,18/30 giờ; acc4 chưa dùng.
 Quota này trước các job mới; cập nhật sau khi hoàn tất. Reset 07/11 07:00 VN.
 Một job GPU/tài khoản; không gửi train dài khi quota còn dưới 3 giờ.
 ## Validation (y/2)

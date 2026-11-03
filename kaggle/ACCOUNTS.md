@@ -7,9 +7,9 @@ credential mặc định, không ghi token hoặc danh tính vào git. Cấu hì
 
 | Tài khoản | GPU đã dùng/cấp | Việc |
 |---|---:|---|
-| acc1 | 4,51/30 giờ | K1 smoke → backend → K2 audio; gold sau audio nếu còn giờ |
+| acc1 | 4,76/30 giờ | K1 smoke → backend → K2 audio; gold sau audio nếu còn giờ |
 | acc2 | 0,29/30 giờ | K3 LoRA E5 LR 1e-4 |
-| acc3 | 0,16/30 giờ | Đối chứng ASR heldout khi trống; LLM LR 5e-5 vẫn chờ acc2 qua 50 update |
+| acc3 | 0,20/30 giờ | Đối chứng ASR heldout khi trống; LLM LR 5e-5 vẫn chờ acc2 qua 50 update |
 | acc4 | 0/30 giờ | K2 audio rồi K4 adapter |
 | acc5 | 0,18/30 giờ | K5 ASR rồi K6/K8 |
 
