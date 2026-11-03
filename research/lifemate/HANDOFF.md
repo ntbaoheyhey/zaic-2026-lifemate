@@ -1,4 +1,4 @@
-# HANDOFF v6 — 2026-11-03T23:08:52+07:00, commit nền 6ab0d2d
+# HANDOFF v6 — 2026-11-03T23:08:52+07:00, commit nền d2b2142
 ## Đang làm (job Mac: PID, log, dự kiến xong; job Kaggle: tài khoản, slug, gửi lúc)
 A: merge origin/codex/lifemate-cuda đã sạch; 420 unittest, 15 Torch checks và Ruff đều xanh. Phiên này chỉ CPU/Kaggle.
 Mac do phiên submission giữ: PID supervisor 20543, worker 20544, bắt đầu 23:06:27; log outputs/logs/pub-l5-01-worker.log; phiên đó ước lượng xong 04/11 lúc 02:45.
@@ -12,16 +12,17 @@ A2: merge 6ab0d2d đã push; PR #8 ghi chuyển công việc sang PR #7, hai jou
 FLA cap6144 đo 5 update, trung vị ổn định 149,514 giây so Torch 238,715; loss hữu hạn, chưa chứng minh chất lượng.
 B: converter ASR đã có kiểm hash, đảo tên tensor không đổi payload, bf16/8bit và kiểm tổng tham số; chưa chạy model.
 D: tải FLA cũ, P95 31,026 giây và timeout 2/2; đã journal, chưa qua latency.
-B/C code qua 425 unittest, Ruff lint/format; không suy quality từ tests.
+D: warmup tổng hợp trước watchdog đã có code/test; chuẩn bị v6-cuda-warm-s2-01 trên acc1, chưa gửi.
+B/C/D code qua 426 unittest, Ruff lint/format; không suy quality từ tests.
 ## Kế tiếp
 A3: đã kiểm 23 job và tải ba kết quả; ASR control train-heldout 108 mẫu/350 audio, CER 19,9005%, WER 35,2383%.
-C: v6-ft-llm-fla-cap8072-s5-01 qua bốn layout; eval mỗi 50 update, checkpoint mỗi 5; gửi acc3 sau kiểm live.
+C: acc3 v6-ft-llm-fla-cap8072-s5-01 đã gửi 23:16:33; không hỏi status trước 23:26:33. Eval mỗi 50 update, checkpoint mỗi 5.
 Mac: đợi mọi reservation active released, chuyển ASR fine-tune bf16/8-bit rồi smoke/full asr_eval, qua lọc mới agent audio.
 E5a rồi E13 chỉ khi B xong/chờ Kaggle; R1 audio bỏ vì gold trượt.
 ## Kaggle
 Quota mới: acc1 dùng 4,95h; acc2 0,95h; acc3 0,69h; acc4 0h; acc5 0,98h; mỗi tài khoản được 30h.
 Đã kiểm trực tiếp 23:14:29: cả 23 job đều terminal, không RUNNING/QUEUED; tải xong ba kết quả còn thiếu.
-FLA cap8072 v5 đã upload, không sửa output cũ. Bản v6 mới chưa upload hoặc push.
+FLA cap8072 v5 giữ nguyên. Bản v6 mới đã upload private và push GPU T4 x2; chưa có kết quả.
 ## Ngân sách
 Dev-B 2/6, validation 0/2, chưa dùng thêm; phiên v6 quản lý cả hai theo task F.
 ## Reservation của phiên submission

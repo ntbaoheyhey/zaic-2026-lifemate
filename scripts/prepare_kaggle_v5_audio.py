@@ -64,6 +64,7 @@ def main():
     parser.add_argument("--job-id", required=True)
     parser.add_argument("--dataset-job")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--synthetic-warmup", action="store_true")
     parser.add_argument("--samples", type=int, choices=(20, 152), default=20)
     parser.add_argument("--backends", choices=("both", "b0", "b1"), default="both")
     parser.add_argument(
@@ -92,6 +93,8 @@ def main():
         shutil.copy2(source, package / "src/lifemate" / source.name)
     for source in (package / "scripts").glob("*.py"):
         shutil.copy2(Path("scripts") / source.name, source)
+    if args.synthetic_warmup:
+        shutil.copy2("scripts/cuda_warmup.py", package / "scripts/cuda_warmup.py")
     meta = json.loads((package / "package.json").read_text())
     best = json.loads(Path("research/lifemate/BEST.json").read_text())
     bank_pin = FewShotBank(best["fewshot_bank"], "outputs/splits.json").pin
@@ -176,7 +179,7 @@ shutil.copy2(PACKAGE / "package.json", WORK / "package.json")
         cell("""# Both arms use the same GPU, dtype, model, controller and first 20 dev-A IDs.
 offline = dict(env, HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
 def measure(arm):
-    command = [sys.executable, str(PACKAGE / "scripts/submission_entrypoint.py"),
+    command = [sys.executable, str(PACKAGE / "scripts" / ENTRYPOINT),
                "--package", str(PACKAGE), "--input", str(DATA / "data"),
                "--split", "train", "--dev-a-bundle", str(DATA), "--dev-a-limit", str(SAMPLES),
                "--output", str(WORK / (arm + ".jsonl")), "--cuda-attention", CUDA_ATTENTION]
@@ -215,6 +218,13 @@ if len(ARMS) == 2:
 """),
     ]
     cells[0]["source"].append("\nSMOKE = " + repr(args.smoke) + "\n")
+    cells[0]["source"].append(
+        "ENTRYPOINT = "
+        + repr(
+            "cuda_warmup.py" if args.synthetic_warmup else "submission_entrypoint.py"
+        )
+        + "\n"
+    )
     cells[0]["source"].append("SAMPLES = " + repr(selection["samples"]) + "\n")
     cells[0]["source"].append("ARMS = " + repr(selection["arms"]) + "\n")
     cells[0]["source"].append("CUDA_ATTENTION = " + repr(args.cuda_attention) + "\n")
