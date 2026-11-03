@@ -32,6 +32,46 @@ def forward(input_ids, past_key_values, **kwargs):
 
 
 class CudaPrefixCacheTests(unittest.TestCase):
+    def test_exact_boundary_keeps_tail_and_reuses_it_without_crossing_header(self):
+        cache, model = (
+            CudaPrefixCache(4, exact_boundary=True),
+            Mock(side_effect=forward),
+        )
+        working, reused = cache.prepare(
+            model, Tokens(range(11)), range(9), time.monotonic() + 5
+        )
+        self.assertEqual((reused, working.values), (0, list(range(9))))
+        self.assertEqual(
+            [c.kwargs["input_ids"].tolist() for c in model.call_args_list],
+            [list(range(4)), list(range(4, 8)), [8]],
+        )
+        working.values.extend([999])
+        working, reused = cache.prepare(
+            model, Tokens(range(15)), range(13), time.monotonic() + 5
+        )
+        self.assertEqual(reused, 9)
+        self.assertEqual(working.values, list(range(13)))
+        self.assertEqual(model.call_count, 4)
+        self.assertEqual(cache.cache.values, list(range(13)))
+
+    def test_exact_boundary_leaves_one_generation_token_and_resets_on_changed_prefix(
+        self,
+    ):
+        cache, model = (
+            CudaPrefixCache(4, exact_boundary=True),
+            Mock(side_effect=forward),
+        )
+        working, _ = cache.prepare(
+            model, Tokens(range(8)), range(8), time.monotonic() + 5
+        )
+        self.assertEqual(working.get_seq_length(), 7)
+        changed = [99] + list(range(1, 10))
+        working, reused = cache.prepare(
+            model, Tokens(changed), changed[:8], time.monotonic() + 5
+        )
+        self.assertEqual(reused, 0)
+        self.assertEqual(working.values, changed[:8])
+
     def test_generation_mutation_is_excluded_and_later_turn_reuses_prefix(self):
         cache, model = CudaPrefixCache(4), Mock(side_effect=forward)
         working, reused = cache.prepare(
