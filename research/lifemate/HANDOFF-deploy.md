@@ -1,12 +1,13 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:54:21.155692+07:00, commit nền 96b2062
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:56:07.795504+07:00, commit nền 4d72cff
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
-acc3: v7-c-exactcache-s20-01 COMPLETE lúc 03:53:40 VN; đang tải kết quả và chấm local; gửi 03:32:55.
+acc3: v7-c-exactcache-s20-01 COMPLETE, đã tải và chấm local; không có job GPU C đang chạy.
 Snapshot riêng từ EOS2/EOS20 chỉ đổi giữ đúng cuối prefix; chunk 512, model, prompt, few-shot và watchdog 30 giây giữ nguyên.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST C1+L3+E5+L5: audio Mac 14,818296; timeout 1/152; P95 28,0554 giây.
 EOS20 T4/FP16: điểm 12,5 so Mac cùng 20 mẫu 15,0; timeout 2/20, không lỗi, 2 mẫu không call; P95 30,2898 giây.
 Chunk2048 T4/FP16: điểm 12,5; timeout 4/20, không lỗi, 2 mẫu không call; P50 22,1307 / P95 30,2863 giây. Đã bỏ.
-Chưa có cổng CUDA152 PASS; cuda.json giữ đầy đủ lịch sử và không thay BEST.
+Exact-cache T4/FP16: điểm 12,5 so Mac20 15,0; timeout1/20, lỗi0, không call2, P50 19,8007/P95 29,8809. Smoke vận hành PASS.
+Chưa có cổng CUDA152 PASS; smoke20 không chứng minh điểm đủ152. cuda.json giữ lịch sử, BEST không đổi.
 ## Submission public trên Kaggle
 Chưa chạy. pub-l5-01 của A có 634 mẫu, 5 timeout và 149 mẫu không call; không đọc prediction public.
 Public runner giữ đúng dtype đã đo, frozen gate, shard 317, smoke5 và kiểm source/runtime; exact-cache chỉ sau cổng152 tương ứng.
@@ -21,8 +22,8 @@ Smoke2 fixed-FP16 v7-c-fixedfp16-s2-01 đã preflight4, chưa upload/push; chờ
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
 497 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format336 file PASS; chỉ commit/push nhánh deploy.
 Exact-cache smoke20 và bản đủ152 đều preflight bốn bố cục PASS, không chạy model Mac.
-C2 v7-c-exactcache-a152-01 PREPARED trên acc1; chỉ upload/push khi smoke20 PASS, BEST còn đúng và acc1 rảnh.
-Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048 đã journal đúng một dòng mỗi run.
+C2 v7-c-exactcache-a152-01 PREPARED trên acc1; smoke20 PASS và preflight4 lại PASS; đang kiểm quota/account trước upload/push.
+Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048/exact-cache đã journal đúng một dòng mỗi run.
 Chunk2048 không giảm prefill đầu (6,6722 so 6,3893 giây), lượt sau chậm hơn (1,4397 so 0,4986); đây là căn cứ thử exact-cache.
 A4 gold152 chạy bên A từ 03:19:56, PID worker 59797 đã kiểm command/start time; ASR FT đã bỏ do timeout guard.
 Không sửa source/state/reservation A/B, BEST, lịch sử CUDA, dev-B/validation hoặc outputs/submissions.
