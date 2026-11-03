@@ -1,0 +1,117 @@
+"""Exercise the notebook's exact CPU setup against four Kaggle mount layouts."""
+
+import argparse
+import contextlib
+import io
+import json
+import os
+import shutil
+import sys
+import tarfile
+import tempfile
+from pathlib import Path
+from unittest.mock import patch
+
+from kaggle_inputs import sha256_file
+
+
+def setup_cell(kind, job_id, extra):
+    """Embed the shared CPU validator, not a separately maintained simulation."""
+    runtime = Path(__file__).with_name("kaggle_inputs.py").read_text()
+    source = (
+        runtime
+        + f"""
+WORK = Path.cwd()
+INPUT = WORK.parent / "input"
+TEMP = WORK.parent / "temp" / {job_id!r}
+prepared = prepare_input(INPUT, TEMP, {kind!r})
+BUNDLE = prepared["bundle"]
+config = prepared["config"]
+"""
+        + extra
+    )
+    return {
+        "cell_type": "code",
+        "execution_count": None,
+        "metadata": {"tags": ["lifemate-preflight"]},
+        "outputs": [],
+        "source": source.splitlines(keepends=True),
+    }
+
+
+def preflight(notebook, dataset):
+    notebook, dataset = Path(notebook), Path(dataset)
+    document = json.loads(notebook.read_text())
+    cells = [c for c in document["cells"] if c["cell_type"] == "code"]
+    for cell in cells:
+        compile("".join(cell["source"]), "notebook", "exec")
+    if not cells or "lifemate-preflight" not in cells[0]["metadata"].get("tags", []):
+        raise ValueError(
+            "Notebook must expose its exact CPU setup as the first code cell"
+        )
+    source = "".join(cells[0]["source"])
+    archives = list(dataset.glob("*.tar.gz"))
+    if len(archives) > 1:
+        raise ValueError("Ambiguous upload archives")
+    reports = []
+    for compressed in (True, False):
+        for nested in (False, True):
+            with tempfile.TemporaryDirectory(prefix="lifemate-preflight-") as tmp:
+                root = Path(tmp)
+                mount = root / "input/datasets/synthetic-owner/synthetic-dataset"
+                if nested:
+                    mount /= "extra-level"
+                mount.mkdir(parents=True)
+                work = root / "working"
+                work.mkdir()
+                if archives and compressed:
+                    shutil.copy2(archives[0], mount / archives[0].name)
+                elif archives:
+                    with tarfile.open(archives[0]) as archive:
+                        archive.extractall(mount, filter="data")
+                elif compressed:
+                    with tarfile.open(mount / "training.tar.gz", "w:gz") as archive:
+                        for path in dataset.iterdir():
+                            if path.name != "dataset-metadata.json":
+                                archive.add(path, arcname="payload/" + path.name)
+                else:
+                    shutil.copytree(
+                        dataset,
+                        mount / "payload",
+                        ignore=shutil.ignore_patterns("dataset-metadata.json"),
+                    )
+                scope = {"__name__": "lifemate_cpu_preflight"}
+                old_path = sys.path[:]
+                try:
+                    with (
+                        patch.object(Path, "cwd", return_value=work),
+                        patch.dict(os.environ),
+                        contextlib.redirect_stdout(io.StringIO()),
+                    ):
+                        exec(compile(source, "notebook-cpu-setup", "exec"), scope)  # noqa: S102
+                finally:
+                    sys.path[:] = old_path
+                if not scope.get("prepared", {}).get("config"):
+                    raise ValueError(
+                        "Notebook setup did not construct its runtime configuration"
+                    )
+                reports.append(
+                    {"archive": compressed, "nested": nested, "passed": True}
+                )
+    return {
+        "notebook_sha256": sha256_file(notebook),
+        "layouts": reports,
+        "model_loaded": False,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--notebook", type=Path, required=True)
+    parser.add_argument("--dataset", type=Path, required=True)
+    args = parser.parse_args()
+    print(json.dumps(preflight(args.notebook, args.dataset)))
+
+
+if __name__ == "__main__":
+    main()

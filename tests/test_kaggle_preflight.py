@@ -1,0 +1,93 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from kaggle_inputs import prepare_input, sha256_file
+from kaggle_preflight import preflight, setup_cell
+
+
+class KagglePreflightTests(unittest.TestCase):
+    def fixture(self, root):
+        dataset = root / "dataset"
+        dataset.mkdir()
+        config = {
+            "g3_passed": True,
+            "controller": "native",
+            "model": {"repo_id": "synthetic", "revision": "pinned"},
+        }
+        (dataset / "config.json").write_text(json.dumps(config))
+        (dataset / "models.json").write_text(
+            json.dumps(
+                {"qwen3.5-4b": {"base_model": "synthetic", "base_revision": "pinned"}}
+            )
+        )
+        (dataset / "manifest.json").write_text(
+            json.dumps(
+                {"files_sha256": {p.name: sha256_file(p) for p in dataset.iterdir()}}
+            )
+        )
+        notebook = root / "notebook.ipynb"
+        notebook.write_text(
+            json.dumps(
+                {
+                    "cells": [
+                        setup_cell("llm-train", "synthetic", ""),
+                        {
+                            "cell_type": "code",
+                            "metadata": {},
+                            "source": ["raise RuntimeError('weights must not load')"],
+                        },
+                    ]
+                }
+            )
+        )
+        return dataset, notebook
+
+    def test_exact_setup_accepts_all_four_layouts_without_model_cell(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dataset, notebook = self.fixture(Path(tmp))
+            result = preflight(notebook, dataset)
+            self.assertEqual(len(result["layouts"]), 4)
+            self.assertTrue(all(row["passed"] for row in result["layouts"]))
+            self.assertFalse(result["model_loaded"])
+
+    def test_corruption_and_unlisted_files_fail_before_load(self):
+        for change in ("corrupt", "extra", "missing"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                dataset, notebook = self.fixture(Path(tmp))
+                if change == "corrupt":
+                    (dataset / "config.json").write_text("{}")
+                elif change == "extra":
+                    (dataset / "unexpected.txt").write_text("unexpected")
+                else:
+                    (dataset / "models.json").unlink()
+                with self.assertRaises(ValueError):
+                    preflight(notebook, dataset)
+
+    def test_unknown_setup_and_ambiguous_inputs_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dataset, notebook = self.fixture(root)
+            (dataset / "bundle.tar.gz").touch()
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                prepare_input(root, root / "temp", "llm-train")
+            notebook.write_text('{"cells":[]}')
+            with self.assertRaisesRegex(ValueError, "first code cell"):
+                preflight(notebook, dataset)
+
+    def test_allowlisted_revision_checked_even_with_valid_manifest_hashes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dataset, notebook = self.fixture(Path(tmp))
+            config = json.loads((dataset / "config.json").read_text())
+            config["model"]["revision"] = "wrong"
+            (dataset / "config.json").write_text(json.dumps(config))
+            manifest = json.loads((dataset / "manifest.json").read_text())
+            manifest["files_sha256"]["config.json"] = sha256_file(
+                dataset / "config.json"
+            )
+            (dataset / "manifest.json").write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "allowlisted"):
+                preflight(notebook, dataset)

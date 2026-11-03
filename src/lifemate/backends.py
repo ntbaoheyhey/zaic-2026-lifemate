@@ -202,6 +202,7 @@ class TransformersBackend:
             tokenize=True,
             add_generation_prompt=True,
             return_tensors="pt",
+            return_dict=False,
             enable_thinking=False,
             **template_options,
         ).to(self.model.device)

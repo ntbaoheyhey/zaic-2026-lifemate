@@ -1,41 +1,37 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 19:12 VN, commit nền fb3545b
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 19:31 VN, commit nền cf7af3e
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
-Người dùng đã xác nhận lại tiếp tục Phiên 1; giữ nguyên job Mac của Phiên 2 và không điều khiển Safari.
-Ba notebook private version 1 đã được Kaggle nhận; chưa có số đo CUDA hoàn tất.
-K3 acc2: notebook-zaic26-k3-e5-lr1e4-v5-03, gửi 19:04:03 VN; kiểm từ 19:14:03.
-K3 acc3: notebook-zaic26-k3-e5-lr5e5-v5-03, gửi 19:07:22 VN; kiểm từ 19:17:22.
-K1 acc1: notebook-zaic26-k1-e5-audio-backends-v5-03, gửi 19:07:25 VN; kiểm từ 19:17:25.
-Thời gian xong chưa biết; state đã đối chiếu cả ba log push để tránh gửi trùng.
-Bản 03 sửa native FP16/hai GPU cho K3 và đầu vào archive/payload cho K1.
-Lịch 15 phút giữ nguyên; CLI/CPU local tiếp tục, không inference hoặc train trên Mac.
+Đã nhận v5.1; làm một mình trong worktree CUDA. Không điều khiển trình duyệt.
+Ba job bản 03 đều ERROR theo kernels status; không push lại hoặc gửi trùng.
+K1 sửa lỗi Transformers 5.13 trả BatchEncoding: backend yêu cầu return_dict=False.
+369 unittest và Ruff xanh; chuẩn bị smoke mới 2 mẫu trước lượt đủ 20 mẫu.
 ## Best đang đóng gói (theo BEST.json, commit)
-C1+L3+E5; remote BEST c90644b, native, block-repeated-calls, bank E5, budget 2048.
-Không adapter, ASR context/postprocess none. Không inference/train trên Mac.
-## Số CUDA (backend, GPU, dtype; dev-A gold/audio; P50/P95; timeout)
-Chưa có quality/latency CUDA. K3 lỗi: Tesla T4, torch.bfloat16; base 4.539.265.536, adapter 16.232.448 tham số.
+C1+L3+E5, c90644b; remote BEST kiểm lại không đổi. Native, block-repeated-calls, bank E5/2048.
 Mac gold 31,811821; audio 14,442356; P95 30,0176 giây, timeout 8/152.
+## Số CUDA (backend, GPU, dtype; dev-A gold/audio; P50/P95; timeout)
+Chưa có phép đo chất lượng hoàn tất. K1 bản 03 load được model FP16/T4 nhưng 5 lỗi backend.
+K3 bản 03 acc2/acc3: FP16, hai T4, OOM SDPA GPU0; chưa qua smoke50.
 ## Task đã xong (mỗi task một dòng, kèm số chính)
-K0: CLI 2.2.5, 5/5 tài khoản dùng được, token mode 600; draft PR #8.
-K3 dữ liệu: 2450 train + 91 heldout, LR 1e-4/5e-5; pin/hash HF giữ nguyên.
-Bản 03 dùng FP16 trên T4 theo compute capability, model-parallel giữ nguyên layer và embedding/head cùng GPU0.
-K1 nhận archive hoặc payload đã giải nén, từ chối input mơ hồ; cùng 20 ID audio cho B0/B1.
-Kiểm: 361 unittest với PYTHONPATH=src và LIFEMATE_DATA_ROOT, 3 kiểm loss tensor CPU, Ruff xanh.
-Năm lượt Kaggle lỗi đã có đúng một journal row mỗi lượt, chưa có adapter được chấp nhận.
-K5 bundle CPU: 972 nguồn/3166 audio train, 108 nguồn/350 audio heldout, không hash audio trùng giữa hai phần.
-Trainer Qwen chính thức đã ghim; K5 còn cần LoRA và tích hợp runtime, chưa chạy model.
+K0: CLI 2.2.5, 5 tài khoản dùng được; draft PR #8.
+Lưu prompt v5.1 và quyền ghi đè trong AGENTS.md; giữ các luật v5 còn lại.
+K1 xác định lỗi kiểu trả về tokenizer, regression CPU đã qua, không load model trên Mac.
+Preflight dùng đúng cell setup notebook: archive, giải nén và mỗi trường hợp lồng thêm cấp.
+Kiểm manifest, hash, allowlist, cấu hình; từ chối thiếu/thừa file hoặc input mơ hồ.
+Journal hiện có 8 run, mỗi run đúng một dòng; giữ nguyên lịch sử và output cũ.
+K5 dữ liệu giữ 972 nguồn/3166 audio train, 108 nguồn/350 audio heldout; trainer CPU đang soạn.
 ## Task kế tiếp
-Theo dõi ba job bản 03 cách ít nhất 10 phút; tải results vào thư mục riêng, chấm và ghi đúng một journal row mỗi run.
-Giữ nguyên output cũ; theo dõi job cách ít nhất 10 phút. K5 trainer làm khi GPU chạy.
-K2 đủ 152 audio sau khi chọn backend; gold giữ local theo mục 1.2.
+K1 smoke mới ≤15 phút qua mới gửi full; sau đó K2 đủ 152 audio trước gold.
+K3 acc2 thử bậc 2: cap 6144, bỏ nguyên ví dụ dài và đếm theo nguồn gold/ASR.
+Acc3 chờ acc2 qua smoke50. K5 chạy acc5 sau preflight và smoke5 riêng.
+K4 → K6 → K7 → K8 sau khi có số CUDA; K10 chỉ khi người dùng nhắn đúng train full.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)
-Quota thiết lập: acc1 2,46/30 giờ; acc2–acc5 0/30 giờ; cần cập nhật sau các lượt lỗi.
-K3 acc2/acc3 và K1 acc1 bản 03 đã gửi; quota sẽ kiểm lại cùng trạng thái job.
+Quota CLI: acc1 4,20/30; acc2 0,15/30; acc3 0,16/30 giờ. Reset 07/11 07:00 VN.
+Acc4/acc5 chưa có job GPU; sẽ kiểm quota/status trước push. State không còn job đang chạy.
 ## Validation (y/2)
-0/2; chỉ mở sau khi có ứng viên đủ số CUDA dev-A audio.
+0/2. Chưa mở; không dùng dev-B của Phiên 2.
 ## Đã bỏ qua vì bị cấm
-Không upload gold dev/validation, nhãn/final_state hoặc weights Mac; không helper, chi tiền, public, portal, Drive.
-Không merge main, force-push, chạy model Mac. Lịch 15 phút là ngoại lệ trước, tôn trọng stop/pause mới.
-Chat này là Phiên 1; chỉ thị Phiên 2 tự đính kèm không chuyển vai trò.
+Không model Mac, helper, merge main, force-push, trả phí, public, portal hoặc Drive.
+Giữ lịch 15 phút hiện có và tôn trọng stop/pause mới. Không tạo lịch khác.
+Gold dev-A private được v5.1 cho phép; nhãn/final_state và gold dev-B/validation vẫn cấm.
 ## Việc người dùng làm
-Ba dataset đã ở nhóm Zalo AI Challenge 2026 private; notebook cần owner sharing, CLI public không có trường đó.
-Không tự bật lại Safari. Tất cả notebook private, tên theo [Notebook]ZAIC26_ và dưới 50 ký tự.
+Ba dataset K1/K3 đã chia sẻ group; notebook cũ chưa xác minh. State có group_sharing.
+Mỗi notebook/dataset mới sẽ có link và yêu cầu mở Share, thêm group Zalo AI Challenge 2026 (quyền xem).

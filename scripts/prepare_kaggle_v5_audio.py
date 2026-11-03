@@ -8,6 +8,7 @@ import tarfile
 from pathlib import Path
 
 from cuda_latency import digest, verify_bundle
+from kaggle_preflight import setup_cell
 from prepare_kaggle_v5_train import cell
 
 
@@ -15,6 +16,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job-id", required=True)
     parser.add_argument("--dataset-job")
+    parser.add_argument("--smoke", action="store_true")
     args = parser.parse_args()
     job_id = args.job_id
     if not job_id.replace("-", "").isalnum() or len(job_id) > 32:
@@ -61,6 +63,20 @@ def main():
         "verify_hf_snapshot.py",
     ):
         shutil.copy2(Path("scripts") / name, setup / name)
+    (payload / "kaggle-manifest.json").write_text(
+        json.dumps(
+            {
+                "kind": "cuda-audio-v51",
+                "files_sha256": {
+                    str(p.relative_to(payload)): digest(p)
+                    for p in payload.rglob("*")
+                    if p.is_file()
+                },
+            },
+            indent=2,
+        )
+        + "\n"
+    )
     dataset = root / "dataset"
     dataset.mkdir()
     with tarfile.open(dataset / "bundle.tar.gz", "w:gz") as archive:
@@ -69,50 +85,33 @@ def main():
     job.mkdir(exist_ok=True)
     slug = "lifemate-" + (args.dataset_job or job_id)
     cells = [
-        cell(f'''import json
+        setup_cell(
+            "audio",
+            job_id,
+            """
 import os
-import shutil
 import subprocess
-import sys
-import tarfile
-from pathlib import Path
-
+import time
 os.environ["CUDA_VISIBLE_DEVICES"] = "0"
-WORK = Path.cwd()
-INPUT = WORK.parent / "input"
-archives = list(INPUT.rglob("bundle.tar.gz"))
-assert len(archives) <= 1, "Multiple input archives"
-TEMP = WORK.parent / "temp" / "{job_id}"
-TEMP.mkdir(parents=True, exist_ok=False)
-PAYLOAD = TEMP / "payload"
-if archives:
-    with tarfile.open(archives[0]) as archive:
-        archive.extractall(TEMP, filter="data")
-else:
-    candidates = [p.parent.parent for p in INPUT.rglob("package.json")
-                  if p.parent.name == "package"
-                  and (p.parent.parent / "dev-a-input/bundle.json").is_file()
-                  and (p.parent.parent / "setup/materialize_cuda_package.py").is_file()]
-    assert len(candidates) == 1, "Expected exactly one extracted CUDA payload"
-    shutil.copytree(candidates[0], PAYLOAD)
-assert (PAYLOAD / "package/package.json").is_file()
-assert (PAYLOAD / "dev-a-input/bundle.json").is_file()
-PACKAGE = PAYLOAD / "package"
-DATA = PAYLOAD / "dev-a-input"
-SETUP = PAYLOAD / "setup"
+PACKAGE, DATA, SETUP = prepared["package"], prepared["data"], prepared["setup"]
 env = dict(os.environ, PYTHONPATH=str(PACKAGE / "src"), TOKENIZERS_PARALLELISM="false")
-'''),
-        cell("""subprocess.run([sys.executable, "-m", "pip", "install", "transformers==5.13.0", "accelerate==1.12.0", "huggingface-hub>=0.33"], check=True)
+""",
+        ),
+        cell("""runtime_header(INPUT)
+smoke_started = time.monotonic()
+def run_stage(command, **kwargs):
+    remaining = max(1, 900 - (time.monotonic() - smoke_started)) if SMOKE else None
+    return subprocess.run(command, timeout=remaining, **kwargs)
+with (WORK / "install.log").open("x") as log:
+    run_stage([sys.executable, "-m", "pip", "install", "transformers==5.13.0", "accelerate==1.12.0", "huggingface-hub==1.10.1"], stdout=log, stderr=subprocess.STDOUT, check=True)
 import torch
 import transformers
 
 assert torch.cuda.is_available()
 assert tuple(map(int, torch.__version__.split("+")[0].split(".")[:2])) >= (2, 7)
-print({"gpu": torch.cuda.get_device_name(0), "visible_gpus": torch.cuda.device_count(),
-       "bf16": (torch.cuda.get_device_capability(0)[0] >= 8), "torch": torch.__version__,
-       "cuda": torch.version.cuda, "transformers": transformers.__version__})
+runtime_header(INPUT)
 with (WORK / "setup.log").open("x") as log:
-    subprocess.run([sys.executable, str(SETUP / "materialize_cuda_package.py"),
+    run_stage([sys.executable, str(SETUP / "materialize_cuda_package.py"),
                     "--package", str(PACKAGE), "--cache", str(TEMP / "downloads")],
                    env=dict(env, PYTHONPATH=os.pathsep.join([str(PACKAGE / "src"), str(PACKAGE / "scripts")])),
                    stdout=log, stderr=subprocess.STDOUT, check=True)
@@ -123,28 +122,35 @@ offline = dict(env, HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
 def measure(arm):
     command = [sys.executable, str(PACKAGE / "scripts/submission_entrypoint.py"),
                "--package", str(PACKAGE), "--input", str(DATA / "data"),
-               "--split", "train", "--dev-a-bundle", str(DATA), "--dev-a-limit", "20",
+               "--split", "train", "--dev-a-bundle", str(DATA), "--dev-a-limit", "2" if SMOKE else "20",
                "--output", str(WORK / (arm + ".jsonl"))]
     with (WORK / (arm + ".log")).open("x") as log:
-        result = subprocess.run(command, env=offline, stdout=log, stderr=subprocess.STDOUT, check=False)
+        result = run_stage(command, env=offline, stdout=log, stderr=subprocess.STDOUT, check=False)
     print({"arm": arm, "exit": result.returncode})
     assert result.returncode == 0, "Preserve failed artifacts; do not retry samples"
     summary = json.loads((WORK / (arm + ".summary.json")).read_text())
-    print({k: summary.get(k) for k in ("samples", "gpu_name", "dtype", "p50_seconds", "p95_seconds", "timeouts", "execution_errors")})
+    print({k: summary.get(k) for k in ("samples", "gpu_name", "dtype", "p50_seconds", "p95_seconds", "timeouts", "execution_errors", "cuda_peak_allocated_gib")})
+    assert summary["execution_errors"] == 0
+    assert summary["samples"] == (2 if SMOKE else 20)
+    assert summary["cuda_peak_allocated_gib"] is not None
+    assert all(__import__("math").isfinite(summary[k]) for k in ("p50_seconds", "p95_seconds", "cuda_peak_allocated_gib"))
     with (WORK / (arm + "-requirements.txt")).open("x") as out:
         subprocess.run([sys.executable, "-m", "pip", "freeze"], stdout=out, check=True)
     return summary
 
 # Remove optional fast kernels in this fresh job environment to make B0 explicit.
-subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "flash-linear-attention", "fla-core", "causal-conv1d"], check=True)
+with (WORK / "b0-install.log").open("x") as log:
+    run_stage([sys.executable, "-m", "pip", "uninstall", "-y", "flash-linear-attention", "fla-core", "causal-conv1d"], stdout=log, stderr=subprocess.STDOUT, check=True)
 b0 = measure("b0-torch")
-subprocess.run([sys.executable, "-m", "pip", "install", "--no-build-isolation", "flash-linear-attention==0.6.0", "causal-conv1d==1.7.0"], check=True)
+with (WORK / "b1-install.log").open("x") as log:
+    run_stage([sys.executable, "-m", "pip", "install", "--no-build-isolation", "flash-linear-attention==0.6.0", "causal-conv1d==1.7.0"], stdout=log, stderr=subprocess.STDOUT, check=True)
 b1 = measure("b1-fast")
 assert b0["gpu_name"] == b1["gpu_name"] and b0["dtype"] == b1["dtype"]
 assert b0["torch_version"] == b1["torch_version"]
 assert b0["packages"] == b1["packages"]
 """),
     ]
+    cells[0]["source"].append("\nSMOKE = " + repr(args.smoke) + "\n")
     notebook = {
         "cells": cells,
         "metadata": {

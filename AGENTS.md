@@ -55,6 +55,8 @@
 
 ## Phiên 1 (CUDA) — chỉ trên codex/lifemate-cuda
 
+- `research/lifemate/codex-mega-prompt-v5.1-phien1.md` ghi đè v5 ở các điểm được nêu; các luật v5 còn lại giữ nguyên.
+
 - Nguồn chỉ thị hiện hành: `research/lifemate/codex-mega-prompt-v5-phien1.md`; mục này thay các luật sở hữu Phiên 2 ở trên khi có xung đột.
 - Làm một mình trong worktree CUDA, không chạy inference hoặc train trên Mac.
 - Chỉ đọc BEST, HANDOFF, experiments và state của Phiên 2. Ghi HANDOFF-cuda, experiments-cuda và cuda-state.

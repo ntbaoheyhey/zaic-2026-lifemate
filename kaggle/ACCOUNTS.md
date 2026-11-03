@@ -1,4 +1,4 @@
-# Kaggle — Phiên 1 v5, kiểm ngày 03/11/2026
+# Kaggle — Phiên 1 v5.1, kiểm ngày 03/11/2026
 
 CLI 2.2.5 chạy từ venv Kaggle riêng bằng Python 3.12. Cả năm tài khoản đã qua
 `kernels list --mine --page-size 1`; token đều có mode 600. Mỗi lệnh chỉ đặt
@@ -7,13 +7,13 @@ credential mặc định, không ghi token hoặc danh tính vào git. Cấu hì
 
 | Tài khoản | GPU đã dùng/cấp | Việc |
 |---|---:|---|
-| acc1 | 2,46/30 giờ | K1 backend; gold bị chặn bởi mục 1.2, chuẩn bị audio |
-| acc2 | 0/30 giờ | K3 LoRA E5 LR 1e-4 |
-| acc3 | 0/30 giờ | K3 LoRA E5 LR 5e-5, cùng GPU/dtype/versions acc2 |
+| acc1 | 4,20/30 giờ | K1 smoke → backend → K2 audio; gold sau audio nếu còn giờ |
+| acc2 | 0,15/30 giờ | K3 LoRA E5 LR 1e-4 |
+| acc3 | 0,16/30 giờ | Chờ acc2 qua 50 update trước LR 5e-5 |
 | acc4 | 0/30 giờ | K2 audio rồi K4 adapter |
 | acc5 | 0/30 giờ | K5 ASR rồi K6/K8 |
 
-Đây là số `kaggle quota --csv` thực tế lúc thiết lập, reset 07/11/2026 07:00 VN.
+Đây là số `kaggle quota --csv` thực tế; acc1–acc3 cập nhật khi nhận v5.1, reset 07/11/2026 07:00 VN.
 Không có acc6. `outputs/cuda-state.json` lưu quota, job và thời điểm cập nhật.
 
 [Tài liệu Kaggle](https://www.kaggle.com/docs/notebooks) nêu phiên CPU/GPU tối đa
@@ -39,8 +39,8 @@ Kernel dùng tiền tố `lifemate-run-`; dataset dùng `lifemate-`. Kaggle từ
 HTTP 409 nếu title kernel trùng title dataset, kể cả khi chưa có kernel.
 Hai lượt từ chối acc2 xảy ra trước khởi chạy, không phải model runs.
 
-Mục 1.2 cấm upload gold transcript dev/validation. Do đó không upload các gold
-latency bundle và không tuyên bố đã đo CUDA gold. Audio và train-only vẫn tiếp tục.
+V5.1 cho phép transcript gold dev-A trong dataset private để đối chiếu CUDA gold,
+sau K2 audio nếu còn giờ. Không upload nhãn, final_state hoặc gold dev-B/validation.
 Nếu private dataset không đọc được từ tài khoản khác, ghi yêu cầu cấp quyền xem
 và tạo bản riêng nếu dung lượng cho phép; không đổi public hoặc quyền chia sẻ.
 
@@ -51,3 +51,7 @@ Tên mới dùng `[Notebook]ZAIC26_` và `[Dataset]ZAIC26_`, dưới 50 ký tự
 Nhóm private `Zalo AI Challenge 2026` đã được xác minh trên web; ba dataset
 K1/K3 đã chia sẻ vào nhóm. Notebook chưa xác minh quyền nhóm vì API public không
 có trường sharing. Người dùng đã dừng điều khiển Safari; không thao tác UI thêm.
+
+V5.1: mọi push mới cần CPU preflight bốn bố cục và GPU smoke riêng ≤15 phút.
+Không chạy lại notebook bản 03: cả ba ERROR; K1 lỗi kiểu trả về tokenizer, K3 OOM.
+Mỗi tài khoản tối đa một job GPU; quota còn dưới 3 giờ thì không gửi train dài.
