@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T04:02:34+07:00, commit nền fe10cc8
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T04:16:25+07:00, commit nền ab16494
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
 - acc2: v6-ft-fast-epoch-01 gửi 00:32:48 VN; RUNNING lúc 2026-11-04T04:00:37+07:00. Log 80/131 update lúc 2026-11-04T04:01:18+07:00; chưa có kết quả terminal.
 - acc4: v6-ft-main-epoch-01 gửi 00:32:56 VN; RUNNING lúc 2026-11-04T04:00:39+07:00. Log 68/307 update lúc 2026-11-04T04:01:33+07:00; cần resume nếu hết budget 11 giờ.
@@ -13,6 +13,7 @@
 - Kiểm PID/command/start time: A chạy gold từ 03:19:56 VN, supervisor59796/worker59797. B không chiếm khe model Mac; CPU merge phải kiểm lại RAM và chạy nice.
 - 478 unittest PASS với DATA_ROOT và PYTHONPATH (outputs/logs/v7-b-tests-13.log), Ruff lint/format 322 file PASS. Hai kiểm Torch CPU merge đã PASS; converter MLX ép CPU.
 - Base LLM models/hf-qwen3.5-4b khớp pin và mọi byte với cả hai smoke. CPU merge dùng ../../.venv-torch-check/bin/python; MLX dùng ../../.venv-full/bin/python.
+- Base ASR models/hf-qwen3-asr-native-v4-02 đã kiểm hash mọi file, pin, converter và payload. Manifest Kaggle/local khác byte nhưng trùng chính cặp đã gộp checkpoint396 thành công; chi tiết ở asr_round2.export_base_preflight trong train-state.
 - Chuẩn bị continuation ASR bằng snapshot payload của smoke, giữ mọi byte source/config/data/dependency thay vì dựng lại từ source mới.
 - scripts/check_training_jobs.py đọc đúng enum/legacy CLI, chỉ acc2/acc4/acc5, khóa state atomic, giữ metadata và cách kiểm 15 phút cả khi lỗi. Không in danh tính/token.
 - Đăng ký ASR có gate CPU152: đúng ID/audio/hash model, CER thấp hơn control FT8 và tên không giảm; kiểm checkpoint heldout, MLX8 và tổng tensor; không nhận latency/agent gain.
