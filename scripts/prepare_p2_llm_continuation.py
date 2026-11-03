@@ -80,8 +80,9 @@ def checkpoint_setup(hashes, best_hashes):
     """Verify uploaded checkpoints in both retained-archive and extracted layouts."""
     return """
 # BEGIN_PORTABLE_CHECKPOINT_SETUP
-import hashlib
 def locate_checkpoint(expected):
+    import hashlib
+
     candidates = set()
     for root in (INPUT, TEMP):
         for progress_path in root.rglob("progress.json"):
@@ -95,7 +96,7 @@ def locate_checkpoint(expected):
                     candidates.add(parent.resolve())
     if not candidates:
         raise ValueError("Verified source checkpoint missing or corrupted")
-    return sorted(candidates)[0]
+    return min(candidates)
 RESUME = locate_checkpoint(EXPECTED_HASHES)
 BEST_SOURCE = locate_checkpoint(BEST_HASHES) if BEST_HASHES else None
 # END_PORTABLE_CHECKPOINT_SETUP
@@ -154,11 +155,11 @@ def prepare(job_id, prior_id, result_name="lora-smoke", budget_seconds=39600):
     )
     setup += checkpoint_setup(hashes, best_hashes)
     notebook["cells"][0]["source"] = setup.splitlines(keepends=True)
-    stage = """import shutil
+    stage = """import shutil as checkpoint_shutil
 resume = RESUME
 output = WORK / "lora-epoch"
 if BEST_SOURCE:
-    shutil.copytree(BEST_SOURCE, output / BEST_NAME)
+    checkpoint_shutil.copytree(BEST_SOURCE, output / BEST_NAME)
 env = dict(os.environ, CUDA_VISIBLE_DEVICES="0,1", HF_HUB_OFFLINE="1",
            TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false")
 command = [sys.executable, str(BUNDLE / "train_lora_cuda.py"), "--bundle", str(BUNDLE),
