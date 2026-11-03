@@ -1,5 +1,6 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T20:36:12+07:00, commit nền ebfa4e4
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T21:15:29+07:00, commit nền 290b0ec
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
+Ưu tiên mới: fine-tune cả LLM và ASR trước; 5 job prompt/controller chưa chạy đã được giữ chờ trong state.
 M4 audio hoàn tất 152/152 lúc 20:26:20, returncode=0; supervisor/worker cũ 62266/62267 đã thoát.
 L5 giữ theo v5 latency: audio 14,818296, delta +0,375940, CI95 [0; 1,127820]; timeout 8→1, P95 28,0554 giây.
 R1 smoke 10 đã hoàn tất, 0 execution errors, 0 timeout, actual calls khớp; 5 event gom read.
@@ -21,7 +22,8 @@ R1 đã tích hợp cờ batch-grounded-reads mặc định tắt; 361 tests (11
 R1 cơ hội tĩnh: 12 mẫu audio/13 lượt, 14 mẫu gold/16 lượt; chưa có quality hoặc speed model mới.
 M5 E13 prompt/renderer đã có code/test, chưa evaluation. M6 E5a có 530 train từ T009 ASR, chưa evaluation.
 ## Task kế tiếp và hàng đợi
-Theo yêu cầu mới, ưu tiên R1 ngay sau M4; rồi E13/E5a. Queue giữ đầy đủ ID, command, conditions; đã kế thừa L5.
+Yêu cầu mới ưu tiên fine-tune hai model; đang tải kết quả CUDA vào outputs/p2-finetune-priority-v5-01/remote.
+K3 NF4 CANCEL_ACKNOWLEDGED; K5 resume ERROR. Chẩn đoán checkpoint trước khi chạy tiếp, không sửa file Phiên 1.
 State p2_v5.m7_read_batch giữ base/patch/integrated hash; không áp lại patch đã tích hợp.
 R1 smoke đã journal một dòng; full gold CHƯA có journal row. Khi đủ 152, tạo một summary với --input-mode gold --gate iteration.
 R1 full gold dùng v4 iteration; chỉ nếu qua mới audio v5 controller với matching gold summary. Không chọn bằng chạy lại riêng mẫu timeout.
@@ -37,4 +39,4 @@ Notebook baseline người dùng gửi v11: Qwen3-4B/baseline, 132/634 timeout (
 pub-baseline-01 abandoned-by-user, không resume; không merge/force-push, chi tiền, thêm model/data hoặc nộp portal.
 Không helper/subagent/AI khác. Không tạo lịch mới; tôn trọng mọi pause/stop mới.
 ## Việc người dùng làm
-Chưa cần thao tác; tiếp tục đánh giá R1 và các giả thuyết hợp lệ. BEST trên Mac chưa chứng minh bản Kaggle đạt.
+Chưa cần thao tác; ưu tiên hoàn tất fine-tune hai model. Chỉ gọi adapter là ứng viên cho đến khi đánh giá chất lượng.

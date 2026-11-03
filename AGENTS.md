@@ -1,6 +1,7 @@
 # LifeMate — Phiên 2 trên Mac, v5
 
 - Nguồn chỉ thị là `research/lifemate/codex-mega-prompt-v5-phien2.md`.
+- Ưu tiên mới 03/11: fine-tune Qwen3.5-4B và Qwen3-ASR trước; giữ các job prompt/controller chưa chạy ở trạng thái chờ. Không gộp dev/validation vào train.
 - Đây là yêu cầu tiếp tục mới; không còn pause ngày 03/11. Tôn trọng mọi stop mới.
 - Làm một mình, trực tiếp, liên tục; không helper, subagent hoặc gọi AI khác.
 - Không dùng thư mục điều phối cũ; giữ nguyên lịch sử của chúng.
