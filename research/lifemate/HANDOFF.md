@@ -1,6 +1,6 @@
 # HANDOFF Phiên 2 (Mac) — 2026-11-03T15:47:57+07:00, commit nền 746d4b0
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-A1 chuyển bf16 đã xong, 782.426.112 phần tử tensor; chuẩn bị smoke10 rồi full152.
+A1 bf16 smoke đã qua 10 mẫu/33 audio; chuẩn bị full152. Không có job model còn chạy.
 Đã kiểm PID, command và start time bằng job_status và ps; remote khớp nhánh Mac.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md. user_paused=false trong p2_v5; không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
