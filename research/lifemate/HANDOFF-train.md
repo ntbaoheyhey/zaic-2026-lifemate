@@ -1,8 +1,8 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T04:36:23+07:00, commit nền dde5092
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T04:57:09+07:00, commit nền 4d4aedc
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
-- acc2: v6-ft-fast-epoch-01, gửi 2026-11-04T00:32:48+07:00; RUNNING lúc 2026-11-04T04:34:55+07:00. Log 94/131 update lúc 2026-11-04T04:35:44+07:00; chưa có ETA mới đã xác minh.
-- acc4: v6-ft-main-epoch-01, gửi 2026-11-04T00:32:56+07:00; RUNNING lúc 2026-11-04T04:34:57+07:00. Log 79/307 update lúc 2026-11-04T04:35:59+07:00; chưa có ETA mới đã xác minh.
-- Kiểm tiếp hai LLM không trước 2026-11-04T04:49:57+07:00. Không push lại; main có thể cần resume khi hết budget 11 giờ.
+- acc2: v6-ft-fast-epoch-01, gửi 2026-11-04T00:32:48+07:00; RUNNING lúc 2026-11-04T04:50:25+07:00. Log 94/131 update lúc 2026-11-04T04:35:44+07:00; chưa có ETA mới đã xác minh.
+- acc4: v6-ft-main-epoch-01, gửi 2026-11-04T00:32:56+07:00; RUNNING lúc 2026-11-04T04:50:26+07:00. Log 79/307 update lúc 2026-11-04T04:35:59+07:00; chưa có ETA mới đã xác minh.
+- Kiểm tiếp hai LLM không trước 2026-11-04T05:05:26+07:00. Vòng sleep 900 đang chờ; không push lại. Main có thể cần resume khi hết budget 11 giờ.
 - acc5: v7-b-asr2-epoch-01 COMPLETE, đủ 792/792 update. Checkpoint 792 có heldout loss thấp nhất 0,451962; đã tải đủ 46 file, kiểm hash/provenance và journal.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
 - asr-ft-epoch2-01 đã đăng ký atomic lúc 04:35:12 VN trong outputs/handoff/models.json; A chưa đo theo metadata lúc đăng ký.
@@ -19,6 +19,7 @@
 - LLM chuẩn có 426 tensor ngôn ngữ; FP16 runtime 4.539.265.536 tham số, MLX text 4.205.751.296. Converter bỏ vision đúng thiết kế, kiểm toàn bộ inventory với control và cả hai giới hạn tensor.
 - 478 unittest PASS với DATA_ROOT/PYTHONPATH, Ruff lint/format 322 file PASS, hai kiểm Torch merge PASS; log kiểm gần nhất ở outputs/logs/v7-b-tests-13.log. Lượt này không sửa code.
 - Đã đọc kết quả A: ASR FT1 tăng audio 2,702780 điểm nhưng timeout 1→5 nên không giữ; không tính đó là model do B v7 giao.
+- Audit partition: 803 nguồn train và 34 nguồn heldout không giao nhau, đều thuộc 1.081 train gốc; fast giữ 386/16 nguồn, main 803/34. Heldout đều chỉ có 4 ví dụ ASR; không suy chất lượng audio từ loss.
 ## Kế tiếp
 - B1: kiểm hai LLM cách ít nhất 15 phút. Terminal thì tải đầy đủ vào outputs/kaggle/<job>/results mới, xác minh checkpoint/hash/provenance, chọn heldout thấp nhất. CLI output tự phân trang.
 - Nếu LLM hết phiên trước đủ epoch, dùng scripts/prepare_p2_llm_continuation.py từ checkpoint mới nhất đã kiểm; giữ GPU, dtype, version và mọi byte source/data. Acc5 hiện rảnh nhưng kiểm inventory/quota lại trước push.
