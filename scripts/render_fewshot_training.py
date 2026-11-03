@@ -44,13 +44,21 @@ class CaptureBackend:
 
 
 def render_source(
-    trajectory, catalog, tokenizer, bank, input_mode, wanted, token_budget=2048
+    trajectory,
+    catalog,
+    tokenizer,
+    bank,
+    input_mode,
+    wanted,
+    token_budget=2048,
+    asr_aware_prompt=False,
 ):
     item = trajectory["item"]
     tools = [
         {"type": "function", "function": spec} for spec in allowed_specs(item, catalog)
     ]
-    messages = build_messages(item)
+    messages = build_messages(item, asr_aware_prompt=asr_aware_prompt)
+    original_system = build_messages(item)[0]
     capture = CaptureBackend(tokenizer)
     wrapper = FewShotBackend(
         capture, bank, item, source_id=trajectory["id"], token_budget=token_budget
@@ -84,7 +92,8 @@ def render_source(
                 raise ValueError(
                     "Source/mode/step metadata differs from the cached target"
                 )
-            base = render_pair(messages, assistant, tools, tokenizer)
+            base_messages = [original_system, *messages[1:]]
+            base = render_pair(base_messages, assistant, tools, tokenizer)
             if any(
                 base[key] != old[key]
                 for key in (
@@ -159,6 +168,7 @@ def main():
     )
     p.add_argument("--model", type=Path, default=Path("models/qwen3.5-4b-4bit"))
     p.add_argument("--bank", type=Path, default=Path("outputs/e5-fewshot-bank-v4-02"))
+    p.add_argument("--asr-aware-prompt", action="store_true")
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     if args.output.exists() or not args.output.resolve().is_relative_to(
@@ -239,7 +249,13 @@ def main():
             if mode == "asr":
                 trajectory["item"] = make_input(raw[source_id], "train", transcripts)
             for row, selection in render_source(
-                trajectory, catalog, tokenizer, bank, mode, wanted
+                trajectory,
+                catalog,
+                tokenizer,
+                bank,
+                mode,
+                wanted,
+                asr_aware_prompt=args.asr_aware_prompt,
             ):
                 counts[f"{part}:{mode}:source_ready"] += 1
                 if row["total_tokens"] > 8072:
@@ -285,6 +301,7 @@ def main():
             str(args.bank),
             "--fewshot-token-budget",
             "2048",
+            *(["--asr-aware-prompt"] if args.asr_aware_prompt else []),
         ],
         "max_seq_length": 8072,
         "target_policy": "only previously G3-ready IDs; reproduce base prompt/target exactly, keep target bytes, drop whole overlength examples",

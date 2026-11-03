@@ -80,6 +80,28 @@ class FewShotTrainingTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "reproduced exactly"):
             list(render_source(trajectory, catalog, tokenizer, bank, "gold", prior))
 
+    def test_asr_aware_render_changes_prompt_but_not_targets_or_cached_reference(self):
+        from lifemate.native_agent import SYSTEM_ASR_AWARE
+
+        trajectory, catalog, bank, tokenizer, prior = self.prepare()
+        unchanged = copy.deepcopy(prior)
+        result = list(
+            render_source(
+                trajectory,
+                catalog,
+                tokenizer,
+                bank,
+                "gold",
+                prior,
+                asr_aware_prompt=True,
+            )
+        )
+        self.assertEqual(prior, unchanged)
+        for row, selected in result:
+            self.assertIn(SYSTEM_ASR_AWARE, row["prompt"])
+            self.assertEqual(row["completion"], prior[row["step"]]["completion"])
+            self.assertNotIn(trajectory["id"], selected["source_ids"])
+
 
 if __name__ == "__main__":
     unittest.main()
