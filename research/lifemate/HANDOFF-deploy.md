@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T02:51:14+07:00, commit nền ec8c452
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:09:40+07:00, commit nền 9389768
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 acc3 v6-cuda-eos-s20-01 COMPLETE kiểm lúc 02:48:21; kết quả đã tải/chấm local, provenance PASS.
 acc3 v7-c-prefill2048-s20-01 QUEUED; gửi 2026-11-04T03:01:54+07:00; kiểm status sớm nhất 2026-11-04T03:11:54+07:00.
@@ -20,7 +20,7 @@ EOS20 đã journal đúng một dòng; 6 call của hai mẫu timeout giữ nguy
 Đã gửi chunk2048 chỉ đổi backend; prefill đầu median6,3893 giây, lượt sau0,4986; nguyên snapshot EOS và watchdog30.
 Report giữ fingerprint BEST/package/template, runtime, đối chiếu call/hash; không tạo summary thứ hai.
 C2 v7-c-l5-audio152-01 acc1 PREPARED; preflight4 lặp 02:46 PASS; chưa upload/push vì C1 chưa đạt.
-Module chia/gộp shard giữ call timeout, chặn lệch ID/GPU/source/model; chỉ nhận report PASS152 khớp fingerprint run.
+Module chia/gộp shard giữ call timeout; thêm gate binding exact notebook/template và smoke5 cùng GPU/runtime/model/source. 480 unittest và Ruff326 PASS; tích hợp runner còn chờ.
 Đã merge A tại 5b642f3; runner chunk2048: full unittest 475 PASS, Ruff 324 file PASS. Public chưa gửi.
 A đang chạy ASR fine-tune dev-A: PID 16909, bắt đầu 02:27:03; giữ nguyên PID 25559 từ 03/11 23:23:41.
 Không chạy model Mac, không dùng acc2/acc4/acc5, không dùng dev-B/validation, không ghi BEST.
