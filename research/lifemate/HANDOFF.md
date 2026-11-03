@@ -47,4 +47,5 @@ Lịch cũ 30 phút và một giờ vẫn PAUSED. Người dùng mới yêu cầ
 Lịch lifemate-ti-p-t-c-m-i-15-ph-t đang ACTIVE, gửi đúng "tiếp tục công việc"; tôn trọng stop/pause mới.
 Không helper/subagent/AI khác. Không dùng public prediction/điểm để tuning.
 ## Việc người dùng làm
-Không cần thao tác. M3 đang chạy; lịch 15 phút đã được tạo theo yêu cầu trực tiếp của người dùng.
+Người dùng yêu cầu giữ phiên hoạt động, không kết thúc lượt, cập nhật M3 khoảng mỗi phút và chấm ngay khi xong.
+Lịch 15 phút vẫn được giữ theo yêu cầu trước; đây không phải thay thế việc theo dõi trực tiếp.
