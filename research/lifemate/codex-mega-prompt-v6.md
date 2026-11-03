@@ -181,3 +181,23 @@ Sau mỗi lần BEST đổi và khi hết việc: cập nhật `research/lifemat
 - Trước mỗi commit có code: `python -m unittest discover -s tests` (đã đặt `LIFEMATE_DATA_ROOT`), `ruff check .`, `ruff format --check .`. Đỏ thì không commit code, chỉ commit HANDOFF ghi lỗi.
 - Không commit dữ liệu, audio, weights, adapter, transcript, trace, prediction, Docker tarball, credential.
 - Chỉ commit lên `codex/lifemate-autopilot`. Commit message ngắn, nói việc đã làm và kết quả.
+
+## 6. Bổ sung người dùng: hai pipeline fine-tune và FT1
+
+- Ưu tiên C ngay; không chờ reservation Mac. Trong lúc chờ Mac, chỉ Kaggle, CPU và làn CPU đo ASR được người dùng cho phép riêng.
+- Acc2 chạy pipeline nhanh cap 6.144 (1.044 ví dụ); acc4 chạy pipeline chính cap 8.072 (2.450 ví dụ), resume sang acc5 khi hết phiên. Cùng LR 1e-4, cùng FLA nếu số đo nhanh hơn và loss hữu hạn. Tính giờ từ số đo thật của từng cap.
+- Mỗi tài khoản một GPU job; còn dưới 3 giờ không gửi job dài. Preflight bốn bố cục trước push, notebook đổi phải smoke ngắn trước full. Checkpoint ít nhất mỗi 25 update, eval heldout mỗi 50 update, dừng sau ba lần eval không cải thiện; resume giữ GPU, dtype, version và hash.
+- ASR đã train một epoch ở `models/p2-asr-ft-396-fp16-v5-02`: không train lại. Đo CER, WER, recall tên trên CPU ngay. Latency CPU không thay cho gate latency MLX.
+- Adapter nhanh xong: gộp base gốc trên CPU, kiểm từng lớp; MLX 4-bit khớp BEST, đếm tensor LLM <5B và LLM + ASR fine-tune <6B. Ghi FT1 = BEST + hai model fine-tune vào state, chưa đổi BEST.
+- Khi Mac rảnh, cùng 152 dev-A: BEST + chỉ ASR fine-tune audio; BEST + chỉ LLM fine-tune gold rồi audio; FT1 audio. Chọn theo mục 2 và đóng gói FP16 tổ hợp được giữ cho D ngay.
+- Mọi notebook/dataset Kaggle private. Sau mỗi push, ghi việc chia sẻ group Zalo AI Challenge 2026 quyền xem vào HANDOFF; nhắn tài khoản, tên, link cho người dùng mở Share. Không browser, không chờ chia sẻ xong mới chạy; danh tính/link chỉ giữ ngoài Git hoặc trong chat.
+- Báo chat tối đa tám dòng khi hai job chạy (kèm ETA), có adapter đầu tiên hoặc có điểm FT1.
+
+## 7. Bổ sung người dùng: tự tạo submission khi BEST đổi
+
+- Khi BEST mới đã qua luật chọn và khác bản public gần nhất, tự tạo submission, tối đa hai file mới mỗi ngày. Không nộp portal; không sửa reservation/output của phiên khác đang chạy.
+- Mặc định Kaggle chỉ sau cổng CUDA: đúng cấu hình, FP16 đã gộp, đúng GPU sẽ chạy public, đủ 152 dev-A audio, timeout ≤3/152 với watchdog 30 giây gồm ASR, điểm không thấp hơn Mac quá 1 điểm. Chưa qua thì Mac theo `research/lifemate/codex-prompt-submission-v6.md`: reservation, source snapshot, smoke 5 rồi full.
+- Kaggle: dataset private input/audio/environment public không nhãn; snapshot source và hash model FP16. Chia 634 mẫu theo thứ tự ID thành tối đa ba phần, mỗi phần trên tài khoản rảnh còn ≥4 giờ, hoàn tất trong 12 giờ. Smoke 5 trước full, một ToolEnv mỗi mẫu, giữ actual calls, không tăng watchdog. Tải kết quả về `outputs/kaggle/<job>/results/`, gộp và kiểm mỗi ID đúng một lần. Nhắn link để người dùng chia sẻ group quyền xem.
+- `make_submission.py` và `validate_submission.py` phải PASS; description tiếng Anh ≤800 ký tự, bản Việt nêu đúng LoRA trên train gốc, đã gộp, tổng tham số và GPU. Summary thêm platform/gpu; cập nhật public-submissions và một journal row cho bản mới thuộc phiên này; không commit prediction.
+- Báo ≤8 dòng: đường dẫn submission/description, cấu hình, nền/GPU, timeout và 0-call so pub-c1-01 (37/149), nhắc Public test data và small models (<6B), nhắc gửi điểm public.
+- Không đọc prediction public để tìm lỗi hoặc tuning từng mẫu; điểm public chỉ so cấu hình tổng thể.

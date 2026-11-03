@@ -27,6 +27,10 @@
 - Latency-only cần CI lower >−1 và timeout giảm ít nhất 3 hoặc P95 giảm ít nhất 2 giây; vẫn giữ guard empty/timeout.
 - CUDA đo thật; số M3, smoke, train loss và parity không chứng minh chất lượng hoặc tốc độ A30.
 - Ưu tiên B ASR fine-tune và C LLM Kaggle, D CUDA; B2 sau B khi Mac rảnh; E5a rồi E13 sau ưu tiên fine-tune.
+- Bổ sung mục 6–7 v6 ưu tiên C ngay: acc2 cap6144, acc4 cap8072 rồi acc5; LR 1e-4, FLA theo số đo; CPU ASR được phép riêng khi Mac reserved.
+- Không train lại ASR; FT1 ghi state trước, đo ASR-only, LLM-only gold/audio, rồi FT1 audio khi Mac rảnh; chọn theo gate và gói FP16 ngay.
+- Notebook/dataset luôn private; nhắn người dùng Share group Zalo AI Challenge 2026 quyền xem sau push, không chờ; không commit link chứa danh tính.
+- BEST đổi đã qua gate thì tự tạo tối đa hai public/ngày; Kaggle chỉ khi đúng config/GPU đạt cổng CUDA 152 mẫu, còn lại Mac snapshot/reservation/smoke5.
 - B2: PhoWhisper-medium, Whisper turbo, Gipformer đủ điều kiện; chỉ Mac, 152 dev-A, so control và B; mỗi ứng viên một journal kind=model-research-asr.
 - B2 giữ artifact trong outputs/model-research; CER hơn B ít nhất 2 điểm và recall tên cao hơn thì đề xuất người dùng duyệt, chưa đổi configs/BEST hay chạy train/agent.
 - Không lặp E9/E10/E6/L4/E2n/E3n/L1/A2/R1 nếu không có bằng chứng mới; T009 đã chấp nhận, không chạy lại vì log.
