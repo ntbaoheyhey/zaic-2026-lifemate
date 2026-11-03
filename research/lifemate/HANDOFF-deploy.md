@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:59:46.515237+07:00, commit nền 5b57d85
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T04:01:43.274439+07:00, commit nền 77172e0
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 acc3: v7-c-exactcache-s20-01 COMPLETE, đã tải và chấm local; không có job GPU C đang chạy.
 Snapshot riêng từ EOS2/EOS20 chỉ đổi giữ đúng cuối prefix; chunk 512, model, prompt, few-shot và watchdog 30 giây giữ nguyên.
@@ -9,7 +9,7 @@ Chunk2048 T4/FP16: điểm 12,5; timeout 4/20, không lỗi, 2 mẫu không call
 Exact-cache T4/FP16: điểm 12,5 so Mac20 15,0; timeout1/20, lỗi0, không call2, P50 19,8007/P95 29,8809. Smoke vận hành PASS.
 Chưa có cổng CUDA152 PASS; smoke20 không chứng minh điểm đủ152. cuda.json giữ lịch sử, BEST không đổi.
 ## Submission public trên Kaggle
-Chưa chạy. pub-l5-01 của A có 634 mẫu, 5 timeout và 149 mẫu không call; không đọc prediction public.
+Chưa chạy. BEST trùng pub-l5-01 của A (634 mẫu,5 timeout,149 không call); không tạo trùng, không đọc prediction public.
 Public runner giữ đúng dtype đã đo, frozen gate, shard 317, smoke5 và kiểm source/runtime; exact-cache chỉ sau cổng152 tương ứng.
 ## Docker
 Chưa build. Đã xác minh digest amd64 cho Python 3.13.16 và CUDA13.0.2/cuDNN Ubuntu24.04; image PyTorch cũ lệch Python3.12.
@@ -17,7 +17,7 @@ prepare_cuda_release khóa package/runtime, ghép đúng Python và constraints 
 Bắt buộc cổng explicit FP16 trước A30 để tránh auto chuyển BF16; code có flag nhưng chưa đo CUDA flag mới.
 seal_cuda_package đã dựng đúng59 file từ checkpoint local và metadata smoke, hash khớp; không nạp model. Chưa là release qua gate.
 Cần cổng152 với release entrypoint và Docker CPU2 trước khuyến nghị; source/weight chỉ copy sau kiểm hash.
-Smoke2 fixed-FP16 v7-c-fixedfp16-s2-01 đã preflight4, chưa upload/push; chờ parent exact-cache và nhường acc1 cho C2.
+Smoke2 fixed-FP16 v7-c-fixedfp16-s2-02 đã preflight4, chuyển sang acc3 sau khi C2 gửi trên acc1; giữ bản01 chưa chạy.
 ## Đã xong / Kế tiếp
 Đã merge A tại 35247e5 (chỉ HANDOFF); worktree codex/lifemate-deploy dùng symlink tương đối outputs/models/data-local.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
