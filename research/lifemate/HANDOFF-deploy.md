@@ -15,10 +15,11 @@ Chưa build. Image pytorch2.11/cu130 amd64 đã xác minh digest, dùng Python 3
 prepare_cuda_release khóa package/runtime; cuda_release_entrypoint có CPU structural-smoke2 không model/prediction.
 Bắt buộc cổng explicit FP16 trước A30 để tránh auto chuyển BF16; code có flag nhưng chưa đo CUDA flag mới.
 Cần base cùng runtime, sealed package đúng hash, cổng152 với release entrypoint và Docker CPU2 trước khuyến nghị.
+Smoke2 fixed-FP16 v7-c-fixedfp16-s2-01 đã preflight4, chưa upload/push; chờ parent exact-cache và nhường acc1 cho C2.
 ## Đã xong / Kế tiếp
 Đã merge A tại 35247e5 (chỉ HANDOFF); worktree codex/lifemate-deploy dùng symlink tương đối outputs/models/data-local.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
-495 unittest, Ruff lint và format 335 file PASS; mọi thay đổi đã push nhánh deploy.
+495 unittest, Ruff lint và format 336 file PASS; mọi thay đổi đã push nhánh deploy.
 Exact-cache smoke20 và bản đủ152 đều preflight bốn bố cục PASS, không chạy model Mac.
 C2 v7-c-exactcache-a152-01 PREPARED trên acc1; chỉ upload/push khi smoke20 PASS, BEST còn đúng và acc1 rảnh.
 Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048 đã journal đúng một dòng mỗi run.
