@@ -1,11 +1,10 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T17:09:42+07:00, commit nền 9acf2ca
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T19:05:22+07:00, commit nền a30ddf9
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-ĐÃ TẠM DỪNG theo người dùng để mang máy ra ngoài. user_paused=true; không tự resume.
-M4 gold đã dừng tại 14/152 cặp prediction/trace, exit 130 lúc 17:07:22 VN; không còn job model.
-Đã kiểm PID 37881 và 37882 kết thúc; command/start time khớp trước khi gửi SIGTERM.
-Output outputs/m4-l5-gold-v5-01.jsonl giữ nguyên; run.json ghi pause và source hashes vẫn khớp.
-Mẫu đang dở có thể bị ngắt; không chấm hoặc điền kết quả cho mẫu đó. Giữ nguyên mọi dữ liệu đã ghi.
-Lịch 15 phút đã PAUSED; các lịch cũ 30 phút và một giờ cũng PAUSED. Chỉ tiếp tục khi người dùng yêu cầu mới.
+Người dùng đã yêu cầu resume. user_paused=false; tiếp tục M4 với đúng provenance đã lưu.
+M4 gold đang chạy: supervisor PID 44964, worker PID 44965; bắt đầu 2026-11-03T19:04:14+07:00.
+Log outputs/logs/m4-l5-gold-v5-01-worker.log; output outputs/m4-l5-gold-v5-01.jsonl; dự kiến còn khoảng 40 phút.
+Đã xác minh source/command/data/IDs/model/few-shot khớp; 14 cặp hoàn tất được giữ nguyên, repairs=0.
+Lịch 15 phút đã ACTIVE với nội dung hiện lưu; lịch cũ 30 phút và một giờ vẫn PAUSED.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048 token.
 LLM Qwen3.5-4B MLX 4-bit; ASR Qwen3-ASR 0.6B MLX 8-bit, Vietnamese; không context/postprocess/adapter.
@@ -19,13 +18,13 @@ A1 bf16 qua ASR filter: CER 20,6176%, recall 11/26; sau đó trượt agent gate
 A2 context dài bị loại vì P95; A2-short bị loại vì CER tăng lên 22,3103%.
 M3 đủ 152 audio: 15,911654, delta +1,469298, CI95 [−0,768405; 4,147165], timeout 9, lỗi thực thi 0.
 M3 discard theo v5; BEST không đổi. Summary research/lifemate/m3-a1-audio-v5-summary.json.
-M4 L5 code/test và gold smoke 10 đã qua, không timeout/lỗi; full gold dừng theo người dùng ở 14/152.
+M4 L5 code/test và gold smoke 10 đã qua; full gold từng pause ở 14/152 và đang resume đúng run ID.
 M5 E13 prompt và renderer có code/test, mặc định tắt; chưa chạy model.
 M6 E5a bank có 530 train với T009 ASR, tối đa 892 token; giữ context/call/result/ranking, chưa evaluation.
 Bộ chấm chỉ dùng gold filter của cùng candidate/code/config/control để nới gate audio; không sửa source model đang chạy.
 Kiểm trước khi lưu: 350 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format xanh.
 ## Task kế tiếp và hàng đợi
-Chờ người dùng yêu cầu tiếp tục. Trước resume đọc AGENTS/HANDOFF/state/BEST và kiểm PID, command/start time.
+Theo dõi M4 gold; giữ source đang dùng bất biến và cập nhật trực tiếp, không khởi thêm model.
 M4 gold resume dùng đúng command của queue M4-L5-gold-v5-01; không đổi source/model/data/IDs/flags.
 Run này ĐÃ CÓ một journal row pending-completion; không thêm dòng thứ hai khi resume hoặc chấm xong.
 Khi đủ 152, tạo một summary: research/lifemate/m4-l5-gold-v5-summary.json với --input-mode gold --gate latency.
@@ -39,6 +38,6 @@ origin/codex/lifemate-cuda có hai run K3 failed-before-model-load; chưa có ph
 Chưa có outputs/kaggle/k5-*/results/. Không sửa nhánh, file hoặc .worktrees/ của Phiên 1.
 ## Đã bỏ qua vì bị cấm
 pub-baseline-01 abandoned-by-user, không resume. Không merge/force-push, chi tiền, thêm model/data hoặc nộp portal.
-Không helper/subagent/AI khác. Mọi lịch LifeMate hiện PAUSED theo yêu cầu dừng mới nhất.
+Không helper/subagent/AI khác. Chỉ lịch 15 phút được người dùng cho phép đã khôi phục sau resume.
 ## Việc người dùng làm
-Mang máy đi bình thường; khi sẵn sàng, yêu cầu tiếp tục. Không có model job hoặc lịch tự đánh thức đang hoạt động.
+Chưa cần thao tác. Phiên tiếp tục làm việc theo yêu cầu resume mới; tôn trọng mọi pause/stop tiếp theo.
