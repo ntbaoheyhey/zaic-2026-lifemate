@@ -1,4 +1,4 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:22 VN, commit nền ca99f5f
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:24 VN, commit nền aaa9fd2
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Tiếp tục CUDA theo v5.1; người dùng đã dừng trình duyệt và yêu cầu bỏ qua sharing.
 Acc1 đã gửi k1-e5-b1-smoke-v51-01 lúc 20:16:25, timeout 15 phút; kiểm từ 20:26:25.
@@ -25,6 +25,7 @@ K5 input eval chỉ ID/audio: 108 nguồn/350 audio heldout train, 152 nguồn/5
 Scorer ASR local kiểm cùng GPU/dtype/source; chưa chạy inference eval hoặc giữ adapter.
 Journal có 12 run; không ghi đè outcome hoặc chạy lại T009.
 383 unittest với LIFEMATE_DATA_ROOT và Ruff xanh; các kiểm CPU trước vẫn giữ.
+Checklist/triển khai đã sửa đúng E5, K1/K2/K7/K10; image v4 chưa tương đương CUDA 2.11.
 ## Task kế tiếp
 K1 B1 smoke qua mới gửi full20, rồi K2 đủ 152 audio trước gold.
 K3 smoke5 qua thì resume 50 update acc2; acc3 tiếp tục chờ mốc 50 update.
