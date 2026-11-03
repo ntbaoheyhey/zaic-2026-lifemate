@@ -15,7 +15,9 @@ Chưa build; chờ cấu hình qua cổng CUDA. Chỉ CPU smoke2 với nice 19 k
 Đã tạo đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ; id lifemate-v7-c-ti-p-t-c-m-i-gi, ACTIVE.
 State riêng outputs/deploy-state.json ghi atomic; không sửa state hoặc reservation A/B.
 Đã merge A tại 3cb6e9a; full unittest 457 PASS, Ruff lint/format 314 file PASS; EOS20 preflight4 PASS.
-Đã push EOS20 dùng nguyên snapshot EOS2, chỉ tăng số mẫu; đang làm cổng CUDA và rà soát submission.
+Đã push EOS20 dùng nguyên snapshot EOS2, chỉ tăng số mẫu; không sửa nguồn đang chạy.
+Bộ chấm local scripts/cuda_gate_report.py đã test: chặn lệch BEST/source/ID, kiểm tensor/watchdog và cổng 152.
+Full unittest 464 PASS, Ruff 316 file PASS; đang rà soát warmup, smoke5 và chia shard submission.
 PID 25559 là verify_transport.py từ 03/11 23:23:41; giữ nguyên. Không thấy model Mac tại lúc kiểm.
 Không chạy model Mac, không dùng acc2/acc4/acc5, không dùng dev-B/validation, không ghi BEST.
 ## Giờ GPU (acc1, acc3)
