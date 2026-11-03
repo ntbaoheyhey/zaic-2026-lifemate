@@ -1,7 +1,7 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T04:04:38.367974+07:00, commit nền 84dc8a7
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T04:06:04.246055+07:00, commit nền 4a53d19
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 acc1: v7-c-exactcache-a152-01 SUBMITTED lúc04:04:12; kiểm từ04:14:12 VN; đủ152 audio, budget3h; chưa suy kết quả.
-acc3: exact-cache smoke20 COMPLETE; đang upload dataset fixed-FP16 smoke2, chưa gửi GPU.
+acc3: v7-c-fixedfp16-s2-02 SUBMITTED lúc04:05:33; kiểm từ04:15:33 VN; smoke2 policy FP16, budget15 phút.
 Snapshot riêng từ EOS2/EOS20 chỉ đổi giữ đúng cuối prefix; chunk 512, model, prompt, few-shot và watchdog 30 giây giữ nguyên.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST C1+L3+E5+L5: audio Mac 14,818296; timeout 1/152; P95 28,0554 giây.
@@ -13,12 +13,12 @@ Chưa có cổng CUDA152 PASS; smoke20 không chứng minh điểm đủ152. cud
 Chưa chạy. BEST trùng pub-l5-01 của A (634 mẫu,5 timeout,149 không call); không tạo trùng, không đọc prediction public.
 Public runner giữ đúng dtype đã đo, frozen gate, shard 317, smoke5 và kiểm source/runtime; exact-cache chỉ sau cổng152 tương ứng.
 ## Docker
-Chưa build. Đã xác minh digest amd64 cho Python 3.13.16 và CUDA13.0.2/cuDNN Ubuntu24.04; image PyTorch cũ lệch Python3.12.
+Đang build runtime-only v7-c-runtime313-build-01 với nice19, chưa model, chưa quality claim. Python3.13.16/CUDA13.0.2 ghim digest.
 prepare_cuda_release khóa package/runtime, ghép đúng Python và constraints từ freeze đã đo; CPU structural-smoke2 không model/prediction.
 Bắt buộc cổng explicit FP16 trước A30 để tránh auto chuyển BF16; code có flag nhưng chưa đo CUDA flag mới.
 seal_cuda_package đã dựng đúng59 file từ checkpoint local và metadata smoke, hash khớp; không nạp model. Chưa là release qua gate.
 Cần cổng152 với release entrypoint và Docker CPU2 trước khuyến nghị; source/weight chỉ copy sau kiểm hash.
-Smoke2 fixed-FP16 v7-c-fixedfp16-s2-02 đã preflight4, chuyển sang acc3 sau khi C2 gửi trên acc1; giữ bản01 chưa chạy.
+Smoke2 fixed-FP16 v7-c-fixedfp16-s2-02 đã gửi acc3 sau C2; giữ bản01 chưa chạy. Docker cuối vẫn cần cổng explicitFP16 full152.
 ## Đã xong / Kế tiếp
 Đã merge A tại 35247e5 (chỉ HANDOFF); worktree codex/lifemate-deploy dùng symlink tương đối outputs/models/data-local.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
@@ -34,6 +34,8 @@ Quota sau exact-cache: acc1 còn24,04 giờ; acc3 còn27,66 giờ; kiểm trư�
 Acc1 newest run ERROR đã xác minh; ba lỗi404 là run tháng8–9 quá tuổi phiên12 giờ. Không có GPU job active trên acc1.
 Nếu cả hai hết giờ thì chờ reset 07/11 07:00 VN; không mượn acc2/acc4/acc5.
 ## Việc người dùng làm
+acc3, notebook-zaic26-v7-c-fixedfp16-s2-02 và dataset cùng job: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
+Link ở metadata local outputs/kaggle/v7-c-fixedfp16-s2-02/{kernel/kernel-metadata.json,dataset/dataset-metadata.json}; không commit danh tính.
 acc1, notebook-zaic26-v7-c-exactcache-a152-01 và dataset cùng job: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
 Định danh/link mở từ metadata local outputs/kaggle/v7-c-exactcache-a152-01/{kernel/kernel-metadata.json,dataset/dataset-metadata.json}; không commit danh tính.
 acc3, notebook-zaic26-v7-c-exactcache-s20-01 và dataset lifemate-v7-c-exactcache-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
