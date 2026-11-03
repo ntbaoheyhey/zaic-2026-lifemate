@@ -1,6 +1,6 @@
-# HANDOFF v7 Phiên A — 2026-11-04T04:04:16+07:00, commit nền 806fdc1
+# HANDOFF v7 Phiên A — 2026-11-04T04:35:12+07:00, commit nền 1761313
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-A4 audio152 đang chạy: supervisor84455/worker84456, bắt đầu 2026-11-04T04:04:16+07:00; PID/command/start thật đã kiểm. Log outputs/logs/v7-a4-current-read-audio-01.log. Dự kiến khoảng45 phút; chưa có metric audio.
+A4 audio152 đang chạy: supervisor84455/worker84456, bắt đầu 2026-11-04T04:04:16+07:00; PID/command/start thật đã kiểm. Đã ghi 105/152 mẫu lúc 2026-11-04T04:35:12+07:00; source hash không đổi. Log outputs/logs/v7-a4-current-read-audio-01.log. Chưa có metric audio.
 A4 yêu cầu gold rồi audio; điều kiện gold-pass riêng adapter A3. Đã sửa điều kiện hàng đợi trước khi tính metric gold (commit35247e5); gate audio2.1 không đổi.
 ## BEST
 C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
@@ -18,7 +18,7 @@ A4 audio152 trên BEST chỉ thêm current-read-prompt; chọn theo v7 audio2.1.
 E5a bank530 ví dụ train gốc và hash T009 đã kiểm. Chưa chạy model E5a/E13; nếu BEST đổi trước lượt chạy thì cập nhật cấu hình kế thừa.
 A2 chỉ khi BEST đổi, tối đa hai/ngày; kiểm cuda.json tránh trùng, đánh giá model B sẵn trước public. Dev-B khi audio hơn L5≥3; validation khi B xong và A3 đã đo hết.
 ## Model từ phiên B đã đo / đang chờ
-Chưa có outputs/handoff/models.json sau A4 gold. B sở hữu acc2/acc4/acc5; A không gọi/push Kaggle. Kiểm pin, full hash, tensor MLX4 và FP16 trước A3.
+Chưa có outputs/handoff/models.json. B đã xuất ASR vòng 2 và đang đo ASR trên CPU; hai LLM vẫn RUNNING theo train-state. A không gọi/push Kaggle; chờ handoff hoàn chỉnh, kiểm pin/hash/tensor trước A3.
 Chưa merge nhánh B/C vì BEST chưa đổi và chưa cuối ngày; không sửa handoff/state của B/C. Giữ worktree và lịch sử CUDA.
 ## Submission public (bản, cấu hình, timeout, 0 call, điểm nếu có)
 pub-l5-01: L5, PASS634;5 timeout,149 mẫu0call; điểm người dùng báo18,87000. Không đọc prediction public hoặc dùng điểm tuning; pub-baseline-01 abandoned-by-user.
