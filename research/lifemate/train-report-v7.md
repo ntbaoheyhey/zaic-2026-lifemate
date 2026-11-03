@@ -17,7 +17,7 @@ CPU152 cho CER 13,0063% và giữ 17/26 tên, so control 14,0752% và 15/26. A �
 
 Hai pipeline LLM dùng cùng nguồn train gốc và LR 1e-4, nhưng cap6144 giữ 1.044/48 ví dụ train/heldout, cap8072 giữ 2.450/91. Không so trực tiếp hai loss heldout này. Bộ chung `outputs/v7-b-llm-common-heldout-01` đã chuẩn bị đúng 48 ví dụ thuộc 16 nguồn train-heldout, gồm 4 ví dụ ASR; chưa chạy model để so hai adapter.
 
-Bản nhanh sẽ gộp CPU trước, chuyển MLX4 cùng lượng tử control rồi giao FP16/MLX4 với cặp ASR2 theo BEST hiện tại. Exporter kiểm checkpoint có loss heldout nhỏ nhất, đúng update/attempt, cùng hash và provenance. 486 unittest với DATA_ROOT cùng Ruff lint/format đã PASS; log `outputs/logs/v7-b-tests-15.log`.
+Bản nhanh sẽ gộp CPU trước, chuyển MLX4 cùng lượng tử control rồi giao FP16/MLX4 với cặp ASR2 theo BEST hiện tại. Exporter kiểm checkpoint có loss heldout nhỏ nhất, đúng update/attempt, cùng hash và provenance; CLI chuyển/đăng ký bắt buộc chỉ rõ ASR đi kèm. 486 unittest với DATA_ROOT cùng Ruff lint/format đã PASS; log `outputs/logs/v7-b-tests-16.log`.
 
 ASR-mix4 đã render và audit: cap8072 có 712/2.984 lượt ASR trong train, heldout giữ nguyên byte. Chưa chọn cấu hình B1 và chưa gửi job mix. Biến thể LR5e-5 chỉ được gửi nếu lịch sử heldout B1 cho thấy tăng sớm. `training_render_needed` hiện false; nếu A bật cờ thì render prompt mới được ưu tiên. Nhánh B có 0 model bị A loại liên tiếp.
 

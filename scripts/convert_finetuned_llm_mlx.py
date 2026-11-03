@@ -108,9 +108,7 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--control", type=Path, default=Path("models/qwen3.5-4b-4bit"))
-    parser.add_argument(
-        "--asr-control", type=Path, default=Path("models/qwen3-asr-0.6b-8bit")
-    )
+    parser.add_argument("--asr-control", type=Path, required=True)
     args = parser.parse_args()
     if any(p.is_absolute() for p in vars(args).values()):
         parser.error("Use repository-relative paths")

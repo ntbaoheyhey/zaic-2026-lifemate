@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T06:12:11+07:00, commit nền b4e661e
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T06:14:04+07:00, commit nền 53a1de2
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
 - acc2: v6-ft-fast-epoch-01, gửi 2026-11-04T00:32:48+07:00; RUNNING lúc 2026-11-04T06:11:07+07:00. Log 128/131 update lúc 2026-11-04T06:11:27+07:00; chưa có ETA mới đã xác minh.
 - acc4: v6-ft-main-epoch-01, gửi 2026-11-04T00:32:56+07:00; RUNNING lúc 2026-11-04T06:11:10+07:00. Log 108/307 update lúc 2026-11-04T06:11:27+07:00; chưa có ETA mới đã xác minh.
@@ -17,7 +17,7 @@
 - Base ASR models/hf-qwen3-asr-native-v4-02 khớp pin, converter và mọi file. Manifest local/Kaggle khác byte nhưng trùng đúng cặp đã dùng để gộp checkpoint 396; bằng chứng trong train-state.
 - Base LLM models/hf-qwen3.5-4b khớp pin và byte của cả hai smoke. Gộp bằng ../../.venv-torch-check/bin/python, chuyển MLX bằng ../../.venv-full/bin/python, nice 19 và kiểm RAM trước.
 - LLM chuẩn có 426 tensor ngôn ngữ; FP16 runtime 4.539.265.536 tham số, MLX text 4.205.751.296. Converter bỏ vision đúng thiết kế, kiểm toàn bộ inventory với control và cả hai giới hạn tensor.
-- 486 unittest PASS với DATA_ROOT/PYTHONPATH, Ruff lint/format 324 file PASS; log outputs/logs/v7-b-tests-15.log. Exporter nay đối chiếu checkpoint với minimum heldout sớm nhất và đúng update/attempt, có test; không đổi runtime train.
+- 486 unittest PASS với DATA_ROOT/PYTHONPATH, Ruff lint/format 324 file PASS; log outputs/logs/v7-b-tests-16.log. Exporter nay đối chiếu checkpoint với minimum heldout sớm nhất và đúng update/attempt, có test; không đổi runtime train. CLI chuyển/đăng ký LLM bắt buộc chỉ rõ ASR đi kèm.
 - Đã đọc kết quả A: ASR FT1 tăng audio 2,702780 điểm nhưng timeout 1→5 nên không giữ; không tính đó là model do B v7 giao.
 - Audit partition: 803 nguồn train và 34 nguồn heldout không giao nhau, đều thuộc 1.081 train gốc; fast giữ 386/16 nguồn, main 803/34. Heldout đều chỉ có 4 ví dụ ASR; không suy chất lượng audio từ loss.
 - Chuẩn bị outputs/v7-b-llm-common-heldout-01: đúng 48 ví dụ/16 nguồn train-heldout chung, cùng source/runtime bytes, không nạp model. scripts/prepare_llm_heldout_comparison.py có 5 test chống đổi target/runtime, overlap và sai hash.
