@@ -52,3 +52,12 @@
 - Đường dẫn trong code/docs/test phải tương đối; dữ liệu qua LIFEMATE_DATA_ROOT.
 - Lỗi lặp 3 lần: ghi blocker, chuyển task khác, quay lại đúng một lần.
 - Không có hạn ngày; tiếp tục khi còn giả thuyết có bằng chứng, dừng khi người dùng yêu cầu.
+
+## Phiên 1 (CUDA) — chỉ trên codex/lifemate-cuda
+
+- Nguồn chỉ thị hiện hành: `research/lifemate/codex-mega-prompt-v5-phien1.md`; mục này thay các luật sở hữu Phiên 2 ở trên khi có xung đột.
+- Làm một mình trong worktree CUDA, không chạy inference hoặc train trên Mac.
+- Chỉ đọc BEST, HANDOFF, experiments và state của Phiên 2. Ghi HANDOFF-cuda, experiments-cuda và cuda-state.
+- Chỉ dùng acc1–acc5, CLI trong venv Kaggle riêng; credential local ngoài git. Dataset, kernel và output private; tải checkpoint ghim từ HF trong notebook.
+- Không upload nhãn, final_state hoặc gold transcript dev/validation; phép đo gold bị chặn nếu cần upload chúng.
+- Sau mỗi task/job: atomic state, HANDOFF-cuda tối đa 60 dòng, test + Ruff trước commit code, commit và push nhánh CUDA; không merge main.
