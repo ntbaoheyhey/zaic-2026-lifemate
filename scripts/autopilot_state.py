@@ -26,6 +26,7 @@ V5_KEYS = {
     "last_update",
     "next_step",
 }
+V5_OPTIONAL_KEYS = {"reservations"}
 
 
 def session_state(state):
@@ -109,7 +110,10 @@ def update_state(path, transform):
     with locked(path):
         state = json.loads(path.read_text()) if path.exists() else {}
         updated = transform(copy.deepcopy(state))
-        if updated.get("rule_version") == "v5" and updated.keys() - V5_KEYS:
+        if (
+            updated.get("rule_version") == "v5"
+            and updated.keys() - V5_KEYS - V5_OPTIONAL_KEYS
+        ):
             raise ValueError("Put operational metadata in p2_v5, not at top level")
         for key, limit in (("dev_b_uses", 6), ("validation_uses", 2)):
             value = updated.get(key, 0)
@@ -154,6 +158,12 @@ def reserve_run(path, run_id, partition, purpose, fingerprint):
     """Charge held-out use before starting; resume reuses the same reservation."""
 
     def reserve(old):
+        for reservation in old.get("reservations", []):
+            if reservation.get("status") == "active" and run_id not in {
+                reservation["id"],
+                reservation["id"] + "-smoke",
+            }:
+                raise ValueError("A public submission owns the Mac model slot")
         if old.get("rule_version") == "v5" and partition == "validation":
             raise ValueError("Validation belongs to session 1; forbidden on Mac")
         metadata = session_state(old)

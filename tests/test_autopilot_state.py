@@ -88,6 +88,25 @@ class CheckpointTests(unittest.TestCase):
 
 
 class V5CheckpointTests(unittest.TestCase):
+    def test_submission_reservation_preserves_other_state_and_blocks_other_jobs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            original = {
+                "rule_version": "v5",
+                "p2_v5": {"user_paused": False, "other_session": {"unchanged": 1}},
+                "reservations": [{"id": "pub-synthetic-01", "status": "active"}],
+            }
+            state.update_state(path, lambda old: original)
+            with self.assertRaisesRegex(ValueError, "owns the Mac model slot"):
+                state.reserve_run(path, "other", "dev-A", "candidate", "source")
+            for run in ("pub-synthetic-01-smoke", "pub-synthetic-01"):
+                state.reserve_run(path, run, "public_test", "submission", "source")
+            current = json.loads(path.read_text())
+            self.assertEqual(current["p2_v5"]["other_session"], {"unchanged": 1})
+            current["reservations"][0]["status"] = "released"
+            state.update_state(path, lambda old: current)
+            state.reserve_run(path, "other", "dev-A", "candidate", "source")
+
     def test_migration_preserves_archive_budget_and_historical_provenance(self):
         with tempfile.TemporaryDirectory(dir=".") as folder:
             path, archive = Path(folder) / "state.json", Path(folder) / "archive.json"

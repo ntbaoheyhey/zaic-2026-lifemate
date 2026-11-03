@@ -37,3 +37,5 @@ pub-baseline-01 abandoned-by-user; không resume, merge, force-push, chi tiền,
 Không helper/subagent/AI khác; không tạo lịch hoặc heartbeat mới.
 ## Việc người dùng làm
 Phiên đã dừng. Nhắn tiếp tục khi muốn hoàn thiện và upload notebook Kaggle mới; chưa có submission mới để tải.
+## Reservation của phiên submission
+pub-l5-01 đang chuẩn bị theo yêu cầu mới; snapshot outputs/submissions/source-02, BEST C1+L3+E5+L5. Reservation waiting, chưa chạy model.
