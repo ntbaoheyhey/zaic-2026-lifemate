@@ -1,10 +1,11 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 19:31 VN, commit nền cf7af3e
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 19:40 VN, commit nền dacdee0
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Đã nhận v5.1; làm một mình trong worktree CUDA. Không điều khiển trình duyệt.
 Ba job bản 03 đều ERROR; đã journal, không gửi lại hoặc gửi trùng.
 K1 sửa lỗi Transformers 5.13 trả BatchEncoding: backend yêu cầu return_dict=False.
 K1 smoke acc1 notebook-zaic26-k1-e5-smoke-v51-01 gửi 19:33:46; kiểm từ 19:43:46 VN.
 Preflight bốn bố cục trên gói thật qua, 369 unittest/Ruff xanh; smoke mỗi backend 2 mẫu.
+K3 smoke acc2 notebook-zaic26-k3-e5-s5-v51-01; gửi 19:40:16, kiểm từ 19:50:16 VN.
 ## Best đang đóng gói (theo BEST.json, commit)
 C1+L3+E5, c90644b; remote BEST kiểm lại không đổi. Native, block-repeated-calls, bank E5/2048.
 Mac gold 31,811821; audio 14,442356; P95 30,0176 giây, timeout 8/152.
@@ -20,8 +21,8 @@ Kiểm manifest, hash, allowlist, cấu hình; từ chối thiếu/thừa file h
 Journal hiện có 8 run, mỗi run đúng một dòng; giữ nguyên lịch sử và output cũ.
 K5 LoRA có trainer native, mask transcript/EOS, resume và smoke5; dữ liệu 3166 train/350 heldout.
 K3 cap 6144 giữ 1044 train/48 heldout; bỏ 1347 gold+59 ASR train và 43 gold heldout.
-Hai notebook smoke K3/K5 qua preflight bốn bố cục; 372 unittest, Ruff và bốn kiểm mask/gradient CPU xanh.
-K2 có flag chọn đúng 152 ID/backend và test; chỉ dùng sau khi K1 có số đo.
+Hai notebook smoke K3/K5 qua preflight bốn bố cục; 376 unittest, Ruff và bốn kiểm mask/gradient CPU xanh.
+K2 có flag 152 ID/backend và test; K1 có tổng hợp parity/latency từ output, không chạy lại mẫu.
 ## Task kế tiếp
 K1 smoke mới ≤15 phút qua mới gửi full; sau đó K2 đủ 152 audio trước gold.
 K3 acc2 thử bậc 2: cap 6144, bỏ nguyên ví dụ dài và đếm theo nguồn gold/ASR.
@@ -43,3 +44,5 @@ Acc1: notebook-zaic26-k1-e5-smoke-v51-01; mở Share, thêm group Zalo AI Challe
 Link Share theo yêu cầu v5.1:
 Acc1 dataset: https://www.kaggle.com/datasets/nguynlthanhhuy/lifemate-k1-e5-audio-backends-v5-02
 Acc1 notebook: https://www.kaggle.com/code/nguynlthanhhuy/notebook-zaic26-k1-e5-smoke-v51-01
+acc2 dataset-version: https://www.kaggle.com/datasets/heyu96/lifemate-k3-e5-lr1e4-v5-01 — mở Share, thêm group quyền xem.
+acc2 notebook: https://www.kaggle.com/code/heyu96/notebook-zaic26-k3-e5-s5-v51-01 — mở Share, thêm group quyền xem.

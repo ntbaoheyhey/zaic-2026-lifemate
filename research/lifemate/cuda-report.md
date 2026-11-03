@@ -1,59 +1,49 @@
-# Báo cáo CUDA v5 — 03/11/2026
+# Báo cáo CUDA v5.1 — 03/11/2026
 
-Phiên 1 làm trong worktree riêng trên nhánh codex/lifemate-cuda, draft PR #8.
-Best nguồn là C1+L3+E5; chưa có best đã đo CUDA hoặc bundle cuối được khuyến nghị.
+Phiên 1 làm trên codex/lifemate-cuda, draft PR #8. Best nguồn vẫn C1+L3+E5.
+Chưa có phép đo chất lượng CUDA hoàn tất, adapter được chấp nhận hoặc bundle cuối.
 
-| Cấu hình | Mac MLX gold | Mac MLX audio | CUDA gold/audio | Latency CUDA |
+| Cấu hình | Mac gold | Mac audio | CUDA gold/audio | Latency CUDA |
 |---|---:|---:|---|---|
-| C1+L3+E5 | 31,811821 | 14,442356 | Chưa đo | Chưa đo |
+| C1+L3+E5 | 31,811821 | 14,442356 | Chưa có phép đo hoàn tất | Chưa chọn backend |
 
-| Job | Tài khoản | Trạng thái | Bằng chứng hiện có |
-|---|---|---|---|
-| k3-e5-lr1e4-v5-01 | acc2 | Lỗi trước model load | Dataset mount lồng nhau; results và journal đã giữ |
-| k3-e5-lr5e5-v5-01 | acc3 | Lỗi trước model load | Dataset mount lồng nhau; results và journal đã giữ |
-| k3-e5-lr1e4-v5-02 | acc2 | Lỗi OOM trên một T4 | Sửa tìm manifest dưới input root; dữ liệu nguyên trạng |
-| k3-e5-lr5e5-v5-02 | acc3 | ERROR; xem nguyên nhân dưới bảng | Sửa tìm manifest dưới input root; dữ liệu nguyên trạng |
-| k1-e5-audio-backends-v5-02 | acc1 | ERROR; xem nguyên nhân dưới bảng | Không weights; cùng 20 ID audio cho B0/B1 |
+| Run | Tài khoản | Kết quả |
+|---|---|---|
+| k3-e5-lr1e4-v5-01 | acc2 | Lỗi mount trước load model |
+| k3-e5-lr5e5-v5-01 | acc3 | Lỗi mount trước load model |
+| k3-e5-lr1e4-v5-02 | acc2 | OOM một T4, bf16 mô phỏng |
+| k3-e5-lr5e5-v5-02 | acc3 | OOM một T4, bf16 mô phỏng |
+| k1-e5-audio-backends-v5-02 | acc1 | Kaggle tự giải nén archive, lỗi discovery |
+| k3-e5-lr1e4-v5-03 | acc2 | FP16/hai T4 vẫn OOM SDPA GPU0 |
+| k3-e5-lr5e5-v5-03 | acc3 | FP16/hai T4 vẫn OOM SDPA GPU0 |
+| k1-e5-audio-backends-v5-03 | acc1 | ASR chạy, 5 backend AttributeError trước LLM generation |
+| k1-e5-smoke-v51-01 | acc1 | Đã gửi, chờ kiểm trạng thái từ 19:43:46 VN |
+| k3-e5-s5-v51-01 | acc2 | Cap 6144, smoke riêng 5 update; đang triển khai |
+| k5-asr-s5-v51-01 | acc5 | Smoke ASR LoRA 5 update; đang triển khai |
 
-Hai job K3 giữ cùng 2450 train và 91 loss-heldout của renderer E5 từ train gốc,
-chỉ khác LR. Yêu cầu T4x2; GPU, dtype, memory, loss và thời gian thật phải lấy từ
-log chạy. Chưa tuyên bố smoke50 hoặc một epoch thành công.
+K1 đã sửa việc Transformers 5.13 mặc định trả BatchEncoding: backend yêu cầu tensor
+rõ ràng. Regression CPU dùng tokenizer thật và model mock; không load model trên Mac.
+Notebook mới dùng cùng CPU setup trong preflight archive/giải nén với hai độ sâu.
+Kiểm manifest, hash, model pin và cấu hình trước tải trọng số. Cả ba gói thật đều qua.
+Smoke GPU tách riêng; full chỉ sau smoke qua. Chỉ K2 đủ 152 audio mới là quality gate.
+Bộ tổng hợp K1 từ chối smoke/incomplete/reordered hoặc khác GPU, dtype, nguồn/model.
 
-K1 dự kiến so Transformers/Torch với FLA 0.6.0 + causal-conv1d 1.7.0 trên cùng GPU
-trong một notebook, ghi prefill/decode qua trace, P50/P95 và timeout. Mọi bước
-giải mã LLM/ASR có numerical guard; lỗi trong năm mẫu đầu chặn phần còn lại.
-Subset 20 không phải quality gate đủ 152. B2 vLLM và B3 KV cache còn chưa đo.
+K3 bậc 2 giữ FP16, chia layer qua hai T4, checkpointing, LoRA FP32, GradScaler và LR 1e-4.
+Cap 6144 bỏ nguyên ví dụ: train giữ 1044, bỏ 1347 gold+59 ASR; heldout giữ 48, bỏ 43 gold.
+Không cắt target hoặc giảm số layer train. Acc3 chờ acc2 qua 50 update.
+Base thực của run K3 trước: 4.539.265.536; adapter 16.232.448 tham số, chưa được giữ.
 
-Đã đo CPU: 361 unittest với PYTHONPATH=src và LIFEMATE_DATA_ROOT với dữ liệu local, 2 kiểm tensor numerical, Ruff lint và
-format xanh. Đây chỉ là bằng chứng triển khai; không chứng minh chất lượng model.
-Hai lỗi push HTTP 409 ở acc2 do title kernel trùng dataset đã sửa bằng tên riêng,
-không tiêu GPU và không tạo model-run journal. Archive chuẩn bị K1 bản 01 được giữ.
+K5 dùng dữ liệu T009 đã chấp nhận, không chạy lại: 972 nguồn/3166 audio train,
+108 nguồn/350 audio heldout, không giao nguồn/hash. LoRA rank8 trên decoder,
+mask prompt/audio/padding và giữ transcript/EOS. Có kiểm loss hữu hạn, checkpoint/resume.
+Trainer tham chiếu Qwen3-ASR ghim 7c6daf77a2421100f5fb066495372c00129d39ff, Apache-2.0.
+Native Transformers 5.13.0 giữ mapping tensor ASR; chưa có kết quả fine-tune.
 
-Giờ GPU lúc thiết lập: acc1 đã dùng 2,46/30; acc2–acc5 đã dùng 0/30. Validation
-vẫn 0/2. Chưa tạo public submission mới, chưa upload Drive hoặc nộp portal.
-
-Mục 1.2 cấm upload gold transcript dev/validation nên phép đo CUDA gold chưa được
-thực hiện. Chỉ upload audio/input/environment dev-A đã lọc; nhãn ở local để chấm.
-Weights tải đúng revision trên Kaggle và kiểm hash Hub; không đưa weights Mac lên.
-
-Tên notebook/dataset mới theo [Notebook]ZAIC26_/[Dataset]ZAIC26_, dưới 50 ký tự.
-Nhóm Zalo AI Challenge 2026 private đã kiểm trên web; ba dataset K1/K3 đã chia sẻ.
-Việc người dùng: notebook còn chờ owner chia sẻ vào nhóm, CLI public không có trường sharing.
-Điều khiển Safari đã dừng theo yêu cầu; không bật lại. Chưa có CUDA truth để chọn
-adapter, validation hoặc Docker cuối. Không suy tốc độ A30 từ Mac.
-
-K5 có [trainer chính thức](https://github.com/QwenLM/Qwen3-ASR/blob/7c6daf77a2421100f5fb066495372c00129d39ff/finetuning/qwen3_asr_sft.py), nguồn ghim 7c6daf77a2421100f5fb066495372c00129d39ff, Apache-2.0.
-Package qwen-asr 0.0.6 ghim Transformers 4.57.6. Trainer full fine-tune có mask prefix và resume, chưa hỗ trợ LoRA.
-Cần tích hợp LoRA, kiểm mask/padding và provenance/resume cùng mapping adapter sang runtime Transformers 5.13.0 trước chạy.
-Audit CPU T009: phủ 1080/1081 nguồn train gốc, 3516 đường dẫn/hash audio riêng; không hash trùng hoặc gold xung đột.
-Heldout tách theo 1080 nguồn, không theo clip. Không chạy lại T009 hay model trên Mac.
-
-Bản 02: hai run K3 đã tải model nhưng OOM khi SDPA cần thêm 3,36 GiB. GPU thực Tesla T4;
-Torch chọn bfloat16 vì tính cả BF16 mô phỏng. Chưa có smoke50 hoặc quality hoàn tất.
-Base đếm thực 4.539.265.536 và adapter 16.232.448 tham số ở mỗi run K3; ASR chưa load trong run train.
-K1 bản 02 lỗi trước model load vì Kaggle tự giải nén archive; đã kiểm qua danh sách file dataset.
-Bản 03 chuẩn bị: K3 native FP16, decoder layer chia qua hai GPU; K1 nhận cả archive và payload.
-Ba notebook bản 03 đã gửi: acc2 lúc 19:04:03, acc3 lúc 19:07:22 và acc1 lúc 19:07:25 VN.
-Dataset được version trên bản private hiện có để giữ quyền nhóm; chưa có kết quả hoàn tất.
-K5 training-data đã tạo: 972 nguồn/3166 audio train, 108 nguồn/350 audio heldout; không hash audio giao nhau.
-361 unittest và ba kiểm loss/gradient trên tensor CPU xanh; chưa kiểm được multi-GPU bằng CPU.
+376 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
+Đây là bằng chứng triển khai, không chứng minh chất lượng hoặc tốc độ GPU.
+Quota mới nhất: acc1 4,20/30; acc2 0,15/30; acc3 0,16/30; acc5 0/30 giờ.
+Validation 0/2; không dùng dev-B, public prediction hay leaderboard để tuning.
+V5.1 cho phép gold dev-A private sau audio; nhãn/final_state/gold dev-B và validation vẫn cấm.
+Mọi dataset/notebook private. CLI 2.2.5 không có cờ group/share; link thao tác ở HANDOFF/chat.
+Không điều khiển trình duyệt, merge, chi tiền, upload Drive hoặc nộp portal.
+K10 chưa được kích hoạt: chỉ làm sau K7 và khi người dùng nhắn đúng train full.
