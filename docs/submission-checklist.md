@@ -1,8 +1,10 @@
 # LifeMate — checklist trước khi nộp
 
 Trạng thái 04/11/2026, v7 ba phiên A/B/C: chưa có bundle solution đã xác minh.
-Best nguồn là C1+L3+E5+L5, min-generation-seconds=3. Các smoke CUDA đã chạy nhưng chưa có phép đo chất lượng
-đầy đủ hoặc backend được chọn. Báo cáo hiện hành ở
+Best nguồn là C1+L3+E5+L5, min-generation-seconds=3. C2 exact-cache đã đo đủ
+152 dev-A audio trên T4/FP16: 12,7193 điểm so với Mac 14,8183, 12 timeout và
+0 lỗi thực thi; chưa qua cổng. Phép thử tiếp theo chỉ giảm few-shot 2048 xuống
+1024, giữ nguyên BEST và watchdog 30 giây. Báo cáo hiện hành ở
 [autopilot-report](../research/lifemate/autopilot-report.md). Deploy theo
 [prompt v7 C](../research/lifemate/codex-v7-C.md); A giữ Mac và BEST theo
 [prompt v7 A](../research/lifemate/codex-v7-A.md). C chưa khuyến nghị Docker nào.
@@ -12,7 +14,9 @@ Best nguồn là C1+L3+E5+L5, min-generation-seconds=3. Các smoke CUDA đã ch�
    giới hạn tài nguyên, cách tính 30 giây, định dạng prediction và scorer. Đã đọc tab Rule/Submission Guidance ngày 03/11: chấm trên một NVIDIA A30,
    Xeon Gold 6442Y 16 core, RAM 64 GB; output `result/submission.jsonl`. Đầu vào
    trỏ `LIFEMATE_DATA_ROOT` đúng mount BTC. JSONL có `id`, `tool_calls`, `state_hash`.
-   Docker/entrypoint vẫn chưa được chạy xác minh. Nếu tài liệu cần tài khoản, người dùng tải bản BTC để đối chiếu.
+   Image runtime linux/amd64 đã kiểm offline và CPU structural-smoke2 đã qua;
+   phép kiểm này không load model. Chưa có Docker solution qua đủ CUDA152 bằng
+   entrypoint cuối. Nếu tài liệu cần tài khoản, người dùng tải bản BTC để đối chiếu.
 2. **Chạy CUDA thật.** C dùng acc3 smoke20, rồi acc1 đủ 152 dev-A audio đúng BEST;
    B độc quyền acc2/acc4/acc5 cho training. C không mượn tài khoản của B.
    Mọi notebook qua CPU preflight bốn bố cục, rồi smoke GPU riêng tối đa 15 phút.

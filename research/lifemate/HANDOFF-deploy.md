@@ -22,7 +22,7 @@ Fixed-FP16 smoke2 PASS, full152 fixedfp16-a152-01 đã preflight nhưng BLOCKED 
 ## Đã xong / Kế tiếp
 Đã merge origin/codex/lifemate-autopilot tại 3a107c8; chỉ aggregate/HANDOFF, giữ nguyên frozen source các job đang chạy.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
-503 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format341 file PASS; preflight mới chặn title/slug lệch trước upload.
+503 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format343 file PASS; preflight mới chặn title/slug lệch trước upload.
 Exact-cache smoke20/full152 qua preflight4; explicit-FP16 smoke2 đã xong; không chạy model Mac.
 Soi5 mẫu đã xong: 3 khác ASR, 2 cùng ASR/context nhưng hành động khác; chưa chứng minh lỗi template/EOS.
 Đã push fs1024-s20-01: chỉ giảm few-shot2048→1024, frozen exact-cache; preflight4 PASS.
