@@ -288,6 +288,7 @@ class CudaSubmissionSample:
             settings["model"],
             context_limit=self.config["context_limit"],
             cuda_attention=settings.get("cuda_attention", "auto"),
+            precision=settings.get("cuda_dtype", "auto"),
         )
         if any(p.device.type != "cuda" for p in self.backend.model.parameters()):
             raise RuntimeError("CPU/disk offload invalidates CUDA measurement")

@@ -121,7 +121,11 @@ class CudaAudioSample(CudaSubmissionSample):
         super().__init__(settings)
         from lifemate.asr import TransformersASR
 
-        self.asr = TransformersASR(settings["asr_model"], language="Vietnamese")
+        self.asr = TransformersASR(
+            settings["asr_model"],
+            language="Vietnamese",
+            precision=settings.get("cuda_dtype", "auto"),
+        )
         if any(p.device.type != "cuda" for p in self.asr.model.parameters()):
             raise RuntimeError("ASR CPU/disk offload is not a CUDA measurement")
         self.asr_count = sum(p.numel() for p in self.asr.model.parameters())

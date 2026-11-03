@@ -9,8 +9,8 @@ Lỗi EOS/không call đã hết; timeout smoke chưa đạt. cuda.json giữ k�
 ## Submission public trên Kaggle
 Chưa chạy. pub-l5-01 của A: 634 mẫu, 5 timeout, 149 mẫu không call. Không đọc prediction public.
 ## Docker
-Chưa build; CLI Docker có sẵn nhưng daemon chưa chạy. Template cũ Torch2.6/cu124 khác EOS Torch2.11/cu130.
-Chờ cấu hình qua cổng CUDA, rồi khóa pip/base image; CPU smoke2 nice 19 không trùng public634 của A.
+Chưa build; daemon chưa chạy. Đã xác minh digest image pytorch2.11/cu130 linux/amd64 trong deploy-state.
+Đã thêm --cuda-dtype float16 cho LLM+ASR; 477 unittest/Ruff PASS, chưa đo CUDA flag mới. Không đổi snapshot chunk2048.
 ## Đã xong / Kế tiếp
 Đã tạo worktree codex/lifemate-deploy, symlink tương đối outputs/models/data-local và lưu prompt v7 C.
 Đã tạo đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ; id lifemate-v7-c-ti-p-t-c-m-i-gi, ACTIVE.

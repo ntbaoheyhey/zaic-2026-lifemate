@@ -22,6 +22,7 @@ from submission_runtime import HardWatchdog, run_guarded_samples
 
 from lifemate.asr import audio_path, audio_references
 from lifemate.data import read_jsonl
+from lifemate.numerics import cuda_dtype
 from lifemate.run_io import RunStore, timestamp
 
 SPLITS = ("public_test", "private_test", "train")
@@ -284,6 +285,9 @@ def main():
     p.add_argument(
         "--cuda-attention", choices=("auto", "memory-efficient"), default="auto"
     )
+    p.add_argument(
+        "--cuda-dtype", choices=("auto", "float16", "bfloat16"), default="auto"
+    )
     args = p.parse_args()
     if args.input is None:
         p.error("Set LIFEMATE_DATA_ROOT or --input")
@@ -359,9 +363,10 @@ def main():
         "gpu_name": torch.cuda.get_device_name(0),
         "torch_version": torch.__version__,
         "cuda_version": torch.version.cuda,
-        "dtype": "bfloat16"
-        if torch.cuda.get_device_capability(0)[0] >= 8
-        else "float16",
+        "dtype": str(cuda_dtype(torch, precision=args.cuda_dtype)).removeprefix(
+            "torch."
+        ),
+        "dtype_policy": args.cuda_dtype,
         "python_version": sys.version.split()[0],
         "packages": {
             name: importlib.metadata.version(name)
@@ -409,6 +414,7 @@ def main():
             "model": str(model_dir),
             "asr_model": str(asr_dir),
             "cuda_attention": args.cuda_attention,
+            "cuda_dtype": device["dtype"],
             "config": config,
             "fewshot": {
                 "directory": str(
