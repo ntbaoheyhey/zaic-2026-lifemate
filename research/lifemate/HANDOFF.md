@@ -1,6 +1,7 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:00:26+07:00, commit nền c8d861f
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:03:20+07:00, commit nền b248668
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-A2-short smoke 10 đã qua; chuẩn bị full 152 với ngân sách context 512 ký tự. Không còn job model đang chạy.
+A2-short full 152 đang chạy: supervisor PID 17871, worker PID 17876; bắt đầu 2026-11-03T16:01:44+07:00.
+Log outputs/logs/m2-a2-short-asr-v5-01-worker.log; output outputs/m2-a2-short-asr-v5-01; dự kiến vài phút.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md; user_paused=false. Không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST.json vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048.
@@ -19,7 +20,9 @@ M6 CPU: bank outputs/e5a-audio-fewshot-v5-01 có 530 train, T009 ASR, tối đa 
 M6 chỉ đổi speech, giữ context/call/result/ranking. Không chạy lại T009.
 M4 CPU: áp L5 patch đúng base hashes; min-generation-seconds=3 đã đăng ký, mặc định 0; chưa model run.
 M5 CPU: E13 asr-aware-prompt có code/test, mặc định tắt; chưa chạy model hoặc đổi BEST.
-Kiểm mới nhất: 344 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format xanh.
+E13 renderer đã có flag và test giữ nguyên target; chưa tạo training bundle cho ứng viên chưa giữ.
+Kiểm mới nhất: 345 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format xanh.
+Tensor ứng viên bf16: LLM 4.670.665.216 + ASR 782.426.112 = 5.453.091.328, dưới giới hạn.
 ## Task kế tiếp và hàng đợi
 A2-short: smoke 10 rồi full 152; lý do là A2 tăng recall nhưng vượt guard latency. Chỉ đổi độ dài context.
 Nếu short qua, kết hợp với bf16 và kiểm ASR một lần; sau đó M3 live agent audio cùng 152 ID, gate v5.
