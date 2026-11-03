@@ -1,6 +1,6 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:36:10+07:00, commit nền facc11e
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:45:18+07:00, commit nền ef6d716
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M2 runner đã có code/test; 334 unittest và Ruff xanh. Chuẩn bị smoke ASR-only, chưa có job model.
+M2 smoke ASR-only đã xong, exit 0; 10 mẫu/33 audio, không thiếu transcript. Chuẩn bị full control.
 Đã kiểm PID, command và start time bằng job_status và ps; remote khớp nhánh Mac.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md. user_paused=false trong p2_v5; không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
@@ -16,6 +16,7 @@ M0: BEST.json khớp hai run E5 đã đo; pub-baseline-01 được đánh dấu 
 M1: đủ 152 ID, 40 mẫu giảm; nhóm khác 24, không call 8, mất thực thể hiện tại 6, chỉ timeout audio 2.
 M1: CER 20,6708%, WER 36,5317%; current CER 19,7770%, history 21,4529%.
 M1: mất 15/26 slot tên/chuỗi, 4/17 slot số; ASR P95 mỗi mẫu 1,8631 giây.
+M2 smoke: outputs/m2-control-asr-smoke-v5-01/summary.json; một journal row, không phải bằng chứng quality.
 ## Task kế tiếp và hàng đợi
 M2 ưu tiên ASR vì recall tên/chuỗi chỉ 11/26; chưa quy kết 24 mẫu nhóm khác là lỗi ASR.
 M2: asr_eval.py có resume theo hash source/model/audio, CER/WER current/history, slot và timing.
