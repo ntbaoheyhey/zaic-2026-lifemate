@@ -11,6 +11,7 @@ A4 CPU: gold80/143 read chưa khớp (35 thiếu call,45 sai argument),70 trư�
 A4 --current-read-prompt mặc định tắt, không ép call/retry; smoke2 qua,0 timeout. Một launch --limit bị CLI chặn trước nạp model đã journal riêng, run mới dùng subset manifest.
 A4 gold152:31,644215, delta−0,781642, CI95[−4,057018;2,473058]; timeout2 so1, P95 27,8959. Gold không tăng điểm; chưa kết luận audio, chưa promote.
 464 unittest với DATA_ROOT và Ruff PASS. Mỗi run đúng một journal row và tối đa một summary; source không đổi trong gold.
+A4 CPU bổ sung trên gold control:38 cặp read lệch argument có cùng tên duy nhất;23 cặp thêm optional,12 lệch chuỗi strict,4 fuzzy,1 thiếu optional (nhóm chồng lấp).25 trường thừa đều không rỗng, không khớp default khai báo; chưa chứng minh nguyên nhân ngữ nghĩa.
 ## Hàng đợi Mac
 A3 ưu tiên nếu B giao LLM đã kiểm hash/tensor: gold152 theo v4 và guard ask_plus_action/rare rồi audio152. Hiện chưa có handoff model.
 A4 audio152 trên BEST chỉ thêm current-read-prompt; chọn theo v7 audio2.1. E5a rồi E13 trên BEST sau A4/A3, queue mới không dùng resume cũ.
