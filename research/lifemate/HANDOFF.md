@@ -9,6 +9,7 @@ ASR fine-tune models/v6-asr-ft-8bit-01 đã qua bộ lọc CER 14,0752% so 20,67
 A0: 457 unittest với DATA_ROOT, Ruff lint/format 311 file PASS; sáu file code/notebook cũ đã commit 0afc5fc để C tiếp quản, chưa push notebook Kaggle.
 CLI chỉ chuẩn hoá đường dẫn provenance thành tương đối; không đổi cấu hình hay xử lý model. Full unittest và Ruff PASS trước commit.
 Đã lưu codex-v7-A.md, viết AGENTS v7, sao chép outputs/BEST.json, tạo outputs/handoff; giữ nguyên metadata/reservation lịch sử và ngân sách.
+A4 CPU: gold thiếu/không khớp 80/143 read (35 thiếu tên/số call, 45 sai argument); 70 trước write. Train có 905/1123 read trước write. Báo cáo read-call-gap-v7.json, 460 tests và Ruff PASS. Chưa sửa source đang chạy.
 ## Hàng đợi Mac
 Log outputs/logs/v7-a1-asr-ft-audio-01.log; dự kiến khoảng 43 phút theo control, không phải cam kết. Không sửa source đang chạy.
 A1 v7-a1-asr-ft-audio-01: BEST chỉ đổi ASR, 152 dev-A audio cùng control m4-l5-audio-v5-01; output mới, không lặp smoke đã qua.
