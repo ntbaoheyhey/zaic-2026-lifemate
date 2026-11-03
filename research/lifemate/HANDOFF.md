@@ -1,8 +1,8 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T19:05:22+07:00, commit nền a30ddf9
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T19:13:06+07:00, commit nền 9d3c1e2
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 Người dùng đã yêu cầu resume. user_paused=false; tiếp tục M4 với đúng provenance đã lưu.
 M4 gold đang chạy: supervisor PID 44964, worker PID 44965; bắt đầu 2026-11-03T19:04:14+07:00.
-Log outputs/logs/m4-l5-gold-v5-01-worker.log; output outputs/m4-l5-gold-v5-01.jsonl; dự kiến còn khoảng 40 phút.
+Log outputs/logs/m4-l5-gold-v5-01-worker.log; output outputs/m4-l5-gold-v5-01.jsonl; đã xong 45/152, còn khoảng 31 phút.
 Đã xác minh source/command/data/IDs/model/few-shot khớp; 14 cặp hoàn tất được giữ nguyên, repairs=0.
 Lịch 15 phút đã ACTIVE với nội dung hiện lưu; lịch cũ 30 phút và một giờ vẫn PAUSED.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
@@ -30,11 +30,11 @@ Run này ĐÃ CÓ một journal row pending-completion; không thêm dòng thứ
 Khi đủ 152, tạo một summary: research/lifemate/m4-l5-gold-v5-summary.json với --input-mode gold --gate latency.
 Sau gold, chạy queue M4-L5-audio-v5-01 với ASR 8-bit; quyết định bằng v5 latency trên audio.
 Sau M4: M5 E13 audio, M6 E5a audio, M7 controller và M8 nếu đủ điều kiện.
-A3/A4/A5 chưa có việc hợp lệ mới; E14/E15 chưa đủ bằng chứng trigger hoặc lỗi parser.
+E5 audio không cắt token 0/441; nhóm mất điểm khác chỉ một mẫu optional thừa. Chọn M7 sau E13/E5a; E14/E15 còn thiếu bằng chứng.
 ## Ngân sách (dev-B x/6)
 Dev-B 2/6; validation 0/2 thuộc Phiên 1. Không thêm held-out ở phiên này.
 ## Kết quả từ Phiên 1 đã đọc
-origin/codex/lifemate-cuda có hai run K3 failed-before-model-load; chưa có phép đo GPU.
+CUDA có năm run: hai K3 lỗi trước load, hai K3 smoke OOM, một K1 audio lỗi trước load; chưa có số chất lượng/latency.
 Chưa có outputs/kaggle/k5-*/results/. Không sửa nhánh, file hoặc .worktrees/ của Phiên 1.
 ## Đã bỏ qua vì bị cấm
 pub-baseline-01 abandoned-by-user, không resume. Không merge/force-push, chi tiền, thêm model/data hoặc nộp portal.
