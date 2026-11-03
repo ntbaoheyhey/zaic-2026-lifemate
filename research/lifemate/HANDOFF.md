@@ -1,6 +1,6 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:47:57+07:00, commit nền 746d4b0
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:53:05+07:00, commit nền ae7dd78
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-A1 bf16 smoke đã qua 10 mẫu/33 audio; chuẩn bị full152. Không có job model còn chạy.
+A1 full152 xong, exit 0, qua ASR filter; chuẩn bị A2 context smoke/full. Hiện slot model rảnh.
 Đã kiểm PID, command và start time bằng job_status và ps; remote khớp nhánh Mac.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md. user_paused=false trong p2_v5; không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
@@ -20,11 +20,14 @@ M2 smoke: outputs/m2-control-asr-smoke-v5-01/summary.json; một journal row, kh
 M2 control: CER 20,6708%, WER 36,5317%, recall tên/chuỗi 11/26, P95 ASR 1,7761 giây.
 Control khớp nguyên văn 534/534 transcript E5; summary outputs/m2-control-asr-v5-01/summary.json.
 A1 conversion: models/qwen3-asr-0.6b-bf16-v5-01 từ base pin allowlist; hashes trong run.json và manifest.
+A1 full: CER 20,6176%, WER 36,2171%, recall tên/chuỗi 11/26, P95 2,8282 giây; chưa promote agent.
+M6 CPU bank E5a xong: 530 train, chỉ đổi user speech thành T009 ASR, max 892 token; chưa evaluation.
+M6 giữ context/call/result/ranking; 337 unittest và Ruff xanh.
 ## Task kế tiếp và hàng đợi
 M2 ưu tiên ASR vì recall tên/chuỗi chỉ 11/26; chưa quy kết 24 mẫu nhóm khác là lỗi ASR.
 M2: asr_eval.py có resume theo hash source/model/audio, CER/WER current/history, slot và timing.
 M2: context chỉ từ metadata tool đang cài và ASR lượt trước; không lấy gold/label/environment.
-API MLX hỗ trợ system_prompt/hotwords; hiện control đã greedy và cố định Vietnamese.
+A3: control đã Vietnamese+greedy, API không beam; 534 transcript tối đa60 token so cap256, không có lý do đổi cap.
 A5 đã có: 534/534 lượt không trùng trong mẫu. Bỏ A4 vì lỗi tên lớn hơn số/tiền/ngày.
 E15 chưa sửa parser: 22 trường hợp gold có call/audio không có đều có final text, không validation error.
 Sau M2: M3 agent audio với ASR thắng; M4 L5 đã đăng ký 3 giây; M5, M6, M7 và M8 theo v5.

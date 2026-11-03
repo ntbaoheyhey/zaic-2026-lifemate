@@ -11,6 +11,8 @@ Audio là thước đo chính, đối chứng là best hiện tại trên cùng 
 | M0 | 325 unittest và Ruff xanh; state còn 11 khóa, lịch sử v4 lưu nguyên vẹn | Hoàn tất |
 | M1 | CER 20,6708%; WER 36,5317%; mất 15/26 slot tên/chuỗi, ASR P95 1,8631 giây | Giữ ưu tiên M2; A5 đã có, A4 chưa đủ bằng chứng |
 | M2 control 8-bit | 152 mẫu/534 audio; CER 20,6708%, recall tên/chuỗi 11/26, P95 1,7761 giây | Khớp transcript E5 534/534; control cho A1–A3 |
+| A1 bf16 | CER 20,6176%, WER 36,2171%, recall tên/chuỗi 11/26, P95 2,8282 giây | Qua ASR filter; cần M3 agent audio |
+| M6 chuẩn bị E5a | 530 ví dụ train với T009 ASR; max 892 token, giữ call/result/ranking | Chưa chạy agent |
 
 [BEST.json](BEST.json) là cấu hình chuẩn để Phiên 1 đóng gói. Best đầu phiên vẫn là C1+L3+E5: gold 31,811821; audio 14,442356; 8 timeout audio. Training bundle hiện tại khớp cấu hình, không cần render lại ở M0. Dev-B 2/6; validation 0/2 thuộc Phiên 1.
 
