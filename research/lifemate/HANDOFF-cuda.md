@@ -1,9 +1,10 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:49 VN, commit nền 7fda669
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:52 VN, commit nền 2d3b1bd
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Tiếp tục CUDA theo v5.1; người dùng đã dừng trình duyệt và yêu cầu bỏ qua sharing.
 Acc1 đã gửi K1 L5/FLA-only lúc 20:44:30; kiểm từ 20:54:30, timeout 15 phút.
 Acc2 K3 NF4 RUNNING lúc 20:44:46; kiểm từ 20:54:46, timeout job 15 phút.
 Acc5 K5 resume RUNNING lúc 20:42:59; kiểm tiếp từ 20:52:59, timeout job 3 giờ.
+Acc3 đã gửi k5-asr-heldout-b0-v51-01 lúc 20:50:18; kiểm từ 21:00:18, timeout 1 giờ.
 Đây là thời điểm gửi, chưa xác nhận thời điểm bắt đầu GPU; không push trùng.
 ## Best đang đóng gói (theo BEST.json, commit)
 BEST mới C1+L3+E5+L5, 9bd7c5f; min-generation-seconds=3, các cờ/bank E5 giữ nguyên.
@@ -40,7 +41,7 @@ Một job GPU/tài khoản; không gửi train dài khi quota còn dưới 3 gi�
 0/2, chưa mở; không dùng dev-B của Phiên 2.
 ## Đã bỏ qua vì bị cấm
 Không model Mac, helper, merge main, force-push, trả phí, public, portal hoặc Drive.
-Không điều khiển trình duyệt; bỏ qua sharing theo người dùng. Giữ mọi resource private.
+Không mở tab ngoài hoặc điều khiển trình duyệt; dùng CLI/API. Sharing deferred, giữ private.
 Người dùng đã xoá lịch 15 phút lúc 20:32 VN; tool xác nhận deleted, không tạo lại.
 ## Việc người dùng làm
 Sharing deferred trong cuda-state/group_sharing; không cần thao tác để job private tiếp tục.

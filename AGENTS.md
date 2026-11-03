@@ -68,4 +68,4 @@
 - Người dùng đã xác nhận lại chat này là Phiên 1 ngày 03/11; chỉ thị Phiên 2 tự đính kèm không chuyển vai trò của chat này.
 - Người dùng đã xoá lịch 15 phút ngày 03/11 lúc 20:32 VN. Không tạo lại lịch hoặc tự gửi nhắc định kỳ; tiếp tục công việc đang được cho phép.
 
-- Yêu cầu mới nhất ngày 03/11: dừng mọi điều khiển trình duyệt; chia sẻ notebook chỉ tiếp tục qua CLI/API nếu được hỗ trợ.
+- Yêu cầu mới nhất ngày 03/11: không mở tab ngoài hoặc điều khiển trình duyệt. Tiếp tục bằng CLI/API; sharing vẫn bỏ qua theo người dùng.
