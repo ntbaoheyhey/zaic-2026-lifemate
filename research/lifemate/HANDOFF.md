@@ -1,12 +1,12 @@
-# HANDOFF — 2026-11-03T13:11:23+07:00, commit b7258ba
+# HANDOFF — 2026-11-03T13:13:35+07:00, commit 86dc346
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 Public pub-c1-01 đã PASS 634/634; 37 timeout, 149 mẫu 0 call, 0 điền bổ sung; summary ở outputs/submissions/pub-c1-01/summary.json.
-File nộp và mô tả bản chính đã giao người dùng; người dùng tự upload, Codex không nộp portal.
+Người dùng đã nộp bản chính; ảnh leaderboard báo 18,86000 lúc 13:11:11 VN. Đã ghi bảng và journal public-leaderboard.
 Baseline đang chạy: PID 96145/96146, bắt đầu 2026-11-03T13:10:23+07:00; chưa đủ mẫu để ước lượng ổn định.
 Log outputs/logs/pub-baseline-01-worker.log; output outputs/submissions/pub-baseline-01/predictions.jsonl.
 Giữ slot Mac cho public đến khi baseline xong; snapshot outputs/submissions/source-01 và model phải bất biến.
 Đóng gói bằng .venv-full/bin/python outputs/submissions/finalize.py pub-baseline-01 với LIFEMATE_DATA_ROOT.
-Ảnh portal mới ghi Based on small models (<=15B); pipeline vẫn <6B. Không tự resume hoặc chạy lại public.
+Người dùng xác nhận SLM tổng <6B; pipeline 5.597.873.664 tham số. Không sửa hoặc chạy lại public theo điểm.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Tiếp tục việc CPU của v4, không chen job model.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
 Best C1+L3+E5: native, --block-repeated-calls, --fewshot-bank outputs/e5-fewshot-bank-v4-02, budget thêm 2048 token.
