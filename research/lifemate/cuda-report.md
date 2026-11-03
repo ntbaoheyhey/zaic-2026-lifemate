@@ -9,9 +9,11 @@ Best nguồn là C1+L3+E5; chưa có best đã đo CUDA hoặc bundle cuối đ�
 
 | Job | Tài khoản | Trạng thái | Bằng chứng hiện có |
 |---|---|---|---|
-| k3-e5-lr1e4-v5-01 | acc2 | Đã push private version 1 | Dataset ready; kernel gửi lúc 16:32:48 VN |
-| k3-e5-lr5e5-v5-01 | acc3 | Đã push private version 1 | Dataset ready; kernel gửi lúc 16:32:54 VN |
-| k1-e5-audio-backends-v5-02 | acc1 | Đang upload dataset | Không weights; cùng 20 ID audio cho B0/B1 |
+| k3-e5-lr1e4-v5-01 | acc2 | Lỗi trước model load | Dataset mount lồng nhau; results và journal đã giữ |
+| k3-e5-lr5e5-v5-01 | acc3 | Lỗi trước model load | Dataset mount lồng nhau; results và journal đã giữ |
+| k3-e5-lr1e4-v5-02 | acc2 | Đã push private v1 lúc 16:51 VN | Sửa tìm manifest dưới input root; dữ liệu nguyên trạng |
+| k3-e5-lr5e5-v5-02 | acc3 | Đã push private v1 lúc 16:52 VN | Sửa tìm manifest dưới input root; dữ liệu nguyên trạng |
+| k1-e5-audio-backends-v5-02 | acc1 | Đã push private v1 lúc 16:52 VN | Không weights; cùng 20 ID audio cho B0/B1 |
 
 Hai job K3 giữ cùng 2450 train và 91 loss-heldout của renderer E5 từ train gốc,
 chỉ khác LR. Yêu cầu T4x2; GPU, dtype, memory, loss và thời gian thật phải lấy từ
@@ -22,7 +24,7 @@ trong một notebook, ghi prefill/decode qua trace, P50/P95 và timeout. Mọi b
 giải mã LLM/ASR có numerical guard; lỗi trong năm mẫu đầu chặn phần còn lại.
 Subset 20 không phải quality gate đủ 152. B2 vLLM và B3 KV cache còn chưa đo.
 
-Đã đo CPU: 351 unittest với dữ liệu local, 2 kiểm tensor numerical, Ruff lint và
+Đã đo CPU: 354 unittest với dữ liệu local, 2 kiểm tensor numerical, Ruff lint và
 format xanh. Đây chỉ là bằng chứng triển khai; không chứng minh chất lượng model.
 Hai lỗi push HTTP 409 ở acc2 do title kernel trùng dataset đã sửa bằng tên riêng,
 không tiêu GPU và không tạo model-run journal. Archive chuẩn bị K1 bản 01 được giữ.
@@ -34,6 +36,14 @@ Mục 1.2 cấm upload gold transcript dev/validation nên phép đo CUDA gold c
 thực hiện. Chỉ upload audio/input/environment dev-A đã lọc; nhãn ở local để chấm.
 Weights tải đúng revision trên Kaggle và kiểm hash Hub; không đưa weights Mac lên.
 
-Việc người dùng: hiện chưa cần thao tác. Nếu cần chia sẻ private dataset giữa tài
-khoản, sẽ ghi rõ quyền xem cần thêm; không chuyển public. Chưa có CUDA truth nên
-chưa thể chọn adapter, validation hoặc gói Docker cuối. Không suy tốc độ A30 từ Mac.
+Tên notebook/dataset mới theo [Notebook]ZAIC26_/[Dataset]ZAIC26_, dưới 50 ký tự.
+Nhóm Zalo AI Challenge 2026 private đã kiểm trên web; ba dataset K1/K3 đã chia sẻ.
+Việc người dùng: notebook còn chờ owner chia sẻ vào nhóm, CLI public không có trường sharing.
+Điều khiển Safari đã dừng theo yêu cầu; không bật lại. Chưa có CUDA truth để chọn
+adapter, validation hoặc Docker cuối. Không suy tốc độ A30 từ Mac.
+
+K5 có [trainer chính thức](https://github.com/QwenLM/Qwen3-ASR/blob/7c6daf77a2421100f5fb066495372c00129d39ff/finetuning/qwen3_asr_sft.py), nguồn ghim 7c6daf77a2421100f5fb066495372c00129d39ff, Apache-2.0.
+Package qwen-asr 0.0.6 ghim Transformers 4.57.6. Trainer full fine-tune có mask prefix và resume, chưa hỗ trợ LoRA.
+Cần tích hợp LoRA, kiểm mask/padding và provenance/resume cùng mapping adapter sang runtime Transformers 5.13.0 trước chạy.
+Audit CPU T009: phủ 1080/1081 nguồn train gốc, 3516 đường dẫn/hash audio riêng; không hash trùng hoặc gold xung đột.
+Heldout phải tách theo 1080 nguồn, không theo clip. Chưa tạo bundle K5, không chạy lại T009 hay model trên Mac.

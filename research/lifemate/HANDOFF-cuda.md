@@ -1,4 +1,4 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026, commit nền f28b7ae
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026, commit nền 35525c1
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 K3 bản 01 acc2/acc3 lỗi trước model load vì dataset mount lồng nhau; results và journal đã giữ.
 K3 bản 02 acc2/acc3 đã push private v1 lúc 16:51/16:52 VN; cùng dữ liệu và LR, GPU yêu cầu T4x2.
@@ -16,9 +16,11 @@ K1 CPU: NaN/overflow guard LLM/ASR, dừng sau prefix5 lỗi; 2 kiểm tensor CP
 K3 mount: test thực thi setup cell với mount lồng nhau và từ chối input mơ hồ; 354 unittest xanh.
 Tên mới theo [Notebook]ZAIC26_ và [Dataset]ZAIC26_, đều dưới 50 ký tự.
 Nhóm Zalo AI Challenge 2026 private đã kiểm trên web; ba dataset K1/K3 đã chia sẻ.
+K5 CPU: trainer Qwen chính thức đã ghim; cần LoRA và mapping runtime. T009 phủ 1080 nguồn, 3516 audio riêng.
 ## Task kế tiếp
 Ba kernel đã gửi bằng CLI; đọc trạng thái sau 17:02 VN, không suy GPU/dtype từ yêu cầu.
-Theo dõi mỗi job cách ít nhất 10 phút; trong lúc chờ chuẩn bị K5 train-only.
+Theo dõi mỗi job cách ít nhất 10 phút; trong lúc chờ tích hợp trainer K5, tách heldout theo nguồn.
+Nguồn K5 và giới hạn phiên bản trong cuda-report.md; PR #8 đã cập nhật mô tả.
 K2 audio đủ 152 ID sau khi chọn backend; gold giữ local theo mục 1.2.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)
 Quota thiết lập: acc1 2,46/30 giờ; acc2–acc5 0/30 giờ. Chưa cập nhật quota sau các run lỗi.
