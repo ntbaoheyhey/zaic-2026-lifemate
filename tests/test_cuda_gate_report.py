@@ -114,8 +114,10 @@ class CudaGateReportTests(unittest.TestCase):
         self.assertFalse(decide_gate(measured, 14, 15)["passed"])
         measured["timeouts"] = 0
         self.assertFalse(decide_gate(measured, 13.999, 15)["passed"])
-        smoke = verify_evidence(*self.fixture(20))
-        self.assertFalse(decide_gate(smoke, 100, 0)["passed"])
+        for count in (2, 20):
+            with self.subTest(smoke=count):
+                smoke = verify_evidence(*self.fixture(count))
+                self.assertFalse(decide_gate(smoke, 100, 0)["passed"])
 
     def test_partial_reordered_or_mismatched_sources_fail(self):
         for kind in ("partial", "reordered", "source", "config", "selection", "gold"):

@@ -23,8 +23,8 @@ from lifemate.fewshot import FewShotBank
 
 def verify_evidence(predictions, traces, summary, run, package, best, ids, bank_pin):
     """Require recorded CUDA evidence and exact paired IDs, including every timeout."""
-    if len(ids) not in {20, 152} or len(set(ids)) != len(ids):
-        raise ValueError("Only smoke20 or complete152 dev-A can be reported")
+    if len(ids) not in {2, 20, 152} or len(set(ids)) != len(ids):
+        raise ValueError("Only smoke2, smoke20 or complete152 dev-A can be reported")
     validation = validate_predictions(predictions, traces, ids)
     expected = apply_best_snapshot(package, best, bank_pin)
     if any(package.get(k) != expected[k] for k in ("best_id", "best_commit", "config")):
@@ -220,10 +220,10 @@ def report(results, arm, root, manifest, deployment_run):
             for p, m in zip(predictions, mac_predictions, strict=True)
         ),
         "gate": gate,
-        "operational_smoke_passed": len(ids) == 20
-        and measured["timeouts"] <= 1
+        "operational_smoke_passed": len(ids) in {2, 20}
+        and measured["timeouts"] <= (1 if len(ids) == 20 else 0)
         and measured["execution_errors"] == 0
-        and measured["zero_call_samples"] < 20
+        and measured["zero_call_samples"] < len(ids)
         and not measured["uncertain_tool_calls"]
         and not measured["validation"]["unknown_state_hashes"],
         "provenance_verified": True,
