@@ -1,9 +1,9 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T02:54:20+07:00, commit nền d40c49b
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T02:57:37+07:00, commit nền 784d74c
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
-- acc2: v6-ft-fast-epoch-01, gửi 04/11 00:32:48 VN; RUNNING xác minh lần cuối 02:25:54; lượt 02:41:53 lỗi đọc enum, tạm UNKNOWN. Chưa có update trực tiếp; mốc đã kiểm là 5/131. Ước tính cũ 5,435 giờ train, chưa tính setup/eval/I/O.
-- acc4: v6-ft-main-epoch-01, gửi 04/11 00:32:56 VN; RUNNING xác minh lần cuối 02:25:54; lượt 02:41:53 lỗi đọc enum, tạm UNKNOWN. Mốc đã kiểm 5/307. Ước tính cũ 15,238 giờ train; cần resume sau phiên 11 giờ.
-- Kiểm tiếp không trước 02:56:53 VN; không push lại hai job. Giữ nguyên checkpoint, dữ liệu và source đã gửi.
-- acc5: smoke v7-b-asr2-s5-01 COMPLETE lúc kiểm 02:51 VN; đã tải và kiểm checkpoint-5/792, T4 FP16. Continuation v7-b-asr2-epoch-01 đã qua preflight 4/4, chưa push.
+- acc2: v6-ft-fast-epoch-01, gửi 00:32:48 VN; RUNNING xác minh 2026-11-04T02:57:01+07:00. Mốc trước 5/131; ước tính cũ 5,435 giờ chưa tính setup/eval/I/O.
+- acc4: v6-ft-main-epoch-01, gửi 00:32:56 VN; RUNNING xác minh 2026-11-04T02:57:03+07:00. Mốc trước 5/307; ước tính cũ 15,238 giờ, cần resume sau phiên 11 giờ.
+- Kiểm LLM tiếp không trước 2026-11-04T03:12:01+07:00; không push lại. Giữ nguyên checkpoint, dữ liệu và source đã gửi.
+- acc5: v7-b-asr2-epoch-01 đã gửi private 2026-11-04T02:57:04+07:00, tiếp tục checkpoint-5/792 từ smoke đã qua; kiểm tiếp không trước 2026-11-04T03:12:04+07:00.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
 - Chưa có adapter LLM mới được heldout chọn. ASR v6 hiện có ở models/v6-asr-ft-8bit-01 và models/p2-asr-ft-396-fp16-v5-02; không nhận là model do phiên B v7 giao.
 ## Đã xong
@@ -31,3 +31,4 @@
 ## Việc người dùng làm (chia sẻ notebook vào group)
 - Hai notebook đã gửi từ v6: acc2 v6-ft-fast-epoch-01 và acc4 v6-ft-main-epoch-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link đầy đủ ở outputs/kaggle/<job>/kernel/kernel-metadata.json ngoài Git.
 - acc5, notebook và dataset v7-b-asr2-s5-01 đã push private; mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link private ở outputs/train-state.json mục share_actions; không ghi danh tính vào Git.
+- acc5, notebook và dataset v7-b-asr2-epoch-01 đã push private; mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link trong outputs/train-state.json mục share_actions, không ghi danh tính vào Git.
