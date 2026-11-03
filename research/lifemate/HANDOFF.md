@@ -1,7 +1,6 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:03:20+07:00, commit nền b248668
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:05:10+07:00, commit nền e12ecfe
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-A2-short full 152 đang chạy: supervisor PID 17871, worker PID 17876; bắt đầu 2026-11-03T16:01:44+07:00.
-Log outputs/logs/m2-a2-short-asr-v5-01-worker.log; output outputs/m2-a2-short-asr-v5-01; dự kiến vài phút.
+M2 đã hoàn tất; chỉ A1 bf16 qua bộ lọc. Chuẩn bị M3 agent audio smoke 10 rồi full 152; slot model rảnh.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md; user_paused=false. Không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST.json vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048.
@@ -23,9 +22,10 @@ M5 CPU: E13 asr-aware-prompt có code/test, mặc định tắt; chưa chạy mo
 E13 renderer đã có flag và test giữ nguyên target; chưa tạo training bundle cho ứng viên chưa giữ.
 Kiểm mới nhất: 345 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format xanh.
 Tensor ứng viên bf16: LLM 4.670.665.216 + ASR 782.426.112 = 5.453.091.328, dưới giới hạn.
+A2-short: CER 22,3103%, recall tên 14/26, P95 2,3322 giây; discard vì CER tăng.
 ## Task kế tiếp và hàng đợi
-A2-short: smoke 10 rồi full 152; lý do là A2 tăng recall nhưng vượt guard latency. Chỉ đổi độ dài context.
-Nếu short qua, kết hợp với bf16 và kiểm ASR một lần; sau đó M3 live agent audio cùng 152 ID, gate v5.
+M3 chỉ thay ASR 8-bit thành bf16; giữ nguyên controller, LLM, bank và mọi giới hạn.
+Không có tổ hợp mới vì chỉ một biến thể ASR được giữ; không chạy lại A1 y hệt để chọn số đẹp.
 A3 không chạy lại Vietnamese/greedy; API không beam, transcript control tối đa 60 token so cap 256.
 A4 bỏ vì lỗi tên lớn hơn số/tiền/ngày; A5 đã dedup 534/534 audio, không lặp trong mẫu.
 M3 xong thì M4 L5 gold/audio, M5 E13 audio, M6 E5a audio, M7 controller và M8 nếu đủ điều kiện.
