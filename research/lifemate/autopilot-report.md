@@ -18,7 +18,7 @@ BEST vẫn là **C1+L3+E5+L5**, gold **32,425856**, audio **14,818296** trên 15
 
 ASR fine-tune CPU float32 có CER thấp hơn control MLX8 **6,5737 điểm phần trăm**, WER thấp hơn **13,2914 điểm phần trăm**, recall tên/chuỗi tăng từ **11/26 lên 15/26** và số từ **13/17 lên 14/17**. Tiền tệ giảm **3/3 xuống 2/3**. Cùng đủ 152 ID và 534 audio, không thiếu lượt; backend/precision khác nên đây là diagnostic chất lượng, chưa chứng minh gate MLX hay điểm agent. P95 CPU **13,9020 giây** không được so trực tiếp với P95 MLX. Kết quả duy nhất ở `outputs/v6-asr-ft-cpu-152-01/summary.json`; không train lại ASR.
 
-Smoke CUDA convolution riêng đã push private acc1 sau bốn preflight, chỉ thêm kernel convolution so với warmup FLA. Cache trong từng mẫu mặc định tắt, snapshot trước header sinh và xóa ở mẫu mới; 453 test và test mô hình hybrid nhỏ CPU đạt. Chưa có số CUDA mới để chọn.
+Smoke CUDA convolution riêng đã push private acc1 lúc 00:09 sau bốn preflight, chỉ thêm kernel convolution so với warmup FLA. Cache trong từng mẫu mặc định tắt, snapshot trước header sinh và xóa ở mẫu mới; 453 test và test mô hình hybrid nhỏ CPU đạt. Smoke cache private acc3 đã push 00:16 sau bốn preflight. Chưa có số CUDA mới để chọn.
 
 B2 chỉ đề xuất người dùng duyệt khi CER ứng viên chưa fine-tune thấp hơn ASR fine-tune ở B ít nhất **2 điểm phần trăm** và recall tên cao hơn. Adapter lưu thêm hai bộ ASR filter với control/B, gồm P95; đề xuất không tự cấp phép thêm vào `configs/models.json`, fine-tune hay chạy agent audio. Dữ liệu, trọng số và kết quả từng mẫu giữ ngoài Git trong `outputs/model-research/`.
 
