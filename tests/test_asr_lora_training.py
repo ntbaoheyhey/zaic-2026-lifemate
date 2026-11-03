@@ -6,6 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from prepare_kaggle_v5_asr import verified_smoke_checkpoint
 from train_asr_lora_cuda import (
     decoder_modules,
     digest,
@@ -81,6 +82,53 @@ class ASRLoRATrainingTests(unittest.TestCase):
         self.assertEqual(decoder_modules(names), sorted(names[:2]))
         with self.assertRaises(ValueError):
             decoder_modules(names[2:])
+
+    def test_prepared_resume_rejects_source_data_or_config_drift(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            prior, payload = root / "prior", root / "payload"
+            checkpoint = prior / "checkpoint-5"
+            checkpoint.mkdir(parents=True)
+            (payload / "scripts").mkdir(parents=True)
+            (payload / "training-data").mkdir()
+            trainer = payload / "scripts/train_asr_lora_cuda.py"
+            trainer.write_text("synthetic source")
+            (payload / "training-data/manifest.json").write_text("{}")
+            (payload / "training-config.json").write_text('{"rank":8}')
+            provenance = {
+                "trainer_sha256": digest(trainer),
+                "data_manifest_sha256": digest(payload / "training-data/manifest.json"),
+                "config": {"rank": 8},
+            }
+            (prior / "summary.json").write_text('{"status":"smoke-complete","steps":5}')
+            (prior / "run.json").write_text(
+                json.dumps({"provenance": provenance, "checkpoint": "checkpoint-5"})
+            )
+            (checkpoint / "lifemate-provenance.json").write_text(json.dumps(provenance))
+            (checkpoint / "trainer_state.json").write_text(
+                '{"global_step":5,"max_steps":396}'
+            )
+            for name in (
+                "optimizer.pt",
+                "scheduler.pt",
+                "rng_state.pth",
+                "adapter_model.safetensors",
+            ):
+                (checkpoint / name).touch()
+            self.assertEqual(
+                verified_smoke_checkpoint(prior, payload, root / "output"), checkpoint
+            )
+            for name in (
+                "scripts/train_asr_lora_cuda.py",
+                "training-data/manifest.json",
+                "training-config.json",
+            ):
+                path = payload / name
+                original = path.read_text()
+                path.write_text('{"changed":true}')
+                with self.assertRaisesRegex(ValueError, "differs"):
+                    verified_smoke_checkpoint(prior, payload, root / "output")
+                path.write_text(original)
 
     def test_smoke_stops_at_optimizer_boundary_and_saves_for_resume(self):
         for limit, step, expected in [(5, 4, False), (5, 5, True), (None, 5, False)]:

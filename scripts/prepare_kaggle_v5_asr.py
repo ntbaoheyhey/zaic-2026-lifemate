@@ -8,10 +8,30 @@ from pathlib import Path
 
 from kaggle_preflight import setup_cell
 from prepare_kaggle_v5_train import cell
-from train_asr_lora_cuda import digest, verified_data, write
+from train_asr_lora_cuda import digest, verified_data, verify_resume, write
 
 
-def prepare(job_id="k5-asr-lora-v5-01", data_job=None, smoke=False):
+def verified_smoke_checkpoint(prior, payload, output):
+    summary = json.loads((prior / "summary.json").read_text())
+    run = json.loads((prior / "run.json").read_text())
+    if summary["status"] != "smoke-complete" or summary["steps"] != 5:
+        raise ValueError("Resume requires the verified five-update smoke")
+    provenance = run["provenance"]
+    if (
+        provenance["trainer_sha256"]
+        != digest(payload / "scripts/train_asr_lora_cuda.py")
+        or provenance["data_manifest_sha256"]
+        != digest(payload / "training-data/manifest.json")
+        or provenance["config"]
+        != json.loads((payload / "training-config.json").read_text())
+    ):
+        raise ValueError("Prepared training source/data/config differs from smoke")
+    checkpoint = prior / run["checkpoint"]
+    verify_resume(output, provenance, checkpoint)
+    return checkpoint
+
+
+def prepare(job_id="k5-asr-lora-v5-01", data_job=None, smoke=False, resume_job=None):
     base = Path("outputs/kaggle") / job_id
     data = Path("outputs/kaggle") / (data_job or job_id) / "training-data"
     base.mkdir(exist_ok=True)
@@ -45,6 +65,12 @@ def prepare(job_id="k5-asr-lora-v5-01", data_job=None, smoke=False):
             "seed": 2026,
         },
     )
+    if resume_job:
+        if smoke:
+            raise ValueError("A resumed one-epoch job must not repeat the smoke")
+        prior = Path("outputs/kaggle") / resume_job / "results/asr-lora-result"
+        checkpoint = verified_smoke_checkpoint(prior, payload, base / "future-output")
+        shutil.copytree(checkpoint, payload / "resume-checkpoint")
     (payload / "requirements.txt").write_text(
         "torch==2.11.0\ntransformers==5.13.0\npeft==0.18.1\naccelerate==1.12.0\n"
         "safetensors==0.8.0\nhuggingface-hub==1.10.1\nlibrosa==0.11.0\n"
@@ -127,6 +153,8 @@ command = [sys.executable, str(BUNDLE / "scripts/train_asr_lora_cuda.py"),
            "--registry", str(BUNDLE / "models.json")]
 if SMOKE:
     command += ["--stop-after", "5"]
+if RESUME:
+    command += ["--resume", str(BUNDLE / "resume-checkpoint")]
 with (WORK / "training.log").open("x") as log:
     result = run_stage(command, env=env, stdout=log, stderr=subprocess.STDOUT, check=False)
 if result.returncode:
@@ -141,6 +169,7 @@ print({"quality_gate_passed": False, "next": "heldout CER/WER/slot recall then d
         ],
     }
     notebook["cells"][0]["source"].append("\nSMOKE = " + repr(smoke) + "\n")
+    notebook["cells"][0]["source"].append("RESUME = " + repr(bool(resume_job)) + "\n")
     for c in notebook["cells"]:
         compile("".join(c["source"]), "K5-notebook", "exec")
     write(job / "notebook.ipynb", notebook)
@@ -168,6 +197,14 @@ print({"quality_gate_passed": False, "next": "heldout CER/WER/slot recall then d
             "licenses": [{"name": "other"}],
         },
     )
+    if resume_job:
+        previous_metadata = json.loads(
+            (Path("kaggle/jobs") / resume_job / "dataset-metadata.json").read_text()
+        )
+        write(job / "dataset-metadata.json", previous_metadata)
+        kernel_metadata = json.loads((job / "kernel-metadata.json").read_text())
+        kernel_metadata["dataset_sources"] = [previous_metadata["id"]]
+        write(job / "kernel-metadata.json", kernel_metadata)
     (job / "upload-files.txt").write_text(
         f"Dataset root: {upload}\nasr-training.tar.gz\n"
     )
@@ -196,5 +233,6 @@ if __name__ == "__main__":
     parser.add_argument("--job-id", required=True)
     parser.add_argument("--data-job")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--resume-job")
     args = parser.parse_args()
-    print(json.dumps(prepare(args.job_id, args.data_job, args.smoke)))
+    print(json.dumps(prepare(args.job_id, args.data_job, args.smoke, args.resume_job)))

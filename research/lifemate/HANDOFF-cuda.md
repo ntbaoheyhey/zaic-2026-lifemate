@@ -1,10 +1,11 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 19:57 VN, commit nền 17769af
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:14 VN, commit nền 6246edd
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Tiếp tục CUDA theo v5.1; người dùng đã dừng trình duyệt và yêu cầu bỏ qua điều tra sharing.
 K1 smoke 01 lỗi OOM 2,13 GiB trên T4; tokenizer đã sửa, giữ nguyên hai outcome (một timeout, một lỗi).
-Smoke02 SDPA tiết kiệm bộ nhớ đã qua preflight bốn bố cục; có flag tắt mặc định và kiểm CPU tương đương.
+K1 smoke02 trên acc1 đã gửi 20:01:18; chỉ kiểm từ 20:11:18 VN.
+SDPA tiết kiệm bộ nhớ có flag tắt mặc định, kiểm CPU tương đương và preflight bốn bố cục.
 K3 smoke5 cap6144 lỗi device tại norm đầu decoder; chưa tới optimizer update, không nâng bậc OOM.
-K5 smoke5 COMPLETE, checkpoint đã tải; hiện không còn job GPU đang chạy theo status cuối.
+K5 smoke5 COMPLETE; resume đã kiểm trainer/data/config và đầy đủ checkpoint, preflight bốn bố cục.
 ## Best đang đóng gói (theo BEST.json, commit)
 C1+L3+E5, c90644b; remote BEST không đổi. Native, block-repeated-calls, bank E5/2048.
 Mac gold 31,811821; audio 14,442356; P95 30,0176 giây, timeout 8/152.
@@ -21,11 +22,11 @@ K2 có flag 152 ID/backend; K1 có tổng hợp parity/latency, không chạy l�
 K3 cap 6144 giữ 1044 train/48 heldout; bỏ 1347 gold+59 ASR train và 43 gold heldout.
 K5 dữ liệu T009 giữ 3166 train/350 heldout từ 972/108 nguồn; smoke5 có checkpoint-5 để resume.
 Journal có 11 run, đúng một dòng mỗi run; không ghi đè outcome hoặc chạy lại T009.
-377 unittest với LIFEMATE_DATA_ROOT, Ruff, tokenizer CPU, bốn kiểm mask/gradient ASR xanh.
+378 unittest với LIFEMATE_DATA_ROOT, Ruff, tokenizer CPU, bốn kiểm mask/gradient ASR xanh.
 ## Task kế tiếp
 K1 smoke02 ≤15 phút qua mới gửi full20; sau đó K2 đủ 152 audio trước gold.
-K3 đã sửa map không chồng root/decoder, giữ cap6144 và mọi layer/hyperparameter; chuẩn bị smoke5 mới.
-K5 resume checkpoint-5 trong job full mới sau K1 được gửi; kiểm đầy đủ provenance và RNG/optimizer.
+K3 đã sửa map không chồng root/decoder, giữ cap6144 và mọi layer/hyperparameter; smoke5 mới đã qua preflight, chờ gửi sau commit.
+K5 resume checkpoint-5 đã chuẩn bị; 3166 audio train gốc, tối đa 3 giờ, không phải K10.
 Acc3 tiếp tục chờ acc2 qua 50 update. K10 chỉ sau K7 và khi người dùng nhắn đúng train full.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)
 Acc1 4.36/30; acc2 0.2/30; acc3 0,16/30; acc5 0.18/30 giờ; acc4 chưa dùng.
