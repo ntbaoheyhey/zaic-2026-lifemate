@@ -1,25 +1,27 @@
-# HANDOFF v6 — 2026-11-03T23:08:52+07:00, commit nền e8cc5fa
+# HANDOFF v6 — 2026-11-03T23:08:52+07:00, commit nền 6ab0d2d
 ## Đang làm (job Mac: PID, log, dự kiến xong; job Kaggle: tài khoản, slug, gửi lúc)
 A: merge origin/codex/lifemate-cuda đã sạch; 420 unittest, 15 Torch checks và Ruff đều xanh. Phiên này chỉ CPU/Kaggle.
-Mac do phiên submission giữ: PID supervisor 20543, worker 20544, bắt đầu 23:06:27; log outputs/logs/pub-l5-01-worker.log. Chưa ước lượng xong.
+Mac do phiên submission giữ: PID supervisor 20543, worker 20544, bắt đầu 23:06:27; log outputs/logs/pub-l5-01-worker.log; phiên đó ước lượng xong 04/11 lúc 02:45.
 ## BEST
 C1+L3+E5+L5; gold 32,425856, audio 14,818296; timeout 1/152, P95 28,0554 giây.
 ASR gốc 8-bit và Qwen3.5-4B 4-bit; chưa giữ ASR hoặc LLM fine-tune.
 ## Đã xong
 A1: e8cc5fa lưu việc dở CUDA/training; 378 unittest, 10 Torch checks, Ruff lint/format xanh.
-A2: fetch và merge nhánh CUDA không conflict; giữ nguyên HANDOFF-cuda và experiments-cuda làm lịch sử.
+A2: merge 6ab0d2d đã push; PR #8 ghi chuyển công việc sang PR #7, hai journal/HANDOFF CUDA giữ nguyên.
 Đã lưu prompt v6, cập nhật AGENTS, tiếp tục state atomic và giữ reservation/job của phiên khác.
 FLA cap6144 đo 5 update, trung vị ổn định 149,514 giây so Torch 238,715; loss hữu hạn, chưa chứng minh chất lượng.
-ASR epoch396 đã gộp đúng 196 lớp tại models/p2-asr-ft-396-fp16-v5-02; chưa đo CER/recall.
+B: converter ASR đã có kiểm hash, đảo tên tensor không đổi payload, bf16/8bit và kiểm tổng tham số; chưa chạy model.
+D: tải FLA cũ, P95 31,026 giây và timeout 2/2; đã journal, chưa qua latency.
+B/C code qua 425 unittest, Ruff lint/format; không suy quality từ tests.
 ## Kế tiếp
-Kiểm Kaggle các job cũ khi đủ 10 phút từ snapshot 23:04; tải kết quả thiếu; cập nhật journal chỉ khi chưa có.
-CPU preflight bốn layout rồi gửi private cap8072 trên acc3 nếu rảnh; tính giờ GPU trước epoch.
+A3: đã kiểm 23 job và tải ba kết quả; ASR control train-heldout 108 mẫu/350 audio, CER 19,9005%, WER 35,2383%.
+C: v6-ft-llm-fla-cap8072-s5-01 qua bốn layout; eval mỗi 50 update, checkpoint mỗi 5; gửi acc3 sau kiểm live.
 Mac: đợi mọi reservation active released, chuyển ASR fine-tune bf16/8-bit rồi smoke/full asr_eval, qua lọc mới agent audio.
 E5a rồi E13 chỉ khi B xong/chờ Kaggle; R1 audio bỏ vì gold trượt.
 ## Kaggle
-Snapshot lịch sử: acc1 dùng 4,76h; acc2 0,55h; acc3 0,20h; acc4 0h; acc5 0,18h. Cần lấy quota mới.
-Snapshot trực tiếp 23:04 từ phiên CUDA: 23 job đều terminal, không còn RUNNING/QUEUED.
-FLA cap8072 đã upload dataset private, chưa gửi notebook. Không tự nhận số train loss là quality.
+Quota mới: acc1 dùng 4,95h; acc2 0,95h; acc3 0,69h; acc4 0h; acc5 0,98h; mỗi tài khoản được 30h.
+Đã kiểm trực tiếp 23:14:29: cả 23 job đều terminal, không RUNNING/QUEUED; tải xong ba kết quả còn thiếu.
+FLA cap8072 v5 đã upload, không sửa output cũ. Bản v6 mới chưa upload hoặc push.
 ## Ngân sách
 Dev-B 2/6, validation 0/2, chưa dùng thêm; phiên v6 quản lý cả hai theo task F.
 ## Reservation của phiên submission

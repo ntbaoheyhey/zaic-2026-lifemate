@@ -3,10 +3,29 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from p2_training_runtime import advance_progress, validated_initial_scale
+from p2_training_runtime import (
+    advance_progress,
+    evaluation_due,
+    validated_initial_scale,
+)
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_eval_every_fifty_successful_updates_and_final_partial_batch(self):
+        for step, due in [
+            (0, False),
+            (49, False),
+            (50, True),
+            (51, False),
+            (100, True),
+        ]:
+            progress = {"optimizer_updates": step, "finished": False}
+            self.assertEqual(evaluation_due(progress, False), due)
+            self.assertFalse(evaluation_due(progress, True))
+        self.assertTrue(
+            evaluation_due({"optimizer_updates": 307, "finished": True}, False)
+        )
+
     def test_overflow_retries_same_examples_even_at_epoch_end(self):
         before = {"step": 2, "optimizer_updates": 1, "cursor": 8, "finished": False}
         after = advance_progress(before, 8, 12, 12, True)

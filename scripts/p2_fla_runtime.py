@@ -3,12 +3,17 @@
 import importlib
 import importlib.metadata
 
-from p2_training_runtime import advance_progress, validated_initial_scale
+from p2_training_runtime import (
+    advance_progress,
+    evaluation_due,
+    validated_initial_scale,
+)
 from p2_training_runtime import configure_training_attention as base_attention
 
 __all__ = [
     "advance_progress",
     "configure_training_attention",
+    "evaluation_due",
     "validated_initial_scale",
 ]
 

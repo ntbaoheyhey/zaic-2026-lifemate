@@ -20,6 +20,7 @@ from completion_dataset import load_completion_dataset
 from p2_training_runtime import (
     advance_progress,
     configure_training_attention,
+    evaluation_due,
     validated_initial_scale,
 )
 
@@ -513,11 +514,7 @@ def train_job(args):
             torch.cuda.synchronize(gpu)
         progress = advance_progress(progress, begin, end, len(order), update_skipped)
         step = progress["step"]
-        evaluating = (
-            not update_skipped
-            and progress["optimizer_updates"] > 0
-            and progress["optimizer_updates"] % 100 == 0
-        ) or progress["finished"]
+        evaluating = evaluation_due(progress, update_skipped)
         if evaluating:
             val = evaluate(model, datasets["train-heldout"], device, dtype)
             progress["evaluation_history"].append(

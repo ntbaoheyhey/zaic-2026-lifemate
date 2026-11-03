@@ -3,6 +3,17 @@
 import math
 
 
+def evaluation_due(progress, skipped):
+    """Evaluate successful updates every 50 steps and at the epoch boundary."""
+    return not skipped and (
+        progress["finished"]
+        or (
+            progress["optimizer_updates"] > 0
+            and progress["optimizer_updates"] % 50 == 0
+        )
+    )
+
+
 def validated_initial_scale(value):
     if isinstance(value, bool) or not isinstance(value, (int, float)):
         raise TypeError("Loss scale must be numeric")
