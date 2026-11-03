@@ -7,7 +7,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from convert_finetuned_llm_mlx import verify_merged
-from export_selected_llm_lora import selected_checkpoint, verify_base
+from export_selected_llm_lora import (
+    selected_checkpoint,
+    verify_base,
+    verify_selection_history,
+)
 
 
 class SelectedLLMTests(unittest.TestCase):
@@ -31,7 +35,12 @@ class SelectedLLMTests(unittest.TestCase):
             "best_checkpoint": self.best.name,
             "best_loss": 0.5,
             "optimizer_updates": 100,
+            "step": 100,
             "finished": False,
+            "evaluation_history": [
+                {"step": 50, "attempt": 50, "loss": 0.5},
+                {"step": 100, "attempt": 100, "loss": 0.6},
+            ],
         }
         for path, updates in ((self.latest, 100), (self.best, 50)):
             path.mkdir()
@@ -39,7 +48,16 @@ class SelectedLLMTests(unittest.TestCase):
                 path / "progress.json",
                 {
                     "provenance": self.provenance,
-                    "progress": {**self.progress, "optimizer_updates": updates},
+                    "progress": {
+                        **self.progress,
+                        "optimizer_updates": updates,
+                        "step": updates,
+                        "evaluation_history": [
+                            event
+                            for event in self.progress["evaluation_history"]
+                            if event["step"] <= updates
+                        ],
+                    },
                 },
             )
             for name in (
@@ -94,6 +112,45 @@ class SelectedLLMTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "smoke is insufficient"):
             selected_checkpoint(self.result, self.bundle)
+
+    def test_selected_checkpoint_must_be_true_heldout_minimum(self):
+        for loss in (0.4, 0.5):
+            progress = {
+                **self.progress,
+                "evaluation_history": [
+                    {"step": 50, "attempt": 50, "loss": loss},
+                    {"step": 100, "attempt": 100, "loss": 0.5},
+                ],
+                "best_checkpoint": self.latest.name,
+            }
+            with self.assertRaisesRegex(ValueError, "earliest heldout minimum"):
+                verify_selection_history(progress)
+
+    def test_skipped_optimizer_attempts_bind_to_saved_attempt(self):
+        progress = {
+            **self.progress,
+            "step": 103,
+            "best_checkpoint": "checkpoint-000052",
+            "evaluation_history": [
+                {"step": 50, "attempt": 52, "loss": 0.5},
+                {"step": 100, "attempt": 103, "loss": 0.6},
+            ],
+        }
+        self.assertEqual(verify_selection_history(progress)["attempt"], 52)
+
+    def test_invalid_loss_or_nonmonotonic_history_rejected(self):
+        for events in (
+            [],
+            [{"step": 50, "attempt": 50, "loss": float("nan")}],
+            [{"step": 50, "attempt": 49, "loss": 0.5}],
+            [{"step": 101, "attempt": 101, "loss": 0.5}],
+            [{"step": 50, "attempt": 50, "loss": True}],
+            [self.progress["evaluation_history"][0]] * 2,
+        ):
+            with self.assertRaisesRegex(ValueError, "heldout evaluation history"):
+                verify_selection_history(
+                    {**self.progress, "evaluation_history": events}
+                )
 
     def test_base_must_match_allowlist_and_every_training_model_file(self):
         base = self.root / "base"
