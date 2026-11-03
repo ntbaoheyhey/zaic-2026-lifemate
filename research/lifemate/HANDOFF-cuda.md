@@ -18,7 +18,9 @@ K1 xác định lỗi kiểu trả về tokenizer, regression CPU đã qua, khô
 Preflight dùng đúng cell setup notebook: archive, giải nén và mỗi trường hợp lồng thêm cấp.
 Kiểm manifest, hash, allowlist, cấu hình; từ chối thiếu/thừa file hoặc input mơ hồ.
 Journal hiện có 8 run, mỗi run đúng một dòng; giữ nguyên lịch sử và output cũ.
-K5 dữ liệu giữ 972 nguồn/3166 audio train, 108 nguồn/350 audio heldout; trainer CPU đang soạn.
+K5 LoRA có trainer native, mask transcript/EOS, resume và smoke5; dữ liệu 3166 train/350 heldout.
+K3 cap 6144 giữ 1044 train/48 heldout; bỏ 1347 gold+59 ASR train và 43 gold heldout.
+Hai notebook smoke K3/K5 qua preflight bốn bố cục; 371 unittest, Ruff và bốn kiểm mask/gradient CPU xanh.
 ## Task kế tiếp
 K1 smoke mới ≤15 phút qua mới gửi full; sau đó K2 đủ 152 audio trước gold.
 K3 acc2 thử bậc 2: cap 6144, bỏ nguyên ví dụ dài và đếm theo nguồn gold/ASR.

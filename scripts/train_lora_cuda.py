@@ -273,6 +273,7 @@ def train_job(args):
         args.model, local_files_only=True, trust_remote_code=False
     )
     datasets = {}
+    length_filter = {}
     for part, name in (
         ("train", "train.jsonl"),
         ("train-heldout", "train-heldout.jsonl"),
@@ -288,6 +289,15 @@ def train_job(args):
         if not len(ds):
             raise ValueError("Both original-train partitions must be nonempty")
         datasets[part] = [ds.process(row) for row in ds]
+        length_filter[part] = {
+            "kept": len(ds),
+            "dropped": ds.dropped_long,
+            "dropped_by_input_mode": ds.dropped_long_by_input_mode,
+            "max_seq_length": config["max_seq_length"],
+        }
+    initial["length_filter"] = length_filter
+    write(args.output / "run.json", initial)
+    print(json.dumps({"length_filter": length_filter}), flush=True)
     hf_config = AutoConfig.from_pretrained(
         args.model, local_files_only=True, trust_remote_code=False
     )
@@ -332,6 +342,8 @@ def train_job(args):
     )
     trainable = [x for x in model.parameters() if x.requires_grad]
     adapter_count = sum(x.numel() for x in trainable)
+    if any(x.dtype != torch.float32 for x in trainable):
+        raise ValueError("FP16 training requires FP32 LoRA parameters for GradScaler")
     if (
         len(modules) != config["expected_modules"]
         or adapter_count != config["expected_adapter_parameters"]
@@ -395,6 +407,7 @@ def train_job(args):
         "base_parameters": base_count,
         "adapter_parameters": adapter_count,
         "asr_count_kind": "declared bound; final ASR artifact still needs real count",
+        "length_filter": length_filter,
     }
     write(args.output / "run.json", record)
     model.train()
@@ -513,6 +526,7 @@ def train_job(args):
         ],
         "gpu_count_used": gpu_count,
         "quality_gate_passed": False,
+        "length_filter": length_filter,
         "note": "Training loss only; T7 gold/audio evaluation and final tensor/parity checks remain required.",
     }
     write(args.output / "summary.json", summary)
