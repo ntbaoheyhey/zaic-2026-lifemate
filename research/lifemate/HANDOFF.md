@@ -1,6 +1,6 @@
 # HANDOFF v6 — 2026-11-03 23:58 VN, commit nền 2aca42d
 ## Đang làm
-Ưu tiên hai pipeline LLM theo bổ sung người dùng; cap6144 acc2, cap8072 acc4, resume acc5. Hai dataset private đã tạo; đang kiểm trạng thái trước push notebook smoke.
+Ưu tiên hai pipeline LLM theo bổ sung người dùng; cap6144 acc2, cap8072 acc4, resume acc5. Hai notebook private đã push 23:59; kiểm đầu tiên sau 00:09. Bản epoch sẽ resume checkpoint smoke khi đạt.
 CPU ASR full: v6-asr-ft-cpu-152-01, PID 33469, log outputs/logs/v6-asr-ft-cpu-152-01.log; model đã gộp, hai luồng CPU, không train lại.
 Mac GPU/MPS vẫn do pub-l5-01 giữ; PID 20543/20544, bắt đầu 23:06:27; không sửa reservation hoặc source snapshot của phiên đó.
 ## BEST
@@ -10,22 +10,22 @@ A đã merge nhánh CUDA, giữ nguyên lịch sử CUDA và worktree cũ; khôn
 FLA cap6144 smoke trước: loss hữu hạn, steady median 149,514 giây/update so Torch 238,715. Đây chỉ là runtime, chưa có điểm adapter.
 B CPU smoke 2 mẫu qua; đã kiểm hash export và 782.426.112 tham số ASR. Full 152 đang chạy; CPU latency không thay MLX gate.
 Hai notebook v6-ft-fast-s5-01 và v6-ft-main-s5-01 qua bốn bố cục; dataset file rời để kiểm mount rõ hơn sau lỗi input trước load.
-445 unittest và Ruff lint/format xanh. Đã push code CPU lane chỉ nhận evaluator ASR, giữ nguyên model lane/reservation.
+447 unittest và Ruff lint/format xanh. Đã push code CPU lane chỉ nhận evaluator ASR, giữ nguyên model lane/reservation.
 C6 exporter CPU kiểm từng lớp và converter MLX4 đã có; chưa gộp LLM thật vì chưa có checkpoint được heldout chọn.
 D warmup T4: 1/2 timeout, P95 30,3389 giây; vẫn trượt latency, không đủ cổng public Kaggle. Đã journal.
 Cap8072-s5-02 lỗi input trước model load, không có update; đã journal, giữ output cũ.
 B2 đã có prompt, adapter và queue; sau B và khi Mac rảnh, không đổi registry/BEST tự động.
 Đã lưu hai bổ sung fine-tune/FT1 và tự tạo public vào mục 6–7 prompt v6, AGENTS và state.
 ## Kế tiếp
-Hoàn tất kiểm tài khoản rảnh và dataset ready; push hai smoke. Qua smoke thì dùng prepare_p2_llm_continuation để resume một epoch, checkpoint mỗi 5 update, eval mỗi 50, early stop ba lần không cải thiện.
+Đợi kết quả hai smoke (không poll trước 00:09). Qua smoke thì dùng prepare_p2_llm_continuation để resume một epoch, checkpoint mỗi 5 update, eval mỗi 50, early stop ba lần không cải thiện.
 Cap6144: ceil(1044/8)=131 update ×149,514/3600 ≈5,44 giờ, chưa gồm eval/setup/I/O; cap8072 cần số đo thật.
 Adapter nhanh xong: CPU merge, MLX4, đếm tensor, FT1 state; Mac rảnh đo ASR-only audio, LLM-only gold/audio, FT1 audio theo gate.
 BEST đổi đủ gate thì tạo tối đa hai public/ngày; chỉ Kaggle khi đúng cấu hình/GPU qua 152 dev-A (≤3 timeout, delta Mac ≥−1); chưa qua thì Mac snapshot/smoke5/full.
 E5a rồi E13 sau ưu tiên fine-tune. Không chạy lại R1/T009.
 ## Kaggle
 Quota kiểm 23:54: acc2 dùng 0,95h/còn29,05h; acc4 dùng0h/còn30h. Acc1 4,95h, acc3 0,69h, acc5 0,98h là số cũ, cần kiểm trước dùng.
-Hai dataset mới private; notebook chưa push. Mọi danh tính và link ở metadata local trong outputs/kaggle, không commit.
-Kernels list --mine trả cả người khác; dùng --user chủ tài khoản và lọc ref; một status cũ không truy cập được, cần kiểm các job liên quan trước push.
+Hai dataset và notebook mới private, T4×2; cả hai dataset ready trước push. Mọi danh tính và link ở metadata local trong outputs/kaggle, không commit.
+Kiểm danh sách theo đúng chủ: mọi job gần đây acc2 khớp terminal state, acc4 không có run mới từ tháng 9; không trùng GPU job.
 ## Ngân sách
 Dev-B 2/6, validation 0/2; chưa dùng thêm. Không thay BEST bằng số smoke/train loss.
 ## Reservation của phiên submission
@@ -33,5 +33,5 @@ pub-l5-01 active; model-research-asr released; hai llm-backup waiting. Giữ ngu
 ## Đã bỏ qua vì bị cấm
 Không MPS job mới khi reservation active; ngoại lệ CPU ASR do bổ sung mới cho phép. Không browser, helper, lịch mới, public Kaggle, portal, Drive, trả phí hoặc merge main.
 ## Việc người dùng làm
-Với mỗi dataset/notebook mới: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private. Link cụ thể sẽ gửi trong chat sau push.
+Với mỗi dataset/notebook mới: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private. Link hai notebook và dataset đã gửi chat; đường dẫn metadata local: outputs/kaggle/v6-ft-{fast,main}-s5-01/{kernel,upload}.
 Chưa có bundle CUDA cuối đã kiểm; mốc freeze 16/11 chưa được checklist xác nhận. Người dùng tự upload submission đã PASS khi có.

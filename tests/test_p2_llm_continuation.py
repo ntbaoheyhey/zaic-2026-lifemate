@@ -7,8 +7,16 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import test_kaggle_preflight
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from prepare_p2_llm_continuation import prepare, verified_best, verified_checkpoint
+from kaggle_preflight import preflight
+from prepare_p2_llm_continuation import (
+    checkpoint_setup,
+    prepare,
+    verified_best,
+    verified_checkpoint,
+)
 
 
 class ContinuationTests(unittest.TestCase):
@@ -111,6 +119,43 @@ class ContinuationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "without a selected"):
             verified_best(self.result, self.checkpoint)
 
+    def test_portable_checkpoint_is_checked_in_all_four_mount_layouts(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dataset, notebook = test_kaggle_preflight.KagglePreflightTests().fixture(
+                root
+            )
+            portable = root / "portable"
+            portable.mkdir()
+            dataset.rename(portable / "training")
+            checkpoint = portable / "checkpoints/boundary"
+            checkpoint.mkdir(parents=True)
+            self.save_checkpoint(checkpoint, self.progress)
+            hashes = {
+                p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                for p in checkpoint.iterdir()
+            }
+            document = json.loads(notebook.read_text())
+            document["cells"][0]["source"] += checkpoint_setup(hashes, None).splitlines(
+                keepends=True
+            )
+            self.write(notebook, document)
+            self.assertEqual(len(preflight(notebook, portable)["layouts"]), 4)
+            (checkpoint / "training.pt").write_bytes(b"corrupt")
+            with self.assertRaisesRegex(ValueError, "corrupted"):
+                preflight(notebook, portable)
+
+    def test_checkpoint_locator_accepts_extracted_archive_and_rejects_corruption(self):
+        _, hashes = verified_checkpoint(self.result, self.dataset)
+        scope = {"INPUT": self.root / "absent-input", "TEMP": self.root}
+        source = checkpoint_setup(hashes, None)
+        exec(source, scope)  # noqa: S102
+        self.assertEqual(scope["RESUME"], self.checkpoint.resolve())
+        self.assertIsNone(scope["BEST_SOURCE"])
+        (self.checkpoint / "training.pt").write_bytes(b"corrupt")
+        with self.assertRaisesRegex(ValueError, "missing or corrupted"):
+            exec(source, scope)  # noqa: S102
+
     def test_generated_continuation_copies_best_and_uses_session_budget(self):
         best = self.result / "checkpoint-000051"
         selected = {**self.progress, "best_loss": 0.5, "best_checkpoint": best.name}
@@ -126,7 +171,13 @@ class ContinuationTests(unittest.TestCase):
             prior / "kernel/notebook.ipynb",
             {
                 "cells": [
-                    {"source": ["started = 0\n"], "outputs": []},
+                    {
+                        "source": [
+                            "started = 0\n"
+                            + checkpoint_setup({"obsolete": "old-hash"}, None)
+                        ],
+                        "outputs": [],
+                    },
                     {
                         "source": ["remaining = 4200 - (time.monotonic() - started)\n"],
                         "outputs": [],
@@ -145,6 +196,21 @@ class ContinuationTests(unittest.TestCase):
                 prepare("next", "prior", "lora-epoch", 36000)
             notebook = json.loads(Path("kaggle/jobs/next/notebook.ipynb").read_text())
             self.assertIn("36000 -", "".join(notebook["cells"][1]["source"]))
+            self.assertNotIn("old-hash", "".join(notebook["cells"][0]["source"]))
+            metadata = json.loads(
+                Path("kaggle/jobs/next/kernel-metadata.json").read_text()
+            )
+            self.assertEqual(metadata["kernel_sources"], [])
+            self.assertEqual(
+                metadata["dataset_sources"], ["<KAGGLE_OWNER>/lifemate-next"]
+            )
+            self.assertEqual(
+                (Path("outputs/kaggle/next/dataset/train.jsonl")).read_bytes(),
+                (prior / "dataset/train.jsonl").read_bytes(),
+            )
+            portable = Path("outputs/kaggle/next/portable/checkpoints")
+            self.assertTrue((portable / best.name / "training.pt").is_file())
+            self.assertTrue((portable / self.checkpoint.name / "training.pt").is_file())
             stage = "".join(notebook["cells"][-1]["source"])
             compile(stage, "continuation", "exec")
             # Execute staging with a fake trainer to inspect the actual files passed.
@@ -155,6 +221,8 @@ class ContinuationTests(unittest.TestCase):
                 "MODEL": self.root / "model",
                 "os": os,
                 "sys": sys,
+                "RESUME": prior / "results/lora-epoch" / self.checkpoint.name,
+                "BEST_SOURCE": prior / "results/lora-epoch" / best.name,
             }
 
             class StopBeforeTraining(Exception):
@@ -171,6 +239,6 @@ class ContinuationTests(unittest.TestCase):
 
             scope["run_training"] = fake_training
             with self.assertRaises(StopBeforeTraining):
-                exec(stage[stage.index("import hashlib") :], scope)  # noqa: S102
+                exec(stage[stage.index("import shutil") :], scope)  # noqa: S102
         finally:
             os.chdir(previous_cwd)
