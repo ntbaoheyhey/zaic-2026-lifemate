@@ -2,6 +2,7 @@
 
 - Nguồn chỉ thị tiếp tục: `research/lifemate/codex-v7-A.md`; v7 thay phân công v6.
 - A làm một mình ở repo chính, nhánh `codex/lifemate-autopilot`; không helper/subagent/AI khác, orchestrator hay trình duyệt.
+- Cập nhật người dùng 04/11: dừng public trên Mac, chuyển public sang Kaggle; A được tiếp quản việc này, vẫn cần gate CUDA152 đúng cấu hình, giữ C paused và không sửa state/reservation của C. Tiếp tục A3 trên Mac.
 - A độc quyền một job model trên Mac; B train Kaggle acc2/acc4/acc5 trên `codex/lifemate-train`; C deploy acc1/acc3 trên `codex/lifemate-deploy`.
 - A không push job Kaggle. B chỉ gộp model CPU với nice; C chỉ build Docker với nice trên Mac.
 - A ghi `research/lifemate/*` của A, `BEST.json`, `outputs/BEST.json`, `outputs/autopilot-state.json`.

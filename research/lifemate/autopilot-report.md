@@ -10,11 +10,11 @@ ASR là Qwen3-ASR-0.6B fine-tune epoch2, MLX8; LLM Qwen3.5-4B MLX4 chưa fine-tu
 | A4 current-read prompt | 31,644215 | 13,870614 | −0,947682 /1 | Bỏ |
 | ASR2 epoch2 | Không đổi | 18,283873 | +3,465577 /2 | Giữ |
 | E5a / E13 | Chưa chạy | Chưa chạy | Kế thừa ASR2, mỗi lần một yếu tố | Trong queue |
-| LLM fine-tune B | Chưa giao | Chưa đo | Gold trước audio | Chờ artifact kiểm hash/tensor |
+| LLM fine-tune nhanh B | Chưa đo | Chưa đo | Artifact, tokenizer parity và train-only đã kiểm | Gold rồi audio ngay sau public |
 
 ASR2 ASR-only: CER **12,871473%**, recall tên **17/26**, P95 **1,912602 giây**; đã qua filter control. [Summary agent](v7-a1-asr2-agent-audio-summary.json) và journal chứa đúng một kết quả cho run audio152.
 
-Public hiện có pub-l5-01 PASS634,5 timeout,149 mẫu0call. **pub-asr2-01 đang chạy634**, sau smoke5 PASS với0 timeout/lỗi, dùng snapshot mới của đúng source đã đo; chưa có kết quả public mới. C chưa có bản Kaggle cùng cấu hình, nên không trùng. Điểm public không dùng tuning.
+Public hiện có pub-l5-01 PASS634,5 timeout,149 mẫu0call. **pub-asr2-01 đã dừng theo người dùng ở117/634 lúc06:39**, giữ output và không resume; chưa tạo submission. Người dùng chuyển public sang Kaggle: smoke ASR2 đang chạy trên acc3, full152 acc1 đã chuẩn bị; chỉ public634 sau gate CUDA152 đúng cấu hình/GPU. Điểm public không dùng tuning.
 
 Dev-B **2/6**, validation **0/2**; ASR2 đủ điều kiện xác nhận dev-B nhưng chưa charge. Validation chỉ sau B hoàn tất train và A3 đã đo hết; BEST chưa là final_candidate. Code B/C đã hợp nhất bằng merge không xung đột;531 unittest với DATA_ROOT và Ruff lint/format toàn repo PASS trước commit. Draft PR#7 giữ mở, không merge main.
 
