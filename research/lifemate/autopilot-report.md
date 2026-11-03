@@ -1,6 +1,20 @@
-# LifeMate — báo cáo tiến độ v4
+# LifeMate — báo cáo tiến độ v5, Phiên 2 (Mac)
 
-Cập nhật 2026-11-03T11:09:12+07:00. Nhánh codex/lifemate-autopilot, [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7) vào main. Nguồn chỉ thị là [v4](codex-mega-prompt-v4.md); không có yêu cầu pause mới. Không merge, force-push, chi tiền hoặc nộp portal.
+Phiên 2 đã tiếp tục ngày 03/11/2026 theo [prompt v5](codex-mega-prompt-v5-phien2.md), trên nhánh codex/lifemate-autopilot và [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7). Phiên 1 phụ trách Kaggle, CUDA, LoRA, validation và bundle cuối. Không merge, force-push, chi tiền hoặc nộp portal.
+
+## Thí nghiệm v5
+
+Audio là thước đo chính, đối chứng là best hiện tại trên cùng 152 ID. Giữ khi delta và cận dưới CI95 đều dương, hoặc delta ít nhất 2 điểm; empty giảm tối đa 2 mẫu, timeout tăng tối đa 3. Controller được lọc gold theo v4; nếu gold qua với CI lower >0, audio chấp nhận delta ít nhất −1. Latency-only cần CI lower >−1 và timeout giảm ít nhất 3 hoặc P95 giảm ít nhất 2 giây, giữ guard empty/timeout. M3 không thay thế phép đo CUDA.
+
+| Task | Đã đo hoặc thực hiện | Quyết định |
+|---|---|---|
+| M0 | 325 unittest và Ruff xanh; state còn 11 khóa, lịch sử v4 lưu nguyên vẹn | Tiếp tục M1/M2; chưa chạy model v5 |
+
+[BEST.json](BEST.json) là cấu hình chuẩn để Phiên 1 đóng gói. Best đầu phiên vẫn là C1+L3+E5: gold 31,811821; audio 14,442356; 8 timeout audio. Training bundle hiện tại khớp cấu hình, không cần render lại ở M0. Dev-B 2/6; validation 0/2 thuộc Phiên 1.
+
+## Kết quả CUDA
+
+Sau git fetch ở M0 chưa có origin/codex/lifemate-cuda hoặc journal CUDA để đọc. Chưa có phép đo CUDA mới; không suy tốc độ từ M3 hoặc CPU/meta.
 
 ## Kết quả đã đo
 
@@ -62,9 +76,9 @@ Không có Kaggle CLI/credential hoặc results mới ở lần kiểm. Dataset/
 
 ## Hàng đợi, ngân sách và giới hạn
 
-Public submission chat đang giữ slot Mac bằng pub-c1-01, source snapshot outputs/submissions/source-01; không khởi trùng hoặc dừng job đó, không dùng public outputs để tuning. Đây là nguồn inference riêng đã đóng băng; không đổi snapshot, weights hoặc bank chung. Các kết quả public không phải bằng chứng quality dev-A/G2 trong báo cáo này. Converter chỉ tạo do-nothing ngoài một source selection đã hoàn tất và có provenance/paired traces; run đang chạy, bị ngắt hoặc thiếu output trong selection bị từ chối để không bỏ actual calls.
+Public C1 đã hoàn tất 634/634 và người dùng tự nộp; không dùng public prediction hoặc điểm để chọn thay đổi. pub-baseline-01 đã dừng tại 27/634, giữ output dở và đánh dấu abandoned-by-user; không resume. Mac hiện không có job model. Snapshot public source-01 được giữ nguyên.
 
-L5 đã preregister ngưỡng 3 giây = ceil(P75 2,427844) của 319 cached turns E5. Code staged ở outputs/l5-prepared-v4-01, kiểm ba test riêng và 313 tests hiện có; chưa tích hợp/chạy model. Chỉ sau khi public reservation được giải phóng mới kiểm base hashes, tích hợp, test/Ruff, commit/push rồi smoke/full. Gate cố định v4 latency; không đổi tiêu chí sau kết quả.
+L5 đã preregister ngưỡng 3 giây = ceil(P75 2,427844) của 319 cached turns E5. Code staged ở outputs/l5-prepared-v4-01, kiểm ba test riêng và 313 tests hiện có; chưa tích hợp/chạy model. M4 sẽ kiểm base hashes, tích hợp, test/Ruff, commit/push rồi smoke/full gold và audio. Gate lựa chọn là v5 latency trên audio.
 
 Dev-B **2/6**, validation **0/2**. Validation khóa tới T10 có số CUDA thật, tối đa hai ứng viên, mỗi ứng viên một lần audio và không chỉnh sau kết quả. Mọi historical charges/provenance giữ nguyên; mỗi model run một journal row và tối đa một summary.
 

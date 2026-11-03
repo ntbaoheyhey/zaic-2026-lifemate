@@ -257,17 +257,71 @@ def v4_assess(report, gate, noop_score=None, gold_score=None, confirmation=None)
     return result
 
 
+def v5_assess(
+    report, gate, noop_score=None, gold_score=None, confirmation=None, gold_report=None
+):
+    """Audio-first Mac selection against the current best, never the baseline.
+
+    A controller's gold filter is eligibility only. Its relaxed audio threshold
+    requires a v4 gold pass with a strictly positive paired lower bound.
+    """
+    if gate not in {"iteration", "latency", "G2", "controller"}:
+        raise ValueError("Unsupported v5 gate")
+    control, candidate, pair = paired_runs(report, "dev-A", "live-audio")
+    checks = v4_score_checks(control, candidate, pair)
+    gold_result = None
+    if gate == "controller":
+        if gold_report is None:
+            raise ValueError("Controller confirmation requires its paired gold filter")
+        gold_result = v4_assess(gold_report, "iteration")
+        checks["gold_filter_passed"] = gold_result["passed"]
+        checks["gain"] = checks["gain"] or (
+            gold_result["passed"]
+            and gold_result["ci95"][0] > 0
+            and pair["delta_points"] >= -1.0
+        )
+    if gate == "latency":
+        p95 = [run.get("p95_seconds") for run in (control, candidate)]
+        measured = all(
+            isinstance(value, (int, float)) and math.isfinite(value) and value >= 0
+            for value in p95
+        )
+        checks["gain"] = pair["ci95"][0] > -1.0 and (
+            control["timeouts"] - candidate["timeouts"] >= 3
+            or (measured and p95[0] - p95[1] >= 2.0)
+        )
+    return {
+        "gate": gate,
+        "rule_version": "v5",
+        "passed": all(checks.values()),
+        "checks": checks,
+        "delta_points": pair["delta_points"],
+        "ci95": pair["ci95"],
+        "candidate_score": candidate["score"],
+        "gold_filter": gold_result,
+        "m3_timing_observation": {
+            role: {key: run.get(key) for key in ("timeouts", "p95_seconds")}
+            for role, run in (("control", control), ("candidate", candidate))
+        },
+        "cuda_verified": False,
+        "note": "Control must be the current audio best on identical IDs. Gold filtering is not audio quality evidence. CUDA selection belongs to session 1.",
+    }
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--report", required=True)
     p.add_argument(
-        "--gate", choices=["iteration", "latency", "G1-pre", "G1", "G2"], required=True
+        "--gate",
+        choices=["iteration", "latency", "G1-pre", "G1", "G2", "controller"],
+        required=True,
     )
     p.add_argument("--legacy", action="store_true", help="Reproduce v2.1 decisions")
-    p.add_argument("--rule-version", choices=["v3", "v4"], default="v4")
+    p.add_argument("--rule-version", choices=["v3", "v4", "v5"], default="v5")
     p.add_argument("--noop-score", type=float)
     p.add_argument("--gold-score", type=float)
     p.add_argument("--confirmation")
+    p.add_argument("--gold-report", help="Paired gold filter for a v5 controller")
     p.add_argument("--output", required=True)
     args = p.parse_args()
     if Path(args.output).exists():
@@ -275,14 +329,20 @@ def main():
     assess_gate = (
         legacy_assess
         if args.legacy
-        else {"v3": v3_assess, "v4": v4_assess}[args.rule_version]
+        else {"v3": v3_assess, "v4": v4_assess, "v5": v5_assess}[args.rule_version]
     )
+    extra = {}
+    if args.gold_report:
+        if args.legacy or args.rule_version != "v5":
+            p.error("--gold-report is only available under v5")
+        extra["gold_report"] = json.loads(Path(args.gold_report).read_text())
     result = assess_gate(
         json.loads(Path(args.report).read_text()),
         args.gate,
         args.noop_score,
         args.gold_score,
         json.loads(Path(args.confirmation).read_text()) if args.confirmation else None,
+        **extra,
     )
     atomic_json(args.output, result)
     print(json.dumps(result))
