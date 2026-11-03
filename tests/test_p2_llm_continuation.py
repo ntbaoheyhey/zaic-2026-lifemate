@@ -42,7 +42,7 @@ class ContinuationTests(unittest.TestCase):
             for name in ["adapter_model.safetensors", "training.pt"]:
                 (checkpoint / name).write_bytes(b"synthetic checkpoint")
             selected, hashes = verified_checkpoint(result, dataset)
-            self.assertEqual(selected, checkpoint)
+            self.assertEqual(selected, checkpoint.resolve())
             self.assertEqual(len(hashes), 3)
             data.write_text("changed data\n")
             with self.assertRaisesRegex(ValueError, "bytes changed"):
