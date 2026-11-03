@@ -1,6 +1,6 @@
-# HANDOFF v7 Phiên A — 2026-11-04T04:50:24+07:00, commit nền cd87ddf
+# HANDOFF v7 Phiên A — 2026-11-04T04:53:42+07:00, commit nền bf5e4af
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-ASR2 Mac full152 đang chạy: supervisor88563/worker88564, bắt đầu 2026-11-04T04:50:24+07:00; PID/command/start thật đã kiểm. Log outputs/logs/v7-a1-asr2-mlx-152-01.log. Smoke2 qua, mọi audio turn đủ; chưa có kết quả full.
+ASR2 agent audio smoke2 đang chạy: supervisor88936/worker88937, bắt đầu 2026-11-04T04:53:42+07:00; PID/command/start thật đã kiểm. Log outputs/logs/v7-a1-asr2-agent-audio-smoke2-01.log. BEST chỉ đổi ASR; full152 sau smoke.
 ## BEST
 C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
 ## Đã xong
@@ -11,6 +11,7 @@ A4 --current-read-prompt mặc định tắt, không ép call/retry. Gold152:31,
 464 unittest với DATA_ROOT và Ruff PASS ở code commit gần nhất. Mỗi run đúng một journal row và tối đa một summary; không sửa source trong gold/audio.
 A4 argument diagnostic:38 cặp read lệch argument cùng tên duy nhất;23 cặp thêm optional,12 lệch chuỗi strict,4 fuzzy,1 thiếu optional (chồng lấp).25 trường thừa đều không rỗng, không khớp default; chưa chứng minh nguyên nhân ngữ nghĩa.
 ASR2 B giao đã kiểm full hash MLX8/FP16, đúng base/revision/licence, layer merge và tensor; không nạp model. E5a530 ví dụ và hash T009 đã kiểm, đều thuộc train1081.
+ASR2 Mac ASR152 PASS: CER12,871473%, tên17/26, P95 1,912602 giây so control1,776083; mọi audio turn đủ. ASR smoke2/full đều journal một lần, summary giữ ở outputs; chưa kết luận chất lượng agent.
 ## Hàng đợi Mac
 Ưu tiên LLM B sẵn: gold152 theo v4 và guard ask_plus_action/rare rồi audio152. Chưa có handoff LLM.
 ASR2: v7-a1-asr2-mlx-smoke2-01 rồi v7-a1-asr2-mlx-152-01; so ASR của BEST, CER giảm/recall tên không giảm/P95 tăng≤1 giây. Qua lọc mới BEST+chỉ ASR2 agent smoke2/audio152.
