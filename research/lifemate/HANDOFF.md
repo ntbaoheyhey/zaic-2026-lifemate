@@ -1,8 +1,9 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T20:29:35+07:00, commit nền 86f6795
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T20:30:15+07:00, commit nền 635a088
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 M4 audio hoàn tất 152/152 lúc 20:26:20, returncode=0; supervisor/worker cũ 62266/62267 đã thoát.
 L5 giữ theo v5 latency: audio 14,818296, delta +0,375940, CI95 [0; 1,127820]; timeout 8→1, P95 28,0554 giây.
-R1 đã tích hợp sau khi xác minh PID cũ thoát và base/patch hash khớp; 361 unittest đầy đủ cùng Ruff xanh. Chuẩn bị smoke 10.
+R1 smoke 10 đang chạy: supervisor PID 91816, worker PID 91817, bắt đầu 2026-11-03T20:30:15+07:00.
+Log outputs/logs/m7-r1-gold-smoke-v5-01-worker.log; output outputs/m7-r1-gold-smoke-v5-01.jsonl; dự kiến khoảng 3 phút. Giữ source đang dùng bất biến.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST mới C1+L3+E5+L5: native, block-repeated-calls, min-generation-seconds=3; bank E5-v4-02, budget 2.048 token.
 LLM Qwen3.5-4B 4-bit; ASR Qwen3-ASR 0.6B 8-bit, Vietnamese; không context/postprocess/adapter.
@@ -21,7 +22,7 @@ M5 E13 prompt/renderer đã có code/test, chưa evaluation. M6 E5a có 530 trai
 ## Task kế tiếp và hàng đợi
 Theo yêu cầu mới, ưu tiên R1 ngay sau M4; rồi E13/E5a. Queue giữ đầy đủ ID, command, conditions; đã kế thừa L5.
 State p2_v5.m7_read_batch giữ base/patch/integrated hash; không áp lại patch đã tích hợp.
-Full unittest với LIFEMATE_DATA_ROOT và Ruff đã qua; commit/push rồi queue M7-R1-gold-smoke-v5-01.
+Code R1 đã commit/push sau 361 unittest và Ruff xanh; đợi smoke xong rồi full gold theo queue, không khởi model trùng.
 R1 full gold dùng v4 iteration; chỉ nếu qua mới audio v5 controller với matching gold summary. Không chọn bằng chạy lại riêng mẫu timeout.
 Nếu BEST đổi tiếp, sửa cờ kế thừa của các queue chưa chạy; mỗi thí nghiệm một yếu tố, giữ source đang dùng bất biến.
 ## Ngân sách (dev-B x/6)
