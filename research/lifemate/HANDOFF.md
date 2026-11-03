@@ -1,7 +1,7 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:58:50+07:00, commit nền 8e44d58
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T17:02:20+07:00, commit nền 585c7df
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M4 gold smoke đang chạy: supervisor PID 36141, worker PID 36142; bắt đầu 2026-11-03T16:57:40+07:00.
-Log outputs/logs/m4-l5-gold-smoke-v5-01-worker.log; output outputs/m4-l5-gold-smoke-v5-01.jsonl; dự kiến khoảng 3 phút.
+M4 L5 smoke đã xong 10/10, exit 0; không timeout hoặc lỗi thực thi, giữ mọi actual call.
+Chuẩn bị full gold 152 rồi full audio 152 với min-generation-seconds=3; chỉ audio quyết định giữ/bỏ.
 Nguồn chỉ thị v5 Phiên 2; user_paused=false. Người dùng yêu cầu giữ phiên hoạt động và cập nhật job trực tiếp.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048 token.
@@ -18,7 +18,7 @@ A2-short 512 ký tự: CER 22,3103%, recall 14/26, P95 2,3322; discard vì CER t
 M3 audio bf16: 15,911654, delta +1,469298, CI95 [−0,768405; 4,147165], timeout 9, lỗi thực thi 0.
 M3 empty tăng 5→6; các guard qua nhưng điểm không đạt nhánh CI hoặc delta ≥2. BEST không đổi.
 M3 summary: research/lifemate/m3-a1-audio-v5-summary.json; một journal row cho full run, không chạy lại.
-M4 CPU: L5 patch đúng base hashes, ngưỡng 3 giây, mặc định tắt; code/test đã commit.
+M4: code đúng base hashes và smoke 10 đã qua; ngưỡng 3 giây giữ nguyên, chưa full evaluation.
 M5 CPU: E13 asr-aware-prompt và renderer có code/test; mặc định tắt, chưa model evaluation.
 M6 CPU: outputs/e5a-audio-fewshot-v5-01 có 530 train với T009 ASR, tối đa 892 token; chưa agent evaluation.
 E5a giữ context/call/result/ranking; T009 không chạy lại. Các source đang dùng phải bất biến.
