@@ -36,7 +36,9 @@ Mọi notebook/dataset private; link/danh tính chỉ ở metadata local ngoài 
 ## Ngân sách
 Dev-B 2/6, validation 0/2; không dùng thêm. Tensor logic hiện tại 5.321.691.648; gồm phụ lượng tử 5.471.715.840; FT1 phải đếm lại, LLM <5B và tổng <6B.
 ## Reservation của phiên submission
-pub-l5-01 active; model-research-asr released; hai llm-backup waiting. Không khởi chạy model MPS mới khi có reservation active; giữ nguyên reservation và metadata của phiên khác.
+pub-l5-01 released (04/11 02:03 VN); model-research-asr released; hai llm-backup waiting. Không khởi chạy model MPS mới khi có reservation active; giữ nguyên reservation và metadata của phiên khác.
+pub-l5-01 đã xong: validator PASS 634/634, 5 timeout, 149 mẫu 0 call, 0 điền bổ sung; suất Mac của phiên submission đã giải phóng. File và summary ở outputs/submissions/pub-l5-01/.
+
 ## Đã bỏ qua vì bị cấm
 Không MPS job mới khi reservation active; CPU ASR là ngoại lệ đã cho phép và đã xong. Không browser, helper, public Kaggle, portal, Drive, trả phí hoặc merge main. Không tạo lịch mới.
 ## Việc người dùng làm

@@ -1,4 +1,4 @@
-# Public test submissions — 03/11/2026
+# Public test submissions — 04/11/2026
 
 Bộ kit v3.2.0 có 634 mẫu. Đây là các file tạo bằng inference local, không có
 nhãn public, không tinh chỉnh theo prediction hoặc điểm public. Người dùng tự
@@ -6,6 +6,7 @@ upload; Codex không nộp bài trên portal.
 
 | Bản | Cấu hình | Trạng thái | SHA-256 của submission.jsonl | Điểm public |
 |---|---|---|---|---|
+| pub-l5-01 | C1+L3+E5+L5: BEST chốt lúc bắt đầu; không sinh lượt mới khi còn dưới 3 giây | PASS 634/634; 5 timeout; 149 mẫu 0 call; 0 điền bổ sung | `21f0bf7c91620204302912781e83fa40b7e3b77e6353ce57d8615c6d0846b5a1` | |
 | pub-c1-01 | C1+L3+E5: native, chặn call lặp, few-shot train gốc tối đa 2.048 token | PASS 634/634; 37 timeout; 0 điền bổ sung | `5951464a841d040e0fe7b74a4bce2bc0adc4ffed82348cd35d3f2babfcefa25b` | 18.86000 |
 | pub-baseline-01 | Baseline JSON-action; không flag tùy chọn | Đã dừng theo người dùng ở 27/634; chưa có file nộp | Chưa có | |
 
@@ -15,27 +16,39 @@ không adapter. E5 đã được giữ theo luật v4 trên dev-A gold: delta +2
 delta ≥2, không phải bằng chứng tăng có ý nghĩa thống kê. Cấu hình được chốt
 trước lượt public; không dùng public để điều chỉnh policy. CUDA chưa xác minh.
 
-Hai bản cùng model, ASR, tối đa 10 lượt, 256 token/lượt, context 16.384 token
-và ngân sách phối hợp 30 giây gồm ASR. Mỗi bản dùng process public riêng và
-một ToolEnv cho mỗi mẫu, giữ toàn bộ call thực tế. Snapshot inference nằm ở
-`outputs/submissions/source-01`; mỗi lượt có một dòng journal và một summary.
+Các lượt dùng cùng model, ASR, tối đa 10 lượt, 256 token/lượt, context 16.384
+token và ngân sách phối hợp 30 giây gồm ASR. Mỗi lượt dùng process public riêng,
+một ToolEnv cho mỗi mẫu và giữ toàn bộ call thực tế. Bản pub-c1-01 dùng snapshot
+`outputs/submissions/source-01`; pub-l5-01 dùng `outputs/submissions/source-02`
+từ commit `9bd7c5f64d407c9b506b30e76d597477f9db4014`. Mỗi run hoàn tất
+có một dòng journal và một summary; baseline dở giữ nguyên, không chạy lại.
 
 Sau khi hoàn tất, file của mỗi bản nằm tại `outputs/submissions/<bản>/`:
 `submission.jsonl`, `description.txt`, `description.vi.txt`, `summary.json`.
 Các output này chỉ lưu local, không commit. Định dạng đã xác minh và lệnh
 validator ở `docs/submission-format.md`.
 
-Thứ tự nộp: `pub-c1-01` trước, `pub-baseline-01` sau. Chọn **Public test data**
-và **SLM / Based on small models**, tổng inference **<6B**. Điền điểm public vào cột cuối hoặc gửi lại
-trong chat. Điểm chỉ dùng để so sánh hai cấu hình tổng thể, không chỉnh từng
-mẫu hoặc tạo dữ liệu train. Không tự tạo thêm biến thể để thử leaderboard.
+Bản mới để người dùng tự nộp là **pub-l5-01**. Chọn **Public test data**
+và **Based on small models (<6B)**. Gửi lại điểm public để ghi vào cột cuối.
+Điểm chỉ được ghi nhận ở mức cấu hình, không chỉnh từng mẫu hoặc tạo dữ liệu
+train. Phiên submission này không tự tạo thêm biến thể.
 
 Người dùng xác nhận ngày 03/11: giới hạn SLM áp dụng là tổng inference <6B.
 Tổng khai báo của pipeline là 5.597.873.664 tham số; audit tensor local cũng dưới 6B.
-Bản chính: P50 15,5176 s, P95 30,0243 s trên M3 Pro; ngân sách phối hợp 30 s.
+Bản pub-c1-01: P50 15,5176 s, P95 30,0243 s trên M3 Pro; ngân sách phối hợp 30 s.
 37 timeout vẫn có prediction và hash thực tế; không chạy lại hoặc thay call.
 
 Điểm 18.86000 của pub-c1-01 được ghi từ ảnh leaderboard do người dùng gửi,
 thời điểm nộp 03/11/2026 13:11:11 (VN). Không thay đổi configuration hoặc prediction
 sau khi xem điểm. Baseline đã dừng theo yêu cầu người dùng ở 27/634 mẫu;
 không tạo file nộp và không tự tiếp tục. Output dở được giữ nguyên để kiểm provenance.
+
+Bản pub-l5-01 hoàn tất ngày 04/11: validator PASS đủ 634 ID duy nhất, đúng thứ tự,
+không điền mẫu thiếu và không có lỗi thực thi. Timeout giảm 37 xuống 5 so với
+pub-c1-01; số mẫu không có call giữ nguyên 149. P50 15,6534 s,
+P95 27,5898 s; tổng thời gian 2,9203 giờ.
+Cả 19 call thực tế trong 4 mẫu timeout có call đều được giữ; một mẫu timeout
+không có call. Không chạy lại hoặc chọn lại kết quả public.
+L5 chỉ chặn bắt đầu lượt sinh mới khi còn dưới 3 giây. Cấu hình không fine-tune;
+tổng khai báo 5.597.873.664, audit tensor kể cả phụ trợ lượng tử hóa 5.471.715.840.
+Mô tả tiếng Anh 664 ký tự, tiếng Việt 572 ký tự. Điểm public của bản này chưa có.
