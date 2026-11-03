@@ -109,6 +109,7 @@ def copy_checkpoint(source, target):
         "model.safetensors.index.json",
         "README.md",
         "download-manifest.json",
+        "run.json",
     }
     target.mkdir(parents=True)
     for path in source.iterdir():

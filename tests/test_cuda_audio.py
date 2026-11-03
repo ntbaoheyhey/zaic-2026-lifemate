@@ -1,5 +1,6 @@
 import copy
 import json
+import struct
 import sys
 import tempfile
 import unittest
@@ -17,6 +18,78 @@ from test_submission_runtime import SyntheticEnv
 
 
 class CudaAudioTests(unittest.TestCase):
+    def merged_fixture(self, root, *, asr):
+        raw = json.dumps(
+            {"weight": {"dtype": "F16", "shape": [2, 2], "data_offsets": [0, 8]}}
+        ).encode()
+        (root / "model.safetensors").write_bytes(
+            struct.pack("<Q", len(raw)) + raw + b"\x00" * 8
+        )
+        (root / "config.json").write_text("{}")
+        record = {
+            "status": "export-complete",
+            "base_model": "synthetic/model",
+            "base_revision": "pinned",
+            "base_parameters": 4,
+            "saved_tensor_elements": 4,
+            "merged_layers_verified": 1,
+            "best_loss": 0.5,
+            "training_completed": asr,
+            "adapter_sha256": "adapter-hash",
+            "checkpoint_sha256": {"adapter_model.safetensors": "adapter-hash"},
+            "merged_layer_sha256": {"weight": "layer-hash"},
+            "files_sha256": {p.name: digest(p) for p in root.iterdir()},
+        }
+        (root / "run.json").write_text(json.dumps(record))
+        expected = {
+            "repo_id": record["base_model"],
+            "revision": record["base_revision"],
+            "base_parameter_count": 6,
+        }
+        return record, expected
+
+    def test_merged_cpu_export_uses_actual_tied_count_and_preserves_audit(self):
+        for asr in (False, True):
+            with self.subTest(asr=asr), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                record, expected = self.merged_fixture(root, asr=asr)
+                result = verify_checkpoint(root, expected, converted=asr)
+                self.assertEqual(result["tensor_elements_conservative"], 4)
+                self.assertEqual(result["manifest"]["conversion"], record)
+                self.assertIn("run.json", result["files_sha256"])
+                (root / "config.json").write_text('{"changed":true}')
+                with self.assertRaisesRegex(ValueError, "bytes differ"):
+                    verify_checkpoint(root, expected, converted=asr)
+
+    def test_merged_checkpoint_rejects_incomplete_wrong_pin_and_false_count(self):
+        for asr in (False, True):
+            with self.subTest(asr=asr), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                record, expected = self.merged_fixture(root, asr=asr)
+                changes = [
+                    {"base_revision": "wrong"},
+                    {"merged_layers_verified": 0},
+                    {"best_loss": float("nan")},
+                    {"base_parameters": 3},
+                    {"training_completed": False} if asr else {"checkpoint_sha256": {}},
+                ]
+                for change in changes:
+                    (root / "run.json").write_text(json.dumps({**record, **change}))
+                    with self.subTest(change=change), self.assertRaises(ValueError):
+                        verify_checkpoint(root, expected, converted=asr)
+
+    def test_merged_export_rejects_conflicting_download_manifest(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            record, expected = self.merged_fixture(root, asr=False)
+            pin = {**expected, "conversion": record}
+            (root / "download-manifest.json").write_text(json.dumps(pin))
+            verify_checkpoint(root, expected)
+            pin["conversion"] = {**record, "best_loss": 0.1}
+            (root / "download-manifest.json").write_text(json.dumps(pin))
+            with self.assertRaisesRegex(ValueError, "records differ"):
+                verify_checkpoint(root, expected)
+
     def test_watchdog_memory_coverage_is_reported_without_inventing_missing_peaks(self):
         ids = ["synthetic-a", "synthetic-b"]
         predictions = [{"id": sid} for sid in ids]

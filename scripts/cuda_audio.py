@@ -17,8 +17,72 @@ from submission_runtime import (
 )
 
 
+def verify_merged_checkpoint(path, expected, *, asr):
+    """Accept only a pinned CPU export whose merged bytes and counts still match."""
+    record = json.loads((path / "run.json").read_text())
+    if (
+        record.get("status") != "export-complete"
+        or record.get("base_model") != expected["repo_id"]
+        or record.get("base_revision") != expected["revision"]
+        or record.get("merged_layers_verified", 0) <= 0
+        or not isinstance(record.get("best_loss"), (int, float))
+        or not math.isfinite(record["best_loss"])
+    ):
+        raise ValueError("Merged checkpoint lacks pinned layer-verified provenance")
+    if asr:
+        if not record.get("training_completed") or not record.get("adapter_sha256"):
+            raise ValueError("Merged ASR requires its completed training audit")
+    elif not record.get("checkpoint_sha256") or not record.get("merged_layer_sha256"):
+        raise ValueError("Merged LLM requires its selected adapter and layer audit")
+    expected_files = record["files_sha256"]
+    actual = {
+        p.name
+        for p in path.iterdir()
+        if p.is_file() and p.name not in {"run.json", "download-manifest.json"}
+    }
+    if actual != set(expected_files) or any(
+        Path(name).name != name or digest(path / name) != value
+        for name, value in expected_files.items()
+    ):
+        raise ValueError("Merged checkpoint bytes differ from its export")
+    manifest = path / "download-manifest.json"
+    if manifest.exists():
+        info = json.loads(manifest.read_text())
+        if (
+            info.get("conversion") != record
+            or info.get("repo_id") != expected["repo_id"]
+            or info.get("revision") != expected["revision"]
+        ):
+            raise ValueError("Merged checkpoint download/export records differ")
+    headers, _ = read_headers(path)
+    count = sum(math.prod(v["shape"]) for v in headers.values())
+    if (
+        not headers
+        or any(v["dtype"] != "F16" for v in headers.values())
+        or count != record["base_parameters"]
+        or count > expected["base_parameter_count"]
+        or (not asr and count != record["saved_tensor_elements"])
+    ):
+        raise ValueError("Merged FP16 tensor count differs from the audited export")
+    return {
+        "manifest": {
+            "repo_id": record["base_model"],
+            "revision": record["base_revision"],
+            "conversion": record,
+        },
+        "tensor_elements_conservative": count,
+        "files_sha256": {
+            str(p.relative_to(path)): digest(p)
+            for p in sorted(path.rglob("*"))
+            if p.is_file() and ".cache" not in p.parts
+        },
+    }
+
+
 def verify_checkpoint(path, expected, *, converted=False):
     path = Path(path)
+    if (path / "run.json").exists():
+        return verify_merged_checkpoint(path, expected, asr=converted)
     info = json.loads((path / "download-manifest.json").read_text())
     if any(info.get(k) != expected[k] for k in ("repo_id", "revision")):
         raise ValueError("Model checkpoint does not match the bundle pin")

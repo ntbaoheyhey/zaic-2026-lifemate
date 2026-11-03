@@ -132,13 +132,15 @@ class SubmissionPackageTests(unittest.TestCase):
             source, target = Path(tmp) / "source", Path(tmp) / "target"
             source.mkdir()
             (source / "config.json").write_text("{}")
+            (source / "run.json").write_text('{"status":"export-complete"}')
             (source / "model.safetensors").write_bytes(b"synthetic weights")
             (source / "auth.json").write_text(json.dumps({"private": "not packaged"}))
             (source / ".cache").mkdir()
             (source / ".cache/private").write_text("not packaged")
             copy_checkpoint(source, target)
             self.assertEqual(
-                {p.name for p in target.iterdir()}, {"config.json", "model.safetensors"}
+                {p.name for p in target.iterdir()},
+                {"config.json", "model.safetensors", "run.json"},
             )
             (target / "config.json").write_text('{"changed":true}')
             self.assertEqual((source / "config.json").read_text(), "{}")
