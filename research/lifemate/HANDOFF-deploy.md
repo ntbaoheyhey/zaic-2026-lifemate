@@ -21,13 +21,13 @@ Chunk2048 không cải thiện prefill đầu (6,6722 so6,3893 giây), lượt s
 Report giữ fingerprint BEST/package/template, runtime, đối chiếu call/hash; không tạo summary thứ hai.
 C2 v7-c-prefill2048-a152-01 BLOCKED do parent smoke4timeout; đã preflight4 nhưng không upload/push. Giữ nguyên artifact.
 Public runner đã tích hợp frozen gate, shard317, smoke5 riêng và exact runtime; preflight4 tổng hợp, 482 unittest và Ruff327 PASS. Chưa chạy public.
-Đã merge A tại 5b642f3; runner chunk2048: full unittest 475 PASS, Ruff 324 file PASS. Public chưa gửi.
+Đã merge A tại a2f62f6; 486 unittest và Ruff329 PASS. Public chưa gửi; snapshot CUDA giữ nguyên.
 A4 gold152 đang chạy bên A từ03:19:56; ASR FT đã bỏ vì timeout5 so1. C không sửa source hoặc state của A.
 Không chạy model Mac, không dùng acc2/acc4/acc5, không dùng dev-B/validation, không ghi BEST.
 ASR manifest đã sort file để tái lập hash, test byte-identical PASS; chỉ áp dụng snapshot CUDA mới, không sửa snapshot đang chạy.
 ## Giờ GPU (acc1, acc3)
 Quota kiểm trực tiếp 02:26 VN: acc1 còn 24,04 giờ; acc3 còn 28,54 giờ trước EOS20.
-Acc1: ba 404 có lastRun từ tháng8–9, không thể còn phiên12giờ. Run gần nhất từng ERROR; cần query đúng enum sau03:25:xx trước push.
+Acc1: newest run ERROR xác minh03:27; ba404 là run tháng8–9 quá tuổi phiên12giờ. Blocker inventory đã giải quyết; không có job GPU active.
 Nếu cả hai hết giờ thì chờ reset 07/11 07:00 VN; không mượn tài khoản B.
 ## Việc người dùng làm
 acc3, notebook-zaic26-v6-cuda-eos-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.

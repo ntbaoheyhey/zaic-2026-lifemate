@@ -149,6 +149,11 @@ def main():
             p.add_argument("--fewshot-token-budget", type=int, default=2048)
             p.add_argument("--min-generation-seconds", type=float, default=0.0)
             p.add_argument("--asr-aware-prompt", action="store_true")
+            p.add_argument(
+                "--current-read-prompt",
+                action="store_true",
+                help="Experimental native prompt: use current read evidence when needed",
+            )
             p.add_argument("--batch-grounded-reads", action="store_true")
         else:
             p.add_argument("--predictions", required=True)
@@ -157,6 +162,8 @@ def main():
     if args.command == "infer":
         if args.asr_aware_prompt and args.controller != "native":
             parser.error("--asr-aware-prompt supports --controller native only")
+        if args.current_read_prompt and args.controller != "native":
+            parser.error("--current-read-prompt supports --controller native only")
         if args.batch_grounded_reads and args.controller != "native":
             parser.error("--batch-grounded-reads supports --controller native only")
         if (
@@ -429,6 +436,7 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 soft_stop_seconds=getattr(args, "soft_stop_seconds", 0.0),
                 min_generation_seconds=getattr(args, "min_generation_seconds", 0.0),
                 asr_aware_prompt=getattr(args, "asr_aware_prompt", False),
+                current_read_prompt=getattr(args, "current_read_prompt", False),
                 batch_grounded_reads=getattr(args, "batch_grounded_reads", False),
                 fewshot_bank=fewshot_bank,
                 fewshot_token_budget=getattr(args, "fewshot_token_budget", 2048),

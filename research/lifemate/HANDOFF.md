@@ -1,29 +1,30 @@
-# HANDOFF v7 Phiên A — 2026-11-04T02:26:09+07:00, commit nền 0afc5fc
+# HANDOFF v7 Phiên A — 2026-11-04T03:19:57+07:00, commit nền 4345d3c
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-A0 đã mở lại theo prompt v7; user_paused=false. A1 full152 đang chạy: supervisor PID 16908, worker 16909, bắt đầu 2026-11-04T02:27:03+07:00; đã kiểm command và start time thật.
-Lịch cũ LifeMate v6 mỗi giờ đã ACTIVE, đọc prompt v7 A; không tạo lịch mới. Chỉ dừng khi người dùng nhắn dừng.
+A4 gold152 đang chạy: supervisor59796/worker59797, bắt đầu 2026-11-04T03:19:56+07:00; identity PID/command/start đã kiểm. Log outputs/logs/v7-a4-current-read-gold-01.log. Dự kiến khoảng40 phút theo control, chưa đo đủ.
+user_paused=false; lịch cũ v6 ACTIVE. Smoke2 đã qua; source giữ nguyên trong khi gold chạy. Chấm v4 khi đủ152, qua mới audio; BEST chưa đổi.
 ## BEST
-C1+L3+E5+L5: gold 32,425856; audio 14,818296; timeout 1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
-ASR fine-tune models/v6-asr-ft-8bit-01 đã qua bộ lọc CER 14,0752% so 20,6708%; tên 15/26 so 11/26; P95 ASR 1,9093 giây. Smoke agent2 đã qua; chưa chứng minh agent full152.
+C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
 ## Đã xong
-A0: 457 unittest với DATA_ROOT, Ruff lint/format 311 file PASS; sáu file code/notebook cũ đã commit 0afc5fc để C tiếp quản, chưa push notebook Kaggle.
-CLI chỉ chuẩn hoá đường dẫn provenance thành tương đối; không đổi cấu hình hay xử lý model. Full unittest và Ruff PASS trước commit.
-Đã lưu codex-v7-A.md, viết AGENTS v7, sao chép outputs/BEST.json, tạo outputs/handoff; giữ nguyên metadata/reservation lịch sử và ngân sách.
-A4 CPU: gold thiếu/không khớp 80/143 read (35 thiếu tên/số call, 45 sai argument); 70 trước write. Train có 905/1123 read trước write. Báo cáo read-call-gap-v7.json, 460 tests và Ruff PASS. Chưa sửa source đang chạy.
+A0: lưu prompt v7, AGENTS, bản sao outputs/BEST, thư mục handoff; WIP code Kaggle/EOS20 bàn giao C đã commit/push. CLI provenance dùng đường dẫn tương đối.
+A1 full152 chỉ thay ASR FT MLX8: audio17,521075, delta+2,702780, CI95[−3,120479;8,192961]; 5 timeout so1, P95 29,5311. BỎ vì vượt guard timeout+3 dù đủ ngưỡng tăng điểm. Empty guard qua; không tạo public.
+A1 đủ ID/data/config; source/hash được kiểm; đúng một journal row và summary research/lifemate/v7-a1-asr-ft-audio-summary.json. Không chạy lại để tìm số đẹp.
+A4: một launch bị CLI chặn --limit trước nạp model; journal riêng, sửa bằng subset manifest và run ID mới; không đổi source hay output.
+A4 CPU: gold80/143 read chưa khớp (35 thiếu tên/số call,45 sai argument),70 trước write;46/68 mẫu thiếu read có history. Train905/1123 read trước write. read-call-gap-v7.json chỉ aggregate.
+464 unittest với DATA_ROOT và Ruff PASS; gồm 4 test A4 về mặc định, CLI, pipeline và actual-call accounting. E5a bank530 ví dụ train gốc, hash transcript T009 đã kiểm; chưa chạy model E5a/E13.
 ## Hàng đợi Mac
-Log outputs/logs/v7-a1-asr-ft-audio-01.log; dự kiến khoảng 43 phút theo control, không phải cam kết. Không sửa source đang chạy.
-A1 v7-a1-asr-ft-audio-01: BEST chỉ đổi ASR, 152 dev-A audio cùng control m4-l5-audio-v5-01; output mới, không lặp smoke đã qua.
-A3 LLM từ B: gold152 qua gate v4 rồi audio152; ưu tiên trước public. A4 thiếu call đọc; A5 E5a rồi E13; A6 chỉ khi đủ gate.
-A2 tạo public khi BEST đổi, tối đa hai/ngày, kiểm cuda.json tránh trùng; không đọc prediction public để tuning.
+A3 ưu tiên khi B giao LLM: gold152 qua gate v4 và guard ask_plus_action/rare rồi audio152. Chưa có model sẵn.
+A4 prompt đọc bằng chứng hiện tại: smoke rồi gold; qua thì audio, chỉ giữ theo gate v7. E5a rồi E13 sau đó trên BEST.
+A2 chỉ khi BEST đổi; tối đa hai/ngày, kiểm cuda.json tránh trùng, ưu tiên đánh giá B đang chờ. Dev-B chỉ khi BEST hơn L5≥3; validation khi B xong và A3 đã đo hết.
 ## Model từ phiên B đã đo / đang chờ
-Chưa có outputs/handoff/models.json; không tự kiểm/push Kaggle. B sở hữu acc2/acc4/acc5, C acc1/acc3 và outputs/handoff/cuda.json.
-Hai job LLM đã gửi trước v7; trạng thái hiện tại do B xác minh. Chưa có LLM fine-tune được A đo.
+Chưa có outputs/handoff/models.json tại lần kiểm sau A1. B sở hữu acc2/acc4/acc5; A không gọi/push Kaggle. LLM handoff sẽ có mlx_4bit, fp16_merged, hash và tensor; A kiểm lại trước chạy.
+Đã fetch nhánh B/C; chưa merge vì BEST chưa đổi. Không sửa file handoff/state của B/C.
 ## Submission public (bản, cấu hình, timeout, 0 call, điểm nếu có)
-pub-l5-01: L5, PASS634; 5 timeout, 149 mẫu 0 call; điểm người dùng báo 18,87000. Giữ pub-baseline-01 abandoned-by-user.
-Reservation pub-l5-01/model-research-asr released; hai llm-backup waiting; không sửa metadata của phiên khác.
+pub-l5-01: L5, PASS634;5 timeout,149 mẫu0call; điểm người dùng báo18,87000. Không đọc prediction public hoặc dùng điểm tuning; giữ pub-baseline-01 abandoned-by-user.
+C handoff lúc02:50:19: EOS20 trượt timeout, chưa qua CUDA152, chưa có public. Không suy số Mac/smoke thành A30.
+Reservation pub-l5-01/model-research-asr released; hai llm-backup waiting; giữ metadata phiên khác. Mọi active mới chặn model Mac mới.
 ## Ngân sách
-Dev-B 2/6, validation 0/2; chưa dùng thêm. Tổng tensor bảo thủ ASR FT + LLM hiện tại 5.471.715.840, LLM logic 4.539.265.536.
-Không helper/browser/Kaggle push/Drive/portal/public dataset; không chạy lại thí nghiệm đã bỏ hay T009.
+Dev-B2/6, validation0/2, chưa dùng thêm. Tensor thật kiểm từ header: LLM4.539.265.536;ASR782.426.112;tổng bảo thủ5.471.715.840.
+Không helper/browser/Kaggle push/Drive/portal/public dataset; không đổi allowlist hoặc train lại ASR trong A.
 ## Việc người dùng làm
-B/C tiếp tục phần việc theo prompt riêng; A không chờ xác nhận. Notebook/dataset cần Share group Zalo AI Challenge 2026 quyền xem, vẫn private; người dùng tự upload portal khi có bản PASS.
-Mốc BTC phải kiểm submission-checklist; không khẳng định mốc chưa xác minh.
+Không cần xác nhận để A tiếp tục. Người dùng tự Share notebook/dataset group Zalo AI Challenge 2026 quyền xem, giữ private; tự upload portal khi có bản PASS.
+Chưa có bản public mới; mốc BTC theo submission-checklist, chưa khẳng định mốc chưa xác minh.
