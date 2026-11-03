@@ -1,7 +1,6 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:45:18+07:00, commit nền 7ec8f60
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:47:57+07:00, commit nền 746d4b0
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M2 control ASR-only đang chạy: supervisor PID 11970, worker PID 11971, bắt đầu 2026-11-03T15:45:37+07:00.
-Log outputs/logs/m2-control-asr-v5-01-worker.log; output outputs/m2-control-asr-v5-01, dự kiến vài phút.
+M2 control đã xong đủ 152 mẫu/534 audio, exit 0. Chuẩn bị chuyển original ASR sang bf16 cho A1.
 Đã kiểm PID, command và start time bằng job_status và ps; remote khớp nhánh Mac.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md. user_paused=false trong p2_v5; không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
@@ -18,6 +17,8 @@ M1: đủ 152 ID, 40 mẫu giảm; nhóm khác 24, không call 8, mất thực t
 M1: CER 20,6708%, WER 36,5317%; current CER 19,7770%, history 21,4529%.
 M1: mất 15/26 slot tên/chuỗi, 4/17 slot số; ASR P95 mỗi mẫu 1,8631 giây.
 M2 smoke: outputs/m2-control-asr-smoke-v5-01/summary.json; một journal row, không phải bằng chứng quality.
+M2 control: CER 20,6708%, WER 36,5317%, recall tên/chuỗi 11/26, P95 ASR 1,7761 giây.
+Control khớp nguyên văn 534/534 transcript E5; summary outputs/m2-control-asr-v5-01/summary.json.
 ## Task kế tiếp và hàng đợi
 M2 ưu tiên ASR vì recall tên/chuỗi chỉ 11/26; chưa quy kết 24 mẫu nhóm khác là lỗi ASR.
 M2: asr_eval.py có resume theo hash source/model/audio, CER/WER current/history, slot và timing.
