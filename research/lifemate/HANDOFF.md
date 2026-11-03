@@ -1,6 +1,6 @@
 # HANDOFF Phiên 2 (Mac) — 2026-11-03T15:53:05+07:00, commit nền ae7dd78
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-A1 full152 xong, exit 0, qua ASR filter; chuẩn bị A2 context smoke/full. Hiện slot model rảnh.
+A2 context smoke10 đã qua; chuẩn bị full152 trên8bit. A1 bf16 đang là ứng viên ASR cho M3.
 Đã kiểm PID, command và start time bằng job_status và ps; remote khớp nhánh Mac.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md. user_paused=false trong p2_v5; không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
