@@ -1,7 +1,7 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T06:18:44+07:00, commit nền 8b42d83
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T06:24:44+07:00, commit nền 7627eec
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
-C không còn job GPU đang chạy; acc1 exactcache-a152 và acc3 fs1024-s20 đã COMPLETE, tải/chấm/kiểm provenance.
-ASR2-s20-01 upload private acc3 từ06:06:48/PID96717; full152 upload acc1 từ06:13:40/PID97465, chưa push GPU.
+acc3 ASR2-s20-01 đã push version1 lúc06:24:13, T4/FP16, budget3600 giây; kiểm status sớm nhất06:34:13.
+Dataset ASR2 smoke private acc3 READY; full152 upload acc1 từ06:13:40/PID97465, chưa push GPU.
 Hai gói preflight4 PASS và khớp BEST/hash notebook; giữ inference source exact-cache và few-shot2048.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST mới C1+L3+E5+L5+ASR2: Mac18,283873; timeout2/152; P95 27,3591 giây. Chưa có CUDA152 cho ASR2.
@@ -25,13 +25,15 @@ Full fixedfp16-a152-01 cũ BLOCKED sau C2 fail; Docker cuối vẫn cần đúng
 ASR2 FP16: 782426112 tensor elements, hash7 file và run.json khớp B; base revision và licence Apache-2.0 kiểm từ HF pin.
 Helper mới khóa BEST↔handoff B↔FP16 export↔CUDA; setup chỉ tải LLM gốc và xác minh ASR đã gộp, không tải lại ASR gốc.
 543 unittest sau merge A bd03282 với DATA_ROOT và PYTHONPATH=src:scripts, Ruff lint/format PASS; preflight4 đọc/checksum, không model Mac.
-Kế tiếp: acc3 ASR2 smoke20, rồi acc1 CUDA152 nếu smoke PASS và BEST không đổi; watchdog30 không nâng.
+Kế tiếp: tải/chấm ASR2 smoke20, rồi acc1 CUDA152 nếu smoke PASS và BEST không đổi; watchdog30 không nâng.
 Soi5 mẫu cũ: 3 khác ASR; 2 cùng ASR/context nhưng hành động khác. Chưa chứng minh lỗi template/EOS, không sửa theo mẫu.
 Lịch duy nhất LifeMate v7 C — tiếp tục mỗi giờ ACTIVE; giữ để bắt BEST mới, dừng lịch/phiên khi người dùng nhắn dừng.
 ## Giờ GPU (acc1, acc3)
 Acc1 còn22,87 giờ, acc3 còn27,21 giờ lúc06:12; inventory mới và job gần nhất của cả hai COMPLETE.
 Nếu cả hai hết giờ thì chờ reset07/11 07:00 VN; không mượn acc2/acc4/acc5.
 ## Việc người dùng làm
+acc3, ASR2-s20-01: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v7-c-asr2-s20-01; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v7-c-asr2-s20-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
+acc3, dataset lifemate-v7-c-asr2-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
 acc3, v7-c-fs1024-s20-01: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v7-c-fs1024-s20-01; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v7-c-fs1024-s20-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
 acc3, v7-c-fixedfp16-s2-02: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v7-c-fixedfp16-s2-02; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v7-c-fixedfp16-s2-02; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
 acc1, v7-c-exactcache-a152-01: notebook https://www.kaggle.com/code/nguynlthanhhuy/notebook-zaic26-v7-c-exactcache-a152-01; dataset https://www.kaggle.com/datasets/nguynlthanhhuy/lifemate-v7-c-exactcache-a152-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
