@@ -16,7 +16,9 @@ def write(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
-def prepare(job_id):
+def prepare(job_id, linear_backend="torch", max_seq_length=6144):
+    if linear_backend not in {"torch", "fla"} or max_seq_length not in {6144, 8072}:
+        raise ValueError("Unsupported recovery backend or audited sequence cap")
     previous_id = "k3-e5-nf4-s5-v51-01"
     source = Path("outputs/kaggle") / previous_id
     output = Path("outputs/kaggle") / job_id
@@ -27,10 +29,25 @@ def prepare(job_id):
     shutil.copytree(source / "dataset", dataset)
     shutil.copy2("scripts/p2_train_lora_cuda.py", dataset / "train_lora_cuda.py")
     shutil.copy2("scripts/p2_training_runtime.py", dataset / "p2_training_runtime.py")
+    if linear_backend == "fla":
+        trainer = dataset / "train_lora_cuda.py"
+        source_text = trainer.read_text()
+        marker = "from p2_training_runtime import"
+        if source_text.count(marker) != 1:
+            raise ValueError("Unexpected training-runtime import")
+        trainer.write_text(source_text.replace(marker, "from p2_fla_runtime import", 1))
+        shutil.copy2("scripts/p2_fla_runtime.py", dataset / "p2_fla_runtime.py")
+        with (dataset / "requirements.txt").open("a") as handle:
+            handle.write("flash-linear-attention==0.6.0\nfla-core==0.6.0\n")
     config = json.loads((dataset / "config.json").read_text())
     config.update(
-        job_id=job_id, cuda_attention="memory-efficient", initial_loss_scale=128
+        job_id=job_id,
+        cuda_attention="memory-efficient",
+        initial_loss_scale=128,
+        max_seq_length=max_seq_length,
     )
+    if linear_backend == "fla":
+        config["linear_attention_backend"] = "fla-0.6.0"
     write(dataset / "config.json", config)
     manifest = json.loads((dataset / "manifest.json").read_text())
     manifest["files_sha256"] = {
@@ -80,4 +97,11 @@ def prepare(job_id):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job-id", required=True)
-    prepare(parser.parse_args().job_id)
+    parser.add_argument(
+        "--linear-attention-backend", choices=["torch", "fla"], default="torch"
+    )
+    parser.add_argument(
+        "--max-seq-length", choices=[6144, 8072], type=int, default=6144
+    )
+    args = parser.parse_args()
+    prepare(args.job_id, args.linear_attention_backend, args.max_seq_length)
