@@ -17,9 +17,10 @@ Chưa có phép đo chất lượng CUDA hoàn tất, adapter được chấp nh
 | k3-e5-lr1e4-v5-03 | acc2 | FP16/hai T4 vẫn OOM SDPA GPU0 |
 | k3-e5-lr5e5-v5-03 | acc3 | FP16/hai T4 vẫn OOM SDPA GPU0 |
 | k1-e5-audio-backends-v5-03 | acc1 | ASR chạy, 5 backend AttributeError trước LLM generation |
-| k1-e5-smoke-v51-01 | acc1 | Đã gửi, chờ kiểm trạng thái từ 19:43:46 VN |
-| k3-e5-s5-v51-01 | acc2 | Cap 6144, smoke riêng 5 update; đang triển khai |
-| k5-asr-s5-v51-01 | acc5 | Smoke ASR LoRA 5 update; đang triển khai |
+| k1-e5-smoke-v51-01 | acc1 | Một timeout, một OOM 2,13 GiB; B1 chưa chạy |
+| k3-e5-s5-v51-01 | acc2 | Cap 6144 qua forward OOM cũ, lỗi norm đầu decoder khác device |
+| k5-asr-s5-v51-01 | acc5 | Qua 5 update, 31,89195 giây, peak 2,03759 GiB |
+| k1-e5-smoke-v51-02 | acc1 | SDPA memory-efficient: 2 timeout, 0 execution error; peak chưa quan sát |
 
 K1 đã sửa việc Transformers 5.13 mặc định trả BatchEncoding: backend yêu cầu tensor
 rõ ràng. Regression CPU dùng tokenizer thật và model mock; không load model trên Mac.
@@ -37,13 +38,14 @@ K5 dùng dữ liệu T009 đã chấp nhận, không chạy lại: 972 nguồn/3
 108 nguồn/350 audio heldout, không giao nguồn/hash. LoRA rank8 trên decoder,
 mask prompt/audio/padding và giữ transcript/EOS. Có kiểm loss hữu hạn, checkpoint/resume.
 Trainer tham chiếu Qwen3-ASR ghim 7c6daf77a2421100f5fb066495372c00129d39ff, Apache-2.0.
-Native Transformers 5.13.0 giữ mapping tensor ASR; chưa có kết quả fine-tune.
+Native Transformers 5.13.0 giữ mapping tensor ASR. Smoke đếm base 782.426.112 và
+adapter 5.046.272 tham số; chưa có CER/recall. Resume checkpoint-5 giữ trainer/data/config.
 
-376 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
+378 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
 Đây là bằng chứng triển khai, không chứng minh chất lượng hoặc tốc độ GPU.
-Quota mới nhất: acc1 4,20/30; acc2 0,15/30; acc3 0,16/30; acc5 0/30 giờ.
+Quota mới nhất: acc1 4,51/30; acc2 0,20/30; acc3 0,16/30; acc5 0,18/30 giờ.
 Validation 0/2; không dùng dev-B, public prediction hay leaderboard để tuning.
 V5.1 cho phép gold dev-A private sau audio; nhãn/final_state/gold dev-B và validation vẫn cấm.
-Mọi dataset/notebook private. CLI 2.2.5 không có cờ group/share; link thao tác ở HANDOFF/chat.
+Mọi dataset/notebook private. CLI 2.2.5 không có cờ group/share; người dùng yêu cầu bỏ qua sharing.
 Không điều khiển trình duyệt, merge, chi tiền, upload Drive hoặc nộp portal.
 K10 chưa được kích hoạt: chỉ làm sau K7 và khi người dùng nhắn đúng train full.
