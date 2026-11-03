@@ -1,6 +1,6 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:36:10+07:00, commit nền 2acdf86
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:36:10+07:00, commit nền facc11e
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M1 hoàn tất; đang chuẩn bị M2 ASR-only. Không có job model đang chạy.
+M2 runner đã có code/test; 334 unittest và Ruff xanh. Chuẩn bị smoke ASR-only, chưa có job model.
 Đã kiểm PID, command và start time bằng job_status và ps; remote khớp nhánh Mac.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md. user_paused=false trong p2_v5; không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
@@ -18,7 +18,9 @@ M1: CER 20,6708%, WER 36,5317%; current CER 19,7770%, history 21,4529%.
 M1: mất 15/26 slot tên/chuỗi, 4/17 slot số; ASR P95 mỗi mẫu 1,8631 giây.
 ## Task kế tiếp và hàng đợi
 M2 ưu tiên ASR vì recall tên/chuỗi chỉ 11/26; chưa quy kết 24 mẫu nhóm khác là lỗi ASR.
-M2: viết asr_eval.py và test; smoke rồi control ASR-only, A1 bf16, A2 context, A3 decode theo bằng chứng.
+M2: asr_eval.py có resume theo hash source/model/audio, CER/WER current/history, slot và timing.
+M2: context chỉ từ metadata tool đang cài và ASR lượt trước; không lấy gold/label/environment.
+API MLX hỗ trợ system_prompt/hotwords; hiện control đã greedy và cố định Vietnamese.
 A5 đã có: 534/534 lượt không trùng trong mẫu. Bỏ A4 vì lỗi tên lớn hơn số/tiền/ngày.
 E15 chưa sửa parser: 22 trường hợp gold có call/audio không có đều có final text, không validation error.
 Sau M2: M3 agent audio với ASR thắng; M4 L5 đã đăng ký 3 giây; M5, M6, M7 và M8 theo v5.

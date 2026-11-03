@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import time
 import unicodedata
@@ -34,15 +35,17 @@ class MLXASR:
         self.language = language
         self.max_tokens = max_tokens
 
-    def transcribe(self, path, deadline=None):
+    def transcribe(self, path, deadline=None, context=""):
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
+        extra = {"system_prompt": context} if context else {}
         result = self.model.generate(
             str(path),
             language=self.language,
             max_tokens=self.max_tokens,
             temperature=0.0,
             verbose=False,
+            **extra,
         )
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
@@ -52,6 +55,40 @@ class MLXASR:
                 "ASR produced an empty transcript; no gold fallback allowed."
             )
         return text
+
+
+def visible_asr_context(row, catalog, prior_transcripts):
+    """Only installed tool metadata and already recognized earlier user turns.
+
+    Explicit field selection prevents labels, gold text, tool results and hidden
+    app metadata from becoming ASR hints. Budgets are fixed before evaluation.
+    """
+
+    def enums(schema):
+        values = list(schema.get("enum", []))
+        for child in schema.get("properties", {}).values():
+            values.extend(enums(child))
+        if isinstance(schema.get("items"), dict):
+            values.extend(enums(schema["items"]))
+        return values
+
+    apps = row.get("context", {}).get("installed_apps", {})
+    tools = []
+    for app in apps.values():
+        for name in app.get("tools", []):
+            if name not in catalog:
+                raise ValueError("Unknown visible tool in ASR context")
+            spec = catalog[name]
+            tools.append(
+                {
+                    "name": name,
+                    "description": spec.get("description", ""),
+                    "enum": enums(spec.get("parameters", {})),
+                }
+            )
+    metadata = json.dumps({"apps": list(apps), "tools": tools}, ensure_ascii=False)
+    history = "\n".join(prior_transcripts)
+    return "Context:\n" + metadata[:1280] + "\nPrevious speech:\n" + history[-768:]
 
 
 class TransformersASR:
