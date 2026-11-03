@@ -1,6 +1,6 @@
-# HANDOFF v7 Phiên A — 2026-11-04T04:49:15+07:00, commit nền ad33fd3
+# HANDOFF v7 Phiên A — 2026-11-04T04:50:24+07:00, commit nền cd87ddf
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-A4 audio đã hoàn tất152, supervisor84455/worker84456 đã thoát; exit0 lúc04:47:42. Không có job model hoặc reservation active lúc kiểm; chuẩn bị smoke ASR2 từ B.
+ASR2 Mac full152 đang chạy: supervisor88563/worker88564, bắt đầu 2026-11-04T04:50:24+07:00; PID/command/start thật đã kiểm. Log outputs/logs/v7-a1-asr2-mlx-152-01.log. Smoke2 qua, mọi audio turn đủ; chưa có kết quả full.
 ## BEST
 C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
 ## Đã xong
