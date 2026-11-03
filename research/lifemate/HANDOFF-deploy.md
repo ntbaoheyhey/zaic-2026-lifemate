@@ -1,5 +1,6 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:26:27+07:00, commit nền 3abf7cf
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:33:16+07:00, commit nền 2ba6299
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
+acc3 v7-c-exactcache-s20-01 đã gửi03:32:55, kiểm tiếp≥03:42:55; budget1giờ. Snapshot riêng giữ chunk512, chỉ đổi prefix boundary.
 acc3 v6-cuda-eos-s20-01 COMPLETE kiểm lúc 02:48:21; kết quả đã tải/chấm local, provenance PASS.
 acc3 v7-c-prefill2048-s20-01 COMPLETE lúc03:22:59; tải đủ và chấm local, provenance PASS; quyết định bỏ vì hồi quy timeout.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
@@ -31,6 +32,7 @@ Quota kiểm trực tiếp 02:26 VN: acc1 còn 24,04 giờ; acc3 còn 28,54 gi�
 Acc1: newest run ERROR xác minh03:27; ba404 là run tháng8–9 quá tuổi phiên12giờ. Blocker inventory đã giải quyết; không có job GPU active.
 Nếu cả hai hết giờ thì chờ reset 07/11 07:00 VN; không mượn tài khoản B.
 ## Việc người dùng làm
+acc3, notebook-zaic26-v7-c-exactcache-s20-01 và dataset lifemate-v7-c-exactcache-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; private.
 acc3, notebook-zaic26-v6-cuda-eos-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
 acc3, dataset lifemate-v7-c-prefill2048-s20-01 và notebook-zaic26-v7-c-prefill2048-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; private.
 Link chứa tài khoản sẽ nằm trong metadata local outputs/kaggle và chat, không commit danh tính.
