@@ -1,11 +1,11 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T02:26:09+07:00, commit nền 198f4af
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T02:51:14+07:00, commit nền ec8c452
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
-acc3 v6-cuda-eos-s20-01 RUNNING lúc 02:38:19 VN; gửi 02:27:54, budget 3600 giây.
-Kiểm status sớm nhất 2026-11-04T02:48:19+07:00; không kiểm dày hơn 10 phút.
+acc3 v6-cuda-eos-s20-01 COMPLETE kiểm lúc 02:48:21; kết quả đã tải/chấm local, provenance PASS.
+Không kiểm lại job terminal. C2 acc1 giữ PREPARED, bị chặn bởi timeout smoke20.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST C1+L3+E5+L5; audio Mac 14,818296, timeout 1/152, P95 28,0554 giây.
-EOS2 cũ T4/FP16: 0/2 timeout, 0 lỗi, 0 mẫu không call, P95 16,8046; chưa qua cổng 152.
-A đã xuất outputs/BEST.json; chỉ đọc, không tự sửa BEST.
+EOS20 T4/FP16: điểm 12,5 so Mac cùng20 15,0; timeout 2/20, 0 lỗi, 2 mẫu không call, P95 30,2898 giây.
+Lỗi EOS/không call đã hết; timeout smoke chưa đạt. cuda.json giữ kết quả và cổng false; BEST không đổi.
 ## Submission public trên Kaggle
 Chưa chạy. pub-l5-01 của A: 634 mẫu, 5 timeout, 149 mẫu không call. Không đọc prediction public.
 ## Docker
@@ -16,10 +16,10 @@ Chờ cấu hình qua cổng CUDA, rồi khóa pip/base image; CPU smoke2 nice 1
 Đã tạo đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ; id lifemate-v7-c-ti-p-t-c-m-i-gi, ACTIVE.
 State riêng outputs/deploy-state.json ghi atomic; không sửa state hoặc reservation A/B.
 Đã merge A tại 3cb6e9a; full unittest 457 PASS, Ruff lint/format 314 file PASS; EOS20 preflight4 PASS.
-Đã push EOS20 dùng nguyên snapshot EOS2, chỉ tăng số mẫu; không sửa nguồn đang chạy.
-Bộ chấm local scripts/cuda_gate_report.py đã test: chặn lệch BEST/source/ID, kiểm tensor/watchdog và cổng 152.
+EOS20 đã journal đúng một dòng; 6 call của hai mẫu timeout giữ nguyên. Cache20 cũ: 9 timeout và 20 mẫu 0 call.
+Phân tích dev-A: cache đã tái dùng, lượt đầu prefill 6–8 giây với chunk512; kiểm tối ưu chunk trước đổi prompt.
 Report giữ fingerprint BEST/package/template, runtime, đối chiếu call/hash; không tạo summary thứ hai.
-C2 v7-c-l5-audio152-01 acc1 PREPARED, cùng snapshot EOS; preflight4 PASS, chưa upload/push.
+C2 v7-c-l5-audio152-01 acc1 PREPARED; preflight4 lặp 02:46 PASS; chưa upload/push vì C1 chưa đạt.
 Module chia/gộp shard giữ call timeout, chặn lệch ID/GPU/source/model; chỉ nhận report PASS152 khớp fingerprint run.
 Đã merge A tại 5b642f3; full unittest 473 PASS, Ruff 321 file PASS. Public còn thiếu smoke5/entrypoint EOS, chưa gửi.
 A đang chạy ASR fine-tune dev-A: PID 16909, bắt đầu 02:27:03; giữ nguyên PID 25559 từ 03/11 23:23:41.
