@@ -85,6 +85,55 @@ def lr_at(step, total, peak):
     )
 
 
+def layer_device_map(total_layers, gpu_count):
+    """Disjoint module map; overlapping root keys give child hooks the wrong GPU."""
+    if gpu_count != 2 or total_layers < 2:
+        raise ValueError("The audited model-parallel layout requires two GPUs")
+    return {
+        "model.visual": 0,
+        "model.language_model.embed_tokens": 0,
+        "model.language_model.rotary_emb": 0,
+        "lm_head": 0,
+        "model.language_model.norm": 1,
+        **{
+            f"model.language_model.layers.{i}": int(i >= total_layers // 2)
+            for i in range(total_layers)
+        },
+    }
+
+
+def logical_parameter_count(parameters):
+    """Count original tensor shapes, including parameters packed into NF4 bytes."""
+    count = 0
+    for parameter in parameters:
+        state = getattr(parameter, "quant_state", None)
+        if state is not None:
+            if state.quant_type != "nf4" or not state.shape or min(state.shape) <= 0:
+                raise ValueError("Unsupported or incomplete quantized tensor metadata")
+            count += math.prod(state.shape)
+        elif type(parameter).__name__ == "Params4bit":
+            raise ValueError("Quantized tensor has no original shape metadata")
+        else:
+            count += parameter.numel()
+    return count
+
+
+def quantization_mode(config):
+    mode = config.get("base_quantization", "none")
+    if mode not in {"none", "nf4"}:
+        raise ValueError("Only the explicit NF4 OOM rung is supported")
+    if mode == "nf4" and (
+        config.get("bitsandbytes_version") != "0.50.2"
+        or config.get("max_seq_length") != 6144
+        or config.get("cuda_placement") != "two-gpu-layer-split"
+        or not config.get("expected_base_parameters")
+    ):
+        raise ValueError(
+            "NF4 requires the pinned library and unchanged second-rung layout"
+        )
+    return mode
+
+
 def completion_loss(model, tokens, offset):
     """Only compute the large vocabulary head at causal completion positions."""
     import torch
@@ -99,7 +148,8 @@ def completion_loss(model, tokens, offset):
     if output.logits.shape[:2] != (1, count):
         raise ValueError("Model does not honor completion-only logits selection")
     loss = F.cross_entropy(
-        output.logits.float().reshape(-1, output.logits.shape[-1]), tokens[offset:]
+        output.logits.float().reshape(-1, output.logits.shape[-1]),
+        tokens[offset:].to(output.logits.device),
     )
     if not torch.isfinite(loss):
         raise ValueError("Nonfinite completion loss")
@@ -186,6 +236,7 @@ def main():
 
 def train_job(args):
     manifest, config = verify_bundle(args.bundle)
+    quantization = quantization_mode(config)
     if args.output.exists() and not args.resume:
         raise ValueError(
             "Use a fresh output directory or an identical checkpoint resume"
@@ -212,11 +263,26 @@ def train_job(args):
     torch.manual_seed(config["seed"])
     torch.cuda.manual_seed_all(config["seed"])
     device = torch.device("cuda:0")
-    dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+    dtype = (
+        torch.bfloat16 if torch.cuda.get_device_capability(0)[0] >= 8 else torch.float16
+    )
+    placement = config.get("cuda_placement", "single")
+    if placement not in {"single", "two-gpu-layer-split"}:
+        raise ValueError("Unknown CUDA placement")
+    gpu_count = 2 if placement == "two-gpu-layer-split" else 1
+    if torch.cuda.device_count() < gpu_count:
+        raise ValueError("Requested model-parallel GPUs are not available")
+    if len({torch.cuda.get_device_name(i) for i in range(gpu_count)}) != 1:
+        raise ValueError("Model-parallel run requires matching GPUs")
     provenance = {
         "bundle": manifest,
         "config": config,
         "dtype": str(dtype),
+        "cuda_placement": placement,
+        "gpu_count_used": gpu_count,
+        "gpu_capabilities": [
+            list(torch.cuda.get_device_capability(i)) for i in range(gpu_count)
+        ],
         "model_files": {
             x.name: digest(x)
             for x in args.model.iterdir()
@@ -228,6 +294,11 @@ def train_job(args):
             for name in ("transformers", "peft", "tokenizers", "safetensors")
         },
     }
+    if quantization == "nf4":
+        version = importlib.metadata.version("bitsandbytes")
+        if version != config["bitsandbytes_version"]:
+            raise ValueError("bitsandbytes version differs from the pinned NF4 job")
+        provenance["packages"]["bitsandbytes"] = version
     saved_resume = read(args.resume / "progress.json") if args.resume else None
     validate_resume_metadata(args.output, provenance, saved_resume)
     args.output.mkdir(parents=True, exist_ok=True)
@@ -243,6 +314,7 @@ def train_job(args):
         args.model, local_files_only=True, trust_remote_code=False
     )
     datasets = {}
+    length_filter = {}
     for part, name in (
         ("train", "train.jsonl"),
         ("train-heldout", "train-heldout.jsonl"),
@@ -258,6 +330,15 @@ def train_job(args):
         if not len(ds):
             raise ValueError("Both original-train partitions must be nonempty")
         datasets[part] = [ds.process(row) for row in ds]
+        length_filter[part] = {
+            "kept": len(ds),
+            "dropped": ds.dropped_long,
+            "dropped_by_input_mode": ds.dropped_long_by_input_mode,
+            "max_seq_length": config["max_seq_length"],
+        }
+    initial["length_filter"] = length_filter
+    write(args.output / "run.json", initial)
+    print(json.dumps({"length_filter": length_filter}), flush=True)
     hf_config = AutoConfig.from_pretrained(
         args.model, local_files_only=True, trust_remote_code=False
     )
@@ -266,10 +347,38 @@ def train_job(args):
         if hf_config.model_type == "qwen3_5"
         else AutoModelForCausalLM
     )
+    loading = {}
+    if quantization == "nf4":
+        from transformers import BitsAndBytesConfig
+
+        if dtype != torch.float16:
+            raise ValueError("This NF4 rung was specified for FP16 compute on T4")
+        loading["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_use_double_quant=False,
+        )
+    if gpu_count == 2:
+        if hf_config.model_type != "qwen3_5":
+            raise ValueError("Two-GPU layout is audited only for Qwen3.5")
+        loading["device_map"] = layer_device_map(
+            hf_config.text_config.num_hidden_layers, gpu_count
+        )
     model = model_class.from_pretrained(
-        args.model, dtype=dtype, local_files_only=True, trust_remote_code=False
-    ).to(device)
-    base_count = sum(x.numel() for x in model.parameters())
+        args.model,
+        dtype=dtype,
+        local_files_only=True,
+        trust_remote_code=False,
+        **loading,
+    )
+    if gpu_count == 1:
+        model = model.to(device)
+    if quantization == "nf4" and not getattr(model, "is_loaded_in_4bit", False):
+        raise ValueError("Requested NF4 base was not quantized")
+    base_count = logical_parameter_count(model.parameters())
+    if quantization == "nf4" and base_count != config["expected_base_parameters"]:
+        raise ValueError("NF4 logical tensor count differs from the measured FP16 base")
     modules = selected_modules(
         [name for name, m in model.named_modules() if isinstance(m, torch.nn.Linear)],
         config["lora"]["keys"],
@@ -289,6 +398,8 @@ def train_job(args):
     )
     trainable = [x for x in model.parameters() if x.requires_grad]
     adapter_count = sum(x.numel() for x in trainable)
+    if any(x.dtype != torch.float32 for x in trainable):
+        raise ValueError("FP16 training requires FP32 LoRA parameters for GradScaler")
     if (
         len(modules) != config["expected_modules"]
         or adapter_count != config["expected_adapter_parameters"]
@@ -350,8 +461,11 @@ def train_job(args):
         "gpu": torch.cuda.get_device_name(0),
         "provenance": provenance,
         "base_parameters": base_count,
+        "base_parameter_count_kind": "original tensor shapes, including packed NF4",
+        "base_quantization": quantization,
         "adapter_parameters": adapter_count,
         "asr_count_kind": "declared bound; final ASR artifact still needs real count",
+        "length_filter": length_filter,
     }
     write(args.output / "run.json", record)
     model.train()
@@ -382,7 +496,8 @@ def train_job(args):
         scaler.step(optimizer)
         scaler.update()
         update_skipped = scaler.get_scale() < previous_scale
-        torch.cuda.synchronize()
+        for gpu in range(gpu_count):
+            torch.cuda.synchronize(gpu)
         progress.update(
             step=progress["step"] + 1,
             optimizer_updates=progress["optimizer_updates"] + int(not update_skipped),
@@ -440,6 +555,9 @@ def train_job(args):
             "tokens": tokens_seen,
             "seconds": time.monotonic() - tick,
             "peak_gib": torch.cuda.max_memory_allocated() / 2**30,
+            "peak_gib_per_device": [
+                torch.cuda.max_memory_allocated(i) / 2**30 for i in range(gpu_count)
+            ],
         }
         updates.append(update)
         with (args.output / "updates.jsonl").open("a") as handle:
@@ -461,7 +579,12 @@ def train_job(args):
         if elapsed
         else None,
         "peak_memory_gib": torch.cuda.max_memory_allocated() / 2**30,
+        "peak_memory_gib_per_device": [
+            torch.cuda.max_memory_allocated(i) / 2**30 for i in range(gpu_count)
+        ],
+        "gpu_count_used": gpu_count,
         "quality_gate_passed": False,
+        "length_filter": length_filter,
         "note": "Training loss only; T7 gold/audio evaluation and final tensor/parity checks remain required.",
     }
     write(args.output / "summary.json", summary)

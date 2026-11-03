@@ -34,6 +34,7 @@ class RawCompletionDataset:
         self.max_seq_length = max_seq_length
         self._rows = []
         self.dropped_long = 0
+        self.dropped_long_by_input_mode = {}
         allowed = set(allowed_source_ids)
         seen = set()
         for row in rows:
@@ -51,6 +52,10 @@ class RawCompletionDataset:
                 raise ValueError("Inconsistent recorded token counts")
             if row["total_tokens"] > max_seq_length:
                 self.dropped_long += 1
+                mode = row.get("input_mode", "unknown")
+                self.dropped_long_by_input_mode[mode] = (
+                    self.dropped_long_by_input_mode.get(mode, 0) + 1
+                )
                 continue  # Never truncate a target or leave only prompt tokens.
             self._rows.append(row)
         self.source_examples = len(seen)

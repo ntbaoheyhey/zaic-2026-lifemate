@@ -17,6 +17,23 @@ from test_submission_runtime import SyntheticEnv
 
 
 class CudaAudioTests(unittest.TestCase):
+    def test_watchdog_memory_coverage_is_reported_without_inventing_missing_peaks(self):
+        ids = ["synthetic-a", "synthetic-b"]
+        predictions = [{"id": sid} for sid in ids]
+        traces = [
+            {"id": ids[0], "elapsed_seconds": 30, "timed_out": True},
+            {
+                "id": ids[1],
+                "elapsed_seconds": 2,
+                "memory": {"cuda_peak_allocated_gib": 10},
+            },
+        ]
+        summary = summarize_audio(predictions, traces, ids)
+        self.assertIsNone(summary["cuda_peak_allocated_gib"])
+        self.assertEqual(summary["cuda_peak_observed_gib"], 10)
+        self.assertEqual(summary["cuda_peak_observed_samples"], 1)
+        self.assertEqual(summary["timeouts"], 1)
+
     def test_bundle_allows_only_referenced_audio_and_rejects_gold_transcripts(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

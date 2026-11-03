@@ -1,57 +1,43 @@
-# LifeMate — Phiên 2 trên Mac, v5
+# LifeMate — Mac và Kaggle, v6
 
-- Nguồn chỉ thị là `research/lifemate/codex-mega-prompt-v5-phien2.md`.
-- Ưu tiên mới 03/11: fine-tune Qwen3.5-4B và Qwen3-ASR trước; giữ các job prompt/controller chưa chạy ở trạng thái chờ. Không gộp dev/validation vào train.
-- Yêu cầu mới nhất 2026-11-03T22:58:57+07:00: tạm dừng phiên này; chưa upload hoặc chạy job submission mới. Chờ người dùng yêu cầu tiếp tục.
-- Làm một mình, trực tiếp, liên tục; không helper, subagent hoặc gọi AI khác.
-- Không dùng thư mục điều phối cũ; giữ nguyên lịch sử của chúng.
-- Không tạo checkpoint, lịch hoặc backup định kỳ ngoài ngoại lệ người dùng mới nhất.
-- Ngoại lệ ngày 03/11: mỗi 15 phút gửi đúng "tiếp tục công việc" vào chat này.
-- Lịch này phải tôn trọng yêu cầu pause/stop mới nhất; không tự thêm lịch khác.
-- Chỉ làm trên `codex/lifemate-autopilot`, cập nhật draft PR #7 vào `main`.
-- Không merge, force-push, rewrite history, chi tiền hoặc nộp portal.
-- Phiên 1 lo Kaggle, CUDA, LoRA, validation và bundle cuối trên `codex/lifemate-cuda`.
-- Không sửa `.worktrees/` hoặc file của Phiên 1, gồm `experiments-cuda.jsonl`.
-- Đọc kết quả CUDA qua remote và `outputs/kaggle/k5-*/results/` khi có.
-- Đọc HANDOFF, state và BEST trước khi làm; sau nén context đọc thêm file này.
-- Kiểm PID, command và start time thật trước khi khởi chạy job mới.
-- Chỉ một job model trên Mac; job dài detached qua launch_job/detach_job, có resume.
-- Không chạy tiếp `pub-baseline-01`; giữ output dở, trạng thái abandoned-by-user.
-- Không thêm model/dataset ngoài `configs/models.json`; kiểm release, licence và tensor.
-- Được chuyển model từ đúng base_model và base_revision đã khai báo, ghi cách và hash.
-- LLM dưới 5B; tổng inference gồm ASR và adapter dưới 6B.
-- Không đưa label, final_state hoặc hidden environment vào input agent.
-- Một ToolEnv mỗi mẫu; giữ mọi actual call; không API ngoài lúc inference.
-- Training, few-shot và trajectory chỉ từ partition train gốc.
-- Không sửa `outputs/splits.json`; không dùng public prediction hoặc điểm để tuning.
-- Không hard-code tên app, tool, ID, argument hay nội dung dev vào policy/ASR context.
-- Dev-B đã dùng 2/6, chỉ Phiên 2 dùng; reserve và journal trước khi chạy cặp M8.
-- Validation 0/2 thuộc Phiên 1; phiên Mac không chạy validation.
-- Audio là thước đo chính trên 152 dev-A cùng ID với best hiện tại.
-- Giữ khi delta và CI lower đều dương, hoặc delta ít nhất +2 điểm audio.
-- Empty không giảm quá 2 mẫu; timeout không tăng quá 3 so với best audio hiện tại.
-- Controller được lọc gold theo v4; audio cần delta ít nhất −1 khi gold CI lower >0.
-- ASR-only giữ khi CER giảm, recall tên không giảm, P95 tăng tối đa 1 giây, trừ A1.
-- Latency-only cần CI lower >−1 và timeout giảm ít nhất 3 hoặc P95 giảm ít nhất 2 giây.
-- Latency-only vẫn giữ guard empty/timeout; M3 P95 chỉ cảnh báo, không suy tốc độ CUDA.
-- Giữ gate legacy, v3 và v4; smoke/unit/parity không chứng minh chất lượng model.
-- Mỗi thí nghiệm một yếu tố, cùng ID với control; code và test flag trước khi chạy.
-- Không ghi đè output cũ; resume chỉ khi provenance giống hệt.
-- Mac không rảnh nếu có job hợp lệ: M2, M3, M4, M5, M7 rồi M8; M6 theo bằng chứng.
-- Queue giữ id, command, reason và conditions. M7 dừng nhánh sau 5 discard liên tiếp.
-- CPU code/test/audit làm khi model chạy; source đang dùng phải bất biến.
-- T009 ASR train đã được chấp nhận; không chạy lại vì vệ sinh log cũ.
-- Mỗi model run đúng một journal row, tối đa một summary JSON; run.json giữ provenance.
-- Không tạo plan, launch, reservation, receipt hoặc preflight riêng cho mỗi run.
-- Giữ historical charges và mọi dòng journal cũ; held-out journal trỏ tới kết quả hoàn tất.
-- BEST.json luôn mô tả best thật; prompt đổi thì render lại train vào output mới.
-- Sau mỗi task/job: atomic state, HANDOFF, commit và push; kiểm kết quả Phiên 1.
-- State chỉ có khóa v5 được chỉ định; lịch sử v4 giữ nguyên trong archive.
-- HANDOFF tối đa 60 dòng, tiếng Việt có dấu cách, đúng mẫu v5 Phiên 2.
-- Diagnostic tối đa 40 dòng; log chỉ tail 5; chi tiết mẫu chỉ lưu local gitignored.
-- Không in raw transcript/trace, trừ đúng một mẫu train hoặc dev-A đang soi.
-- Trước code commit: full unittest với LIFEMATE_DATA_ROOT, Ruff lint và format.
-- Không commit data, audio, weights, raw, secret; journal aggregate là ngoại lệ.
-- Đường dẫn trong code/docs/test phải tương đối; dữ liệu qua LIFEMATE_DATA_ROOT.
-- Lỗi lặp 3 lần: ghi blocker, chuyển task khác, quay lại đúng một lần.
-- Không có hạn ngày; tiếp tục khi còn giả thuyết có bằng chứng, dừng khi người dùng yêu cầu.
+- Nguồn chỉ thị duy nhất: `research/lifemate/codex-mega-prompt-v6.md`; đây là yêu cầu tiếp tục mới.
+- Làm một mình, trực tiếp, liên tục; không helper, subagent, AI khác, orchestrator, trình duyệt hay lịch mới.
+- Chỉ commit/push `codex/lifemate-autopilot`, cập nhật draft PR #7; không merge main, force-push hoặc rewrite history.
+- Nhánh CUDA đã hợp nhất bằng merge. `.worktrees/cuda` không dùng nữa; giữ nguyên worktree và lịch sử.
+- Giữ nguyên `HANDOFF-cuda.md` và `experiments-cuda.jsonl`; mọi journal mới vào `experiments.jsonl`.
+- Đọc AGENTS, HANDOFF, state và BEST trước khi làm hoặc sau nén context; kiểm PID, command, start time thật.
+- Một job model trên Mac; job dài detached qua launch_job/detach_job, resume chỉ khi provenance giống hệt.
+- Bất kỳ reservation active nào đều chặn job model mới của phiên này; job đang chạy được hoàn tất.
+- Không sửa reservation của phiên khác, `outputs/submissions/` hoặc `research/lifemate/public-submissions.md`.
+- State cập nhật atomic, giữ reservation và metadata của phiên khác; queue có id, command, reason, conditions.
+- Kaggle jobs nằm trong state; mỗi tài khoản một GPU job; status cách ít nhất 10 phút; còn dưới 3 giờ không gửi job dài.
+- Kaggle CLI chỉ dùng `~/.kaggle-venv/bin/kaggle`; token đọc từ access_token theo accounts.local.json, không in/commit danh tính.
+- Không chi tiền, thêm model/dataset ngoài danh sách, upload Drive, nộp portal hoặc đặt Kaggle public.
+- Không sửa source đang được job sử dụng; không ghi đè output cũ; giữ pub-baseline-01 abandoned-by-user.
+- Input agent không có label, final_state hay hidden environment; một ToolEnv mỗi mẫu, giữ mọi actual call, inference offline.
+- Train, few-shot và trajectory chỉ từ partition train gốc 1.081 mẫu; không sửa outputs/splits.json.
+- Không dùng public prediction/điểm để tuning; không hard-code tên app/tool/ID/argument/nội dung dev.
+- Không upload nhãn/final_state/dev-B/validation ngoài input + audio + environment.
+- Chỉ model trong configs/models.json hoặc chuyển đổi/fine-tune đúng base_model + base_revision; kiểm licence, hash và tensor.
+- LLM dưới 5B, tổng inference dưới 6B; đếm tensor thật sau gộp adapter và trên CUDA.
+- Audio Mac 152 dev-A cùng ID với control quyết định chất lượng; mỗi thí nghiệm một yếu tố, flag có code/test trước.
+- Giữ khi delta và CI95 lower đều dương hoặc delta ít nhất +2 điểm; empty không giảm quá 2, timeout không tăng quá 3.
+- ASR lọc CER giảm, recall tên không giảm, P95 tăng tối đa 1 giây trước agent audio.
+- Adapter LLM lọc gold theo v4 rồi audio; ask_plus_action và dev-A-rare không giảm.
+- Latency-only cần CI lower >−1 và timeout giảm ít nhất 3 hoặc P95 giảm ít nhất 2 giây; vẫn giữ guard empty/timeout.
+- CUDA đo thật; số M3, smoke, train loss và parity không chứng minh chất lượng hoặc tốc độ A30.
+- Ưu tiên A dọn/hợp nhất, B ASR fine-tune và C LLM Kaggle, D CUDA; E5a rồi E13 chỉ khi Mac rảnh chờ Kaggle.
+- Không lặp E9/E10/E6/L4/E2n/E3n/L1/A2/R1 nếu không có bằng chứng mới; T009 đã chấp nhận, không chạy lại vì log.
+- Dev-B 2/6, validation 0/2 do phiên này quản lý; ghi state/journal trước; điều kiện F trong prompt v6.
+- Sau validation không chỉnh cấu hình; chỉ train đủ 1.545 mẫu khi người dùng nhắn đúng “train full”.
+- Mỗi model run đúng một journal row, tối đa một summary JSON; run.json giữ provenance; không file plan/launch/receipt riêng.
+- Giữ mọi historical charge/journal; BEST luôn mô tả best thật; prompt đổi phải render train sang output mới.
+- Sau mỗi task/job: state, HANDOFF, commit, push; chỉ git add file thuộc việc mình; index.lock thì chờ rồi thử lại.
+- Trước code commit: full unittest với LIFEMATE_DATA_ROOT, Ruff lint và format; đỏ thì không commit code.
+- Không commit data/audio/weights/adapter/raw/prediction/secret; aggregate journal được phép. Đường dẫn repo tương đối.
+- Diagnostic tối đa 40 dòng, log chỉ tail 5; không in raw transcript/trace trừ một mẫu train/dev-A đang soi.
+- Lỗi lặp 3 lần: ghi blocker, chuyển task, quay lại đúng một lần; việc bị cấm ghi một dòng rồi tiếp tục.
+- Mỗi BEST đổi và khi hết việc: cập nhật báo cáo tiếng Việt, draft PR #7, tóm tắt chat tối đa 15 dòng.
+- HANDOFF tối đa 60 dòng, tiếng Việt có dấu cách; dùng các mục sau:
+  `Đang làm`, `BEST`, `Đã xong`, `Kế tiếp`, `Kaggle`, `Ngân sách`, `Reservation của phiên submission`, `Đã bỏ qua vì bị cấm`, `Việc người dùng làm`.
+- Không có hạn ngày tự đặt; kiểm mốc BTC trong submission-checklist, không khẳng định mốc chưa xác minh.
