@@ -2,7 +2,7 @@
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 M3 full 152 đang chạy: supervisor PID 20749, worker PID 20750, bắt đầu 2026-11-03T16:10:03+07:00.
 Log outputs/logs/m3-a1-agent-audio-v5-01-worker.log; output outputs/m3-a1-agent-audio-v5-01.jsonl; dự kiến 43–46 phút trên M3.
-Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md; user_paused=false. Không tạo lịch định kỳ.
+Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md; user_paused=false. Ngoại lệ lịch 15 phút theo yêu cầu mới.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST.json vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048.
 LLM Qwen3.5-4B MLX 4-bit, ASR Qwen3-ASR 0.6B MLX 8-bit, Vietnamese; không context/postprocess/adapter.
@@ -43,7 +43,8 @@ Sau git fetch chưa có origin/codex/lifemate-cuda; không có outputs/kaggle/k5
 Phiên 1 lo Kaggle/CUDA/LoRA/validation/bundle; không sửa .worktrees/ hoặc file của Phiên 1.
 ## Đã bỏ qua vì bị cấm
 pub-baseline-01 abandoned-by-user, không resume. Không merge/force-push, chi tiền, thêm model/data hoặc nộp portal.
-Đã tắt heartbeat v4 mỗi giờ; cả lịch 30 phút và một giờ đều PAUSED. Không tạo lịch mới.
+Lịch cũ 30 phút và một giờ vẫn PAUSED. Người dùng mới yêu cầu lịch 15 phút trong chat hiện tại.
+Lịch lifemate-ti-p-t-c-m-i-15-ph-t đang ACTIVE, gửi đúng "tiếp tục công việc"; tôn trọng stop/pause mới.
 Không helper/subagent/AI khác. Không dùng public prediction/điểm để tuning.
 ## Việc người dùng làm
-Chưa cần thao tác. Người dùng hỏi ETA: vòng ASR vài phút; agent audio đầy đủ khoảng 45–60 phút; các vòng chính vài giờ.
+Không cần thao tác. M3 đang chạy; lịch 15 phút đã được tạo theo yêu cầu trực tiếp của người dùng.
