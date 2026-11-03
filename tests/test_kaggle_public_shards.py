@@ -128,11 +128,22 @@ class KagglePublicShardTests(unittest.TestCase):
                     "traces": traces,
                 }
             )
-        return shards, ids, gate
+        report = {
+            "provenance_verified": True,
+            "samples": 152,
+            "gate": {"passed": True, "reasons": []},
+            "gate_run_fingerprint": hashlib.sha256(
+                json.dumps(gate, sort_keys=True).encode()
+            ).hexdigest(),
+            "package_sha256": gate["config"]["package_sha256"],
+            "configuration": copy.deepcopy(gate["config"]["controller"]),
+            "runtime": copy.deepcopy(gate["config"]["device"]),
+        }
+        return shards, ids, gate, report
 
     def test_two_shards_cover_original_order_and_keep_timeout_calls(self):
-        shards, ids, gate = self.fixture()
-        predictions, traces = merge_actual_shards(shards, ids, gate)
+        shards, ids, gate, report = self.fixture()
+        predictions, traces = merge_actual_shards(shards, ids, gate, report)
         self.assertEqual([r["id"] for r in predictions], ids)
         self.assertEqual([len(r["tool_calls"]) for r in predictions], [1] * len(ids))
         self.assertTrue(all(t["timed_out"] for t in traces))
@@ -140,7 +151,7 @@ class KagglePublicShardTests(unittest.TestCase):
 
     def test_missing_duplicate_reordered_or_runtime_drift_is_blocked(self):
         for kind in ("missing", "duplicate", "reverse", "runtime", "calls", "input"):
-            shards, ids, gate = self.fixture()
+            shards, ids, gate, report = self.fixture()
             if kind == "missing":
                 shards.pop()
             elif kind == "duplicate":
@@ -154,18 +165,34 @@ class KagglePublicShardTests(unittest.TestCase):
             else:
                 shards[1]["selection"]["original_dataset_sha256"] = "different"
             with self.subTest(kind=kind), self.assertRaises(ValueError):
-                merge_actual_shards(shards, ids, gate)
+                merge_actual_shards(shards, ids, gate, report)
 
     def test_unresolved_error_or_state_is_blocked(self):
         for field in ("execution_error", "pending_tool_call", "watchdog_seconds"):
-            shards, ids, gate = self.fixture()
+            shards, ids, gate, report = self.fixture()
             shards[0]["traces"][0][field] = 1
             with self.subTest(field=field), self.assertRaises(ValueError):
-                merge_actual_shards(shards, ids, gate)
-        shards, ids, gate = self.fixture()
+                merge_actual_shards(shards, ids, gate, report)
+        shards, ids, gate, report = self.fixture()
         shards[0]["predictions"][0]["state_hash"] = None
         with self.assertRaises(ValueError):
-            merge_actual_shards(shards, ids, gate)
+            merge_actual_shards(shards, ids, gate, report)
+
+    def test_failed_gate_smoke_or_mismatched_measurement_cannot_release_public(self):
+        for kind in ("failed", "smoke", "fingerprint", "runtime", "source"):
+            shards, ids, gate, report = self.fixture()
+            if kind == "failed":
+                report["gate"]["passed"] = False
+            elif kind == "smoke":
+                report["samples"] = 20
+            elif kind == "fingerprint":
+                report["gate_run_fingerprint"] = "different"
+            elif kind == "runtime":
+                report["runtime"]["gpu"] = "different"
+            else:
+                gate["source_sha256"]["source"] = "changed-after-scoring"
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "gate"):
+                merge_actual_shards(shards, ids, gate, report)
 
     def test_invalid_partition_never_selects_samples(self):
         for ids, index, count in [

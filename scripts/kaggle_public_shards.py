@@ -90,10 +90,29 @@ def prepare_shard(root, output, index):
     }
 
 
-def merge_actual_shards(shards, ids, gate_run):
+def require_passed_gate(gate_run, gate_report):
+    """A completed measurement alone does not authorize public inference."""
+    fingerprint = hashlib.sha256(
+        json.dumps(gate_run, sort_keys=True).encode()
+    ).hexdigest()
+    if (
+        gate_report.get("provenance_verified") is not True
+        or gate_report.get("samples") != 152
+        or gate_report.get("gate", {}).get("passed") is not True
+        or gate_report["gate"].get("reasons") != []
+        or gate_report.get("gate_run_fingerprint") != fingerprint
+        or gate_report.get("package_sha256") != gate_run["config"].get("package_sha256")
+        or gate_report.get("configuration") != gate_run["config"].get("controller")
+        or gate_report.get("runtime") != gate_run["config"].get("device")
+    ):
+        raise ValueError("Public inference requires this exact passed CUDA gate")
+
+
+def merge_actual_shards(shards, ids, gate_run, gate_report):
     """Require both exact shards and the gated runtime; retain every executed call."""
     if len(shards) != 2:
         raise ValueError("Both public shards are required; no filling or retry")
+    require_passed_gate(gate_run, gate_report)
     if (
         gate_run.get("mode") != "live-audio"
         or gate_run.get("samples") != 152

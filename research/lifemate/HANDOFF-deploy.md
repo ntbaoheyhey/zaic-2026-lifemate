@@ -20,9 +20,9 @@ State riêng outputs/deploy-state.json ghi atomic; không sửa state hoặc res
 Bộ chấm local scripts/cuda_gate_report.py đã test: chặn lệch BEST/source/ID, kiểm tensor/watchdog và cổng 152.
 Report giữ fingerprint BEST/package/template, runtime, đối chiếu call/hash; không tạo summary thứ hai.
 C2 v7-c-l5-audio152-01 acc1 PREPARED, cùng snapshot EOS; preflight4 PASS, chưa upload/push.
-Module chia/gộp shard đã test: giữ call timeout, chặn thiếu/trùng ID, lệch GPU/source/model, không giải mã environment.
-Full unittest 469 PASS, Ruff 319 file PASS; tích hợp submission smoke5 còn chờ cấu hình qua cổng.
-PID 25559 là verify_transport.py từ 03/11 23:23:41; giữ nguyên. Không thấy model Mac tại lúc kiểm.
+Module chia/gộp shard giữ call timeout, chặn lệch ID/GPU/source/model; chỉ nhận report PASS152 khớp fingerprint run.
+Đã merge A tại 5b642f3; full unittest 473 PASS, Ruff 321 file PASS. Public còn thiếu smoke5/entrypoint EOS, chưa gửi.
+A đang chạy ASR fine-tune dev-A: PID 16909, bắt đầu 02:27:03; giữ nguyên PID 25559 từ 03/11 23:23:41.
 Không chạy model Mac, không dùng acc2/acc4/acc5, không dùng dev-B/validation, không ghi BEST.
 ## Giờ GPU (acc1, acc3)
 Quota kiểm trực tiếp 02:26 VN: acc1 còn 24,04 giờ; acc3 còn 28,54 giờ trước EOS20.

@@ -183,6 +183,9 @@ def report(results, arm, root, manifest, deployment_run):
         ).hexdigest(),
         "configuration": package["config"],
         "package_sha256": run["config"]["package_sha256"],
+        "gate_run_fingerprint": hashlib.sha256(
+            json.dumps(run, sort_keys=True).encode()
+        ).hexdigest(),
         "template_sha256": package.get("template_sha256"),
         "runtime": run["config"]["device"],
         "source_commit": record["source_commit"],
