@@ -1,9 +1,9 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T03:28:25+07:00, commit nền ac40e1a
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T03:43:32+07:00, commit nền 93c7bb7
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
-- acc2: v6-ft-fast-epoch-01 gửi 00:32:48 VN; RUNNING xác minh 2026-11-04T03:27:39+07:00. Log 66/131 update lúc 03:23:36 VN; ước tính cũ 5,435 giờ chưa tính setup/eval/I/O.
-- acc4: v6-ft-main-epoch-01 gửi 00:32:56 VN; RUNNING xác minh 2026-11-04T03:27:41+07:00. Log 55/307 update lúc 03:23:36 VN; ước tính cũ 15,238 giờ, cần resume sau phiên 11 giờ.
-- Kiểm tiếp cả ba job không trước 03:42:43 VN; không push lại. Giữ nguyên checkpoint, dữ liệu và source đã gửi.
-- acc5: v7-b-asr2-epoch-01 gửi private 02:57:04 VN từ checkpoint-5/792; RUNNING lúc 2026-11-04T03:27:43+07:00. Tiến độ trainer ghi log nội bộ, chưa có update mới được xác minh.
+- acc2: v6-ft-fast-epoch-01 gửi 00:32:48 VN; RUNNING lúc 2026-11-04T03:43:06+07:00. Log 72/131 update lúc 03:39:45 VN; ước tính cũ 5,435 giờ chưa tính setup/eval/I/O.
+- acc4: v6-ft-main-epoch-01 gửi 00:32:56 VN; RUNNING lúc 2026-11-04T03:43:08+07:00. Log 61/307 update lúc 03:39:45 VN; ước tính cũ 15,238 giờ, cần resume sau phiên 11 giờ.
+- Kiểm tiếp cả ba job không trước 2026-11-04T03:58:10+07:00; không push lại. Giữ nguyên checkpoint, dữ liệu và source đã gửi.
+- acc5: v7-b-asr2-epoch-01 gửi private 02:57:04 VN từ checkpoint-5/792; RUNNING lúc 2026-11-04T03:43:10+07:00. Tiến độ trainer ghi log nội bộ, chưa có update mới được xác minh.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
 - Chưa có adapter LLM mới được heldout chọn. ASR v6 hiện có ở models/v6-asr-ft-8bit-01 và models/p2-asr-ft-396-fp16-v5-02; không nhận là model do phiên B v7 giao.
 ## Đã xong
@@ -11,13 +11,14 @@
 - Tạo worktree .worktrees/train, nhánh codex/lifemate-train từ 198f4af; symlink outputs/models và credentials local. Chỉ commit/push nhánh này, không PR riêng.
 - Tạo đúng một heartbeat “LifeMate v7 B — tiếp tục mỗi giờ”, id lifemate-v7-b-ti-p-t-c-m-i-gi. Không thay lịch của phiên khác.
 - Kiểm PID/command/start time: A chạy gold từ 03:19:56 VN, supervisor59796/worker59797. B không chiếm khe model Mac; CPU merge phải kiểm lại RAM và chạy nice.
-- 473 unittest PASS với DATA_ROOT và PYTHONPATH (outputs/logs/v7-b-tests-12.log), Ruff lint/format 321 file PASS. Hai kiểm Torch CPU merge đã PASS; converter MLX ép CPU.
+- 478 unittest PASS với DATA_ROOT và PYTHONPATH (outputs/logs/v7-b-tests-13.log), Ruff lint/format 322 file PASS. Hai kiểm Torch CPU merge đã PASS; converter MLX ép CPU.
 - Base LLM models/hf-qwen3.5-4b khớp pin và mọi byte với cả hai smoke. CPU merge dùng ../../.venv-torch-check/bin/python; MLX dùng ../../.venv-full/bin/python.
 - Chuẩn bị continuation ASR bằng snapshot payload của smoke, giữ mọi byte source/config/data/dependency thay vì dựng lại từ source mới.
 - scripts/check_training_jobs.py đọc đúng enum/legacy CLI, chỉ acc2/acc4/acc5, khóa state atomic, giữ metadata và cách kiểm 15 phút cả khi lỗi. Không in danh tính/token.
 - Đăng ký ASR có gate CPU152: đúng ID/audio/hash model, CER thấp hơn control FT8 và tên không giảm; kiểm checkpoint heldout, MLX8 và tổng tensor; không nhận latency/agent gain.
 - Audit heldout B1: fast giữ 48/91, main 91/91 do cap khác. Chọn checkpoint trong từng run vẫn hợp lệ; không so trực tiếp hai loss để chọn config B3. Cần cùng heldout train hoặc kết quả cặp của A.
 - Smoke ASR có đúng một row experiments-train.jsonl; train 29,94 giây cho 5 update, peak 2,038 GiB, chưa đo chất lượng.
+- Sửa kiểm đếm chuyển LLM: mlx_lm bỏ vision đúng thiết kế. Kiểm đủ426 tensor ngôn ngữ khớp base/control; FP16 runtime4.539.265.536, MLX text4.205.751.296. Ghi riêng hai số và kiểm cả hai ngân sách; chưa chạy model hay đổi BEST.
 ## Kế tiếp
 - B1: theo dõi hai job cách 15 phút; tải khi terminal, kiểm checkpoint/hash/provenance và chọn heldout loss thấp nhất.
 - B2: gộp CPU nice, xác minh từng lớp và tensor, chuyển MLX4 cùng quantization control, ghi atomic outputs/handoff/models.json.

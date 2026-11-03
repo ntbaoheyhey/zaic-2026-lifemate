@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 
 from autopilot_state import now
-from convert_finetuned_llm_mlx import verify_merged
+from convert_finetuned_llm_mlx import verify_merged, verify_text_conversion
 from count_model_tensors import audit
 from prepare_p2_llm_continuation import digest
 
@@ -53,16 +53,24 @@ def llm_candidate(ident, train_run, fp16, mlx, asr):
     verify_files(mlx, converted["output_sha256"])
     llm_count, asr_count = audit(mlx), audit(asr)
     control = audit(Path("models/qwen3.5-4b-4bit"))
+    inventory = verify_text_conversion(fp16, mlx, Path("models/qwen3.5-4b-4bit"))
     logical = llm_count["unpacked_weight_and_other_elements"]
     conservative = llm_count["conservative_elements_including_auxiliary"]
     total = conservative + asr_count["conservative_elements_including_auxiliary"]
     if (
         llm_count["quantization"] != control["quantization"]
         or llm_count["quantization"]["bits"] != 4
-        or logical != merged["saved_tensor_elements"]
+        or inventory != converted.get("text_inventory")
+        or logical != inventory["text_parameters"]
+        or inventory["source_parameters"] != merged["saved_tensor_elements"]
+        or merged["saved_tensor_elements"] != converted.get("source_tensor_elements")
         or logical != converted["output_tensor_elements"]
         or conservative >= 5_000_000_000
         or total >= 6_000_000_000
+        or merged["saved_tensor_elements"] >= 5_000_000_000
+        or merged["saved_tensor_elements"]
+        + asr_count["conservative_elements_including_auxiliary"]
+        >= 6_000_000_000
     ):
         raise ValueError("Control quantization or strict tensor budget mismatch")
     return {
@@ -84,6 +92,8 @@ def llm_candidate(ident, train_run, fp16, mlx, asr):
             "fp16_run": digest(fp16 / "run.json"),
         },
         "llm_parameters": logical,
+        "fp16_llm_parameters": merged["saved_tensor_elements"],
+        "text_inventory": inventory,
         "llm_parameters_including_quantization_auxiliary": conservative,
         "combined_parameters_including_quantization_auxiliary": total,
         "paired_asr": str(asr),
