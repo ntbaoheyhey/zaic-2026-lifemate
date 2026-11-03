@@ -320,6 +320,19 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
         return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path else None
 
     config = {k: v for k, v in vars(args).items() if k != "resume"}
+    # Keep local machine paths out of portable run provenance. Loading still
+    # uses the original resolved arguments, and resume compares these paths.
+    for key in (
+        "root",
+        "model",
+        "asr_model",
+        "manifest",
+        "output",
+        "transcripts",
+        "fewshot_bank",
+    ):
+        if config.get(key):
+            config[key] = os.path.relpath(Path(config[key]).expanduser())
     fewshot_bank = None
     if getattr(args, "fewshot_bank", None):
         from .fewshot import FewShotBank

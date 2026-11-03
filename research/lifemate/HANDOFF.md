@@ -7,6 +7,7 @@ C1+L3+E5+L5: gold 32,425856; audio 14,818296; timeout 1/152, P95 28,0554 giây. 
 ASR fine-tune models/v6-asr-ft-8bit-01 đã qua bộ lọc CER 14,0752% so 20,6708%; tên 15/26 so 11/26; P95 ASR 1,9093 giây. Smoke agent2 đã qua; chưa chứng minh agent full152.
 ## Đã xong
 A0: 457 unittest với DATA_ROOT, Ruff lint/format 311 file PASS; sáu file code/notebook cũ đã commit 0afc5fc để C tiếp quản, chưa push notebook Kaggle.
+CLI chỉ chuẩn hoá đường dẫn provenance thành tương đối; không đổi cấu hình hay xử lý model. Full unittest và Ruff PASS trước commit.
 Đã lưu codex-v7-A.md, viết AGENTS v7, sao chép outputs/BEST.json, tạo outputs/handoff; giữ nguyên metadata/reservation lịch sử và ngân sách.
 ## Hàng đợi Mac
 A1 v7-a1-asr-ft-audio-01: BEST chỉ đổi ASR, 152 dev-A audio cùng control m4-l5-audio-v5-01; output mới, không lặp smoke đã qua.
