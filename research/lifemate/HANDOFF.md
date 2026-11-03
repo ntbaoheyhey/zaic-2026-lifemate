@@ -1,4 +1,4 @@
-# HANDOFF v6 — 2026-11-04 00:44 VN, commit nền 7f5969b
+# HANDOFF v6 — 2026-11-04 00:46 VN, commit nền 66bc9d8
 ## Đang làm
 Hai continuation LLM đã xác nhận RUNNING qua CLI lúc 00:43:37–38 ngày 04/11; chưa có số update mới hoặc adapter được heldout chọn. Người dùng hỏi kế hoạch sau submission: ưu tiên ASR MLX và ASR-only audio khi Mac được giải phóng, không chờ LLM.
 Acc2: v6-ft-fast-epoch-01 cap6144, gửi 00:32:48; kiểm status tiếp từ 00:53:37. Acc4: v6-ft-main-epoch-01 cap8072, gửi 00:32:56; kiểm tiếp từ 00:53:38 VN. Không push lại.
@@ -16,20 +16,20 @@ Hai smoke đã tải đủ, kiểm checkpoint và có một journal row mỗi jo
 C6 exporter CPU và converter MLX4 đã có test; chưa gộp LLM thật. Base HF local đã kiểm với smoke FLA.
 D warmup: 1/2 timeout, P95 30,3389 giây. Cache: 1/2 timeout, P95 30,2661 giây; vẫn trượt latency, chưa qua cổng CUDA/public. Cả hai đã journal.
 D convolution v6-cuda-conv-s2-01: CANCEL_ACKNOWLEDGED; build causal-conv1d vượt budget 900 giây, chưa inference. Dòng journal đã commit trong 7f5969b.
-Hai notebook D mới đã preflight bốn bố cục, state PREPARED, chưa push: acc1 v6-cuda-conv-s2-02 tăng riêng budget setup lên 3.600 giây; acc3 v6-cuda-cache-s20-01 mở rộng cùng snapshot cache lên 20 mẫu, budget 7.200 giây.
-Log outputs/logs/v6-merged-cuda-tests-02.log: 457 unittest PASS với LIFEMATE_DATA_ROOT; Ruff lint/format PASS (308 file). Kiểm trực tiếp ASR FP16 qua hash/pin/196 lớp và 782.426.112 tensor elements; chưa phải gate chất lượng MLX.
-Đã rà và kiểm code chuẩn bị commit trong lượt này: scripts/cuda_audio.py, scripts/prepare_submission_package.py và hai test tương ứng; xác minh FP16 đã gộp và giữ run.json khi đóng gói.
-Hai notebook CUDA mới cùng metadata đã chuẩn bị commit. Còn untracked và chưa dùng: scripts/kaggle_submission_entrypoint.py, scripts/kaggle_submission_job.py, scripts/prepare_kaggle_submission.py, tests/test_kaggle_submission.py; cần rà cổng CUDA và smoke5 trước public.
+Hai notebook D mới đã preflight bốn bố cục và push private: acc1 v6-cuda-conv-s2-02 lúc 00:45:07, budget 3.600 giây; acc3 v6-cuda-cache-s20-01 lúc 00:45:11, budget 7.200 giây. State SUBMITTED, chưa xác nhận RUNNING; kiểm từ 00:55:07/11.
+Log outputs/logs/v6-merged-cuda-tests-02.log: 457 unittest PASS với LIFEMATE_DATA_ROOT; Ruff lint/format PASS (308 file). ASR FP16 kiểm lại hash/pin và 782.426.112 tensor elements; hồ sơ export trước đó xác minh 196 lớp. Gate MLX vẫn chưa đo.
+Commit 66bc9d8 đã push: scripts/cuda_audio.py, scripts/prepare_submission_package.py và hai test; xác minh FP16 đã gộp, giữ run.json khi đóng gói; kèm hai notebook CUDA và metadata ẩn danh tính.
+Còn untracked và chưa dùng: scripts/kaggle_submission_entrypoint.py, scripts/kaggle_submission_job.py, scripts/prepare_kaggle_submission.py, tests/test_kaggle_submission.py; cần rà cổng CUDA và smoke5 trước public.
 ## Kế tiếp
 Đọc AGENTS, HANDOFF, state, BEST và kiểm PID/command/start time. Từ 00:53:38 kiểm hai continuation qua CLI đúng tài khoản; status cách ít nhất 10 phút. Tải output terminal, kiểm hash rồi ghi đúng một journal row khi có kết quả.
-Hai notebook CUDA đã qua test/preflight; acc1/acc3 đã kiểm toàn bộ kernel chạy trong hai ngày gần nhất đều terminal lúc 00:43, quota còn 24,61h/29,11h. Commit code và push hai notebook private; cache20 chỉ chẩn đoán, watchdog vẫn 30 giây.
+Hai CUDA mới kiểm status từ 00:55:11, không push lại. Khi terminal: tải results, kiểm summary/hash, chấm và ghi một journal row mỗi job. Cache20 chỉ chẩn đoán, không chứng minh gate 152 mẫu; watchdog vẫn 30 giây.
 Ước tính một epoch nhanh: 131×149,370/3600=5,435 giờ; chính: 307×178,685/3600=15,238 giờ; đã xong 5 update mỗi nhánh. Chưa gồm setup/eval/I/O; giờ GPU thiết bị gấp đôi, quota lấy từ API. Main cần resume acc5 sau phiên acc4, cùng GPU/dtype/version/hash.
 Có adapter được heldout chọn: CPU merge kiểm từng lớp, MLX4, đếm tensor và ghi FT1 vào state; chưa đổi BEST. Mac rảnh: gate ASR MLX, ASR-only audio, LLM-only gold rồi audio, FT1 audio trên cùng 152 dev-A; tổ hợp qua gate thì gói FP16 cho D ngay.
 B MLX còn chờ mọi reservation active released; B2 sau B; E5a rồi E13 sau ưu tiên fine-tune. Không chạy lại R1/T009. Giữ queue và metadata của phiên khác.
 BEST đổi đủ gate thì tự tạo tối đa hai public/ngày; Kaggle chỉ khi đúng config/GPU qua 152 dev-A, timeout ≤3/152 và điểm không kém Mac quá 1 điểm; còn lại Mac snapshot/smoke5/full. Không sửa output/reservation của phiên submission đang chạy.
 ## Kaggle
 Acc1 dùng 5,39h/còn 24,61h và acc3 dùng 0,89h/còn 29,11h (00:43). Acc2 dùng 1,30h/còn 28,70h, acc4 dùng 0,41h/còn 29,59h (00:24); acc5 dùng 0,98h/còn 29,02h (03/11 23:13). Kiểm số cũ trước khi gửi job mới.
-Acc2/acc4 RUNNING continuation; acc1/acc3 PREPARED job mới; acc5 để resume main. Mỗi tài khoản một GPU job; còn dưới 3 giờ không gửi job dài.
+Acc2/acc4 RUNNING continuation; acc1/acc3 SUBMITTED CUDA mới; acc5 để resume main. Mỗi tài khoản một GPU job; còn dưới 3 giờ không gửi job dài.
 Mọi notebook/dataset private; link/danh tính chỉ ở metadata local ngoài Git. Token đọc từ access_token theo kaggle/accounts.local.json; CLI chỉ dùng ~/.kaggle-venv/bin/kaggle.
 ## Ngân sách
 Dev-B 2/6, validation 0/2; không dùng thêm. Tensor logic hiện tại 5.321.691.648; gồm phụ lượng tử 5.471.715.840; FT1 phải đếm lại, LLM <5B và tổng <6B.
@@ -39,4 +39,5 @@ pub-l5-01 active; model-research-asr released; hai llm-backup waiting. Không kh
 Không MPS job mới khi reservation active; CPU ASR là ngoại lệ người dùng cho phép. Không browser, helper, public Kaggle, portal, Drive, trả phí hoặc merge main. Không tạo lịch mới trong lượt ghi HANDOFF này.
 ## Việc người dùng làm
 Mở Share cho notebook/dataset private của acc2 v6-ft-fast-epoch-01 và acc4 v6-ft-main-epoch-01, thêm group Zalo AI Challenge 2026 quyền xem. Link nằm trong outputs/kaggle/<job>/kernel/kernel-metadata.json và metadata dataset; không đưa danh tính vào Git.
-Hai notebook CUDA PREPARED chưa cần chia sẻ; sau push nhắn link trong chat, không chờ người dùng Share mới chạy. Chưa có bundle CUDA cuối đã kiểm; mốc freeze 16/11 chưa xác minh. Người dùng tự upload submission đã PASS khi có.
+Mở Share thêm cho acc1 v6-cuda-conv-s2-02 và acc3 v6-cuda-cache-s20-01, quyền xem group Zalo AI Challenge 2026; giữ private. Link notebook/dataset chỉ gửi chat hoặc đọc metadata local, không commit danh tính.
+Chưa có bundle CUDA cuối đã kiểm; mốc freeze 16/11 chưa xác minh. Người dùng tự upload submission đã PASS khi có.
