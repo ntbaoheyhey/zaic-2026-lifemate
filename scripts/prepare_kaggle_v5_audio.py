@@ -101,11 +101,10 @@ env = dict(os.environ, PYTHONPATH=str(PACKAGE / "src"), TOKENIZERS_PARALLELISM="
 smoke_started = time.monotonic()
 def run_stage(command, **kwargs):
     remaining = max(1, 900 - (time.monotonic() - smoke_started)) if SMOKE else None
-    return subprocess.run(command, timeout=remaining, **kwargs)
+    return subprocess.run(command, timeout=remaining, check=kwargs.pop("check", False), **kwargs)
 with (WORK / "install.log").open("x") as log:
     run_stage([sys.executable, "-m", "pip", "install", "transformers==5.13.0", "accelerate==1.12.0", "huggingface-hub==1.10.1"], stdout=log, stderr=subprocess.STDOUT, check=True)
 import torch
-import transformers
 
 assert torch.cuda.is_available()
 assert tuple(map(int, torch.__version__.split("+")[0].split(".")[:2])) >= (2, 7)

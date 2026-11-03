@@ -55,3 +55,7 @@ có trường sharing. Người dùng đã dừng điều khiển Safari; không
 V5.1: mọi push mới cần CPU preflight bốn bố cục và GPU smoke riêng ≤15 phút.
 Không chạy lại notebook bản 03: cả ba ERROR; K1 lỗi kiểu trả về tokenizer, K3 OOM.
 Mỗi tài khoản tối đa một job GPU; quota còn dưới 3 giờ thì không gửi train dài.
+
+Đã kiểm lại help CLI 2.2.5 cho kernels push, datasets create/version: không có
+cờ group/share. Metadata public không có trường group. Sau mỗi push ghi link
+vào chat/HANDOFF và group_sharing; người dùng mở Share thêm group quyền xem.
