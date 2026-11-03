@@ -23,8 +23,11 @@ Ví dụ **tự tạo**, không lấy từ public và không dùng để nộp:
 Chuyển file bằng `scripts/make_submission.py --predictions <file> --output <file>`;
 kiểm bằng `scripts/validate_submission.py --submission <file> --traces <file>`.
 Cả hai đọc dữ liệu qua `LIFEMATE_DATA_ROOT` và đối chiếu lại mẫu chính thức.
-Converter không ghi đè file. Prediction thiếu được điền do-nothing, lấy hash
-từ một ToolEnv public mới cho ID đó; prediction lỗi hoặc ID lạ/trùng bị từ chối.
+Converter không ghi đè file. Chỉ điền do-nothing ngoài một source selection đã
+hoàn tất: run.json phải complete, đúng dataset/selection hash và đủ paired traces.
+Run đang chạy, bị ngắt hoặc mất prediction trong selection bị từ chối; không thể
+giả định một ID thiếu là chưa từng thực thi. Các ID được chứng minh chưa được chọn
+mới lấy hash từ một ToolEnv public mới. Prediction lỗi hoặc ID lạ/trùng bị từ chối.
 Số điền bổ sung phải được ghi trong summary và báo người dùng.
 
 CLI hiện từ chối `--resume` ngoài train để tránh tạo lại môi trường của một

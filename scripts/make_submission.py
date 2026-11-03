@@ -34,11 +34,50 @@ def convert(predictions, public_ids, spec, catalog, initial_hash):
     return result, missing
 
 
+def verify_unstarted_fill_proof(predictions, rows, root):
+    """Only fill outside a completed source selection, never interrupted attempts."""
+    predictions = Path(predictions)
+    meta_path = predictions.with_suffix(".run.json")
+    traces_path = predictions.with_suffix(".traces.jsonl")
+    if not meta_path.is_file() or not traces_path.is_file():
+        raise ValueError(
+            "missing predictions require completed run.json and paired traces; unattempted IDs cannot be assumed"
+        )
+    meta = json.loads(meta_path.read_text())
+    ids = [row.get("id") for row in rows]
+    if not all(isinstance(ident, str) for ident in ids):
+        raise ValueError("invalid source prediction IDs")
+    selection = hashlib.sha256("\n".join(ids).encode()).hexdigest()
+    dataset = Path(root) / "public_test/public_test.jsonl"
+    if (
+        meta.get("status") != "complete"
+        or meta.get("config", {}).get("split") != "public_test"
+        or meta.get("samples") != len(rows)
+        or meta.get("selection_sha256") != selection
+        or meta.get("dataset_sha256")
+        != hashlib.sha256(dataset.read_bytes()).hexdigest()
+    ):
+        raise ValueError(
+            "source run is incomplete or its selection/provenance does not prove missing IDs were unattempted"
+        )
+    traces = read_rows(traces_path)
+    if [trace.get("id") for trace in traces] != ids:
+        raise ValueError("source run lacks paired completed traces")
+    for row, trace in zip(rows, traces, strict=True):
+        count = trace.get("executed_call_count")
+        if count is not None and count != len(row.get("tool_calls", [])):
+            raise ValueError("source prediction omits actual calls")
+
+
 def make_submission(predictions, output, root, sample=None):
     output = Path(output)
     if output.exists():
         raise ValueError("output exists; never overwrite a submission")
     ids, spec, catalog = public_inputs(root, sample)
+    source_rows = read_rows(predictions)
+    observed = {row.get("id") for row in source_rows if isinstance(row.get("id"), str)}
+    if set(ids) - observed:
+        verify_unstarted_fill_proof(predictions, source_rows, root)
     runtime = None
 
     def initial_hash(ident):
@@ -50,7 +89,7 @@ def make_submission(predictions, output, root, sample=None):
         env = runtime.ToolEnv("public_test", ident, root=Path(root))
         return env.get_state_hash()
 
-    rows, missing = convert(read_rows(predictions), ids, spec, catalog, initial_hash)
+    rows, missing = convert(source_rows, ids, spec, catalog, initial_hash)
     payload = "".join(
         json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n" for row in rows
     ).encode("utf-8")

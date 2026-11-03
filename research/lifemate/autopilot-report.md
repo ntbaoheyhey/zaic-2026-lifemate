@@ -62,13 +62,13 @@ Không có Kaggle CLI/credential hoặc results mới ở lần kiểm. Dataset/
 
 ## Hàng đợi, ngân sách và giới hạn
 
-Public submission chat đang giữ slot Mac bằng pub-c1-01, source snapshot outputs/submissions/source-01; không khởi trùng hoặc dừng job đó, không dùng public outputs để tuning. Đây là nguồn inference riêng đã đóng băng; không đổi snapshot, weights hoặc bank chung. Các kết quả public không phải bằng chứng quality dev-A/G2 trong báo cáo này.
+Public submission chat đang giữ slot Mac bằng pub-c1-01, source snapshot outputs/submissions/source-01; không khởi trùng hoặc dừng job đó, không dùng public outputs để tuning. Đây là nguồn inference riêng đã đóng băng; không đổi snapshot, weights hoặc bank chung. Các kết quả public không phải bằng chứng quality dev-A/G2 trong báo cáo này. Converter chỉ tạo do-nothing ngoài một source selection đã hoàn tất và có provenance/paired traces; run đang chạy, bị ngắt hoặc thiếu output trong selection bị từ chối để không bỏ actual calls.
 
 L5 đã preregister ngưỡng 3 giây = ceil(P75 2,427844) của 319 cached turns E5. Code staged ở outputs/l5-prepared-v4-01, kiểm ba test riêng và 313 tests hiện có; chưa tích hợp/chạy model. Chỉ sau khi public reservation được giải phóng mới kiểm base hashes, tích hợp, test/Ruff, commit/push rồi smoke/full. Gate cố định v4 latency; không đổi tiêu chí sau kết quả.
 
 Dev-B **2/6**, validation **0/2**. Validation khóa tới T10 có số CUDA thật, tối đa hai ứng viên, mỗi ứng viên một lần audio và không chỉnh sau kết quả. Mọi historical charges/provenance giữ nguyên; mỗi model run một journal row và tối đa một summary.
 
-HEAD đã kiểm 313 unittest với LIFEMATE_DATA_ROOT, năm Torch CPU checks, Ruff và notebook compilation xanh. Các kiểm tra không chứng minh điểm model hoặc tốc độ GPU. HANDOFF dưới 80 dòng, state cập nhật atomic. [Checklist](../../docs/submission-checklist.md) còn các bước CUDA, quality, validation, Docker/scorer BTC và nộp do người dùng thực hiện.
+HEAD đã kiểm 315 unittest với LIFEMATE_DATA_ROOT, năm Torch CPU checks, Ruff và notebook compilation xanh. Các kiểm tra không chứng minh điểm model hoặc tốc độ GPU. HANDOFF dưới 80 dòng, state cập nhật atomic. [Checklist](../../docs/submission-checklist.md) còn các bước CUDA, quality, validation, Docker/scorer BTC và nộp do người dùng thực hiện.
 
 ## Toàn bộ lịch sử journal
 

@@ -39,7 +39,7 @@ L5 đã preregister threshold 3 s = ceil(P75 2.427844 s) của 319 cached model 
 L5 patch ở outputs/l5-prepared-v4-01/integration.patch; 3 test riêng và 313 tests hiện có xanh. Gate v4 latency cố định.
 Chỉ áp patch sau khi hết public reservation, kiểm base hashes rồi full tests/Ruff; không sửa snapshot source-01.
 Refresh renderer train và các job Kaggle cho E5 bằng ASR/cache đã có; T7/G4 chờ adapter thật.
-Kiểm mới nhất: 313 unittest và 5 Torch CPU checks, Ruff xanh; Docker CPU/meta QA xanh, không phải model/GPU evaluation.
+Kiểm mới nhất: 315 unittest và 5 Torch CPU checks, Ruff xanh; Docker CPU/meta QA xanh, không phải model/GPU evaluation.
 T12 báo cáo/checklist/PR cần đồng bộ các kết quả mới; không sửa journal lịch sử hoặc output cũ.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau số CUDA. V4 controller rounds 4, discard liên tiếp 1/5.
@@ -49,6 +49,7 @@ Chưa có CLI/credential; chưa upload/chạy GPU, chưa có results mới. Các
 Acc1: t9-latency-c1l3/dataset-02 là đối chứng; acc5 hiện dùng kaggle/jobs/deploy-c1l3e5-v4-01/README.md.
 Acc2/acc3: t6k-lora-c1l3-main và lr5e5, dataset-02; chỉ khác LR, phải cùng GPU/dtype, chưa train.
 Acc4 chờ adapter; acc6 dự phòng. Credential luôn ngoài repo; tài liệu chỉ dùng nhãn acc1–acc6.
+Converter public chỉ điền ID ngoài completed selection có run.json/paired traces; không điền từ run đang dở.
 EntryPoint nhận flat/nested input, chỉ ToolEnv mở environment; output result/submission.jsonl, watchdog 30 s và offline.
 Acc5 E5 package có 52 file pins, 530 ví dụ train-only; input riêng 152 dev-A/534 audio, chưa upload hoặc chạy GPU.
 ## Đã bỏ qua vì bị cấm (mục 1.2)

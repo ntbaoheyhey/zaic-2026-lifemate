@@ -1,4 +1,6 @@
 import copy
+import hashlib
+import json
 import sys
 import tempfile
 import unittest
@@ -33,6 +35,30 @@ class MakeSubmissionTests(unittest.TestCase):
     def test_missing_prediction_opens_exactly_one_public_environment(self):
         source, output = self.root / "pred.jsonl", self.root / "submission.jsonl"
         write_rows(source, [prediction()])
+        source.with_suffix(".run.json").write_text(
+            json.dumps(
+                {
+                    "status": "complete",
+                    "config": {"split": "public_test"},
+                    "samples": 1,
+                    "selection_sha256": hashlib.sha256(
+                        self.ids[0].encode()
+                    ).hexdigest(),
+                    "dataset_sha256": hashlib.sha256(
+                        (self.root / "public_test/public_test.jsonl").read_bytes()
+                    ).hexdigest(),
+                }
+            )
+        )
+        write_rows(
+            source.with_suffix(".traces.jsonl"),
+            [
+                {
+                    "id": self.ids[0],
+                    "executed_call_count": len(prediction()["tool_calls"]),
+                }
+            ],
+        )
         runtime = Mock()
         runtime.ToolEnv.return_value.get_state_hash.return_value = "b" * 64
         with patch("lifemate.data.load_runtime", return_value=runtime) as loader:
@@ -49,6 +75,55 @@ class MakeSubmissionTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "overwrite"):
             make_submission(source, output, self.root)
+
+    def test_incomplete_run_never_fills_or_opens_a_fresh_environment(self):
+        source, output = self.root / "partial.jsonl", self.root / "submission.jsonl"
+        write_rows(source, [prediction()])
+        with (
+            patch("lifemate.data.load_runtime") as loader,
+            self.assertRaisesRegex(ValueError, "run.json"),
+        ):
+            make_submission(source, output, self.root)
+        loader.assert_not_called()
+        source.with_suffix(".run.json").write_text(
+            json.dumps(
+                {"status": "running", "config": {"split": "public_test"}, "samples": 2}
+            )
+        )
+        write_rows(source.with_suffix(".traces.jsonl"), [{"id": self.ids[0]}])
+        with (
+            patch("lifemate.data.load_runtime") as loader,
+            self.assertRaisesRegex(ValueError, "incomplete"),
+        ):
+            make_submission(source, output, self.root)
+        loader.assert_not_called()
+        self.assertFalse(output.exists())
+
+    def test_complete_metadata_with_missing_selected_prediction_still_cannot_fill(self):
+        source, output = self.root / "lost.jsonl", self.root / "submission.jsonl"
+        write_rows(source, [prediction()])
+        source.with_suffix(".run.json").write_text(
+            json.dumps(
+                {
+                    "status": "complete",
+                    "config": {"split": "public_test"},
+                    "samples": 2,
+                    "selection_sha256": hashlib.sha256(
+                        "\n".join(self.ids).encode()
+                    ).hexdigest(),
+                    "dataset_sha256": hashlib.sha256(
+                        (self.root / "public_test/public_test.jsonl").read_bytes()
+                    ).hexdigest(),
+                }
+            )
+        )
+        write_rows(source.with_suffix(".traces.jsonl"), [{"id": self.ids[0]}])
+        with (
+            patch("lifemate.data.load_runtime") as loader,
+            self.assertRaisesRegex(ValueError, "selection/provenance"),
+        ):
+            make_submission(source, output, self.root)
+        loader.assert_not_called()
 
     def test_duplicate_unknown_corrupt_predictions_are_not_silently_filled(self):
         for rows in [
