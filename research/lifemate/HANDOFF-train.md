@@ -1,8 +1,8 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T05:07:26+07:00, commit nền 6f0d199
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T05:41:25+07:00, commit nền 8776c0e
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
-- acc2: v6-ft-fast-epoch-01, gửi 2026-11-04T00:32:48+07:00; RUNNING lúc 2026-11-04T05:05:40+07:00. Log 104/131 update lúc 2026-11-04T05:07:12+07:00; chưa có ETA mới đã xác minh.
-- acc4: v6-ft-main-epoch-01, gửi 2026-11-04T00:32:56+07:00; RUNNING lúc 2026-11-04T05:05:41+07:00. Log 90/307 update lúc 2026-11-04T05:07:12+07:00; chưa có ETA mới đã xác minh.
-- Kiểm tiếp hai LLM không trước 2026-11-04T05:20:41+07:00. Không push lại; main có thể cần resume khi hết budget 11 giờ.
+- acc2: v6-ft-fast-epoch-01, gửi 2026-11-04T00:32:48+07:00; RUNNING lúc 2026-11-04T05:40:18+07:00. Log 117/131 update lúc 2026-11-04T05:41:02+07:00; chưa có ETA mới đã xác minh.
+- acc4: v6-ft-main-epoch-01, gửi 2026-11-04T00:32:56+07:00; RUNNING lúc 2026-11-04T05:40:20+07:00. Log 99/307 update lúc 2026-11-04T05:41:02+07:00; chưa có ETA mới đã xác minh.
+- Kiểm tiếp hai LLM không trước 2026-11-04T05:55:20+07:00. Vòng sleep 900 đã chạy; không push lại. Main có thể cần resume khi hết budget 11 giờ.
 - acc5: v7-b-asr2-epoch-01 COMPLETE, đủ 792/792 update. Checkpoint 792 có heldout loss thấp nhất 0,451962; đã tải đủ 46 file, kiểm hash/provenance và journal.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
 - asr-ft-epoch2-01 đã giao; A xác nhận Mac MLX152 qua lọc ASR: CER 12,8715%, giữ tên 17/26, P95 1,9126 giây. Registry đã ghi bằng chứng, evaluated_by_A còn null vì chưa có gate agent cuối.
@@ -28,7 +28,7 @@
 - B3: ASR-mix4 đã render ở outputs/v7-b-asr-mix4-bundle-01: 178 ví dụ ASR riêng, 712/2.984 lượt train, 91 heldout giữ nguyên byte. Preparer scripts/prepare_asr_mix_llm.py đã kiểm cả baseline fast/main; chưa chọn config/chưa push.
 - Heldout fast 48/91 và main 91/91 không so loss trực tiếp. Dùng bộ common-heldout đã chuẩn bị để so hai adapter trên cùng CUDA runtime sau khi tải đủ; cần dựng notebook private, preflight4 và smoke trước. A vẫn quyết định bằng audio.
 - Đọc kết quả A qua git fetch và git show origin/codex/lifemate-autopilot:research/lifemate/experiments.jsonl. Nếu outputs/BEST.json bật training_render_needed, render prompt mới vào output mới trước ASR-mix/LR.
-- A đang chạy v7-a1-asr2-agent-audio-152-01 từ05:03:17, PID90141/start/command đã kiểm. Đọc journal A khi xong rồi ghi quyết định vào registry; không tự đổi BEST. Journal B chỉ ghi run B.
+- A đang chạy v7-a1-asr2-agent-audio-152-01 từ 05:03:17, PID 90141/start/command đã kiểm. Đọc journal A khi xong rồi ghi quyết định vào registry; không tự đổi BEST. Journal B chỉ ghi run B.
 ## Giờ GPU (acc2, acc4, acc5)
 - acc2 dùng 3,20 giờ/còn 26,80 và acc4 dùng 2,31/còn 27,69 lúc 02:27; đang chạy nên số này đã cũ. Cập nhật sau mỗi job.
 - acc5 sau ASR2 dùng 2,36 giờ/còn 27,64; ASR2 dùng khoảng 1,26 giờ theo chênh lệch quota làm tròn. Smoke trước đó khoảng 0,12 giờ.
