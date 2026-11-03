@@ -1,13 +1,14 @@
-# HANDOFF v7 Phiên A — 2026-11-04T03:17:39+07:00, commit nền d1b5ba2
+# HANDOFF v7 Phiên A — 2026-11-04T03:19:39+07:00, commit nền 38e8a20
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-A1 đã xong lúc 03:12:22 ngày 04/11, exit0; supervisor16908/worker16909 đã thoát, không còn job model. user_paused=false; lịch cũ v6 đã ACTIVE và trỏ đúng chat A v7.
-A4 đã thêm --current-read-prompt: hướng dẫn đọc dữ liệu hiện tại khi câu hỏi hoặc thao tác cần; mặc định tắt, không ép call hay retry. Chuẩn bị smoke2 rồi gold152; chỉ audio nếu gold qua gate.
+A4 smoke2 đã xong exit0 lúc03:19:03; supervisor57913/worker57916 đã thoát. Chuẩn bị gold152. user_paused=false; lịch cũ v6 ACTIVE trỏ chat A v7.
+--current-read-prompt mặc định tắt; smoke2 đủ output,0 timeout, actual calls2/5. Không kết luận chất lượng từ smoke; gold qua gate v4 mới chạy audio.
 ## BEST
 C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
 ## Đã xong
 A0: lưu prompt v7, AGENTS, bản sao outputs/BEST, thư mục handoff; WIP code Kaggle/EOS20 bàn giao C đã commit/push. CLI provenance dùng đường dẫn tương đối.
 A1 full152 chỉ thay ASR FT MLX8: audio17,521075, delta+2,702780, CI95[−3,120479;8,192961]; 5 timeout so1, P95 29,5311. BỎ vì vượt guard timeout+3 dù đủ ngưỡng tăng điểm. Empty guard qua; không tạo public.
 A1 đủ ID/data/config; source/hash được kiểm; đúng một journal row và summary research/lifemate/v7-a1-asr-ft-audio-summary.json. Không chạy lại để tìm số đẹp.
+A4: một launch bị CLI chặn --limit trước nạp model; journal riêng, sửa bằng subset manifest và run ID mới; không đổi source hay output.
 A4 CPU: gold80/143 read chưa khớp (35 thiếu tên/số call,45 sai argument),70 trước write;46/68 mẫu thiếu read có history. Train905/1123 read trước write. read-call-gap-v7.json chỉ aggregate.
 464 unittest với DATA_ROOT và Ruff PASS; gồm 4 test A4 về mặc định, CLI, pipeline và actual-call accounting. E5a bank530 ví dụ train gốc, hash transcript T009 đã kiểm; chưa chạy model E5a/E13.
 ## Hàng đợi Mac
