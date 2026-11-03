@@ -1,13 +1,14 @@
-# HANDOFF — 2026-11-03T13:13:35+07:00, commit 86dc346
+# HANDOFF — 2026-11-03T13:17:26+07:00, commit 4efc2bb
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-Public pub-c1-01 đã PASS 634/634; 37 timeout, 149 mẫu 0 call, 0 điền bổ sung; summary ở outputs/submissions/pub-c1-01/summary.json.
-Người dùng đã nộp bản chính; ảnh leaderboard báo 18,86000 lúc 13:11:11 VN. Đã ghi bảng và journal public-leaderboard.
-Baseline đang chạy: PID 96145/96146, bắt đầu 2026-11-03T13:10:23+07:00; chưa đủ mẫu để ước lượng ổn định.
-Log outputs/logs/pub-baseline-01-worker.log; output outputs/submissions/pub-baseline-01/predictions.jsonl.
-Giữ slot Mac cho public đến khi baseline xong; snapshot outputs/submissions/source-01 và model phải bất biến.
-Đóng gói bằng .venv-full/bin/python outputs/submissions/finalize.py pub-baseline-01 với LIFEMATE_DATA_ROOT.
-Người dùng xác nhận SLM tổng <6B; pipeline 5.597.873.664 tham số. Không sửa hoặc chạy lại public theo điểm.
-Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Tiếp tục việc CPU của v4, không chen job model.
+Người dùng yêu cầu dừng. user_paused=true; không còn job model của public submission đang chạy; không tự tiếp tục.
+Baseline pub-baseline-01 đã dừng tại 27/634 mẫu, exit 130; PID 96145/96146 đã xác minh và kết thúc.
+Giữ nguyên prediction/trace/ASR dở; summary ở outputs/submissions/pub-baseline-01/summary.json. Không có file nộp baseline.
+Không tự resume public hoặc tạo lại ToolEnv của mẫu đã thử; mọi lần tiếp tục cần yêu cầu mới từ người dùng và kiểm provenance.
+Bản chính pub-c1-01 PASS 634/634: 37 timeout, 149 mẫu 0 call, 0 điền bổ sung; file và mô tả đã giao người dùng.
+Người dùng đã tự nộp bản chính; điểm public 18,86000 được ghi trong public-submissions.md và journal public-leaderboard.
+SLM tổng <6B đã được user xác nhận; pipeline khai báo 5.597.873.664 tham số. Không đổi cấu hình theo từng mẫu public.
+Mac đã trả slot, các mục public đã bỏ khỏi queue nhưng lịch sử vẫn giữ. Không tự chạy job v4 dù slot rảnh.
+Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT; snapshot source-01 giữ nguyên.
 ## Cấu hình tốt nhất (controller, flags, model, adapter; điểm dev-A gold/audio)
 Best C1+L3+E5: native, --block-repeated-calls, --fewshot-bank outputs/e5-fewshot-bank-v4-02, budget thêm 2048 token.
 Model models/qwen3.5-4b-4bit, ASR models/qwen3-asr-0.6b-8bit; chưa adapter.
@@ -35,10 +36,10 @@ Meta native: LLM 4539265536, ASR 782426112; source headers conservative tổng 5
 Loader khai báo bỏ 15 tensor MTP và buộc lm_head vào embedding; các key/shape còn lại khớp. Chưa load weights/forward CUDA.
 Image đang dùng Torch fallback vì thiếu kernel nhanh; không suy latency GPU từ kiểm CPU.
 ## Task kế tiếp và hàng đợi job
-Chờ public reservation được giải phóng trước job model mới; giữ nguyên snapshot, weights và bank đang được public job đọc.
+Đã dừng theo người dùng; không chạy hàng đợi hoặc tự khôi phục. Giữ nguyên snapshot và các output đã có.
 L5 đã preregister threshold 3 s = ceil(P75 2.427844 s) của 319 cached model turns E5; code đã staged, chưa tích hợp/chạy model.
 L5 patch ở outputs/l5-prepared-v4-01/integration.patch; 3 test riêng và 313 tests hiện có xanh. Gate v4 latency cố định.
-Chỉ áp patch sau khi hết public reservation, kiểm base hashes rồi full tests/Ruff; không sửa snapshot source-01.
+Chỉ áp patch sau khi có yêu cầu tiếp tục mới; kiểm base hashes rồi full tests/Ruff, không sửa snapshot source-01.
 Renderer E5 tái dùng ASR/cache; base prompt và target cũ tái hiện đúng, target giữ nguyên, 1010 ví dụ quá cap bị loại nguyên mẫu.
 Docker CPU/meta đã retokenize đủ2541 ví dụ với HF tokenizer; LoRA124 modules/16232448 params khớp, chưa load weights/forward/train.
 Kiểm mới nhất: 319 unittest và 5 Torch CPU checks, Ruff xanh; Docker CPU/meta QA xanh, không phải model/GPU evaluation.
@@ -58,7 +59,7 @@ Acc5 E5 package có 52 file pins, 530 ví dụ train-only; input riêng 152 dev-
 ## Đã bỏ qua vì bị cấm (mục 1.2)
 Không merge/force-push, chi tiền, thêm model/data ngoài allowlist, helper/AI khác hoặc nộp portal.
 Heartbeat một giờ đã được user cho phép; lịch cũ 30 phút vẫn PAUSED. Không thêm lịch hoặc backup định kỳ.
-Hiện user_paused=false; khi user dừng phải lưu HANDOFF và dừng, không tự resume.
+Hiện user_paused=true theo yêu cầu dừng mới nhất; heartbeat phải tôn trọng pause và không tự resume.
 ## Việc người dùng làm sau
 Chỉ dùng gói đúng cấu hình và private trên Kaggle; kết quả về outputs/kaggle/<job-id>/results/ để chấm local.
 Docker đã build không đồng nghĩa T9/T11 đạt; cần GPU thật, quality gates, validation và đối chiếu schema BTC trước nộp.

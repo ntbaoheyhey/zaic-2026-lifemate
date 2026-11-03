@@ -7,7 +7,7 @@ upload; Codex không nộp bài trên portal.
 | Bản | Cấu hình | Trạng thái | SHA-256 của submission.jsonl | Điểm public |
 |---|---|---|---|---|
 | pub-c1-01 | C1+L3+E5: native, chặn call lặp, few-shot train gốc tối đa 2.048 token | PASS 634/634; 37 timeout; 0 điền bổ sung | `5951464a841d040e0fe7b74a4bce2bc0adc4ffed82348cd35d3f2babfcefa25b` | 18.86000 |
-| pub-baseline-01 | Baseline JSON-action; không flag tùy chọn | Đang chạy; bản chính đã validator PASS | Chưa có | |
+| pub-baseline-01 | Baseline JSON-action; không flag tùy chọn | Đã dừng theo người dùng ở 27/634; chưa có file nộp | Chưa có | |
 
 Cấu hình chính dùng Qwen3.5-4B MLX 4-bit và Qwen3-ASR-0.6B MLX 8-bit live,
 không adapter. E5 đã được giữ theo luật v4 trên dev-A gold: delta +2,295844
@@ -37,4 +37,5 @@ Bản chính: P50 15,5176 s, P95 30,0243 s trên M3 Pro; ngân sách phối hợ
 
 Điểm 18.86000 của pub-c1-01 được ghi từ ảnh leaderboard do người dùng gửi,
 thời điểm nộp 03/11/2026 13:11:11 (VN). Không thay đổi configuration hoặc prediction
-sau khi xem điểm; baseline tiếp tục đúng cấu hình đã chốt trước.
+sau khi xem điểm. Baseline đã dừng theo yêu cầu người dùng ở 27/634 mẫu;
+không tạo file nộp và không tự tiếp tục. Output dở được giữ nguyên để kiểm provenance.
