@@ -1,9 +1,9 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T04:19:48+07:00, commit nền ee7901c
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T04:23:06+07:00, commit nền 7a28972
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
 - acc2: v6-ft-fast-epoch-01 gửi 00:32:48 VN; RUNNING lúc 2026-11-04T04:18:01+07:00. Log 80/131 update lúc 2026-11-04T04:01:18+07:00; chờ terminal, không push lại.
 - acc4: v6-ft-main-epoch-01 gửi 00:32:56 VN; RUNNING lúc 2026-11-04T04:18:02+07:00. Log 68/307 update lúc 2026-11-04T04:01:33+07:00; chờ terminal, không push lại.
 - Kiểm tiếp hai LLM không trước 2026-11-04T04:33:02+07:00; giữ nguyên checkpoint, dữ liệu và source đã gửi.
-- acc5: v7-b-asr2-epoch-01 COMPLETE lúc 2026-11-04T04:18:05+07:00; đang tải đủ results, chưa xác minh checkpoint cuối. Không gửi lại.
+- acc5: v7-b-asr2-epoch-01 COMPLETE; đủ792/792 update, heldout tốt nhất0,451962 tại checkpoint-792. Tải46 file/1,78GB, hash và provenance khớp smoke; đã journal đúng một row.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
 - Chưa có adapter LLM mới được heldout chọn. ASR v6 hiện có ở models/v6-asr-ft-8bit-01 và models/p2-asr-ft-396-fp16-v5-02; không nhận là model do phiên B v7 giao.
 ## Đã xong
@@ -23,7 +23,7 @@
 ## Kế tiếp
 - B1: theo dõi hai job cách 15 phút; tải khi terminal, kiểm checkpoint/hash/provenance và chọn heldout loss thấp nhất.
 - B2: gộp CPU nice, xác minh từng lớp và tensor, chuyển MLX4 cùng quantization control, ghi atomic outputs/handoff/models.json.
-- B3: checkpoint 396 không thể đổi epoch rồi resume; smoke train mới 2 epoch đã qua. Continuation từ checkpoint-5 giữ mọi byte source/config/data/dependency, chỉ đổi ID và cờ smoke/resume; 4/4 preflight PASS.
+- B3 ASR2: đang gộp CPU nice19 vào models/v7-b-asr2-fp16-01, log outputs/logs/v7-b-asr2-export-fp16-01.log; sau đó MLX8 và CPU152 hai luồng. Chỉ giao A nếu CER thấp hơn14,0752% và tên giữ ít nhất15/26.
 - Chỉ journal run do B quản lý vào research/lifemate/experiments-train.jsonl; không lặp row lịch sử v6.
 - ASR-mix4 đã render: 178 ví dụ ASR riêng, 712/2.984 lượt train; 91 heldout byte-identical. Preparer mới giữ runtime/config baseline, chỉ đổi exposure; 5 test gồm preflight4 và audit dữ liệu thật cả fast/main PASS. Chưa chọn config/chưa push.
 - scripts/register_training_model.py kiểm hash FP16/MLX, provenance, tensor; ghi atomic và giữ metadata A khi đăng ký lại. Chưa có model ready.
