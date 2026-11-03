@@ -69,3 +69,5 @@
 - Người dùng đã xoá lịch 15 phút ngày 03/11 lúc 20:32 VN. Không tạo lại lịch hoặc tự gửi nhắc định kỳ; tiếp tục công việc đang được cho phép.
 
 - Yêu cầu mới nhất ngày 03/11: không mở tab ngoài hoặc điều khiển trình duyệt. Tiếp tục bằng CLI/API; sharing vẫn bỏ qua theo người dùng.
+
+- Yêu cầu dừng mới nhất 2026-11-03T23:04:03+07:00: dừng hẳn Phiên 1 sau bàn giao và commit/push; không gửi job Kaggle mới, không huỷ job đang chạy. Chỉ tiếp tục khi người dùng yêu cầu mới.
