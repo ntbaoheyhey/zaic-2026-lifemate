@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:56:07.795504+07:00, commit nền 4d72cff
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T03:59:46.515237+07:00, commit nền 5b57d85
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 acc3: v7-c-exactcache-s20-01 COMPLETE, đã tải và chấm local; không có job GPU C đang chạy.
 Snapshot riêng từ EOS2/EOS20 chỉ đổi giữ đúng cuối prefix; chunk 512, model, prompt, few-shot và watchdog 30 giây giữ nguyên.
@@ -15,20 +15,21 @@ Public runner giữ đúng dtype đã đo, frozen gate, shard 317, smoke5 và ki
 Chưa build. Đã xác minh digest amd64 cho Python 3.13.16 và CUDA13.0.2/cuDNN Ubuntu24.04; image PyTorch cũ lệch Python3.12.
 prepare_cuda_release khóa package/runtime, ghép đúng Python và constraints từ freeze đã đo; CPU structural-smoke2 không model/prediction.
 Bắt buộc cổng explicit FP16 trước A30 để tránh auto chuyển BF16; code có flag nhưng chưa đo CUDA flag mới.
-Cần base cùng runtime, sealed package đúng hash, cổng152 với release entrypoint và Docker CPU2 trước khuyến nghị.
+seal_cuda_package đã dựng đúng59 file từ checkpoint local và metadata smoke, hash khớp; không nạp model. Chưa là release qua gate.
+Cần cổng152 với release entrypoint và Docker CPU2 trước khuyến nghị; source/weight chỉ copy sau kiểm hash.
 Smoke2 fixed-FP16 v7-c-fixedfp16-s2-01 đã preflight4, chưa upload/push; chờ parent exact-cache và nhường acc1 cho C2.
 ## Đã xong / Kế tiếp
 Đã merge A tại 35247e5 (chỉ HANDOFF); worktree codex/lifemate-deploy dùng symlink tương đối outputs/models/data-local.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
-497 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format336 file PASS; chỉ commit/push nhánh deploy.
+500 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format338 file PASS; chỉ commit/push nhánh deploy.
 Exact-cache smoke20 và bản đủ152 đều preflight bốn bố cục PASS, không chạy model Mac.
-C2 v7-c-exactcache-a152-01 PREPARED trên acc1; smoke20 PASS và preflight4 lại PASS; đang kiểm quota/account trước upload/push.
+C2 v7-c-exactcache-a152-01 PREPARED trên acc1; smoke20 PASS và preflight4 lại PASS; acc1 rảnh, còn24,04h; đang upload dataset65,6MB, chưa push GPU.
 Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048/exact-cache đã journal đúng một dòng mỗi run.
 Chunk2048 không giảm prefill đầu (6,6722 so 6,3893 giây), lượt sau chậm hơn (1,4397 so 0,4986); đây là căn cứ thử exact-cache.
 A4 gold152 chạy bên A từ 03:19:56, PID worker 59797 đã kiểm command/start time; ASR FT đã bỏ do timeout guard.
 Không sửa source/state/reservation A/B, BEST, lịch sử CUDA, dev-B/validation hoặc outputs/submissions.
 ## Giờ GPU (acc1, acc3)
-Quota kiểm trước exact-cache: acc1 còn 24,04 giờ; acc3 còn 27,97 giờ. Job mới chưa quyết toán.
+Quota sau exact-cache: acc1 còn24,04 giờ; acc3 còn27,66 giờ; kiểm trước upload C2.
 Acc1 newest run ERROR đã xác minh; ba lỗi404 là run tháng8–9 quá tuổi phiên12 giờ. Không có GPU job active trên acc1.
 Nếu cả hai hết giờ thì chờ reset 07/11 07:00 VN; không mượn acc2/acc4/acc5.
 ## Việc người dùng làm
