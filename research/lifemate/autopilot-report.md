@@ -2,6 +2,8 @@
 
 ## Cập nhật v6 đầu ngày 04/11/2026
 
+Kiểm quota khóa bổ sung do người dùng cung cấp lúc 01:52:41 VN ngày 04/11: GPU đã dùng 0,00/30h, còn 30,00h; TPU còn 20,00h; reset 07/11 lúc 07:00 VN. Không lưu key, không thêm tài khoản hay gửi job.
+
 [Prompt v6](codex-mega-prompt-v6.md) đã hợp nhất công việc Mac và Kaggle trên `codex/lifemate-autopilot`, tiếp tục [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7). Nhánh CUDA đã merge bằng merge commit; journal và HANDOFF CUDA giữ nguyên làm lịch sử. Các mục v5/v4 phía dưới là ảnh chụp lịch sử, không phải phân công hiện tại.
 
 BEST vẫn là **C1+L3+E5+L5**, gold **32,425856**, audio **14,818296** trên 152 dev-A; timeout **1/152**, P95 **28,0554 giây** trên Mac. Hai model đang dùng là Qwen3.5-4B MLX 4-bit và Qwen3-ASR-0.6B MLX 8-bit, chưa dùng trọng số fine-tune. Chưa có bundle cuối đã đạt gate CUDA.

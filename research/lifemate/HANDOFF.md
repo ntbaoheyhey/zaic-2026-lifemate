@@ -28,6 +28,7 @@ Có adapter được heldout chọn: CPU merge kiểm từng lớp, MLX4, đếm
 B MLX còn chờ mọi reservation active released; B2 sau B; E5a rồi E13 sau ưu tiên fine-tune. Không chạy lại R1/T009. Giữ queue và metadata của phiên khác.
 BEST đổi đủ gate thì tự tạo tối đa hai public/ngày; Kaggle chỉ khi đúng config/GPU qua 152 dev-A, timeout ≤3/152 và điểm không kém Mac quá 1 điểm; còn lại Mac snapshot/smoke5/full. Không sửa output/reservation của phiên submission đang chạy.
 ## Kaggle
+Kiểm quota khóa bổ sung do người dùng cung cấp lúc 01:52:41 VN ngày 04/11: GPU đã dùng 0,00/30h, còn 30,00h; TPU còn 20,00h; reset 07/11 lúc 07:00 VN. Không lưu key, không thêm tài khoản hay gửi job.
 Quota CLI 01:49 VN: acc1 dùng 5,96h/còn 24,04h; acc2 2,58h/27,42h; acc3 1,30h/28,70h; acc4 1,69h/28,31h; acc5 0,98h/29,02h. Reset 07/11 07:00 VN; số acc2/acc4 tiếp tục giảm khi train.
 Acc2/acc4 RUNNING continuation (CLI 01:43, kiểm tiếp từ 01:53:25); acc1/acc3 terminal; acc5 để resume main. Mỗi tài khoản một GPU job; còn dưới 3 giờ không gửi job dài.
 Mọi notebook/dataset private; link/danh tính chỉ ở metadata local ngoài Git. Token đọc từ access_token theo kaggle/accounts.local.json; CLI chỉ dùng ~/.kaggle-venv/bin/kaggle.
