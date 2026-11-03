@@ -17,13 +17,14 @@ C: resume giữ best qua nhiều phiên; exporter CPU FP16 kiểm từng lớp L
 C6: 436 unittest, 17 Torch checks và Ruff xanh; chưa gộp/chuyển model thật vì Mac có reservation.
 ## Kế tiếp
 A3: đã kiểm 23 job và tải ba kết quả; ASR control train-heldout 108 mẫu/350 audio, CER 19,9005%, WER 35,2383%.
-C: acc3 v6-ft-llm-fla-cap8072-s5-01 đã gửi 23:16:33; không hỏi status trước 23:26:33. Eval mỗi 50 update, checkpoint mỗi 5.
+C: cap8072-s5-01 ERROR trước model load: guard NF4 khóa cap6144; đã journal, giữ output.
+C: cap8072-s5-02 đã sửa guard, 437 unittest/Ruff và bốn layout xanh; chờ private push acc3.
 Mac: đợi mọi reservation active released, chuyển ASR fine-tune bf16/8-bit rồi smoke/full asr_eval, qua lọc mới agent audio.
 E5a rồi E13 chỉ khi B xong/chờ Kaggle; R1 audio bỏ vì gold trượt.
 ## Kaggle
 Quota mới: acc1 dùng 4,95h; acc2 0,95h; acc3 0,69h; acc4 0h; acc5 0,98h; mỗi tài khoản được 30h.
 Đã kiểm trực tiếp 23:14:29: cả 23 job đều terminal, không RUNNING/QUEUED; tải xong ba kết quả còn thiếu.
-FLA cap8072 v5 giữ nguyên. Bản v6 mới đã upload private và push GPU T4 x2; chưa có kết quả.
+FLA cap8072 v5 giữ nguyên; v6-01 lỗi guard trước load; v6-02 chuẩn bị retry T4 x2, budget 4.200 giây.
 ## Ngân sách
 Dev-B 2/6, validation 0/2, chưa dùng thêm; phiên v6 quản lý cả hai theo task F.
 ## Reservation của phiên submission

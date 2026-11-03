@@ -134,12 +134,12 @@ def quantization_mode(config):
         raise ValueError("Only the explicit NF4 OOM rung is supported")
     if mode == "nf4" and (
         config.get("bitsandbytes_version") != "0.50.2"
-        or config.get("max_seq_length") != 6144
+        or config.get("max_seq_length") not in {6144, 8072}
         or config.get("cuda_placement") != "two-gpu-layer-split"
         or not config.get("expected_base_parameters")
     ):
         raise ValueError(
-            "NF4 requires the pinned library and unchanged second-rung layout"
+            "NF4 requires the pinned library, audited cap and two-GPU layout"
         )
     return mode
 

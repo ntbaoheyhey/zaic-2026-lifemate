@@ -3,6 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from p2_train_lora_cuda import quantization_mode
 from p2_training_runtime import (
     advance_progress,
     evaluation_due,
@@ -11,6 +12,27 @@ from p2_training_runtime import (
 
 
 class RecoveryTests(unittest.TestCase):
+    def test_nf4_accepts_both_audited_caps_with_the_same_pinned_layout(self):
+        config = {
+            "base_quantization": "nf4",
+            "bitsandbytes_version": "0.50.2",
+            "cuda_placement": "two-gpu-layer-split",
+            "expected_base_parameters": 100,
+            "max_seq_length": 6144,
+        }
+        for cap in (6144, 8072):
+            self.assertEqual(
+                quantization_mode({**config, "max_seq_length": cap}), "nf4"
+            )
+        for change in (
+            {"max_seq_length": 8192},
+            {"bitsandbytes_version": "different"},
+            {"cuda_placement": "single"},
+            {"expected_base_parameters": 0},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                quantization_mode({**config, **change})
+
     def test_eval_every_fifty_successful_updates_and_final_partial_batch(self):
         for step, due in [
             (0, False),

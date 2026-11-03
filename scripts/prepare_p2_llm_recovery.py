@@ -6,6 +6,8 @@ import json
 import shutil
 from pathlib import Path
 
+from p2_train_lora_cuda import quantization_mode
+
 
 def digest(path):
     with Path(path).open("rb") as handle:
@@ -56,7 +58,8 @@ def training_runner_source(budget_seconds):
 """.replace("BUDGET_SECONDS", str(budget_seconds))
 
 
-def prepare(job_id, linear_backend="torch", max_seq_length=6144):
+def prepare(job_id, linear_backend="torch", max_seq_length=6144, budget_seconds=3600):
+    observer_source = training_runner_source(budget_seconds)
     if linear_backend not in {"torch", "fla"} or max_seq_length not in {6144, 8072}:
         raise ValueError("Unsupported recovery backend or audited sequence cap")
     previous_id = "k3-e5-nf4-s5-v51-01"
@@ -88,6 +91,7 @@ def prepare(job_id, linear_backend="torch", max_seq_length=6144):
     )
     if linear_backend == "fla":
         config["linear_attention_backend"] = "fla-0.6.0"
+    quantization_mode(config)
     write(dataset / "config.json", config)
     manifest = json.loads((dataset / "manifest.json").read_text())
     manifest["files_sha256"] = {
@@ -100,7 +104,8 @@ def prepare(job_id, linear_backend="torch", max_seq_length=6144):
     for cell in notebook["cells"]:
         source_text = "".join(cell["source"]).replace(previous_id, job_id)
         source_text = source_text.replace(
-            "900 - (time.monotonic() - started)", "3600 - (time.monotonic() - started)"
+            "900 - (time.monotonic() - started)",
+            f"{budget_seconds} - (time.monotonic() - started)",
         )
         cell["source"] = source_text.splitlines(keepends=True)
         cell["outputs"] = []
@@ -114,7 +119,7 @@ def prepare(job_id, linear_backend="torch", max_seq_length=6144):
     if old not in stage:
         raise ValueError("Unexpected notebook training invocation")
     stage = (
-        training_runner_source(3600)
+        observer_source
         + "\n"
         + stage.replace(
             old,
@@ -144,7 +149,7 @@ def prepare(job_id, linear_backend="torch", max_seq_length=6144):
             {
                 "job_id": job_id,
                 "smoke_updates": 5,
-                "budget_seconds": 3600,
+                "budget_seconds": budget_seconds,
                 "dataset": str(dataset),
                 "training_examples_unchanged": True,
             }
@@ -161,5 +166,11 @@ if __name__ == "__main__":
     parser.add_argument(
         "--max-seq-length", choices=[6144, 8072], type=int, default=6144
     )
+    parser.add_argument("--budget-seconds", type=int, default=3600)
     args = parser.parse_args()
-    prepare(args.job_id, args.linear_attention_backend, args.max_seq_length)
+    prepare(
+        args.job_id,
+        args.linear_attention_backend,
+        args.max_seq_length,
+        args.budget_seconds,
+    )
