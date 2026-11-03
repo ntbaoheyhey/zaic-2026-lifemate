@@ -1,6 +1,6 @@
-# HANDOFF v7 Phiên A — 2026-11-04T04:53:42+07:00, commit nền bf5e4af
+# HANDOFF v7 Phiên A — 2026-11-04T05:03:17+07:00, commit nền 4d937e4
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-ASR2 agent audio smoke2 đang chạy: supervisor88936/worker88937, bắt đầu 2026-11-04T04:53:42+07:00; PID/command/start thật đã kiểm. Log outputs/logs/v7-a1-asr2-agent-audio-smoke2-01.log. BEST chỉ đổi ASR; full152 sau smoke.
+ASR2 agent audio152 đang chạy: supervisor90141/worker90142, bắt đầu 2026-11-04T05:03:17+07:00; PID/command/start thật đã kiểm. Log outputs/logs/v7-a1-asr2-agent-audio-152-01.log. Smoke2 qua,0 timeout/lỗi thực thi; dự kiến khoảng45 phút. BEST chỉ đổi ASR.
 ## BEST
 C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
 ## Đã xong
@@ -14,7 +14,7 @@ ASR2 B giao đã kiểm full hash MLX8/FP16, đúng base/revision/licence, layer
 ASR2 Mac ASR152 PASS: CER12,871473%, tên17/26, P95 1,912602 giây so control1,776083; mọi audio turn đủ. ASR smoke2/full đều journal một lần, summary giữ ở outputs; chưa kết luận chất lượng agent.
 ## Hàng đợi Mac
 Ưu tiên LLM B sẵn: gold152 theo v4 và guard ask_plus_action/rare rồi audio152. Chưa có handoff LLM.
-ASR2: v7-a1-asr2-mlx-smoke2-01 rồi v7-a1-asr2-mlx-152-01; so ASR của BEST, CER giảm/recall tên không giảm/P95 tăng≤1 giây. Qua lọc mới BEST+chỉ ASR2 agent smoke2/audio152.
+ASR2 ASR smoke2/152 và agent smoke2 đều qua; agent audio152 đang chạy. Chấm bằng summarize_v5_run.py --gate iteration, so m4-l5-audio-v5-01; không dùng gate controller nới lỏng. Chưa tạo summary/journal full audio.
 E5a rồi E13 trên BEST sau fine-tune; queue mới, không dùng resume cũ. Nếu BEST đổi trước lượt chạy thì cập nhật cấu hình kế thừa.
 A2 khi BEST đổi, tối đa hai/ngày; kiểm cuda.json tránh trùng, đánh giá model B sẵn trước public. Dev-B khi audio hơn L5≥3; validation khi B xong và A3 đã đo hết.
 ## Model từ phiên B đã đo / đang chờ
