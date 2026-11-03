@@ -1,6 +1,6 @@
 # Báo cáo phiên B Train v7
 
-Cập nhật 2026-11-04T06:37:17+07:00. ĐÃ TẠM DỪNG theo người dùng, chờ lệnh “tiếp tục”; heartbeat PAUSED, không huỷ Kaggle main.
+Cập nhật 2026-11-04T06:45:28+07:00. ĐÃ DỪNG theo yêu cầu sau khi đọc follow-up Kaggle; heartbeat PAUSED. Phiên B chưa chạy hoặc push tác vụ mới.
 
 | Run | Tài khoản | Tiến độ đã xác minh | Loss heldout được chọn | Giờ GPU của run | Bàn giao / kết quả |
 |---|---|---|---|---|---|
@@ -24,3 +24,5 @@ ASR-mix4 đã render và audit: cap8072 có 712/2.984 lượt ASR trong train, h
 Notebook và dataset giữ private. Người dùng cần mở Share, thêm group Zalo AI Challenge 2026 quyền xem cho các mục trong `outputs/train-state.json` → `share_actions`; link đầy đủ chỉ lưu local.
 
 Tại lúc dừng, selected checkpoint và hai model LLM đã xác minh đầy đủ. Tải các checkpoint fast còn lại đã dừng, giữ 48 file local và 2 partial; chưa audit đủ. CLI size không khớp bytes thật nên không dùng để xác nhận hoàn tất. Monitor cục bộ đã dừng; main giữ nguyên trạng thái lần kiểm 06:26.
+
+Follow-up mới lưu tại `research/lifemate/codex-v7-B-kaggle-followup.md`: mọi model run và gộp adapter của B chuyển lên Kaggle acc2/acc4/acc5; bỏ yêu cầu MLX mới. Hai mục registry hiện chưa có `kaggle_source` đã xác minh. Bước ưu tiên sau khi được tiếp tục là notebook gộp FP16 trên Kaggle rồi công bố nguồn private cùng hash để A/C dùng trực tiếp. Mọi so sánh chất lượng mới phải cùng T4×2/dtype/pip; các số Mac ở trên chỉ là lịch sử.
