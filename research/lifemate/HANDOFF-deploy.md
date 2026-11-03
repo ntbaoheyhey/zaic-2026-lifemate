@@ -9,7 +9,8 @@ A đã xuất outputs/BEST.json; chỉ đọc, không tự sửa BEST.
 ## Submission public trên Kaggle
 Chưa chạy. pub-l5-01 của A: 634 mẫu, 5 timeout, 149 mẫu không call. Không đọc prediction public.
 ## Docker
-Chưa build; chờ cấu hình qua cổng CUDA. Chỉ CPU smoke2 với nice 19 khi không có public634 của A.
+Chưa build; CLI Docker có sẵn nhưng daemon chưa chạy. Template cũ Torch2.6/cu124 khác EOS Torch2.11/cu130.
+Chờ cấu hình qua cổng CUDA, rồi khóa pip/base image; CPU smoke2 nice 19 không trùng public634 của A.
 ## Đã xong / Kế tiếp
 Đã tạo worktree codex/lifemate-deploy, symlink tương đối outputs/models/data-local và lưu prompt v7 C.
 Đã tạo đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ; id lifemate-v7-c-ti-p-t-c-m-i-gi, ACTIVE.
@@ -17,7 +18,9 @@ State riêng outputs/deploy-state.json ghi atomic; không sửa state hoặc res
 Đã merge A tại 3cb6e9a; full unittest 457 PASS, Ruff lint/format 314 file PASS; EOS20 preflight4 PASS.
 Đã push EOS20 dùng nguyên snapshot EOS2, chỉ tăng số mẫu; không sửa nguồn đang chạy.
 Bộ chấm local scripts/cuda_gate_report.py đã test: chặn lệch BEST/source/ID, kiểm tensor/watchdog và cổng 152.
-Full unittest 464 PASS, Ruff 316 file PASS; đang rà soát warmup, smoke5 và chia shard submission.
+C2 v7-c-l5-audio152-01 acc1 PREPARED, cùng snapshot EOS; preflight4 PASS, chưa upload/push.
+Module chia/gộp shard đã test: giữ call timeout, chặn thiếu/trùng ID, lệch GPU/source/model, không giải mã environment.
+Full unittest 469 PASS, Ruff 319 file PASS; tích hợp submission smoke5 còn chờ cấu hình qua cổng.
 PID 25559 là verify_transport.py từ 03/11 23:23:41; giữ nguyên. Không thấy model Mac tại lúc kiểm.
 Không chạy model Mac, không dùng acc2/acc4/acc5, không dùng dev-B/validation, không ghi BEST.
 ## Giờ GPU (acc1, acc3)
