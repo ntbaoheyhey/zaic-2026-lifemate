@@ -16,7 +16,7 @@ Public runner giữ đúng dtype đã đo, frozen gate, shard 317, smoke5 và ki
 Runtime-only build02 linux/amd64 đã xong: lifemate-runtime:v7-c-py313-02; runtime offline PASS Python3.13.16/Torch2.11.0+cu130 và package đã ghim.
 prepare_cuda_release khóa package/runtime, ghép đúng Python và constraints từ freeze đã đo; CPU structural-smoke2 không model/prediction.
 Explicit FP16 smoke2 T4 PASS: 0 timeout, 0 lỗi, 0 không call; P50 13,499/P95 17,144 giây; policy thực tế float16. Chưa có cổng152.
-seal_cuda_package đã dựng đúng59 file từ checkpoint local và metadata smoke, hash khớp; không nạp model. Chưa là release qua gate.
+Đã seal package FP16 explicit: outputs/release/v7-c-fixedfp16-smoke-package-01, 59 file khớp hash CUDA; SHA a3d82ff50faae845851c3c4577400e45cf5b75aee6db028a8fe4d17ad101c765. Chưa qua gate.
 Docker CPU structural2 PASS: 2 input, 2 audio, không model/prediction; đây là package smoke, final release vẫn cần cổng152 đúng entrypoint.
 Smoke2 fixed-FP16 có đúng một journal row được bổ sung kết quả, giữ metadata submit; provenance/hash/tensor verified. Chờ C2 trước full release152.
 ## Đã xong / Kế tiếp
