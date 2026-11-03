@@ -1,6 +1,6 @@
 # HANDOFF v7 Phiên C (Deploy) — 2026-11-04T04:50:18.981627+07:00, commit nền faee7c9
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
-acc1: v7-c-exactcache-a152-01 RUNNING lúc 04:48 VN; kiểm tiếp sau 04:58 VN; đủ152 audio, chưa suy kết quả.
+acc1: v7-c-exactcache-a152-01 RUNNING lúc 04:58 VN; kiểm tiếp sau 05:08:41 VN; đủ152 audio, chưa suy kết quả.
 acc3: fixedfp16-s2-02 COMPLETE; slug thật kết thúc s2-01. Đã tải và chấm local; acc3 không có job GPU C đang chạy.
 Snapshot riêng từ EOS2/EOS20 chỉ đổi giữ đúng cuối prefix; chunk 512, model, prompt, few-shot và watchdog 30 giây giữ nguyên.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
@@ -18,11 +18,11 @@ prepare_cuda_release khóa package/runtime, ghép đúng Python và constraints 
 Explicit FP16 smoke2 T4 PASS: 0 timeout, 0 lỗi, 0 không call; P50 13,499/P95 17,144 giây; policy thực tế float16. Chưa có cổng152.
 Đã seal package FP16 explicit: outputs/release/v7-c-fixedfp16-smoke-package-01, 59 file khớp hash CUDA; SHA a3d82ff50faae845851c3c4577400e45cf5b75aee6db028a8fe4d17ad101c765. Chưa qua gate.
 Docker CPU structural2 PASS: 2 input, 2 audio, không model/prediction; đây là package smoke, final release vẫn cần cổng152 đúng entrypoint.
-Smoke2 fixed-FP16 có đúng một journal row được bổ sung kết quả, giữ metadata submit; provenance/hash/tensor verified. Chờ C2 trước full release152.
+Smoke2 fixed-FP16 có đúng một journal row được bổ sung kết quả, giữ metadata submit; provenance/hash/tensor verified. Đã soạn fixedfp16-a152-01 acc3, preflight4 PASS; chưa push, chỉ chạy nếu C2 PASS/BEST giữ nguyên. Release entrypoint152 vẫn còn sau đó.
 ## Đã xong / Kế tiếp
 Đã merge origin/codex/lifemate-autopilot tại ad33fd3; chỉ aggregate/HANDOFF, giữ nguyên frozen source các job đang chạy.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
-501 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format339 file PASS; preflight mới chặn title/slug lệch trước upload.
+501 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format341 file PASS; preflight mới chặn title/slug lệch trước upload.
 Exact-cache smoke20/full152 qua preflight4; explicit-FP16 smoke2 đã xong; không chạy model Mac.
 C2 đã gửi sau smoke20 và preflight4 PASS; mỗi run một journal row; report hỗ trợ audit smoke2 nhưng cổng vẫn bắt buộc152.
 Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048/exact-cache đã journal đúng một dòng mỗi run.
