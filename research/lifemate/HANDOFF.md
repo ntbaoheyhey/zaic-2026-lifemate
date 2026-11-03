@@ -1,6 +1,7 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:05:10+07:00, commit nền e12ecfe
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T16:11:15+07:00, commit nền fb08208
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M3 smoke 02 đã hoàn tất 10/10, không lỗi thực thi, giữ actual calls. Chuẩn bị full 152 live audio.
+M3 full 152 đang chạy: supervisor PID 20749, worker PID 20750, bắt đầu 2026-11-03T16:10:03+07:00.
+Log outputs/logs/m3-a1-agent-audio-v5-01-worker.log; output outputs/m3-a1-agent-audio-v5-01.jsonl; dự kiến 43–46 phút trên M3.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md; user_paused=false. Không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST.json vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048.
@@ -21,11 +22,14 @@ M6 chỉ đổi speech, giữ context/call/result/ranking. Không chạy lại T
 M4 CPU: áp L5 patch đúng base hashes; min-generation-seconds=3 đã đăng ký, mặc định 0; chưa model run.
 M5 CPU: E13 asr-aware-prompt có code/test, mặc định tắt; chưa chạy model hoặc đổi BEST.
 E13 renderer đã có flag và test giữ nguyên target; chưa tạo training bundle cho ứng viên chưa giữ.
-Kiểm mới nhất: 345 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format xanh.
+Bộ chấm summarize_v5_run.py đã có; chỉ nhận run complete đủ 152 ID, đối chứng lấy từ BEST, một summary.
+Kiểm mới nhất: 348 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format xanh.
 Tensor ứng viên bf16: LLM 4.670.665.216 + ASR 782.426.112 = 5.453.091.328, dưới giới hạn.
 A2-short: CER 22,3103%, recall tên 14/26, P95 2,3322 giây; discard vì CER tăng.
 ## Task kế tiếp và hàng đợi
 M3 chỉ thay ASR 8-bit thành bf16; giữ nguyên controller, LLM, bank và mọi giới hạn.
+Khi xong: summarize_v5_run.py --candidate outputs/m3-a1-agent-audio-v5-01 --run-id M3-A1-agent-audio-v5-01 --output research/lifemate/m3-a1-audio-v5-summary.json.
+Sau chấm mới ghi một journal row, cập nhật BEST nếu gate qua, state/HANDOFF/report, commit/push rồi M4.
 Không có tổ hợp mới vì chỉ một biến thể ASR được giữ; không chạy lại A1 y hệt để chọn số đẹp.
 A3 không chạy lại Vietnamese/greedy; API không beam, transcript control tối đa 60 token so cap 256.
 A4 bỏ vì lỗi tên lớn hơn số/tiền/ngày; A5 đã dedup 534/534 audio, không lặp trong mẫu.
