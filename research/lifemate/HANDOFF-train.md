@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T05:58:23+07:00, commit nền 372bf37
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T06:04:32+07:00, commit nền 11f6d2e
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
 - acc2: v6-ft-fast-epoch-01, gửi 2026-11-04T00:32:48+07:00; RUNNING lúc 2026-11-04T05:55:38+07:00. Log mới nhất 123/131 update; chưa có ETA mới đã xác minh.
 - acc4: v6-ft-main-epoch-01, gửi 2026-11-04T00:32:56+07:00; RUNNING lúc 2026-11-04T05:55:49+07:00. Log mới nhất 103/307 update; chưa có ETA mới đã xác minh.
@@ -21,6 +21,7 @@
 - Đã đọc kết quả A: ASR FT1 tăng audio 2,702780 điểm nhưng timeout 1→5 nên không giữ; không tính đó là model do B v7 giao.
 - Audit partition: 803 nguồn train và 34 nguồn heldout không giao nhau, đều thuộc 1.081 train gốc; fast giữ 386/16 nguồn, main 803/34. Heldout đều chỉ có 4 ví dụ ASR; không suy chất lượng audio từ loss.
 - Chuẩn bị outputs/v7-b-llm-common-heldout-01: đúng 48 ví dụ/16 nguồn train-heldout chung, cùng source/runtime bytes, không nạp model. scripts/prepare_llm_heldout_comparison.py có 5 test chống đổi target/runtime, overlap và sai hash.
+- Báo cáo tiến độ research/lifemate/train-report-v7.md đã ghi trạng thái B1–B3; chưa kết thúc B4, chưa có LLM bàn giao.
 ## Kế tiếp
 - B1: kiểm hai LLM cách ít nhất 15 phút. Terminal thì tải đầy đủ vào outputs/kaggle/<job>/results mới, xác minh checkpoint/hash/provenance, chọn heldout thấp nhất. CLI output tự phân trang.
 - Nếu LLM hết phiên trước đủ epoch, dùng scripts/prepare_p2_llm_continuation.py từ checkpoint mới nhất đã kiểm; giữ GPU, dtype, version và mọi byte source/data. Acc5 hiện rảnh nhưng kiểm inventory/quota lại trước push.
