@@ -279,7 +279,11 @@ def main():
     p.add_argument("--split", choices=SPLITS)
     p.add_argument("--output", type=Path, default=Path("result/submission.jsonl"))
     p.add_argument("--dev-a-bundle", type=Path)
+    p.add_argument("--dev-a-limit", type=int)
     p.add_argument("--resume", action="store_true")
+    p.add_argument(
+        "--cuda-attention", choices=("auto", "memory-efficient"), default="auto"
+    )
     args = p.parse_args()
     if args.input is None:
         p.error("Set LIFEMATE_DATA_ROOT or --input")
@@ -298,6 +302,10 @@ def main():
         if layout["folder"] != (args.dev_a_bundle / "data/train").resolve():
             raise ValueError("Dev-A bundle must be the actual input folder")
     rows = read_jsonl(layout["input"])
+    if args.dev_a_limit is not None:
+        if dev_bundle is None or not 1 <= args.dev_a_limit <= len(rows):
+            raise ValueError("A bounded prefix requires the audited dev-A bundle")
+        rows = rows[: args.dev_a_limit]
     ids = [row["id"] for row in rows]
     if not ids or any(
         not isinstance(sid, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", sid)
@@ -351,13 +359,16 @@ def main():
         "gpu_name": torch.cuda.get_device_name(0),
         "torch_version": torch.__version__,
         "cuda_version": torch.version.cuda,
-        "dtype": "bfloat16" if torch.cuda.is_bf16_supported() else "float16",
+        "dtype": "bfloat16"
+        if torch.cuda.get_device_capability(0)[0] >= 8
+        else "float16",
         "python_version": sys.version.split()[0],
         "packages": {
             name: importlib.metadata.version(name)
             for name in ("transformers", "tokenizers", "accelerate", "numpy")
         },
         "seed": 2026,
+        "attention_backend": args.cuda_attention,
     }
     config = runtime_config(package["config"])
     runtime_hashes = {
@@ -397,6 +408,7 @@ def main():
             "split": layout["split"],
             "model": str(model_dir),
             "asr_model": str(asr_dir),
+            "cuda_attention": args.cuda_attention,
             "config": config,
             "fewshot": {
                 "directory": str(
@@ -414,7 +426,9 @@ def main():
         },
     )
     with RunStore(output, metadata, ids, resume=args.resume) as store:
-        run_guarded_samples(rows, store, worker, output.with_suffix(".watchdog"))
+        run_guarded_samples(
+            rows, store, worker, output.with_suffix(".watchdog"), check_first=5
+        )
         store.update_metadata(
             {
                 "status": "complete",

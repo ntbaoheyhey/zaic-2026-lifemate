@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import time
 
+from .numerics import FiniteLogits, cuda_dtype
 from .telemetry import reset_metrics
 
 
@@ -143,7 +144,7 @@ class MLXBackend:
 
 
 class TransformersBackend:
-    def __init__(self, model, context_limit=16384):
+    def __init__(self, model, context_limit=16384, cuda_attention="auto"):
         import torch
         from transformers import (
             AutoConfig,
@@ -160,7 +161,7 @@ class TransformersBackend:
         self.tokenizer = AutoTokenizer.from_pretrained(
             model, trust_remote_code=False, local_files_only=True
         )
-        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        dtype = cuda_dtype(torch)
         config = AutoConfig.from_pretrained(
             model, local_files_only=True, trust_remote_code=False
         )
@@ -169,9 +170,13 @@ class TransformersBackend:
             if config.model_type == "qwen3_5"
             else AutoModelForCausalLM
         )
+        from .cuda_attention import configure_attention
+
+        attention_options = configure_attention(cuda_attention)
         self.model = model_class.from_pretrained(
             model,
             torch_dtype=dtype,
+            **attention_options,
             device_map="auto",
             trust_remote_code=False,
             local_files_only=True,
@@ -181,7 +186,11 @@ class TransformersBackend:
     def complete(self, messages, max_tokens, deadline, tools=None):
         reset_metrics(self)
         import torch
-        from transformers import StoppingCriteria, StoppingCriteriaList
+        from transformers import (
+            LogitsProcessorList,
+            StoppingCriteria,
+            StoppingCriteriaList,
+        )
 
         first_token_at = []
 
@@ -197,6 +206,7 @@ class TransformersBackend:
             tokenize=True,
             add_generation_prompt=True,
             return_tensors="pt",
+            return_dict=False,
             enable_thinking=False,
             **template_options,
         ).to(self.model.device)
@@ -213,6 +223,7 @@ class TransformersBackend:
                 max_new_tokens=max_tokens,
                 do_sample=False,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
+                logits_processor=LogitsProcessorList([FiniteLogits()]),
             )
         ended_at = time.monotonic()
         self.last_generated_tokens = output.shape[-1] - size

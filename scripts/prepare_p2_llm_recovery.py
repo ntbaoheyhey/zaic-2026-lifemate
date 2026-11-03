@@ -16,6 +16,46 @@ def write(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
+def training_runner_source(budget_seconds):
+    if type(budget_seconds) is not int or not 0 < budget_seconds <= 43200:
+        raise ValueError("Invalid Kaggle training budget")
+    return """def run_training(command, *, output, log_path, cwd, env):
+    seen = 0
+    def report_updates():
+        nonlocal seen
+        path = output / "updates.jsonl"
+        if not path.exists():
+            return
+        lines = path.read_text().splitlines()
+        for line in lines[seen:]:
+            try:
+                event = json.loads(line)
+            except json.JSONDecodeError:
+                break
+            print({"training_progress": {key: event.get(key) for key in
+                   ("step", "optimizer_updates", "loss", "loss_scale", "seconds",
+                    "optimizer_update_skipped", "peak_gib_per_device")}}, flush=True)
+            seen += 1
+    with log_path.open("x") as log:
+        process = subprocess.Popen(command, cwd=cwd, env=env, stdout=log,
+                                   stderr=subprocess.STDOUT)
+        while process.poll() is None:
+            report_updates()
+            if time.monotonic() - started >= BUDGET_SECONDS:
+                process.terminate()
+                try:
+                    process.wait(timeout=15)
+                except subprocess.TimeoutExpired:
+                    process.kill()
+                    process.wait()
+                report_updates()
+                raise TimeoutError("Training budget ended; saved checkpoints retained")
+            time.sleep(5)
+        report_updates()
+        return process
+""".replace("BUDGET_SECONDS", str(budget_seconds))
+
+
 def prepare(job_id, linear_backend="torch", max_seq_length=6144):
     if linear_backend not in {"torch", "fla"} or max_seq_length not in {6144, 8072}:
         raise ValueError("Unsupported recovery backend or audited sequence cap")
@@ -66,6 +106,24 @@ def prepare(job_id, linear_backend="torch", max_seq_length=6144):
         cell["outputs"] = []
         cell["execution_count"] = None
         compile(source_text, job_id, "exec")
+    old = """with (WORK / "smoke.log").open("x") as log:
+    result = run_stage(
+        command, cwd=BUNDLE, env=env, stdout=log, stderr=subprocess.STDOUT, check=False
+    )"""
+    stage = "".join(notebook["cells"][-1]["source"])
+    if old not in stage:
+        raise ValueError("Unexpected notebook training invocation")
+    stage = (
+        training_runner_source(3600)
+        + "\n"
+        + stage.replace(
+            old,
+            'result = run_training(command, output=OUTPUT, log_path=WORK / "smoke.log", cwd=BUNDLE, env=env)',
+            1,
+        )
+    )
+    notebook["cells"][-1]["source"] = stage.splitlines(keepends=True)
+    compile(stage, job_id, "exec")
     tracked.mkdir(parents=True)
     write(tracked / "notebook.ipynb", notebook)
     metadata = json.loads((source / "kernel/kernel-metadata.json").read_text())

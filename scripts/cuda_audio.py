@@ -114,7 +114,8 @@ def summarize_audio(predictions, traces, ids):
             if "actual_llm_parameters" in t and "actual_asr_parameters" in t
         }
     )
-    peaks = [t.get("memory", {}).get("cuda_peak_allocated_gib") for t in traces]
+    peaks = [(t.get("memory") or {}).get("cuda_peak_allocated_gib") for t in traces]
+    observed_peaks = [v for v in peaks if v is not None]
     return {
         "samples": len(ids),
         "input_mode": "live-audio",
@@ -133,6 +134,8 @@ def summarize_audio(predictions, traces, ids):
         "cuda_peak_allocated_gib": max(peaks)
         if all(v is not None for v in peaks)
         else None,
+        "cuda_peak_observed_gib": max(observed_peaks) if observed_peaks else None,
+        "cuda_peak_observed_samples": len(observed_peaks),
         "latency_thresholds_met": watchdog
         and p95 <= 25
         and timeouts / len(ids) <= 0.02,

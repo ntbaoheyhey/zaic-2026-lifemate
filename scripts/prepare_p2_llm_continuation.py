@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from prepare_p2_llm_recovery import write
+from prepare_p2_llm_recovery import training_runner_source, write
 
 
 def digest(path):
@@ -80,8 +80,7 @@ for output_name, stop_after in [("lora-stage50", 50), ("lora-epoch", None)]:
                "--model", str(MODEL), "--output", str(output), "--resume", str(resume)]
     if stop_after is not None:
         command.extend(["--stop-after", str(stop_after)])
-    with (WORK / (output_name + ".log")).open("x") as log:
-        result = run_stage(command, cwd=BUNDLE, env=env, stdout=log, stderr=subprocess.STDOUT)
+    result = run_training(command, output=output, log_path=WORK / (output_name + ".log"), cwd=BUNDLE, env=env)
     assert result.returncode == 0, "Training stopped; retain all saved boundaries"
     summary = json.loads((output / "summary.json").read_text())
     progress = summary["progress"]
@@ -94,6 +93,7 @@ for output_name, stop_after in [("lora-stage50", 50), ("lora-epoch", None)]:
     print({"stage": output_name, "optimizer_updates": progress["optimizer_updates"],
            "finished": progress["finished"], "best_loss": progress["best_loss"]})
 """.replace("EXPECTED_HASHES", repr(hashes))
+    stage = training_runner_source(10800) + "\n" + stage
     notebook["cells"] = notebook["cells"][:2] + [
         {
             "cell_type": "code",

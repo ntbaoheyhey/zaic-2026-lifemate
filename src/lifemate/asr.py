@@ -9,6 +9,8 @@ import unicodedata
 import wave
 from pathlib import Path
 
+from .numerics import cuda_dtype
+
 
 def audio_references(row):
     refs = [t["audio"] for t in row.get("history", []) if t.get("role") == "user"]
@@ -114,7 +116,7 @@ class TransformersASR:
         self.processor = AutoProcessor.from_pretrained(
             model_path, local_files_only=True, trust_remote_code=False
         )
-        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        dtype = cuda_dtype(torch)
         self.model = AutoModelForMultimodalLM.from_pretrained(
             model_path,
             device_map="auto",
@@ -127,7 +129,13 @@ class TransformersASR:
     def transcribe(self, path, deadline=None):
         import numpy as np
         import torch
-        from transformers import StoppingCriteria, StoppingCriteriaList
+        from transformers import (
+            LogitsProcessorList,
+            StoppingCriteria,
+            StoppingCriteriaList,
+        )
+
+        from .numerics import FiniteLogits
 
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
@@ -173,6 +181,7 @@ class TransformersASR:
                 max_new_tokens=self.max_tokens,
                 do_sample=False,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
+                logits_processor=LogitsProcessorList([FiniteLogits()]),
             )
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
