@@ -144,8 +144,8 @@ assert b0["packages"] == b1["packages"]
         compile("".join(c["source"]), "notebook", "exec")
     (job / "notebook.ipynb").write_text(json.dumps(notebook, indent=1) + "\n")
     metadata = {
-        "id": f"<KAGGLE_OWNER>/{slug}",
-        "title": "LifeMate E5 paired CUDA audio backends",
+        "id": f"<KAGGLE_OWNER>/lifemate-run-{job_id}",
+        "title": f"LifeMate run {job_id}",
         "code_file": "notebook.ipynb",
         "language": "python",
         "kernel_type": "notebook",
@@ -160,7 +160,7 @@ assert b0["packages"] == b1["packages"]
     (job / "dataset-metadata.json").write_text(
         json.dumps(
             {
-                "id": metadata["id"],
+                "id": f"<KAGGLE_OWNER>/{slug}",
                 "title": "LifeMate E5 private CUDA audio",
                 "licenses": [{"name": "other"}],
                 "description": "Audited dev-A audio inputs and train-only demonstrations. No weights or gold dev transcripts. Private only.",

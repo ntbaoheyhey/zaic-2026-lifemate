@@ -34,6 +34,11 @@ không dùng làm best E5. `t6k-lora-e5-*` khớp renderer E5 nhưng cần kiể
 hash, GPU và resume trước chạy. `deploy-c1l3e5-v4-01` có weights Mac nên không
 upload theo v5; phải tạo gói mới tải HF đúng pin trên Kaggle.
 
+K3 v5 đã push private version 1: acc2 lúc 16:32:48 và acc3 lúc 16:32:54 VN.
+Kernel dùng tiền tố `lifemate-run-`; dataset dùng `lifemate-`. Kaggle từ chối
+HTTP 409 nếu title kernel trùng title dataset, kể cả khi chưa có kernel.
+Hai lượt từ chối acc2 xảy ra trước khởi chạy, không phải model runs.
+
 Mục 1.2 cấm upload gold transcript dev/validation. Do đó không upload các gold
 latency bundle và không tuyên bố đã đo CUDA gold. Audio và train-only vẫn tiếp tục.
 Nếu private dataset không đọc được từ tài khoản khác, ghi yêu cầu cấp quyền xem

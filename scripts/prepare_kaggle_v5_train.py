@@ -96,8 +96,8 @@ with (WORK / "requirements-measured.txt").open("x") as output:
     )
     kernel = json.loads((old / "kernel-metadata.json").read_text())
     kernel.update(
-        id=f"<KAGGLE_OWNER>/{slug}",
-        title=f"LifeMate {job_id}",
+        id=f"<KAGGLE_OWNER>/lifemate-run-{job_id}",
+        title=f"LifeMate run {job_id}",
         dataset_sources=[f"<KAGGLE_OWNER>/{slug}"],
     )
     (job / "kernel-metadata.json").write_text(json.dumps(kernel, indent=2) + "\n")

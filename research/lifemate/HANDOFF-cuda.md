@@ -1,7 +1,9 @@
 # HANDOFF Phiên 1 (CUDA) — 03/11/2026, commit nền e3013c1
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
-K3: hai dataset private đã tạo trên acc2/acc3; push kernel acc2 bị HTTP 409, chưa có GPU run.
+K3: acc2/acc3 đã push kernel private version 1 lúc 16:32:48/16:32:54 VN; chưa đọc trạng thái GPU.
+Slug lần lượt lifemate-run-k3-e5-lr1e4-v5-01 và lifemate-run-k3-e5-lr5e5-v5-01; kiểm sau 16:42:54.
 K1: gói audio B0/B1 bản 02 không weights đã chuẩn bị; bản 01 lỗi lint, giữ nguyên archive.
+K1 dataset đang upload trên acc1; chưa push kernel. K5 đang chuẩn bị nguồn train-only.
 ## Best đang đóng gói (theo BEST.json, commit)
 C1+L3+E5 theo BEST.json; native, block-repeated-calls, bank E5, budget 2048; chưa adapter.
 ## Số CUDA (backend, GPU, dtype; dev-A gold/audio; P50/P95; timeout)
@@ -14,10 +16,11 @@ Kiểm hiện tại: 349 unittest với LIFEMATE_DATA_ROOT; không chạy model 
 K1 CPU: NaN/overflow guard cho LLM/ASR, dừng sau prefix5 lỗi, subset dev-A không áp dụng test.
 351 unittest và 2 kiểm numerical bằng tensor CPU; đây chưa là bằng chứng CUDA/quality.
 ## Task kế tiếp
-Chẩn đoán response HTTP 409 trước khi retry acc2; chạy acc3 khi dataset ready.
+HTTP 409 đã rõ: title kernel trùng dataset; đổi riêng title/slug kernel, giữ nguyên thí nghiệm.
+Theo dõi K3 cách ít nhất 10 phút, tải kết quả khi xong; chuẩn bị K5 trong lúc đợi.
 Chuẩn bị K1/K2 audio cùng 152 ID, tải weights trên Kaggle; giữ gold local theo mục 1.2.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)
-acc1 dùng được: 2,46/30 giờ; acc2–acc5 dùng được: 0/30 giờ tại thiết lập. Chưa có GPU job.
+Quota lúc thiết lập: acc1 2,46/30 giờ; acc2–acc5 0/30 giờ. K3 acc2/acc3 đã gửi chạy, dtype/GPU thực chờ log.
 ## Validation (y/2)
 0/2; chỉ mở sau khi có ứng viên đủ số CUDA dev-A audio.
 ## Đã bỏ qua vì bị cấm
