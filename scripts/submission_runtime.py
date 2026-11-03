@@ -295,7 +295,10 @@ class CudaSubmissionSample:
         if self.tensor_count >= 5_000_000_000:
             raise ValueError("Actual LLM tensors must be <5B")
 
+        reset_prefix_cache = self.backend.start_sample
+
         def start_sample():
+            reset_prefix_cache()
             torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
 

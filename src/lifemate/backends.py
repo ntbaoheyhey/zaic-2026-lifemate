@@ -182,6 +182,11 @@ class TransformersBackend:
             local_files_only=True,
         ).eval()
         self.context_limit = context_limit
+        self.prefix_cache = None
+
+    def start_sample(self):
+        if getattr(self, "prefix_cache", None) is not None:
+            self.prefix_cache.clear()
 
     def complete(self, messages, max_tokens, deadline, tools=None):
         reset_metrics(self)
@@ -218,12 +223,29 @@ class TransformersBackend:
             )
         generated_at = time.monotonic()
         with torch.inference_mode():
+            cache_options = {}
+            if getattr(self, "prefix_cache", None) is not None:
+                stable = self.tokenizer.apply_chat_template(
+                    messages,
+                    tokenize=True,
+                    add_generation_prompt=False,
+                    return_dict=False,
+                    enable_thinking=False,
+                    **template_options,
+                )
+                cache, reused = self.prefix_cache.prepare(
+                    self.model, tokens, stable, deadline
+                )
+                self.last_cached_tokens = reused
+                if cache is not None:
+                    cache_options["past_key_values"] = cache
             output = self.model.generate(
                 tokens,
                 max_new_tokens=max_tokens,
                 do_sample=False,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
                 logits_processor=LogitsProcessorList([FiniteLogits()]),
+                **cache_options,
             )
         ended_at = time.monotonic()
         self.last_generated_tokens = output.shape[-1] - size

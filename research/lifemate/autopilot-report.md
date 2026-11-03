@@ -9,16 +9,20 @@ BEST vẫn là **C1+L3+E5+L5**, gold **32,425856**, audio **14,818296** trên 15
 | Task | Đã đo hoặc thực hiện | Chưa biết / quyết định |
 |---|---|---|
 | A | Hợp nhất nhánh CUDA, giữ lịch sử; tải kết quả cũ còn thiếu | Hoàn tất phần dọn/hợp nhất |
-| B | ASR hoàn tất 396 update trên 3.166 audio train; loss-heldout 0,739245 → 0,516233; gộp FP16 đã kiểm từng lớp | CPU smoke 2 mẫu qua; đang đo đủ 152 dev-A trên CPU. Converter MLX bf16/8-bit đã có; chưa có số agent audio hoặc latency MLX của fine-tune |
+| B | ASR hoàn tất 396 update trên 3.166 audio train; loss-heldout 0,739245 → 0,516233; gộp FP16 đã kiểm từng lớp | CPU đủ 152 mẫu/534 audio: CER 14,0972%, WER 23,2403%, tên/chuỗi 15/26, số 14/17. Còn gate MLX và agent audio; BEST chưa đổi |
 | B2 | Thêm task theo yêu cầu; checkpoint PhoWhisper-medium và Whisper turbo đã ghim/hash, adapter đối chiếu control và B đã có test | Chờ B và reservation Mac được trả; Gipformer còn cần kiểm tensor/backend Mac. Không có CER mới, không thay model trong pipeline |
-| C | FLA cap6144 có loss hữu hạn; trung vị update ổn định 149,514 giây so Torch 238,715 | cap8072 v6-01 lỗi guard, v6-02 lỗi input trước load. Hai smoke private acc2 cap6144 và acc4 cap8072 đã push 23:59, cùng LR 1e-4; qua smoke thì resume một epoch, acc5 tiếp tục pipeline chính khi cần |
+| C | FLA cap6144 có loss hữu hạn; trung vị update ổn định 149,514 giây so Torch 238,715 | cap8072 v6-01 lỗi guard, v6-02 lỗi input trước load. Hai smoke private acc2 cap6144 và acc4 cap8072 được xác nhận RUNNING lúc 00:09, cùng LR 1e-4; qua smoke thì resume một epoch, acc5 tiếp tục pipeline chính khi cần |
 | C6 | Exporter CPU kiểm gộp LoRA từng lớp, chuyển MLX 4-bit cùng cấu hình control; resume giữ best qua phiên | Chưa gộp/chạy chất lượng LLM fine-tune trên Mac |
 | D | Smoke FLA cũ P95 31,026 giây, timeout 2/2; warmup mới P95 30,3389 giây, timeout 1/2 trên T4 | Chưa đạt latency, chưa qua cổng CUDA public, chưa suy tốc độ A30 |
 | E | R1 gold delta −0,111975, CI95 [−1,489567; 1,381130] | Loại, không chạy audio; E5a/E13 giữ sau ưu tiên fine-tune |
 
+ASR fine-tune CPU float32 có CER thấp hơn control MLX8 **6,5737 điểm phần trăm**, WER thấp hơn **13,2914 điểm phần trăm**, recall tên/chuỗi tăng từ **11/26 lên 15/26** và số từ **13/17 lên 14/17**. Tiền tệ giảm **3/3 xuống 2/3**. Cùng đủ 152 ID và 534 audio, không thiếu lượt; backend/precision khác nên đây là diagnostic chất lượng, chưa chứng minh gate MLX hay điểm agent. P95 CPU **13,9020 giây** không được so trực tiếp với P95 MLX. Kết quả duy nhất ở `outputs/v6-asr-ft-cpu-152-01/summary.json`; không train lại ASR.
+
+Smoke CUDA convolution riêng đã push private acc1 sau bốn preflight, chỉ thêm kernel convolution so với warmup FLA. Cache trong từng mẫu mặc định tắt, snapshot trước header sinh và xóa ở mẫu mới; 453 test và test mô hình hybrid nhỏ CPU đạt. Chưa có số CUDA mới để chọn.
+
 B2 chỉ đề xuất người dùng duyệt khi CER ứng viên chưa fine-tune thấp hơn ASR fine-tune ở B ít nhất **2 điểm phần trăm** và recall tên cao hơn. Adapter lưu thêm hai bộ ASR filter với control/B, gồm P95; đề xuất không tự cấp phép thêm vào `configs/models.json`, fine-tune hay chạy agent audio. Dữ liệu, trọng số và kết quả từng mẫu giữ ngoài Git trong `outputs/model-research/`.
 
-Kiểm tra sau bổ sung CPU ASR và resume portable: **447 unittest đạt** với `LIFEMATE_DATA_ROOT`, Ruff lint và format toàn repo đạt. Test xác nhận ngưỡng 2 điểm, recall tăng nghiêm ngặt, cùng đủ 152 ID, B đã hoàn tất và supervisor/reservation hợp lệ. Đây là kiểm logic, chưa chứng minh chất lượng hoặc khả năng inference của các ứng viên mới.
+Kiểm tra sau bổ sung CPU ASR và resume portable: **453 unittest đạt** với `LIFEMATE_DATA_ROOT`, Ruff lint và format toàn repo đạt. Test xác nhận ngưỡng 2 điểm, recall tăng nghiêm ngặt, cùng đủ 152 ID, B đã hoàn tất và supervisor/reservation hợp lệ. Đây là kiểm logic, chưa chứng minh chất lượng hoặc khả năng inference của các ứng viên mới.
 
 Giờ GPU theo lần đọc quota ngày 03/11 (acc2/acc4 kiểm lại 23:54; các tài khoản khác 23:13): acc1 **4,95/30h**, acc2 **0,95/30h**, acc3 **0,69/30h**, acc4 **0/30h**, acc5 **0,98/30h**; chưa cộng hai job đang chạy. State giữ lần kiểm và `next_status_after` riêng từng job, status cách ít nhất 10 phút. Dev-B vẫn **2/6**, validation **0/2**; cả hai do phiên v6 quản lý.
 

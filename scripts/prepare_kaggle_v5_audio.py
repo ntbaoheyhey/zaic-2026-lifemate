@@ -59,12 +59,21 @@ def measurement_selection(samples, backends, smoke):
     }
 
 
+def measurement_entrypoint(warmup, prefix_cache):
+    if prefix_cache and not warmup:
+        raise ValueError("CUDA cache comparison requires the synthetic-warm control")
+    if prefix_cache:
+        return "cuda_cached.py"
+    return "cuda_warmup.py" if warmup else "submission_entrypoint.py"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job-id", required=True)
     parser.add_argument("--dataset-job")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--synthetic-warmup", action="store_true")
+    parser.add_argument("--cuda-prefix-cache", action="store_true")
     parser.add_argument("--samples", type=int, choices=(20, 152), default=20)
     parser.add_argument("--backends", choices=("both", "b0", "b1"), default="both")
     parser.add_argument(
@@ -74,6 +83,7 @@ def main():
         "--cuda-attention", choices=("auto", "memory-efficient"), default="auto"
     )
     args = parser.parse_args()
+    entrypoint = measurement_entrypoint(args.synthetic_warmup, args.cuda_prefix_cache)
     selection = measurement_selection(args.samples, args.backends, args.smoke)
     kernel_plan = linear_kernel_plan(args.linear_kernels)
     job_id = args.job_id
@@ -95,6 +105,8 @@ def main():
         shutil.copy2(Path("scripts") / source.name, source)
     if args.synthetic_warmup:
         shutil.copy2("scripts/cuda_warmup.py", package / "scripts/cuda_warmup.py")
+    if args.cuda_prefix_cache:
+        shutil.copy2("scripts/cuda_cached.py", package / "scripts/cuda_cached.py")
     meta = json.loads((package / "package.json").read_text())
     best = json.loads(Path("research/lifemate/BEST.json").read_text())
     bank_pin = FewShotBank(best["fewshot_bank"], "outputs/splits.json").pin
@@ -218,13 +230,7 @@ if len(ARMS) == 2:
 """),
     ]
     cells[0]["source"].append("\nSMOKE = " + repr(args.smoke) + "\n")
-    cells[0]["source"].append(
-        "ENTRYPOINT = "
-        + repr(
-            "cuda_warmup.py" if args.synthetic_warmup else "submission_entrypoint.py"
-        )
-        + "\n"
-    )
+    cells[0]["source"].append("ENTRYPOINT = " + repr(entrypoint) + "\n")
     cells[0]["source"].append("SAMPLES = " + repr(selection["samples"]) + "\n")
     cells[0]["source"].append("ARMS = " + repr(selection["arms"]) + "\n")
     cells[0]["source"].append("CUDA_ATTENTION = " + repr(args.cuda_attention) + "\n")

@@ -63,13 +63,21 @@ class SubmissionPackageTests(unittest.TestCase):
         descriptor = portable_bank(fixture.root, fixture.original, output)
         fake_torch = SimpleNamespace(
             manual_seed=Mock(),
-            cuda=SimpleNamespace(manual_seed_all=Mock()),
+            cuda=SimpleNamespace(
+                manual_seed_all=Mock(),
+                synchronize=Mock(),
+                reset_peak_memory_stats=Mock(),
+            ),
             backends=SimpleNamespace(cudnn=SimpleNamespace(benchmark=True)),
         )
         parameter = SimpleNamespace(
             device=SimpleNamespace(type="cuda"), numel=lambda: 100
         )
-        backend = SimpleNamespace(model=SimpleNamespace(parameters=lambda: [parameter]))
+        backend = SimpleNamespace(
+            model=SimpleNamespace(parameters=lambda: [parameter]),
+            start_sample=Mock(),
+        )
+        reset_cache = backend.start_sample
         settings = {
             "root": "unused",
             "model": "unused",
@@ -91,6 +99,9 @@ class SubmissionPackageTests(unittest.TestCase):
             patch("lifemate.data.load_runtime", return_value=object()),
         ):
             sample = CudaSubmissionSample(settings)
+            sample.backend.start_sample()
+        reset_cache.assert_called_once_with()
+        fake_torch.cuda.reset_peak_memory_stats.assert_called_once_with()
         self.assertEqual(sample.config["fewshot_bank"].pin, descriptor["runtime_pin"])
         self.assertNotIn("fewshot_bank", settings["config"])
         self.assertEqual(sample.split, "private_test")
