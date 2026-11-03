@@ -3,6 +3,7 @@
 - acc2: v6-ft-fast-epoch-01, gửi 04/11 00:32:48 VN; CLI RUNNING lúc 02:25:54. Chưa có update trực tiếp; mốc đã kiểm là 5/131. Ước tính cũ 5,435 giờ train, chưa tính setup/eval/I/O.
 - acc4: v6-ft-main-epoch-01, gửi 04/11 00:32:56 VN; CLI RUNNING lúc 02:25:54. Mốc đã kiểm 5/307. Ước tính cũ 15,238 giờ train; cần resume sau phiên 11 giờ.
 - Kiểm tiếp không trước 02:40:54 VN; không push lại hai job. Giữ nguyên checkpoint, dữ liệu và source đã gửi.
+- acc5: v7-b-asr2-s5-01 đã gửi private lúc 2026-11-04T02:35:54+07:00; chỉ smoke 5 update, budget 900 giây. Kiểm tiếp không trước 2026-11-04T02:50:54+07:00.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
 - Chưa có adapter LLM mới được heldout chọn. ASR v6 hiện có ở models/v6-asr-ft-8bit-01 và models/p2-asr-ft-396-fp16-v5-02; không nhận là model do phiên B v7 giao.
 ## Đã xong
@@ -15,7 +16,7 @@
 ## Kế tiếp
 - B1: theo dõi hai job cách 15 phút; tải khi terminal, kiểm checkpoint/hash/provenance và chọn heldout loss thấp nhất.
 - B2: gộp CPU nice, xác minh từng lớp và tensor, chuyển MLX4 cùng quantization control, ghi atomic outputs/handoff/models.json.
-- B3: checkpoint 396 đã hết epoch, resume khác số epoch bị provenance chặn; dùng fallback v7 train mới 2 epoch. Smoke v7-b-asr2-s5-01 acc5 đã qua preflight 4/4 bản cuối; dataset private đã tạo, đang gửi notebook.
+- B3: checkpoint 396 đã hết epoch, resume khác số epoch bị provenance chặn; dùng fallback v7 train mới 2 epoch. Smoke v7-b-asr2-s5-01 acc5 đã qua preflight 4/4 bản cuối; dataset và notebook đã gửi private.
 - Chỉ journal run do B quản lý vào research/lifemate/experiments-train.jsonl; không lặp row lịch sử v6.
 - Đang render CPU outputs/v7-b-asr-mix4-bundle-01: lặp 4 lần các ví dụ ASR T009 đã được lọc; giữ nguyên target và heldout. Dự kiến 178 ví dụ ASR riêng, 712 lượt/2.984 lượt train. Chưa train; chọn config theo B1.
 - scripts/register_training_model.py kiểm hash FP16/MLX, provenance, tensor; ghi atomic và giữ metadata A khi đăng ký lại. Chưa có model ready.
@@ -24,4 +25,4 @@
 - Reset theo state đã kiểm: 07/11 07:00 VN. Không gửi job dài khi tài khoản còn dưới 3 giờ.
 ## Việc người dùng làm (chia sẻ notebook vào group)
 - Hai notebook đã gửi từ v6: acc2 v6-ft-fast-epoch-01 và acc4 v6-ft-main-epoch-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link đầy đủ ở outputs/kaggle/<job>/kernel/kernel-metadata.json ngoài Git.
-- acc5, dataset v7-b-asr2-s5-01 đã push private; mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link private ở outputs/train-state.json mục share_actions; không ghi danh tính vào Git.
+- acc5, notebook và dataset v7-b-asr2-s5-01 đã push private; mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link private ở outputs/train-state.json mục share_actions; không ghi danh tính vào Git.
