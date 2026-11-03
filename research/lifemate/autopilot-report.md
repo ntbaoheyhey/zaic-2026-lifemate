@@ -17,13 +17,14 @@ Audio là thước đo chính, đối chứng là best hiện tại trên cùng 
 | A2 context 512 ký tự | CER 22,3103%, recall tên/chuỗi 14/26, P95 2,3322 giây | Loại vì CER tăng; M3 chỉ thử A1 bf16 |
 | M3 agent audio với A1 bf16 | 15,911654; delta +1,469298; CI [−0,768405; 4,147165]; timeout 9 | Loại theo v5: gain dưới 2 và CI lower không dương; BEST không đổi |
 | M4 L5 gold | 152 mẫu, 32,425856; delta +0,614035, CI [0; 1,622807]; timeout 5→1, P95 29,3629→27,6988 giây | Qua latency gold; chỉ diagnostic, cần full audio trước khi đổi BEST |
+| M4 L5 audio | 14,818296; delta +0,375940, CI [0; 1,127820]; timeout 8→1, P95 30,0176→28,0554 giây | Giữ theo v5 latency; BEST thành C1+L3+E5+L5 |
 | M6 chuẩn bị E5a | 530 ví dụ train với T009 ASR; max 892 token, giữ call/result/ranking | Chưa chạy agent |
 
-[BEST.json](BEST.json) là cấu hình chuẩn để Phiên 1 đóng gói. Best đầu phiên vẫn là C1+L3+E5: gold 31,811821; audio 14,442356; 8 timeout audio. Training bundle hiện tại khớp cấu hình, không cần render lại ở M0. Dev-B 2/6; validation 0/2 thuộc Phiên 1.
+[BEST.json](BEST.json) là cấu hình chuẩn để Phiên 1 đóng gói. Best hiện tại là C1+L3+E5+L5: gold 32,425856; audio 14,818296; 1 timeout audio, P95 28,0554 giây. L5 giữ vì giảm timeout với CI lower >−1; CI lower của delta điểm bằng 0 nên không gọi là tăng điểm có ý nghĩa thống kê. Prompt không đổi, training bundle hiện tại vẫn khớp. Dev-B 2/6; validation 0/2 thuộc Phiên 1.
 
 ## Kết quả CUDA
 
-Đã đọc journal CUDA gồm 11 run: bảy K3 lỗi, ba K1 lỗi và K5 smoke hoàn tất. K5 chạy 5 update FP16 trên T4 trong 31,89195 giây, peak 2,03759 GiB; adapter có 5.046.272 tham số được kiểm từ tensor header. Chưa có CER/recall hoặc phép đo quality/latency inference đầy đủ. Adapter PEFT đã có local nhưng evaluator Mac hiện chỉ nạp checkpoint MLX đầy đủ, còn TransformersASR yêu cầu CUDA; chưa có đường CPU/MPS/MLX adapter đã kiểm. Phiên 1 tiếp tục train và đánh giá CUDA, Mac chưa đánh giá checkpoint smoke này.
+Đã đọc journal CUDA gồm 12 run: bảy K3 lỗi, bốn K1 lỗi và K5 smoke hoàn tất. K1 smoke mới nhất lỗi watchdog, chưa có memory observation để kết luận là OOM. K5 chạy 5 update FP16 trên T4 trong 31,89195 giây, peak 2,03759 GiB; adapter có 5.046.272 tham số được kiểm từ tensor header. Chưa có CER/recall hoặc phép đo quality/latency inference đầy đủ. Adapter PEFT đã có local nhưng evaluator Mac hiện chỉ nạp checkpoint MLX đầy đủ, còn TransformersASR yêu cầu CUDA; chưa có đường CPU/MPS/MLX adapter đã kiểm. Phiên 1 tiếp tục train và đánh giá CUDA, Mac chưa đánh giá checkpoint smoke này.
 
 Notebook baseline do người dùng gửi (version 11) đã hoàn tất 634 public samples với 132 timeout (20,82%), 0 execution errors và 0 unknown states; latency_passed=false. Notebook dùng Qwen3-4B với baseline controller, khác BEST Mac Qwen3.5-4B/native/E5, và chỉ thấy GPU 0 dù runtime cấp hai T4. SUBMISSION_READY xác nhận file hợp lệ, không xác nhận latency đạt. Chỉ đọc cấu hình và tổng hợp vận hành; không xem prediction public hoặc dùng số này để chọn policy. BEST Mac vẫn chưa phải bản đã chứng minh đạt trên CUDA.
 
@@ -39,7 +40,7 @@ R1 được chuẩn bị riêng với cờ mặc định tắt `--batch-grounded
 
 ## Kết quả đã đo
 
-Best làm việc là **C1+L3+E5**, chưa phải bản nộp đã xác minh. Điểm là proxy nội bộ trên 152 dev-A, không phải leaderboard. CLI mặc định native nhưng flag tùy chọn vẫn tắt; best cần explicit L3 và bank-v4-02 với budget thêm 2048 token.
+Best làm việc hiện tại là **C1+L3+E5+L5** sau M4; bảng v4 bên dưới là lịch sử, chưa phải bản nộp đã xác minh trên CUDA. Điểm là proxy nội bộ trên 152 dev-A, không phải leaderboard. CLI mặc định native nhưng flag tùy chọn vẫn tắt; best cần explicit L3 và bank-v4-02 với budget thêm 2048 token.
 
 | Cấu hình | Gold /100 | Audio /100 | Timeout M3 | P95 M3 giây | Kết luận |
 |---|---:|---:|---|---|---|
@@ -97,7 +98,7 @@ ASR frontend đã đối chiếu với Qwen gốc: 78 câu tokenizer và bốn w
 
 ## Hàng đợi, ngân sách và giới hạn
 
-Public C1 đã hoàn tất 634/634 và người dùng tự nộp; không dùng public prediction hoặc điểm để chọn thay đổi. pub-baseline-01 đã dừng tại 27/634, giữ output dở và đánh dấu abandoned-by-user; không resume. M4 gold đã hoàn tất sau resume; lượt M4 audio đang chạy đúng queue với ASR 8-bit không đổi. PID và trạng thái sống được kiểm bằng scripts/job_status.py. Snapshot public source-01 được giữ nguyên.
+Public C1 đã hoàn tất 634/634 và người dùng tự nộp; không dùng public prediction hoặc điểm để chọn thay đổi. pub-baseline-01 đã dừng tại 27/634, giữ output dở và đánh dấu abandoned-by-user; không resume. M4 gold/audio đã hoàn tất và L5 được giữ. R1 được ưu tiên tiếp theo theo yêu cầu xử lý timeout; kế thừa L5 từ BEST rồi chỉ thêm cờ gom read. PID và trạng thái sống được kiểm bằng scripts/job_status.py. Snapshot public source-01 được giữ nguyên.
 
 L5 đã preregister ngưỡng 3 giây = ceil(P75 2,427844) của 319 cached turns E5. Code đã tích hợp sau khi kiểm base hashes, test/Ruff xanh và gold smoke 10/10 hoàn tất. Full gold được khôi phục từ 14 cặp prediction/trace nguyên vẹn và đã hoàn tất 152 mẫu, không sửa provenance. Kết quả chỉ có hai mẫu tăng điểm, không có mẫu giảm; CI lower bằng 0, không gọi là cải thiện điểm có ý nghĩa thống kê. Sau gold sẽ chạy full audio; gate lựa chọn là v5 latency trên audio.
 
