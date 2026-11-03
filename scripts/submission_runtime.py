@@ -242,16 +242,25 @@ class CudaSubmissionSample:
     """Gold entrypoint used by Track L; one original ToolEnv per sample."""
 
     def __init__(self, settings):
+        import random
+
+        import numpy as np
         import torch
 
         from lifemate.backends import TransformersBackend
         from lifemate.data import load_runtime, tools_from_catalog
 
+        random.seed(2026)
+        np.random.seed(2026)
+        torch.manual_seed(2026)
+        torch.cuda.manual_seed_all(2026)
+        torch.backends.cudnn.benchmark = False
         self.root = Path(settings["root"])
+        self.split = settings.get("split", "train")
         self.config = settings["config"]
         self.initial_state_hashes = settings.get("initial_state_hashes")
-        self.catalog = tools_from_catalog(self.root, "train")
-        self.runtime = load_runtime(self.root, "train")
+        self.catalog = tools_from_catalog(self.root, self.split)
+        self.runtime = load_runtime(self.root, self.split)
         self.backend = TransformersBackend(
             settings["model"], context_limit=self.config["context_limit"]
         )
@@ -276,7 +285,9 @@ class CudaSubmissionSample:
         self.backend.memory_stats = memory_stats
 
     def sample_environment(self, sample_id, publish):
-        env = self.runtime.ToolEnv("train", sample_id, root=self.root)
+        env = self.runtime.ToolEnv(
+            getattr(self, "split", "train"), sample_id, root=self.root
+        )
         expected = getattr(self, "initial_state_hashes", None)
         if expected is not None and env.get_state_hash() != expected.get(sample_id):
             raise ValueError("Initial state differs from the ToolEnv preparation hash")
@@ -288,7 +299,13 @@ class CudaSubmissionSample:
         env = self.sample_environment(row["id"], publish)
         config = {k: v for k, v in self.config.items() if k != "context_limit"}
         prediction, trace, _ = run_sample(
-            row, "train", self.root, self.catalog, env, self.backend, **config
+            row,
+            getattr(self, "split", "train"),
+            self.root,
+            self.catalog,
+            env,
+            self.backend,
+            **config,
         )
         trace["actual_llm_parameters"] = self.tensor_count
         return {"prediction": prediction, "trace": trace}

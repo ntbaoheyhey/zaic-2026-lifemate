@@ -75,7 +75,7 @@ class CudaAudioSample(CudaSubmissionSample):
         config = {k: v for k, v in self.config.items() if k != "context_limit"}
         prediction, trace, _ = run_sample(
             row,
-            "train",
+            getattr(self, "split", "train"),
             self.root,
             self.catalog,
             env,
