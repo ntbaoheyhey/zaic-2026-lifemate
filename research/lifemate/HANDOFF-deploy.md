@@ -1,7 +1,8 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T06:13:11+07:00, commit nền 78d60ab
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T06:18:44+07:00, commit nền 8b42d83
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 C không còn job GPU đang chạy; acc1 exactcache-a152 và acc3 fs1024-s20 đã COMPLETE, tải/chấm/kiểm provenance.
-ASR2-s20-01 đang upload private acc3 từ06:06:48, PID96717; preflight4 PASS, giữ inference source exact-cache và few-shot2048.
+ASR2-s20-01 upload private acc3 từ06:06:48/PID96717; full152 upload acc1 từ06:13:40/PID97465, chưa push GPU.
+Hai gói preflight4 PASS và khớp BEST/hash notebook; giữ inference source exact-cache và few-shot2048.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST mới C1+L3+E5+L5+ASR2: Mac18,283873; timeout2/152; P95 27,3591 giây. Chưa có CUDA152 cho ASR2.
 Các số sau thuộc BEST cũ C1+L3+E5+L5, Mac14,818296; không dùng để tuyên bố BEST mới qua cổng.
@@ -31,10 +32,9 @@ Lịch duy nhất LifeMate v7 C — tiếp tục mỗi giờ ACTIVE; giữ để
 Acc1 còn22,87 giờ, acc3 còn27,21 giờ lúc06:12; inventory mới và job gần nhất của cả hai COMPLETE.
 Nếu cả hai hết giờ thì chờ reset07/11 07:00 VN; không mượn acc2/acc4/acc5.
 ## Việc người dùng làm
-Các mục dưới giữ private; mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link ở metadata local cùng job.
-acc3, notebook-zaic26-v7-c-fs1024-s20-01 và dataset lifemate-v7-c-fs1024-s20-01.
-acc3, notebook thật notebook-zaic26-v7-c-fixedfp16-s2-01 và dataset v7-c-fixedfp16-s2-02.
-acc1, notebook-zaic26-v7-c-exactcache-a152-01 và dataset cùng job.
-acc3, notebook-zaic26-v7-c-exactcache-s20-01 và dataset cùng job.
-acc3, notebook-zaic26-v6-cuda-eos-s20-01; notebook-zaic26-v7-c-prefill2048-s20-01 và dataset cùng job.
-Định danh/link mở từ outputs/kaggle/<job>/kernel/kernel-metadata.json và dataset/dataset-metadata.json; không commit danh tính.
+acc3, v7-c-fs1024-s20-01: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v7-c-fs1024-s20-01; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v7-c-fs1024-s20-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
+acc3, v7-c-fixedfp16-s2-02: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v7-c-fixedfp16-s2-02; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v7-c-fixedfp16-s2-02; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
+acc1, v7-c-exactcache-a152-01: notebook https://www.kaggle.com/code/nguynlthanhhuy/notebook-zaic26-v7-c-exactcache-a152-01; dataset https://www.kaggle.com/datasets/nguynlthanhhuy/lifemate-v7-c-exactcache-a152-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
+acc3, v7-c-exactcache-s20-01: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v7-c-exactcache-s20-01; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v7-c-exactcache-s20-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
+acc3, v7-c-prefill2048-s20-01: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v7-c-prefill2048-s20-01; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v7-c-prefill2048-s20-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
+acc3, v6-cuda-eos-s20-01: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v6-cuda-eos-s20-01; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v6-cuda-eos-s2-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.

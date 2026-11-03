@@ -26,7 +26,7 @@ qua cổng CUDA152. Trên BEST cũ C1+L3+E5+L5, C2 exact-cache đã đo đủ
 3. **Chốt training/adapter.** Hai pipeline cùng LR 1e-4, runtime theo số đo,
    cùng GPU/dtype/version khi resume. Chấm gold rồi audio với cấu hình không adapter,
    giữ guard `ask_plus_action`, rare, empty, timeout và tham số thật. Dev-B audio
-   do phiên v6 quản lý (2/6); tối đa hai lần chỉnh sau adapter đầu theo prompt v6.
+   do phiên A quản lý (2/6); điều kiện đo cặp và chốt ứng viên theo prompt v7 A.
 4. **Đủ cổng và giới hạn.** LLM <5B, tổng ASR+LLM+adapter <6B bằng tensor thật.
    Cổng CUDA v7: đủ 152 dev-A audio, timeout ≤3/152, điểm không thấp hơn Mac cùng
    cấu hình quá 1 điểm và không lỗi thực thi. Ghi P50/P95, peak memory, GPU và dtype;
@@ -42,7 +42,7 @@ qua cổng CUDA152. Trên BEST cũ C1+L3+E5+L5, C2 exact-cache đã đo đủ
    Không đóng gói gold transcript, label/final_state hoặc hidden environment vào
    agent input. Gold dev-A được phép ở dataset private chỉ cho phép đo gold riêng.
    Initial state chỉ runtime ToolEnv đọc. Không commit data/audio/weights/
-   raw trace hoặc secret; credential ngoài repo. Kaggle chỉ chứa dữ liệu được phép theo v6.
+   raw trace hoặc secret; credential ngoài repo. Kaggle chỉ chứa dữ liệu được phép theo v7 C.
    Public input/audio/environment không nhãn chỉ chạy khi đúng cấu hình/GPU qua đủ
    152 dev-A audio: timeout ≤3/152 và delta so Mac ≥−1 điểm. Chưa qua thì dùng Mac.
 7. **Kiểm artifact nộp theo BTC.** Chạy container/entrypoint thật trên dữ liệu được
