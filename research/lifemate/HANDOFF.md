@@ -1,6 +1,6 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:36:10+07:00, commit nền 517c8a9
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T15:36:10+07:00, commit nền 2acdf86
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M0 hoàn tất; 325 unittest với LIFEMATE_DATA_ROOT và Ruff lint/format xanh. Không có job model đang chạy.
+M1 hoàn tất; đang chuẩn bị M2 ASR-only. Không có job model đang chạy.
 Đã kiểm PID, command và start time bằng job_status và ps; remote khớp nhánh Mac.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md. user_paused=false trong p2_v5; không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
@@ -13,10 +13,14 @@ Training bundle đúng cấu hình: outputs/e5-training-bundle-v4-01, 2450 train
 M0: prompt/AGENTS mới; state còn 11 khóa, lịch sử v4 giữ nguyên ở outputs/autopilot-state-archive-v4.json.
 M0: thêm gate v5 audio/controller/latency và tests; giữ nguyên legacy/v3/v4, khóa validation ở phiên Mac.
 M0: BEST.json khớp hai run E5 đã đo; pub-baseline-01 được đánh dấu abandoned-by-user, không resume.
+M1: đủ 152 ID, 40 mẫu giảm; nhóm khác 24, không call 8, mất thực thể hiện tại 6, chỉ timeout audio 2.
+M1: CER 20,6708%, WER 36,5317%; current CER 19,7770%, history 21,4529%.
+M1: mất 15/26 slot tên/chuỗi, 4/17 slot số; ASR P95 mỗi mẫu 1,8631 giây.
 ## Task kế tiếp và hàng đợi
-M1: ghép 152 ID E5 gold/audio, đo CER/WER current/history, slot và ASR timing bằng output cũ.
+M2 ưu tiên ASR vì recall tên/chuỗi chỉ 11/26; chưa quy kết 24 mẫu nhóm khác là lỗi ASR.
 M2: viết asr_eval.py và test; smoke rồi control ASR-only, A1 bf16, A2 context, A3 decode theo bằng chứng.
-A5 cần kiểm dedup hiện có trước khi chạy; A4 chỉ làm nếu nhóm số/tiền/ngày đủ lớn.
+A5 đã có: 534/534 lượt không trùng trong mẫu. Bỏ A4 vì lỗi tên lớn hơn số/tiền/ngày.
+E15 chưa sửa parser: 22 trường hợp gold có call/audio không có đều có final text, không validation error.
 Sau M2: M3 agent audio với ASR thắng; M4 L5 đã đăng ký 3 giây; M5, M6, M7 và M8 theo v5.
 L5 patch: outputs/l5-prepared-v4-01/integration.patch; kiểm base hashes trước áp dụng.
 CPU làm song song job model; không sửa source mà job đang dùng. Mỗi model run một journal row.
