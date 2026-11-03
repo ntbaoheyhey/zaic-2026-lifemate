@@ -1,31 +1,31 @@
-# HANDOFF v7 Phiên A — 2026-11-04T05:03:17+07:00, commit nền 4d937e4
+# HANDOFF v7 Phiên A — 2026-11-04T05:49:37+07:00, source đo 3a107c8
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-ASR2 agent audio152 đang chạy: supervisor90141/worker90142, bắt đầu 2026-11-04T05:03:17+07:00; PID/command/start thật đã kiểm. Log outputs/logs/v7-a1-asr2-agent-audio-152-01.log. Smoke2 qua,0 timeout/lỗi thực thi; dự kiến khoảng45 phút. BEST chỉ đổi ASR.
+Mac rảnh. ASR2 audio152 kết thúc 05:46:09, exit0; PID90141/90142 đã thoát, command/start thật và source hash đã kiểm. Đang ghi BEST, merge B/C có test, rồi chuẩn bị public.
 ## BEST
-C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
+C1+L3+E5+L5+ASR2: gold32,425856 (LLM/prompt/bank không đổi), audio18,283873; timeout2/152, P95 27,3591 giây.
+ASR fine-tune epoch2 MLX8: models/v7-b-asr2-8bit-01; FP16 models/v7-b-asr2-fp16-01. LLM Qwen3.5-4B MLX4 chưa fine-tune. Hai file BEST giống nhau.
+So L5: delta+3,465577, CI95[−1,732340;8,958893], empty đủ điểm5→4, timeout1→2. GIỮ theo nhánh delta≥2; CI còn qua0, không tuyên bố có cận dưới dương.
 ## Đã xong
-A0 hoàn tất: prompt v7, AGENTS, outputs/BEST, handoff và WIP Kaggle/EOS20 bàn giao C đã commit/push.
-A1 ASR FT vòng1 full152: audio17,521075, delta+2,702780, CI95[−3,120479;8,192961]; timeout5 so1. BỎ vì vượt guard+3; không tạo public.
-A4 CPU: gold80/143 read chưa khớp (35 thiếu call,45 sai argument),70 trước write;46/68 mẫu thiếu read có history. Train905/1123 read trước write; chỉ aggregate.
-A4 --current-read-prompt mặc định tắt, không ép call/retry. Gold152:31,644215, delta−0,781642. Audio152:13,870614, delta−0,947682, CI95[−3,189223;1,268797]; timeout1, P95 27,7544. BỎ, giữ flag tắt.
-464 unittest với DATA_ROOT và Ruff PASS ở code commit gần nhất. Mỗi run đúng một journal row và tối đa một summary; không sửa source trong gold/audio.
-A4 argument diagnostic:38 cặp read lệch argument cùng tên duy nhất;23 cặp thêm optional,12 lệch chuỗi strict,4 fuzzy,1 thiếu optional (chồng lấp).25 trường thừa đều không rỗng, không khớp default; chưa chứng minh nguyên nhân ngữ nghĩa.
-ASR2 B giao đã kiểm full hash MLX8/FP16, đúng base/revision/licence, layer merge và tensor; không nạp model. E5a530 ví dụ và hash T009 đã kiểm, đều thuộc train1081.
-ASR2 Mac ASR152 PASS: CER12,871473%, tên17/26, P95 1,912602 giây so control1,776083; mọi audio turn đủ. ASR smoke2/full đều journal một lần, summary giữ ở outputs; chưa kết luận chất lượng agent.
+A0 hoàn tất; prompt v7, AGENTS và WIP Kaggle/EOS20 đã bàn giao C.
+A1 ASR FT vòng1: audio17,521075, delta+2,702780; timeout5 so1, BỎ vì vượt guard+3.
+A4 current-read prompt: gold31,644215; audio13,870614, delta−0,947682, timeout1. BỎ, flag tắt; phân tích aggregate train/gold và optional argument đã lưu.
+ASR2 kiểm đủ hash MLX8/FP16, pin/licence/layer/tensor; ASR152 CER12,871473%, tên17/26, P95 1,912602 giây. ASR/agent smoke2 qua.
+ASR2 agent audio152 đã chấm đúng một summary và một journal row; gate v7 iteration PASS. BEST và outputs/BEST đã cập nhật.
+464 unittest với DATA_ROOT và Ruff PASS ở code commit A gần nhất; merge B/C sẽ chạy full check trước commit code.
 ## Hàng đợi Mac
-Ưu tiên LLM B sẵn: gold152 theo v4 và guard ask_plus_action/rare rồi audio152. Chưa có handoff LLM.
-ASR2 ASR smoke2/152 và agent smoke2 đều qua; agent audio152 đang chạy. Chấm bằng summarize_v5_run.py --gate iteration, so m4-l5-audio-v5-01; không dùng gate controller nới lỏng. Chưa tạo summary/journal full audio.
-E5a rồi E13 trên BEST sau fine-tune; queue mới, không dùng resume cũ. Nếu BEST đổi trước lượt chạy thì cập nhật cấu hình kế thừa.
-A2 khi BEST đổi, tối đa hai/ngày; kiểm cuda.json tránh trùng, đánh giá model B sẵn trước public. Dev-B khi audio hơn L5≥3; validation khi B xong và A3 đã đo hết.
+A2 pub-asr2-01: snapshot mới từ đúng source ASR2 đã đo, smoke5 rồi public634; còn một bản trong giới hạn2/ngày vì pub-l5-01 hoàn tất hôm nay. Kiểm handoff B/C trước launch.
+A3 LLM mới từ B được ưu tiên trước public nếu sẵn: gold152 v4 và guard ask_plus_action/rare rồi audio152. Chưa có LLM handoff.
+A5 E5a rồi E13 đã kế thừa ASR2 trong queue; chỉ đổi bank hoặc cờ prompt tương ứng. E5a530 ví dụ train1081 và T009 đã kiểm.
+A6 dev-B cặp ASR2/L5 đủ điều kiện +3 điểm; chưa charge, sẽ đăng ký cặp trước khi chạy. Validation đợi B không còn train và A3 đo hết; chưa final_candidate.
 ## Model từ phiên B đã đo / đang chờ
-outputs/handoff/models.json giao asr-ft-epoch2-01 lúc04:35:12: models/v7-b-asr2-8bit-01 và models/v7-b-asr2-fp16-01. CPU CER13,0063%, tên17/26; chưa đo tốc độ Mac hoặc chất lượng agent.
-Hai LLM còn train theo train-state; A không gọi Kaggle, không sửa state/handoff B/C. Chưa merge B/C vì BEST chưa đổi và chưa cuối ngày.
+asr-ft-epoch2-01 đã GIỮ trên Mac, kết quả ở research/lifemate/v7-a1-asr2-agent-audio-summary.json và journal. Không sửa handoff/state B/C.
+Hai LLM B còn train. Đã fetch hai nhánh để chuẩn bị merge; chưa sửa runtime khi ASR2 chạy. C handoff failed-timeouts-and-quality, chưa có public Kaggle.
 ## Submission public (bản, cấu hình, timeout, 0 call, điểm nếu có)
-pub-l5-01: L5, PASS634;5 timeout,149 mẫu0call; điểm người dùng báo18,87000. Không đọc prediction public hoặc dùng điểm tuning; pub-baseline-01 abandoned-by-user.
-C handoff discard-prefill2048-regression; CUDA152 chưa qua, chưa có public Kaggle. Không suy số Mac/smoke thành A30.
-Reservation pub-l5-01/model-research-asr released; hai llm-backup waiting. Giữ metadata phiên khác; active mới chặn job Mac mới. Giữ worktree/lịch sử CUDA.
+pub-l5-01: L5, PASS634,5 timeout,149 mẫu0call; điểm người dùng báo18,87000. Không đọc prediction public để tuning; pub-baseline-01 abandoned-by-user.
+Public ASR2 chưa chạy. Giữ source-01/source-02 và output cũ; source mới sẽ ghim đúng cấu hình đạt gate Mac.
+Reservation pub-l5-01/model-research-asr released; hai llm-backup waiting. Không active tại lần kiểm, giữ metadata phiên khác; active mới chặn launch.
 ## Ngân sách
-Dev-B2/6, validation0/2 chưa dùng thêm. Tensor thật LLM4.539.265.536;ASR782.426.112;tổng bảo thủ5.471.715.840.
+Dev-B2/6, validation0/2. LLM tensor4.539.265.536; ASR782.426.112; tổng bảo thủ5.471.715.840. CUDA chưa được chứng minh cho BEST mới.
 ## Việc người dùng làm
-Không cần xác nhận để A tiếp tục. Người dùng tự Share notebook/dataset group Zalo AI Challenge 2026 quyền xem, giữ private; tự upload portal khi có bản PASS.
-Chưa có bản public mới; mốc BTC theo submission-checklist, chưa khẳng định mốc chưa xác minh. Lịch cũ ACTIVE đúng prompt v7 A đã kiểm.
+Người dùng tự Share notebook/dataset group Zalo AI Challenge 2026 quyền xem, giữ private; tự upload portal khi có public PASS. Không cần xác nhận để A tiếp tục.
+Lịch cũ ACTIVE prompt v7 A đã kiểm từ phiên trước. Mốc BTC theo submission-checklist, chưa khẳng định mốc chưa xác minh.

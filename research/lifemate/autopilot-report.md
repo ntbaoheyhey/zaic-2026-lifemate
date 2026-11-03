@@ -1,4 +1,28 @@
-# LifeMate — báo cáo tiến độ v6, Mac và Kaggle
+# LifeMate — báo cáo v7 Phiên A, 2026-11-04T05:49:37+07:00
+
+BEST mới **C1+L3+E5+L5+ASR2** đạt **18,283873 audio** trên cùng152 dev-A, tăng **+3,465577** so L5. CI95 **[−1,732340;8,958893]** còn qua0; giữ theo nhánh tăng≥2 điểm. Timeout **1→2**, empty đủ điểm **5→4**, P95 **28,0554→27,3591 giây**. Đây là số đo Mac, chưa chứng minh CUDA/A30.
+
+ASR là Qwen3-ASR-0.6B fine-tune epoch2, MLX8; LLM Qwen3.5-4B MLX4 chưa fine-tune. LLM, prompt, bank và cờ không đổi, nên gold giữ bằng chứng **32,425856**. Hash, pin, licence và tensor đã kiểm; tổng bảo thủ **5.471.715.840**, dưới6B. Cả hai BEST đã đồng bộ; training_render_needed=false.
+
+| Thí nghiệm v7 | Gold | Audio | Delta audio / timeout | Quyết định |
+|---|---:|---:|---|---|
+| ASR FT vòng1 | Không đổi | 17,521075 | +2,702780 /5 | Bỏ, vượt guard timeout |
+| A4 current-read prompt | 31,644215 | 13,870614 | −0,947682 /1 | Bỏ |
+| ASR2 epoch2 | Không đổi | 18,283873 | +3,465577 /2 | Giữ |
+| E5a / E13 | Chưa chạy | Chưa chạy | Kế thừa ASR2, mỗi lần một yếu tố | Trong queue |
+| LLM fine-tune B | Chưa giao | Chưa đo | Gold trước audio | Chờ artifact kiểm hash/tensor |
+
+ASR2 ASR-only: CER **12,871473%**, recall tên **17/26**, P95 **1,912602 giây**; đã qua filter control. [Summary agent](v7-a1-asr2-agent-audio-summary.json) và journal chứa đúng một kết quả cho run audio152.
+
+Public hiện có pub-l5-01 PASS634,5 timeout,149 mẫu0call. **pub-asr2-01 đang chuẩn bị**, dùng snapshot mới của đúng source đã đo; chưa có kết quả public mới. C chưa có bản Kaggle cùng cấu hình, nên không trùng. Điểm public không dùng tuning.
+
+Dev-B **2/6**, validation **0/2**; ASR2 đủ điều kiện xác nhận dev-B nhưng chưa charge. Validation chỉ sau B hoàn tất train và A3 đã đo hết; BEST chưa là final_candidate. Code B/C sẽ merge vào draft PR#7 bằng merge, test/Ruff trước commit, không merge main.
+
+Người dùng tiếp tục giữ notebook/dataset private, Share group Zalo AI Challenge2026 quyền xem; tự nộp portal khi có public PASS. Chưa khẳng định mốc BTC chưa xác minh. Các phần dưới là lịch sử tại thời điểm v6/v5/v4, không thay thế BEST hiện tại.
+
+---
+
+# Lịch sử v6, Mac và Kaggle
 
 ## Cập nhật v6 đầu ngày 04/11/2026
 
