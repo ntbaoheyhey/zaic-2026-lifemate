@@ -129,6 +129,10 @@ def evaluate(model, dataset, device, dtype):
 def validate_resume_metadata(output, provenance, saved):
     if saved is not None and saved["provenance"] != provenance:
         raise ValueError("Resume provenance mismatch")
+    if saved is not None and saved.get("progress", {}).get("finished"):
+        raise ValueError(
+            "Checkpoint already completed its epoch/early stop; do not restart training"
+        )
     previous = Path(output) / "run.json"
     if previous.exists():
         old = read(previous)

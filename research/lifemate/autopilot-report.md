@@ -35,7 +35,7 @@ G3 cũ đã qua với 3389 train +162 loss-heldout, cap 8072 và completion-only
 
 Bank E5-v4-02 có 530 trajectory, loại 54 loss-heldout, 75 chuỗi quá bốn call và 421 ví dụ quá 896 token. Bank-01 bị bỏ vì đếm nhầm mapping tokenizer; chưa model nào dùng bank đó. Token-only audit 152 dev-A đều chọn ba ví dụ, max thêm 2047 token; đây không phải model evaluation. Inference luôn giữ nguyên call/result trong ví dụ và không thực thi demonstration trên ToolEnv của mẫu.
 
-Cả BF16 và 4-bit LoRA smoke trên Mac đều lỗi Metal resource limit 499000 trước optimizer step đầu tiên. Không có adapter/checkpoint hoặc số tốc độ bước/loss để suy epoch. Job CUDA acc2/acc3 đã chuẩn bị cho cấu hình C1+L3 cũ; cần refresh renderer theo E5 trước khi xem là job khuyến nghị. T7/G4 chưa qua, tối đa ba lần điều chỉnh nếu không đạt.
+Cả BF16 và 4-bit LoRA smoke trên Mac đều lỗi Metal resource limit 499000 trước optimizer step đầu tiên. Không có adapter/checkpoint hoặc số tốc độ bước/loss để suy epoch. Job CUDA acc2/acc3 đã chuẩn bị cho cấu hình C1+L3 cũ; renderer E5 mới đã chuẩn bị tại outputs/e5-training-bundle-v4-01: 2450 train +91 loss-heldout, giữ cap8072 và nguyên target cũ, không ASR/replay/model mới. 1010 ví dụ vượt cap sau thêm demonstrations được loại nguyên mẫu. Docker CPU/meta retokenize toàn bộ2541 ví dụ và xác minh LoRA124 modules/16232448 tham số; không load weights hoặc train. T7/G4 chưa qua, tối đa ba lần điều chỉnh nếu không đạt.
 
 E8 đã ghi 19/46 gold-present slot bị mất và 331 gold-absent; E11 không đủ điều kiện vì nhóm số/tiền/ngày không lớn nhất. Không chạy lại ASR chỉ vì lỗi vệ sinh log cũ.
 
@@ -52,8 +52,8 @@ ASR frontend đã đối chiếu với Qwen gốc: 78 câu tokenizer và bốn w
 | Tài khoản | Job | Trạng thái |
 |---|---|---|
 | acc1 | t9-latency-c1l3, dataset-02 | Đối chứng C1+L3, cần cập nhật theo E5 |
-| acc2 | t6k-lora-c1l3-main, dataset-02 | Đối chứng LR1e-4, chưa train, renderer cần refresh |
-| acc3 | t6k-lora-c1l3-lr5e5, dataset-02 | Đối chứng LR5e-5, cần cùng GPU/dtype/version với acc2 |
+| acc2 | t6k-lora-e5-main, dataset-02 | E5 renderer, smoke50 rồi resume một epoch, chưa train |
+| acc3 | t6k-lora-e5-lr5e5, dataset-02 | Chỉ đổi LR5e-5, cần cùng GPU/dtype/version acc2 |
 | acc4 | Adapter evaluation | Chờ adapter thật |
 | acc5 | deploy-c1l3e5-v4-01 | Best E5, package+bank train-only và input riêng 152 dev-A/534 audio, chưa upload/chạy GPU |
 | acc6 | Dự phòng | Chưa giao |
@@ -68,7 +68,7 @@ L5 đã preregister ngưỡng 3 giây = ceil(P75 2,427844) của 319 cached turn
 
 Dev-B **2/6**, validation **0/2**. Validation khóa tới T10 có số CUDA thật, tối đa hai ứng viên, mỗi ứng viên một lần audio và không chỉnh sau kết quả. Mọi historical charges/provenance giữ nguyên; mỗi model run một journal row và tối đa một summary.
 
-HEAD đã kiểm 315 unittest với LIFEMATE_DATA_ROOT, năm Torch CPU checks, Ruff và notebook compilation xanh. Các kiểm tra không chứng minh điểm model hoặc tốc độ GPU. HANDOFF dưới 80 dòng, state cập nhật atomic. [Checklist](../../docs/submission-checklist.md) còn các bước CUDA, quality, validation, Docker/scorer BTC và nộp do người dùng thực hiện.
+HEAD đã kiểm 319 unittest với LIFEMATE_DATA_ROOT, năm Torch CPU checks, Ruff và notebook compilation xanh. Các kiểm tra không chứng minh điểm model hoặc tốc độ GPU. HANDOFF dưới 80 dòng, state cập nhật atomic. [Checklist](../../docs/submission-checklist.md) còn các bước CUDA, quality, validation, Docker/scorer BTC và nộp do người dùng thực hiện.
 
 ## Toàn bộ lịch sử journal
 

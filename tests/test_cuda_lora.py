@@ -74,3 +74,13 @@ class CudaLoraMetadataTests(unittest.TestCase):
         self.assertEqual(module.lr_at(99, 100, 0.01), 0)
         with self.assertRaises(ValueError):
             module.lr_at(100, 100, 0.01)
+
+    def test_completed_epoch_checkpoint_cannot_restart_in_a_new_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            provenance = {"hash": "same"}
+            saved = {
+                "provenance": provenance,
+                "progress": {"cursor": 100, "finished": True},
+            }
+            with self.assertRaisesRegex(ValueError, "already completed"):
+                module.validate_resume_metadata(folder, provenance, saved)

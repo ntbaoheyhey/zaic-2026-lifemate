@@ -1,9 +1,9 @@
-# HANDOFF — 2026-11-03T12:06:33+07:00, commit 2a13858
+# HANDOFF — 2026-11-03T12:12:14+07:00, commit 2a13858
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 Slot model đang do pub-c1-01 của public submission chat giữ; không khởi job trùng hoặc dừng job đó.
 Supervisor PID 18860, worker PID 18861; bắt đầu 2026-11-03T10:10:13+07:00. Đã kiểm command và start time.
 Source bất biến: outputs/submissions/source-01; model và bank02 dùng chung phải giữ nguyên.
-Log outputs/logs/pub-c1-01-worker.log; public 163/634, 29 timeout, 0 lỗi; ETA 14:01 VN.
+Public 391/634, 34 timeout, 0 lỗi; log outputs/logs/pub-c1-01-worker.log; không chạy lại mẫu.
 State public_submission ước lượng xong khoảng 13:18 VN; baseline chỉ chạy sau khi native validator PASS.
 Làm trực tiếp, không helper/subagent, không điều phối phiên cũ. Không có hạn ngày tự đặt.
 Nhánh codex/lifemate-autopilot; draft PR #7 vào main. Dữ liệu qua LIFEMATE_DATA_ROOT.
@@ -17,7 +17,7 @@ CLI mặc định native, các flag tùy chọn tắt. C1 không L3/E5 dev-B 31,
 ## Task đã xong (mỗi task một dòng, kèm kết quả chính)
 T0: v4 gates và CLI native; legacy/v3 giữ nguyên. C1 được chốt bằng số cũ, không thêm dev-B.
 T009 ASR train đã được chấp nhận: 1080 nguồn, 3516 audio; không chạy lại.
-T1/G3: bundle cũ 3389 train +162 loss-heldout, cap 8072; E5 mới cần refresh renderer trước train tiếp.
+T1/G3 cũ giữ nguyên; E5 renderer mới ở outputs/e5-training-bundle-v4-01 có 2450 train +91 loss-heldout, cap 8072.
 T2/E7 và L3 audio đã chấm, đều G2 fail timeout; E8 mất 19/46 gold-present, 331 gold-absent; E11 chưa đủ điều kiện.
 T3 taxonomy đã có; E9 giảm 2,790831 điểm và timeout 6→13 nên discard.
 T4 L3 giữ: gold +0,427632 và timeout 9→6; L4 không giảm latency nên discard, không thử kết hợp.
@@ -25,7 +25,7 @@ T8 E10 delta 0, CI [0;0], timeout 6→7 nên discard.
 T8 E5 được giữ; E6 chỉ đổi model với cùng L3+E5, đạt 27,830514, delta −3,981307, timeout 5→10 nên discard.
 T2 follow-up E5 audio đủ 152, exit 0 lúc 09:52:13 VN; summary research/lifemate/e5-audio-v4-summary.json và một journal row.
 T5 BF16 và 4-bit LoRA đều lỗi Metal resource limit 499000 trước optimizer step đầu tiên; không adapter/checkpoint.
-T6-K acc2/acc3 mới là gói tham chiếu C1+L3, chưa chạy; cần cập nhật theo E5 rồi mới xem là gói khuyến nghị.
+T6-K acc2/acc3 đã refresh cho E5, chỉ khác LR; smoke 50 update rồi main resume cùng epoch, chưa chạy GPU.
 E5 bank02 có 530 trajectory train-only; bank01 sai phép đếm token đã bỏ, chưa từng chạy model.
 ASR HF đã port giữ byte; tokenizer/processor/RoPE kiểm CPU. CUDA transcript parity vẫn chưa đo.
 Docker linux/amd64 lifemate-c1l3e5:v4-01 đã build và kiểm offline CPU/meta; package outputs/deployment-c1l3e5-v4-01.
@@ -38,8 +38,9 @@ Chờ public reservation được giải phóng trước job model mới; giữ 
 L5 đã preregister threshold 3 s = ceil(P75 2.427844 s) của 319 cached model turns E5; code đã staged, chưa tích hợp/chạy model.
 L5 patch ở outputs/l5-prepared-v4-01/integration.patch; 3 test riêng và 313 tests hiện có xanh. Gate v4 latency cố định.
 Chỉ áp patch sau khi hết public reservation, kiểm base hashes rồi full tests/Ruff; không sửa snapshot source-01.
-Refresh renderer train và các job Kaggle cho E5 bằng ASR/cache đã có; T7/G4 chờ adapter thật.
-Kiểm mới nhất: 315 unittest và 5 Torch CPU checks, Ruff xanh; Docker CPU/meta QA xanh, không phải model/GPU evaluation.
+Renderer E5 tái dùng ASR/cache; base prompt và target cũ tái hiện đúng, target giữ nguyên, 1010 ví dụ quá cap bị loại nguyên mẫu.
+Docker CPU/meta đã retokenize đủ2541 ví dụ với HF tokenizer; LoRA124 modules/16232448 params khớp, chưa load weights/forward/train.
+Kiểm mới nhất: 319 unittest và 5 Torch CPU checks, Ruff xanh; Docker CPU/meta QA xanh, không phải model/GPU evaluation.
 T12 báo cáo/checklist/PR cần đồng bộ các kết quả mới; không sửa journal lịch sử hoặc output cũ.
 ## Ngân sách (dev-B x/6, validation y/2)
 Dev-B 2/6; validation 0/2, khóa tới T10 sau số CUDA. V4 controller rounds 4, discard liên tiếp 1/5.
@@ -47,7 +48,8 @@ Mỗi model run đúng một journal row, tối đa một summary; held-out rese
 ## Job Kaggle (job, tài khoản, trạng thái)
 Chưa có CLI/credential; chưa upload/chạy GPU, chưa có results mới. Các gói C1+L3 cũ chỉ là đối chứng.
 Acc1: t9-latency-c1l3/dataset-02 là đối chứng; acc5 hiện dùng kaggle/jobs/deploy-c1l3e5-v4-01/README.md.
-Acc2/acc3: t6k-lora-c1l3-main và lr5e5, dataset-02; chỉ khác LR, phải cùng GPU/dtype, chưa train.
+Acc2/acc3: kaggle/jobs/t6k-lora-e5-main và t6k-lora-e5-lr5e5; dataset-02, 2450+91 ví dụ, chỉ khác LR.
+Pin Transformers5.13.0/PEFT0.18.1; cùng GPU/dtype/version. Checkpoint đã finished không được restart.
 Acc4 chờ adapter; acc6 dự phòng. Credential luôn ngoài repo; tài liệu chỉ dùng nhãn acc1–acc6.
 Converter public chỉ điền ID ngoài completed selection có run.json/paired traces; không điền từ run đang dở.
 EntryPoint nhận flat/nested input, chỉ ToolEnv mở environment; output result/submission.jsonl, watchdog 30 s và offline.
