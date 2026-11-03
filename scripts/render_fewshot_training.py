@@ -31,6 +31,33 @@ def verify_paths(mapping):
             raise ValueError("Existing training artifact provenance changed")
 
 
+def asr_training_exposures(rows, partition, copies):
+    """Increase only audited ASR training exposure; heldout stays byte-identical."""
+    if type(copies) is not int or not 1 <= copies <= 8:
+        raise ValueError("ASR training copies must be an integer from 1 to 8")
+    if partition not in {"train", "train-heldout"}:
+        raise ValueError("ASR weighting is restricted to original-train subsets")
+    ids = [row["id"] for row in rows]
+    if len(ids) != len(set(ids)) or any(
+        row["input_mode"] not in {"gold", "asr"} for row in rows
+    ):
+        raise ValueError("Expected unique audited gold/ASR training rows")
+    if partition == "train-heldout" or copies == 1:
+        return list(rows)
+    result = list(rows)
+    seen = set(ids)
+    for index in range(2, copies + 1):
+        for row in rows:
+            if row["input_mode"] != "asr":
+                continue
+            ident = f"{row['id']}:asr-copy-{index}"
+            if ident in seen:
+                raise ValueError("ASR exposure ID collides with an existing row")
+            seen.add(ident)
+            result.append({**row, "id": ident})
+    return result
+
+
 class CaptureBackend:
     context_limit = 16384
 
@@ -169,6 +196,7 @@ def main():
     p.add_argument("--model", type=Path, default=Path("models/qwen3.5-4b-4bit"))
     p.add_argument("--bank", type=Path, default=Path("outputs/e5-fewshot-bank-v4-02"))
     p.add_argument("--asr-aware-prompt", action="store_true")
+    p.add_argument("--asr-train-copies", type=int, choices=range(1, 9), default=1)
     p.add_argument("--output", type=Path, required=True)
     args = p.parse_args()
     if args.output.exists() or not args.output.resolve().is_relative_to(
@@ -268,6 +296,13 @@ def main():
                 extra.append(selection["additional_tokens"])
         positions = {row["id"]: i for i, row in enumerate(prior_rows)}
         output_rows[part].sort(key=lambda row: positions[row["id"]])
+        output_rows[part] = asr_training_exposures(
+            output_rows[part], part, args.asr_train_copies
+        )
+        counts[f"{part}:exposures"] = len(output_rows[part])
+        counts[f"{part}:asr:exposures"] = sum(
+            row["input_mode"] == "asr" for row in output_rows[part]
+        )
         dataset = RawCompletionDataset(output_rows[part], tokenizer, allowed_ids, 8072)
         for row in dataset._rows:
             dataset.process(row)
@@ -305,11 +340,18 @@ def main():
         ],
         "max_seq_length": 8072,
         "target_policy": "only previously G3-ready IDs; reproduce base prompt/target exactly, keep target bytes, drop whole overlength examples",
+        "asr_train_copies": args.asr_train_copies,
+        "exposure_policy": "Duplicate audited train ASR pairs only; no new source, no relaxed slot filter, heldout unchanged. Counts/tokens kept describe unique examples; exposures describe training repetitions.",
         "counts": dict(counts),
         "tokens": {part: distribution(values) for part, values in lengths.items()},
         "max_additional_tokens": max(extra, default=0),
         "bank": bank.pin,
-        "input_sha256": {str(path): digest(path) for path in paths},
+        "input_sha256": {
+            str(path.relative_to(Path.cwd()))
+            if path.is_absolute()
+            else str(path): digest(path)
+            for path in paths
+        },
         "files_sha256": {
             str(path): digest(path) for path in args.output.glob("*-ready.jsonl")
         },
