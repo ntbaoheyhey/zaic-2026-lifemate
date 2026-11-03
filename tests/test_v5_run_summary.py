@@ -82,3 +82,75 @@ class MetricCacheTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 score_or_load(artifact, rows, {}, None, folder)
             self.assertEqual(metric_path.read_bytes(), before)
+
+
+class GoldConfirmationTests(unittest.TestCase):
+    def fixture(self, folder):
+        from summarize_v5_run import digest
+
+        gold_path = Path(folder) / "gold.run.json"
+        control_path = Path(folder) / "control.run.json"
+        control_path.write_text("{}")
+        gold = {
+            "mode": "gold-transcript-train-diagnostic",
+            "status": "complete",
+            "dataset_sha256": "data",
+            "selection_sha256": "ids",
+            "manifest_sha256": "manifest",
+            "source_sha256": {"agent.py": "code"},
+            "config": {
+                "controller": "native",
+                "asr_aware_prompt": True,
+                "output": "gold.jsonl",
+                "asr_model": None,
+            },
+        }
+        gold_path.write_text(json.dumps(gold))
+        audio = {
+            **gold,
+            "mode": "live-audio",
+            "config": {
+                **gold["config"],
+                "output": "audio.jsonl",
+                "asr_model": "models/speech",
+            },
+        }
+        summary = {
+            "run_json": str(gold_path),
+            "artifacts_sha256": {str(p): digest(p) for p in [gold_path, control_path]},
+            "report": {"runs": [{"run": "control"}, {"run": "gold"}]},
+        }
+        return summary, audio, {"evidence": {"gold_run": str(control_path)}}
+
+    def test_only_input_source_can_differ_between_gold_filter_and_audio(self):
+        from summarize_v5_run import checked_gold_report
+
+        with tempfile.TemporaryDirectory() as folder:
+            summary, audio, best = self.fixture(folder)
+            self.assertEqual(
+                checked_gold_report(summary, audio, best), summary["report"]
+            )
+            audio["config"]["asr_aware_prompt"] = False
+            with self.assertRaises(ValueError):
+                checked_gold_report(summary, audio, best)
+
+    def test_rejects_stale_code_ids_or_gold_control(self):
+        import copy
+
+        from summarize_v5_run import checked_gold_report
+
+        with tempfile.TemporaryDirectory() as folder:
+            summary, audio, best = self.fixture(folder)
+            for key in [
+                "dataset_sha256",
+                "selection_sha256",
+                "manifest_sha256",
+                "source_sha256",
+            ]:
+                changed = copy.deepcopy(audio)
+                changed[key] = "changed"
+                with self.assertRaises(ValueError):
+                    checked_gold_report(summary, changed, best)
+            summary["report"]["runs"][0]["run"] = "older-best"
+            with self.assertRaises(ValueError):
+                checked_gold_report(summary, audio, best)

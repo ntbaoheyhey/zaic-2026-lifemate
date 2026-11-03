@@ -116,6 +116,49 @@ def paired_report(
     }
 
 
+def checked_gold_report(summary, audio_meta, best):
+    """A relaxed audio gate may use only this candidate's matching gold run."""
+    gold_path = Path(summary["run_json"])
+    control_path = Path(best["evidence"]["gold_run"])
+    hashes = summary.get("artifacts_sha256", {})
+    if any(hashes.get(str(path)) != digest(path) for path in [gold_path, control_path]):
+        raise ValueError("Gold candidate/control provenance changed")
+    gold_meta = json.loads(gold_path.read_text())
+    if (
+        gold_meta.get("mode") != "gold-transcript-train-diagnostic"
+        or gold_meta.get("status") != "complete"
+    ):
+        raise ValueError("Gold filter must be a completed gold-transcript run")
+    for key in (
+        "dataset_sha256",
+        "selection_sha256",
+        "manifest_sha256",
+        "source_sha256",
+    ):
+        if not gold_meta.get(key) or gold_meta[key] != audio_meta.get(key):
+            raise ValueError("Gold/audio candidate data, IDs or code differ")
+    input_keys = {
+        "output",
+        "transcripts",
+        "asr_model",
+        "asr_language",
+        "asr_backend",
+        "asr_max_tokens",
+        "asr_context",
+        "asr_context_budget_chars",
+    }
+    configs = [
+        {k: v for k, v in meta["config"].items() if k not in input_keys}
+        for meta in [gold_meta, audio_meta]
+    ]
+    if configs[0] != configs[1]:
+        raise ValueError("Gold/audio candidate controller configurations differ")
+    expected_control = control_path.name.removesuffix(".run.json")
+    if summary["report"]["runs"][0]["run"] != expected_control:
+        raise ValueError("Gold filter was not paired against the current gold best")
+    return summary["report"]
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
@@ -182,7 +225,9 @@ def main():
         decision = "gold-filter-pass" if gate["passed"] else "gold-filter-fail"
     else:
         gold_report = (
-            json.loads(Path(args.gold_summary).read_text())["report"]
+            checked_gold_report(
+                json.loads(Path(args.gold_summary).read_text()), candidate[0], best
+            )
             if args.gold_summary
             else None
         )
@@ -204,6 +249,14 @@ def main():
         "run_json": str(candidate[3]["run"]),
         "metrics": str(candidate[3]["metrics"]),
         "artifacts_sha256": {str(path): digest(path) for path in paths},
+        "analysis_source_sha256": {
+            path: digest(path)
+            for path in (
+                "scripts/summarize_v5_run.py",
+                "scripts/check_gates.py",
+                "scripts/diagnose_runs.py",
+            )
+        },
         "limitations": "Internal train proxy on fixed dev-A. Mac latency is observed, CUDA unmeasured. No held-out use or automatic BEST mutation.",
     }
     atomic_json(output, summary)

@@ -16,6 +16,7 @@ Audio là thước đo chính, đối chứng là best hiện tại trên cùng 
 | A2 context 2048 ký tự | CER 20,5705%, recall tên/chuỗi 13/26, P95 3,1548 giây | Loại vì P95 tăng hơn1 giây; kiểm context512 |
 | A2 context 512 ký tự | CER 22,3103%, recall tên/chuỗi 14/26, P95 2,3322 giây | Loại vì CER tăng; M3 chỉ thử A1 bf16 |
 | M3 agent audio với A1 bf16 | 15,911654; delta +1,469298; CI [−0,768405; 4,147165]; timeout 9 | Loại theo v5: gain dưới 2 và CI lower không dương; BEST không đổi |
+| M4 L5 | Gold smoke 10/10 qua; full gold được người dùng tạm dừng tại 14/152, không chấm | Chờ yêu cầu tiếp tục; mọi model job và lịch LifeMate đã dừng |
 | M6 chuẩn bị E5a | 530 ví dụ train với T009 ASR; max 892 token, giữ call/result/ranking | Chưa chạy agent |
 
 [BEST.json](BEST.json) là cấu hình chuẩn để Phiên 1 đóng gói. Best đầu phiên vẫn là C1+L3+E5: gold 31,811821; audio 14,442356; 8 timeout audio. Training bundle hiện tại khớp cấu hình, không cần render lại ở M0. Dev-B 2/6; validation 0/2 thuộc Phiên 1.
