@@ -1,4 +1,4 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T19:59:49+07:00, commit nền a042e63
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T20:08:37+07:00, commit nền bafc3b0
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 M4 audio đang chạy: supervisor PID 62266, worker PID 62267; bắt đầu 2026-11-03T19:43:18+07:00.
 Log outputs/logs/m4-l5-audio-v5-01-worker.log; output outputs/m4-l5-audio-v5-01.jsonl; dự kiến khoảng 40–45 phút, cập nhật theo tiến độ thật.
@@ -35,8 +35,9 @@ State giữ base/patch hash và lệnh R1, E13, E5a. Nếu BEST đổi, cập nh
 ## Ngân sách (dev-B x/6)
 Dev-B 2/6; validation 0/2 thuộc Phiên 1. Không thêm held-out ở phiên này.
 ## Kết quả từ Phiên 1 đã đọc
-CUDA có tám run lỗi: hai K3 trước load, bốn K3 smoke OOM, K1 trước load và tokenizer; chưa có số chất lượng/latency.
-Chưa có outputs/kaggle/k5-*/results/. Không sửa nhánh, file hoặc .worktrees/ của Phiên 1.
+CUDA có 11 run: bảy K3 lỗi, ba K1 lỗi; K5 smoke 5 update đã xong, adapter 5.046.272 tham số, chưa quality gate.
+K5 PEFT đã có trong outputs/kaggle/k5-asr-s5-v51-01/results; chưa có checkpoint MLX hay đường Torch CPU/MPS đã kiểm.
+Notebook public người dùng gửi: baseline Qwen3-4B, 132/634 timeout (20,82%), latency fail; khác BEST, không dùng public để tuning.
 ## Đã bỏ qua vì bị cấm
 pub-baseline-01 abandoned-by-user, không resume. Không merge/force-push, chi tiền, thêm model/data hoặc nộp portal.
 Không helper/subagent/AI khác. Chỉ lịch 15 phút được người dùng cho phép đã khôi phục sau resume.

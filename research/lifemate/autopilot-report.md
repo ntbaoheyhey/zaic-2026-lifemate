@@ -23,7 +23,9 @@ Audio là thước đo chính, đối chứng là best hiện tại trên cùng 
 
 ## Kết quả CUDA
 
-Đã fetch origin/codex/lifemate-cuda sau khi resume M4. Journal có tám run: hai K3 lỗi trước load, bốn K3 smoke OOM, một K1 audio lỗi trước load và một K1 audio lỗi tokenizer backend. Chưa có điểm chất lượng hoặc latency CUDA hoàn tất; chưa có thư mục results K5 để kiểm trên Mac. Không suy tốc độ GPU từ Mac hoặc CPU/meta.
+Đã đọc journal CUDA gồm 11 run: bảy K3 lỗi, ba K1 lỗi và K5 smoke hoàn tất. K5 chạy 5 update FP16 trên T4 trong 31,89195 giây, peak 2,03759 GiB; adapter có 5.046.272 tham số được kiểm từ tensor header. Chưa có CER/recall hoặc phép đo quality/latency inference đầy đủ. Adapter PEFT đã có local nhưng evaluator Mac hiện chỉ nạp checkpoint MLX đầy đủ, còn TransformersASR yêu cầu CUDA; chưa có đường CPU/MPS/MLX adapter đã kiểm. Phiên 1 tiếp tục train và đánh giá CUDA, Mac chưa đánh giá checkpoint smoke này.
+
+Notebook baseline do người dùng gửi (version 11) đã hoàn tất 634 public samples với 132 timeout (20,82%), 0 execution errors và 0 unknown states; latency_passed=false. Notebook dùng Qwen3-4B với baseline controller, khác BEST Mac Qwen3.5-4B/native/E5, và chỉ thấy GPU 0 dù runtime cấp hai T4. SUBMISSION_READY xác nhận file hợp lệ, không xác nhận latency đạt. Chỉ đọc cấu hình và tổng hợp vận hành; không xem prediction public hoặc dùng số này để chọn policy. BEST Mac vẫn chưa phải bản đã chứng minh đạt trên CUDA.
 
 ## Bằng chứng để chọn M7
 
