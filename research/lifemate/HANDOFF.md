@@ -1,7 +1,7 @@
-# HANDOFF v7 Phiên A — 2026-11-04T03:13:09+07:00, commit nền 5b642f3
+# HANDOFF v7 Phiên A — 2026-11-04T03:17:39+07:00, commit nền d1b5ba2
 ## Đang làm (job Mac: PID, log, dự kiến xong)
 A1 đã xong lúc 03:12:22 ngày 04/11, exit0; supervisor16908/worker16909 đã thoát, không còn job model. user_paused=false; lịch cũ v6 đã ACTIVE và trỏ đúng chat A v7.
-Đang làm A4: thử một prompt chung yêu cầu đọc dữ liệu hiện tại cho câu hỏi hoặc thao tác phụ thuộc; mặc định tắt, có test trước smoke/gold. Không lặp E3n nhắc kết thúc rỗng hay R1 gom read.
+A4 đã thêm --current-read-prompt: hướng dẫn đọc dữ liệu hiện tại khi câu hỏi hoặc thao tác cần; mặc định tắt, không ép call hay retry. Chuẩn bị smoke2 rồi gold152; chỉ audio nếu gold qua gate.
 ## BEST
 C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
 ## Đã xong
@@ -9,7 +9,7 @@ A0: lưu prompt v7, AGENTS, bản sao outputs/BEST, thư mục handoff; WIP code
 A1 full152 chỉ thay ASR FT MLX8: audio17,521075, delta+2,702780, CI95[−3,120479;8,192961]; 5 timeout so1, P95 29,5311. BỎ vì vượt guard timeout+3 dù đủ ngưỡng tăng điểm. Empty guard qua; không tạo public.
 A1 đủ ID/data/config; source/hash được kiểm; đúng một journal row và summary research/lifemate/v7-a1-asr-ft-audio-summary.json. Không chạy lại để tìm số đẹp.
 A4 CPU: gold80/143 read chưa khớp (35 thiếu tên/số call,45 sai argument),70 trước write;46/68 mẫu thiếu read có history. Train905/1123 read trước write. read-call-gap-v7.json chỉ aggregate.
-460 unittest với DATA_ROOT và Ruff PASS. E5a bank530 ví dụ train gốc, hash transcript T009 đã kiểm; chưa chạy model E5a/E13.
+464 unittest với DATA_ROOT và Ruff PASS; gồm 4 test A4 về mặc định, CLI, pipeline và actual-call accounting. E5a bank530 ví dụ train gốc, hash transcript T009 đã kiểm; chưa chạy model E5a/E13.
 ## Hàng đợi Mac
 A3 ưu tiên khi B giao LLM: gold152 qua gate v4 và guard ask_plus_action/rare rồi audio152. Chưa có model sẵn.
 A4 prompt đọc bằng chứng hiện tại: smoke rồi gold; qua thì audio, chỉ giữ theo gate v7. E5a rồi E13 sau đó trên BEST.

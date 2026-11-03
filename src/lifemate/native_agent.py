@@ -47,6 +47,16 @@ SYSTEM_ASR_AWARE = (
 )
 
 
+SYSTEM_CURRENT_READ = (
+    "Với câu hỏi về dữ liệu hiện tại trong ứng dụng, dùng tool đọc phù hợp để "
+    "lấy dữ liệu trước khi trả lời; không coi lời trả lời cũ trong history là "
+    "kết quả tra cứu cho yêu cầu mới. Nếu thao tác cần chọn đối tượng hoặc phụ "
+    "thuộc trạng thái hiện tại, đọc và đối chiếu kết quả với điều kiện của yêu "
+    "cầu cuối trước khi ghi. Chỉ đọc khi cần cho yêu cầu; nếu đã có kết quả "
+    "phù hợp trong lượt hiện tại thì dùng lại, không đọc lặp hay thêm hành động.\n"
+)
+
+
 def compact_schema(schema):
     """Remove schema annotations only; retain property names and all constraints."""
     if not isinstance(schema, dict):
@@ -76,7 +86,9 @@ def compact_schema(schema):
     return result
 
 
-def build_messages(item, *, ask_policy_fix=False, asr_aware_prompt=False):
+def build_messages(
+    item, *, ask_policy_fix=False, asr_aware_prompt=False, current_read_prompt=False
+):
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
     messages = [
@@ -85,6 +97,7 @@ def build_messages(item, *, ask_policy_fix=False, asr_aware_prompt=False):
             "content": SYSTEM
             + ("\n" + SYSTEM_ASK_POLICY_FIX if ask_policy_fix else "")
             + ("\n" + SYSTEM_ASR_AWARE if asr_aware_prompt else "")
+            + ("\n" + SYSTEM_CURRENT_READ if current_read_prompt else "")
             + "\nCURRENT CONTEXT:\n"
             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
         }
@@ -348,6 +361,7 @@ def run_agent(
     soft_stop_seconds=0.0,
     min_generation_seconds=0.0,
     asr_aware_prompt=False,
+    current_read_prompt=False,
     batch_grounded_reads=False,
 ):
     if (
@@ -398,7 +412,10 @@ def run_agent(
             for tool in tools
         ]
     messages = build_messages(
-        item, ask_policy_fix=ask_policy_fix, asr_aware_prompt=asr_aware_prompt
+        item,
+        ask_policy_fix=ask_policy_fix,
+        asr_aware_prompt=asr_aware_prompt,
+        current_read_prompt=current_read_prompt,
     )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
