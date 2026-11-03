@@ -1,16 +1,16 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T04:16:25+07:00, commit nền ab16494
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T04:19:48+07:00, commit nền ee7901c
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
-- acc2: v6-ft-fast-epoch-01 gửi 00:32:48 VN; RUNNING lúc 2026-11-04T04:00:37+07:00. Log 80/131 update lúc 2026-11-04T04:01:18+07:00; chưa có kết quả terminal.
-- acc4: v6-ft-main-epoch-01 gửi 00:32:56 VN; RUNNING lúc 2026-11-04T04:00:39+07:00. Log 68/307 update lúc 2026-11-04T04:01:33+07:00; cần resume nếu hết budget 11 giờ.
-- Kiểm tiếp cả ba job không trước 2026-11-04T04:15:40+07:00; không push lại. Giữ nguyên checkpoint, dữ liệu và source đã gửi.
-- acc5: v7-b-asr2-epoch-01 gửi private 02:57:04 VN từ checkpoint-5/792; RUNNING lúc 2026-11-04T04:00:40+07:00. Log nội bộ chưa công bố update; không suy diễn tiến độ.
+- acc2: v6-ft-fast-epoch-01 gửi 00:32:48 VN; RUNNING lúc 2026-11-04T04:18:01+07:00. Log 80/131 update lúc 2026-11-04T04:01:18+07:00; chờ terminal, không push lại.
+- acc4: v6-ft-main-epoch-01 gửi 00:32:56 VN; RUNNING lúc 2026-11-04T04:18:02+07:00. Log 68/307 update lúc 2026-11-04T04:01:33+07:00; chờ terminal, không push lại.
+- Kiểm tiếp hai LLM không trước 2026-11-04T04:33:02+07:00; giữ nguyên checkpoint, dữ liệu và source đã gửi.
+- acc5: v7-b-asr2-epoch-01 COMPLETE lúc 2026-11-04T04:18:05+07:00; đang tải đủ results, chưa xác minh checkpoint cuối. Không gửi lại.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
 - Chưa có adapter LLM mới được heldout chọn. ASR v6 hiện có ở models/v6-asr-ft-8bit-01 và models/p2-asr-ft-396-fp16-v5-02; không nhận là model do phiên B v7 giao.
 ## Đã xong
 - Đọc AGENTS/HANDOFF/state/BEST; prompt v7 mới thay phạm vi v6 của riêng phiên B. Không sửa state, BEST hay reservation của phiên A.
 - Tạo worktree .worktrees/train, nhánh codex/lifemate-train từ 198f4af; symlink outputs/models và credentials local. Chỉ commit/push nhánh này, không PR riêng.
 - Tạo đúng một heartbeat “LifeMate v7 B — tiếp tục mỗi giờ”, id lifemate-v7-b-ti-p-t-c-m-i-gi. Không thay lịch của phiên khác.
-- Kiểm PID/command/start time: A chạy gold từ 03:19:56 VN, supervisor59796/worker59797. B không chiếm khe model Mac; CPU merge phải kiểm lại RAM và chạy nice.
+- Kiểm PID/command/start time: A chạy audio từ 04:04:16 VN, supervisor84455/worker84456. B không chiếm khe model Mac; CPU merge phải kiểm lại RAM và chạy nice.
 - 478 unittest PASS với DATA_ROOT và PYTHONPATH (outputs/logs/v7-b-tests-13.log), Ruff lint/format 322 file PASS. Hai kiểm Torch CPU merge đã PASS; converter MLX ép CPU.
 - Base LLM models/hf-qwen3.5-4b khớp pin và mọi byte với cả hai smoke. CPU merge dùng ../../.venv-torch-check/bin/python; MLX dùng ../../.venv-full/bin/python.
 - Base ASR models/hf-qwen3-asr-native-v4-02 đã kiểm hash mọi file, pin, converter và payload. Manifest Kaggle/local khác byte nhưng trùng chính cặp đã gộp checkpoint396 thành công; chi tiết ở asr_round2.export_base_preflight trong train-state.
@@ -29,7 +29,7 @@
 - scripts/register_training_model.py kiểm hash FP16/MLX, provenance, tensor; ghi atomic và giữ metadata A khi đăng ký lại. Chưa có model ready.
 - Đã fetch kết quả A: ASR vòng trước +2,702780 điểm audio nhưng timeout 1→5, A không giữ. ASR2 vẫn phải qua CER/tên rồi A đo agent; không suy ra chất lượng từ loss. CLI output đã kiểm tự phân trang toàn bộ; tải vào results riêng, không ghi đè.
 ## Giờ GPU (acc2, acc4, acc5)
-- Quota: acc2 dùng 3,20h/còn 26,80h và acc4 2,31h/27,69h lúc 02:27; acc5 1,10h/còn 28,90h lúc 02:50. Smoke tiêu khoảng 0,12h theo quota làm tròn. Inventory acc5 không có job khác mới chạy.
+- Quota: acc2 dùng 3,20h/còn 26,80h và acc4 2,31h/27,69h lúc 02:27, chưa cập nhật khi còn chạy. Acc5 sau ASR2 dùng 2,36h/còn 27,64h; ASR2 tính khoảng 1,26h theo chênh lệch quota làm tròn.
 - Reset theo state đã kiểm: 07/11 07:00 VN. Không gửi job dài khi tài khoản còn dưới 3 giờ.
 ## Việc người dùng làm (chia sẻ notebook vào group)
 - Hai notebook đã gửi từ v6: acc2 v6-ft-fast-epoch-01 và acc4 v6-ft-main-epoch-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link đầy đủ ở outputs/kaggle/<job>/kernel/kernel-metadata.json ngoài Git.
