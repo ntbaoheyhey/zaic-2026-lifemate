@@ -1,9 +1,10 @@
-"""Qwen3.5 native tool protocol, verified from the pinned local chat template."""
+"""Native tool protocols verified from the pinned checkpoint chat template."""
 
 from __future__ import annotations
 
 import copy
 import json
+import math
 import re
 import time
 
@@ -38,6 +39,14 @@ tool_name là tool đích; params chỉ gồm tên các argument required còn t
 """
 
 
+SYSTEM_ASR_AWARE = (
+    "Lời người dùng đến từ nhận dạng giọng nói nên có thể nghe nhầm tên hoặc số. "
+    "Khi một tên hay giá trị không khớp, hãy dùng công cụ tìm kiếm hoặc liệt kê "
+    "có sẵn để tìm mục gần nhất trước khi hành động. Chỉ dùng dữ liệu quan sát "
+    "được; không tự bịa mục, mã định danh hoặc giá trị còn thiếu.\n"
+)
+
+
 def compact_schema(schema):
     """Remove schema annotations only; retain property names and all constraints."""
     if not isinstance(schema, dict):
@@ -67,7 +76,7 @@ def compact_schema(schema):
     return result
 
 
-def build_messages(item, *, ask_policy_fix=False):
+def build_messages(item, *, ask_policy_fix=False, asr_aware_prompt=False):
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
     messages = [
@@ -75,6 +84,7 @@ def build_messages(item, *, ask_policy_fix=False):
             "role": "system",
             "content": SYSTEM
             + ("\n" + SYSTEM_ASK_POLICY_FIX if ask_policy_fix else "")
+            + ("\n" + SYSTEM_ASR_AWARE if asr_aware_prompt else "")
             + "\nCURRENT CONTEXT:\n"
             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
         }
@@ -163,9 +173,37 @@ def _parameter(text, schema, *, normalize_arguments=False):
         ) from None
 
 
-def parse_native_plan(text, catalog, *, normalize_arguments=False):
+def native_protocol(template):
+    if isinstance(template, str):
+        if "<function=" in template and "<parameter=" in template:
+            return "xml"
+        if all(
+            marker in template for marker in ("<tool_call>", '"name"', '"arguments"')
+        ):
+            return "json"
+    raise ValueError(
+        "Native controller requires a verified function=/parameter= or JSON tool_call template"
+    )
+
+
+def strict_json_pairs(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError("Duplicate JSON tool-call key")
+        value[key] = item
+    return value
+
+
+def reject_json_constant(value):
+    raise ValueError(f"Nonfinite JSON tool-call constant: {value}")
+
+
+def parse_native_plan(text, catalog, *, normalize_arguments=False, protocol="xml"):
     """Consume complete terminal call blocks; native template permits a preamble."""
     text = text.strip()
+    if protocol not in {"xml", "json"}:
+        raise ValueError("Unsupported native tool protocol")
     first = text.find("<tool_call>")
     if first < 0:
         return [], text
@@ -203,6 +241,30 @@ def parse_native_plan(text, catalog, *, normalize_arguments=False):
     while position < len(text):
         position = expect("<tool_call>", position)
         position = whitespace(position)
+        if protocol == "json":
+            decoder = json.JSONDecoder(
+                object_pairs_hook=strict_json_pairs, parse_constant=reject_json_constant
+            )
+            action, position = decoder.raw_decode(text, position)
+            if (
+                not isinstance(action, dict)
+                or set(action) != {"name", "arguments"}
+                or not isinstance(action["name"], str)
+                or not action["name"]
+                or not isinstance(action["arguments"], dict)
+            ):
+                raise ValueError(
+                    "JSON tool calls require only name and arguments object"
+                )
+            position = whitespace(expect("</tool_call>", position))
+            actions.append(action)
+            if len(actions) > 16:
+                raise ValueError("Too many native proposals in one turn")
+            if position < len(text) and not text.startswith("<tool_call>", position):
+                raise ValueError(
+                    "Native tool-call response must not have a trailing suffix"
+                )
+            continue
         function = re.compile(r"<function=([^>\s]+)>").match(text, position)
         if function is None:
             raise ValueError("Expected native function= block")
@@ -248,6 +310,25 @@ def parse_native_plan(text, catalog, *, normalize_arguments=False):
     return actions, preamble
 
 
+def grounded_read(action, catalog, allowed, evidence):
+    """A batch may use only read arguments grounded before this model turn."""
+    name, args = action["name"], action["arguments"]
+    spec = catalog.get(name, {})
+    schema = spec.get("parameters", {})
+    if (
+        name not in allowed
+        or spec.get("kind") != "read"
+        or set(schema.get("required", [])) - args.keys()
+        or args.keys() - schema.get("properties", {}).keys()
+    ):
+        return False
+    try:
+        validate_references(name, args, catalog, evidence)
+    except (ValueError, TypeError):
+        return False
+    return True
+
+
 def run_agent(
     item,
     catalog,
@@ -263,18 +344,28 @@ def run_agent(
     compact_tool_spec=False,
     normalize_arguments=False,
     ask_policy_fix=False,
+    block_repeated_calls=False,
+    soft_stop_seconds=0.0,
+    min_generation_seconds=0.0,
+    asr_aware_prompt=False,
+    batch_grounded_reads=False,
 ):
+    if (
+        not isinstance(soft_stop_seconds, (int, float))
+        or not math.isfinite(soft_stop_seconds)
+        or soft_stop_seconds < 0
+    ):
+        raise ValueError("soft-stop-seconds must be a finite nonnegative number")
+    if (
+        not isinstance(min_generation_seconds, (int, float))
+        or not math.isfinite(min_generation_seconds)
+        or min_generation_seconds < 0
+    ):
+        raise ValueError("min-generation-seconds must be finite and nonnegative")
     started = time.monotonic()
+    protocol = "xml"
     if hasattr(backend, "tokenizer"):
-        template = getattr(backend.tokenizer, "chat_template", None)
-        if (
-            not isinstance(template, str)
-            or "<function=" not in template
-            or "<parameter=" not in template
-        ):
-            raise ValueError(
-                "Native controller requires the verified function=/parameter= template"
-            )
+        protocol = native_protocol(getattr(backend.tokenizer, "chat_template", None))
     if hasattr(backend, "start_sample"):
         backend.start_sample()
     allowed = {
@@ -306,16 +397,46 @@ def run_agent(
             }
             for tool in tools
         ]
-    messages = build_messages(item, ask_policy_fix=ask_policy_fix)
+    messages = build_messages(
+        item, ask_policy_fix=ask_policy_fix, asr_aware_prompt=asr_aware_prompt
+    )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
     )
     trace, reason = [], "max_steps"
     asked_targets = set()
+    executed_signatures = set()
+    soft_stop_requested = False
     for step in range(max_steps):
         if time.monotonic() - started >= timeout:
             reason = "timeout"
             break
+        if min_generation_seconds:
+            remaining = timeout - (time.monotonic() - started)
+            if remaining < min_generation_seconds:
+                reason = "generation_budget_stop"
+                trace.append(
+                    {
+                        "step": step,
+                        "not_executed": "insufficient generation time",
+                        "remaining_seconds": remaining,
+                        "min_generation_seconds": min_generation_seconds,
+                        "executed_call_count": len(env.get_tool_calls()),
+                    }
+                )
+                break
+        if (
+            soft_stop_seconds
+            and not soft_stop_requested
+            and started + timeout - time.monotonic() < soft_stop_seconds
+        ):
+            messages.append(
+                {
+                    "role": "user",
+                    "content": "Thời gian xử lý sắp hết. Kết thúc ngay bằng câu trả lời ngắn dựa trên kết quả đã có. Không gọi thêm công cụ.",
+                }
+            )
+            soft_stop_requested = True
         try:
             reply = backend.complete(
                 messages, tools=tools, max_tokens=max_tokens, deadline=started + timeout
@@ -345,9 +466,14 @@ def run_agent(
             **generation_metrics(backend),
             "executed_call_count": len(env.get_tool_calls()),
         }
+        if soft_stop_requested:
+            base_event["soft_stop_requested"] = True
         try:
             plan, preamble = parse_native_plan(
-                reply, catalog, normalize_arguments=normalize_arguments
+                reply,
+                catalog,
+                normalize_arguments=normalize_arguments,
+                protocol=protocol,
             )
             if not plan and getattr(backend, "last_finish_reason", None) == "length":
                 raise ValueError("Truncated assistant text is not a completion signal")
@@ -367,6 +493,16 @@ def run_agent(
                 }
             )
             continue
+        if plan and soft_stop_requested:
+            reason = "soft_stop"
+            trace.append(
+                {
+                    **base_event,
+                    "not_executed": "soft stop",
+                    "proposals_blocked": len(plan),
+                }
+            )
+            break
         if not plan:
             if recheck_empty_done and step == 0 and not env.get_tool_calls():
                 trace.append({**base_event, "empty_done_rechecked": True})
@@ -444,6 +580,43 @@ def run_agent(
                     }
                 )
                 break
+            signature = (
+                (
+                    name,
+                    json.dumps(
+                        args,
+                        sort_keys=True,
+                        ensure_ascii=False,
+                        separators=(",", ":"),
+                        allow_nan=False,
+                    ),
+                )
+                if block_repeated_calls
+                else None
+            )
+            if block_repeated_calls and signature in executed_signatures:
+                result = {
+                    "ok": False,
+                    "not_executed": True,
+                    "error": "This identical call was already executed in this sample. Use its result or finish.",
+                }
+                observations.append(
+                    {
+                        "role": "tool",
+                        "name": name,
+                        "tool_call_id": call_id,
+                        "content": json.dumps(result, ensure_ascii=False),
+                    }
+                )
+                trace.append(
+                    {
+                        **event,
+                        "repeated_call_blocked": True,
+                        "deferred_proposals": len(plan) - index - 1,
+                    }
+                )
+                break
+            before_calls = len(env.get_tool_calls()) if block_repeated_calls else 0
             try:
                 result = env.call(name, args)
             except Exception as error:  # noqa: BLE001 - retain runtime's actual call log
@@ -456,6 +629,8 @@ def run_agent(
                     }
                 )
                 break
+            if block_repeated_calls and len(env.get_tool_calls()) > before_calls:
+                executed_signatures.add(signature)
             evidence.update(evidence_strings(result))
             observations.append(
                 {
@@ -489,6 +664,16 @@ def run_agent(
                     )
                 trace.append(event)
                 break
+            if (
+                batch_grounded_reads
+                and catalog[name].get("kind") == "read"
+                and result.get("ok") is True
+                and result.get("done") is not False
+                and index + 1 < len(plan)
+                and grounded_read(plan[index + 1], catalog, allowed, turn_evidence)
+            ):
+                trace.append({**event, "read_batch_continued": True})
+                continue
             if (
                 catalog[name].get("kind", "read") == "read"
                 or result.get("ok") is False

@@ -72,6 +72,32 @@ class SyntheticSample:
 
 
 class SubmissionWatchdogTests(unittest.TestCase):
+    def test_smoke_failure_stops_before_sixth_sample_and_resume_preserves_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = [
+                {"id": f"synthetic-{i}", "mode": "error" if i == 2 else "ok"}
+                for i in range(6)
+            ]
+            ids = [row["id"] for row in rows]
+            metadata = {"config": {"split": "train"}}
+            watchdog = HardWatchdog(SyntheticSample, {}, seconds=2)
+            with RunStore(root / "out.jsonl", metadata, ids) as store:
+                with self.assertRaisesRegex(ValueError, "smoke prefix"):
+                    run_guarded_samples(
+                        rows, store, watchdog, root / "attempts", check_first=5
+                    )
+                self.assertEqual(store.completed, ids[:5])
+                self.assertFalse((root / "attempts/000005").exists())
+            with (
+                RunStore(root / "out.jsonl", metadata, ids, resume=True) as store,
+                patch.object(watchdog, "run", side_effect=AssertionError("retry")),
+                self.assertRaisesRegex(ValueError, "smoke prefix"),
+            ):
+                run_guarded_samples(
+                    rows, store, watchdog, root / "attempts", check_first=5
+                )
+
     def test_supplied_session_rejected_calls_and_read_only_log_copies(self):
         from lifemate.data import load_runtime
 
@@ -194,7 +220,12 @@ class SubmissionWatchdogTests(unittest.TestCase):
         sample = CudaSubmissionSample.__new__(CudaSubmissionSample)
         sample.root, sample.catalog, sample.backend = Path("."), {}, object()
         sample.config, sample.tensor_count = (
-            {"controller": "native", "context_limit": 100},
+            {
+                "controller": "native",
+                "context_limit": 100,
+                "block_repeated_calls": True,
+                "soft_stop_seconds": 8.0,
+            },
             1,
         )
         from types import SimpleNamespace
@@ -204,7 +235,14 @@ class SubmissionWatchdogTests(unittest.TestCase):
         events = []
 
         def pipeline(row, split, root, catalog, env, backend, **kwargs):
-            self.assertEqual(kwargs, {"controller": "native"})
+            self.assertEqual(
+                kwargs,
+                {
+                    "controller": "native",
+                    "block_repeated_calls": True,
+                    "soft_stop_seconds": 8.0,
+                },
+            )
             env.call("synthetic.write", {"value": 2})
             return (
                 {

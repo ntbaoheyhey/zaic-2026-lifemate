@@ -1,0 +1,47 @@
+{
+  "id": "C1+L3+E5+L5",
+  "commit": "9bd7c5f64d407c9b506b30e76d597477f9db4014",
+  "controller": "native",
+  "flags": [
+    "--block-repeated-calls",
+    "--fewshot-token-budget",
+    "2048",
+    "--min-generation-seconds",
+    "3"
+  ],
+  "fewshot_bank": "outputs/e5-fewshot-bank-v4-02",
+  "asr": {
+    "model_key": "qwen3-asr",
+    "precision": "8bit",
+    "context": "none",
+    "postprocess": "none",
+    "language": "Vietnamese",
+    "max_tokens": 256
+  },
+  "llm": {
+    "model_key": "qwen3.5-4b",
+    "precision": "4bit-mlx",
+    "adapter": null
+  },
+  "inference": {
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384
+  },
+  "scores_mac": {
+    "dev_a_gold": 32.42585630743525,
+    "dev_a_audio": 14.818295739348374,
+    "timeouts_audio": 1,
+    "p95_audio_seconds": 28.0554
+  },
+  "evidence": {
+    "gold_run": "outputs/m4-l5-gold-v5-01.run.json",
+    "audio_run": "outputs/m4-l5-audio-v5-01.run.json",
+    "gold_summary": "research/lifemate/m4-l5-gold-v5-summary.json",
+    "audio_summary": "research/lifemate/m4-l5-audio-v5-summary.json"
+  },
+  "training_render_needed": false,
+  "training_bundle": "outputs/e5-training-bundle-v4-01",
+  "updated": "2026-11-03T20:27:55+07:00"
+}

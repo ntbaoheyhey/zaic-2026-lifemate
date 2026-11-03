@@ -1,0 +1,151 @@
+{
+  "id": "L3-v4-dev-A-audio-01",
+  "at": "2026-11-03T06:54:34+07:00",
+  "platform": "mac-mlx",
+  "decision": "G2-fail-timeout-guard",
+  "configuration": "C1+L3",
+  "score": 14.427830940988835,
+  "paired_vs_baseline": {
+    "samples": 152,
+    "delta_points": 6.7085326953748,
+    "ci95": [
+      2.629037081339713,
+      11.245265151515149
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 17,
+    "lower": 3,
+    "equal": 132,
+    "state_fixed": 24,
+    "state_regressed": 7
+  },
+  "paired_vs_E7": {
+    "samples": 152,
+    "delta_points": 0.32894736842105265,
+    "ci95": [
+      0.0,
+      0.9868421052631579
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 1,
+    "lower": 0,
+    "equal": 151,
+    "state_fixed": 1,
+    "state_regressed": 1
+  },
+  "timing": {
+    "timeouts": 8,
+    "p95_seconds": 30.0193,
+    "median_seconds": 13.9111,
+    "execution_errors": 0
+  },
+  "control_timing": {
+    "timeouts": 4,
+    "p95_seconds": 24.5846
+  },
+  "audio_gold_percent": 48.881426910403185,
+  "v4_gate": {
+    "gate": "G2",
+    "rule_version": "v4",
+    "passed": false,
+    "checks": {
+      "gain": true,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": false
+    },
+    "delta_points": 6.7085326953748,
+    "ci95": [
+      2.629037081339713,
+      11.245265151515149
+    ],
+    "candidate_score": 14.427830940988835,
+    "m3_timing_observation": {
+      "control": {
+        "timeouts": 4,
+        "p95_seconds": 24.5846
+      },
+      "candidate": {
+        "timeouts": 8,
+        "p95_seconds": 30.0193
+      }
+    },
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 36.36363636363637,
+          "state_matches": 7,
+          "full_score_samples": 4
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 36.36363636363637,
+          "state_matches": 7,
+          "full_score_samples": 4
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 6.066066066066067,
+          "state_matches": 16,
+          "full_score_samples": 5
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 15.252525252525254,
+          "state_matches": 29,
+          "full_score_samples": 13
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 4,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 5,
+          "full_score_samples": 0
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 18.933333333333334,
+          "state_matches": 10,
+          "full_score_samples": 3
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 16.0,
+          "state_matches": 11,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "cuda_verified": false,
+    "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9.",
+    "audio_gold_ratio": 0.48881426910403186,
+    "asr_bottleneck_warning": true
+  },
+  "run_json": "outputs/l3-v4-dev-a-audio-01.run.json",
+  "metrics": "outputs/l3-v4-dev-a-audio-01.metrics.json",
+  "integrity": {
+    "samples": 152,
+    "identical_ordered_ids": true,
+    "actual_calls_preserved": true
+  },
+  "artifacts_sha256": {
+    "outputs/l3-v4-dev-a-audio-01.run.json": "31a5f5c53edc8529ca0e108d9eb639232fa6e8b08cdbd21c0a90c998e1feb917",
+    "outputs/l3-v4-dev-a-audio-01.metrics.json": "9cd61a951891f6da226719a1dcc3442b5f60443bdab37ccaadec563cf3335555",
+    "outputs/l3-audio-vs-baseline-v4-01.json": "bd34a7b502d9ae4fd8f0c254856a57645815e80ac9fbc2a0a90203093a408316",
+    "outputs/l3-audio-vs-e7-v4-01.json": "fb7421a4a18bcbad92c785838c6c66cc81db7971daf9e58aef1cec51c0a19532"
+  },
+  "limitations": "Gold working best remains C1+L3. G2 gain passes but8 timeouts exceed baseline4+3. Versus E7 delta+0.328947 with CI lower0 is not significant quality gain; state_fixed1/state_regressed1. Audio/gold below60 percent flags the ASR bottleneck. No held-out or CUDA use."
+}

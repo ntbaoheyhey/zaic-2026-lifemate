@@ -78,7 +78,7 @@ class CompactCliTests(unittest.TestCase):
                     str(output),
                     *flags,
                 ]
-                backend = NativeBackend(["Finished" if flags else '{"done":true}'])
+                backend = NativeBackend(["Finished"])
                 runtime = SimpleNamespace(ToolEnv=lambda *a, **k: FakeEnv())
                 with (
                     patch("sys.argv", argv),
@@ -96,25 +96,22 @@ class CompactCliTests(unittest.TestCase):
                     config = json.loads(output.with_suffix(".run.json").read_text())[
                         "config"
                     ]
-                    self.assertEqual(
-                        config["controller"], "native" if flags else "baseline"
-                    )
+                    self.assertEqual(config["controller"], "native")
                     self.assertEqual(
                         config["compact_tool_spec"], "--compact-tool-spec" in flags
                     )
                     trace = json.loads(output.with_suffix(".traces.jsonl").read_text())
                     self.assertFalse(trace["execution_error"])
                     self.assertNotIn("LABEL_NOT_INPUT", json.dumps(backend.messages))
-                    if flags:
-                        tool = next(
-                            t["function"]
-                            for t in backend.tools[0]
-                            if t["function"]["name"] == "light.set"
-                        )
-                        self.assertEqual(
-                            "description" in tool["parameters"]["properties"]["id"],
-                            not config["compact_tool_spec"],
-                        )
+                    tool = next(
+                        t["function"]
+                        for t in backend.tools[0]
+                        if t["function"]["name"] == "light.set"
+                    )
+                    self.assertEqual(
+                        "description" in tool["parameters"]["properties"]["id"],
+                        not config["compact_tool_spec"],
+                    )
                     if config["compact_tool_spec"]:
                         argv.remove("--compact-tool-spec")
                         argv.append("--resume")

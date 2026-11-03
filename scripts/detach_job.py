@@ -8,6 +8,7 @@ import subprocess
 import time
 from pathlib import Path
 
+from autopilot_state import session_state
 from launch_job import active
 
 
@@ -42,7 +43,7 @@ def detach(command, log, state_path, run_id, timeout=10):
         if process.poll() is not None:
             if (
                 process.returncode == 0
-                and current.get("last_job", {}).get("id") == run_id
+                and session_state(current).get("last_job", {}).get("id") == run_id
             ):
                 return {
                     "id": run_id,

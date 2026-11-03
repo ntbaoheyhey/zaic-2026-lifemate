@@ -5,13 +5,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import re
 import shutil
 from pathlib import Path
 
 from transcribe_training import digest
 
-from lifemate.data import make_input, read_jsonl
+from lifemate.data import load_runtime, make_input, read_jsonl
 from lifemate.run_io import atomic_json
 
 OPTION_FLAGS = (
@@ -20,15 +21,39 @@ OPTION_FLAGS = (
     "compact_tool_spec",
     "normalize_arguments",
     "ask_policy_fix",
+    "block_repeated_calls",
 )
 
 
 def best_options(state, source_run, reference):
     best, cfg = state["best"], source_run["config"]
-    flags = [key for key in OPTION_FLAGS if cfg.get(key, False)]
+    options = {key: cfg.get(key, False) for key in OPTION_FLAGS}
+    options["soft_stop_seconds"] = float(cfg.get("soft_stop_seconds", 0))
+    declared = {key: False for key in OPTION_FLAGS}
+    declared["soft_stop_seconds"] = 0.0
+    tokens = iter(best["flags"])
+    seen = set()
+    for token in tokens:
+        key = token.removeprefix("--").replace("-", "_")
+        if key in seen or key not in declared:
+            raise ValueError("Unknown or repeated best configuration flag")
+        seen.add(key)
+        if key == "soft_stop_seconds":
+            try:
+                declared[key] = float(next(tokens))
+            except (StopIteration, ValueError) as exc:
+                raise ValueError("Best soft-stop flag needs a numeric value") from exc
+        else:
+            declared[key] = True
+    for flags in (options, declared):
+        if (
+            not math.isfinite(flags["soft_stop_seconds"])
+            or flags["soft_stop_seconds"] < 0
+        ):
+            raise ValueError("Soft-stop threshold must be finite and nonnegative")
     if (
         best["controller"] != cfg["controller"]
-        or sorted(best["flags"]) != sorted(flags)
+        or declared != options
         or Path(best["gold_output"]).resolve() != Path(reference).resolve()
         or Path(best["model"]).resolve() != Path(cfg["model"]).resolve()
     ):
@@ -36,7 +61,7 @@ def best_options(state, source_run, reference):
     if cfg["timeout"] != 30:
         raise ValueError("Submission watchdog requires the fixed 30-second budget")
     return {
-        **{key: cfg.get(key, False) for key in OPTION_FLAGS},
+        **options,
         **{
             key: cfg[key]
             for key in (
@@ -195,10 +220,18 @@ def main():
     )
     shutil.copy2("configs/models.json", args.output_dir / "models-allowlist.json")
     atomic_json(args.output_dir / "mlx-parity10.json", predictions[:10])
+    runtime = load_runtime(args.root, "train")
+    initial_hashes = {}
+    for sid in ids:
+        env = runtime.ToolEnv("train", sid, root=args.root)
+        initial_hashes[sid] = env.get_state_hash()
+        if env.get_tool_calls():
+            raise ValueError("Initial hash audit must not execute tool calls")
     bundle = {
         "kind": "Private local dev-A gold latency/parity bundle; no upload or model execution",
         "samples": len(ids),
         "parity_samples": 10,
+        "initial_state_hashes": initial_hashes,
         "config": options,
         "best": {
             key: state["best"].get(key)
@@ -223,7 +256,7 @@ def main():
             for path in sorted(args.output_dir.rglob("*"))
             if path.is_file()
         },
-        "restrictions": "No dev-B, validation, labels, final states, audio or credentials. Runtime-only initial states are accessible to ToolEnv. Never make this dataset/notebook output public. User currently authorizes preparation only, no remote AI/model jobs.",
+        "restrictions": "No dev-B, validation, labels, final states, audio or credentials. Runtime-only initial states are accessible to ToolEnv. Keep dataset, notebook and output private. Remote execution uses only user-authorized accounts and available free quota.",
     }
     atomic_json(args.output_dir / "bundle.json", bundle)
     from cuda_latency import verify_bundle

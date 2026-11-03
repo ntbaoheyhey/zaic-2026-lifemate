@@ -13,6 +13,63 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+V5_KEYS = {
+    "rule_version",
+    "instruction_source",
+    "status",
+    "best",
+    "running_jobs",
+    "queue",
+    "dev_b_uses",
+    "validation_uses",
+    "p2_v5",
+    "last_update",
+    "next_step",
+}
+
+
+def session_state(state):
+    """Operational metadata stays nested in the compact Mac v5 state."""
+    return state.setdefault("p2_v5", {}) if state.get("rule_version") == "v5" else state
+
+
+def migrate_v5(path, archive):
+    """Archive all v4 content once before changing the live state; retry safely."""
+    path, archive = Path(path), Path(archive)
+    if archive.is_absolute() or archive == path:
+        raise ValueError("Archive must be a separate repository-relative path")
+
+    def migrate(old):
+        if old.get("rule_version") == "v5":
+            return old
+        if old.get("running_jobs"):
+            raise ValueError("Reconcile recorded model jobs before migrating")
+        if archive.exists():
+            if json.loads(archive.read_text()) != old:
+                raise ValueError("Existing archive differs; never overwrite history")
+        else:
+            atomic_write(archive, old)
+        return {
+            "rule_version": "v5",
+            "instruction_source": "research/lifemate/codex-mega-prompt-v5-phien2.md",
+            "status": "running",
+            "best": old.get("best", {}),
+            "running_jobs": [],
+            "queue": [],
+            "dev_b_uses": old.get("dev_b_uses", 0),
+            "validation_uses": old.get("validation_uses", 0),
+            "p2_v5": {
+                "user_paused": False,
+                "archive": str(archive),
+                "resumed_at": now(),
+                "public_runs": {"pub-baseline-01": "abandoned-by-user"},
+                "reserved_runs": {},
+            },
+            "next_step": "M0: v5 gates, BEST, tests and push; then M1/M2.",
+        }
+
+    return update_state(path, migrate)
+
 
 def now():
     return datetime.now(ZoneInfo("Asia/Ho_Chi_Minh")).isoformat(timespec="seconds")
@@ -52,6 +109,8 @@ def update_state(path, transform):
     with locked(path):
         state = json.loads(path.read_text()) if path.exists() else {}
         updated = transform(copy.deepcopy(state))
+        if updated.get("rule_version") == "v5" and updated.keys() - V5_KEYS:
+            raise ValueError("Put operational metadata in p2_v5, not at top level")
         for key, limit in (("dev_b_uses", 6), ("validation_uses", 2)):
             value = updated.get(key, 0)
             if type(value) is not int or not 0 <= value <= limit:
@@ -95,8 +154,18 @@ def reserve_run(path, run_id, partition, purpose, fingerprint):
     """Charge held-out use before starting; resume reuses the same reservation."""
 
     def reserve(old):
-        records = old.setdefault("reserved_runs", {})
+        if old.get("rule_version") == "v5" and partition == "validation":
+            raise ValueError("Validation belongs to session 1; forbidden on Mac")
+        metadata = session_state(old)
+        if metadata.get("user_paused"):
+            raise ValueError("User paused; a new explicit continuation is required")
+        if metadata.get("public_runs", {}).get(run_id) == "abandoned-by-user":
+            raise ValueError("Abandoned public run must not resume")
+        records = metadata.setdefault("reserved_runs", {})
         existing = records.get(run_id)
+        if not existing and metadata.get("archive"):
+            history = json.loads(Path(metadata["archive"]).read_text())
+            existing = history.get("reserved_runs", {}).get(run_id)
         identity = {
             "partition": partition,
             "purpose": purpose,
@@ -106,6 +175,8 @@ def reserve_run(path, run_id, partition, purpose, fingerprint):
             if any(existing.get(k) != v for k, v in identity.items()):
                 raise ValueError("Run ID already reserved with different provenance")
             return old
+        if old.get("rule_version") == "v5" and partition == "dev-B":
+            raise ValueError("Reserve the v5 audio confirmation pair before launch")
         if partition == "validation":
             if old.get("phase") != "P7" or "G2" not in old.get("gate_passed", []):
                 raise ValueError("Validation is locked until P7/G5 after G2")

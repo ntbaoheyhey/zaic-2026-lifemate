@@ -1,0 +1,338 @@
+{
+  "id": "E7-C1-dev-A-audio-01",
+  "at": "2026-11-03T01:54:22+07:00",
+  "platform": "mac-mlx",
+  "mode": "live-audio",
+  "samples": 152,
+  "score": 14.098883572567782,
+  "control_score": 7.719298245614034,
+  "paired": {
+    "samples": 152,
+    "delta_points": 6.379585326953748,
+    "ci95": [
+      2.25518341307815,
+      10.980960925039872
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 16,
+    "lower": 3,
+    "equal": 133,
+    "state_fixed": 23,
+    "state_regressed": 6
+  },
+  "timing": {
+    "timeouts": 8,
+    "control_timeouts": 4,
+    "p95_seconds": 30.0188,
+    "control_p95_seconds": 24.5846,
+    "asr_median_seconds": 0.62795,
+    "asr_p95_seconds": 1.9636,
+    "asr_total_seconds": 113.18219999999998
+  },
+  "config": {
+    "controller": "native",
+    "flags": [],
+    "model": "models/qwen3.5-4b-4bit",
+    "asr": "models/qwen3-asr-0.6b-8bit",
+    "source": "outputs/g2-source-01"
+  },
+  "decision": "G2-fail-timeout-guard; retain score-selected C1 working default with risk",
+  "v4_gate": {
+    "gate": "G2",
+    "rule_version": "v4",
+    "passed": false,
+    "checks": {
+      "gain": true,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": false
+    },
+    "delta_points": 6.379585326953748,
+    "ci95": [
+      2.25518341307815,
+      10.980960925039872
+    ],
+    "candidate_score": 14.098883572567782,
+    "m3_timing_observation": {
+      "control": {
+        "timeouts": 4,
+        "p95_seconds": 24.5846
+      },
+      "candidate": {
+        "timeouts": 8,
+        "p95_seconds": 30.0188
+      }
+    },
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 36.36363636363637,
+          "state_matches": 7,
+          "full_score_samples": 4
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 36.36363636363637,
+          "state_matches": 8,
+          "full_score_samples": 4
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 6.066066066066067,
+          "state_matches": 16,
+          "full_score_samples": 5
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 14.802074802074802,
+          "state_matches": 28,
+          "full_score_samples": 13
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 4,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 5,
+          "full_score_samples": 0
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 18.933333333333334,
+          "state_matches": 10,
+          "full_score_samples": 3
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 16.0,
+          "state_matches": 11,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "cuda_verified": false,
+    "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9.",
+    "audio_gold_ratio": 0.4846918294414255,
+    "asr_bottleneck_warning": true
+  },
+  "v3_gate": {
+    "gate": "G2",
+    "passed": false,
+    "checks": {
+      "audio_gain": true,
+      "paired_ci_lower_positive": true,
+      "audio_retains_at_least_sixty_percent_gold": false,
+      "audio_latency": false
+    },
+    "delta_points": 6.379585326953748,
+    "ci95": [
+      2.25518341307815,
+      10.980960925039872
+    ],
+    "candidate_score": 14.098883572567782,
+    "note": "Numeric evidence only; no state mutation or held-out use. G1-pre is eligibility for dev-B, not a G1 pass. Absolute CUDA latency remains mandatory at G5.",
+    "rule_version": "v3",
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 36.36363636363637,
+          "state_matches": 7,
+          "full_score_samples": 4
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 36.36363636363637,
+          "state_matches": 8,
+          "full_score_samples": 4
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 6.066066066066067,
+          "state_matches": 16,
+          "full_score_samples": 5
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 14.802074802074802,
+          "state_matches": 28,
+          "full_score_samples": 13
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 4,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 5,
+          "full_score_samples": 0
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 18.933333333333334,
+          "state_matches": 10,
+          "full_score_samples": 3
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 16.0,
+          "state_matches": 11,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "absolute_latency_observation": {
+      "control": false,
+      "candidate": false,
+      "cuda_g5_verified": false
+    }
+  },
+  "legacy_gate": {
+    "gate": "G2",
+    "passed": false,
+    "checks": {
+      "audio_gain": true,
+      "paired_ci_lower_positive": true,
+      "audio_retains_at_least_sixty_percent_gold": false,
+      "audio_latency": false
+    },
+    "delta_points": 6.379585326953748,
+    "ci95": [
+      2.25518341307815,
+      10.980960925039872
+    ],
+    "candidate_score": 14.098883572567782,
+    "note": "Numeric evidence only; does not mutate state or spend held-out budget. G1-pre is eligibility to request a dev-B confirmation, not a G1 pass."
+  },
+  "E8": {
+    "counts": {
+      "samples": 152,
+      "eligible_samples": 21,
+      "slots": 377,
+      "samples_without_scalar_slots": 21,
+      "gold_present_slots": 46,
+      "gold_absent_slots": 331,
+      "asr_absent_slots": 350,
+      "lost_by_asr_slots": 19
+    },
+    "asr_lost_fraction": 0.41304347826086957,
+    "by_type": {
+      "number": {
+        "total": 39,
+        "gold_present": 19,
+        "gold_absent": 20,
+        "asr_lost": 4
+      },
+      "name-or-other-text": {
+        "total": 266,
+        "gold_present": 26,
+        "gold_absent": 240,
+        "asr_lost": 15
+      },
+      "money": {
+        "total": 5,
+        "gold_present": 1,
+        "gold_absent": 4,
+        "asr_lost": 0
+      },
+      "date-time": {
+        "total": 67,
+        "gold_present": 0,
+        "gold_absent": 67,
+        "asr_lost": 0
+      }
+    },
+    "type_method": "Heuristic scalar value categories; numeric/currency/date patterns, otherwise name-or-other-text. No slot values printed. Gold-absent is not attributed to ASR.",
+    "E11": "skip: numeric4,currency0,date-time0 losses versus15 name/other losses; numeric/date/money is not the largest lost group."
+  },
+  "T3": {
+    "gold_top5": [
+      {
+        "group": "extra_or_mismatched_write",
+        "samples": 78,
+        "lost_sample_equivalents": 72.30952380952382,
+        "dataset_score_points": 47.57205513784462
+      },
+      {
+        "group": "missing_write",
+        "samples": 69,
+        "lost_sample_equivalents": 65.63333333333334,
+        "dataset_score_points": 43.179824561403514
+      },
+      {
+        "group": "possible_nonfuzzy_argument_mismatch",
+        "samples": 72,
+        "lost_sample_equivalents": 65.10000000000001,
+        "dataset_score_points": 42.82894736842106
+      },
+      {
+        "group": "missing_read",
+        "samples": 68,
+        "lost_sample_equivalents": 61.46666666666667,
+        "dataset_score_points": 40.438596491228076
+      },
+      {
+        "group": "extra_or_mismatched_read",
+        "samples": 66,
+        "lost_sample_equivalents": 58.27619047619048,
+        "dataset_score_points": 38.33959899749374
+      }
+    ],
+    "audio_top5": [
+      {
+        "group": "missing_write",
+        "samples": 91,
+        "dataset_score_points": 59.30023923444976
+      },
+      {
+        "group": "missing_read",
+        "samples": 86,
+        "dataset_score_points": 54.65111642743222
+      },
+      {
+        "group": "extra_or_mismatched_write",
+        "samples": 71,
+        "dataset_score_points": 46.14234449760765
+      },
+      {
+        "group": "extra_or_mismatched_read",
+        "samples": 65,
+        "dataset_score_points": 41.27392344497608
+      },
+      {
+        "group": "tool_name_not_in_gold",
+        "samples": 63,
+        "dataset_score_points": 41.208133971291865
+      }
+    ],
+    "note": "Groups overlap; score deficits are associated, not causal attribution. Per-sample score scale0..1 checked against aggregate."
+  },
+  "run_json": "outputs/e7-c1-dev-a-audio-01.run.json",
+  "metrics": "outputs/e7-c1-dev-a-audio-01.metrics.json",
+  "source_artifact_sha256": {
+    "outputs/e7-c1-dev-a-audio-01.run.json": "c46df0573fa4850b685cd7c6da31d0f92f272694e871bd7b57b9a820546327e7",
+    "outputs/e7-c1-dev-a-audio-01.metrics.json": "0c0c19b75c651463019fe960d501770382af3bbe13165cd9402480c487f2ac60",
+    "outputs/g2-audio-pair-v4-01.json": "aaeaf418d694fec6bea437660a2e21e9f1ed0428f2a17fbee0719c0c2e42bb9d"
+  },
+  "limitations": "Train proxy, not official score; no CUDA measurement. Audio/gold ratio below60% warns ASR bottleneck; G2 fails because8 timeouts exceed control4+3."
+}

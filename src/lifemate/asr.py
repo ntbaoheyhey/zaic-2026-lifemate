@@ -2,11 +2,14 @@
 
 from __future__ import annotations
 
+import json
 import re
 import time
 import unicodedata
 import wave
 from pathlib import Path
+
+from .numerics import cuda_dtype
 
 
 def audio_references(row):
@@ -34,15 +37,17 @@ class MLXASR:
         self.language = language
         self.max_tokens = max_tokens
 
-    def transcribe(self, path, deadline=None):
+    def transcribe(self, path, deadline=None, context=""):
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
+        extra = {"system_prompt": context} if context else {}
         result = self.model.generate(
             str(path),
             language=self.language,
             max_tokens=self.max_tokens,
             temperature=0.0,
             verbose=False,
+            **extra,
         )
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
@@ -52,6 +57,50 @@ class MLXASR:
                 "ASR produced an empty transcript; no gold fallback allowed."
             )
         return text
+
+
+def visible_asr_context(row, catalog, prior_transcripts, budget_chars=2048):
+    """Only installed tool metadata and already recognized earlier user turns.
+
+    Explicit field selection prevents labels, gold text, tool results and hidden
+    app metadata from becoming ASR hints. Budgets are fixed before evaluation.
+    """
+
+    if type(budget_chars) is not int or budget_chars < 8:
+        raise ValueError("ASR context budget must be at least eight characters")
+
+    def enums(schema):
+        values = list(schema.get("enum", []))
+        for child in schema.get("properties", {}).values():
+            values.extend(enums(child))
+        if isinstance(schema.get("items"), dict):
+            values.extend(enums(schema["items"]))
+        return values
+
+    apps = row.get("context", {}).get("installed_apps", {})
+    tools = []
+    for app in apps.values():
+        for name in app.get("tools", []):
+            if name not in catalog:
+                raise ValueError("Unknown visible tool in ASR context")
+            spec = catalog[name]
+            tools.append(
+                {
+                    "name": name,
+                    "description": spec.get("description", ""),
+                    "enum": enums(spec.get("parameters", {})),
+                }
+            )
+    metadata = json.dumps({"apps": list(apps), "tools": tools}, ensure_ascii=False)
+    history = "\n".join(prior_transcripts)
+    metadata_budget = budget_chars * 5 // 8
+    history_budget = budget_chars - metadata_budget
+    return (
+        "Context:\n"
+        + metadata[:metadata_budget]
+        + "\nPrevious speech:\n"
+        + history[-history_budget:]
+    )
 
 
 class TransformersASR:
@@ -67,7 +116,7 @@ class TransformersASR:
         self.processor = AutoProcessor.from_pretrained(
             model_path, local_files_only=True, trust_remote_code=False
         )
-        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        dtype = cuda_dtype(torch)
         self.model = AutoModelForMultimodalLM.from_pretrained(
             model_path,
             device_map="auto",
@@ -80,7 +129,13 @@ class TransformersASR:
     def transcribe(self, path, deadline=None):
         import numpy as np
         import torch
-        from transformers import StoppingCriteria, StoppingCriteriaList
+        from transformers import (
+            LogitsProcessorList,
+            StoppingCriteria,
+            StoppingCriteriaList,
+        )
+
+        from .numerics import FiniteLogits
 
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
@@ -97,10 +152,22 @@ class TransformersASR:
                 )
                 / 32768
             )
-        inputs = self.processor.apply_transcription_request(
-            audio=audio,
-            language=self.language,
+        # Match the original Qwen-ASR frontend. The convenience transcription
+        # helper changed its prompt semantics between Transformers 5.13 releases.
+        messages = [
+            {"role": "system", "content": ""},
+            {"role": "user", "content": [{"type": "audio", "audio": ""}]},
+        ]
+        prompt = self.processor.apply_chat_template(
+            messages, add_generation_prompt=True, tokenize=False
+        )
+        if self.language:
+            prompt += f"language {self.language}<asr_text>"
+        inputs = self.processor(
+            text=[prompt],
+            audio=[audio],
             return_tensors="pt",
+            padding=True,
             audio_kwargs={"sampling_rate": 16000},
         ).to(self.model.device, self.model.dtype)
 
@@ -114,6 +181,7 @@ class TransformersASR:
                 max_new_tokens=self.max_tokens,
                 do_sample=False,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
+                logits_processor=LogitsProcessorList([FiniteLogits()]),
             )
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")

@@ -475,9 +475,7 @@ class NormalizationCliTests(unittest.TestCase):
                     enabled='"false"',
                     mode="quietmode",
                 )
-                backend = NativeBackend(
-                    [call, "Finished"] if flags else ['{"done":true}']
-                )
+                backend = NativeBackend([call, "Finished"] if flags else ["Finished"])
                 env = StrictEnv()
                 factory = Mock(return_value=env)
                 with (
@@ -500,7 +498,7 @@ class NormalizationCliTests(unittest.TestCase):
                     self.assertIs(metadata["config"]["normalize_arguments"], enabled)
                     self.assertEqual(
                         metadata["config"]["controller"],
-                        "native" if flags else "baseline",
+                        "native",
                     )
                     self.assertEqual(len(env.calls), int(enabled))
                     self.assertNotIn("LABEL_NOT_INPUT", json.dumps(backend.messages))

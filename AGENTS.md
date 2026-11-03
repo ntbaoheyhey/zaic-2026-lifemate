@@ -1,67 +1,73 @@
-# LifeMate autonomous development
+# LifeMate — Phiên 2 trên Mac, v5
 
-- Trước khi làm gì, đọc `research/lifemate/HANDOFF.md` và
-  `outputs/autopilot-state.json`. Kiểm tra job nền còn chạy không trước khi
-  khởi chạy job mới.
-- User instruction source: `research/lifemate/codex-mega-prompt-v3.md`.
-  v3 supersedes v2.1 where they differ; RESUME authorized 2026-11-02.
-- Work on `codex/lifemate-autopilot`; one draft PR into `codex/lifemate-baseline`.
-- Never merge into baseline/main, force-push, spend money, or add unlisted
-  models/datasets. Skip forbidden work, record reason, continue permitted work.
-  Apply stricter contest rules if sources conflict; model comparison is E6.
-- Agent input excludes labels, final_state and hidden environment files.
-- One ToolEnv per inference sample; preserve all actual calls; no external API.
-- Training/few-shot/trajectories come ONLY from the original train partition.
-- Keep `outputs/splits.json` unchanged. Validation is locked until G5:
-  one audio run per final candidate, at most two candidates, all uses recorded.
-- At most six dev-B uses; reserve each use before starting a replay/inference
-  run and record it in the experiment journal. v3 section7.3 counts the G1
-  baseline/candidate pair as one use. Other pairs count separately; preserve
-  historical charges. Journal every member of the G1 pair.
-- Split creation and train deduplication are metadata audits, not model evals;
-  track access separately, never tune on held-out labels/results.
-- LLM <5B; all inference models/adapters <6B. Audit declared and real counts.
-- External models/data must predate 2026-10-26 and have suitable licences.
-- Preserve baseline CLI default until G1; then adopt tested winner defaults.
-- v3 P2/P3/P5 latency: candidate timeouts <= control, P95 <= control+1s.
-  G5 requires measured CUDA P95 <=25s, timeouts <=2%, hard watchdog30s.
-  Keep legacy gate functions/results; never infer CUDA speed from M3.
-- Each experiment changes one factor, uses identical IDs to its control, and
-  records config, source/model/data provenance, score, timing and decision.
-- Never overwrite old outputs. Resume only with identical provenance.
-- Implement and test flags before invoking them.
-- Do not hard-code dev app/tool names, IDs, arguments or content into policies.
-- Never claim static hypotheses, unit tests or gold replay as model quality.
-- Run only ONE model/GPU job on this Mac at a time; jobs may run for hours.
-- Check PID identity/start time, not only existence, before resuming a job.
-- Long jobs: detached process, log under outputs/logs, PID/command/artifacts in
-  state and HANDOFF; inspect tail -n 5 and compact counts, never entire logs.
-- Diagnostic scripts print <=40 lines; write per-sample details only locally.
-- Avoid cat on large files. Read bounded sections; inspect raw content only
-  for one focused training/dev-A case, never dump full transcripts or traces.
-- After each completed step, atomically update state and HANDOFF (<=150 lines),
-  append one aggregate record per run, and commit the finished step.
-- Before each code commit: full unittest suite, Ruff lint and format check.
-- Do not commit broken code. If blocked, commit only the handoff explanation.
-- Data, audio, weights, raw transcripts/traces stay gitignored. Only the exact
-  aggregate journal research/lifemate/experiments.jsonl is exempted.
-- User instruction (2026-11-02): do not use helpers or subagents.
-  Perform all work directly in the main chat; no delegation.
-- Preserve user steering and pauses; do not relaunch interrupted jobs blindly.
-- Save handoff before compaction; saving a file is not actual compaction.
-- Use only documented/native compaction. Never start another Codex app-server
-  or edit session history to compact. Existing threshold is documented in HANDOFF.
-- Repeated same failure three times: record blocker, switch to independent work.
-- v3 P2: <=10 new iterations including <=4 latency runs; three discarded
-  consecutively means freeze best and move on. No approval checkpoints.
-- v3 section1.3: plateau/control wins/G4 fails3/Kaggle unavailable -> record
-  decision and continue next permitted work; never wait for approval.
-- Disable the30min automation and periodic backups; ignore stale deliveries.
-  No new automation, heartbeat or checkpoint schedule. Save after each step.
-- CPU-only code/tests/audits may proceed during a model job; keep the running
-  source immutable (prepare future src edits outside it until job completes).
-- Queue jobs with id/command/reason/conditions in state; HANDOFF includes queue
-  and schedule. VN deadlines: Nov2 A0; Nov3 latency; Nov5 P2/G1; Nov6 P3/G2/G3;
-  Nov4 night train ASR; Nov6–9 LoRA; Nov10 G4; Nov11–12 CUDA; Nov13 validation;
-  Nov14–15 bundle; freeze Nov16. Finish early when possible. At a deadline,
-  freeze best and advance; do not claim unmet gates passed.
+- Nguồn chỉ thị là `research/lifemate/codex-mega-prompt-v5-phien2.md`.
+- Đây là yêu cầu tiếp tục mới; không còn pause ngày 03/11. Tôn trọng mọi stop mới.
+- Làm một mình, trực tiếp, liên tục; không helper, subagent hoặc gọi AI khác.
+- Không dùng thư mục điều phối cũ; giữ nguyên lịch sử của chúng.
+- Không tạo checkpoint, lịch hoặc backup định kỳ ngoài ngoại lệ người dùng mới nhất.
+- Ngoại lệ lịch 15 phút của chat CUDA đã bị người dùng thu hồi lúc 20:32 ngày 03/11; không tạo lại.
+- Lịch này phải tôn trọng yêu cầu pause/stop mới nhất; không tự thêm lịch khác.
+- Chỉ làm trên `codex/lifemate-autopilot`, cập nhật draft PR #7 vào `main`.
+- Không merge, force-push, rewrite history, chi tiền hoặc nộp portal.
+- Phiên 1 lo Kaggle, CUDA, LoRA, validation và bundle cuối trên `codex/lifemate-cuda`.
+- Không sửa `.worktrees/` hoặc file của Phiên 1, gồm `experiments-cuda.jsonl`.
+- Đọc kết quả CUDA qua remote và `outputs/kaggle/k5-*/results/` khi có.
+- Đọc HANDOFF, state và BEST trước khi làm; sau nén context đọc thêm file này.
+- Kiểm PID, command và start time thật trước khi khởi chạy job mới.
+- Chỉ một job model trên Mac; job dài detached qua launch_job/detach_job, có resume.
+- Không chạy tiếp `pub-baseline-01`; giữ output dở, trạng thái abandoned-by-user.
+- Không thêm model/dataset ngoài `configs/models.json`; kiểm release, licence và tensor.
+- Được chuyển model từ đúng base_model và base_revision đã khai báo, ghi cách và hash.
+- LLM dưới 5B; tổng inference gồm ASR và adapter dưới 6B.
+- Không đưa label, final_state hoặc hidden environment vào input agent.
+- Một ToolEnv mỗi mẫu; giữ mọi actual call; không API ngoài lúc inference.
+- Training, few-shot và trajectory chỉ từ partition train gốc.
+- Không sửa `outputs/splits.json`; không dùng public prediction hoặc điểm để tuning.
+- Không hard-code tên app, tool, ID, argument hay nội dung dev vào policy/ASR context.
+- Dev-B đã dùng 2/6, chỉ Phiên 2 dùng; reserve và journal trước khi chạy cặp M8.
+- Validation 0/2 thuộc Phiên 1; phiên Mac không chạy validation.
+- Audio là thước đo chính trên 152 dev-A cùng ID với best hiện tại.
+- Giữ khi delta và CI lower đều dương, hoặc delta ít nhất +2 điểm audio.
+- Empty không giảm quá 2 mẫu; timeout không tăng quá 3 so với best audio hiện tại.
+- Controller được lọc gold theo v4; audio cần delta ít nhất −1 khi gold CI lower >0.
+- ASR-only giữ khi CER giảm, recall tên không giảm, P95 tăng tối đa 1 giây, trừ A1.
+- Latency-only cần CI lower >−1 và timeout giảm ít nhất 3 hoặc P95 giảm ít nhất 2 giây.
+- Latency-only vẫn giữ guard empty/timeout; M3 P95 chỉ cảnh báo, không suy tốc độ CUDA.
+- Giữ gate legacy, v3 và v4; smoke/unit/parity không chứng minh chất lượng model.
+- Mỗi thí nghiệm một yếu tố, cùng ID với control; code và test flag trước khi chạy.
+- Không ghi đè output cũ; resume chỉ khi provenance giống hệt.
+- Mac không rảnh nếu có job hợp lệ: M2, M3, M4, M5, M7 rồi M8; M6 theo bằng chứng.
+- Queue giữ id, command, reason và conditions. M7 dừng nhánh sau 5 discard liên tiếp.
+- CPU code/test/audit làm khi model chạy; source đang dùng phải bất biến.
+- T009 ASR train đã được chấp nhận; không chạy lại vì vệ sinh log cũ.
+- Mỗi model run đúng một journal row, tối đa một summary JSON; run.json giữ provenance.
+- Không tạo plan, launch, reservation, receipt hoặc preflight riêng cho mỗi run.
+- Giữ historical charges và mọi dòng journal cũ; held-out journal trỏ tới kết quả hoàn tất.
+- BEST.json luôn mô tả best thật; prompt đổi thì render lại train vào output mới.
+- Sau mỗi task/job: atomic state, HANDOFF, commit và push; kiểm kết quả Phiên 1.
+- State chỉ có khóa v5 được chỉ định; lịch sử v4 giữ nguyên trong archive.
+- HANDOFF tối đa 60 dòng, tiếng Việt có dấu cách, đúng mẫu v5 Phiên 2.
+- Diagnostic tối đa 40 dòng; log chỉ tail 5; chi tiết mẫu chỉ lưu local gitignored.
+- Không in raw transcript/trace, trừ đúng một mẫu train hoặc dev-A đang soi.
+- Trước code commit: full unittest với LIFEMATE_DATA_ROOT, Ruff lint và format.
+- Không commit data, audio, weights, raw, secret; journal aggregate là ngoại lệ.
+- Đường dẫn trong code/docs/test phải tương đối; dữ liệu qua LIFEMATE_DATA_ROOT.
+- Lỗi lặp 3 lần: ghi blocker, chuyển task khác, quay lại đúng một lần.
+- Không có hạn ngày; tiếp tục khi còn giả thuyết có bằng chứng, dừng khi người dùng yêu cầu.
+
+## Phiên 1 (CUDA) — chỉ trên codex/lifemate-cuda
+
+- `research/lifemate/codex-mega-prompt-v5.1-phien1.md` ghi đè v5 ở các điểm được nêu; các luật v5 còn lại giữ nguyên.
+
+- Nguồn chỉ thị hiện hành: `research/lifemate/codex-mega-prompt-v5-phien1.md`; mục này thay các luật sở hữu Phiên 2 ở trên khi có xung đột.
+- Làm một mình trong worktree CUDA, không chạy inference hoặc train trên Mac.
+- Chỉ đọc BEST, HANDOFF, experiments và state của Phiên 2. Ghi HANDOFF-cuda, experiments-cuda và cuda-state.
+- Chỉ dùng acc1–acc5, CLI trong venv Kaggle riêng; credential local ngoài git. Dataset, kernel và output private; tải checkpoint ghim từ HF trong notebook.
+- Không upload nhãn, final_state hoặc gold transcript dev/validation; phép đo gold bị chặn nếu cần upload chúng.
+- Sau mỗi task/job: atomic state, HANDOFF-cuda tối đa 60 dòng, test + Ruff trước commit code, commit và push nhánh CUDA; không merge main.
+- Người dùng đã xác nhận lại chat này là Phiên 1 ngày 03/11; chỉ thị Phiên 2 tự đính kèm không chuyển vai trò của chat này.
+- Người dùng đã xoá lịch 15 phút ngày 03/11 lúc 20:32 VN. Không tạo lại lịch hoặc tự gửi nhắc định kỳ; tiếp tục công việc đang được cho phép.
+
+- Yêu cầu mới nhất ngày 03/11: không mở tab ngoài hoặc điều khiển trình duyệt. Tiếp tục bằng CLI/API; sharing vẫn bỏ qua theo người dùng.
+
+- Yêu cầu dừng mới nhất 2026-11-03T23:04:03+07:00: dừng hẳn Phiên 1 sau bàn giao và commit/push; không gửi job Kaggle mới, không huỷ job đang chạy. Chỉ tiếp tục khi người dùng yêu cầu mới.

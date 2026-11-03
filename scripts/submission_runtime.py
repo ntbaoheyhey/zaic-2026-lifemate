@@ -215,13 +215,23 @@ class HardWatchdog:
         return result
 
 
-def run_guarded_samples(rows, store, watchdog, attempts):
+def run_guarded_samples(rows, store, watchdog, attempts, *, check_first=0):
     """Recover durable outcomes; never re-execute interrupted/uncertain attempts."""
     attempts = Path(attempts)
     completed = set(store.completed)
+    prefix_errors = 0
     try:
         for index, row in enumerate(rows):
+            if check_first and index == check_first and prefix_errors:
+                raise ValueError(
+                    "CUDA smoke prefix has execution errors; preserve outcomes"
+                )
             if row["id"] in completed:
+                if index < check_first:
+                    previous = attempts / f"{index:06d}" / "outcome.json"
+                    prefix_errors += bool(
+                        json.loads(previous.read_text())["trace"].get("execution_error")
+                    )
                 continue
             directory = attempts / f"{index:06d}"
             if directory.exists():
@@ -234,6 +244,12 @@ def run_guarded_samples(rows, store, watchdog, attempts):
             else:
                 result = watchdog.run(row, directory)
             store.append(result["prediction"], result["trace"])
+            if index < check_first:
+                prefix_errors += bool(result["trace"].get("execution_error"))
+        if prefix_errors:
+            raise ValueError(
+                "CUDA smoke prefix has execution errors; preserve outcomes"
+            )
     finally:
         watchdog.close()
 
@@ -242,17 +258,36 @@ class CudaSubmissionSample:
     """Gold entrypoint used by Track L; one original ToolEnv per sample."""
 
     def __init__(self, settings):
+        import random
+
+        import numpy as np
         import torch
 
         from lifemate.backends import TransformersBackend
         from lifemate.data import load_runtime, tools_from_catalog
 
+        random.seed(2026)
+        np.random.seed(2026)
+        torch.manual_seed(2026)
+        torch.cuda.manual_seed_all(2026)
+        torch.backends.cudnn.benchmark = False
         self.root = Path(settings["root"])
-        self.config = settings["config"]
-        self.catalog = tools_from_catalog(self.root, "train")
-        self.runtime = load_runtime(self.root, "train")
+        self.split = settings.get("split", "train")
+        self.config = dict(settings["config"])
+        if settings.get("fewshot"):
+            from lifemate.fewshot import FewShotBank
+
+            bank = settings["fewshot"]
+            self.config["fewshot_bank"] = FewShotBank(
+                bank["directory"], bank["original_manifest"]
+            )
+        self.initial_state_hashes = settings.get("initial_state_hashes")
+        self.catalog = tools_from_catalog(self.root, self.split)
+        self.runtime = load_runtime(self.root, self.split)
         self.backend = TransformersBackend(
-            settings["model"], context_limit=self.config["context_limit"]
+            settings["model"],
+            context_limit=self.config["context_limit"],
+            cuda_attention=settings.get("cuda_attention", "auto"),
         )
         if any(p.device.type != "cuda" for p in self.backend.model.parameters()):
             raise RuntimeError("CPU/disk offload invalidates CUDA measurement")
@@ -274,15 +309,28 @@ class CudaSubmissionSample:
         self.backend.start_sample = start_sample
         self.backend.memory_stats = memory_stats
 
+    def sample_environment(self, sample_id, publish):
+        env = self.runtime.ToolEnv(
+            getattr(self, "split", "train"), sample_id, root=self.root
+        )
+        expected = getattr(self, "initial_state_hashes", None)
+        if expected is not None and env.get_state_hash() != expected.get(sample_id):
+            raise ValueError("Initial state differs from the ToolEnv preparation hash")
+        return RecordedEnvironment(env, publish)
+
     def __call__(self, row, publish):
         from lifemate.pipeline import run_sample
 
-        env = RecordedEnvironment(
-            self.runtime.ToolEnv("train", row["id"], root=self.root), publish
-        )
+        env = self.sample_environment(row["id"], publish)
         config = {k: v for k, v in self.config.items() if k != "context_limit"}
         prediction, trace, _ = run_sample(
-            row, "train", self.root, self.catalog, env, self.backend, **config
+            row,
+            getattr(self, "split", "train"),
+            self.root,
+            self.catalog,
+            env,
+            self.backend,
+            **config,
         )
         trace["actual_llm_parameters"] = self.tensor_count
         return {"prediction": prediction, "trace": trace}
