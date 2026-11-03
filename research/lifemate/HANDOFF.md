@@ -1,4 +1,4 @@
-# HANDOFF v6 — 2026-11-03T23:25:33+07:00, commit nền c9a74a6
+# HANDOFF v6 — 2026-11-03T23:35:20+07:00, commit nền 7fd30bd
 ## Đang làm (job Mac: PID, log, dự kiến xong; job Kaggle: tài khoản, slug, gửi lúc)
 A: merge origin/codex/lifemate-cuda đã sạch; 420 unittest, 15 Torch checks và Ruff đều xanh. Phiên này chỉ CPU/Kaggle.
 Mac do phiên submission giữ: PID supervisor 20543, worker 20544, bắt đầu 23:06:27; log outputs/logs/pub-l5-01-worker.log; phiên đó ước lượng xong 04/11 lúc 02:45.
@@ -12,19 +12,22 @@ A2: merge 6ab0d2d đã push; PR #8 ghi chuyển công việc sang PR #7, hai jou
 FLA cap6144 đo 5 update, trung vị ổn định 149,514 giây so Torch 238,715; loss hữu hạn, chưa chứng minh chất lượng.
 B: converter ASR đã có kiểm hash, đảo tên tensor không đổi payload, bf16/8bit và kiểm tổng tham số; chưa chạy model.
 D: tải FLA cũ, P95 31,026 giây và timeout 2/2; đã journal, chưa qua latency.
-D: acc1 v6-cuda-warm-s2-01 gửi 23:21:43; warmup tổng hợp trước watchdog, chưa hỏi status trước 23:31:43.
+D: acc1 v6-cuda-warm-s2-01 gửi 23:21:43; RUNNING ở lần kiểm gần nhất, mốc kiểm tiếp theo trong state.
 C: resume giữ best qua nhiều phiên; exporter CPU FP16 kiểm từng lớp LoRA, converter MLX 4-bit khớp control đã có code.
 C6: 436 unittest, 17 Torch checks và Ruff xanh; chưa gộp/chuyển model thật vì Mac có reservation.
+B2: đã thêm prompt/AGENTS, adapter so control và B theo ngưỡng CER 2 điểm + recall tên tăng; 441 unittest/Ruff xanh.
 ## Kế tiếp
 A3: đã kiểm 23 job và tải ba kết quả; ASR control train-heldout 108 mẫu/350 audio, CER 19,9005%, WER 35,2383%.
 C: cap8072-s5-01 ERROR trước model load: guard NF4 khóa cap6144; đã journal, giữ output.
-C: cap8072-s5-02 đã sửa guard, 437 unittest/Ruff và bốn layout xanh; chờ private push acc3.
+C: cap8072-s5-02 đã private push acc3 lúc 23:30:55; status đầu tiên không trước 23:40:55.
 Mac: đợi mọi reservation active released, chuyển ASR fine-tune bf16/8-bit rồi smoke/full asr_eval, qua lọc mới agent audio.
+B2 sau B: PhoWhisper rồi Whisper turbo đã có command trong queue; cập nhật đường dẫn summary B thật trước khi chạy.
+Gipformer cần kiểm tensor/backend Mac trước khi xếp lệnh; không Kaggle, không đổi configs/BEST, chưa có số CER mới.
 E5a rồi E13 chỉ khi B xong/chờ Kaggle; R1 audio bỏ vì gold trượt.
 ## Kaggle
 Quota mới: acc1 dùng 4,95h; acc2 0,95h; acc3 0,69h; acc4 0h; acc5 0,98h; mỗi tài khoản được 30h.
 Đã kiểm trực tiếp 23:14:29: cả 23 job đều terminal, không RUNNING/QUEUED; tải xong ba kết quả còn thiếu.
-FLA cap8072 v5 giữ nguyên; v6-01 lỗi guard trước load; v6-02 chuẩn bị retry T4 x2, budget 4.200 giây.
+FLA cap8072 v5 giữ nguyên; v6-01 lỗi guard trước load; v6-02 đã gửi T4 x2, budget 4.200 giây.
 ## Ngân sách
 Dev-B 2/6, validation 0/2, chưa dùng thêm; phiên v6 quản lý cả hai theo task F.
 ## Reservation của phiên submission

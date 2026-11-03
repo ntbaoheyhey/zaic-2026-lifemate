@@ -1,3 +1,4 @@
+import copy
 import json
 import sys
 import tempfile
@@ -12,6 +13,99 @@ import model_research_asr as research
 
 
 class ResearchASRTests(unittest.TestCase):
+    @staticmethod
+    def summary(cer=0.20, recall=0.5):
+        return {
+            "samples": 152,
+            "selection_sha256": "same-ordered-selection",
+            "asr": {
+                "surface": {"unique_audio": {"cer": cer}},
+                "slots": {"name-or-other-text": {"recall_gold_present": recall}},
+                "timing": {"per_sample_p95_seconds": 1},
+                "missing_turns": 0,
+            },
+        }
+
+    def test_b2_requires_two_percentage_points_and_strictly_better_recall(self):
+        baseline = self.summary()
+        for cer, recall, expected in [
+            (0.18, 0.6, True),
+            (0.18001, 0.6, False),
+            (0.18, 0.5, False),
+            (0.18, None, False),
+        ]:
+            with self.subTest(cer=cer, recall=recall):
+                result = research.b2_comparison(
+                    baseline, baseline, self.summary(cer, recall)
+                )
+                self.assertEqual(result["recommend_user_approval"], expected)
+        candidate = self.summary(0.17, 0.6)
+        candidate["asr"]["timing"]["per_sample_p95_seconds"] = 9
+        result = research.b2_comparison(baseline, baseline, candidate)
+        self.assertTrue(result["recommend_user_approval"])
+        self.assertFalse(result["filters"]["control"]["checks"]["p95_guard"])
+
+    def test_b2_rejects_partial_mismatched_or_missing_audio(self):
+        baseline = self.summary()
+        for key, value in [("samples", 2), ("selection_sha256", "different")]:
+            candidate = self.summary(0.17, 0.6)
+            candidate[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                research.b2_comparison(baseline, baseline, candidate)
+            with self.subTest(baseline=key), self.assertRaises(ValueError):
+                research.b2_comparison(baseline, candidate, baseline)
+        candidate = self.summary(0.17, 0.6)
+        candidate["asr"]["missing_turns"] = 1
+        result = research.b2_comparison(baseline, baseline, candidate)
+        self.assertFalse(result["recommend_user_approval"])
+
+    def test_b2_shared_supervisor_rejects_reservations_pause_and_wrong_worker(self):
+        state = {"running_jobs": [{"worker_pid": 123}]}
+        with patch.object(research, "active", return_value=True):
+            research.require_v6_model_slot(state, 123)
+            for extra in [
+                {"reservations": [{"id": "any-chat", "status": "active"}]},
+                {"user_paused": True},
+                {"p2_v5": {"user_paused": True}},
+                {"running_jobs": []},
+                {"running_jobs": [{"worker_pid": 456}]},
+                {"running_jobs": [{"worker_pid": 123}, {"worker_pid": 456}]},
+            ]:
+                with self.subTest(extra=extra), self.assertRaises(ValueError):
+                    research.require_v6_model_slot({**state, **extra}, 123)
+        with (
+            patch.object(research, "active", return_value=False),
+            self.assertRaises(ValueError),
+        ):
+            research.require_v6_model_slot(state, 123)
+
+    def test_b2_requires_completed_b_measurement(self):
+        with tempfile.TemporaryDirectory(dir="outputs") as directory:
+            path = Path(directory)
+            summary = self.summary()
+            summary["run_json"] = str(path / "run.json")
+            (path / "summary.json").write_text(json.dumps(summary))
+            run = {"status": "completed", "completed_samples": 152}
+            (path / "run.json").write_text(json.dumps(run))
+            self.assertEqual(
+                research.load_finetuned_summary(path / "summary.json", self.summary()),
+                summary,
+            )
+            for extra in [
+                {"status": "running"},
+                {"completed_samples": 2},
+            ]:
+                (path / "run.json").write_text(json.dumps({**run, **extra}))
+                with self.subTest(extra=extra), self.assertRaises(ValueError):
+                    research.load_finetuned_summary(
+                        path / "summary.json", self.summary()
+                    )
+            other = copy.deepcopy(summary)
+            other["run_json"] = "../outside-run.json"
+            (path / "summary.json").write_text(json.dumps(other))
+            with self.assertRaises(ValueError):
+                research.load_finetuned_summary(path / "summary.json", self.summary())
+
     def test_main_models_and_absolute_paths_are_rejected(self):
         for path in [
             "models/qwen3-asr",

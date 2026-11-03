@@ -1,4 +1,30 @@
-# LifeMate — báo cáo tiến độ v5, Phiên 2 (Mac)
+# LifeMate — báo cáo tiến độ v6, Mac và Kaggle
+
+## Cập nhật v6 ngày 03/11/2026
+
+[Prompt v6](codex-mega-prompt-v6.md) đã hợp nhất công việc Mac và Kaggle trên `codex/lifemate-autopilot`, tiếp tục [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7). Nhánh CUDA đã merge bằng merge commit; journal và HANDOFF CUDA giữ nguyên làm lịch sử. Các mục v5/v4 phía dưới là ảnh chụp lịch sử, không phải phân công hiện tại.
+
+BEST vẫn là **C1+L3+E5+L5**, gold **32,425856**, audio **14,818296** trên 152 dev-A; timeout **1/152**, P95 **28,0554 giây** trên Mac. Hai model đang dùng là Qwen3.5-4B MLX 4-bit và Qwen3-ASR-0.6B MLX 8-bit, chưa dùng trọng số fine-tune. Chưa có bundle cuối đã đạt gate CUDA.
+
+| Task | Đã đo hoặc thực hiện | Chưa biết / quyết định |
+|---|---|---|
+| A | Hợp nhất nhánh CUDA, giữ lịch sử; tải kết quả cũ còn thiếu | Hoàn tất phần dọn/hợp nhất |
+| B | ASR hoàn tất 396 update trên 3.166 audio train; loss-heldout 0,739245 → 0,516233; gộp FP16 đã kiểm từng lớp | Converter MLX bf16/8-bit đã có; chưa đo CER/recall/audio của fine-tune |
+| B2 | Thêm task theo yêu cầu; checkpoint PhoWhisper-medium và Whisper turbo đã ghim/hash, adapter đối chiếu control và B đã có test | Chờ B và reservation Mac được trả; Gipformer còn cần kiểm tensor/backend Mac. Không có CER mới, không thay model trong pipeline |
+| C | FLA cap6144 có loss hữu hạn; trung vị update ổn định 149,514 giây so Torch 238,715 | cap8072 v6-01 lỗi guard trước model load; v6-02 sửa guard đã gửi acc3. Chưa đủ số đo cap8072 để chọn epoch |
+| C6 | Exporter CPU kiểm gộp LoRA từng lớp, chuyển MLX 4-bit cùng cấu hình control; resume giữ best qua phiên | Chưa gộp/chạy chất lượng LLM fine-tune trên Mac |
+| D | Smoke FLA cũ P95 31,026 giây, timeout 2/2 trên T4 | Chưa đạt latency; smoke warmup tổng hợp acc1 đang chạy, chưa suy tốc độ A30 |
+| E | R1 gold delta −0,111975, CI95 [−1,489567; 1,381130] | Loại, không chạy audio; E5a/E13 giữ sau ưu tiên fine-tune |
+
+B2 chỉ đề xuất người dùng duyệt khi CER ứng viên chưa fine-tune thấp hơn ASR fine-tune ở B ít nhất **2 điểm phần trăm** và recall tên cao hơn. Adapter lưu thêm hai bộ ASR filter với control/B, gồm P95; đề xuất không tự cấp phép thêm vào `configs/models.json`, fine-tune hay chạy agent audio. Dữ liệu, trọng số và kết quả từng mẫu giữ ngoài Git trong `outputs/model-research/`.
+
+Kiểm tra sau bổ sung B2: **441 unittest đạt** với `LIFEMATE_DATA_ROOT`, Ruff lint và format toàn repo đạt. Test xác nhận ngưỡng 2 điểm, recall tăng nghiêm ngặt, cùng đủ 152 ID, B đã hoàn tất và supervisor/reservation hợp lệ. Đây là kiểm logic, chưa chứng minh chất lượng hoặc khả năng inference của các ứng viên mới.
+
+Giờ GPU theo lần đọc quota lúc 23:13 ngày 03/11: acc1 **4,95/30h**, acc2 **0,95/30h**, acc3 **0,69/30h**, acc4 **0/30h**, acc5 **0,98/30h**; chưa cộng hai job đang chạy. State giữ lần kiểm và `next_status_after` riêng từng job, status cách ít nhất 10 phút. Dev-B vẫn **2/6**, validation **0/2**; cả hai do phiên v6 quản lý.
+
+Khuyến nghị hiện tại: tiếp tục giữ BEST để đối chứng, chưa chọn bản nộp cuối từ loss/smoke. Job submission Mac đang giữ reservation; phiên này chỉ chuẩn bị CPU và xử lý Kaggle cho đến khi reservation released. Người dùng chưa cần duyệt model mới vì B2 chưa có phép đo; chỉ cần quyết định tích hợp khi xuất hiện ứng viên đạt tiêu chí B2.
+
+## Lịch sử v5 — Phiên 2 (Mac)
 
 Phiên 2 đã tiếp tục ngày 03/11/2026 theo [prompt v5](codex-mega-prompt-v5-phien2.md), trên nhánh codex/lifemate-autopilot và [draft PR #7](https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/7). Phiên 1 phụ trách Kaggle, CUDA, LoRA, validation và bundle cuối. Không merge, force-push, chi tiền hoặc nộp portal.
 

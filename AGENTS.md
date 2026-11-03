@@ -12,13 +12,13 @@
 - State cập nhật atomic, giữ reservation và metadata của phiên khác; queue có id, command, reason, conditions.
 - Kaggle jobs nằm trong state; mỗi tài khoản một GPU job; status cách ít nhất 10 phút; còn dưới 3 giờ không gửi job dài.
 - Kaggle CLI chỉ dùng `~/.kaggle-venv/bin/kaggle`; token đọc từ access_token theo accounts.local.json, không in/commit danh tính.
-- Không chi tiền, thêm model/dataset ngoài danh sách, upload Drive, nộp portal hoặc đặt Kaggle public.
+- Không chi tiền, thêm model/dataset ngoài danh sách (chỉ ngoại lệ model nghiên cứu B2, không ngoại lệ dataset), upload Drive, nộp portal hoặc đặt Kaggle public.
 - Không sửa source đang được job sử dụng; không ghi đè output cũ; giữ pub-baseline-01 abandoned-by-user.
 - Input agent không có label, final_state hay hidden environment; một ToolEnv mỗi mẫu, giữ mọi actual call, inference offline.
 - Train, few-shot và trajectory chỉ từ partition train gốc 1.081 mẫu; không sửa outputs/splits.json.
 - Không dùng public prediction/điểm để tuning; không hard-code tên app/tool/ID/argument/nội dung dev.
 - Không upload nhãn/final_state/dev-B/validation ngoài input + audio + environment.
-- Chỉ model trong configs/models.json hoặc chuyển đổi/fine-tune đúng base_model + base_revision; kiểm licence, hash và tensor.
+- Chỉ model trong configs/models.json hoặc chuyển đổi/fine-tune đúng base_model + base_revision; ngoại lệ B2 chỉ nghiên cứu độc lập; kiểm licence, hash và tensor.
 - LLM dưới 5B, tổng inference dưới 6B; đếm tensor thật sau gộp adapter và trên CUDA.
 - Audio Mac 152 dev-A cùng ID với control quyết định chất lượng; mỗi thí nghiệm một yếu tố, flag có code/test trước.
 - Giữ khi delta và CI95 lower đều dương hoặc delta ít nhất +2 điểm; empty không giảm quá 2, timeout không tăng quá 3.
@@ -26,7 +26,9 @@
 - Adapter LLM lọc gold theo v4 rồi audio; ask_plus_action và dev-A-rare không giảm.
 - Latency-only cần CI lower >−1 và timeout giảm ít nhất 3 hoặc P95 giảm ít nhất 2 giây; vẫn giữ guard empty/timeout.
 - CUDA đo thật; số M3, smoke, train loss và parity không chứng minh chất lượng hoặc tốc độ A30.
-- Ưu tiên A dọn/hợp nhất, B ASR fine-tune và C LLM Kaggle, D CUDA; E5a rồi E13 chỉ khi Mac rảnh chờ Kaggle.
+- Ưu tiên B ASR fine-tune và C LLM Kaggle, D CUDA; B2 sau B khi Mac rảnh; E5a rồi E13 sau ưu tiên fine-tune.
+- B2: PhoWhisper-medium, Whisper turbo, Gipformer đủ điều kiện; chỉ Mac, 152 dev-A, so control và B; mỗi ứng viên một journal kind=model-research-asr.
+- B2 giữ artifact trong outputs/model-research; CER hơn B ít nhất 2 điểm và recall tên cao hơn thì đề xuất người dùng duyệt, chưa đổi configs/BEST hay chạy train/agent.
 - Không lặp E9/E10/E6/L4/E2n/E3n/L1/A2/R1 nếu không có bằng chứng mới; T009 đã chấp nhận, không chạy lại vì log.
 - Dev-B 2/6, validation 0/2 do phiên này quản lý; ghi state/journal trước; điều kiện F trong prompt v6.
 - Sau validation không chỉnh cấu hình; chỉ train đủ 1.545 mẫu khi người dùng nhắn đúng “train full”.

@@ -50,6 +50,69 @@ def require_model_slot(state, supervisor_state, worker_pid):
         raise ValueError("Use launch_job with outputs/model-research-state.json")
 
 
+def require_v6_model_slot(state, worker_pid):
+    """B2 runs under the shared supervisor without claiming another chat's slot."""
+    if state.get("user_paused") or state.get("p2_v5", {}).get("user_paused"):
+        raise ValueError("User paused model work")
+    if any(r.get("status") == "active" for r in state.get("reservations", [])):
+        raise ValueError("An active reservation owns the Mac model slot")
+    jobs = [job for job in state.get("running_jobs", []) if active(job)]
+    if len(jobs) != 1 or jobs[0].get("worker_pid") != worker_pid:
+        raise ValueError("Use the shared launch_job supervisor for B2")
+
+
+def b2_comparison(control, finetuned, candidate):
+    """Recommend further approval only; these metrics never promote a model."""
+    filters = {
+        "control": asr_gate(control, candidate),
+        "finetuned": asr_gate(finetuned, candidate),
+    }
+    old, new = finetuned["asr"], candidate["asr"]
+    cer_gain = (
+        old["surface"]["unique_audio"]["cer"] - new["surface"]["unique_audio"]["cer"]
+    ) * 100
+    key = "name-or-other-text"
+    old_recall = old["slots"][key]["recall_gold_present"]
+    new_recall = new["slots"][key]["recall_gold_present"]
+    checks = {
+        "cer_gain_at_least_2pp": cer_gain >= 2
+        or math.isclose(cer_gain, 2, rel_tol=0, abs_tol=1e-12),
+        "name_recall_higher": old_recall is not None
+        and new_recall is not None
+        and new_recall > old_recall,
+        "all_turns_observed": all(
+            value["checks"]["all_turns_observed"] for value in filters.values()
+        ),
+    }
+    return {
+        "filters": filters,
+        "cer_gain_vs_finetuned_pp": cer_gain,
+        "checks": checks,
+        "recommend_user_approval": all(checks.values()),
+        "note": "B2 research only; config, fine-tune and agent audio need user approval.",
+    }
+
+
+def load_finetuned_summary(path, control):
+    """Require a completed, comparable B run before any B2 model load."""
+    path = Path(path)
+    if path.is_absolute() or not path.resolve().is_relative_to(
+        Path("outputs").resolve()
+    ):
+        raise ValueError("B summary must be a repository-relative output")
+    summary = json.loads(path.read_text())
+    asr_gate(control, summary)
+    run_path = Path(summary["run_json"])
+    if run_path.is_absolute() or not run_path.resolve().is_relative_to(
+        Path("outputs").resolve()
+    ):
+        raise ValueError("B provenance must be a repository-relative output")
+    run = json.loads(run_path.read_text())
+    if run.get("status") != "completed" or run.get("completed_samples") != 152:
+        raise ValueError("Task B ASR measurement must be completed first")
+    return summary
+
+
 def research_path(value):
     path = Path(value)
     if path.is_absolute() or not path.resolve().is_relative_to(
@@ -134,6 +197,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True)
     parser.add_argument("--output-dir", required=True)
+    parser.add_argument(
+        "--finetuned-summary",
+        help="Completed task B summary; selects v6 shared supervision and B2 comparison",
+    )
     parser.add_argument("--resume", action="store_true")
     args = parser.parse_args()
     if (
@@ -154,6 +221,12 @@ def main():
         raise ValueError("Research requires exactly the ordered 152 dev-A IDs")
     catalog = tools_from_catalog(root, "train")
     control_path = "outputs/m2-control-asr-v5-01/summary.json"
+    control = json.loads(Path(control_path).read_text())
+    finetuned = (
+        load_finetuned_summary(args.finetuned_summary, control)
+        if args.finetuned_summary
+        else None
+    )
     source_paths = [
         "scripts/model_research_asr.py",
         "scripts/asr_eval.py",
@@ -187,17 +260,25 @@ def main():
         "decoding": "MLX fp16, vi, greedy, max256, no prompt/history, no timestamps",
         "control_sha256": digest(control_path),
     }
+    if finetuned is not None:
+        identity["finetuned_summary_sha256"] = digest(args.finetuned_summary)
+        identity["finetuned_run_sha256"] = digest(finetuned["run_json"])
+        identity["supervision"] = "shared-v6-B2"
     with locked(output / "writer"):
         meta, records = prepare_run(output, identity, args.resume)
         if meta["status"] == "completed":
             print(json.dumps({"status": "already-completed", "samples": len(records)}))
             return
         if len(records) < len(rows):
-            require_model_slot(
-                json.loads(Path("outputs/autopilot-state.json").read_text()),
-                json.loads(Path("outputs/model-research-state.json").read_text()),
-                os.getpid(),
-            )
+            state = json.loads(Path("outputs/autopilot-state.json").read_text())
+            if finetuned is not None:
+                require_v6_model_slot(state, os.getpid())
+            else:
+                require_model_slot(
+                    state,
+                    json.loads(Path("outputs/model-research-state.json").read_text()),
+                    os.getpid(),
+                )
             started = time.monotonic()
             backend = WhisperResearchASR(args.model)
             meta.setdefault("load_events", []).append(
@@ -222,9 +303,10 @@ def main():
             "decoding": identity["decoding"],
             "run_json": str(output / "run.json"),
         }
-        summary["filter"] = asr_gate(
-            json.loads(Path(control_path).read_text()), summary
-        )
+        summary["filter"] = asr_gate(control, summary)
+        if finetuned is not None:
+            summary["b2"] = b2_comparison(control, finetuned, summary)
+            summary["b2"]["finetuned_summary"] = args.finetuned_summary
         atomic_json(output / "summary.json", summary)
         meta.update(
             status="completed", completed_at=now(), completed_samples=len(records)

@@ -45,7 +45,7 @@ Mọi đường dẫn là **tương đối với gốc repo**. Không ghi đư�
 2. Dữ liệu train, few-shot, fine-tune **chỉ** từ partition `train` gốc (1.081 mẫu). Không sửa `outputs/splits.json`.
 3. Một ToolEnv mỗi mẫu, giữ mọi call đã thực thi. Không chạy nhiều phương án trên một mẫu rồi chọn. Không API ngoài lúc inference.
 4. LLM < 5B, tổng mọi model lúc inference < 6B, kiểm bằng khai báo **và** đếm tensor thật. Adapter đã gộp vào trọng số thì không thêm tham số, nhưng vẫn phải đếm lại.
-5. Chỉ dùng model trong `configs/models.json` và bản fine-tune/chuyển đổi từ đúng `base_model` + `base_revision` đó, ghi hash.
+5. Chỉ dùng model trong `configs/models.json` và bản fine-tune/chuyển đổi từ đúng `base_model` + `base_revision` đó, ghi hash. Ngoại lệ B2 chỉ cho đo ASR nghiên cứu độc lập, không cho tích hợp hay fine-tune ứng viên mới.
 6. Không hard-code tên app, tool, ID, argument hay nội dung dev. `tests/test_no_dev_leak.py` luôn xanh.
 7. Ngân sách: dev-B **2/6**, validation **0/2**. Từ v6 cả hai đều do phiên này quản lý. Ghi journal và state **trước** mỗi lần dùng.
 8. Public test: không dùng prediction hay điểm public để chỉnh từng mẫu hay tạo dữ liệu.
@@ -53,7 +53,7 @@ Mọi đường dẫn là **tương đối với gốc repo**. Không ghi đư�
 ### 1.2. Việc không làm (bỏ qua, ghi lại, đi tiếp)
 
 - Merge vào `main`, force-push, viết lại lịch sử git.
-- Chi tiền, thêm model hay dataset ngoài danh sách, nộp bài trên portal, upload Drive, đặt dataset hay notebook Kaggle ở chế độ public.
+- Chi tiền, thêm model hay dataset ngoài danh sách (chỉ ngoại lệ model để đo nghiên cứu độc lập đúng B2, không ngoại lệ dataset), nộp bài trên portal, upload Drive, đặt dataset hay notebook Kaggle ở chế độ public.
 - Đưa lên Kaggle nhãn, `final_state`, hay dữ liệu dev-B/validation ngoài input + audio + environment.
 - Chạy hai job model cùng lúc trên Mac. Chạy hai job GPU cùng lúc trên một tài khoản Kaggle.
 - Bắt đầu job model mới trên Mac khi `outputs/autopilot-state.json` có bất kỳ `reservations` nào đang `active` (phiên tạo submission hoặc phiên nghiên cứu model, mục 3.0).
@@ -100,6 +100,15 @@ ASR đã fine-tune xong một epoch trên 3.166 audio train (heldout loss 0,739 
 2. `scripts/asr_eval.py` trên 152 dev-A: CER, WER, recall slot theo loại, P95 thời gian ASR. So với control 8-bit (CER 20,67%, tên/chuỗi 11/26) và A1 bf16 (CER 20,62%).
 3. Qua lọc (CER giảm, recall tên không giảm, P95 ASR không tăng quá 1 s) thì chạy agent audio 152 dev-A với BEST hiện tại, chỉ đổi ASR. Luật mục 2.1. Giữ thì cập nhật BEST.json (`asr.model_key` trỏ bản fine-tune, ghi hash).
 4. Không qua: ghi kết quả. Thử tối đa một bản khác (ví dụ bản bf16 nếu 8-bit làm mất chất lượng), rồi chuyển sang việc khác.
+
+### B2. Đo CER ứng viên ASR khác (Mac, sau B, khi Mac rảnh)
+
+Báo cáo `research/lifemate/model-research-v6.md` đề xuất giữ bộ hiện tại nhưng đáng thử PhoWhisper-medium, Whisper large-v3-turbo và Gipformer; phần dư thật khoảng 402–678 triệu tham số.
+1. Chỉ đo ứng viên qua đủ điều kiện trong báo cáo (phát hành trước 26/10/2026, licence phù hợp, vừa ngân sách khi giữ LLM hiện tại theo cách đếm thận trọng).
+2. Tải vào `outputs/model-research/<tên>/` (gitignore), ghi repo, revision, hash. Không thêm vào `configs/models.json`, không dùng trong pipeline nộp.
+3. `scripts/asr_eval.py` (hoặc adapter nhỏ có test) trên 152 dev-A: CER, WER, recall slot tên/số, P95 thời gian. So với control 8-bit và với ASR fine-tune ở B. Mỗi ứng viên một dòng journal `"kind":"model-research-asr"`.
+4. Nếu một ứng viên **chưa fine-tune** đã có CER thấp hơn ASR fine-tune ở B ít nhất 2 điểm phần trăm và recall tên cao hơn: ghi đề xuất vào "Việc người dùng làm" (cần người dùng cho phép thêm vào `configs/models.json`, sau đó mới fine-tune và chạy agent audio). Không tự đổi.
+5. Không chạy được trên Mac thì ghi lý do, bỏ qua. Không đẩy lên Kaggle chỉ để đo ứng viên.
 
 ### C. Fine-tune LLM trên Kaggle (song song với B)
 
