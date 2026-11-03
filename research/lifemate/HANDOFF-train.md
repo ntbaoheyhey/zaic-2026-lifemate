@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T02:44:01+07:00, commit nền f32196a
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T02:45:49+07:00, commit nền 88c7120
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
 - acc2: v6-ft-fast-epoch-01, gửi 04/11 00:32:48 VN; RUNNING xác minh lần cuối 02:25:54; lượt 02:41:53 lỗi đọc enum, tạm UNKNOWN. Chưa có update trực tiếp; mốc đã kiểm là 5/131. Ước tính cũ 5,435 giờ train, chưa tính setup/eval/I/O.
 - acc4: v6-ft-main-epoch-01, gửi 04/11 00:32:56 VN; RUNNING xác minh lần cuối 02:25:54; lượt 02:41:53 lỗi đọc enum, tạm UNKNOWN. Mốc đã kiểm 5/307. Ước tính cũ 15,238 giờ train; cần resume sau phiên 11 giờ.
@@ -11,10 +11,11 @@
 - Tạo worktree .worktrees/train, nhánh codex/lifemate-train từ 198f4af; symlink outputs/models và credentials local. Chỉ commit/push nhánh này, không PR riêng.
 - Tạo đúng một heartbeat “LifeMate v7 B — tiếp tục mỗi giờ”, id lifemate-v7-b-ti-p-t-c-m-i-gi. Không thay lịch của phiên khác.
 - Kiểm PID/command/start time: chưa thấy tiến trình model Mac tại lúc mở lại. Phiên B không chiếm khe model của A.
-- 465 unittest PASS (outputs/logs/v7-b-tests-08.log), Ruff lint/format 316 file PASS; 2 kiểm Torch CPU merge PASS. Thêm 2 epoch có test, fix generation-config và chọn best heldout; converter MLX ép CPU.
+- 468 unittest PASS (outputs/logs/v7-b-tests-09.log), Ruff lint/format 318 file PASS; 2 kiểm Torch CPU merge PASS. Thêm 2 epoch có test, fix generation-config và chọn best heldout; converter MLX ép CPU.
 - Base LLM models/hf-qwen3.5-4b khớp pin và mọi byte với cả hai smoke. CPU merge dùng ../../.venv-torch-check/bin/python; MLX dùng ../../.venv-full/bin/python.
 - Chuẩn bị continuation ASR bằng snapshot payload của smoke, giữ mọi byte source/config/data/dependency thay vì dựng lại từ source mới.
 - scripts/check_training_jobs.py đọc đúng enum/legacy CLI, chỉ acc2/acc4/acc5, khóa state atomic, giữ metadata và cách kiểm 15 phút cả khi lỗi. Không in danh tính/token.
+- Đăng ký ASR có gate CPU152: đúng ID/audio/hash model, CER thấp hơn control FT8 và tên không giảm; kiểm checkpoint heldout, MLX8 và tổng tensor; không nhận latency/agent gain.
 ## Kế tiếp
 - B1: theo dõi hai job cách 15 phút; tải khi terminal, kiểm checkpoint/hash/provenance và chọn heldout loss thấp nhất.
 - B2: gộp CPU nice, xác minh từng lớp và tensor, chuyển MLX4 cùng quantization control, ghi atomic outputs/handoff/models.json.
