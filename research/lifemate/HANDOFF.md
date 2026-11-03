@@ -38,4 +38,18 @@ Không helper/subagent/AI khác; không tạo lịch hoặc heartbeat mới.
 ## Việc người dùng làm
 Phiên đã dừng. Nhắn tiếp tục khi muốn hoàn thiện và upload notebook Kaggle mới; chưa có submission mới để tải.
 ## Reservation của phiên submission
-pub-l5-01 đang chuẩn bị theo yêu cầu mới; snapshot outputs/submissions/source-02, BEST C1+L3+E5+L5. Reservation waiting, chưa chạy model.
+Yêu cầu MỚI đang có hiệu lực: tạo một submission public từ BEST chốt lúc bắt đầu, chạy MLX trên Mac; đây thay thế hướng Kaggle cũ ở phần trên.
+Reservation pub-l5-01 active; không khởi chạy model khác. Reservation model-research-asr waiting thuộc phiên khác, giữ nguyên.
+Full đang chạy từ 23:06:27 ngày 03/11: supervisor PID 20543, worker PID 20544; identity/command thật trong state.
+Output outputs/submissions/pub-l5-01/predictions.jsonl; log outputs/logs/pub-l5-01-worker.log; supervisor log cùng tiền tố.
+Snapshot bất biến outputs/submissions/source-02, code commit 9bd7c5f; BEST C1+L3+E5+L5, không adapter; metadata/hash tại source-02/run.json.
+Code điều phối đã commit/push f936014; full 375 unittest và Ruff đạt. Không sửa source snapshot hoặc khởi động lại model đang chạy.
+Smoke 5/5 hoàn tất, 0 lỗi/timeout; mean 20,75464 s. Full ETA khoảng 02:46 ngày 04/11, chỉ là ước tính từ 5 mẫu.
+Chỉ kiểm tiến độ full mỗi ít nhất 10 phút bằng job_status và tail 5; không đọc nội dung prediction để tuning. Không tự tăng timeout hoặc thay cấu hình.
+Khi full xong, chạy outputs/submissions/finalize_l5.py pub-l5-01 với LIFEMATE_DATA_ROOT đã biết; script dùng make_submission/validator, kiểm hash nguồn/model/bank.
+description.txt (664 ký tự) và description.vi.txt (572 ký tự) đã có trong thư mục run. Chưa có submission.jsonl/summary full.
+Sau validator PASS: thêm bảng public-submissions.md, đúng một journal row full, release reservation bằng atomic update; chỉ cập nhật mục HANDOFF này.
+Journal đang có dòng chưa commit của phiên fine-tune; chỉ stage dòng pub-l5-01-smoke của mình, giữ nguyên phần khác. Không commit data/output/trace.
+Giao file và mô tả; nhắc Public test data / Based on small models (<6B), so timeout với 37 và 0-call với 149, xin điểm để ghi bảng.
+Phiên 1 fine-tune vẫn paused theo yêu cầu riêng; broad user_paused đã được gỡ riêng cho yêu cầu submission hiện tại, không launch CUDA/training.
+Chưa compact thật: không có native compaction tool; cần người dùng nhập /compact. Sau nén đọc mục này, compact-handoff.md và kiểm PID trước khi làm.
