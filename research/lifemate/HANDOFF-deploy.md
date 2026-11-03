@@ -1,7 +1,7 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T06:06:23+07:00, commit nền d469107
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T06:13:11+07:00, commit nền 78d60ab
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 C không còn job GPU đang chạy; acc1 exactcache-a152 và acc3 fs1024-s20 đã COMPLETE, tải/chấm/kiểm provenance.
-ASR2-s20-01 đã chuẩn bị cho acc3, chưa upload; preflight4 PASS, giữ inference source exact-cache và few-shot2048.
+ASR2-s20-01 đang upload private acc3 từ06:06:48, PID96717; preflight4 PASS, giữ inference source exact-cache và few-shot2048.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST mới C1+L3+E5+L5+ASR2: Mac18,283873; timeout2/152; P95 27,3591 giây. Chưa có CUDA152 cho ASR2.
 Các số sau thuộc BEST cũ C1+L3+E5+L5, Mac14,818296; không dùng để tuyên bố BEST mới qua cổng.
@@ -23,12 +23,12 @@ Full fixedfp16-a152-01 cũ BLOCKED sau C2 fail; Docker cuối vẫn cần đúng
 Đã fetch/merge origin/codex/lifemate-autopilot tại a0b8f7a; giữ source/output cũ, không merge main.
 ASR2 FP16: 782426112 tensor elements, hash7 file và run.json khớp B; base revision và licence Apache-2.0 kiểm từ HF pin.
 Helper mới khóa BEST↔handoff B↔FP16 export↔CUDA; setup chỉ tải LLM gốc và xác minh ASR đã gộp, không tải lại ASR gốc.
-535 unittest với DATA_ROOT và PYTHONPATH=src:scripts, Ruff lint/format PASS; preflight4 đọc/checksum, không model Mac.
+543 unittest sau merge A bd03282 với DATA_ROOT và PYTHONPATH=src:scripts, Ruff lint/format PASS; preflight4 đọc/checksum, không model Mac.
 Kế tiếp: acc3 ASR2 smoke20, rồi acc1 CUDA152 nếu smoke PASS và BEST không đổi; watchdog30 không nâng.
 Soi5 mẫu cũ: 3 khác ASR; 2 cùng ASR/context nhưng hành động khác. Chưa chứng minh lỗi template/EOS, không sửa theo mẫu.
 Lịch duy nhất LifeMate v7 C — tiếp tục mỗi giờ ACTIVE; giữ để bắt BEST mới, dừng lịch/phiên khi người dùng nhắn dừng.
 ## Giờ GPU (acc1, acc3)
-Acc1 lần ghi trước còn24,04 giờ; cần query lại trước full152. Acc3 còn27,21 giờ lúc06:05, job gần nhất COMPLETE.
+Acc1 còn22,87 giờ, acc3 còn27,21 giờ lúc06:12; inventory mới và job gần nhất của cả hai COMPLETE.
 Nếu cả hai hết giờ thì chờ reset07/11 07:00 VN; không mượn acc2/acc4/acc5.
 ## Việc người dùng làm
 Các mục dưới giữ private; mở Share, thêm group Zalo AI Challenge 2026, quyền xem. Link ở metadata local cùng job.
