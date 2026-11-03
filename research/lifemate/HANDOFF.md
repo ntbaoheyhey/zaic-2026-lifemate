@@ -1,32 +1,31 @@
-# HANDOFF v7 Phiên A — 2026-11-04T06:41:40+07:00, code bd03282
-## Đang làm (job Mac: PID, log, dự kiến xong)
-Người dùng yêu cầu dừng public trên Mac và chuyển sang Kaggle. Pub-asr2-01 đã dừng lúc 06:39, returncode 130, 117/634 mẫu; PID 94873/94874 đều đã hết. Giữ toàn bộ output, không resume hoặc điền mẫu.
-CPU đã xong: kiểm toàn bộ hash, tensor, train-only và parity tokenizer cho LLM nhanh. Mac rảnh, kế tiếp là A3 gold smoke2 rồi full152.
+# HANDOFF v7 Phiên A — 2026-11-04T06:47:08+07:00, code 3aa29a8
+## Đang làm
+ĐÃ DỪNG theo yêu cầu: đọc, lưu handoff, chuyển việc submission sang Kaggle rồi dừng; không làm việc mới. State user_paused=true; lịch cũ A đã PAUSED.
+Kiểm ps PID/PPID, command và start time thật lúc 06:44:57: không có job model trên Mac. Không chạy model, ASR CPU, merge hoặc conversion mới.
 ## BEST
-C1+L3+E5+L5+ASR2: gold 32,425856; audio 18,283873; timeout 2/152, P95 27,3591 giây. Hai BEST giống nhau; chưa final_candidate.
-ASR epoch2 MLX8: models/v7-b-asr2-8bit-01; LLM Qwen3.5-4B MLX4 chưa fine-tune. LLM/prompt/bank/cờ giữ nguyên.
-So L5: +3,465577; CI95 [−1,732340;8,958893]; empty đủ điểm 5→4, timeout 1→2. Giữ theo nhánh delta≥2, không có cận dưới CI dương.
+C1+L3+E5+L5+ASR2 giữ nguyên trong hai BEST: audio Mac 18,283873, gold 32,425856; timeout 2/152, P95 27,3591 giây. Đây là bằng chứng lịch sử, chưa có BEST Kaggle mới.
+ASR epoch2 đã giữ theo delta +3,465577; CI95 [−1,732340;8,958893], empty đủ điểm 5→4. LLM gốc Qwen3.5-4B chưa fine-tune; chưa final_candidate.
 ## Đã xong
-A0 và WIP Kaggle/EOS20 hoàn tất. B/C đã merge bằng merge commit, giữ lịch sử.
-A1 ASR FT vòng1: audio 17,521075, +2,702780 nhưng timeout 5 so1; bỏ vì guard.
-A4 current-read: gold 31,644215; audio 13,870614, −0,947682; bỏ, flag tắt.
-ASR2 ASR152: CER 12,871473%, tên 17/26, P95 1,912602 giây; agent audio152 đã qua gate, đúng một summary/journal.
-Tiện ích reserve_v7_audio_pair qua 539 unittest và Ruff: journal trước charge, một lượt cả cặp/resume, chặn Mac reserved, giữ metadata khác; chưa charge thật.
-LLM nhanh đã kiểm hash MLX4/FP16, pin/licence, inventory và train gốc1081. Tokenizer khác cờ serialize nhưng 5.082 chuỗi train cùng token/decode, template cùng token; không nạp model.
-## Hàng đợi Mac
-A3 v7-a3-llm-fast-gold-smoke2-01 rồi gold-152-01 đã ghi command/reason/conditions; nguồn đóng băng source-03, chỉ đổi LLM. Qua v4 và guard ask_plus_action/dev-A-rare mới audio smoke2/full152.
-A5 E5a rồi E13 kế thừa BEST sau A3. E5a 530 ví dụ train và T009 đã kiểm, không chạy lại T009.
-A6 dev-B đủ điều kiện +3 điểm, chọn sau A3/A5 và đăng ký cặp trước khi chạy. Validation đợi B hết train và A3 đo hết.
-## Model từ phiên B đã đo / đang chờ
-asr-ft-epoch2-01 đã giữ. llm-ft-fast-01 mới nhận: models/v7-b-llm-fast-4bit-01 và FP16 tương ứng; chưa có điểm agent.
-LLM nhanh có 4.205.751.296 tham số ngôn ngữ, FP16 nguồn 4.539.265.536; tổng MLX+ASR2 kể cả phụ trợ 5.138.201.600. LLM chính B còn train.
-## Submission public (bản, cấu hình, timeout, 0 call, điểm nếu có)
-pub-l5-01: PASS634, 5 timeout, 149 mẫu 0 call; điểm người dùng báo 18,87000. Không dùng public để tuning; pub-baseline-01 abandoned-by-user.
-pub-asr2-01: dừng theo người dùng ở117/634, không có submission. Summary và journal đã ghi; reservation A đã released. Không đổi output cũ.
-Kaggle: C đã paused theo người dùng, giữ nguyên state C. ASR2 smoke20 trên acc3 vẫn chạy; status kế tiếp không trước 06:44:32. ASR2 full152 acc1 đã chuẩn bị/private dataset ready, chỉ push sau smoke PASS và kiểm quota/khe GPU.
-Ngoại lệ mới của người dùng cho phép A chuyển public sang Kaggle; không gửi public634 khi chưa qua gate CUDA152 đúng cấu hình/GPU. Không bật lại public Mac hoặc lịch C.
+CPU đã xong: hash, tensor, train-only và tokenizer LLM nhanh; 5.082 chuỗi khớp token ID/decode, không nạp model.
+A1 vòng1 bỏ do timeout; A4 current-read bỏ do audio giảm; ASR2 audio Mac đã ghi đúng một summary/journal. Không thêm model run trong lần bàn giao này.
+Public Mac pub-asr2-01 dừng lúc 06:39, returncode130, 117/634 mẫu; PID94873/94874 đã hết. Giữ output, không resume hoặc điền mẫu. Reservation A đã released.
+## Kế tiếp
+Chỉ khi người dùng cho tiếp tục: áp dụng codex-v7-kaggle-follow-up.md, ghi đè phần xung đột của codex-v7-A.md.
+A dùng acc1; trước hết control C1+L3+E5+L5 ASR/LLM gốc trên152 dev-A audio CUDA sửa EOS; dùng smoke20 đã xác nhận từ C, nếu thiếu mới smoke20.
+Mọi so giữ/bỏ trên Kaggle cùng T4×2, FP16 và pip; ghi platform/gpu/dtype. Sau control mới A1 ASR vòng1, A3 LLM/tổ hợp, A4/A5. Không chạy hàng đợi MLX cũ.
+B phụ trách acc2/acc4/acc5; C acc3. Chỉ mượn tài khoản khi accounts.json có dòng nhường. Không tự sửa state/reservation B/C.
+## Kaggle
+Đã giao yêu cầu pub-asr2-kaggle-request-01 tại outputs/handoff/public-requests.json, status=requested, executor=C/acc3, config/hash/BEST commit đã đóng băng.
+CHƯA PUSH job public: chưa có gate CUDA152 đạt cho ASR2. C dùng evidence152 của A đúng cấu hình/GPU/runtime rồi mới smoke5/full634; không chạy gate trùng.
+Smoke ASR2 v7-c-asr2-s20-01 của C: trạng thái cuối đã ghi RUNNING lúc06:34:32 trên acc3; không poll hoặc thay đổi khi dừng. Full152 đã chuẩn bị chưa phải gate đạt.
+B còn LLM chính theo state cũ; LLM-fast đã xong. models.json chưa có kaggle_source cho ASR2/LLM-fast; B phải giao nguồn private và hash, không vòng tải9GB qua Mac.
 ## Ngân sách
-Dev-B 2/6, validation 0/2. BEST hiện tại tổng tensor bảo thủ 5.471.715.840. Giữ mọi reservation và metadata phiên khác.
+Dev-B2/6, validation0/2; không charge mới. Quota ghi lần cuối của C: acc1 còn22,87h, acc3 còn27,21h; chưa kiểm lại, không coi là quota hiện tại.
+Theo follow-up: mỗi tài khoản30h/tuần, reset07/11 07:00 VN; mỗi tài khoản một GPU job, dưới3h không gửi job dài. Không lấy số Mac để tuyên bố tốc độ A30.
+## Reservation của phiên submission
+Giữ nguyên mọi reservation/metadata; không có reservation active trong lần kiểm. pub-l5-01 và pub-asr2-01 released; reservation nghiên cứu khác waiting và không tự khởi chạy.
+## Đã bỏ qua vì bị cấm
+Không khởi chạy public trước gate; không làm control/A3 hoặc công việc mới sau lệnh dừng; không sửa outputs/submissions, public-submissions.md hoặc state B/C.
 ## Việc người dùng làm
-Giữ notebook/dataset private và Share group Zalo AI Challenge 2026 quyền xem sau push; tự upload portal khi có bản PASS.
-Lịch cũ A đang ACTIVE theo v7; tiếp tục đọc override mới trong HANDOFF/state. Mốc BTC theo submission-checklist, chưa khẳng định mốc chưa xác minh.
+Khi C push notebook/dataset private, Share group Zalo AI Challenge 2026 quyền xem. Người dùng tự nộp portal; chưa tạo submission mới.
+Muốn A làm tiếp thì nhắn tiếp tục; lịch A đang PAUSED. Không tự mở lịch mới hoặc bật lịch B/C.
