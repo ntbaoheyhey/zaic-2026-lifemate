@@ -176,6 +176,13 @@ def report(results, arm, root, manifest, deployment_run):
         "id": record["id"],
         "platform": "kaggle",
         "best_id": best["id"],
+        "best_sha256": hashlib.sha256(
+            json.dumps(best, sort_keys=True).encode()
+        ).hexdigest(),
+        "configuration": package["config"],
+        "package_sha256": run["config"]["package_sha256"],
+        "template_sha256": package.get("template_sha256"),
+        "runtime": run["config"]["device"],
         "source_commit": record["source_commit"],
         "results": str(results),
         **{
@@ -196,6 +203,17 @@ def report(results, arm, root, manifest, deployment_run):
             )
         },
         "cuda_score_with_recorded_timeouts": cuda["score_with_recorded_timeouts"],
+        "paired_mac_zero_call_samples": sum(
+            not p["tool_calls"] for p in mac_predictions
+        ),
+        "ordered_calls_equal": sum(
+            p["tool_calls"] == m["tool_calls"]
+            for p, m in zip(predictions, mac_predictions, strict=True)
+        ),
+        "state_hash_equal": sum(
+            p["state_hash"] == m["state_hash"]
+            for p, m in zip(predictions, mac_predictions, strict=True)
+        ),
         "gate": gate,
         "operational_smoke_passed": len(ids) == 20
         and measured["timeouts"] <= 1

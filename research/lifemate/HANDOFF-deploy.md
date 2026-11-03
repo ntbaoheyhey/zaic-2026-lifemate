@@ -18,6 +18,7 @@ State riêng outputs/deploy-state.json ghi atomic; không sửa state hoặc res
 Đã merge A tại 3cb6e9a; full unittest 457 PASS, Ruff lint/format 314 file PASS; EOS20 preflight4 PASS.
 Đã push EOS20 dùng nguyên snapshot EOS2, chỉ tăng số mẫu; không sửa nguồn đang chạy.
 Bộ chấm local scripts/cuda_gate_report.py đã test: chặn lệch BEST/source/ID, kiểm tensor/watchdog và cổng 152.
+Report giữ fingerprint BEST/package/template, runtime, đối chiếu call/hash; không tạo summary thứ hai.
 C2 v7-c-l5-audio152-01 acc1 PREPARED, cùng snapshot EOS; preflight4 PASS, chưa upload/push.
 Module chia/gộp shard đã test: giữ call timeout, chặn thiếu/trùng ID, lệch GPU/source/model, không giải mã environment.
 Full unittest 469 PASS, Ruff 319 file PASS; tích hợp submission smoke5 còn chờ cấu hình qua cổng.
