@@ -1,41 +1,37 @@
-# HANDOFF v6 — 2026-11-03T23:35:20+07:00, commit nền 7fd30bd
-## Đang làm (job Mac: PID, log, dự kiến xong; job Kaggle: tài khoản, slug, gửi lúc)
-A: merge origin/codex/lifemate-cuda đã sạch; 420 unittest, 15 Torch checks và Ruff đều xanh. Phiên này chỉ CPU/Kaggle.
-Mac do phiên submission giữ: PID supervisor 20543, worker 20544, bắt đầu 23:06:27; log outputs/logs/pub-l5-01-worker.log; phiên đó ước lượng xong 04/11 lúc 02:45.
+# HANDOFF v6 — 2026-11-03 23:58 VN, commit nền 2aca42d
+## Đang làm
+Ưu tiên hai pipeline LLM theo bổ sung người dùng; cap6144 acc2, cap8072 acc4, resume acc5. Hai dataset private đã tạo; đang kiểm trạng thái trước push notebook smoke.
+CPU ASR full: v6-asr-ft-cpu-152-01, PID 33469, log outputs/logs/v6-asr-ft-cpu-152-01.log; model đã gộp, hai luồng CPU, không train lại.
+Mac GPU/MPS vẫn do pub-l5-01 giữ; PID 20543/20544, bắt đầu 23:06:27; không sửa reservation hoặc source snapshot của phiên đó.
 ## BEST
-C1+L3+E5+L5; gold 32,425856, audio 14,818296; timeout 1/152, P95 28,0554 giây.
-ASR gốc 8-bit và Qwen3.5-4B 4-bit; chưa giữ ASR hoặc LLM fine-tune.
+C1+L3+E5+L5; gold 32,425856, audio 14,818296; timeout 1/152, P95 28,0554 giây. Qwen3.5-4B MLX4 + Qwen3-ASR MLX8; chưa giữ fine-tune.
 ## Đã xong
-Nghiên cứu LLM: research/lifemate/llm-backup-research-v6.md có 126 dòng; đề xuất Qwen3-2507 và Granite4 Micro chưa kiểm chứng; chưa chạy model mới.
-A1: e8cc5fa lưu việc dở CUDA/training; 378 unittest, 10 Torch checks, Ruff lint/format xanh.
-A2: merge 6ab0d2d đã push; PR #8 ghi chuyển công việc sang PR #7, hai journal/HANDOFF CUDA giữ nguyên.
-Đã lưu prompt v6, cập nhật AGENTS, tiếp tục state atomic và giữ reservation/job của phiên khác.
-FLA cap6144 đo 5 update, trung vị ổn định 149,514 giây so Torch 238,715; loss hữu hạn, chưa chứng minh chất lượng.
-B: converter ASR đã có kiểm hash, đảo tên tensor không đổi payload, bf16/8bit và kiểm tổng tham số; chưa chạy model.
-D: tải FLA cũ, P95 31,026 giây và timeout 2/2; đã journal, chưa qua latency.
-D: acc1 v6-cuda-warm-s2-01 gửi 23:21:43; RUNNING ở lần kiểm gần nhất, mốc kiểm tiếp theo trong state.
-C: resume giữ best qua nhiều phiên; exporter CPU FP16 kiểm từng lớp LoRA, converter MLX 4-bit khớp control đã có code.
-C6: 436 unittest, 17 Torch checks và Ruff xanh; chưa gộp/chuyển model thật vì Mac có reservation.
-B2: đã thêm prompt/AGENTS, adapter so control và B theo ngưỡng CER 2 điểm + recall tên tăng; 441 unittest/Ruff xanh.
+A đã merge nhánh CUDA, giữ nguyên lịch sử CUDA và worktree cũ; không chạy lại.
+FLA cap6144 smoke trước: loss hữu hạn, steady median 149,514 giây/update so Torch 238,715. Đây chỉ là runtime, chưa có điểm adapter.
+B CPU smoke 2 mẫu qua; đã kiểm hash export và 782.426.112 tham số ASR. Full 152 đang chạy; CPU latency không thay MLX gate.
+Hai notebook v6-ft-fast-s5-01 và v6-ft-main-s5-01 qua bốn bố cục; dataset file rời để kiểm mount rõ hơn sau lỗi input trước load.
+445 unittest và Ruff lint/format xanh. Đã push code CPU lane chỉ nhận evaluator ASR, giữ nguyên model lane/reservation.
+C6 exporter CPU kiểm từng lớp và converter MLX4 đã có; chưa gộp LLM thật vì chưa có checkpoint được heldout chọn.
+D warmup T4: 1/2 timeout, P95 30,3389 giây; vẫn trượt latency, không đủ cổng public Kaggle. Đã journal.
+Cap8072-s5-02 lỗi input trước model load, không có update; đã journal, giữ output cũ.
+B2 đã có prompt, adapter và queue; sau B và khi Mac rảnh, không đổi registry/BEST tự động.
+Đã lưu hai bổ sung fine-tune/FT1 và tự tạo public vào mục 6–7 prompt v6, AGENTS và state.
 ## Kế tiếp
-Nghiên cứu LLM còn chờ Mac: tối đa Granite rồi SEA-LION, smoke 10 → 152 gold; tải/kiểm hash và MLX 4-bit trước. Không có lệnh tự chạy.
-A3: đã kiểm 23 job và tải ba kết quả; ASR control train-heldout 108 mẫu/350 audio, CER 19,9005%, WER 35,2383%.
-C: cap8072-s5-01 ERROR trước model load: guard NF4 khóa cap6144; đã journal, giữ output.
-C: cap8072-s5-02 đã private push acc3 lúc 23:30:55; status đầu tiên không trước 23:40:55.
-Mac: đợi mọi reservation active released, chuyển ASR fine-tune bf16/8-bit rồi smoke/full asr_eval, qua lọc mới agent audio.
-B2 sau B: PhoWhisper rồi Whisper turbo đã có command trong queue; cập nhật đường dẫn summary B thật trước khi chạy.
-Gipformer cần kiểm tensor/backend Mac trước khi xếp lệnh; không Kaggle, không đổi configs/BEST, chưa có số CER mới.
-E5a rồi E13 chỉ khi B xong/chờ Kaggle; R1 audio bỏ vì gold trượt.
+Hoàn tất kiểm tài khoản rảnh và dataset ready; push hai smoke. Qua smoke thì dùng prepare_p2_llm_continuation để resume một epoch, checkpoint mỗi 5 update, eval mỗi 50, early stop ba lần không cải thiện.
+Cap6144: ceil(1044/8)=131 update ×149,514/3600 ≈5,44 giờ, chưa gồm eval/setup/I/O; cap8072 cần số đo thật.
+Adapter nhanh xong: CPU merge, MLX4, đếm tensor, FT1 state; Mac rảnh đo ASR-only audio, LLM-only gold/audio, FT1 audio theo gate.
+BEST đổi đủ gate thì tạo tối đa hai public/ngày; chỉ Kaggle khi đúng cấu hình/GPU qua 152 dev-A (≤3 timeout, delta Mac ≥−1); chưa qua thì Mac snapshot/smoke5/full.
+E5a rồi E13 sau ưu tiên fine-tune. Không chạy lại R1/T009.
 ## Kaggle
-Quota mới: acc1 dùng 4,95h; acc2 0,95h; acc3 0,69h; acc4 0h; acc5 0,98h; mỗi tài khoản được 30h.
-Đã kiểm trực tiếp 23:14:29: cả 23 job đều terminal, không RUNNING/QUEUED; tải xong ba kết quả còn thiếu.
-FLA cap8072 v5 giữ nguyên; v6-01 lỗi guard trước load; v6-02 đã gửi T4 x2, budget 4.200 giây.
+Quota kiểm 23:54: acc2 dùng 0,95h/còn29,05h; acc4 dùng0h/còn30h. Acc1 4,95h, acc3 0,69h, acc5 0,98h là số cũ, cần kiểm trước dùng.
+Hai dataset mới private; notebook chưa push. Mọi danh tính và link ở metadata local trong outputs/kaggle, không commit.
+Kernels list --mine trả cả người khác; dùng --user chủ tài khoản và lọc ref; một status cũ không truy cập được, cần kiểm các job liên quan trước push.
 ## Ngân sách
-Dev-B 2/6, validation 0/2, chưa dùng thêm; phiên v6 quản lý cả hai theo task F.
+Dev-B 2/6, validation 0/2; chưa dùng thêm. Không thay BEST bằng số smoke/train loss.
 ## Reservation của phiên submission
-Hai reservation llm-backup-* đang waiting, không giữ Mac; pub-l5-01 vẫn active, PID 20543/20544 đã kiểm lúc 23:45, bắt đầu 23:06:27.
-pub-l5-01 active; model-research-asr released sau khi báo cáo xong. Không sửa reservation hoặc output của hai phiên.
+pub-l5-01 active; model-research-asr released; hai llm-backup waiting. Giữ nguyên mọi metadata và reservation của phiên khác.
 ## Đã bỏ qua vì bị cấm
-Không job model Mac mới khi reservation active; không browser, helper, public Kaggle, portal, Drive, trả phí, merge main hoặc lịch mới.
+Không MPS job mới khi reservation active; ngoại lệ CPU ASR do bổ sung mới cho phép. Không browser, helper, lịch mới, public Kaggle, portal, Drive, trả phí hoặc merge main.
 ## Việc người dùng làm
-Chưa cần thao tác. Chưa có bundle CUDA cuối đã kiểm; mốc freeze 16/11 chưa được submission-checklist xác nhận.
+Với mỗi dataset/notebook mới: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private. Link cụ thể sẽ gửi trong chat sau push.
+Chưa có bundle CUDA cuối đã kiểm; mốc freeze 16/11 chưa được checklist xác nhận. Người dùng tự upload submission đã PASS khi có.
