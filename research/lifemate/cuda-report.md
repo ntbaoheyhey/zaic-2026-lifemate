@@ -39,9 +39,12 @@ K5 dùng dữ liệu T009 đã chấp nhận, không chạy lại: 972 nguồn/3
 mask prompt/audio/padding và giữ transcript/EOS. Có kiểm loss hữu hạn, checkpoint/resume.
 Trainer tham chiếu Qwen3-ASR ghim 7c6daf77a2421100f5fb066495372c00129d39ff, Apache-2.0.
 Native Transformers 5.13.0 giữ mapping tensor ASR. Smoke đếm base 782.426.112 và
-adapter 5.046.272 tham số; chưa có CER/recall. Resume checkpoint-5 giữ trainer/data/config.
+adapter 5.046.272 tham số; chưa có CER/recall. Resume checkpoint-5 giữ trainer/data/config, đã gửi lúc 20:21 VN, timeout 3 giờ.
+Input eval CPU đã kiểm 108 nguồn/350 audio heldout và 152 nguồn/534 audio dev-A.
+Model chỉ nhận ID/audio; CER/WER/recall tên-số được chấm local sau inference.
+Giữ ASR khi CER giảm, recall tên tăng và P95 tăng tối đa một giây; còn cần agent audio.
 
-378 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
+383 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
 Đây là bằng chứng triển khai, không chứng minh chất lượng hoặc tốc độ GPU.
 Quota mới nhất: acc1 4,51/30; acc2 0,20/30; acc3 0,16/30; acc5 0,18/30 giờ.
 Validation 0/2; không dùng dev-B, public prediction hay leaderboard để tuning.

@@ -7,13 +7,13 @@ credential mặc định, không ghi token hoặc danh tính vào git. Cấu hì
 
 | Tài khoản | GPU đã dùng/cấp | Việc |
 |---|---:|---|
-| acc1 | 4,20/30 giờ | K1 smoke → backend → K2 audio; gold sau audio nếu còn giờ |
-| acc2 | 0,15/30 giờ | K3 LoRA E5 LR 1e-4 |
+| acc1 | 4,51/30 giờ | K1 smoke → backend → K2 audio; gold sau audio nếu còn giờ |
+| acc2 | 0,20/30 giờ | K3 LoRA E5 LR 1e-4 |
 | acc3 | 0,16/30 giờ | Chờ acc2 qua 50 update trước LR 5e-5 |
 | acc4 | 0/30 giờ | K2 audio rồi K4 adapter |
-| acc5 | 0/30 giờ | K5 ASR rồi K6/K8 |
+| acc5 | 0,18/30 giờ | K5 ASR rồi K6/K8 |
 
-Đây là số `kaggle quota --csv` thực tế; acc1–acc3 cập nhật khi nhận v5.1, reset 07/11/2026 07:00 VN.
+Đây là số `kaggle quota --csv` thực tế; acc1 cập nhật sau smoke02, acc2/acc3/acc5 trước các job mới, reset 07/11/2026 07:00 VN.
 Không có acc6. `outputs/cuda-state.json` lưu quota, job và thời điểm cập nhật.
 
 [Tài liệu Kaggle](https://www.kaggle.com/docs/notebooks) nêu phiên CPU/GPU tối đa
@@ -57,5 +57,5 @@ Không chạy lại notebook bản 03: cả ba ERROR; K1 lỗi kiểu trả về
 Mỗi tài khoản tối đa một job GPU; quota còn dưới 3 giờ thì không gửi train dài.
 
 Đã kiểm lại help CLI 2.2.5 cho kernels push, datasets create/version: không có
-cờ group/share. Metadata public không có trường group. Sau mỗi push ghi link
-vào chat/HANDOFF và group_sharing; người dùng mở Share thêm group quyền xem.
+cờ group/share. Metadata public không có trường group. Người dùng đã yêu cầu
+bỏ qua điều tra sharing. Chỉ ghi pending trong group_sharing; không thao tác trình duyệt.
