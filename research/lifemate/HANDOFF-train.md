@@ -1,4 +1,4 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T02:36:15+07:00, commit nền e80e0ad
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T02:38:30+07:00, commit nền 81ef846
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
 - acc2: v6-ft-fast-epoch-01, gửi 04/11 00:32:48 VN; CLI RUNNING lúc 02:25:54. Chưa có update trực tiếp; mốc đã kiểm là 5/131. Ước tính cũ 5,435 giờ train, chưa tính setup/eval/I/O.
 - acc4: v6-ft-main-epoch-01, gửi 04/11 00:32:56 VN; CLI RUNNING lúc 02:25:54. Mốc đã kiểm 5/307. Ước tính cũ 15,238 giờ train; cần resume sau phiên 11 giờ.
@@ -11,14 +11,15 @@
 - Tạo worktree .worktrees/train, nhánh codex/lifemate-train từ 198f4af; symlink outputs/models và credentials local. Chỉ commit/push nhánh này, không PR riêng.
 - Tạo đúng một heartbeat “LifeMate v7 B — tiếp tục mỗi giờ”, id lifemate-v7-b-ti-p-t-c-m-i-gi. Không thay lịch của phiên khác.
 - Kiểm PID/command/start time: chưa thấy tiến trình model Mac tại lúc mở lại. Phiên B không chiếm khe model của A.
-- 460 unittest PASS (outputs/logs/v7-b-tests-05.log), Ruff lint/format PASS; 2 kiểm Torch CPU merge PASS. Thêm 2 epoch có test, fix generation-config và chọn best heldout; converter MLX ép CPU.
+- 462 unittest PASS (outputs/logs/v7-b-tests-06.log), Ruff lint/format PASS; 2 kiểm Torch CPU merge PASS. Thêm 2 epoch có test, fix generation-config và chọn best heldout; converter MLX ép CPU.
 - Base LLM models/hf-qwen3.5-4b khớp pin và mọi byte với cả hai smoke. CPU merge dùng ../../.venv-torch-check/bin/python; MLX dùng ../../.venv-full/bin/python.
+- Chuẩn bị continuation ASR bằng snapshot payload của smoke, giữ mọi byte source/config/data/dependency thay vì dựng lại từ source mới.
 ## Kế tiếp
 - B1: theo dõi hai job cách 15 phút; tải khi terminal, kiểm checkpoint/hash/provenance và chọn heldout loss thấp nhất.
 - B2: gộp CPU nice, xác minh từng lớp và tensor, chuyển MLX4 cùng quantization control, ghi atomic outputs/handoff/models.json.
 - B3: checkpoint 396 đã hết epoch, resume khác số epoch bị provenance chặn; dùng fallback v7 train mới 2 epoch. Smoke v7-b-asr2-s5-01 acc5 đã qua preflight 4/4 bản cuối; dataset và notebook đã gửi private.
 - Chỉ journal run do B quản lý vào research/lifemate/experiments-train.jsonl; không lặp row lịch sử v6.
-- Đang render CPU outputs/v7-b-asr-mix4-bundle-01: lặp 4 lần các ví dụ ASR T009 đã được lọc; giữ nguyên target và heldout. Dự kiến 178 ví dụ ASR riêng, 712 lượt/2.984 lượt train. Chưa train; chọn config theo B1.
+- Render CPU outputs/v7-b-asr-mix4-bundle-01 đã xong: 178 ví dụ ASR riêng, 712 lượt/2.984 lượt train. Mọi row cũ/target giữ nguyên; 91 heldout byte-identical. Chưa train, chờ config B1.
 - scripts/register_training_model.py kiểm hash FP16/MLX, provenance, tensor; ghi atomic và giữ metadata A khi đăng ký lại. Chưa có model ready.
 ## Giờ GPU (acc2, acc4, acc5)
 - Quota CLI 02:27 VN: acc2 dùng 3,20h/còn 26,80h; acc4 2,31h/27,69h; acc5 0,98h/29,02h. Hai job acc5 cũ terminal; acc2/acc4 tiếp tục tiêu quota.
