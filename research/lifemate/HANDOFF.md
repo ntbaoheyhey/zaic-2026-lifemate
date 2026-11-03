@@ -1,6 +1,6 @@
 # HANDOFF Phiên 2 (Mac) — 2026-11-03T16:05:10+07:00, commit nền e12ecfe
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M3 smoke01 bị CLI từ chối trước khi nạp model vì dùng --limit; chuyển smoke02 sang manifest 10 mẫu có sẵn.
+M3 smoke 02 đã hoàn tất 10/10, không lỗi thực thi, giữ actual calls. Chuẩn bị full 152 live audio.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md; user_paused=false. Không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST.json vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048.
@@ -8,6 +8,7 @@ LLM Qwen3.5-4B MLX 4-bit, ASR Qwen3-ASR 0.6B MLX 8-bit, Vietnamese; không conte
 Gold 31,811821; audio 14,442356; timeout 8/152, P95 audio 30,0176 giây. Chưa có chất lượng agent mới.
 Training bundle đúng cấu hình: outputs/e5-training-bundle-v4-01, 2.450 train + 91 loss-heldout.
 ## Task đã xong (mỗi task một dòng, kèm số chính)
+M3 smoke 01 bị CLI từ chối trước model load; smoke 02 dùng manifest riêng và đã qua.
 M0: v5 gates giữ legacy/v3/v4; state 11 khóa, archive v4 nguyên vẹn; BEST đúng cấu hình.
 M1: 152 ID, 40 mẫu giảm: khác 24, không call 8, mất thực thể hiện tại 6, chỉ timeout audio 2.
 M1: CER 20,6708%, WER 36,5317%; mất 15/26 slot tên/chuỗi. Không quy mọi lỗi khác cho ASR.
