@@ -1,7 +1,7 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T17:02:20+07:00, commit nền 585c7df
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T17:04:06+07:00, commit nền b6320df
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M4 L5 smoke đã xong 10/10, exit 0; không timeout hoặc lỗi thực thi, giữ mọi actual call.
-Chuẩn bị full gold 152 rồi full audio 152 với min-generation-seconds=3; chỉ audio quyết định giữ/bỏ.
+M4 full gold đang chạy: supervisor PID 37881, worker PID 37882, bắt đầu 2026-11-03T17:02:50+07:00.
+Log outputs/logs/m4-l5-gold-v5-01-worker.log; output outputs/m4-l5-gold-v5-01.jsonl; dự kiến khoảng 40 phút.
 Nguồn chỉ thị v5 Phiên 2; user_paused=false. Người dùng yêu cầu giữ phiên hoạt động và cập nhật job trực tiếp.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048 token.
@@ -26,7 +26,8 @@ Kiểm mới nhất: 348 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format xan
 ## Task kế tiếp và hàng đợi
 M4 L5 gold smoke 10 → full gold 152 → full audio 152; audio chọn bằng v5 latency, control là BEST hiện tại.
 Sau M4: M5 E13 audio, M6 E5a audio, M7 controller và M8 nếu best tăng ít nhất 3 điểm audio.
-Dùng summarize_v5_run.py cho một summary duy nhất; --input-mode gold --gate latency cho M4 gold.
+Chấm gold: summarize_v5_run.py --candidate outputs/m4-l5-gold-v5-01 --run-id M4-L5-gold-v5-01 --input-mode gold --gate latency --output research/lifemate/m4-l5-gold-v5-summary.json.
+Sau gold: chạy queue M4-L5-audio-v5-01 với ASR 8-bit; chấm bằng --gate latency, một summary cho mỗi run.
 M4 gold là số chẩn đoán; lựa chọn latency cuối cần audio theo mục M4 và luật 2.2.4.
 A3 đã Vietnamese/greedy, không beam và không gần cap; A4 chưa đủ bằng chứng, A5 đã dedup.
 E14 chưa thấy trigger trong 309 kết quả tool E5; E15 không có lỗi parser/blank ở 22 mẫu không call.

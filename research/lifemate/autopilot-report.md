@@ -94,7 +94,7 @@ HEAD đã kiểm 319 unittest với LIFEMATE_DATA_ROOT, năm Torch CPU checks, R
 
 ## Bảng lịch sử tại thời điểm báo cáo v4
 
-Bảng dưới giữ nguyên decision của 97 dòng tại thời điểm báo cáo v4, gồm audit, reservation, smoke, lỗi và kết quả âm. Journal hiện có 111 dòng; các dòng v5 được thêm ở cuối, không sửa 99 dòng lịch sử đầu phiên. Dấu — nghĩa là không có score scalar trực tiếp. Gold replay 100 chỉ kiểm scorer/runtime. Kết luận hiện hành nằm trong bảng và summary phía trên.
+Bảng dưới giữ nguyên decision của 97 dòng tại thời điểm báo cáo v4, gồm audit, reservation, smoke, lỗi và kết quả âm. Các dòng v5 được thêm ở cuối journal; không sửa 99 dòng lịch sử đầu phiên. Dấu — nghĩa là không có score scalar trực tiếp. Gold replay 100 chỉ kiểm scorer/runtime. Kết luận hiện hành nằm trong bảng và summary phía trên.
 
 | ID | Partition | Decision gốc | Score ghi trực tiếp |
 |---|---|---|---:|
