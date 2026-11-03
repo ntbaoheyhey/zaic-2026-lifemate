@@ -19,7 +19,15 @@ class PublicGateTests(unittest.TestCase):
         hashes = {
             "scripts/cuda_cached.py": hashlib.sha256(source.read_bytes()).hexdigest()
         }
-        (package / "package.json").write_text(json.dumps({"files_sha256": hashes}))
+        (package / "package.json").write_text(
+            json.dumps(
+                {
+                    "files_sha256": hashes,
+                    "requires_model_download": True,
+                    "config": {"controller": "native", "timeout": 30},
+                }
+            )
+        )
         template = hashlib.sha256((package / "package.json").read_bytes()).hexdigest()
         settings = {
             "ENTRYPOINT": "cuda_cached.py",

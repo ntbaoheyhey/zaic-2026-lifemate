@@ -152,7 +152,7 @@ def convert(source, output, entry):
         raise ValueError("Original ASR tensor count differs from allowlist")
     config = native_config(json.loads((source / "config.json").read_text()))
     output.mkdir(parents=True)
-    for path in source.iterdir():
+    for path in sorted(source.iterdir()):
         if (
             path.is_file()
             and path.suffix in {".json", ".txt", ".jinja", ".md"}
@@ -170,8 +170,12 @@ def convert(source, output, entry):
         **pin,
         "conversion": "original-ASR-to-native-Transformers-v1",
         "converter_sha256": digest(__file__),
-        "source_sha256": {p.name: digest(p) for p in source.iterdir() if p.is_file()},
-        "files_sha256": {p.name: digest(p) for p in output.iterdir() if p.is_file()},
+        "source_sha256": {
+            p.name: digest(p) for p in sorted(source.iterdir()) if p.is_file()
+        },
+        "files_sha256": {
+            p.name: digest(p) for p in sorted(output.iterdir()) if p.is_file()
+        },
         "tensor_elements_conservative": count,
         "byte_preservation": proof,
         "cuda_verified": False,

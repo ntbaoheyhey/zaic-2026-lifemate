@@ -4,6 +4,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from download_cuda_models import model_spec
@@ -125,6 +126,24 @@ class ASRHFPortTests(unittest.TestCase):
                 ValueError, "Tied embedding/head values differ"
             ):
                 convert(source, root / "unequal", entry)
+
+    def test_packaged_hashes_do_not_depend_on_download_file_creation_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source, entry, _ = self.fixture(root)
+            first, second = root / "first", root / "second"
+            convert(source, first, entry)
+            original = Path.iterdir
+
+            def reversed_inventory(path):
+                return iter(sorted(original(path), reverse=True))
+
+            with patch.object(Path, "iterdir", reversed_inventory):
+                convert(source, second, entry)
+            self.assertEqual(
+                {p.name: p.read_bytes() for p in first.iterdir()},
+                {p.name: p.read_bytes() for p in second.iterdir()},
+            )
 
     def test_unknown_layout_or_tensor_names_fail_closed(self):
         with self.assertRaises(ValueError):
