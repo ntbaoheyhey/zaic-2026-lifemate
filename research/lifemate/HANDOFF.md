@@ -38,6 +38,7 @@ Sau git fetch chưa có origin/codex/lifemate-cuda; không có outputs/kaggle/k5
 Phiên 1 lo Kaggle/CUDA/LoRA/validation/bundle; không sửa .worktrees/ hoặc file của Phiên 1.
 ## Đã bỏ qua vì bị cấm
 pub-baseline-01 abandoned-by-user, không resume. Không merge/force-push, chi tiền, thêm model/data hoặc nộp portal.
-Không helper/subagent/AI khác hoặc lịch định kỳ. Không dùng public prediction/điểm để tuning.
+Đã tắt heartbeat v4 mỗi giờ; cả lịch 30 phút và một giờ đều PAUSED. Không tạo lịch mới.
+Không helper/subagent/AI khác. Không dùng public prediction/điểm để tuning.
 ## Việc người dùng làm
 Chưa cần thao tác. Người dùng hỏi ETA: vòng ASR vài phút; agent audio đầy đủ khoảng 45–60 phút; các vòng chính vài giờ.
