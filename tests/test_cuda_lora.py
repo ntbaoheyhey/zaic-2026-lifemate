@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -16,6 +17,38 @@ spec.loader.exec_module(module)
 
 
 class CudaLoraMetadataTests(unittest.TestCase):
+    def test_nf4_counts_original_tensor_shapes_instead_of_packed_storage(self):
+        packed = SimpleNamespace(
+            numel=lambda: 12,
+            quant_state=SimpleNamespace(shape=(4, 6), quant_type="nf4"),
+        )
+        plain = SimpleNamespace(numel=lambda: 5)
+        self.assertEqual(module.logical_parameter_count([packed, plain]), 29)
+        packed.quant_state.quant_type = "unsupported"
+        with self.assertRaisesRegex(ValueError, "Unsupported"):
+            module.logical_parameter_count([packed])
+        missing = type("Params4bit", (), {"quant_state": None})()
+        with self.assertRaisesRegex(ValueError, "no original shape"):
+            module.logical_parameter_count([missing])
+
+    def test_nf4_requires_pinned_version_and_preserves_length_and_gpu_rung(self):
+        self.assertEqual(module.quantization_mode({}), "none")
+        config = {
+            "base_quantization": "nf4",
+            "bitsandbytes_version": "0.50.2",
+            "max_seq_length": 6144,
+            "cuda_placement": "two-gpu-layer-split",
+            "expected_base_parameters": 100,
+        }
+        self.assertEqual(module.quantization_mode(config), "nf4")
+        for key, value in [
+            ("bitsandbytes_version", "different"),
+            ("max_seq_length", 8072),
+            ("cuda_placement", "single"),
+        ]:
+            with self.assertRaises(ValueError):
+                module.quantization_mode({**config, key: value})
+
     def test_two_gpu_map_preserves_whole_layers_and_shared_head(self):
         mapping = module.layer_device_map(32, 2)
         self.assertNotIn("", mapping)

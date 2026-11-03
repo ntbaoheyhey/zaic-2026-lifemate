@@ -1,9 +1,9 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:24 VN, commit nền aaa9fd2
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:33 VN, commit nền d70a292
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Tiếp tục CUDA theo v5.1; người dùng đã dừng trình duyệt và yêu cầu bỏ qua sharing.
-Acc1 đã gửi k1-e5-b1-smoke-v51-01 lúc 20:16:25, timeout 15 phút; kiểm từ 20:26:25.
-Acc2 đã gửi k3-e5-s5-v51-02 lúc 20:17:43, timeout 15 phút; kiểm từ 20:27:43.
-Acc5 đã gửi k5-asr-resume-v51-01 lúc 20:21:14, timeout 3 giờ; kiểm từ 20:31:14.
+Acc1 K1 B1 RUNNING lúc 20:26:50; lần kiểm kế tiếp từ 20:36:50, không push lại.
+Acc2 K3 smoke02 ERROR: cap6144 vẫn OOM backward 2,21 GiB; đang chuẩn bị bậc NF4.
+Acc5 K5 resume RUNNING lúc 20:32:17; kiểm tiếp từ 20:42:17, timeout job 3 giờ.
 Đây là thời điểm gửi, chưa xác nhận thời điểm bắt đầu GPU; không push trùng.
 ## Best đang đóng gói (theo BEST.json, commit)
 C1+L3+E5, c90644b; remote BEST không đổi. Native, block-repeated-calls, bank E5/2048.
@@ -19,12 +19,12 @@ V5.1 đã lưu; ưu tiên K1 rồi K2 audio. Preflight thật bốn bố cục t
 K1 sửa BatchEncoding; SDPA memory-efficient opt-in đã kiểm CPU, giữ mặc định auto.
 K1 B1 smoke riêng giữ cùng hai ID/FP16/SDPA, chỉ thêm kernel nhanh cho linear-attention.
 K3 cap6144 giữ 1044 train/48 heldout; bỏ 1347 gold+59 ASR train và 43 gold heldout.
-K3 sửa map root/decoder chồng nhau sau lỗi norm đầu decoder; giữ mọi layer và hyperparameter.
+K3 map không chồng đã qua forward; bậc NF4 giữ GPU/cap/layer/LR, compute FP16 và LoRA FP32.
 K5 resume checkpoint-5 đã kiểm trainer/data/config cùng optimizer/scheduler/scaler/RNG.
 K5 input eval chỉ ID/audio: 108 nguồn/350 audio heldout train, 152 nguồn/534 audio dev-A.
 Scorer ASR local kiểm cùng GPU/dtype/source; chưa chạy inference eval hoặc giữ adapter.
-Journal có 12 run; không ghi đè outcome hoặc chạy lại T009.
-383 unittest với LIFEMATE_DATA_ROOT và Ruff xanh; các kiểm CPU trước vẫn giữ.
+Journal có 13 run; không ghi đè outcome hoặc chạy lại T009.
+385 unittest với LIFEMATE_DATA_ROOT và Ruff xanh; các kiểm CPU trước vẫn giữ.
 Checklist/triển khai đã sửa đúng E5, K1/K2/K7/K10; image v4 chưa tương đương CUDA 2.11.
 ## Task kế tiếp
 K1 B1 smoke qua mới gửi full20, rồi K2 đủ 152 audio trước gold.
@@ -32,7 +32,7 @@ K3 smoke5 qua thì resume 50 update acc2; acc3 tiếp tục chờ mốc 50 updat
 K5 train trên 3166 audio train gốc; sau đó smoke/eval ASR heldout, dev-A và agent audio.
 K10 chỉ sau K7 và khi người dùng nhắn đúng train full; chưa được kích hoạt.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)
-Acc1 4,51/30; acc2 0,20/30; acc3 0,16/30; acc5 0,18/30 giờ; acc4 chưa dùng.
+Acc1 4,51/30; acc2 0,29/30; acc3 0,16/30; acc5 0,18/30 giờ; acc4 chưa dùng.
 Quota này trước các job mới; cập nhật sau khi hoàn tất. Reset 07/11 07:00 VN.
 Một job GPU/tài khoản; không gửi train dài khi quota còn dưới 3 giờ.
 ## Validation (y/2)
@@ -40,7 +40,7 @@ Một job GPU/tài khoản; không gửi train dài khi quota còn dưới 3 gi�
 ## Đã bỏ qua vì bị cấm
 Không model Mac, helper, merge main, force-push, trả phí, public, portal hoặc Drive.
 Không điều khiển trình duyệt; bỏ qua sharing theo người dùng. Giữ mọi resource private.
-Giữ lịch 15 phút hiện có, tôn trọng stop/pause mới; không tạo lịch khác.
+Người dùng đã xoá lịch 15 phút lúc 20:32 VN; tool xác nhận deleted, không tạo lại.
 ## Việc người dùng làm
 Sharing deferred trong cuda-state/group_sharing; không cần thao tác để job private tiếp tục.
 Chưa có bundle đã đo để nộp portal.

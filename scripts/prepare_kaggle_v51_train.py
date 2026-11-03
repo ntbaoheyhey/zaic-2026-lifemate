@@ -11,7 +11,7 @@ from prepare_kaggle_v5_train import cell
 from train_lora_cuda import verify_bundle, write
 
 
-def prepare(job_id):
+def prepare(job_id, nf4=False):
     source = Path("outputs/kaggle/k3-e5-lr1e4-v5-03/upload")
     base = Path("outputs/kaggle") / job_id
     job = Path("kaggle/jobs") / job_id
@@ -27,6 +27,26 @@ def prepare(job_id):
     shutil.copy2("configs/models.json", dataset / "models.json")
     config = json.loads((dataset / "config.json").read_text())
     config["max_seq_length"] = 6144
+    if nf4:
+        prior = json.loads(
+            Path(
+                "outputs/kaggle/k3-e5-s5-v51-02/results/lora-smoke/run.json"
+            ).read_text()
+        )
+        summary = json.loads(
+            Path(
+                "outputs/kaggle/k3-e5-s5-v51-02/results/lora-smoke/summary.json"
+            ).read_text()
+        )
+        if summary.get("error_type") != "OutOfMemoryError":
+            raise ValueError("NF4 rung requires observed cap6144 OOM")
+        config.update(
+            base_quantization="nf4",
+            bitsandbytes_version="0.50.2",
+            expected_base_parameters=prior["base_parameters"],
+        )
+        with (dataset / "requirements.txt").open("a") as handle:
+            handle.write("bitsandbytes==0.50.2\n")
     write(dataset / "config.json", config)
     manifest = json.loads((dataset / "manifest.json").read_text())
     manifest["files_sha256"] = {
@@ -116,10 +136,22 @@ print({"smoke_updates": 5, "full_training_started": False, "next": "resume to sm
 6. Khi qua, tải checkpoint để resume 50 update trên acc2; acc3 tiếp tục chờ.
 7. Mở Share, thêm group Zalo AI Challenge 2026 (quyền xem), giữ private.
 """)
+    if nf4:
+        text = (job / "README.md").read_text().replace("bậc 2", "bậc 3 — NF4")
+        text = text.replace(
+            "2. FP16/hai T4/checkpointing/LoRA FP32/GradScaler giữ như bậc 1.",
+            "2. Base NF4 bằng bitsandbytes 0.50.2, compute FP16; hai T4/checkpointing/LoRA FP32/GradScaler giữ nguyên.",
+        ).replace(
+            "7. Mở Share, thêm group Zalo AI Challenge 2026 (quyền xem), giữ private.",
+            "7. K4 phải eval adapter trên base FP16/bf16; không dùng NF4 làm số chất lượng nộp. Sharing deferred, giữ private.",
+        )
+        (job / "README.md").write_text(text)
     print(json.dumps({"job": job_id, "max_seq_length": 6144, "smoke_updates": 5}))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job-id", required=True)
-    prepare(parser.parse_args().job_id)
+    parser.add_argument("--nf4", action="store_true")
+    args = parser.parse_args()
+    prepare(args.job_id, args.nf4)

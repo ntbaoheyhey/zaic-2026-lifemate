@@ -21,6 +21,7 @@ Chưa có phép đo chất lượng CUDA hoàn tất, adapter được chấp nh
 | k3-e5-s5-v51-01 | acc2 | Cap 6144 qua forward OOM cũ, lỗi norm đầu decoder khác device |
 | k5-asr-s5-v51-01 | acc5 | Qua 5 update, 31,89195 giây, peak 2,03759 GiB |
 | k1-e5-smoke-v51-02 | acc1 | SDPA memory-efficient: 2 timeout, 0 execution error; peak chưa quan sát |
+| k3-e5-s5-v51-02 | acc2 | Map GPU đã qua forward; OOM backward 2,21 GiB trên GPU0 |
 
 K1 đã sửa việc Transformers 5.13 mặc định trả BatchEncoding: backend yêu cầu tensor
 rõ ràng. Regression CPU dùng tokenizer thật và model mock; không load model trên Mac.
@@ -44,11 +45,15 @@ Input eval CPU đã kiểm 108 nguồn/350 audio heldout và 152 nguồn/534 aud
 Model chỉ nhận ID/audio; CER/WER/recall tên-số được chấm local sau inference.
 Giữ ASR khi CER giảm, recall tên tăng và P95 tăng tối đa một giây; còn cần agent audio.
 
-383 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
+385 unittest với LIFEMATE_DATA_ROOT, Ruff lint/format, bốn kiểm ASR mask/gradient CPU xanh.
 Đây là bằng chứng triển khai, không chứng minh chất lượng hoặc tốc độ GPU.
-Quota mới nhất: acc1 4,51/30; acc2 0,20/30; acc3 0,16/30; acc5 0,18/30 giờ.
+Quota mới nhất: acc1 4,51/30; acc2 0,29/30; acc3 0,16/30; acc5 0,18/30 giờ.
 Validation 0/2; không dùng dev-B, public prediction hay leaderboard để tuning.
 V5.1 cho phép gold dev-A private sau audio; nhãn/final_state/gold dev-B và validation vẫn cấm.
 Mọi dataset/notebook private. CLI 2.2.5 không có cờ group/share; người dùng yêu cầu bỏ qua sharing.
 Không điều khiển trình duyệt, merge, chi tiền, upload Drive hoặc nộp portal.
 K10 chưa được kích hoạt: chỉ làm sau K7 và khi người dùng nhắn đúng train full.
+
+Bậc 2 K3 vẫn OOM, nên bậc 3 dùng NF4/compute FP16 với bitsandbytes 0.50.2
+(MIT, wheel có CUDA 13). Giữ cap6144, hai T4, 16 layer cuối và LR 1e-4.
+Đếm hình dạng tensor gốc để không coi byte NF4 là số tham số; K4 phải dùng base FP16/bf16.

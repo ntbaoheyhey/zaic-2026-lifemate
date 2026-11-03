@@ -102,6 +102,38 @@ def layer_device_map(total_layers, gpu_count):
     }
 
 
+def logical_parameter_count(parameters):
+    """Count original tensor shapes, including parameters packed into NF4 bytes."""
+    count = 0
+    for parameter in parameters:
+        state = getattr(parameter, "quant_state", None)
+        if state is not None:
+            if state.quant_type != "nf4" or not state.shape or min(state.shape) <= 0:
+                raise ValueError("Unsupported or incomplete quantized tensor metadata")
+            count += math.prod(state.shape)
+        elif type(parameter).__name__ == "Params4bit":
+            raise ValueError("Quantized tensor has no original shape metadata")
+        else:
+            count += parameter.numel()
+    return count
+
+
+def quantization_mode(config):
+    mode = config.get("base_quantization", "none")
+    if mode not in {"none", "nf4"}:
+        raise ValueError("Only the explicit NF4 OOM rung is supported")
+    if mode == "nf4" and (
+        config.get("bitsandbytes_version") != "0.50.2"
+        or config.get("max_seq_length") != 6144
+        or config.get("cuda_placement") != "two-gpu-layer-split"
+        or not config.get("expected_base_parameters")
+    ):
+        raise ValueError(
+            "NF4 requires the pinned library and unchanged second-rung layout"
+        )
+    return mode
+
+
 def completion_loss(model, tokens, offset):
     """Only compute the large vocabulary head at causal completion positions."""
     import torch
@@ -204,6 +236,7 @@ def main():
 
 def train_job(args):
     manifest, config = verify_bundle(args.bundle)
+    quantization = quantization_mode(config)
     if args.output.exists() and not args.resume:
         raise ValueError(
             "Use a fresh output directory or an identical checkpoint resume"
@@ -261,6 +294,11 @@ def train_job(args):
             for name in ("transformers", "peft", "tokenizers", "safetensors")
         },
     }
+    if quantization == "nf4":
+        version = importlib.metadata.version("bitsandbytes")
+        if version != config["bitsandbytes_version"]:
+            raise ValueError("bitsandbytes version differs from the pinned NF4 job")
+        provenance["packages"]["bitsandbytes"] = version
     saved_resume = read(args.resume / "progress.json") if args.resume else None
     validate_resume_metadata(args.output, provenance, saved_resume)
     args.output.mkdir(parents=True, exist_ok=True)
@@ -310,6 +348,17 @@ def train_job(args):
         else AutoModelForCausalLM
     )
     loading = {}
+    if quantization == "nf4":
+        from transformers import BitsAndBytesConfig
+
+        if dtype != torch.float16:
+            raise ValueError("This NF4 rung was specified for FP16 compute on T4")
+        loading["quantization_config"] = BitsAndBytesConfig(
+            load_in_4bit=True,
+            bnb_4bit_quant_type="nf4",
+            bnb_4bit_compute_dtype=torch.float16,
+            bnb_4bit_use_double_quant=False,
+        )
     if gpu_count == 2:
         if hf_config.model_type != "qwen3_5":
             raise ValueError("Two-GPU layout is audited only for Qwen3.5")
@@ -325,7 +374,11 @@ def train_job(args):
     )
     if gpu_count == 1:
         model = model.to(device)
-    base_count = sum(x.numel() for x in model.parameters())
+    if quantization == "nf4" and not getattr(model, "is_loaded_in_4bit", False):
+        raise ValueError("Requested NF4 base was not quantized")
+    base_count = logical_parameter_count(model.parameters())
+    if quantization == "nf4" and base_count != config["expected_base_parameters"]:
+        raise ValueError("NF4 logical tensor count differs from the measured FP16 base")
     modules = selected_modules(
         [name for name, m in model.named_modules() if isinstance(m, torch.nn.Linear)],
         config["lora"]["keys"],
@@ -408,6 +461,8 @@ def train_job(args):
         "gpu": torch.cuda.get_device_name(0),
         "provenance": provenance,
         "base_parameters": base_count,
+        "base_parameter_count_kind": "original tensor shapes, including packed NF4",
+        "base_quantization": quantization,
         "adapter_parameters": adapter_count,
         "asr_count_kind": "declared bound; final ASR artifact still needs real count",
         "length_filter": length_filter,
