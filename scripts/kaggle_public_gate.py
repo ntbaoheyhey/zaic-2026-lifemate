@@ -80,9 +80,13 @@ def frozen_backend_plan(notebook, deployment, gate_run, gate_report, package):
         or "scripts/" + settings["ENTRYPOINT"] not in meta["files_sha256"]
     ):
         raise ValueError("Unsupported or mismatched measured CUDA backend")
+    dtype_policy = gate_run["config"]["device"].get("dtype_policy")
+    if dtype_policy not in {None, "auto", "float16", "bfloat16"}:
+        raise ValueError("Unsupported measured CUDA dtype policy")
     return {
         "entrypoint": "scripts/" + settings["ENTRYPOINT"],
         "cuda_attention": settings["CUDA_ATTENTION"],
+        "cuda_dtype": dtype_policy,
         "requirements": settings["FAST_REQUIREMENTS"],
         "gate_run_fingerprint": gate_report["gate_run_fingerprint"],
     }

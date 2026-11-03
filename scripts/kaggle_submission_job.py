@@ -32,6 +32,23 @@ def stage(command, log, env):
     print(json.dumps({"stage": log.name, "status": "complete"}), flush=True)
 
 
+def inference_command(package, backend):
+    command = [
+        sys.executable,
+        str(Path(package) / backend["entrypoint"]),
+        "--package",
+        str(package),
+        "--cuda-attention",
+        backend["cuda_attention"],
+    ]
+    precision = backend.get("cuda_dtype")
+    if precision is not None:
+        if precision not in {"auto", "float16", "bfloat16"}:
+            raise ValueError("Unsupported frozen CUDA dtype")
+        command += ["--cuda-dtype", precision]
+    return command
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--payload", type=Path, required=True)
@@ -132,14 +149,7 @@ def main():
     shutil.copy2(package / "package.json", work / "package.json")
     shutil.copy2(payload / "public-plan.json", work / "public-plan.json")
     env.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-    base = [
-        sys.executable,
-        str(package / plan["backend"]["entrypoint"]),
-        "--package",
-        str(package),
-        "--cuda-attention",
-        plan["backend"]["cuda_attention"],
-    ]
+    base = inference_command(package, plan["backend"])
     stage(
         base
         + [

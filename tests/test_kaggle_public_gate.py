@@ -11,7 +11,7 @@ from kaggle_public_gate import frozen_backend_plan, validate_public_smoke
 
 
 class PublicGateTests(unittest.TestCase):
-    def fixture(self, root, entrypoint="cuda_cached.py"):
+    def fixture(self, root, entrypoint="cuda_cached.py", dtype_policy=None):
         package = root / "package"
         (package / "scripts").mkdir(parents=True)
         source = package / "scripts" / entrypoint
@@ -67,6 +67,8 @@ class PublicGateTests(unittest.TestCase):
             "source_sha256": hashes,
             "models": {"llm": "pinned", "asr": "pinned"},
         }
+        if dtype_policy is not None:
+            run["config"]["device"]["dtype_policy"] = dtype_policy
         report = {
             "id": "synthetic-gate",
             "samples": 152,
@@ -94,6 +96,12 @@ class PublicGateTests(unittest.TestCase):
             plan = frozen_backend_plan(*args)
             self.assertEqual(plan["entrypoint"], "scripts/cuda_cached.py")
             self.assertEqual(plan["cuda_attention"], "memory-efficient")
+            self.assertIsNone(plan["cuda_dtype"])
+
+    def test_explicit_dtype_is_carried_from_the_measured_runtime(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            args = self.fixture(Path(tmp), dtype_policy="float16")
+            self.assertEqual(frozen_backend_plan(*args)["cuda_dtype"], "float16")
 
     def test_exact_cache_release_still_requires_its_measured_source(self):
         with tempfile.TemporaryDirectory() as tmp:

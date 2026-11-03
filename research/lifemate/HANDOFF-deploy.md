@@ -9,7 +9,7 @@ Chunk2048 T4/FP16: điểm 12,5; timeout 4/20, không lỗi, 2 mẫu không call
 Chưa có cổng CUDA152 PASS; cuda.json giữ đầy đủ lịch sử và không thay BEST.
 ## Submission public trên Kaggle
 Chưa chạy. pub-l5-01 của A có 634 mẫu, 5 timeout và 149 mẫu không call; không đọc prediction public.
-Public runner đã có frozen gate, shard 317, smoke5 và kiểm source/runtime; exact-cache chỉ được dùng sau cổng152 tương ứng.
+Public runner giữ đúng dtype đã đo, frozen gate, shard 317, smoke5 và kiểm source/runtime; exact-cache chỉ sau cổng152 tương ứng.
 ## Docker
 Chưa build. Image pytorch2.11/cu130 amd64 đã xác minh digest, dùng Python 3.12; Kaggle đang đo Python 3.13.16.
 prepare_cuda_release khóa package/runtime; cuda_release_entrypoint có CPU structural-smoke2 không model/prediction.
@@ -18,7 +18,7 @@ Cần base cùng runtime, sealed package đúng hash, cổng152 với release en
 ## Đã xong / Kế tiếp
 Đã merge A tại 35247e5 (chỉ HANDOFF); worktree codex/lifemate-deploy dùng symlink tương đối outputs/models/data-local.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
-493 unittest, Ruff lint và format 335 file PASS; mọi thay đổi đã push nhánh deploy.
+495 unittest, Ruff lint và format 335 file PASS; mọi thay đổi đã push nhánh deploy.
 Exact-cache smoke20 và bản đủ152 đều preflight bốn bố cục PASS, không chạy model Mac.
 C2 v7-c-exactcache-a152-01 PREPARED trên acc1; chỉ upload/push khi smoke20 PASS, BEST còn đúng và acc1 rảnh.
 Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048 đã journal đúng một dòng mỗi run.
