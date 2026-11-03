@@ -1,7 +1,7 @@
 # HANDOFF v7 Phiên C (Deploy) — 2026-11-04T02:51:14+07:00, commit nền ec8c452
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 acc3 v6-cuda-eos-s20-01 COMPLETE kiểm lúc 02:48:21; kết quả đã tải/chấm local, provenance PASS.
-Đang chuẩn bị acc3 v7-c-prefill2048-s20-01: chỉ chunk512→2048, nguyên prompt/model/watchdog; preflight4 PASS.
+acc3 v7-c-prefill2048-s20-01 QUEUED; gửi 2026-11-04T03:01:54+07:00; kiểm status sớm nhất 2026-11-04T03:11:54+07:00.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST C1+L3+E5+L5; audio Mac 14,818296, timeout 1/152, P95 28,0554 giây.
 EOS20 T4/FP16: điểm 12,5 so Mac cùng20 15,0; timeout 2/20, 0 lỗi, 2 mẫu không call, P95 30,2898 giây.
@@ -17,7 +17,7 @@ Chưa build; daemon chưa chạy. Đã xác minh digest image pytorch2.11/cu130 
 State riêng outputs/deploy-state.json ghi atomic; không sửa state hoặc reservation A/B.
 Đã merge A tại 3cb6e9a; full unittest 457 PASS, Ruff lint/format 314 file PASS; EOS20 preflight4 PASS.
 EOS20 đã journal đúng một dòng; 6 call của hai mẫu timeout giữ nguyên. Cache20 cũ: 9 timeout và 20 mẫu 0 call.
-Phân tích dev-A: cache đã tái dùng, lượt đầu prefill 6–8 giây với chunk512; kiểm tối ưu chunk trước đổi prompt.
+Đã gửi chunk2048 chỉ đổi backend; prefill đầu median6,3893 giây, lượt sau0,4986; nguyên snapshot EOS và watchdog30.
 Report giữ fingerprint BEST/package/template, runtime, đối chiếu call/hash; không tạo summary thứ hai.
 C2 v7-c-l5-audio152-01 acc1 PREPARED; preflight4 lặp 02:46 PASS; chưa upload/push vì C1 chưa đạt.
 Module chia/gộp shard giữ call timeout, chặn lệch ID/GPU/source/model; chỉ nhận report PASS152 khớp fingerprint run.
@@ -30,5 +30,5 @@ Inventory acc1 02:52: 96 terminal, 3 QUERY_ERROR notebook cũ; không thấy RUN
 Nếu cả hai hết giờ thì chờ reset 07/11 07:00 VN; không mượn tài khoản B.
 ## Việc người dùng làm
 acc3, notebook-zaic26-v6-cuda-eos-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
-Link notebook đã gửi chat; metadata local outputs/kaggle/v6-cuda-eos-s20-01/kernel/kernel-metadata.json.
+acc3, dataset lifemate-v7-c-prefill2048-s20-01 và notebook-zaic26-v7-c-prefill2048-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; private.
 Link chứa tài khoản sẽ nằm trong metadata local outputs/kaggle và chat, không commit danh tính.
