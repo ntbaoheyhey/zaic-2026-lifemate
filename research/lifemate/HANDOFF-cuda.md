@@ -1,9 +1,9 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:42 VN, commit nền 2b2b3f5
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:45 VN, commit nền 90e4e68
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Tiếp tục CUDA theo v5.1; người dùng đã dừng trình duyệt và yêu cầu bỏ qua sharing.
-Acc1 K1 L5/FLA-only đã qua preflight, chờ gửi; không build causal-conv1d trên GPU.
-Acc2 đã gửi K3 NF4 smoke lúc 20:34:40; kiểm từ 20:44:40, timeout 15 phút.
-Acc5 K5 resume RUNNING lúc 20:32:17; kiểm tiếp từ 20:42:17, timeout job 3 giờ.
+Acc1 đã gửi K1 L5/FLA-only lúc 20:44:30; kiểm từ 20:54:30, timeout 15 phút.
+Acc2 K3 NF4 RUNNING lúc 20:44:46; kiểm từ 20:54:46, timeout job 15 phút.
+Acc5 K5 resume RUNNING lúc 20:42:59; kiểm tiếp từ 20:52:59, timeout job 3 giờ.
 Đây là thời điểm gửi, chưa xác nhận thời điểm bắt đầu GPU; không push trùng.
 ## Best đang đóng gói (theo BEST.json, commit)
 BEST mới C1+L3+E5+L5, 9bd7c5f; min-generation-seconds=3, các cờ/bank E5 giữ nguyên.

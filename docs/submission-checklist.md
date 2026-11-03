@@ -1,7 +1,7 @@
 # LifeMate — checklist trước khi nộp
 
 Trạng thái 03/11/2026, Phiên 1 v5.1: chưa có ứng viên nộp đã xác minh.
-Best nguồn là C1+L3+E5. Các smoke CUDA đã chạy nhưng chưa có phép đo chất lượng
+Best nguồn là C1+L3+E5+L5, min-generation-seconds=3. Các smoke CUDA đã chạy nhưng chưa có phép đo chất lượng
 đầy đủ hoặc backend được chọn. Báo cáo hiện hành ở
 [cuda-report](../research/lifemate/cuda-report.md).
 

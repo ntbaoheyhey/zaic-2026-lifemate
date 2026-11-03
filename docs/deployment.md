@@ -1,6 +1,6 @@
 # Gói triển khai offline — trạng thái 03/11/2026
 
-Best hiện tại là C1+L3+E5. Package local
+Best hiện tại là C1+L3+E5+L5, min-generation-seconds=3. Package local v4 E5
 `outputs/deployment-c1l3e5-v4-01` và image `lifemate-c1l3e5:v4-01`
 đã build cho `linux/amd64`; entrypoint, dependency và metadata checkpoint đã kiểm
 trong container với network tắt. Đây là snapshot v4: chưa chạy image này trên CUDA.
