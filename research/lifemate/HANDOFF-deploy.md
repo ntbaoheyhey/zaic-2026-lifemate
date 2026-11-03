@@ -22,9 +22,10 @@ Fixed-FP16 smoke2 PASS, full152 fixedfp16-a152-01 đã preflight nhưng BLOCKED 
 ## Đã xong / Kế tiếp
 Đã merge origin/codex/lifemate-autopilot tại 3a107c8; chỉ aggregate/HANDOFF, giữ nguyên frozen source các job đang chạy.
 Có đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ, ACTIVE; prompt đọc HANDOFF/state/C và có lệnh dừng.
-501 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format341 file PASS; preflight mới chặn title/slug lệch trước upload.
+503 unittest với DATA_ROOT và PYTHONPATH=src, Ruff lint/format341 file PASS; preflight mới chặn title/slug lệch trước upload.
 Exact-cache smoke20/full152 qua preflight4; explicit-FP16 smoke2 đã xong; không chạy model Mac.
-Kế tiếp C2: soi5 mẫu dev-A mất điểm nhiều nhất để kiểm port, rồi chỉ giảm few-shot2048→1024; preflight/smoke trước full152, watchdog30 giữ nguyên.
+Soi5 mẫu đã xong: 3 khác ASR, 2 cùng ASR/context nhưng hành động khác; chưa chứng minh lỗi template/EOS.
+Đã chuẩn bị fs1024-s20-01: chỉ giảm few-shot2048→1024, frozen exact-cache; preflight4 PASS, chờ kiểm acc3 trước push.
 Bản chunk2048-a152 BLOCKED vì parent hồi quy; giữ nguyên artifact. EOS20/chunk2048/exact-cache đã journal đúng một dòng mỗi run.
 Chunk2048 không giảm prefill đầu (6,6722 so 6,3893 giây), lượt sau chậm hơn (1,4397 so 0,4986); đây là căn cứ thử exact-cache.
 A đã loại A4 sau audio; đang chạy ASR2 agent audio152, supervisor PID90141 đã kiểm. BEST vẫn C1+L3+E5+L5, chưa final_candidate.

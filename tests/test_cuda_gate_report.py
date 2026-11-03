@@ -7,6 +7,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cuda_audio import summarize_audio
 from cuda_gate_report import decide_gate, verify_evidence
+from prepare_kaggle_v5_audio import apply_best_snapshot
 from prepare_submission_package import best_config
 
 
@@ -175,3 +176,34 @@ class CudaGateReportTests(unittest.TestCase):
         for value in (float("nan"), float("inf"), -1, 101):
             with self.assertRaises(ValueError):
                 decide_gate(measured, value, 15)
+
+    def test_cuda_budget_change_requires_frozen_declaration_and_keeps_best(self):
+        data = self.fixture()
+        best_before = copy.deepcopy(data[5])
+        override = {"max_tokens": 128}
+        data[4] = apply_best_snapshot(data[4], data[5], data[7], override)
+        data[3]["config"]["controller"] = copy.deepcopy(data[4]["config"])
+        with self.assertRaises(ValueError):
+            verify_evidence(*data)
+        self.assertEqual(verify_evidence(*data, override)["samples"], 152)
+        self.assertEqual(data[5], best_before)
+        data[4]["cuda_runtime_overrides"]["max_tokens"] = 64
+        with self.assertRaisesRegex(ValueError, "frozen deployment"):
+            verify_evidence(*data, override)
+
+    def test_cuda_budget_exception_cannot_change_watchdog_model_or_increase_budget(
+        self,
+    ):
+        for override in (
+            {"timeout": 40},
+            {"model": "other"},
+            {"max_tokens": 256},
+            {"max_tokens": 512},
+            {"max_tokens": 0},
+            {"max_tokens": True},
+            {"max_tokens": 128.0},
+            ["max_tokens"],
+        ):
+            data = self.fixture()
+            with self.subTest(override=override), self.assertRaises(ValueError):
+                apply_best_snapshot(data[4], data[5], data[7], override)

@@ -21,12 +21,16 @@ from lifemate.evaluate import evaluate_train
 from lifemate.fewshot import FewShotBank
 
 
-def verify_evidence(predictions, traces, summary, run, package, best, ids, bank_pin):
+def verify_evidence(
+    predictions, traces, summary, run, package, best, ids, bank_pin, cuda_overrides=None
+):
     """Require recorded CUDA evidence and exact paired IDs, including every timeout."""
     if len(ids) not in {2, 20, 152} or len(set(ids)) != len(ids):
         raise ValueError("Only smoke2, smoke20 or complete152 dev-A can be reported")
     validation = validate_predictions(predictions, traces, ids)
-    expected = apply_best_snapshot(package, best, bank_pin)
+    expected = apply_best_snapshot(package, best, bank_pin, cuda_overrides)
+    if package.get("cuda_runtime_overrides", {}) != (cuda_overrides or {}):
+        raise ValueError("CUDA runtime override differs from the frozen deployment")
     if any(package.get(k) != expected[k] for k in ("best_id", "best_commit", "config")):
         raise ValueError("CUDA configuration differs from the frozen BEST")
     if (
@@ -158,7 +162,15 @@ def report(results, arm, root, manifest, deployment_run):
     ids = [r["id"] for r in rows]
     bank_pin = FewShotBank(best["fewshot_bank"], "outputs/splits.json").pin
     measured = verify_evidence(
-        predictions, traces, summary, run, package, best, ids, bank_pin
+        predictions,
+        traces,
+        summary,
+        run,
+        package,
+        best,
+        ids,
+        bank_pin,
+        record.get("cuda_runtime_overrides"),
     )
     runtime = load_runtime(root, "train")
     catalog = tools_from_catalog(root, "train")
@@ -182,6 +194,13 @@ def report(results, arm, root, manifest, deployment_run):
             json.dumps(best, sort_keys=True).encode()
         ).hexdigest(),
         "configuration": package["config"],
+        "cuda_runtime_overrides": record.get("cuda_runtime_overrides", {}),
+        "comparison_scope": (
+            "v7 C2 authorized CUDA budget variation versus unchanged Mac BEST; "
+            "model, ASR, bank, controller and watchdog remain fixed"
+            if record.get("cuda_runtime_overrides")
+            else "same BEST configuration on CUDA and Mac"
+        ),
         "package_sha256": run["config"]["package_sha256"],
         "gate_run_fingerprint": hashlib.sha256(
             json.dumps(run, sort_keys=True).encode()

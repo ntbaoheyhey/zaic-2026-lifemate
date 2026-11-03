@@ -74,5 +74,25 @@
     "official_score_claim": false
   },
   "operational_smoke_passed": false,
-  "provenance_verified": true
+  "provenance_verified": true,
+  "port_diagnostic": {
+    "selection": "five largest paired dev-A score losses; stable original manifest order for ties",
+    "samples": 5,
+    "cuda_timeouts": 0,
+    "execution_errors": 0,
+    "cuda_state_hashes_valid": 5,
+    "cuda_schema_rejections": 0,
+    "final_text_stop": 5,
+    "first_turn_fewshot_source_ids_equal": 5,
+    "first_turn_fewshot_added_tokens_equal": 5,
+    "asr_text_identical": 2,
+    "asr_text_different": 3,
+    "first_prompt_token_count_equal": 2,
+    "resolved_chat_template_equal": true,
+    "resolved_special_tokens_equal": true,
+    "tokenizer_vocab_and_normalized_merges_equal": true,
+    "eos_config_equal": true,
+    "dtype_comparison": "CUDA FP16 versus Mac MLX4 LLM / MLX8 ASR",
+    "conclusion": "No demonstrated template/EOS/selection port defect. ASR and numeric precision differ; two losses persist with identical ASR and first-turn context counts. Do not hard-code these samples. Next authorized latency factor is lower few-shot budget."
+  }
 }
