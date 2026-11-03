@@ -147,6 +147,9 @@ def main():
     record["restored_payload_sha256"] = restore_names(
         args.source / "model.safetensors", staging / "model.safetensors"
     )
+    import mlx.core as mx
+
+    mx.set_default_device(mx.cpu)
     from mlx_audio.convert import convert
 
     convert(

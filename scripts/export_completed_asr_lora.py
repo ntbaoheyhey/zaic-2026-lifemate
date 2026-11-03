@@ -7,6 +7,7 @@ the completed training checkpoint is retained unchanged.
 import argparse
 import hashlib
 import json
+import math
 from pathlib import Path
 
 
@@ -21,14 +22,26 @@ def digest(path):
 
 def completed_checkpoint(result):
     record = read(result / "run.json")
-    checkpoint = result / record["checkpoint"]
-    state = read(checkpoint / "trainer_state.json")
-    if state["global_step"] != state["max_steps"] or state["epoch"] < 1:
+    latest = (result / record["checkpoint"]).resolve()
+    if latest.parent != result.resolve():
+        raise ValueError("Checkpoint path escapes result directory")
+    state = read(latest / "trainer_state.json")
+    finished = state["global_step"] == state["max_steps"] and state["epoch"] >= 1
+    if not finished and record.get("status") != "complete":
         raise ValueError("Training has not completed its declared epoch")
-    if Path(state["best_model_checkpoint"]).name != checkpoint.name:
-        raise ValueError("Final checkpoint is not the selected loss checkpoint")
-    if read(checkpoint / "lifemate-provenance.json") != record["provenance"]:
+    if read(latest / "lifemate-provenance.json") != record["provenance"]:
         raise ValueError("Checkpoint and training provenance differ")
+    checkpoint = result / Path(state["best_model_checkpoint"]).name
+    selected = read(checkpoint / "trainer_state.json")
+    if (
+        checkpoint.resolve().parent != result.resolve()
+        or read(checkpoint / "lifemate-provenance.json") != record["provenance"]
+        or selected["global_step"] > state["global_step"]
+        or Path(selected["best_model_checkpoint"]).name != checkpoint.name
+        or selected.get("best_metric") != state.get("best_metric")
+        or not math.isfinite(state.get("best_metric", float("nan")))
+    ):
+        raise ValueError("Selected heldout checkpoint differs from training")
     if not (checkpoint / "adapter_model.safetensors").is_file():
         raise ValueError("Missing adapter tensors")
     return record, state, checkpoint
@@ -118,6 +131,16 @@ def export(args):
         "status": "export-complete",
         "training_completed": True,
         "training_steps": state["global_step"],
+        "selected_checkpoint": checkpoint.name,
+        "selected_checkpoint_sha256": {
+            name: digest(checkpoint / name)
+            for name in (
+                "adapter_model.safetensors",
+                "adapter_config.json",
+                "trainer_state.json",
+                "lifemate-provenance.json",
+            )
+        },
         "epochs": state["epoch"],
         "best_loss": state["best_metric"],
         "quality_measured": False,

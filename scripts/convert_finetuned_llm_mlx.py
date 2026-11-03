@@ -52,6 +52,9 @@ def main():
     quant = control["quantization"]
     if quant["bits"] != 4 or quant.get("mode", "affine") != "affine":
         raise ValueError("Expected the audited affine 4-bit LLM control")
+    import mlx.core as mx
+
+    mx.set_default_device(mx.cpu)
     from mlx_lm.convert import convert
 
     convert(

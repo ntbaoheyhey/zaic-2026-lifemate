@@ -15,6 +15,15 @@ import time
 import wave
 from pathlib import Path
 
+from export_completed_asr_lora import normalize_generation
+
+
+def training_epochs(config):
+    epochs = config.get("epochs", 1)
+    if type(epochs) is not int or epochs not in (1, 2):
+        raise ValueError("ASR training supports one or two declared epochs")
+    return epochs
+
 
 def read(path):
     return json.loads(Path(path).read_text())
@@ -200,6 +209,7 @@ def train(args):
         raise RuntimeError("ASR training is restricted to CUDA; never train on Mac")
     data, manifest = verified_data(args.data)
     config = read(args.config)
+    epochs = training_epochs(config)
     registry = read(args.registry)
     entry = registry["qwen3-asr"]
     pin = read(args.model / "download-manifest.json")
@@ -313,7 +323,7 @@ def train(args):
         per_device_eval_batch_size=1,
         gradient_accumulation_steps=config["accumulation"],
         learning_rate=config["learning_rate"],
-        num_train_epochs=1,
+        num_train_epochs=epochs,
         lr_scheduler_type="cosine",
         warmup_ratio=0.05,
         weight_decay=0,
@@ -370,6 +380,7 @@ def train(args):
         model.save_pretrained(args.output / "adapter", safe_serialization=True)
         # The native training/runtime layouts are identical; no adapter key port.
         merged = model.merge_and_unload(safe_merge=True)
+        normalize_generation(merged.generation_config)
         merged.save_pretrained(args.output / "merged-asr", safe_serialization=True)
         processor.tokenizer.padding_side = "left"
         processor.save_pretrained(args.output / "merged-asr")

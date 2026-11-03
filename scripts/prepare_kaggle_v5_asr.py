@@ -8,7 +8,13 @@ from pathlib import Path
 
 from kaggle_preflight import setup_cell
 from prepare_kaggle_v5_train import cell
-from train_asr_lora_cuda import digest, verified_data, verify_resume, write
+from train_asr_lora_cuda import (
+    digest,
+    training_epochs,
+    verified_data,
+    verify_resume,
+    write,
+)
 
 
 def verified_smoke_checkpoint(prior, payload, output):
@@ -31,7 +37,10 @@ def verified_smoke_checkpoint(prior, payload, output):
     return checkpoint
 
 
-def prepare(job_id="k5-asr-lora-v5-01", data_job=None, smoke=False, resume_job=None):
+def prepare(
+    job_id="k5-asr-lora-v5-01", data_job=None, smoke=False, resume_job=None, epochs=1
+):
+    training_epochs({"epochs": epochs})
     base = Path("outputs/kaggle") / job_id
     data = Path("outputs/kaggle") / (data_job or job_id) / "training-data"
     base.mkdir(exist_ok=True)
@@ -48,6 +57,7 @@ def prepare(job_id="k5-asr-lora-v5-01", data_job=None, smoke=False, resume_job=N
         "prepare_asr_hf.py",
         "count_model_tensors.py",
         "verify_hf_snapshot.py",
+        "export_completed_asr_lora.py",
     ):
         shutil.copy2(Path("scripts") / name, payload / "scripts" / name)
     (payload / "src/lifemate").mkdir(parents=True)
@@ -63,6 +73,7 @@ def prepare(job_id="k5-asr-lora-v5-01", data_job=None, smoke=False, resume_job=N
             "learning_rate": 1e-4,
             "accumulation": 8,
             "seed": 2026,
+            **({"epochs": epochs} if epochs != 1 else {}),
         },
     )
     if resume_job:
@@ -214,7 +225,7 @@ print({"quality_gate_passed": False, "next": "heldout CER/WER/slot recall then d
 2. Push notebook private với T4; tên notebook/dataset dưới 50 ký tự.
 3. Checkpoint tải từ đúng pin configs/models.json, kiểm hash và port tensor byte-preserving trên Kaggle.
 4. Chỉ 972 nguồn/3166 audio train và 108 nguồn/350 audio heldout, không dữ liệu dev hoặc validation.
-5. Native Transformers 5.13.0; LoRA rank 8 trên decoder, audio encoder đóng băng; một epoch, LR 1e-4.
+5. Native Transformers 5.13.0; LoRA rank 8 trên decoder, audio encoder đóng băng; số epoch theo training-config.json, LR 1e-4.
 6. Smoke riêng chỉ 5 update; loss hữu hạn, peak memory và checkpoint được giữ để resume.
 7. Eval/checkpoint mỗi 50 update, early stop sau ba lần không giảm; resume cần cùng provenance và đủ optimizer/RNG.
 8. Tải results về outputs/kaggle/k5-asr-lora-v5-01/results; adapter và merged ASR chỉ là ứng viên, cần CER/recall và gate audio.
@@ -234,5 +245,12 @@ if __name__ == "__main__":
     parser.add_argument("--data-job")
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--resume-job")
+    parser.add_argument("--epochs", type=int, choices=(1, 2), default=1)
     args = parser.parse_args()
-    print(json.dumps(prepare(args.job_id, args.data_job, args.smoke, args.resume_job)))
+    print(
+        json.dumps(
+            prepare(
+                args.job_id, args.data_job, args.smoke, args.resume_job, args.epochs
+            )
+        )
+    )
