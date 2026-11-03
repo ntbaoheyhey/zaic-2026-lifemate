@@ -7,9 +7,21 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from kaggle_inputs import prepare_input, sha256_file
 from kaggle_preflight import preflight, setup_cell
+from prepare_kaggle_v5_audio import measurement_selection
 
 
 class KagglePreflightTests(unittest.TestCase):
+    def test_smoke_and_full_dev_a_selection_is_explicit(self):
+        self.assertEqual(
+            measurement_selection(152, "b1", False), {"samples": 152, "arms": ["b1"]}
+        )
+        self.assertEqual(
+            measurement_selection(20, "both", True),
+            {"samples": 2, "arms": ["b0", "b1"]},
+        )
+        with self.assertRaises(ValueError):
+            measurement_selection(151, "b0", False)
+
     def fixture(self, root):
         dataset = root / "dataset"
         dataset.mkdir()

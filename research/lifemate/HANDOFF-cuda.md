@@ -20,7 +20,8 @@ Kiểm manifest, hash, allowlist, cấu hình; từ chối thiếu/thừa file h
 Journal hiện có 8 run, mỗi run đúng một dòng; giữ nguyên lịch sử và output cũ.
 K5 LoRA có trainer native, mask transcript/EOS, resume và smoke5; dữ liệu 3166 train/350 heldout.
 K3 cap 6144 giữ 1044 train/48 heldout; bỏ 1347 gold+59 ASR train và 43 gold heldout.
-Hai notebook smoke K3/K5 qua preflight bốn bố cục; 371 unittest, Ruff và bốn kiểm mask/gradient CPU xanh.
+Hai notebook smoke K3/K5 qua preflight bốn bố cục; 372 unittest, Ruff và bốn kiểm mask/gradient CPU xanh.
+K2 có flag chọn đúng 152 ID/backend và test; chỉ dùng sau khi K1 có số đo.
 ## Task kế tiếp
 K1 smoke mới ≤15 phút qua mới gửi full; sau đó K2 đủ 152 audio trước gold.
 K3 acc2 thử bậc 2: cap 6144, bỏ nguyên ví dụ dài và đếm theo nguồn gold/ASR.
@@ -39,4 +40,6 @@ Gold dev-A private được v5.1 cho phép; nhãn/final_state và gold dev-B/val
 Ba dataset K1/K3 đã chia sẻ group; notebook cũ chưa xác minh. State có group_sharing.
 Acc1: dataset lifemate-k1-e5-audio-backends-v5-02 đã version; kiểm lại Share nhóm.
 Acc1: notebook-zaic26-k1-e5-smoke-v51-01; mở Share, thêm group Zalo AI Challenge 2026 (quyền xem).
-Link cụ thể ở chat và outputs/cuda-state.json group_sharing (danh tính chỉ lưu local).
+Link Share theo yêu cầu v5.1:
+Acc1 dataset: https://www.kaggle.com/datasets/nguynlthanhhuy/lifemate-k1-e5-audio-backends-v5-02
+Acc1 notebook: https://www.kaggle.com/code/nguynlthanhhuy/notebook-zaic26-k1-e5-smoke-v51-01

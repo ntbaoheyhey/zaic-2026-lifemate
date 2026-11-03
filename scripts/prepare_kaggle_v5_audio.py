@@ -12,12 +12,24 @@ from kaggle_preflight import setup_cell
 from prepare_kaggle_v5_train import cell
 
 
+def measurement_selection(samples, backends, smoke):
+    if samples not in {20, 152} or backends not in {"both", "b0", "b1"}:
+        raise ValueError("Use K1's 20 samples or K2's complete 152 dev-A IDs")
+    return {
+        "samples": 2 if smoke else samples,
+        "arms": ["b0", "b1"] if backends == "both" else [backends],
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job-id", required=True)
     parser.add_argument("--dataset-job")
     parser.add_argument("--smoke", action="store_true")
+    parser.add_argument("--samples", type=int, choices=(20, 152), default=20)
+    parser.add_argument("--backends", choices=("both", "b0", "b1"), default="both")
     args = parser.parse_args()
+    selection = measurement_selection(args.samples, args.backends, args.smoke)
     job_id = args.job_id
     if not job_id.replace("-", "").isalnum() or len(job_id) > 32:
         parser.error("Use a short alphanumeric job slug")
@@ -121,7 +133,7 @@ offline = dict(env, HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
 def measure(arm):
     command = [sys.executable, str(PACKAGE / "scripts/submission_entrypoint.py"),
                "--package", str(PACKAGE), "--input", str(DATA / "data"),
-               "--split", "train", "--dev-a-bundle", str(DATA), "--dev-a-limit", "2" if SMOKE else "20",
+               "--split", "train", "--dev-a-bundle", str(DATA), "--dev-a-limit", str(SAMPLES),
                "--output", str(WORK / (arm + ".jsonl"))]
     with (WORK / (arm + ".log")).open("x") as log:
         result = run_stage(command, env=offline, stdout=log, stderr=subprocess.STDOUT, check=False)
@@ -130,7 +142,7 @@ def measure(arm):
     summary = json.loads((WORK / (arm + ".summary.json")).read_text())
     print({k: summary.get(k) for k in ("samples", "gpu_name", "dtype", "p50_seconds", "p95_seconds", "timeouts", "execution_errors", "cuda_peak_allocated_gib")})
     assert summary["execution_errors"] == 0
-    assert summary["samples"] == (2 if SMOKE else 20)
+    assert summary["samples"] == SAMPLES
     assert summary["cuda_peak_allocated_gib"] is not None
     assert all(__import__("math").isfinite(summary[k]) for k in ("p50_seconds", "p95_seconds", "cuda_peak_allocated_gib"))
     with (WORK / (arm + "-requirements.txt")).open("x") as out:
@@ -140,16 +152,21 @@ def measure(arm):
 # Remove optional fast kernels in this fresh job environment to make B0 explicit.
 with (WORK / "b0-install.log").open("x") as log:
     run_stage([sys.executable, "-m", "pip", "uninstall", "-y", "flash-linear-attention", "fla-core", "causal-conv1d"], stdout=log, stderr=subprocess.STDOUT, check=True)
-b0 = measure("b0-torch")
-with (WORK / "b1-install.log").open("x") as log:
-    run_stage([sys.executable, "-m", "pip", "install", "--no-build-isolation", "flash-linear-attention==0.6.0", "causal-conv1d==1.7.0"], stdout=log, stderr=subprocess.STDOUT, check=True)
-b1 = measure("b1-fast")
-assert b0["gpu_name"] == b1["gpu_name"] and b0["dtype"] == b1["dtype"]
-assert b0["torch_version"] == b1["torch_version"]
-assert b0["packages"] == b1["packages"]
+if "b0" in ARMS:
+    b0 = measure("b0-torch")
+if "b1" in ARMS:
+    with (WORK / "b1-install.log").open("x") as log:
+        run_stage([sys.executable, "-m", "pip", "install", "--no-build-isolation", "flash-linear-attention==0.6.0", "causal-conv1d==1.7.0"], stdout=log, stderr=subprocess.STDOUT, check=True)
+    b1 = measure("b1-fast")
+if len(ARMS) == 2:
+    assert b0["gpu_name"] == b1["gpu_name"] and b0["dtype"] == b1["dtype"]
+    assert b0["torch_version"] == b1["torch_version"]
+    assert b0["packages"] == b1["packages"]
 """),
     ]
     cells[0]["source"].append("\nSMOKE = " + repr(args.smoke) + "\n")
+    cells[0]["source"].append("SAMPLES = " + repr(selection["samples"]) + "\n")
+    cells[0]["source"].append("ARMS = " + repr(selection["arms"]) + "\n")
     notebook = {
         "cells": cells,
         "metadata": {
