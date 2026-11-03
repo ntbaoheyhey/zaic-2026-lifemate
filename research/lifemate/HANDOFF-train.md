@@ -1,17 +1,17 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T03:12:46+07:00, commit nền 3d440dd
+# HANDOFF v7 Phiên B (Train) — 2026-11-04T03:28:25+07:00, commit nền ac40e1a
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
-- acc2: v6-ft-fast-epoch-01 gửi 00:32:48 VN; RUNNING xác minh 2026-11-04T03:12:17+07:00. Log trực tiếp xác minh 59/131 update lúc 2026-11-04T03:06:29+07:00; ước tính cũ 5,435 giờ chưa tính setup/eval/I/O.
-- acc4: v6-ft-main-epoch-01 gửi 00:32:56 VN; RUNNING xác minh 2026-11-04T03:12:19+07:00. Log trực tiếp xác minh 49/307 update lúc 2026-11-04T03:07:35+07:00; ước tính cũ 15,238 giờ, cần resume sau phiên 11 giờ.
-- Kiểm LLM tiếp không trước 2026-11-04T03:27:17+07:00; không push lại. Giữ nguyên checkpoint, dữ liệu và source đã gửi.
-- acc5: v7-b-asr2-epoch-01 gửi private 2026-11-04T02:57:04+07:00 từ checkpoint-5/792; RUNNING lúc 2026-11-04T03:12:21+07:00. Kiểm tiếp không trước 2026-11-04T03:27:21+07:00.
+- acc2: v6-ft-fast-epoch-01 gửi 00:32:48 VN; RUNNING xác minh 2026-11-04T03:27:39+07:00. Log 66/131 update lúc 03:23:36 VN; ước tính cũ 5,435 giờ chưa tính setup/eval/I/O.
+- acc4: v6-ft-main-epoch-01 gửi 00:32:56 VN; RUNNING xác minh 2026-11-04T03:27:41+07:00. Log 55/307 update lúc 03:23:36 VN; ước tính cũ 15,238 giờ, cần resume sau phiên 11 giờ.
+- Kiểm tiếp cả ba job không trước 03:42:43 VN; không push lại. Giữ nguyên checkpoint, dữ liệu và source đã gửi.
+- acc5: v7-b-asr2-epoch-01 gửi private 02:57:04 VN từ checkpoint-5/792; RUNNING lúc 2026-11-04T03:27:43+07:00. Tiến độ trainer ghi log nội bộ, chưa có update mới được xác minh.
 ## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
 - Chưa có adapter LLM mới được heldout chọn. ASR v6 hiện có ở models/v6-asr-ft-8bit-01 và models/p2-asr-ft-396-fp16-v5-02; không nhận là model do phiên B v7 giao.
 ## Đã xong
 - Đọc AGENTS/HANDOFF/state/BEST; prompt v7 mới thay phạm vi v6 của riêng phiên B. Không sửa state, BEST hay reservation của phiên A.
 - Tạo worktree .worktrees/train, nhánh codex/lifemate-train từ 198f4af; symlink outputs/models và credentials local. Chỉ commit/push nhánh này, không PR riêng.
 - Tạo đúng một heartbeat “LifeMate v7 B — tiếp tục mỗi giờ”, id lifemate-v7-b-ti-p-t-c-m-i-gi. Không thay lịch của phiên khác.
-- Kiểm PID/command/start time: chưa thấy tiến trình model Mac tại lúc mở lại. Phiên B không chiếm khe model của A.
-- 468 unittest PASS (outputs/logs/v7-b-tests-10.log), Ruff lint/format 319 file PASS; 2 kiểm Torch CPU merge PASS. Thêm 2 epoch có test, fix generation-config và chọn best heldout; converter MLX ép CPU.
+- Kiểm PID/command/start time: A chạy gold từ 03:19:56 VN, supervisor59796/worker59797. B không chiếm khe model Mac; CPU merge phải kiểm lại RAM và chạy nice.
+- 473 unittest PASS với DATA_ROOT và PYTHONPATH (outputs/logs/v7-b-tests-12.log), Ruff lint/format 321 file PASS. Hai kiểm Torch CPU merge đã PASS; converter MLX ép CPU.
 - Base LLM models/hf-qwen3.5-4b khớp pin và mọi byte với cả hai smoke. CPU merge dùng ../../.venv-torch-check/bin/python; MLX dùng ../../.venv-full/bin/python.
 - Chuẩn bị continuation ASR bằng snapshot payload của smoke, giữ mọi byte source/config/data/dependency thay vì dựng lại từ source mới.
 - scripts/check_training_jobs.py đọc đúng enum/legacy CLI, chỉ acc2/acc4/acc5, khóa state atomic, giữ metadata và cách kiểm 15 phút cả khi lỗi. Không in danh tính/token.
@@ -23,7 +23,7 @@
 - B2: gộp CPU nice, xác minh từng lớp và tensor, chuyển MLX4 cùng quantization control, ghi atomic outputs/handoff/models.json.
 - B3: checkpoint 396 không thể đổi epoch rồi resume; smoke train mới 2 epoch đã qua. Continuation từ checkpoint-5 giữ mọi byte source/config/data/dependency, chỉ đổi ID và cờ smoke/resume; 4/4 preflight PASS.
 - Chỉ journal run do B quản lý vào research/lifemate/experiments-train.jsonl; không lặp row lịch sử v6.
-- Render CPU outputs/v7-b-asr-mix4-bundle-01 đã xong: 178 ví dụ ASR riêng, 712 lượt/2.984 lượt train. Mọi row cũ/target giữ nguyên; 91 heldout byte-identical. Chưa train, chờ config B1.
+- ASR-mix4 đã render: 178 ví dụ ASR riêng, 712/2.984 lượt train; 91 heldout byte-identical. Preparer mới giữ runtime/config baseline, chỉ đổi exposure; 5 test gồm preflight4 và audit dữ liệu thật cả fast/main PASS. Chưa chọn config/chưa push.
 - scripts/register_training_model.py kiểm hash FP16/MLX, provenance, tensor; ghi atomic và giữ metadata A khi đăng ký lại. Chưa có model ready.
 ## Giờ GPU (acc2, acc4, acc5)
 - Quota: acc2 dùng 3,20h/còn 26,80h và acc4 2,31h/27,69h lúc 02:27; acc5 1,10h/còn 28,90h lúc 02:50. Smoke tiêu khoảng 0,12h theo quota làm tròn. Inventory acc5 không có job khác mới chạy.
