@@ -1,4 +1,4 @@
-# HANDOFF Phiên 2 (Mac) — 2026-11-03T21:32:09+07:00, commit nền a2273a8
+# HANDOFF Phiên 2 (Mac) — 2026-11-03T22:01:36+07:00, commit nền b7157ed
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
 Ưu tiên mới: fine-tune cả LLM và ASR trước; 5 job prompt/controller chưa chạy đã được giữ chờ trong state.
 M4 audio hoàn tất 152/152 lúc 20:26:20, returncode=0; supervisor/worker cũ 62266/62267 đã thoát.
@@ -6,7 +6,8 @@ L5 giữ theo v5 latency: audio 14,818296, delta +0,375940, CI95 [0; 1,127820]; 
 R1 smoke 10 đã hoàn tất, 0 execution errors, 0 timeout, actual calls khớp; 5 event gom read.
 R1 full gold xong 152/152, hai PID đã thoát; delta −0,111975, gold-filter-fail, không chạy audio.
 ASR đã fine-tune đủ 396 bước, một epoch; model tại models/p2-asr-ft-396-fp16-v5-02, kiểm đúng 196 lớp gộp.
-LLM p2-ft-llm-efficient-s5-v5-01 đã gửi acc2 lúc 21:32:09; timeout 3.600 giây, chờ 5 optimizer update thành công.
+Acc2 p2-ft-llm-efficient-s5-v5-01 COMPLETE: 5 update thành công/40 ví dụ, 1.229,84 giây; peak 6,60/5,77 GiB.
+Acc3 p2-ft-llm-fla-s5-v5-01 đã gửi 22:01:36, timeout 3.600 giây; chỉ đổi backend linear attention sang FLA 0.6.0.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST mới C1+L3+E5+L5: native, block-repeated-calls, min-generation-seconds=3; bank E5-v4-02, budget 2.048 token.
 LLM Qwen3.5-4B 4-bit; ASR Qwen3-ASR 0.6B 8-bit, Vietnamese; không context/postprocess/adapter.
@@ -20,14 +21,15 @@ M3 A1: 15,911654, delta +1,469298, CI [−0,768405; 4,147165], timeout 9; discar
 M4 gold: 32,425856, delta +0,614035, CI [0; 1,622807], timeout 5→1; diagnostic pass, một journal row cũ được giữ.
 M4 audio: keep-v5-latency; summary research/lifemate/m4-l5-audio-v5-summary.json, đã journal đúng một dòng.
 R1 đã tích hợp cờ batch-grounded-reads mặc định tắt; full gold trượt, không đưa vào BEST.
-P2: 365 tests với dữ liệu và Ruff xanh; QLoRA retry qua CPU preflight bốn bố cục; không có kết luận chất lượng mới.
+P2: 367 tests với dữ liệu, một kiểm gradient Torch riêng và Ruff xanh; hai notebook qua preflight bốn bố cục.
 M5 E13 prompt/renderer đã có code/test, chưa evaluation. M6 E5a có 530 train từ T009 ASR, chưa evaluation.
 ## Task kế tiếp và hàng đợi
-Yêu cầu mới ưu tiên fine-tune hai model; ASR xong, LLM retry dùng SDPA efficient và loss scale128.
-K3 NF4 trước chưa có optimizer update do tràn số/hết 900 giây. Retry giữ nguyên dữ liệu/cap6144/layer/LR.
+Yêu cầu mới ưu tiên fine-tune hai model; ASR xong, LLM đã học thử đúng 5 bước, chưa xong epoch.
+Cap6144 chỉ giữ 1.044 ví dụ/386 nguồn; cap8072 giữ đủ 2.450 ví dụ/803 nguồn trong bundle E5 đã kiểm.
 State p2_v5.m7_read_batch giữ base/patch/integrated hash; không áp lại patch đã tích hợp.
 R1 gold đã journal một dòng và một summary. E13/E5a cùng R1 audio giữ chờ theo ưu tiên người dùng.
-Khi QLoRA smoke qua, resume cùng provenance tới 50 update rồi hoàn tất epoch; không đổi dữ liệu hoặc cờ giữa resume.
+Đo FLA trước; nếu qua, thử cap8072 bằng run mới để giữ nhiều dữ liệu. Không resume checkpoint6144 vào dữ liệu8072.
+Sau khi chốt runtime/cap, dùng prepare_p2_llm_continuation.py để resume đúng hash tới50 rồi hết epoch, không đổi provenance.
 Nếu BEST đổi tiếp, sửa cờ kế thừa của các queue chưa chạy; mỗi thí nghiệm một yếu tố, giữ source đang dùng bất biến.
 ## Ngân sách (dev-B x/6)
 Dev-B 2/6; validation 0/2 thuộc Phiên 1. M8 chưa đủ điều kiện: tăng audio so E5 chỉ +0,375940, dưới +3.
