@@ -53,6 +53,7 @@ Torch chọn bfloat16 vì tính cả BF16 mô phỏng. Chưa có smoke50 hoặc 
 Base đếm thực 4.539.265.536 và adapter 16.232.448 tham số ở mỗi run K3; ASR chưa load trong run train.
 K1 bản 02 lỗi trước model load vì Kaggle tự giải nén archive; đã kiểm qua danh sách file dataset.
 Bản 03 chuẩn bị: K3 native FP16, decoder layer chia qua hai GPU; K1 nhận cả archive và payload.
-Ba notebook mới giữ dataset private hiện có qua version; chưa gửi chạy tại thời điểm cập nhật này.
+Ba notebook bản 03 đã gửi: acc2 lúc 19:04:03, acc3 lúc 19:07:22 và acc1 lúc 19:07:25 VN.
+Dataset được version trên bản private hiện có để giữ quyền nhóm; chưa có kết quả hoàn tất.
 K5 training-data đã tạo: 972 nguồn/3166 audio train, 108 nguồn/350 audio heldout; không hash audio giao nhau.
 361 unittest và ba kiểm loss/gradient trên tensor CPU xanh; chưa kiểm được multi-GPU bằng CPU.

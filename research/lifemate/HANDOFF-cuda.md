@@ -1,10 +1,13 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 17:12 VN, commit nền 95fd861
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 19:12 VN, commit nền fb3545b
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
-Ba job bản 02 đã ERROR, results tải đủ. Chưa có job GPU mới đang chạy.
-K3 acc2/acc3 OOM trên một T4: cần thêm 3,36 GiB. PyTorch chọn BF16 mô phỏng trên SM75.
-K1 acc1 dừng trước model load: Kaggle giải nén archive thành payload nên không còn bundle.tar.gz.
-Bản 03 đã sửa input, native dtype và chia layer hai GPU; sắp version dataset rồi push.
-Safari vẫn dừng điều khiển; chỉ dùng CLI và CPU local.
+Người dùng đã xác nhận lại tiếp tục Phiên 1; giữ nguyên job Mac của Phiên 2 và không điều khiển Safari.
+Ba notebook private version 1 đã được Kaggle nhận; chưa có số đo CUDA hoàn tất.
+K3 acc2: notebook-zaic26-k3-e5-lr1e4-v5-03, gửi 19:04:03 VN; kiểm từ 19:14:03.
+K3 acc3: notebook-zaic26-k3-e5-lr5e5-v5-03, gửi 19:07:22 VN; kiểm từ 19:17:22.
+K1 acc1: notebook-zaic26-k1-e5-audio-backends-v5-03, gửi 19:07:25 VN; kiểm từ 19:17:25.
+Thời gian xong chưa biết; state đã đối chiếu cả ba log push để tránh gửi trùng.
+Bản 03 sửa native FP16/hai GPU cho K3 và đầu vào archive/payload cho K1.
+Lịch 15 phút giữ nguyên; CLI/CPU local tiếp tục, không inference hoặc train trên Mac.
 ## Best đang đóng gói (theo BEST.json, commit)
 C1+L3+E5; remote BEST c90644b, native, block-repeated-calls, bank E5, budget 2048.
 Không adapter, ASR context/postprocess none. Không inference/train trên Mac.
@@ -21,12 +24,12 @@ Năm lượt Kaggle lỗi đã có đúng một journal row mỗi lượt, chưa
 K5 bundle CPU: 972 nguồn/3166 audio train, 108 nguồn/350 audio heldout, không hash audio trùng giữa hai phần.
 Trainer Qwen chính thức đã ghim; K5 còn cần LoRA và tích hợp runtime, chưa chạy model.
 ## Task kế tiếp
-Commit/push code; version ba dataset hiện có để giữ quyền nhóm và lịch sử, rồi push ba notebook bản 03.
+Theo dõi ba job bản 03 cách ít nhất 10 phút; tải results vào thư mục riêng, chấm và ghi đúng một journal row mỗi run.
 Giữ nguyên output cũ; theo dõi job cách ít nhất 10 phút. K5 trainer làm khi GPU chạy.
 K2 đủ 152 audio sau khi chọn backend; gold giữ local theo mục 1.2.
 ## Tài khoản Kaggle (acc1–acc5: dùng được không, giờ GPU đã dùng, job)
 Quota thiết lập: acc1 2,46/30 giờ; acc2–acc5 0/30 giờ; cần cập nhật sau các lượt lỗi.
-K3 acc2/acc3 và K1 acc1 bản 02 đã kết thúc; bản 03 chưa gửi.
+K3 acc2/acc3 và K1 acc1 bản 03 đã gửi; quota sẽ kiểm lại cùng trạng thái job.
 ## Validation (y/2)
 0/2; chỉ mở sau khi có ứng viên đủ số CUDA dev-A audio.
 ## Đã bỏ qua vì bị cấm
