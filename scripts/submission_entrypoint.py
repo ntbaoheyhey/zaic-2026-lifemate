@@ -277,6 +277,7 @@ def main():
     p.add_argument("--split", choices=SPLITS)
     p.add_argument("--output", type=Path, default=Path("result/submission.jsonl"))
     p.add_argument("--dev-a-bundle", type=Path)
+    p.add_argument("--dev-a-limit", type=int)
     p.add_argument("--resume", action="store_true")
     args = p.parse_args()
     if args.input is None:
@@ -296,6 +297,10 @@ def main():
         if layout["folder"] != (args.dev_a_bundle / "data/train").resolve():
             raise ValueError("Dev-A bundle must be the actual input folder")
     rows = read_jsonl(layout["input"])
+    if args.dev_a_limit is not None:
+        if dev_bundle is None or not 1 <= args.dev_a_limit <= len(rows):
+            raise ValueError("A bounded prefix requires the audited dev-A bundle")
+        rows = rows[: args.dev_a_limit]
     ids = [row["id"] for row in rows]
     if not ids or any(
         not isinstance(sid, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", sid)
@@ -412,7 +417,9 @@ def main():
         },
     )
     with RunStore(output, metadata, ids, resume=args.resume) as store:
-        run_guarded_samples(rows, store, worker, output.with_suffix(".watchdog"))
+        run_guarded_samples(
+            rows, store, worker, output.with_suffix(".watchdog"), check_first=5
+        )
         store.update_metadata(
             {
                 "status": "complete",

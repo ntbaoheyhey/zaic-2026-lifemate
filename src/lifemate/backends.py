@@ -3,6 +3,7 @@ from __future__ import annotations
 import copy
 import time
 
+from .numerics import FiniteLogits
 from .telemetry import reset_metrics
 
 
@@ -181,7 +182,11 @@ class TransformersBackend:
     def complete(self, messages, max_tokens, deadline, tools=None):
         reset_metrics(self)
         import torch
-        from transformers import StoppingCriteria, StoppingCriteriaList
+        from transformers import (
+            LogitsProcessorList,
+            StoppingCriteria,
+            StoppingCriteriaList,
+        )
 
         first_token_at = []
 
@@ -213,6 +218,7 @@ class TransformersBackend:
                 max_new_tokens=max_tokens,
                 do_sample=False,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
+                logits_processor=LogitsProcessorList([FiniteLogits()]),
             )
         ended_at = time.monotonic()
         self.last_generated_tokens = output.shape[-1] - size

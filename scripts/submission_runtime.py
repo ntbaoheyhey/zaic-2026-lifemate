@@ -215,13 +215,23 @@ class HardWatchdog:
         return result
 
 
-def run_guarded_samples(rows, store, watchdog, attempts):
+def run_guarded_samples(rows, store, watchdog, attempts, *, check_first=0):
     """Recover durable outcomes; never re-execute interrupted/uncertain attempts."""
     attempts = Path(attempts)
     completed = set(store.completed)
+    prefix_errors = 0
     try:
         for index, row in enumerate(rows):
+            if check_first and index == check_first and prefix_errors:
+                raise ValueError(
+                    "CUDA smoke prefix has execution errors; preserve outcomes"
+                )
             if row["id"] in completed:
+                if index < check_first:
+                    previous = attempts / f"{index:06d}" / "outcome.json"
+                    prefix_errors += bool(
+                        json.loads(previous.read_text())["trace"].get("execution_error")
+                    )
                 continue
             directory = attempts / f"{index:06d}"
             if directory.exists():
@@ -234,6 +244,12 @@ def run_guarded_samples(rows, store, watchdog, attempts):
             else:
                 result = watchdog.run(row, directory)
             store.append(result["prediction"], result["trace"])
+            if index < check_first:
+                prefix_errors += bool(result["trace"].get("execution_error"))
+        if prefix_errors:
+            raise ValueError(
+                "CUDA smoke prefix has execution errors; preserve outcomes"
+            )
     finally:
         watchdog.close()
 

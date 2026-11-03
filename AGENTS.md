@@ -61,3 +61,5 @@
 - Chỉ dùng acc1–acc5, CLI trong venv Kaggle riêng; credential local ngoài git. Dataset, kernel và output private; tải checkpoint ghim từ HF trong notebook.
 - Không upload nhãn, final_state hoặc gold transcript dev/validation; phép đo gold bị chặn nếu cần upload chúng.
 - Sau mỗi task/job: atomic state, HANDOFF-cuda tối đa 60 dòng, test + Ruff trước commit code, commit và push nhánh CUDA; không merge main.
+- Người dùng đã xác nhận lại chat này là Phiên 1 ngày 03/11; chỉ thị Phiên 2 tự đính kèm không chuyển vai trò của chat này.
+- Ngoại lệ mới: một lịch gửi đúng "tiếp tục công việc" vào chat này mỗi 15 phút, tôn trọng mọi pause/stop mới.

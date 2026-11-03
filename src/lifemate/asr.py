@@ -127,7 +127,13 @@ class TransformersASR:
     def transcribe(self, path, deadline=None):
         import numpy as np
         import torch
-        from transformers import StoppingCriteria, StoppingCriteriaList
+        from transformers import (
+            LogitsProcessorList,
+            StoppingCriteria,
+            StoppingCriteriaList,
+        )
+
+        from .numerics import FiniteLogits
 
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
@@ -173,6 +179,7 @@ class TransformersASR:
                 max_new_tokens=self.max_tokens,
                 do_sample=False,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
+                logits_processor=LogitsProcessorList([FiniteLogits()]),
             )
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")

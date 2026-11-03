@@ -33,6 +33,27 @@ def input_fixture(folder, split):
 
 
 class SubmissionEntrypointTests(unittest.TestCase):
+    def test_diagnostic_limit_is_rejected_for_test_data(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            input_fixture(root / "provided", "private_test")
+            args = [
+                "entry",
+                "--package",
+                "unused",
+                "--input",
+                str(root / "provided"),
+                "--output",
+                str(root / "result/submission.jsonl"),
+                "--dev-a-limit",
+                "20",
+            ]
+            with (
+                patch.object(sys, "argv", args),
+                self.assertRaisesRegex(ValueError, "audited dev-A"),
+            ):
+                main()
+
     def test_host_source_must_match_the_frozen_package_before_inference(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
