@@ -1,7 +1,7 @@
-# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T06:24:44+07:00, commit nền 7627eec
+# HANDOFF v7 Phiên C (Deploy) — 2026-11-04T06:28:14+07:00, commit nền cff557f
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
 acc3 ASR2-s20-01 đã push version1 lúc06:24:13, T4/FP16, budget3600 giây; kiểm status sớm nhất06:34:13.
-Dataset ASR2 smoke private acc3 READY; full152 upload acc1 từ06:13:40/PID97465, chưa push GPU.
+Dataset ASR2 smoke acc3 READY; full152 đã upload private acc1, chờ server xử lý và smoke; chưa push GPU.
 Hai gói preflight4 PASS và khớp BEST/hash notebook; giữ inference source exact-cache và few-shot2048.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST mới C1+L3+E5+L5+ASR2: Mac18,283873; timeout2/152; P95 27,3591 giây. Chưa có CUDA152 cho ASR2.
@@ -32,6 +32,7 @@ Lịch duy nhất LifeMate v7 C — tiếp tục mỗi giờ ACTIVE; giữ để
 Acc1 còn22,87 giờ, acc3 còn27,21 giờ lúc06:12; inventory mới và job gần nhất của cả hai COMPLETE.
 Nếu cả hai hết giờ thì chờ reset07/11 07:00 VN; không mượn acc2/acc4/acc5.
 ## Việc người dùng làm
+acc1, dataset ASR2-a152-01: https://www.kaggle.com/datasets/nguynlthanhhuy/lifemate-v7-c-asr2-a152-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
 acc3, ASR2-s20-01: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v7-c-asr2-s20-01; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v7-c-asr2-s20-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
 acc3, dataset lifemate-v7-c-asr2-s20-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
 acc3, v7-c-fs1024-s20-01: notebook https://www.kaggle.com/code/hangnguyen12345/notebook-zaic26-v7-c-fs1024-s20-01; dataset https://www.kaggle.com/datasets/hangnguyen12345/lifemate-v7-c-fs1024-s20-01; mở Share, thêm group Zalo AI Challenge 2026, quyền xem; giữ private.
