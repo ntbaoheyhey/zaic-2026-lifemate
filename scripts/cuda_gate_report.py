@@ -144,7 +144,9 @@ def report(results, arm, root, manifest, deployment_run):
     if digest(results / "package.json") != run["config"]["package_sha256"]:
         raise ValueError("Returned package hash differs from run provenance")
     if (
-        run["dataset_sha256"] != record["input_sha256"]
+        len(predictions) != record["samples"]
+        or package.get("template_sha256") != record["frozen_package_sha256"]
+        or run["dataset_sha256"] != record["input_sha256"]
         or run["manifest_sha256"] != record["bundle_sha256"]
         or any(
             run["source_sha256"].get(k) != v

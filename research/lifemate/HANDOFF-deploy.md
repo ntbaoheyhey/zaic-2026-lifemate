@@ -1,7 +1,7 @@
 # HANDOFF v7 Phiên C (Deploy) — 2026-11-04T02:26:09+07:00, commit nền 198f4af
 ## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, dự kiến xong)
-acc3 v6-cuda-eos-s20-01 SUBMITTED lúc 2026-11-04T02:27:54+07:00; budget 3600 giây, chưa xác minh giờ bắt đầu GPU.
-Kiểm status sớm nhất 2026-11-04T02:37:54+07:00; không kiểm dày hơn 10 phút.
+acc3 v6-cuda-eos-s20-01 RUNNING lúc 02:38:19 VN; gửi 02:27:54, budget 3600 giây.
+Kiểm status sớm nhất 2026-11-04T02:48:19+07:00; không kiểm dày hơn 10 phút.
 ## Cổng CUDA (cấu hình, GPU, điểm, timeout, P95, qua/không)
 BEST C1+L3+E5+L5; audio Mac 14,818296, timeout 1/152, P95 28,0554 giây.
 EOS2 cũ T4/FP16: 0/2 timeout, 0 lỗi, 0 mẫu không call, P95 16,8046; chưa qua cổng 152.
