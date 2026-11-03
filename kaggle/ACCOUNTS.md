@@ -8,8 +8,8 @@ credential mặc định, không ghi token hoặc danh tính vào git. Cấu hì
 | Tài khoản | GPU đã dùng/cấp | Việc |
 |---|---:|---|
 | acc1 | 4,51/30 giờ | K1 smoke → backend → K2 audio; gold sau audio nếu còn giờ |
-| acc2 | 0,20/30 giờ | K3 LoRA E5 LR 1e-4 |
-| acc3 | 0,16/30 giờ | Chờ acc2 qua 50 update trước LR 5e-5 |
+| acc2 | 0,29/30 giờ | K3 LoRA E5 LR 1e-4 |
+| acc3 | 0,16/30 giờ | Đối chứng ASR heldout khi trống; LLM LR 5e-5 vẫn chờ acc2 qua 50 update |
 | acc4 | 0/30 giờ | K2 audio rồi K4 adapter |
 | acc5 | 0,18/30 giờ | K5 ASR rồi K6/K8 |
 
@@ -59,3 +59,6 @@ Mỗi tài khoản tối đa một job GPU; quota còn dưới 3 giờ thì khô
 Đã kiểm lại help CLI 2.2.5 cho kernels push, datasets create/version: không có
 cờ group/share. Metadata public không có trường group. Người dùng đã yêu cầu
 bỏ qua điều tra sharing. Chỉ ghi pending trong group_sharing; không thao tác trình duyệt.
+
+Điều phối 20:36 VN: dùng acc3 đang trống cho ASR gốc/heldout trong lúc acc5 train ASR.
+Không mở nhánh LR LLM thứ hai; acc4 vẫn dành cho K2 audio ưu tiên.

@@ -1,8 +1,8 @@
-# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:33 VN, commit nền d70a292
+# HANDOFF Phiên 1 (CUDA) — 03/11/2026 20:36 VN, commit nền 529ba9a
 ## Đang làm (task, job Kaggle đang chạy: tài khoản, slug, bắt đầu lúc, dự kiến xong)
 Tiếp tục CUDA theo v5.1; người dùng đã dừng trình duyệt và yêu cầu bỏ qua sharing.
 Acc1 K1 B1 RUNNING lúc 20:26:50; lần kiểm kế tiếp từ 20:36:50, không push lại.
-Acc2 K3 smoke02 ERROR: cap6144 vẫn OOM backward 2,21 GiB; đang chuẩn bị bậc NF4.
+Acc2 đã gửi K3 NF4 smoke lúc 20:34:40; kiểm từ 20:44:40, timeout 15 phút.
 Acc5 K5 resume RUNNING lúc 20:32:17; kiểm tiếp từ 20:42:17, timeout job 3 giờ.
 Đây là thời điểm gửi, chưa xác nhận thời điểm bắt đầu GPU; không push trùng.
 ## Best đang đóng gói (theo BEST.json, commit)
@@ -22,9 +22,10 @@ K3 cap6144 giữ 1044 train/48 heldout; bỏ 1347 gold+59 ASR train và 43 gold 
 K3 map không chồng đã qua forward; bậc NF4 giữ GPU/cap/layer/LR, compute FP16 và LoRA FP32.
 K5 resume checkpoint-5 đã kiểm trainer/data/config cùng optimizer/scheduler/scaler/RNG.
 K5 input eval chỉ ID/audio: 108 nguồn/350 audio heldout train, 152 nguồn/534 audio dev-A.
-Scorer ASR local kiểm cùng GPU/dtype/source; chưa chạy inference eval hoặc giữ adapter.
+ASR base smoke trên acc3 đã qua preflight; tài khoản trống, nhánh LLM vẫn chờ acc2 qua 50.
+Scorer ASR local kiểm cùng GPU/dtype/source; chưa có quality eval hoặc adapter được giữ.
 Journal có 13 run; không ghi đè outcome hoặc chạy lại T009.
-385 unittest với LIFEMATE_DATA_ROOT và Ruff xanh; các kiểm CPU trước vẫn giữ.
+386 unittest với LIFEMATE_DATA_ROOT và Ruff xanh; các kiểm CPU trước vẫn giữ.
 Checklist/triển khai đã sửa đúng E5, K1/K2/K7/K10; image v4 chưa tương đương CUDA 2.11.
 ## Task kế tiếp
 K1 B1 smoke qua mới gửi full20, rồi K2 đủ 152 audio trước gold.

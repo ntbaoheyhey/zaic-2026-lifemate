@@ -41,6 +41,7 @@ def find_bundle(root, kind):
         "audio": "package.json",
         "llm-train": "manifest.json",
         "asr-train": "bundle-manifest.json",
+        "asr-eval": "bundle-manifest.json",
     }
     result = []
     for marker in Path(root).rglob(markers[kind]):
@@ -56,9 +57,12 @@ def find_bundle(root, kind):
             valid = (candidate / "config.json").is_file()
         else:
             candidate = marker.parent
-            valid = (
-                json.loads(marker.read_text()).get("kind") == "k5-native-asr-lora-v5"
+            expected_kind = (
+                "k5-native-asr-lora-v5"
+                if kind == "asr-train"
+                else "k5-cuda-asr-eval-v51"
             )
+            valid = json.loads(marker.read_text()).get("kind") == expected_kind
         if valid:
             result.append(candidate)
     return result
@@ -71,7 +75,13 @@ def prepare_input(input_root, temporary, kind):
     archives = [
         p
         for p in Path(input_root).rglob("*.tar.gz")
-        if p.name in {"bundle.tar.gz", "asr-training.tar.gz", "training.tar.gz"}
+        if p.name
+        in {
+            "bundle.tar.gz",
+            "asr-training.tar.gz",
+            "training.tar.gz",
+            "asr-eval.tar.gz",
+        }
     ]
     candidates = find_bundle(input_root, kind)
     if len(archives) + len(candidates) != 1:
@@ -123,6 +133,16 @@ def prepare_input(input_root, temporary, kind):
             or config["model"]["revision"] != entry["base_revision"]
         ):
             raise ValueError("Training model differs from allowlisted base pin")
+    elif kind == "asr-eval":
+        manifest = verify_files(bundle, "bundle-manifest.json")
+        sys.path[:0] = [str(bundle / "scripts"), str(bundle / "src")]
+        from asr_cuda_eval import verified_requests
+
+        selection, requests = verified_requests(bundle / "evaluation-data")
+        registry = json.loads((bundle / "models.json").read_text())
+        if not registry["qwen3-asr"].get("base_revision"):
+            raise ValueError("ASR model pin missing")
+        config = {"partition": selection["partition"], "sources": len(requests)}
     else:
         manifest = verify_files(bundle, "bundle-manifest.json")
         sys.path[:0] = [str(bundle / "scripts"), str(bundle / "src")]

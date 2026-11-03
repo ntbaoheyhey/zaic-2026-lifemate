@@ -11,6 +11,53 @@ from prepare_kaggle_v5_audio import measurement_selection
 
 
 class KagglePreflightTests(unittest.TestCase):
+    def test_asr_eval_exact_setup_passes_four_layouts_without_loading_weights(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            payload = root / "dataset"
+            data = payload / "evaluation-data"
+            (data / "audio").mkdir(parents=True)
+            (data / "audio/synthetic.wav").write_bytes(b"synthetic")
+            (data / "requests.json").write_text(
+                json.dumps([{"id": "synthetic", "audio": ["audio/synthetic.wav"]}])
+            )
+            (data / "manifest.json").write_text(
+                json.dumps(
+                    {
+                        "kind": "cuda-asr-eval-v1",
+                        "partition": "train-heldout",
+                        "ids": ["synthetic"],
+                        "files_sha256": {
+                            str(p.relative_to(data)): sha256_file(p)
+                            for p in data.rglob("*")
+                            if p.is_file()
+                        },
+                    }
+                )
+            )
+            (payload / "models.json").write_text(
+                '{"qwen3-asr":{"base_revision":"pinned"}}'
+            )
+            (payload / "bundle-manifest.json").write_text(
+                json.dumps(
+                    {
+                        "kind": "k5-cuda-asr-eval-v51",
+                        "files_sha256": {
+                            str(p.relative_to(payload)): sha256_file(p)
+                            for p in payload.rglob("*")
+                            if p.is_file()
+                        },
+                    }
+                )
+            )
+            notebook = root / "notebook.ipynb"
+            notebook.write_text(
+                json.dumps({"cells": [setup_cell("asr-eval", "synthetic", "")]})
+            )
+            result = preflight(notebook, payload)
+            self.assertEqual(len(result["layouts"]), 4)
+            self.assertTrue(all(item["passed"] for item in result["layouts"]))
+
     def test_smoke_and_full_dev_a_selection_is_explicit(self):
         self.assertEqual(
             measurement_selection(152, "b1", False), {"samples": 152, "arms": ["b1"]}
