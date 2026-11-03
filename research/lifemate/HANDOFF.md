@@ -1,6 +1,6 @@
 # HANDOFF Phiên 2 (Mac) — 2026-11-03T16:05:10+07:00, commit nền e12ecfe
 ## Đang làm (task, bước, job đang chạy: PID, log, output, dự kiến xong)
-M2 đã hoàn tất; chỉ A1 bf16 qua bộ lọc. Chuẩn bị M3 agent audio smoke 10 rồi full 152; slot model rảnh.
+M3 smoke01 bị CLI từ chối trước khi nạp model vì dùng --limit; chuyển smoke02 sang manifest 10 mẫu có sẵn.
 Nguồn chỉ thị là codex-mega-prompt-v5-phien2.md; user_paused=false. Không tạo lịch định kỳ.
 ## Cấu hình tốt nhất (tóm BEST.json; điểm dev-A gold/audio)
 BEST.json vẫn C1+L3+E5: native, block-repeated-calls, bank outputs/e5-fewshot-bank-v4-02, budget 2.048.
