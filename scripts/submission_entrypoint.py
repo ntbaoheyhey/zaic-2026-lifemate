@@ -279,6 +279,9 @@ def main():
     p.add_argument("--dev-a-bundle", type=Path)
     p.add_argument("--dev-a-limit", type=int)
     p.add_argument("--resume", action="store_true")
+    p.add_argument(
+        "--cuda-attention", choices=("auto", "memory-efficient"), default="auto"
+    )
     args = p.parse_args()
     if args.input is None:
         p.error("Set LIFEMATE_DATA_ROOT or --input")
@@ -363,6 +366,7 @@ def main():
             for name in ("transformers", "tokenizers", "accelerate", "numpy")
         },
         "seed": 2026,
+        "attention_backend": args.cuda_attention,
     }
     config = runtime_config(package["config"])
     runtime_hashes = {
@@ -402,6 +406,7 @@ def main():
             "split": layout["split"],
             "model": str(model_dir),
             "asr_model": str(asr_dir),
+            "cuda_attention": args.cuda_attention,
             "config": config,
             "fewshot": {
                 "directory": str(

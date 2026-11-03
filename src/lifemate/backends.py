@@ -144,7 +144,7 @@ class MLXBackend:
 
 
 class TransformersBackend:
-    def __init__(self, model, context_limit=16384):
+    def __init__(self, model, context_limit=16384, cuda_attention="auto"):
         import torch
         from transformers import (
             AutoConfig,
@@ -170,9 +170,13 @@ class TransformersBackend:
             if config.model_type == "qwen3_5"
             else AutoModelForCausalLM
         )
+        from .cuda_attention import configure_attention
+
+        attention_options = configure_attention(cuda_attention)
         self.model = model_class.from_pretrained(
             model,
             torch_dtype=dtype,
+            **attention_options,
             device_map="auto",
             trust_remote_code=False,
             local_files_only=True,

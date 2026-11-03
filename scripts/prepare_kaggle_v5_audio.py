@@ -28,6 +28,9 @@ def main():
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--samples", type=int, choices=(20, 152), default=20)
     parser.add_argument("--backends", choices=("both", "b0", "b1"), default="both")
+    parser.add_argument(
+        "--cuda-attention", choices=("auto", "memory-efficient"), default="auto"
+    )
     args = parser.parse_args()
     selection = measurement_selection(args.samples, args.backends, args.smoke)
     job_id = args.job_id
@@ -134,17 +137,17 @@ def measure(arm):
     command = [sys.executable, str(PACKAGE / "scripts/submission_entrypoint.py"),
                "--package", str(PACKAGE), "--input", str(DATA / "data"),
                "--split", "train", "--dev-a-bundle", str(DATA), "--dev-a-limit", str(SAMPLES),
-               "--output", str(WORK / (arm + ".jsonl"))]
+               "--output", str(WORK / (arm + ".jsonl")), "--cuda-attention", CUDA_ATTENTION]
     with (WORK / (arm + ".log")).open("x") as log:
         result = run_stage(command, env=offline, stdout=log, stderr=subprocess.STDOUT, check=False)
     print({"arm": arm, "exit": result.returncode})
     assert result.returncode == 0, "Preserve failed artifacts; do not retry samples"
     summary = json.loads((WORK / (arm + ".summary.json")).read_text())
-    print({k: summary.get(k) for k in ("samples", "gpu_name", "dtype", "p50_seconds", "p95_seconds", "timeouts", "execution_errors", "cuda_peak_allocated_gib")})
+    print({k: summary.get(k) for k in ("samples", "gpu_name", "dtype", "p50_seconds", "p95_seconds", "timeouts", "execution_errors", "cuda_peak_allocated_gib", "cuda_peak_observed_gib", "cuda_peak_observed_samples")})
     assert summary["execution_errors"] == 0
     assert summary["samples"] == SAMPLES
-    assert summary["cuda_peak_allocated_gib"] is not None
-    assert all(__import__("math").isfinite(summary[k]) for k in ("p50_seconds", "p95_seconds", "cuda_peak_allocated_gib"))
+    assert summary["cuda_peak_observed_gib"] is not None
+    assert all(__import__("math").isfinite(summary[k]) for k in ("p50_seconds", "p95_seconds", "cuda_peak_observed_gib"))
     with (WORK / (arm + "-requirements.txt")).open("x") as out:
         subprocess.run([sys.executable, "-m", "pip", "freeze"], stdout=out, check=True)
     return summary
@@ -167,6 +170,7 @@ if len(ARMS) == 2:
     cells[0]["source"].append("\nSMOKE = " + repr(args.smoke) + "\n")
     cells[0]["source"].append("SAMPLES = " + repr(selection["samples"]) + "\n")
     cells[0]["source"].append("ARMS = " + repr(selection["arms"]) + "\n")
+    cells[0]["source"].append("CUDA_ATTENTION = " + repr(args.cuda_attention) + "\n")
     notebook = {
         "cells": cells,
         "metadata": {
