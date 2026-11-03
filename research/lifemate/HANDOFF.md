@@ -1,7 +1,7 @@
-# HANDOFF v7 Phiên A — 2026-11-04T03:19:39+07:00, commit nền 38e8a20
+# HANDOFF v7 Phiên A — 2026-11-04T03:19:57+07:00, commit nền 4345d3c
 ## Đang làm (job Mac: PID, log, dự kiến xong)
-A4 smoke2 đã xong exit0 lúc03:19:03; supervisor57913/worker57916 đã thoát. Chuẩn bị gold152. user_paused=false; lịch cũ v6 ACTIVE trỏ chat A v7.
---current-read-prompt mặc định tắt; smoke2 đủ output,0 timeout, actual calls2/5. Không kết luận chất lượng từ smoke; gold qua gate v4 mới chạy audio.
+A4 gold152 đang chạy: supervisor59796/worker59797, bắt đầu 2026-11-04T03:19:56+07:00; identity PID/command/start đã kiểm. Log outputs/logs/v7-a4-current-read-gold-01.log. Dự kiến khoảng40 phút theo control, chưa đo đủ.
+user_paused=false; lịch cũ v6 ACTIVE. Smoke2 đã qua; source giữ nguyên trong khi gold chạy. Chấm v4 khi đủ152, qua mới audio; BEST chưa đổi.
 ## BEST
 C1+L3+E5+L5 không đổi: gold32,425856; audio14,818296; timeout1/152, P95 28,0554 giây. ASR/LLM chưa fine-tune. Hai file BEST giống nhau.
 ## Đã xong
