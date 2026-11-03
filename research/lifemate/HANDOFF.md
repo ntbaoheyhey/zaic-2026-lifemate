@@ -14,11 +14,11 @@ A4 gold152:31,644215, delta−0,781642, CI95[−4,057018;2,473058]; timeout2 so1
 A4 CPU bổ sung trên gold control:38 cặp read lệch argument có cùng tên duy nhất;23 cặp thêm optional,12 lệch chuỗi strict,4 fuzzy,1 thiếu optional (nhóm chồng lấp).25 trường thừa đều không rỗng, không khớp default khai báo; chưa chứng minh nguyên nhân ngữ nghĩa.
 ## Hàng đợi Mac
 A3 ưu tiên nếu B giao LLM đã kiểm hash/tensor: gold152 theo v4 và guard ask_plus_action/rare rồi audio152. Hiện chưa có handoff model.
-A4 audio152 trên BEST chỉ thêm current-read-prompt; chọn theo v7 audio2.1. E5a rồi E13 trên BEST sau A4/A3, queue mới không dùng resume cũ.
+A4 audio152 trên BEST chỉ thêm current-read-prompt; chọn theo v7 audio2.1. ASR2 mới từ B: Mac ASR smoke2/152 trước agent audio; LLM sẵn vẫn ưu tiên. E5a rồi E13 sau fine-tune.
 E5a bank530 ví dụ train gốc và hash T009 đã kiểm. Chưa chạy model E5a/E13; nếu BEST đổi trước lượt chạy thì cập nhật cấu hình kế thừa.
 A2 chỉ khi BEST đổi, tối đa hai/ngày; kiểm cuda.json tránh trùng, đánh giá model B sẵn trước public. Dev-B khi audio hơn L5≥3; validation khi B xong và A3 đã đo hết.
 ## Model từ phiên B đã đo / đang chờ
-Chưa có outputs/handoff/models.json. B đã xuất ASR vòng 2 và đang đo ASR trên CPU; hai LLM vẫn RUNNING theo train-state. A không gọi/push Kaggle; chờ handoff hoàn chỉnh, kiểm pin/hash/tensor trước A3.
+B giao asr-ft-epoch2-01 lúc04:35:12: MLX8/FP16 full hash, đúng base/revision/licence, merged layer và tensor đã kiểm. CPU CER13,0063%, tên17/26; chưa có bằng chứng tốc độ Mac hoặc chất lượng agent. Hai LLM còn train; A không gọi Kaggle.
 Chưa merge nhánh B/C vì BEST chưa đổi và chưa cuối ngày; không sửa handoff/state của B/C. Giữ worktree và lịch sử CUDA.
 ## Submission public (bản, cấu hình, timeout, 0 call, điểm nếu có)
 pub-l5-01: L5, PASS634;5 timeout,149 mẫu0call; điểm người dùng báo18,87000. Không đọc prediction public hoặc dùng điểm tuning; pub-baseline-01 abandoned-by-user.
