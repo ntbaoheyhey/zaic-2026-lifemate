@@ -12,7 +12,7 @@ Chưa chạy. pub-l5-01 của A: 634 mẫu, 5 timeout, 149 mẫu không call. Kh
 Chưa build; daemon chưa chạy. Đã xác minh digest image pytorch2.11/cu130 linux/amd64 trong deploy-state.
 Đã thêm --cuda-dtype float16 cho LLM+ASR; 477 unittest/Ruff PASS, chưa đo CUDA flag mới. Không đổi snapshot chunk2048.
 ## Đã xong / Kế tiếp
-Cache exact-boundary mặc định tắt đã qua 488 unittest và Ruff330; kế tiếp snapshot riêng từ EOS20, chỉ đổi cache, chunk512.
+Exact-cache smoke20 đã đóng băng từ EOS2/EOS20, chỉ đổi cache, chunk512; preflight4 và 488 unittest/Ruff331 PASS.
 Đã tạo worktree codex/lifemate-deploy, symlink tương đối outputs/models/data-local và lưu prompt v7 C.
 Đã tạo đúng một lịch LifeMate v7 C — tiếp tục mỗi giờ; id lifemate-v7-c-ti-p-t-c-m-i-gi, ACTIVE.
 State riêng outputs/deploy-state.json ghi atomic; không sửa state hoặc reservation A/B.
