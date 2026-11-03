@@ -112,6 +112,7 @@ def prepare(job_id, run_ids, comparison, limit=None):
     write(directory / "run.json", spec)
     verify_input(directory, portable / "training")
     setup = "".join(notebook["cells"][0]["source"]).replace(smoke_id, job_id)
+    setup = setup.replace("\nimport math\n", "\n")
     setup += f"""
 evaluation_inputs = {{p.parent.resolve() for root in (INPUT, TEMP) for p in root.rglob("run.json")
                      if p.parent.name == "heldout-evaluation" and sha256_file(p) == {digest(directory / "run.json")!r}}}
@@ -122,6 +123,7 @@ evaluation_input = json.loads((EVALUATION / "run.json").read_text())
 if sha256_file(EVALUATION / "runtime.py") != evaluation_input["files_sha256"]["runtime.py"]:
     raise ValueError("Evaluation runtime hash differs")
 import importlib.util
+
 evaluation_spec = importlib.util.spec_from_file_location("heldout_input_check", EVALUATION / "runtime.py")
 evaluation_runtime = importlib.util.module_from_spec(evaluation_spec)
 evaluation_spec.loader.exec_module(evaluation_runtime)
