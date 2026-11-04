@@ -1,10 +1,10 @@
-# HANDOFF v8 Phiên R — 04/11/2026 16:03 VN — ACTIVE
+# HANDOFF v8 Phiên R — 04/11/2026 16:12 VN — ACTIVE
 ## Đang làm
 - Người dùng gửi codex-v8-R.md, cho tiếp tục; user_paused=false, đúng lịch B mỗi giờ ACTIVE theo v8 R đã xác minh. Làm một mình trong worktree train, nhánh codex/lifemate-train.
 - Các claim được chuyển A/C→P, B→R theo v8, giữ job/status. Chỉ R theo dõi acc7/acc8; không chạm job P hoặc tạo trùng.
 ## Job Kaggle
 - acc6: v8-r-acc6-gpu-recheck-01 COMPLETE/PASS15:28, T4×2/CUDA/Internet, smoke6,71s/cap300; quota29,99h; claim done, đã gỡ unavailable bằng khóa chung.
-- acc7 v7-b-main-resume-01 RUNNING15:46; log15:47 đạt283/307 update, không skip, budget đến18:47. Status tiếp từ16:01:43, log từ16:02:37; giữ snapshot và provenance.
+- acc7 v7-b-main-resume-01 RUNNING15:46; log16:03 đạt289/307 update, không skip, budget đến18:47. Status tiếp từ16:17:28, log từ16:18:46; giữ snapshot và provenance.
 - acc6 v8-r-asrctx-s2-01 COMPLETE/PASS; paired2, T4×2/FP16, context≤200, inference9,66s, hash đầy đủ; quota29,94h, dùng0,05h. Chỉ chứng minh đường chạy.
 - acc8 v8-r-asrctx-h350-01 RUNNING16:02, paired350 cùngASR2/runtime, private cap3600s, preflight4 PASS; status sau16:17. Giữ snapshot, không push trùng.
 - acc8 v72-b-acc8-gpu-smoke-01 COMPLETE; artifact PASS: đúng2 T4, Internet, elapsed≤300s, không model. Claim done và journal đúng1 row. Quota CLI30,00h sau smoke, độ phân giải0,01h nên không suy ra runtime bằng0.
@@ -18,7 +18,9 @@
 - R5 hoàn tất research-v8.md; chọn context ASR và constrained decoding sau audit lỗi parser. Không có audio-LLM mới được xác nhận đủ language/license/tensor/latency để chạy.
 ## Kế tiếp
 - R0 main terminal: thu metadata nhẹ rồi selected/boundary bằng collector đã có; chọn minimum heldout, kiểm4hash/tensor/CRC, smoke gộp rồi full trên Kaggle. Không tải/gửi lại9GB base.
-- R1 heldout-agent150 đã cố định, hash7230e71d…fb1876; không trùng train803/few-shot530/request-text. Chuẩn bị gold paired fast BEST so fewshot0, ghi needs cho main trước giao P.
+- R1 heldout-agent150 hash7230e71d…fb1876 độc lập train/E5/request-text; acc6 v8-r-fastpair-s2-02 RUNNING16:11, smoke2 paired E5/fewshot0, cap900s, status sau16:26. Runtime ghim BEST, PEFT0.21.2/FLA/exact-cache; s2-01 chỉ draft chưa push, giữ trong outputs.
+- R1 scorer phân biệt zero-call đúng/false-empty/timeout/parser; 517tests và Ruff PASS. Smoke đạt mới full150; gold không chứng minh nguyên nhân suy giảm audio.
+- R3/R4 audit931 train ngoàiheldout150: entity text hữu ích chủ yếu contacts.search (97/108); ID chiếm đa số nên không fuzzy-sửa ID. Read-before-write cao nhất41/43, chưa đủ để tự chèn không điều kiện.
 - R2 đang chạy ASR2 control/context cùngT4×2/FP16/pip; name recall tăng≥5 điểm phần trăm và CER không xấu mới giao P.
 - R3/R4 hậu xử lý argument/call đọc mặc định tắt, ngưỡng chỉ train, đo heldout trước giao; R5 nguồn sơ cấp≤2h, tối đa2 hướng mới; R6 theo kết luận R1 và giới hạn2 lần P loại.
 ## Model và ngân sách
@@ -28,4 +30,4 @@
 - Ba lỗi escape newline của lệnh resume inline đã xử lý bằng file riêng, không mutation trước lỗi. Không model Mac/dọn disk/helper/browser, không ghi BEST, main/force-push/portal/Drive.
 ## Việc người dùng làm
 - Share notebook smoke CPU/GPU acc8 và notebook/dataset main-resume/fast48 acc7 cho group Zalo AI Challenge 2026 quyền xem, giữ private. Link trong train-state local.
-- Share notebook/dataset heldout350 ASR context acc8, smoke ASR context acc6 và GPU recheck cho group Zalo AI Challenge 2026 quyền xem, giữ private; link trong train-state local. acc6 đã dùng được trong pool P/R.
+- Share notebook/dataset fastpair-s2-02 acc6, heldout350 ASR context acc8, smoke ASR context acc6 và GPU recheck cho group Zalo AI Challenge 2026 quyền xem, giữ private; link trong train-state local. acc6 đã dùng được trong pool P/R.

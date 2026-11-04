@@ -1,0 +1,2030 @@
+{
+  "partition": "original-train-excluding-heldout-agent",
+  "samples": 931,
+  "excluded_heldout": 150,
+  "heldout_ids_sha256": "7230e71de8107218a1c90411712fe3990753ffcbb3a01c951c16c88b20fb1876",
+  "split_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+  "argument_candidates": [
+    {
+      "tool": "smart_home.light_set",
+      "argument": "device_id",
+      "support": 79,
+      "exact_environment_matches": 79,
+      "ratio": 1.0,
+      "paths": {
+        "devices/[]/id": 79
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "bill_payment.pay",
+      "argument": "bill_id",
+      "support": 51,
+      "exact_environment_matches": 51,
+      "ratio": 1.0,
+      "paths": {
+        "bills/[]/id": 51
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "chat_ott.send_message",
+      "argument": "chat_id",
+      "support": 46,
+      "exact_environment_matches": 46,
+      "ratio": 1.0,
+      "paths": {
+        "chats/[]/id": 46
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "banking.transfer",
+      "argument": "from_account_id",
+      "support": 43,
+      "exact_environment_matches": 43,
+      "ratio": 1.0,
+      "paths": {
+        "accounts/[]/id": 43,
+        "transactions/[]/account_id": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "banking.transfer",
+      "argument": "beneficiary_id",
+      "support": 43,
+      "exact_environment_matches": 43,
+      "ratio": 1.0,
+      "paths": {
+        "beneficiaries/[]/id": 43,
+        "transactions/[]/beneficiary_id": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "weather.get_forecast",
+      "argument": "date",
+      "support": 29,
+      "exact_environment_matches": 29,
+      "ratio": 1.0,
+      "paths": {
+        "forecast/[]/date": 29
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "smart_home.climate_set",
+      "argument": "device_id",
+      "support": 25,
+      "exact_environment_matches": 25,
+      "ratio": 1.0,
+      "paths": {
+        "devices/[]/id": 25
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "gold_price.get_price",
+      "argument": "type",
+      "support": 23,
+      "exact_environment_matches": 23,
+      "ratio": 1.0,
+      "paths": {
+        "prices/[]/type": 23
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "bike_rental.reserve",
+      "argument": "bike_id",
+      "support": 22,
+      "exact_environment_matches": 22,
+      "ratio": 1.0,
+      "paths": {
+        "bikes/[]/id": 22
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "subscriptions.cancel",
+      "argument": "subscription_id",
+      "support": 22,
+      "exact_environment_matches": 22,
+      "ratio": 1.0,
+      "paths": {
+        "subscriptions/[]/id": 22
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "door_lock.set_lock",
+      "argument": "lock_id",
+      "support": 22,
+      "exact_environment_matches": 22,
+      "ratio": 1.0,
+      "paths": {
+        "locks/[]/id": 22
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "household_chores.assign",
+      "argument": "chore_id",
+      "support": 20,
+      "exact_environment_matches": 20,
+      "ratio": 1.0,
+      "paths": {
+        "chores/[]/id": 20
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "ride_hailing.book",
+      "argument": "vehicle",
+      "support": 19,
+      "exact_environment_matches": 19,
+      "ratio": 1.0,
+      "paths": {
+        "quotes/[]/vehicle": 19
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "calendar.update_event",
+      "argument": "event_id",
+      "support": 17,
+      "exact_environment_matches": 17,
+      "ratio": 1.0,
+      "paths": {
+        "events/[]/id": 17
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "loyalty.redeem",
+      "argument": "program",
+      "support": 16,
+      "exact_environment_matches": 16,
+      "ratio": 1.0,
+      "paths": {
+        "programs/[]/id": 14,
+        "programs/[]/merchant": 1,
+        "programs/[]/name": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "loyalty.redeem",
+      "argument": "reward_id",
+      "support": 16,
+      "exact_environment_matches": 16,
+      "ratio": 1.0,
+      "paths": {
+        "programs/[]/rewards/[]/id": 16
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "flights.book",
+      "argument": "flight_id",
+      "support": 15,
+      "exact_environment_matches": 15,
+      "ratio": 1.0,
+      "paths": {
+        "flights/[]/id": 15
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "food_delivery.place_order",
+      "argument": "restaurant_id",
+      "support": 12,
+      "exact_environment_matches": 12,
+      "ratio": 1.0,
+      "paths": {
+        "restaurants/[]/id": 12
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "calendar.cancel_event",
+      "argument": "event_id",
+      "support": 11,
+      "exact_environment_matches": 11,
+      "ratio": 1.0,
+      "paths": {
+        "events/[]/id": 11
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "home_automation.delete_rule",
+      "argument": "rule_id",
+      "support": 11,
+      "exact_environment_matches": 11,
+      "ratio": 1.0,
+      "paths": {
+        "rules/[]/id": 11
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "library.reserve",
+      "argument": "book_id",
+      "support": 10,
+      "exact_environment_matches": 10,
+      "ratio": 1.0,
+      "paths": {
+        "books/[]/id": 10
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "appliances.start_cycle",
+      "argument": "appliance_id",
+      "support": 10,
+      "exact_environment_matches": 10,
+      "ratio": 1.0,
+      "paths": {
+        "appliances/[]/id": 10
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "appliances.start_cycle",
+      "argument": "cycle",
+      "support": 10,
+      "exact_environment_matches": 10,
+      "ratio": 1.0,
+      "paths": {
+        "appliances/[]/cycles/[]": 10
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "contacts.update",
+      "argument": "contact_id",
+      "support": 10,
+      "exact_environment_matches": 10,
+      "ratio": 1.0,
+      "paths": {
+        "contacts/[]/id": 10
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "news.save",
+      "argument": "article_id",
+      "support": 10,
+      "exact_environment_matches": 10,
+      "ratio": 1.0,
+      "paths": {
+        "articles/[]/id": 10
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "lottery.check_ticket",
+      "argument": "province",
+      "support": 10,
+      "exact_environment_matches": 10,
+      "ratio": 1.0,
+      "paths": {
+        "results/[]/province": 10
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "lottery.check_ticket",
+      "argument": "date",
+      "support": 10,
+      "exact_environment_matches": 10,
+      "ratio": 1.0,
+      "paths": {
+        "results/[]/date": 10
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "contacts.search",
+      "argument": "query",
+      "support": 108,
+      "exact_environment_matches": 97,
+      "ratio": 0.8981481481481481,
+      "paths": {
+        "contacts/[]/name": 97
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "maps.get_route",
+      "argument": "destination",
+      "support": 15,
+      "exact_environment_matches": 13,
+      "ratio": 0.8666666666666667,
+      "paths": {
+        "places/[]/name": 8,
+        "routes/[]/to/[]": 8,
+        "places/[]/address": 3
+      },
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "smart_home.light_set",
+      "argument": "power",
+      "support": 72,
+      "exact_environment_matches": 56,
+      "ratio": 0.7777777777777778,
+      "paths": {
+        "devices/[]/state/mode": 56,
+        "devices/[]/state/power": 56
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "household_chores.assign",
+      "argument": "assignee",
+      "support": 20,
+      "exact_environment_matches": 14,
+      "ratio": 0.7,
+      "paths": {
+        "members/[]": 14,
+        "chores/[]/assignee": 5
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "podcast_radio.search",
+      "argument": "query",
+      "support": 16,
+      "exact_environment_matches": 9,
+      "ratio": 0.5625,
+      "paths": {
+        "shows/[]/name": 8,
+        "shows/[]/host": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "home_automation.create_rule",
+      "argument": "action",
+      "support": 13,
+      "exact_environment_matches": 7,
+      "ratio": 0.5384615384615384,
+      "paths": {
+        "rules/[]/action": 7
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "maps.get_route",
+      "argument": "origin",
+      "support": 15,
+      "exact_environment_matches": 8,
+      "ratio": 0.5333333333333333,
+      "paths": {
+        "routes/[]/from/[]": 8,
+        "places/[]/name": 1
+      },
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "calendar.update_event",
+      "argument": "start",
+      "support": 17,
+      "exact_environment_matches": 8,
+      "ratio": 0.47058823529411764,
+      "paths": {
+        "events/[]/end": 7,
+        "events/[]/start": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "calendar.create_event",
+      "argument": "end",
+      "support": 16,
+      "exact_environment_matches": 5,
+      "ratio": 0.3125,
+      "paths": {
+        "events/[]/end": 5
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "home_automation.create_rule",
+      "argument": "device_id",
+      "support": 13,
+      "exact_environment_matches": 4,
+      "ratio": 0.3076923076923077,
+      "paths": {
+        "rules/[]/device_id": 4
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "calendar.create_event",
+      "argument": "start",
+      "support": 21,
+      "exact_environment_matches": 6,
+      "ratio": 0.2857142857142857,
+      "paths": {
+        "events/[]/start": 5,
+        "events/[]/end": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "maps.search_place",
+      "argument": "query",
+      "support": 11,
+      "exact_environment_matches": 3,
+      "ratio": 0.2727272727272727,
+      "paths": {
+        "places/[]/name": 3,
+        "routes/[]/to/[]": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "calendar.create_event",
+      "argument": "title",
+      "support": 21,
+      "exact_environment_matches": 5,
+      "ratio": 0.23809523809523808,
+      "paths": {
+        "events/[]/title": 5
+      },
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "phone.call",
+      "argument": "phone_number",
+      "support": 12,
+      "exact_environment_matches": 2,
+      "ratio": 0.16666666666666666,
+      "paths": {
+        "calls/[]/phone_number": 2
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "phone.call",
+      "argument": "contact_id",
+      "support": 13,
+      "exact_environment_matches": 2,
+      "ratio": 0.15384615384615385,
+      "paths": {
+        "calls/[]/contact/id": 1,
+        "calls/[]/contact_id": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "home_automation.create_rule",
+      "argument": "time",
+      "support": 13,
+      "exact_environment_matches": 2,
+      "ratio": 0.15384615384615385,
+      "paths": {
+        "rules/[]/time": 2
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "tasks.add",
+      "argument": "due",
+      "support": 21,
+      "exact_environment_matches": 2,
+      "ratio": 0.09523809523809523,
+      "paths": {
+        "tasks/[]/due": 2
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "calendar.update_event",
+      "argument": "end",
+      "support": 17,
+      "exact_environment_matches": 1,
+      "ratio": 0.058823529411764705,
+      "paths": {
+        "events/[]/end": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "sms.send",
+      "argument": "contact_id",
+      "support": 36,
+      "exact_environment_matches": 2,
+      "ratio": 0.05555555555555555,
+      "paths": {
+        "messages/[]/contact_id": 2
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "smart_home.climate_set",
+      "argument": "mode",
+      "support": 25,
+      "exact_environment_matches": 1,
+      "ratio": 0.04,
+      "paths": {
+        "devices/[]/state/mode": 1
+      },
+      "schema_match": null
+    },
+    {
+      "tool": "chat_ott.send_message",
+      "argument": "content",
+      "support": 46,
+      "exact_environment_matches": 1,
+      "ratio": 0.021739130434782608,
+      "paths": {
+        "chats/[]/messages/[]/content": 1
+      },
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "sys.ask_missing_info",
+      "argument": "tool_name",
+      "support": 115,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "reminders.create",
+      "argument": "content",
+      "support": 62,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "reminders.create",
+      "argument": "time",
+      "support": 62,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "bill_payment.pay",
+      "argument": "source",
+      "support": 51,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "alarm.create",
+      "argument": "time",
+      "support": 41,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "sms.send",
+      "argument": "content",
+      "support": 38,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "tasks.add",
+      "argument": "title",
+      "support": 25,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "notes.create",
+      "argument": "content",
+      "support": 22,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "notes.create",
+      "argument": "title",
+      "support": 21,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "ewallet.transfer",
+      "argument": "contact_id",
+      "support": 20,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "ride_hailing.book",
+      "argument": "pickup",
+      "support": 19,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "ride_hailing.book",
+      "argument": "dropoff",
+      "support": 19,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "email.create_draft",
+      "argument": "subject",
+      "support": 17,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "email.create_draft",
+      "argument": "body",
+      "support": 17,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "news.search",
+      "argument": "query",
+      "support": 16,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "ride_hailing.book",
+      "argument": "schedule_time",
+      "support": 14,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "home_automation.create_rule",
+      "argument": "title",
+      "support": 11,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "video_meeting.create",
+      "argument": "title",
+      "support": 10,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": "fuzzy"
+    },
+    {
+      "tool": "video_meeting.create",
+      "argument": "start",
+      "support": 10,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "calendar.list_events",
+      "argument": "date_from",
+      "support": 10,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "calendar.list_events",
+      "argument": "date_to",
+      "support": 10,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    },
+    {
+      "tool": "lottery.check_ticket",
+      "argument": "number",
+      "support": 10,
+      "exact_environment_matches": 0,
+      "ratio": 0.0,
+      "paths": {},
+      "schema_match": null
+    }
+  ],
+  "read_before_write": [
+    {
+      "write": "banking.transfer",
+      "read": "banking.get_balance",
+      "write_support": 43,
+      "preceded": 41,
+      "probability": 0.9534883720930233
+    },
+    {
+      "write": "banking.transfer",
+      "read": "banking.list_beneficiaries",
+      "write_support": 43,
+      "preceded": 41,
+      "probability": 0.9534883720930233
+    },
+    {
+      "write": "calendar.update_event",
+      "read": "calendar.list_events",
+      "write_support": 17,
+      "preceded": 16,
+      "probability": 0.9411764705882353
+    },
+    {
+      "write": "smart_home.climate_set",
+      "read": "smart_home.get_status",
+      "write_support": 25,
+      "preceded": 23,
+      "probability": 0.92
+    },
+    {
+      "write": "smart_home.light_set",
+      "read": "smart_home.get_status",
+      "write_support": 79,
+      "preceded": 72,
+      "probability": 0.9113924050632911
+    },
+    {
+      "write": "bill_payment.pay",
+      "read": "bill_payment.list_bills",
+      "write_support": 51,
+      "preceded": 46,
+      "probability": 0.9019607843137255
+    },
+    {
+      "write": "home_automation.create_rule",
+      "read": "smart_home.get_status",
+      "write_support": 13,
+      "preceded": 11,
+      "probability": 0.8461538461538461
+    },
+    {
+      "write": "sms.send",
+      "read": "contacts.search",
+      "write_support": 38,
+      "preceded": 32,
+      "probability": 0.8421052631578947
+    },
+    {
+      "write": "home_automation.delete_rule",
+      "read": "home_automation.list_rules",
+      "write_support": 11,
+      "preceded": 9,
+      "probability": 0.8181818181818182
+    },
+    {
+      "write": "ewallet.transfer",
+      "read": "contacts.search",
+      "write_support": 21,
+      "preceded": 17,
+      "probability": 0.8095238095238095
+    },
+    {
+      "write": "appliances.start_cycle",
+      "read": "appliances.list",
+      "write_support": 10,
+      "preceded": 8,
+      "probability": 0.8
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "chat_ott.list_chats",
+      "write_support": 46,
+      "preceded": 35,
+      "probability": 0.7608695652173914
+    },
+    {
+      "write": "food_delivery.place_order",
+      "read": "food_delivery.get_menu",
+      "write_support": 12,
+      "preceded": 9,
+      "probability": 0.75
+    },
+    {
+      "write": "food_delivery.place_order",
+      "read": "food_delivery.list_restaurants",
+      "write_support": 12,
+      "preceded": 9,
+      "probability": 0.75
+    },
+    {
+      "write": "ride_hailing.book",
+      "read": "calendar.list_events",
+      "write_support": 19,
+      "preceded": 14,
+      "probability": 0.7368421052631579
+    },
+    {
+      "write": "door_lock.set_lock",
+      "read": "door_lock.list_locks",
+      "write_support": 22,
+      "preceded": 16,
+      "probability": 0.7272727272727273
+    },
+    {
+      "write": "news.save",
+      "read": "news.search",
+      "write_support": 10,
+      "preceded": 7,
+      "probability": 0.7
+    },
+    {
+      "write": "robot_vacuum.start",
+      "read": "robot_vacuum.get_status",
+      "write_support": 14,
+      "preceded": 9,
+      "probability": 0.6428571428571429
+    },
+    {
+      "write": "calendar.cancel_event",
+      "read": "calendar.list_events",
+      "write_support": 11,
+      "preceded": 7,
+      "probability": 0.6363636363636364
+    },
+    {
+      "write": "loyalty.redeem",
+      "read": "loyalty.get_points",
+      "write_support": 16,
+      "preceded": 10,
+      "probability": 0.625
+    },
+    {
+      "write": "household_chores.assign",
+      "read": "household_chores.list_chores",
+      "write_support": 20,
+      "preceded": 12,
+      "probability": 0.6
+    },
+    {
+      "write": "subscriptions.cancel",
+      "read": "subscriptions.list",
+      "write_support": 22,
+      "preceded": 13,
+      "probability": 0.5909090909090909
+    },
+    {
+      "write": "banking.transfer",
+      "read": "bill_payment.list_bills",
+      "write_support": 43,
+      "preceded": 23,
+      "probability": 0.5348837209302325
+    },
+    {
+      "write": "food_delivery.place_order",
+      "read": "chat_ott.list_chats",
+      "write_support": 12,
+      "preceded": 6,
+      "probability": 0.5
+    },
+    {
+      "write": "contacts.update",
+      "read": "contacts.search",
+      "write_support": 10,
+      "preceded": 5,
+      "probability": 0.5
+    },
+    {
+      "write": "library.reserve",
+      "read": "library.search",
+      "write_support": 10,
+      "preceded": 5,
+      "probability": 0.5
+    },
+    {
+      "write": "bike_rental.reserve",
+      "read": "bike_rental.find_bikes",
+      "write_support": 22,
+      "preceded": 9,
+      "probability": 0.4090909090909091
+    },
+    {
+      "write": "ride_hailing.book",
+      "read": "weather.get_forecast",
+      "write_support": 19,
+      "preceded": 7,
+      "probability": 0.3684210526315789
+    },
+    {
+      "write": "calendar.cancel_event",
+      "read": "weather.get_forecast",
+      "write_support": 11,
+      "preceded": 4,
+      "probability": 0.36363636363636365
+    },
+    {
+      "write": "email.create_draft",
+      "read": "contacts.search",
+      "write_support": 17,
+      "preceded": 6,
+      "probability": 0.35294117647058826
+    },
+    {
+      "write": "bill_payment.pay",
+      "read": "ewallet.get_balance",
+      "write_support": 51,
+      "preceded": 17,
+      "probability": 0.3333333333333333
+    },
+    {
+      "write": "phone.call",
+      "read": "contacts.search",
+      "write_support": 25,
+      "preceded": 8,
+      "probability": 0.32
+    },
+    {
+      "write": "door_lock.set_lock",
+      "read": "home_security.list_alerts",
+      "write_support": 22,
+      "preceded": 7,
+      "probability": 0.3181818181818182
+    },
+    {
+      "write": "email.create_draft",
+      "read": "subscriptions.list",
+      "write_support": 17,
+      "preceded": 5,
+      "probability": 0.29411764705882354
+    },
+    {
+      "write": "sms.send",
+      "read": "calendar.list_events",
+      "write_support": 38,
+      "preceded": 11,
+      "probability": 0.2894736842105263
+    },
+    {
+      "write": "sms.send",
+      "read": "bill_payment.list_bills",
+      "write_support": 38,
+      "preceded": 11,
+      "probability": 0.2894736842105263
+    },
+    {
+      "write": "sms.send",
+      "read": "ewallet.get_balance",
+      "write_support": 38,
+      "preceded": 11,
+      "probability": 0.2894736842105263
+    },
+    {
+      "write": "flights.book",
+      "read": "flights.search",
+      "write_support": 15,
+      "preceded": 4,
+      "probability": 0.26666666666666666
+    },
+    {
+      "write": "banking.transfer",
+      "read": "gold_price.get_price",
+      "write_support": 43,
+      "preceded": 11,
+      "probability": 0.2558139534883721
+    },
+    {
+      "write": "ewallet.transfer",
+      "read": "bill_payment.list_bills",
+      "write_support": 21,
+      "preceded": 5,
+      "probability": 0.23809523809523808
+    },
+    {
+      "write": "home_automation.create_rule",
+      "read": "home_energy.get_usage",
+      "write_support": 13,
+      "preceded": 3,
+      "probability": 0.23076923076923078
+    },
+    {
+      "write": "alarm.create",
+      "read": "calendar.list_events",
+      "write_support": 41,
+      "preceded": 9,
+      "probability": 0.21951219512195122
+    },
+    {
+      "write": "household_chores.assign",
+      "read": "appliances.list",
+      "write_support": 20,
+      "preceded": 4,
+      "probability": 0.2
+    },
+    {
+      "write": "video_meeting.create",
+      "read": "calendar.list_events",
+      "write_support": 10,
+      "preceded": 2,
+      "probability": 0.2
+    },
+    {
+      "write": "video_meeting.create",
+      "read": "contacts.search",
+      "write_support": 10,
+      "preceded": 2,
+      "probability": 0.2
+    },
+    {
+      "write": "library.reserve",
+      "read": "weather.get_forecast",
+      "write_support": 10,
+      "preceded": 2,
+      "probability": 0.2
+    },
+    {
+      "write": "alarm.create",
+      "read": "contacts.search",
+      "write_support": 41,
+      "preceded": 6,
+      "probability": 0.14634146341463414
+    },
+    {
+      "write": "notes.create",
+      "read": "contacts.search",
+      "write_support": 22,
+      "preceded": 3,
+      "probability": 0.13636363636363635
+    },
+    {
+      "write": "sms.send",
+      "read": "weather.get_forecast",
+      "write_support": 38,
+      "preceded": 5,
+      "probability": 0.13157894736842105
+    },
+    {
+      "write": "calendar.update_event",
+      "read": "weather.get_forecast",
+      "write_support": 17,
+      "preceded": 2,
+      "probability": 0.11764705882352941
+    },
+    {
+      "write": "email.create_draft",
+      "read": "calendar.list_events",
+      "write_support": 17,
+      "preceded": 2,
+      "probability": 0.11764705882352941
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "door_lock.list_locks",
+      "write_support": 46,
+      "preceded": 5,
+      "probability": 0.10869565217391304
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "home_security.list_alerts",
+      "write_support": 46,
+      "preceded": 5,
+      "probability": 0.10869565217391304
+    },
+    {
+      "write": "household_chores.assign",
+      "read": "tasks.list",
+      "write_support": 20,
+      "preceded": 2,
+      "probability": 0.1
+    },
+    {
+      "write": "contacts.update",
+      "read": "chat_ott.list_chats",
+      "write_support": 10,
+      "preceded": 1,
+      "probability": 0.1
+    },
+    {
+      "write": "contacts.update",
+      "read": "chat_ott.read_chat",
+      "write_support": 10,
+      "preceded": 1,
+      "probability": 0.1
+    },
+    {
+      "write": "appliances.start_cycle",
+      "read": "home_energy.get_usage",
+      "write_support": 10,
+      "preceded": 1,
+      "probability": 0.1
+    },
+    {
+      "write": "appliances.start_cycle",
+      "read": "weather.get_current",
+      "write_support": 10,
+      "preceded": 1,
+      "probability": 0.1
+    },
+    {
+      "write": "appliances.start_cycle",
+      "read": "home_automation.list_rules",
+      "write_support": 10,
+      "preceded": 1,
+      "probability": 0.1
+    },
+    {
+      "write": "video_meeting.create",
+      "read": "video_meeting.list_meetings",
+      "write_support": 10,
+      "preceded": 1,
+      "probability": 0.1
+    },
+    {
+      "write": "calendar.create_event",
+      "read": "calendar.list_events",
+      "write_support": 21,
+      "preceded": 2,
+      "probability": 0.09523809523809523
+    },
+    {
+      "write": "notes.create",
+      "read": "home_security.list_alerts",
+      "write_support": 22,
+      "preceded": 2,
+      "probability": 0.09090909090909091
+    },
+    {
+      "write": "notes.create",
+      "read": "bill_payment.list_bills",
+      "write_support": 22,
+      "preceded": 2,
+      "probability": 0.09090909090909091
+    },
+    {
+      "write": "notes.create",
+      "read": "home_energy.get_usage",
+      "write_support": 22,
+      "preceded": 2,
+      "probability": 0.09090909090909091
+    },
+    {
+      "write": "calendar.cancel_event",
+      "read": "lottery.check_ticket",
+      "write_support": 11,
+      "preceded": 1,
+      "probability": 0.09090909090909091
+    },
+    {
+      "write": "food_delivery.place_order",
+      "read": "medication.list",
+      "write_support": 12,
+      "preceded": 1,
+      "probability": 0.08333333333333333
+    },
+    {
+      "write": "reminders.create",
+      "read": "calendar.list_events",
+      "write_support": 62,
+      "preceded": 5,
+      "probability": 0.08064516129032258
+    },
+    {
+      "write": "tasks.add",
+      "read": "calculator.convert_unit",
+      "write_support": 25,
+      "preceded": 2,
+      "probability": 0.08
+    },
+    {
+      "write": "tasks.add",
+      "read": "news.search",
+      "write_support": 25,
+      "preceded": 2,
+      "probability": 0.08
+    },
+    {
+      "write": "phone.call",
+      "read": "door_lock.list_locks",
+      "write_support": 25,
+      "preceded": 2,
+      "probability": 0.08
+    },
+    {
+      "write": "phone.call",
+      "read": "home_security.list_alerts",
+      "write_support": 25,
+      "preceded": 2,
+      "probability": 0.08
+    },
+    {
+      "write": "tasks.add",
+      "read": "library.search",
+      "write_support": 25,
+      "preceded": 2,
+      "probability": 0.08
+    },
+    {
+      "write": "tasks.add",
+      "read": "home_energy.get_usage",
+      "write_support": 25,
+      "preceded": 2,
+      "probability": 0.08
+    },
+    {
+      "write": "home_automation.create_rule",
+      "read": "robot_vacuum.get_status",
+      "write_support": 13,
+      "preceded": 1,
+      "probability": 0.07692307692307693
+    },
+    {
+      "write": "home_automation.create_rule",
+      "read": "video_meeting.list_meetings",
+      "write_support": 13,
+      "preceded": 1,
+      "probability": 0.07692307692307693
+    },
+    {
+      "write": "home_automation.create_rule",
+      "read": "banking.list_transactions",
+      "write_support": 13,
+      "preceded": 1,
+      "probability": 0.07692307692307693
+    },
+    {
+      "write": "robot_vacuum.start",
+      "read": "calendar.list_events",
+      "write_support": 14,
+      "preceded": 1,
+      "probability": 0.07142857142857142
+    },
+    {
+      "write": "robot_vacuum.start",
+      "read": "home_security.get_camera",
+      "write_support": 14,
+      "preceded": 1,
+      "probability": 0.07142857142857142
+    },
+    {
+      "write": "robot_vacuum.start",
+      "read": "door_lock.list_locks",
+      "write_support": 14,
+      "preceded": 1,
+      "probability": 0.07142857142857142
+    },
+    {
+      "write": "robot_vacuum.start",
+      "read": "home_automation.list_rules",
+      "write_support": 14,
+      "preceded": 1,
+      "probability": 0.07142857142857142
+    },
+    {
+      "write": "robot_vacuum.start",
+      "read": "weather.get_forecast",
+      "write_support": 14,
+      "preceded": 1,
+      "probability": 0.07142857142857142
+    },
+    {
+      "write": "flights.book",
+      "read": "calendar.list_events",
+      "write_support": 15,
+      "preceded": 1,
+      "probability": 0.06666666666666667
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "contacts.search",
+      "write_support": 46,
+      "preceded": 3,
+      "probability": 0.06521739130434782
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "exchange_rate.get_rate",
+      "write_support": 46,
+      "preceded": 3,
+      "probability": 0.06521739130434782
+    },
+    {
+      "write": "reminders.create",
+      "read": "maps.get_route",
+      "write_support": 62,
+      "preceded": 4,
+      "probability": 0.06451612903225806
+    },
+    {
+      "write": "loyalty.redeem",
+      "read": "loyalty.list_vouchers",
+      "write_support": 16,
+      "preceded": 1,
+      "probability": 0.0625
+    },
+    {
+      "write": "loyalty.redeem",
+      "read": "news.search",
+      "write_support": 16,
+      "preceded": 1,
+      "probability": 0.0625
+    },
+    {
+      "write": "loyalty.redeem",
+      "read": "fuel_price.get_price",
+      "write_support": 16,
+      "preceded": 1,
+      "probability": 0.0625
+    },
+    {
+      "write": "email.create_draft",
+      "read": "email.list",
+      "write_support": 17,
+      "preceded": 1,
+      "probability": 0.058823529411764705
+    },
+    {
+      "write": "ride_hailing.book",
+      "read": "maps.search_place",
+      "write_support": 19,
+      "preceded": 1,
+      "probability": 0.05263157894736842
+    },
+    {
+      "write": "ride_hailing.book",
+      "read": "ride_hailing.get_quotes",
+      "write_support": 19,
+      "preceded": 1,
+      "probability": 0.05263157894736842
+    },
+    {
+      "write": "household_chores.assign",
+      "read": "home_security.list_alerts",
+      "write_support": 20,
+      "preceded": 1,
+      "probability": 0.05
+    },
+    {
+      "write": "alarm.create",
+      "read": "medication.list",
+      "write_support": 41,
+      "preceded": 2,
+      "probability": 0.04878048780487805
+    },
+    {
+      "write": "alarm.create",
+      "read": "video_meeting.list_meetings",
+      "write_support": 41,
+      "preceded": 2,
+      "probability": 0.04878048780487805
+    },
+    {
+      "write": "reminders.create",
+      "read": "weather.get_current",
+      "write_support": 62,
+      "preceded": 3,
+      "probability": 0.04838709677419355
+    },
+    {
+      "write": "calendar.create_event",
+      "read": "learning.list_courses",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "calendar.create_event",
+      "read": "bike_rental.find_bikes",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "calendar.create_event",
+      "read": "maps.get_route",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "calendar.create_event",
+      "read": "news.search",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "calendar.create_event",
+      "read": "shopping_list.get",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "ewallet.transfer",
+      "read": "lottery.get_results",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "calendar.create_event",
+      "read": "loyalty.list_vouchers",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "ewallet.transfer",
+      "read": "chat_ott.list_chats",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "ewallet.transfer",
+      "read": "ewallet.get_balance",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "calendar.create_event",
+      "read": "fitness.get_activity",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "ewallet.transfer",
+      "read": "lottery.check_ticket",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "ewallet.transfer",
+      "read": "exchange_rate.get_rate",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "ewallet.transfer",
+      "read": "medication.list",
+      "write_support": 21,
+      "preceded": 1,
+      "probability": 0.047619047619047616
+    },
+    {
+      "write": "banking.transfer",
+      "read": "exchange_rate.convert",
+      "write_support": 43,
+      "preceded": 2,
+      "probability": 0.046511627906976744
+    },
+    {
+      "write": "notes.create",
+      "read": "smart_home.get_status",
+      "write_support": 22,
+      "preceded": 1,
+      "probability": 0.045454545454545456
+    },
+    {
+      "write": "notes.create",
+      "read": "door_lock.list_locks",
+      "write_support": 22,
+      "preceded": 1,
+      "probability": 0.045454545454545456
+    },
+    {
+      "write": "notes.create",
+      "read": "food_delivery.get_menu",
+      "write_support": 22,
+      "preceded": 1,
+      "probability": 0.045454545454545456
+    },
+    {
+      "write": "notes.create",
+      "read": "food_delivery.list_restaurants",
+      "write_support": 22,
+      "preceded": 1,
+      "probability": 0.045454545454545456
+    },
+    {
+      "write": "notes.create",
+      "read": "appliances.list",
+      "write_support": 22,
+      "preceded": 1,
+      "probability": 0.045454545454545456
+    },
+    {
+      "write": "bike_rental.reserve",
+      "read": "fuel_price.get_price",
+      "write_support": 22,
+      "preceded": 1,
+      "probability": 0.045454545454545456
+    },
+    {
+      "write": "subscriptions.cancel",
+      "read": "ewallet.get_balance",
+      "write_support": 22,
+      "preceded": 1,
+      "probability": 0.045454545454545456
+    },
+    {
+      "write": "notes.create",
+      "read": "calculator.convert_unit",
+      "write_support": 22,
+      "preceded": 1,
+      "probability": 0.045454545454545456
+    },
+    {
+      "write": "tasks.add",
+      "read": "weather.get_current",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "tasks.add",
+      "read": "podcast_radio.search",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "tasks.add",
+      "read": "robot_vacuum.get_status",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "tasks.add",
+      "read": "subscriptions.list",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "phone.call",
+      "read": "chat_ott.list_chats",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "phone.call",
+      "read": "chat_ott.read_chat",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "phone.call",
+      "read": "tasks.list",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "smart_home.climate_set",
+      "read": "email.read",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "smart_home.climate_set",
+      "read": "weather.get_current",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "tasks.add",
+      "read": "lottery.check_ticket",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "phone.call",
+      "read": "library.search",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "phone.call",
+      "read": "exchange_rate.convert",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "tasks.add",
+      "read": "home_automation.list_rules",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "phone.call",
+      "read": "phone.recent_calls",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "phone.call",
+      "read": "calendar.list_events",
+      "write_support": 25,
+      "preceded": 1,
+      "probability": 0.04
+    },
+    {
+      "write": "bill_payment.pay",
+      "read": "learning.list_courses",
+      "write_support": 51,
+      "preceded": 2,
+      "probability": 0.0392156862745098
+    },
+    {
+      "write": "bill_payment.pay",
+      "read": "banking.get_balance",
+      "write_support": 51,
+      "preceded": 2,
+      "probability": 0.0392156862745098
+    },
+    {
+      "write": "reminders.create",
+      "read": "gold_price.get_price",
+      "write_support": 62,
+      "preceded": 2,
+      "probability": 0.03225806451612903
+    },
+    {
+      "write": "reminders.create",
+      "read": "news.search",
+      "write_support": 62,
+      "preceded": 2,
+      "probability": 0.03225806451612903
+    },
+    {
+      "write": "reminders.create",
+      "read": "video_meeting.list_meetings",
+      "write_support": 62,
+      "preceded": 2,
+      "probability": 0.03225806451612903
+    },
+    {
+      "write": "reminders.create",
+      "read": "medication.list",
+      "write_support": 62,
+      "preceded": 2,
+      "probability": 0.03225806451612903
+    },
+    {
+      "write": "sms.send",
+      "read": "subscriptions.list",
+      "write_support": 38,
+      "preceded": 1,
+      "probability": 0.02631578947368421
+    },
+    {
+      "write": "sms.send",
+      "read": "lottery.get_results",
+      "write_support": 38,
+      "preceded": 1,
+      "probability": 0.02631578947368421
+    },
+    {
+      "write": "sms.send",
+      "read": "bike_rental.find_bikes",
+      "write_support": 38,
+      "preceded": 1,
+      "probability": 0.02631578947368421
+    },
+    {
+      "write": "sms.send",
+      "read": "fuel_price.get_price",
+      "write_support": 38,
+      "preceded": 1,
+      "probability": 0.02631578947368421
+    },
+    {
+      "write": "sms.send",
+      "read": "news.headlines",
+      "write_support": 38,
+      "preceded": 1,
+      "probability": 0.02631578947368421
+    },
+    {
+      "write": "sms.send",
+      "read": "shopping_list.get",
+      "write_support": 38,
+      "preceded": 1,
+      "probability": 0.02631578947368421
+    },
+    {
+      "write": "sms.send",
+      "read": "exchange_rate.get_rate",
+      "write_support": 38,
+      "preceded": 1,
+      "probability": 0.02631578947368421
+    },
+    {
+      "write": "sms.send",
+      "read": "phone.recent_calls",
+      "write_support": 38,
+      "preceded": 1,
+      "probability": 0.02631578947368421
+    },
+    {
+      "write": "smart_home.light_set",
+      "read": "household_chores.list_chores",
+      "write_support": 79,
+      "preceded": 2,
+      "probability": 0.02531645569620253
+    },
+    {
+      "write": "alarm.create",
+      "read": "flights.my_bookings",
+      "write_support": 41,
+      "preceded": 1,
+      "probability": 0.024390243902439025
+    },
+    {
+      "write": "alarm.create",
+      "read": "loyalty.list_vouchers",
+      "write_support": 41,
+      "preceded": 1,
+      "probability": 0.024390243902439025
+    },
+    {
+      "write": "alarm.create",
+      "read": "chat_ott.list_chats",
+      "write_support": 41,
+      "preceded": 1,
+      "probability": 0.024390243902439025
+    },
+    {
+      "write": "alarm.create",
+      "read": "food_delivery.order_history",
+      "write_support": 41,
+      "preceded": 1,
+      "probability": 0.024390243902439025
+    },
+    {
+      "write": "alarm.create",
+      "read": "alarm.list",
+      "write_support": 41,
+      "preceded": 1,
+      "probability": 0.024390243902439025
+    },
+    {
+      "write": "alarm.create",
+      "read": "fuel_price.get_price",
+      "write_support": 41,
+      "preceded": 1,
+      "probability": 0.024390243902439025
+    },
+    {
+      "write": "alarm.create",
+      "read": "news.search",
+      "write_support": 41,
+      "preceded": 1,
+      "probability": 0.024390243902439025
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "robot_vacuum.get_status",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "calculator.calculate",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "library.search",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "loyalty.list_vouchers",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "exchange_rate.convert",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "maps.search_place",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "maps.get_route",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "home_automation.list_rules",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "notes.list",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "chat_ott.send_message",
+      "read": "news.search",
+      "write_support": 46,
+      "preceded": 1,
+      "probability": 0.021739130434782608
+    },
+    {
+      "write": "bill_payment.pay",
+      "read": "food_delivery.get_menu",
+      "write_support": 51,
+      "preceded": 1,
+      "probability": 0.0196078431372549
+    },
+    {
+      "write": "bill_payment.pay",
+      "read": "food_delivery.list_restaurants",
+      "write_support": 51,
+      "preceded": 1,
+      "probability": 0.0196078431372549
+    },
+    {
+      "write": "reminders.create",
+      "read": "library.search",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "learning.list_courses",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "bike_rental.find_bikes",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "subscriptions.list",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "robot_vacuum.get_status",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "smart_home.get_status",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "appliances.list",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "exchange_rate.convert",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "home_automation.list_rules",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "fuel_price.get_price",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "reminders.create",
+      "read": "weather.get_forecast",
+      "write_support": 62,
+      "preceded": 1,
+      "probability": 0.016129032258064516
+    },
+    {
+      "write": "smart_home.light_set",
+      "read": "home_energy.get_usage",
+      "write_support": 79,
+      "preceded": 1,
+      "probability": 0.012658227848101266
+    }
+  ],
+  "argument_types": [
+    {
+      "schema": "string",
+      "python_type": "str",
+      "count": 2246
+    },
+    {
+      "schema": "integer",
+      "python_type": "int",
+      "count": 186
+    },
+    {
+      "schema": "array",
+      "python_type": "list",
+      "count": 163
+    },
+    {
+      "schema": "boolean",
+      "python_type": "bool",
+      "count": 31
+    },
+    {
+      "schema": "number",
+      "python_type": "int",
+      "count": 6
+    },
+    {
+      "schema": "number",
+      "python_type": "float",
+      "count": 2
+    }
+  ],
+  "policy": "Aggregate audit only; no dev data, no runtime rule selected, no model inference. Only initial same-app environment; learned keys are candidates, never dev-specific rules."
+}

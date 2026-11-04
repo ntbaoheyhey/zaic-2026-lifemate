@@ -2,6 +2,7 @@ import copy
 import unittest
 
 from research_agent_pair import validate_rows
+from score_research_agent_pair import empty_breakdown
 
 
 class ResearchAgentInputTests(unittest.TestCase):
@@ -39,3 +40,22 @@ class ResearchAgentInputTests(unittest.TestCase):
         self.rows[0]["history"][0]["tool_results"][0]["final_state"] = {}
         with self.assertRaises(ValueError):
             validate_rows(self.rows, self.ids)
+
+    def test_empty_separates_correct_no_call_and_failures(self):
+        detail = {"predicted_calls": 0, "gold_calls": 1}
+        result = empty_breakdown(
+            [
+                detail,
+                {**detail, "timed_out": True},
+                {**detail, "execution_error": True},
+                {**detail, "gold_calls": 0},
+                {**detail, "gold_calls": 0, "timed_out": True},
+                {**detail, "predicted_calls": 1},
+            ]
+        )
+        self.assertEqual(result["empty"], 5)
+        self.assertEqual(result["correct_zero_call"], 1)
+        self.assertEqual(result["false_empty"], 3)
+        self.assertEqual(result["false_empty_without_timeout"], 1)
+        self.assertEqual(result["empty_with_timeout"], 2)
+        self.assertEqual(result["empty_with_execution_error"], 1)
