@@ -1,23 +1,23 @@
-# P-NOW — v9 ACTIVE, 2026-11-04T20:23:16+07:00
+# P-NOW — v9 ACTIVE, 2026-11-04T20:43:33+07:00
 ## Việc đang làm
 User đã resume;user_paused=false;đúng lịch A hiện có ACTIVE mỗi giờ. INBOX mới đã nhận;S lo main+E5 public634,không tạo trùng.
-V1 xong:merge train952938a,disk_guard18a7cee;AGENTS14dòng;disk≈519GiB,NORMAL;2Docker images.
-V2 commit12d0689,scorer3124181 đãpush;664unittest với data BTC+fullRuff PASS;PR7 draft v9. Scorer kiểm hash/runtime/FS0 và luậtgiữ.
+V1 xong:merge train952938a,disk_guard18a7cee;AGENTS14dòng;disk≈516GiB,NORMAL;2Docker images.
+V2 code12d0689,scorer3124181,fixc38b244 đã push;664 unittest có data BTC+Ruff PASS;PR7 draft v9. Job01 lỗi setup verifier trước inference,đã journal.
 V2 CPU2 structural với stubASR/LLM đúng pip Kaggle PASS;preflight4 PASS sau gắn đủ metadata main+ASR.
 ## Job P đang mở
-Kaggle V2job01 failed trước inference: setup/cuda_asr_handoff cũ shadow bản mới,reject merged{asr,model};quotaacc6 28,14h,tốn0,13h;claimfailed+journal.
-Notebook thvy2507/notebook-zaic26-v9-p-main-pair-a152-01;private,T4×2/FP16;smoke20×2 rồi audio152×2,sharedworker,watchdog30 giữ actualcalls.
+V2 retry02 SUBMITTED 2026-11-04T20:43:33+07:00,acc6 28,14h;private,T4×2/FP16,cap3h;smoke20×2 rồi audio152×2.
+Notebook thvy2507/notebook-zaic26-v9-p-main-pair-a152-02;sharedworker,watchdog30 giữ actualcalls;status tiếp 2026-11-04T20:53:33+07:00
 Dataset private đãready;payload/tar local đã dọn saupush,có tombstone+uploaded-manifest;không tải weights main.
-notebookSHA bfc56531f35c254c072e53cb2e6c7a006b6bce5612212537b97a389bbfe0ad71;run.json+CPU2/preflight/log tại outputs/kaggle/v9-p-main-pair-a152-01.
+notebookSHA 34a5c9895b83e00b8809c8ce44ba03cfad980c777c417572f59e318562691a8b;CPU2/preflight4 PASS;run.json tại outputs/kaggle/v9-p-main-pair-a152-02
 V4 Mac v9-p-best-mac-gold152-02 RUNNING PID41981,start2026-11-04T20:24:41+07:00,deadline2026-11-04T22:24:41+07:00;gold152 timeout60. Launch01 lỗi entrypoint trước model,đã journal.
 ## Quyền nguồn và tài khoản
 Main export nguồnacc8 đọc được từacc1–4,6 sau user share group;acc6 đọc được cảASR2nguồnacc5.
-Quota20:18 acc1/2/3/4/5/6/7=21,49/20,70/20,77/18,58/24,30/28,27/23,45h;chọnacc6 cao nhất đủđiều kiện.
+Quota20:41 acc6=28,14h, cao nhất trong tài khoản rảnh đủ quyền; xem retry02/selected-account-ready.local.json.
 ASR riêngacc5/7/8 RUNNING,đã ghi claimunknown;không sửa/cancel. Rfastpairacc6done theo claim19:36;không poll R.
 Evidence nguồn/inventory: outputs/kaggle/v9-p-account-check-02;kiểmclaim trước mọi push,không chạm S/R.
 ## Bước kế tiếp
-Lấy khóaMac chung nếu rảnh,chạy V4gold152 rồiaudio152 timeout60,tốiđa2h/khóa;theo dõi V2 cách≥10phút.
-V2 retry02: đãsửa prepare_merged_llm_audio copy setup/cuda_asr_handoff bảnmới;regressionPASS;full664+RuffPASS;chuẩn bị snapshotmới,CPU2,preflight4 rồi claim/push.
+Giữ khóaMac cho gold152 đangchạy,sauđó audio152 timeout60,tốiđa2h/khóa;theodõi V2 cách≥10phút.
+V2 retry02 commitc38b244;CPU2 exactpip PASS,preflight4 PASS;claimacc6 quota28.14h lúc2026-11-04T20:41:47+07:00;nguồnASR+main đọcđược;đãpush version1;payload/tar đãdọn+cóhash/restore.
 V3 chỉ tạo634 nếu mainFS0 thắng E5;S phụ trách E5. Chỉ nâng BEST theo luật giữ Kaggle;không tuning public.
 Sau V4,sànglọc cácứngviênR trênMac,cặp cùngcontrol;tốiđa2lần/ứngviên;thắng mới xácnhận Kaggle.
 ## Số liệu chốt
