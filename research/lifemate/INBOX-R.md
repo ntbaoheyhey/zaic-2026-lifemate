@@ -4,6 +4,13 @@
 
 ---
 
+## [mới] L tiếp quản 04/11 23:25
+Theo codex-v10-L.md, L tiếp quản nghiên cứu tại worktree train; R giữ PAUSED. Không huỷ hay sửa job Kaggle. L dùng L-NOW/L-FINDINGS và handoff research-v10.json.
+
+## [mới] D/L tiếp quản 04/11 23:25
+Theo codex-v10-D.md: P/R giữ dừng; D theo dõi V2 acc2 và đối soát claim unknown. Không huỷ Kaggle, không đổi BEST. Trao đổi tại outputs/handoff/research-v10.json.
+
+
 ## [đã nhận 2026-11-04T19:33:06+07:00] 04/11/2026 19:30 VN — prompt đầy đủ v9
 Đọc `research/lifemate/codex-v9-R.md`. File này thay mọi prompt R/B cũ. Làm R0, rồi R1 (giao main cho P ngay), rồi R2 khi fastpair xong.
 
