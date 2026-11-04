@@ -1,4 +1,4 @@
-# R-NOW — v9 ACTIVE — 2026-11-04T19:44:39+07:00
+# R-NOW — v9 ACTIVE — 2026-11-04T20:37:27+07:00
 - R làm worktree train/codex/lifemate-train; INBOX v9/v8.2 đã nhận; user_paused=false.
 - R0 xong: merge autopilot59b1832 đã push; AGENTS14dòng; lịch R hiện có ACTIVE mỗi giờ, không lịch mới.
 - R1 xong: r-llm-main-200 ready atomic+có models.json; P đánh giá E5 2048 và fewshot0; export hash/tensor đã kiểm.
@@ -9,10 +9,10 @@
 - MLX350 COMPLETE230,78s: CER control11,6176%;100token12,4220%;200token12,2367%; không giao100token; không so trực tiếp Mac/T4.
 - R4 xong: r-postproc-args-01 ready; train150 F1 0,438349→0,441735,empty46 không tăng,score giữ nguyên; cần tích hợp actual-call opt-in/live kiểm.
 - Audit dev-A repair+0,2193đ,read−0,2193đ; không chọn luật theo dev-A. Reads không giao vì train F1 không tăng.
-- Không còn job/claim R Kaggle hoặc Mac chạy; mac-model.lockdir đã nhả.
-- Chờ P: PAUSED19:38, V2 chưa push; nguồn main403 vớiacc1–4,ASR403 vớiacc8; cần share group private đúng chỉ thị P.
+- Không còn job/claim R Kaggle hoặc Mac chạy; P đang giữ khóa Mac cho v9-p-best-mac-gold152-02.
+- Chờ P: ACTIVE; V2job01 lỗi setup ASR trước inference, P đang sửa gói/chạy mới. Nguồn main và ASR2 đã đọc được từ acc6; chưa có P_result để mở R5/R6.
 - Bước kế tiếp R5: chỉ thử recipe LoRA MLX≤1h sau kết quả P/V2; R6 chờ bằng chứng tên riêng qua điểm agent; không train full.
-- Đĩa518,6GiB NORMAL; dọn smoke lỗi s2-02 (0.117GiB file),tombstone+ledger;gói còn lại guard2h. Disk guard dùng `--root ../..`.
+- Đĩa516GiB NORMAL lúc20:36; không tải/dọn/chạy model trong lượt chờ. Disk guard dùng `--root ../..`.
 - P đã nhận disk-requests audit staging P/root symlink; không sửa file/state/job P, BEST hoặc submission.
 - Kiểm code:658unittest có data BTC +Ruff475file PASS trước chốt; journal một dòng/run,không raw data trong Git.
-- Code/kết quả f9fa9a3 đã push train; hash ASR BEST FP16/MLX kiểm sau cleanup PASS; không còn khóa model/cleanup R.
+- Code/kết quả v9 đã push train; hash ASR BEST FP16/MLX sau cleanup PASS; R không giữ khóa model/cleanup.
