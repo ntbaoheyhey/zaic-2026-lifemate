@@ -8,7 +8,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from kaggle_public_shards import merge_actual_shards, prepare_shard, shard_ids
+from kaggle_public_shards import (
+    merge_actual_shards,
+    prepare_full_public,
+    prepare_shard,
+    shard_ids,
+)
 
 
 class KagglePublicShardTests(unittest.TestCase):
@@ -41,6 +46,18 @@ class KagglePublicShardTests(unittest.TestCase):
 
             with patch.object(Path, "read_text", guarded_read):
                 report = prepare_shard(root / "source", root / "shard", 1)
+                full = prepare_full_public(root / "source", root / "full")
+            self.assertEqual(full["count"], 1)
+            self.assertEqual(full["samples"], 4)
+            self.assertEqual(
+                [
+                    json.loads(line)["id"]
+                    for line in (root / "full/public_test/public_test.jsonl")
+                    .read_text()
+                    .splitlines()
+                ],
+                [row["id"] for row in rows],
+            )
             self.assertEqual(report["samples"], 2)
             self.assertEqual(
                 sorted(p.name for p in (root / "shard/public_test/audio").iterdir()),
@@ -64,6 +81,8 @@ class KagglePublicShardTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "supervision"):
                 prepare_shard(root / "source", root / "forbidden", 1)
             self.assertFalse((root / "forbidden").exists())
+            with self.assertRaisesRegex(ValueError, "supervision"):
+                prepare_full_public(root / "source", root / "forbidden-full")
 
     def fixture(self):
         ids = [f"synthetic-{i}" for i in range(7)]
@@ -131,7 +150,13 @@ class KagglePublicShardTests(unittest.TestCase):
         report = {
             "provenance_verified": True,
             "samples": 152,
-            "gate": {"passed": True, "reasons": []},
+            "gate": {
+                "passed": True,
+                "reasons": [],
+                "policy": "kaggle-only-v7",
+                "reference_platform": "kaggle",
+                "reference_run_fingerprint": "verified-reference",
+            },
             "gate_run_fingerprint": hashlib.sha256(
                 json.dumps(gate, sort_keys=True).encode()
             ).hexdigest(),

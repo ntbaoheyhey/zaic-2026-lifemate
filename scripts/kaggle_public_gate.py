@@ -5,17 +5,19 @@ import hashlib
 import json
 from pathlib import Path
 
-from kaggle_public_shards import require_passed_gate
+from kaggle_public_shards import require_public_reference
 
 
-def frozen_backend_plan(notebook, deployment, gate_run, gate_report, package):
+def frozen_backend_plan(
+    notebook, deployment, gate_run, gate_report, package, *, trial_authorization=None
+):
     """Read literal notebook settings without executing notebook/model code."""
-    require_passed_gate(gate_run, gate_report)
+    require_public_reference(gate_run, gate_report, trial_authorization)
     notebook, package = Path(notebook), Path(package)
     if (
         hashlib.sha256(notebook.read_bytes()).hexdigest()
         != deployment["notebook_sha256"]
-        or deployment["samples"] != 152
+        or deployment["samples"] != gate_run["samples"]
         or deployment["id"] != gate_report["id"]
         or hashlib.sha256((package / "package.json").read_bytes()).hexdigest()
         != deployment["frozen_package_sha256"]
@@ -61,7 +63,7 @@ def frozen_backend_plan(notebook, deployment, gate_run, gate_report, package):
                     settings[target.id] = ast.literal_eval(node.value)
     if (
         set(settings) != names
-        or settings["SAMPLES"] != 152
+        or settings["SAMPLES"] != deployment["samples"]
         or settings["ARMS"] != ["b1"]
         or settings["FAST_ARM"] != "b1-fla"
         or settings["LINEAR_KERNELS"] != "fla"
@@ -92,9 +94,11 @@ def frozen_backend_plan(notebook, deployment, gate_run, gate_report, package):
     }
 
 
-def validate_public_smoke(summary, run, gate_run, gate_report):
+def validate_public_smoke(
+    summary, run, gate_run, gate_report, *, trial_authorization=None
+):
     """Five real dev-A samples must finish on the exact gated runtime/source."""
-    require_passed_gate(gate_run, gate_report)
+    require_public_reference(gate_run, gate_report, trial_authorization)
     if (
         summary.get("samples") != 5
         or run.get("samples") != 5

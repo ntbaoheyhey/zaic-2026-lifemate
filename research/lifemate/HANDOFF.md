@@ -1,32 +1,30 @@
-# HANDOFF v7 Phiên A — 2026-11-04T06:05:40+07:00, code 28ac269
-## Đang làm (job Mac: PID, log, dự kiến xong)
-Public ASR2 634 đang chạy: supervisor94873/worker94874, bắt đầu 2026-11-04T05:57:12+07:00; PID/command/start thật đã kiểm. Log outputs/logs/pub-asr2-01.log; dự kiến khoảng3 giờ, không là hạn.
+# HANDOFF v7 Phiên A — 2026-11-04T08:52:13+07:00, code 2ccc11d
+## Đang làm
+Đã khởi tạo v7-a-pub-asr2-trial-01 trên Kaggle acc3, private, version1; push08:51:27, trạng thái RUNNING08:51:28. Job tự smoke5 dev-A rồi chạy đủ634 public; chưa có file submission hoàn tất.
+Người dùng cho phép bỏ gate hiện tại và nhắn tiếp tục đẩy lên. Ngoại lệ chỉ một trial ASR2 này; quality_gate_passed=false, không đổi BEST hoặc final_candidate.
+A đã lưu state, user_paused=true, lịch A vẫn PAUSED; dừng tại đây, không mở nghiên cứu hoặc job khác. Job Kaggle đã gửi tiếp tục chạy độc lập.
 ## BEST
-C1+L3+E5+L5+ASR2: gold32,425856 (LLM/prompt/bank không đổi), audio18,283873; timeout2/152, P95 27,3591 giây.
-ASR fine-tune epoch2 MLX8: models/v7-b-asr2-8bit-01; FP16 models/v7-b-asr2-fp16-01. LLM Qwen3.5-4B MLX4 chưa fine-tune. Hai file BEST giống nhau.
-So L5: delta+3,465577, CI95[−1,732340;8,958893], empty đủ điểm5→4, timeout1→2. GIỮ theo nhánh delta≥2; CI còn qua0, không tuyên bố có cận dưới dương.
+C1+L3+E5+L5+ASR2 giữ nguyên: audio Mac18,283873, gold32,425856; timeout2/152, P9527,3591giây. Đây là số Mac lịch sử, chưa có BEST Kaggle mới.
+Trial dùng ASR2 FP16 checkpoint792, LLM gốc, few-shot2048, max_tokens256, watchdog30; model/source/runtime đóng băng theo smoke20.
 ## Đã xong
-A0 hoàn tất; prompt v7, AGENTS và WIP Kaggle/EOS20 đã bàn giao C.
-A1 ASR FT vòng1: audio17,521075, delta+2,702780; timeout5 so1, BỎ vì vượt guard+3.
-A4 current-read prompt: gold31,644215; audio13,870614, delta−0,947682, timeout1. BỎ, flag tắt; phân tích aggregate train/gold và optional argument đã lưu.
-ASR2 kiểm đủ hash MLX8/FP16, pin/licence/layer/tensor; ASR152 CER12,871473%, tên17/26, P95 1,912602 giây. ASR/agent smoke2 qua.
-ASR2 agent audio152 đã chấm đúng một summary và một journal row; gate v7 iteration PASS. BEST và outputs/BEST đã cập nhật.
-B merge65f365e đã push sau492 unittest. B+C đủ531 unittest với DATA_ROOT và Ruff lint/format PASS trước commit code. Ruff ở .venv/bin; lỗi đường dẫn đã giải quyết.
-Tiện ích reserve_v7_audio_pair đã qua 539 unittest và Ruff: journal trước charge, cặp chỉ một lượt cả resume, chặn reservation/job đang chạy, giữ metadata khác; chưa charge thật.
-## Hàng đợi Mac
-A2 pub-asr2-01 đang chạy full634. Smoke5 PASS,0 timeout/lỗi, đủ actual call; source-03 đúng source đo3a107c8. Đây là bản thứ2 nếu hoàn tất hôm nay; B chưa có LLM và C chưa có public trùng trước launch.
-A3 LLM mới từ B được ưu tiên trước public nếu sẵn: gold152 v4 và guard ask_plus_action/rare rồi audio152. Chưa có LLM handoff.
-A5 E5a rồi E13 đã kế thừa ASR2 trong queue; chỉ đổi bank hoặc cờ prompt tương ứng. E5a530 ví dụ train1081 và T009 đã kiểm.
-A6 dev-B cặp ASR2/L5 đủ điều kiện +3 điểm; chưa charge, sẽ đăng ký cặp trước khi chạy. Validation đợi B không còn train và A3 đo hết; chưa final_candidate.
-## Model từ phiên B đã đo / đang chờ
-asr-ft-epoch2-01 đã GIỮ trên Mac, kết quả ở research/lifemate/v7-a1-asr2-agent-audio-summary.json và journal. Không sửa handoff/state B/C.
-Hai LLM B còn train. Đã merge B/C khi Mac rảnh; không sửa runtime trong lúc ASR2 chạy. C handoff failed-timeouts-and-quality, chưa có public Kaggle.
-## Submission public (bản, cấu hình, timeout, 0 call, điểm nếu có)
-pub-l5-01: L5, PASS634,5 timeout,149 mẫu0call; điểm người dùng báo18,87000. Không đọc prediction public để tuning; pub-baseline-01 abandoned-by-user.
-Public ASR2 đang chạy; mô tả Anh586 ký tự và bản Việt đã có. Chưa make/validate hoặc báo kết quả634; không dùng public để tuning. Giữ mọi source/output cũ.
-Reservation pub-asr2-01 active thuộc A; không job model Mac khác. Pub-l5-01/model-research-asr released, hai llm-backup waiting; giữ metadata phiên khác.
+Smoke v7-c-asr2-s20-01 COMPLETE:20 mẫu,3 timeout,0 execution error, P9530,298935giây; fail operational smoke, chưa qua gate CUDA152. Đã có đúng một summary/journal cho smoke20.
+Code trial 2ccc11d đã push:543 unittest với LIFEMATE_DATA_ROOT và Ruff lint/format toàn repo PASS; gói634 preflight cả4 bố cục PASS, giữ đúng ID và không upload nhãn/final_state.
+Dataset private version1 đã upload và READY; phản hồi403 ban đầu hết sau khi Kaggle xử lý. Notebook version1 đã push, kiểm lại remote is_private=true.
+Run/provenance: outputs/kaggle/v7-a-pub-asr2-trial-01/run.json. Chưa ghi dòng kết quả trial khi chưa có outcome; không thêm launch/receipt row vào experiments.jsonl.
+Mac không chạy model; CPU tokenizer đã xong5.082 chuỗi, không lệch token/decode. Public Mac pub-asr2-01 dừng117/634 giữ nguyên, không resume.
+## Kế tiếp
+Chờ lệnh người dùng. Khi được yêu cầu, kiểm job hiện tại không trước09:01:28 ngày04/11; không push lại hoặc tạo trùng. Tải output vào outputs/kaggle/v7-a-pub-asr2-trial-01/results.
+Sau khi job xong: kiểm aggregate/provenance, make_submission và validate đủ634 ID, mô tả trial chưa qua gate; ghi đúng một kết quả journal và tối đa một summary. Không đọc public prediction để tuning.
+Control A acc1, train B acc2/acc4/acc5 và mọi nghiên cứu khác vẫn chờ lệnh riêng. Không sửa state/reservation hoặc bật lịch B/C.
+## Kaggle
+Acc3 còn26,86/30 giờ GPU trước push; job cũ ASR2 smoke COMPLETE, không có notebook mới hơn trong inventory. Trial yêu cầu T4×2, FP16; giới hạn25200giây, cùng Python/Torch/pip/model/source với reference.
+Nguồn đối chiếu: Torch2.11.0+cu130, Python3.13.16, Transformers5.13.0. Smoke5 vẫn chặn lỗi thực thi, state không rõ hoặc model/runtime khác; timeout được ghi thật, không đổi watchdog.
+Notebook/dataset private; yêu cầu pub-asr2-kaggle-request-01 đã được A thực hiện, C không tạo trùng. Không tạo lịch theo dõi mới.
 ## Ngân sách
-Dev-B2/6, validation0/2. LLM tensor4.539.265.536; ASR782.426.112; tổng bảo thủ5.471.715.840. CUDA chưa được chứng minh cho BEST mới.
+Dev-B2/6, validation0/2, không charge mới. Đã khởi tạo một public trial; vẫn giữ giới hạn tối đa2 bản/ngày, không tuning từ public.
+## Reservation của phiên submission
+Giữ nguyên hash reservation A, state B/C, handoff models/cuda và cả hai BEST. Không khôi phục reservation public Mac đã released.
+## Đã bỏ qua vì bị cấm
+Không model Mac, không sửa output public cũ, không giả gate PASS, không đổi BEST, không mở nghiên cứu/lịch mới, không nộp portal/Drive.
 ## Việc người dùng làm
-Người dùng tự Share notebook/dataset group Zalo AI Challenge 2026 quyền xem, giữ private; tự upload portal khi có public PASS. Không cần xác nhận để A tiếp tục.
-Lịch cũ ACTIVE prompt v7 A đã kiểm từ phiên trước. Mốc BTC theo submission-checklist, chưa khẳng định mốc chưa xác minh.
+Share notebook và dataset private cho group Zalo AI Challenge 2026 quyền xem. Khi có file make_submission/validate PASS, người dùng tự nộp portal; bản thử này được cho phép bỏ gate, chưa có chứng nhận chất lượng CUDA152.

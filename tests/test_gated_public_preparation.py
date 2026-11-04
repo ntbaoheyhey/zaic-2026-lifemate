@@ -16,14 +16,22 @@ import prepare_kaggle_submission
 
 class GatedPublicPreparationTests(unittest.TestCase):
     def test_private_shard_and_exact_setup_pass_four_layouts_without_models(self):
+        self.prepare_case(trial=False)
+
+    def test_authorized_trial_packages_full634_without_rewriting_failed_gate(self):
+        self.prepare_case(trial=True)
+
+    def prepare_case(self, trial):
         repo = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             gate = root / "gate"
             gate.mkdir()
-            notebook, deployment, run, report, package = (
-                fixtures.PublicGateTests().fixture(gate)
-            )
+            if trial:
+                args, auth = fixtures.PublicGateTests().trial_fixture(gate)
+            else:
+                args = fixtures.PublicGateTests().fixture(gate)
+            notebook, deployment, run, report, package = args
             (gate / "payload").mkdir()
             package.rename(gate / "payload/package")
             package = gate / "payload/package"
@@ -84,6 +92,13 @@ class GatedPublicPreparationTests(unittest.TestCase):
                 "1",
                 "--smoke-only",
             ]
+            if trial:
+                reference = root / "reference.json"
+                reference.write_text(json.dumps(report))
+                auth["reference_report"] = str(reference)
+                request = root / "request.json"
+                request.write_text(json.dumps({"trial_authorization": auth}))
+                argv = argv[:-3] + ["--trial-request", str(request), "--full-public"]
             original_path = sys.path[:]
             try:
                 with (
@@ -113,9 +128,18 @@ class GatedPublicPreparationTests(unittest.TestCase):
             plan = json.loads((output / "payload/public-plan.json").read_text())
             self.assertTrue(metadata["is_private"])
             self.assertEqual(record["preflight_layouts"], 4)
-            self.assertEqual(plan["selection"]["samples"], 317)
+            self.assertEqual(plan["selection"]["samples"], 634 if trial else 317)
             self.assertEqual(plan["smoke_samples"], 5)
-            self.assertTrue(plan["smoke_only"])
+            self.assertEqual(plan["smoke_only"], not trial)
+            self.assertEqual(plan["quality_gate_passed"], not trial)
+            if trial:
+                self.assertEqual(plan["trial_authorization"], auth)
+                self.assertEqual(plan["selection"]["count"], 1)
+                self.assertFalse(
+                    json.loads((output / "payload/gate-report.json").read_text())[
+                        "gate"
+                    ]["passed"]
+                )
             self.assertEqual(
                 (output / "payload/package/package.json").read_bytes(),
                 (package / "package.json").read_bytes(),

@@ -6,7 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cuda_audio import summarize_audio
-from cuda_gate_report import decide_gate, verify_evidence
+from cuda_gate_report import decide_gate, verify_evidence, verify_reference
 from prepare_kaggle_v5_audio import apply_best_snapshot
 from prepare_submission_package import best_config
 
@@ -107,18 +107,79 @@ class CudaGateReportTests(unittest.TestCase):
             {"hash": "fixed"},
         ]
 
+    def reference(self, score=15):
+        return {
+            "id": "synthetic-A-control",
+            "platform": "kaggle",
+            "provenance_verified": True,
+            "samples": 152,
+            "cuda_score_with_recorded_timeouts": score,
+            "gate_run_fingerprint": "verified-run",
+        }
+
     def test_gate_boundaries_and_no_smoke_promotion(self):
         measured = verify_evidence(*self.fixture())
         measured["timeouts"] = 3
-        self.assertTrue(decide_gate(measured, 14, 15)["passed"])
+        self.assertTrue(decide_gate(measured, 14, self.reference())["passed"])
         measured["timeouts"] = 4
-        self.assertFalse(decide_gate(measured, 14, 15)["passed"])
+        self.assertFalse(decide_gate(measured, 14, self.reference())["passed"])
         measured["timeouts"] = 0
-        self.assertFalse(decide_gate(measured, 13.999, 15)["passed"])
+        self.assertFalse(decide_gate(measured, 13.999, self.reference())["passed"])
         for count in (2, 20):
             with self.subTest(smoke=count):
                 smoke = verify_evidence(*self.fixture(count))
-                self.assertFalse(decide_gate(smoke, 100, 0)["passed"])
+                self.assertFalse(decide_gate(smoke, 100, self.reference(0))["passed"])
+
+    def test_mac_missing_or_smoke_reference_cannot_authorize_full152(self):
+        measured = verify_evidence(*self.fixture())
+        gate = decide_gate(measured, 100)
+        self.assertFalse(gate["passed"])
+        self.assertIn("requires-matching-Kaggle152-reference", gate["reasons"])
+        for reference in (
+            0,
+            {**self.reference(), "platform": "mac"},
+            {**self.reference(), "samples": 20},
+            {**self.reference(), "provenance_verified": False},
+        ):
+            with self.subTest(reference=reference), self.assertRaises(ValueError):
+                decide_gate(measured, 100, reference)
+
+    def test_reference_binds_ids_config_dtype_gpu_and_dependency_versions(self):
+        candidate = {
+            **self.reference(),
+            "best_sha256": "best",
+            "configuration": {"timeout": 30},
+            "cuda_runtime_overrides": {},
+            "selection_sha256": "ids",
+            "input_sha256": "input",
+            "package_sha256": "models-source-bank",
+            "runtime": {"gpu_name": "Tesla T4", "dtype": "float16"},
+            "requirements_sha256": "pip-freeze",
+        }
+        verify_reference(candidate, copy.deepcopy(candidate))
+        for key in (
+            "best_sha256",
+            "configuration",
+            "cuda_runtime_overrides",
+            "selection_sha256",
+            "input_sha256",
+            "package_sha256",
+            "requirements_sha256",
+        ):
+            changed = copy.deepcopy(candidate)
+            changed[key] = "different"
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_reference(candidate, changed)
+        for key, value in (
+            ("gpu_name", "A100"),
+            ("dtype", "bfloat16"),
+            ("torch_version", "different"),
+            ("packages", {}),
+        ):
+            changed = copy.deepcopy(candidate)
+            changed["runtime"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_reference(candidate, changed)
 
     def test_partial_reordered_or_mismatched_sources_fail(self):
         for kind in ("partial", "reordered", "source", "config", "selection", "gold"):
@@ -150,9 +211,11 @@ class CudaGateReportTests(unittest.TestCase):
         measured = verify_evidence(*self.fixture())
         for key in ("execution_errors", "uncertain_tool_calls"):
             with self.subTest(key=key):
-                self.assertFalse(decide_gate({**measured, key: 1}, 100, 0)["passed"])
+                self.assertFalse(
+                    decide_gate({**measured, key: 1}, 100, self.reference(0))["passed"]
+                )
         measured["validation"]["unknown_state_hashes"] = 1
-        self.assertFalse(decide_gate(measured, 100, 0)["passed"])
+        self.assertFalse(decide_gate(measured, 100, self.reference(0))["passed"])
 
     def test_missing_or_excess_real_cuda_tensor_count_is_rejected(self):
         for value in (None, 5_000_000_000):
@@ -175,7 +238,7 @@ class CudaGateReportTests(unittest.TestCase):
         measured = verify_evidence(*self.fixture())
         for value in (float("nan"), float("inf"), -1, 101):
             with self.assertRaises(ValueError):
-                decide_gate(measured, value, 15)
+                decide_gate(measured, value, self.reference())
 
     def test_cuda_budget_change_requires_frozen_declaration_and_keeps_best(self):
         data = self.fixture()
