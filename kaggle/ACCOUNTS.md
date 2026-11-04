@@ -6,13 +6,13 @@ CLI OK gồm kernels list --mine và datasets list --mine; không chứa danh t�
 
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
-| acc1 | OK | OK | Đã có run T4×2 | 22.70 | A control đang chạy |
+| acc1 | OK | OK | Đã có run T4×2 | 22.28 | A control đang chạy |
 | acc2 | OK | OK | Đã có run T4×2 | 22.85 | Rảnh ở lần kiểm inventory |
-| acc3 | OK | OK | Đã có run T4×2 | 25.72 | A trial đang chạy |
-| acc4 | OK | OK | Đã có run T4×2 | 20.15 | B train chính đang chạy |
+| acc3 | OK | OK | Đã có run T4×2 | 25.3 | A trial đang chạy |
+| acc4 | OK | OK | Đã có run T4×2 | 19.73 | B train chính đang chạy |
 | acc5 | OK | OK | Đã có run T4×2 | 27.55 | Common smoke đã xong |
-| acc6 | OK | OK | Chờ smoke | 30.00 | B đã push CPU smoke; chờ xác minh GPU/Internet |
-| acc7 | OK | OK | Chờ smoke | 30.00 | B đã push CPU smoke; chờ xác minh GPU/Internet |
+| acc6 | OK | OK | Chờ smoke | 30.0 | CPU smoke PASS; GPU smoke đang kiểm |
+| acc7 | OK | OK | Chờ smoke | 30.0 | CPU smoke PASS; GPU smoke đang kiểm |
 
 acc6/acc7 còn chờ kết quả CPU rồi GPU smoke private ≤5 phút. Chưa kết luận xác minh điện thoại.
 Notebook/dataset mới cần Share group Zalo AI Challenge 2026 quyền xem.
