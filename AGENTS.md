@@ -1,6 +1,7 @@
 # LifeMate v7 — Phiên B (Train)
 
-- Lệnh mới nhất 2026-11-04T12:43:29+07:00: người dùng nhắn “tạm dừng”. B PAUSED, user_paused=true; đúng lịch B đã PAUSED. Không poll, push, gộp, train mới hoặc tiếp tục nghiên cứu đến khi người dùng cho tiếp tục. Không hủy job Kaggle v7-b-main-resume-01 trên acc7 và không giải phóng claim running của nó.
+- Lệnh mới nhất 2026-11-04T14:03:24+07:00: người dùng nhắn “tiếp tục công việc”. B ACTIVE, user_paused=false; bật lại đúng lịch B. Kiểm job main-resume hiện có trước rồi tiếp tục B1–B5 theo v7.1 và claims acc1–acc7 v7.2; không tạo job trùng.
+- Lịch sử dừng 2026-11-04T12:43:29+07:00: người dùng nhắn “tạm dừng”. B PAUSED, user_paused=true; đúng lịch B đã PAUSED. Không poll, push, gộp, train mới hoặc tiếp tục nghiên cứu đến khi người dùng cho tiếp tục. Không hủy job Kaggle v7-b-main-resume-01 trên acc7 và không giải phóng claim running của nó.
 - Lịch sử tiếp tục 2026-11-04T11:21:05+07:00: người dùng nhắn “tiếp tục”. B ACTIVE, user_paused=false; bật lại đúng lịch B. Tiếp tục B1–B5 theo v7.1 và claims v7.2; kiểm job hiện có trước, không tạo trùng.
 - Chat B dùng worktree train và chỉ commit/push nhánh `codex/lifemate-train`; không merge main, force-push hoặc rewrite history.
 - Chỉ thị tài khoản mới nhất: `research/lifemate/codex-v7.2-accounts.md` ghi đè mọi phân chia/nhường cũ; dùng chung acc1–acc7 qua kaggle-claims.json, khóa mkdir trước mọi cập nhật/push, tối đa3 tài khoản/phiên, chọn quota lớn nhất đủ job+3h; không đọc handoff/accounts.json nữa.
