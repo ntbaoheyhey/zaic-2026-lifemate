@@ -1,7 +1,7 @@
-# HANDOFF v7.2 Phiên A — 2026-11-04T12:11:00+07:00 — ACTIVE
+# HANDOFF v7.2 Phiên A — 2026-11-04T12:12:42+07:00 — ACTIVE
 ## Đang làm
 Người dùng đã cho tiếp tục. user_paused=false; đúng lịch A mỗi giờ ACTIVE đã xác minh, không tạo lịch mới. Mac chỉ làm CPU nhẹ và Kaggle CLI.
-A2: run01 ERROR trước mẫu đầu tiên; đã giữ output, ghi một journal/summary, claim failed, dùng0,13h GPU. Retry v71-a-llm-fast-a152-02 đã giữ chỗ acc2 (22,72h cao nhất đủ điều kiện); đang upload adapter private, chưa push notebook.
+A2: run01 ERROR trước mẫu đầu tiên; đã giữ output, ghi một journal/summary, claim failed, dùng0,13h GPU. Retry v71-a-llm-fast-a152-02 đã giữ chỗ acc2 (22,72h cao nhất đủ điều kiện); đã push12:12:13, RUNNING12:12:14, private đã xác minh; kiểm tiếp từ12:22:14.
 A0: v7-a-pub-asr2-trial-01 trên acc3, private version1, RUNNING12:06:57; kiểm tiếp từ12:16:57. Ngoại lệ bỏ gate đúng một trial634; chưa có submission hoàn tất.
 ## BEST
 C1+L3+E5+L5+ASR2 giữ nguyên. Mốc Kaggle A1 hợp lệ:22,730263 điểm/152,10 timeout,0 lỗi,11 mẫu không call, P5019,351575/P9530,267403giây. Gate public FAIL vì timeout>3.
@@ -14,7 +14,7 @@ Giữ chỗ acc2 dưới mkdir lock sau kiểm inventory/quota:22,85h cao nhất
 Retry02 chỉ thêm startup stage/error-frame, không log exception message hoặc dữ liệu mẫu. Preflight4 PASS; notebook e2790d5b7f4f1f925a1a75265cf19276082bbe1f20ed89a448d5c825866e3d5b. Full551tests với PYTHONPATH=scripts/LIFEMATE_DATA_ROOT và Ruff370file PASS.
 CPU A4: control Kaggle có83/143 call đọc chưa khớp (44 thiếu tên/số lượng,39 sai argument), chỉ2 mẫu zero-call với gold chỉ đọc. Báo cáo read-call-gap-v72-kaggle.json; ưu tiên LLM train, không lặp current-read đã loại.
 ## Kế tiếp
-Sau khi input READY, push đúng claim retry02; poll riêng A0/A2 cách ít nhất10phút theo next_status_after; helper outputs/kaggle/v72-a-inventory-01/status.py bỏ qua job terminal. Không tạo job trùng hoặc sửa snapshot đang chạy.
+Poll riêng A0/A2 cách ít nhất10phút theo next_status_after; helper outputs/kaggle/v72-a-inventory-01/status.py bỏ qua job terminal. Không tạo job trùng hoặc sửa snapshot đang chạy.
 A2 xong: tải output nhẹ vào results; chạy outputs/kaggle/v71-a-llm-fast-a152-01/score_returned.py với control152, kiểm toàn bộ pip/source/input/hash/tensor rồi paired bootstrap và guard empty/timeout. Chưa quyết giữ/bỏ trước khi đủ provenance.
 A0 xong: make_submission/validate đủ634ID; ghi trial chưa qua gate và timeout/0call so với5/149; cập nhật public-submissions.md, claim acc3 done. Không đọc public prediction để tuning.
 A3 theo nguồn private/hash B giao; main B đang resume, chưa có main model mới. A4 chỉ CPU phân tích dev-A/train khi chờ. Dev-B sau gain≥3; validation khi B hết train và A3 đo hết.
@@ -28,7 +28,7 @@ Pool acc1–acc7 v7.2; không đọc accounts.json. Không giải phóng claim B
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
 | acc1 | OK | OK | T4×2 | 21,79h | A control COMPLETE; quota trước claim A2 |
-| acc2 | OK | OK | T4×2 | 22,72h | Retry02 đã claim; run01 failed0,13h |
+| acc2 | OK | OK | T4×2 | 22,72h | Retry02 RUNNING; run01 failed0,13h |
 | acc3 | OK | OK | T4×2 | 25,30h lúc10:25 | Trial A còn chạy; quota cần refresh |
 | acc4 | OK | OK | T4×2 | 18,58h | Main cũ B đã terminal; quota trước claim A2 |
 | acc5 | OK | OK | T4×2 | 27,23h lúc11:30 | Claim C convolution; không chạm |
