@@ -26,7 +26,7 @@
 - R2 đã chấm và journal đúng1row, summary v8-r-asrctx-h350-01-summary.json. Context giảm lỗi84 mẫu/tăng85/giữ181, tăng28 lỗi ký tự tổng; không chọn luật theo nhóm heldout. Nhánh chưa tạo ứng viên ready.
 - R3/R4 hậu xử lý argument/call đọc mặc định tắt, ngưỡng chỉ train, đo heldout trước giao; R5 nguồn sơ cấp≤2h, tối đa2 hướng mới; R6 theo kết luận R1 và giới hạn2 lần P loại.
 ## Model và ngân sách
-- GitHub vẫn Internal Server Error ở lần thử cuối17:05; remote0ce8e66, các commit mới giữ local. Request submission đã có trong file chung; blocker đã ghi, không lặp push khi chưa có tín hiệu máy chủ phục hồi. GitHub Status17:23 vẫn xác nhận Git Operations degraded, incident investigating; Kaggle tiếp tục.
+- GitHub Git Operations phục hồi18:31; recovery push PASS, origin/codex/lifemate-train=0915b3f. Đã báo commit sửa metadata cho P qua candidates.json; blocker push resolved. Không merge repo chính hoặc sửa worktree P.
 - BEST P quản lý: C1+L3+E5+L5+ASR2, Kaggle dev-A22,73/public22,59; chưa qua cổng timeout. R không đổi BEST/submission hoặc dùng dev-A152 để chọn.
 - Fast llm-ft-fast-01 bị loại một lần vì chất lượng18,0519/delta−4,6784. ASR2 đã giao. Main48 selected200 đã đóng gói và claim; common token hash phải khớp fast48.
 - Pool acc1–acc8, R tối đa4 claim, mkdir/atomic trước mọi cập nhật/push; quota cao nhất đủ estimate+3h, không đọc accounts.json. Mỗi account1 GPU job; mọi model run/merge chỉ Kaggle.
