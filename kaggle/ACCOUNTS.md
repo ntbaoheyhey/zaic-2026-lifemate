@@ -1,6 +1,6 @@
 # Kaggle — v7.2, đối chiếu 04/11/2026 14:10 VN
 
-Pool acc1–acc8 dùng chung qua mkdir lock và claims atomic, tối đa 3 tài khoản/phiên. Chọn quota cao nhất đủ ước tính +3 giờ. Quota bên dưới là snapshot, cần kiểm lại trước claim.
+Pool acc1–acc8 dùng chung qua mkdir lock và claims atomic, P tối đa 3 tài khoản, R tối đa 4 theo v8. Chọn quota cao nhất đủ ước tính +3 giờ. Quota bên dưới là snapshot, cần kiểm lại trước claim.
 
 | Tài khoản | Token | CLI | GPU | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
@@ -11,7 +11,7 @@ Pool acc1–acc8 dùng chung qua mkdir lock và claims atomic, tối đa 3 tài 
 | acc5 | OK | OK | T4×2 |26,87h| A claim notebook smoke5; quota trước push |
 | acc6 | OK | OK | ERROR |30h lịch sử| unavailable, cần quyền GPU/phone |
 | acc7 | OK | OK | T4×2+Internet |27,57h lúc14:03| B main-resume; không chạm |
-| acc8 | OK | OK | Chưa xác minh |30h lúc14:17| CPU PASS; GPU smoke thuộc R, giữ claim |
+| acc8 | OK | OK | T4×2+Internet PASS |30h lúc15:06| GPU smoke COMPLETE/PASS15:09 theo R; kiểm claim hiện tại trước dùng |
 
 B onboarding acc7 CPU/GPU T4×2+Internet PASS; acc6 GPU ERROR thiếu nvidia-smi, giữ unavailable tới khi kiểm lại đạt. Notebook/dataset private; thêm group Zalo AI Challenge 2026 quyền xem.
 
@@ -22,7 +22,7 @@ Chỉ gọi `~/.kaggle-venv/bin/kaggle`, truyền `KAGGLE_API_TOKEN` từ `acces
 `research/lifemate/codex-v7.2-accounts.md` là quy tắc hiện hành. Mọi push phải lấy
 khóa mkdir `outputs/handoff/kaggle-claims.lockdir`, kiểm inventory/quota và ghi
 claim atomic. Loại trừ claimed/running/unavailable; chọn tài khoản rảnh còn nhiều
-giờ nhất, đủ ước tính+3giờ. Mỗi phiên tối đa3 tài khoản; ưu tiên A đánh giá,
+giờ nhất, đủ ước tính+3giờ. P tối đa3 và R tối đa4 tài khoản theo v8; ưu tiên P đánh giá,
 B resume, C CUDA/public/Docker, rồi B train mới. Không đọc accounts.json.
 
 CPU smoke cả6/7 PASS. GPU acc7 COMPLETE: hai Tesla T4, Internet OK, Python3.13.16;
