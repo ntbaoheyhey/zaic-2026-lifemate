@@ -22,10 +22,10 @@ Wheel vLLM 0.25.0: SHA256
 `c82e96b01af2142ef398ca92f1e9c5f4ffc119f2cc09fe68ea28865323532f0c`.
 Probe tiếp theo chỉ dùng wheel, model/revision allowlist, offline khi inference,
 giới hạn khởi động 90 giây, kiểm bộ nhớ với 2×T4 và ghi rõ không đo chất lượng.
-Không build từ source hoặc nâng pip/runtime để ép cài. Chưa cấp claim cho probe này.
+Không build từ source hoặc nâng pip/runtime để ép cài. Probe02 đã claim acc8 và gửi private lúc17:06:53; quota29,72h, giới hạn GPU15phút, preflight4 PASS.
 
 Backend hiện tại đã đặt `enable_thinking=False`; tối đa 256 token mỗi bước.
-Soft24 co giới hạn token theo thời gian còn lại và giữ watchdog30 gồm ASR.
+Soft24 cũ co giới hạn token và vẫn chạy full152 để lấy số. Bản ưu tiên27,5 dự báo bước kế theo thời gian thực đo, bỏ chi phí prefill lạnh đã cache khỏi ước lượng và giữ đủ256 token cho bước còn kịp. Watchdog30 gồm ASR giữ nguyên; không chọn hạn mềm nếu điểm giảm. Grader A30 nhanh hơn T4 theo người dùng, chưa có số đo A30.
 Exact prefix cache giữ snapshot trước generation, dùng lại giữa các bước của một mẫu
 và reset khi sang mẫu mới; chưa có thử nghiệm tái sử dụng giữa các mẫu.
 
@@ -37,3 +37,5 @@ Nguồn kiểm trực tiếp: [PyPI vLLM 0.25.0](https://pypi.org/pypi/vllm/0.25
 [Dockerfile 0.25.0](https://github.com/vllm-project/vllm/blob/v0.25.0/docker/Dockerfile).
 
 Probe tái lập ở `scripts/prepare_engine_probe.py` và `scripts/cuda_engine_probe.py`: chỉ Kaggle, wheel-only, pin Python/runtime/model theo control, xác minh SHA256 và tensor, FP16/2T4, prefix cache và CUDA graph. Ngắt cả process group sau90giây; model chỉ ở thư mục tạm Kaggle. Hai test gồm kill cả tiến trình con và chặn model trên Mac; full610unittest có data BTC và Ruff422file PASS. Chưa có kết quả GPU cho probe.
+
+Probe01 lỗi metadata trước khi chạy model, không chứng minh khả năng engine. Probe02 sửa kernelspec Python3 bằng snapshot mới; full615unittest có data BTC và Ruff422file PASS trước commit880b579. Không sửa notebook01 hoặc hai job hạn mềm đang chạy.
