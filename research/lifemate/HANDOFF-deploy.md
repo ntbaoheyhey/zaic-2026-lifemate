@@ -40,5 +40,5 @@ Chỉ giải phóng claim phiên khác khi đúng kernel terminal và quá expec
 ## Đã bỏ qua vì bị cấm
 Không model Mac, dọn disk, helper/browser, sửa BEST/state A/B, tuning public, portal hoặc Drive; không nâng watchdog.
 ## Việc người dùng làm
-Acc5: Share notebook flaconv-s20-02 và dataset cùng tên cho group Zalo AI Challenge 2026 quyền xem; giữ private. Link trong metadata local.
+Acc3: Share notebook/dataset v73-c-pipeline01-s5-01 cho group Zalo AI Challenge 2026 quyền xem; giữ private. Link trong metadata local.
 Giữ các mục Share fs1024-s20-02, flaconv-s20-01 và nguồn ASR2; acc6 cần kiểm quyền GPU/phone trước recheck.

@@ -23,15 +23,21 @@ def conv_adapters(prefill, update):
     def causal_conv1d_update(x, state, weight, bias=None, activation=None):
         if x.ndim != 3 or x.shape[-1] != 1:
             raise ValueError("Cached convolution requires exactly one decode token")
+        # FLA's input_guard makes strided caches contiguous. Qwen can retain
+        # a strided view after prefill, so copy the updated cache back to its
+        # owner rather than silently leaving that original view unchanged.
+        cache = state.contiguous()
         result, returned_state = update(
             x=x.transpose(1, 2),
-            cache=state,
+            cache=cache,
             weight=weight,
             bias=bias,
             activation=activation,
         )
-        if returned_state is not state:
+        if returned_state is not cache:
             raise ValueError("FLA changed the in-place convolution state contract")
+        if cache is not state:
+            state.copy_(cache)
         return result.transpose(1, 2)
 
     return causal_conv1d_fn, causal_conv1d_update
@@ -90,17 +96,23 @@ def validate_cuda():
                 actual = forward(x, weight, activation="silu")
                 torch.testing.assert_close(actual, reference, atol=0.005, rtol=0.005)
                 errors.append(float((actual - reference).abs().max()))
-            state = torch.randn(1, channels, 4, device="cuda", dtype=torch.float16)
-            other = state.clone()
-            for _ in range(5):
-                x = torch.randn(1, channels, 1, device="cuda", dtype=torch.float16)
-                reference = qwen.torch_causal_conv1d_update(
-                    x, other, weight, activation="silu"
+            for strided in (False, True):
+                storage = torch.randn(
+                    1, channels, 8, device="cuda", dtype=torch.float16
                 )
-                actual = update(x, state, weight, activation="silu")
-                torch.testing.assert_close(state, other, atol=0, rtol=0)
-                torch.testing.assert_close(actual, reference, atol=0.005, rtol=0.005)
-                errors.append(float((actual - reference).abs().max()))
+                state = storage[..., ::2] if strided else storage[..., :4].contiguous()
+                other = state.clone()
+                for _ in range(5):
+                    x = torch.randn(1, channels, 1, device="cuda", dtype=torch.float16)
+                    reference = qwen.torch_causal_conv1d_update(
+                        x, other, weight, activation="silu"
+                    )
+                    actual = update(x, state, weight, activation="silu")
+                    torch.testing.assert_close(state, other, atol=0, rtol=0)
+                    torch.testing.assert_close(
+                        actual, reference, atol=0.005, rtol=0.005
+                    )
+                    errors.append(float((actual - reference).abs().max()))
 
         def elapsed(function):
             for _ in range(5):

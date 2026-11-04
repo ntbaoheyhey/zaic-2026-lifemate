@@ -28,7 +28,8 @@ class ConvAdapterTests(unittest.TestCase):
             forward(x, "weight", seq_idx=object())
 
     def test_decode_preserves_shared_state_and_rejects_multiple_tokens(self):
-        x, y, state = Mock(ndim=3, shape=(1, 64, 1)), Mock(), object()
+        x, y, state = Mock(ndim=3, shape=(1, 64, 1)), Mock(), Mock()
+        state.contiguous.return_value = state
         kernel = Mock(return_value=(y, state))
         _, update = conv_adapters(Mock(), kernel)
         self.assertIs(update(x, state, "weight"), y.transpose.return_value)
@@ -39,6 +40,15 @@ class ConvAdapterTests(unittest.TestCase):
         x.shape = (1, 64, 2)
         with self.assertRaisesRegex(ValueError, "one decode token"):
             update(x, state, "weight")
+
+    def test_decode_copies_updated_contiguous_cache_back_to_qwen_view(self):
+        x, y, state, cache = Mock(ndim=3, shape=(1, 64, 1)), Mock(), Mock(), Mock()
+        state.contiguous.return_value = cache
+        kernel = Mock(return_value=(y, cache))
+        _, update = conv_adapters(Mock(), kernel)
+        update(x, state, "weight")
+        self.assertIs(kernel.call_args.kwargs["cache"], cache)
+        state.copy_.assert_called_once_with(cache)
 
     def test_runtime_drift_rejected_before_import_or_patch(self):
         with (
