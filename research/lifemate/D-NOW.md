@@ -1,9 +1,9 @@
-# D-NOW — v10 ACTIVE 2026-11-05T04:21:00+07:00
+# D-NOW — v10 ACTIVE 2026-11-05T04:24:17+07:00
 - Chỉ thị codex-v10-D.md + CHONG-QUEN-CONTEXT.md; codex/lifemate-autopilot; D6 chưa xong.
 - D0/D1/D3/D4/D5 hoàn tất; D2 đủ8bậc, còn mainMacAudio để tách ASR cùngnền; D6 chờ.
 - Bước kế tiếp: chờ mainaudio4×38 trong plan04; ghép152/chấm cặp; chốt D6, pause lịchD, chờ người dùng.
 - Mac D d10-final-measurements-04 RUNNING PID9513/session19486; deadline2026-11-05T05:48:52.842229+07:00; khóa≤115min.
-- Plan outputs/v10-d/final-measurements-plan-04.json; status d10-final-measurements-04.status.json; main-audio-part1-01.
+- Plan final-measurements-plan-04.json; mainaudio38/152complete, part2RUNNING; status d10-final-measurements-04.status.json.
 - Mỗi chunk38≤45min; nếu budget_finished, tạo plan mới chỉ những stage chưa chạy; không rerun outputcomplete.
 - Sequence COMPLETE47.872807,+16.403509 CI[9.203125,23.435764];104/152exact,8timeout60s; chưa là oracle hoàn hảo. D-025.
 - Sequence auditD-026:146/146oracle rejects đều rawempty,57mẫu;48chuỗi thiếu là goldprefix, không146lỗi cú pháp.
@@ -26,4 +26,4 @@
 - Handoff outputs/handoff/research-v10.json; findingsD-000..026; output local, không commit labels/predictions.
 - Scorers sẵn: outputs/v10-d/summarize_oracle_pair.local.py sequence --output <fresh.json>; summarize_main_audio_pair.local.py --output <fresh.json>.
 - Mainaudio preflight01 PASS19coreSHA,4×38khôngtrùng; plan04 đang chạy; không launch plan01 trùng.
-- Job D supervisor: d10-final-measurements-04; xong main-oracle-sequence-score-03=complete; status outputs/v10-d/d10-final-measurements-04.status.json
+- Job D supervisor: d10-final-measurements-04; xong main-audio-part1-01=complete; status outputs/v10-d/d10-final-measurements-04.status.json
