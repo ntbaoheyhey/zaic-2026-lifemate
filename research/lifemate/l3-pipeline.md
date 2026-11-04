@@ -1,0 +1,79 @@
+# L3 — Pipeline đề xuất, v10
+
+Trạng thái: thiết kế dựa trên D/BESTgold và L2; chờ L4 paired/BON và D/main để chốt ưu tiên. Không phải cam kết vượt90. Toàn bộ nguồn model, benchmark, license và ngày phát hành ở `l2-literature.md`; số nội bộ từ `outputs/v10-d/best-gold-diagnosis.json`.
+
+## Quyết định chính
+
+Giữ ASR2 và Qwen3.5-4B đang có, xây **agent có grounding và dừng theo tiến độ nhiệm vụ**, rồi học từ quỹ đạo train đã replay đúng. Đổi audio-LLM chưa có bằng chứng tốt hơn và còn thiếu cổng tiếng Việt/license. Few-shot, grammar và RFT là các khối có thể bật tách biệt để đo; không mặc định ghép tất cả.
+
+```mermaid
+flowchart TD
+    A[Audio và history được phép] --> B[ASR2 greedy; giữ nguồn mỗi span]
+    B --> C[Context + yêu cầu cuối + schema tool runtime]
+    C --> D[Qwen: các việc cần làm và hành động kế tiếp]
+    F[Bank train; retrieval chỉ khi paired thắng] -.-> D
+    D --> G{Call / Ask / Finish}
+    G -->|Call| H[Kiểm schema + chuẩn hóa xác định + nguồn argument]
+    H -->|Thiếu ID hoặc state hiện tại| I[Read hợp lệ trong cùng ToolEnv]
+    I --> J[Observation và ID thật]
+    J --> D
+    H -->|Đủ dữ kiện| K[Write đúng mục tiêu]
+    K --> L[Kiểm tool result và tiến độ từng việc]
+    L --> D
+    G -->|Ask: required còn thiếu| M[Hoàn tất phần đủ dữ kiện rồi hỏi]
+    G -->|Finish: đã giải quyết hết hoặc empty hợp lệ| N[Actual calls + state_hash]
+    M --> N
+    O[Train rollout nhiều seed] --> P[Evaluator replay ngoài agent]
+    P --> Q[Chọn quỹ đạo/cặp đúng state và ít call thừa]
+    Q -. SFT pilot; DPO sau .-> D
+```
+
+Inference chỉ một ToolEnv cho một mẫu. Không đọc/clone state; không lấy scorer chọn trajectory tại inference; không xoá call đã gọi khỏi submission. Gold/reward chỉ ở evaluator train. `done:true` của một tool không tự chứng minh toàn bộ yêu cầu xong. `finish` cần đối chiếu các phần yêu cầu cuối, không dùng hidden final_state. Không hardcode thêm read cho mọi write: read thừa cũng mất F1.
+
+## So sánh ba phương án
+
+| Phương án | Khối và tổng tham số | Lỗi nhắm tới / quy mô theo D | Rủi ro và quyết định |
+|---|---|---|---|
+| **A — chính**: grounded agent + trajectory SFT đã kiểm scorer | ASR2 (Qwen3-ASR-0.6B) + Qwen3.5-4B; tổng toàn tensor nguồn **5,597873664B**, LLM4,659865088B. BM25 không thêm model; grammar/validator không tham số học. Không thêm encoder/reranker khác. | Argument oracle +22,4841đ; best-prefix +9,1689đ. Taxonomy rough: argument33/152, extra29/152, false-empty15/152, missing-read6/152; wrong-tool33/152 trộn missing-read/ask. | Thay đổi stop và grounding có thể sinh read thừa hoặc hỏi sai. Chạy ablation trước; RFT chỉ có ích khi BoN tìm được trajectory đúng. Giữ main/base nào có gold+audio paired tốt hơn theo D, không mặc định main FT tốt. |
+| **B — dự phòng**: giữ controller/checkpoint tốt đã xác nhận, chỉ vá normalization xác định và kiểm argument | Cùng hai model và **5,597873664B** bảo thủ; train không bắt buộc, không đổi protocol nếu grammar chưa pass. | Chủ yếu argument/ID/time và lặp call; không hứa giải quyết planning. | Phạm vi hẹp, dễ rollback. Các rule phải có chứng cứ input/observation, dùng `env.validate` trước `call`, giữ optional/default theo schema/scorer. Nếu BM25 hoặc grammar làm giảm điểm thì bỏ. |
+| **C — chưa đạt cổng**: audio-LLM end-to-end | Qwen2.5-Omni-3B full5,537120672B hoặc Phi4-MM full5,574460384B (mỗi phương án dùng một model); không cộng ASR. Gemma3n E2B full5,439438272B cũng chưa đạt cổng. | Có thể giảm mất thông tin ASR; **chưa có số D chứng minh phần đó là nút thắt chính**, và không có WER/tool score Việt đã xác minh cho các model này. | Chưa xác minh đủ LLM<5B, license cuộc thi hoặc tiếng Việt/tool calling. Không tải, không làm phương án dự phòng vận hành. |
+
+Parameter counts là metadata HF bảo thủ của nguồn, không thay tensor audit artifact đã tách/merge. Ngày release hai model chính có release log chính thức trước26/10/2026, cards Apache2.0; xem L2§9. Tên thương mại4B/0.6B không phải tổng thật.
+
+## Ý nghĩa các “điểm có thể cứu”
+
+Baseline BESTgold32,2504177, còn67,7495823 điểm tới100. Argument oracle22,484051 tương ứng **33,19% phần điểm đang mất**; prefix oracle9,168945 tương ứng **13,53%**. Hai phép thử không cộng được, và dùng nhãn đúng nên không phải mức tăng kỳ vọng. Trong taxonomy độc quyền của heuristic, thay toàn gold cho nhóm wrong-argument có upper bound17,1711đ, extra-calls14,7703đ, false-empty9,8684đ, missing-read3,5714đ, wrong-tool20,8333đ. Những upper bound này thay cả trajectory, **không chứng minh một module sửa đúng từng nguyên nhân**. Kiểm tay25/30 chỉ là audit nhỏ; không chuyển thành confidence interval của toàn152.
+
+Ngay oracle argument đưa baseline lên54,7345 và oracle prefix lên41,4194, vẫn chưa chứng minh đường tới90. Cần giảm nhiều loại lỗi đồng thời và kiểm tương tác trên audio thực. Không dùng public26,44 làm baseline paired cho các số gold/Mac.
+
+## Ước lượng A30: kịch bản có điều kiện, chưa đo
+
+Không suy A30 từ T4 hay Mac. Với một mẫu, dùng:
+
+`T = T_ASR(tất cả audio user cần thiết) + T_prefill(tất cả lượt) + tokens_generated / R_decode + T_tools + T_control`.
+
+Vì chưa có tốc độ A30 đo được, hai kịch bản dưới đây chỉ là **ước tính lập kế hoạch theo giả định**, không phải lời hứa hardware:
+
+| Kịch bản | Giả định độc lập cần đo trên A30 | Ước tính tính bằng công thức |
+|---|---|---|
+| A grounded/RFT, không gọi thêm LLM verifier | ASR4s, tổng prefill4s, decode360token tại20–40token/s, tool/control1s | **18–27s**; cần p95/max thực và watchdog30. Nếu360token không đủ planning thì không cắt để đẹp latency. |
+| B vá hẹp, ít lượt hơn | ASR4s, prefill3s, decode240token tại20–40token/s, tool/control1s | **14–20s**, cũng chưa kiểm chứng. |
+| C audio-LLM | Audio encoder/prefill, decode và số lượt chưa có phép đo Việt đủ tin cậy | **Chưa thể ước tính đáng tin**; không mượn số của A/B hoặc vendor-throughput khác concurrency. |
+
+Nếu R_decode chỉ10token/s, kịch bảnA thành45s và thất bại; nếu history dài thì T_ASR/prefill tăng. Bởi vậy giữ 30giây hard watchdog, ghi riêng ASR/history/prefill/decode/tool. Thử các mức output budget có control score, không giữ soft deadline khi mất điểm. Kaggle T4×2/FP16/pip dùng xác nhận chất lượng/khả năng chạy; A30 phải đo khi có quyền truy cập phù hợp, không tự thuê GPU.
+
+## Kế hoạch kỹ thuật theo cổng quyết định
+
+1. **Khóa phép đo**: D xác minh scorer/replay/state, đối chiếu control; giữ manifest và hash. L4 BM25 chỉ đổi retrieval; so paired với control32,2504. Chạy BoN12 train và grammar smoke thật; không sử dụng dev-B/validation/public.
+2. **Grounding nhỏ**: cache observation hiện lượt, ID phải từ history/context/tool result hợp lệ; normalize time/date/unit đúng schema chỉ khi suy ra duy nhất. Không đổi giá trị free text tùy tiện vì fuzzy và state có ngữ nghĩa khác nhau. Log lý do không execute; rejected validation không tự biến thành call.
+3. **Stop/ask theo nhiệm vụ**: negative “đã trả lời nhưng chưa read”, “đã write nhưng còn mục khác”, và “thêm action sau khi xong”; train cùng protocol. Không ép stop khi mới chỉ một tool báodone; không hỏi lại required đã có trong observation.
+4. **RFT pilot sau khi người dùng chọn hướng**: M=256 train, N=4 theo ngân sách L2, freeze selection trước sinh; ưu tiên cặp khác score, audit thủ công một phần; fine-tune ngắn≤1h, heldout-train control. Gold152/audio152 là kiểm đánh giá, không nguồn target. Nếu BoN không có headroom, sửa dữ liệu/grounding trước, không mở GRPO.
+5. **Grammar chỉ bật khi đạt**: schema union theo tool+finish, output đúng protocol, test empty/ask/multiple independent writes, đo score và token/latency paired. Smoke3case không thay152. Finite logit/mask/EOS fail phải lưu nguyên actual calls.
+6. **Xác nhận**: một notebook private gom control và tối đa3biến thể trên cùngT4×2/FP16/pip; CPU2 và preflight4, claim/quota thật. Không BEST/submission trong phiênL; không train full khi chưa được lệnh. Nếu có upload private, người dùng chia sẻ group “Zalo AI Challenge 2026”.
+
+## Còn chờ trước L5
+
+- BM25gold152, paired difference/CI và latency Mac chỉ diagnostic.
+- BoN train12×N4: greedy, first-sample, oracleN và greedy+N; chỉ ceiling selection trên pilot, không bằng chứng generalization sau SFT.
+- Grammar actual generation và đo overhead cùng prompt/model; không suy A30/T4 từ Mac.
+- D/main gold và audio/oracle transcript để phân bổ ưu tiên ASR chính xác hơn.

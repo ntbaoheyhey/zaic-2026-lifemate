@@ -1,10 +1,15 @@
-# L-NOW — v10 ACTIVE — 2026-11-04T23:36:07+07:00
-- Worktree train/codex/lifemate-train; R PAUSED; lịch L mỗi giờ ACTIVE.
-- L1 xong l1-task-map.md: kit1545, đối chiếu5 benchmark; L2 xong l2-literature.md (8nhóm + models/rules + STOP winners).
-- L4: BM25 retrieval opt-in từ bank E5 train; controller/model/budget giữ đúng control32,250418.
-- Source core khớp SHA control; BoN+grammar scripts ready; 666unittest+Ruff487 PASS.
-- Đĩa501GiB; job l10-dynamic-gold152-01 RUNNING PID93626; khóaMac đến 2026-11-05T00:26:42+07:00.
-- D vừa giao V2 E5 27,40497/fs0 23,50303, source outputs/v10-d/v2-score.json; chờ D2/D3.
-- Bước kế tiếp: chuẩn bị BoN train12×N4 + grammar generate, chờ D dùngMac sau BM25; tiếp tục L3.
-- Đầu ra: scripts/l10_dynamic_fewshot.py; tests/test_l10_dynamic_fewshot.py; L-FINDINGS; l-sources; outputs/l10-sources.
-- L2 luật cho phép synthetic development (L-0006); grammar CPU7/7 xong, semantic99:99 lọt (L-0007).
+# L-NOW — v10 ACTIVE — 2026-11-04T23:46:08+07:00
+- Worktree train/codex/lifemate-train; R PAUSED; lịch L mỗi giờ ACTIVE; không job KaggleL.
+- L1/L2 xong: l1-task-map.md, l2-literature.md; nguồn, luật synthetic và audit5.598B đã lưu.
+- L3 draftxong l3-pipeline.md: grounded agent+trajectorySFT chính, váhẹp dựphòng; A30 chưa đo.
+- L4 BM25gold152 RUNNING PID93626, started23:26:42, deadline00:26:42; control32.2504177.
+- KhóaMac L/BM25; sauBM25 nhả choD mainMLXgold152 (D tốiđa2h), rồiL BoN+grammar.
+- BoN train12(3empty/3ask/6action)×(greedy+4sample) ready; cap45phút, timeout30/sample.
+- Grammar CPU7casePASS; scripts/l10_grammar_generate.py paired model6decode ready, cap5phút.
+- Dependency jsonschema4.25.1/LMFE0.11.3 ởoutputs/l10-grammar-deps; preflight selection/schemaPASS.
+- Full666unittest+Ruff487PASS; coreSHAkhớpcontrol; code milestone4cf26ab đãpush.
+- Đĩa501GiB; không tải thêmmodel; D đang tải selectedmain.
+- Bước kế tiếp: theo dõiBM25 đếnđủ152, scorepaired/control+CI rồi nhảMac choD.
+- SaukhiDnhảMac: chạyBoN/grammar, ghi experiments-l, chốtL3/L5 và L_done.
+- ChờD: maingold/audio-oracle và phânrãASR; file chungoutputs/handoff/research-v10.json.
+- Ghi nhớ sửa: controlmetrics là .metrics.local.json; L-0011 preflight sửaởL-0012/13.
