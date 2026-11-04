@@ -1,6 +1,6 @@
 # L3 — Pipeline đề xuất, v10
 
-Trạng thái: đã có L4 paired BM25; chờ BoN/grammar generation và D/main để chốt ưu tiên. Không phải cam kết vượt90. Toàn bộ nguồn model, benchmark, license và ngày phát hành ở `l2-literature.md`; số nội bộ từ `outputs/v10-d/best-gold-diagnosis.json`.
+Trạng thái: đã có L4 paired BM25; main gold của D đã có; chờ BoN/grammar generation và BM25 audio để chốt ưu tiên. Không phải cam kết vượt90. Toàn bộ nguồn model, benchmark, license và ngày phát hành ở `l2-literature.md`; số nội bộ từ `outputs/v10-d/best-gold-diagnosis.json`.
 
 ## Quyết định chính
 
@@ -46,6 +46,8 @@ Parameter counts là metadata HF bảo thủ của nguồn, không thay tensor a
 
 Baseline BESTgold32,2504177, còn67,7495823 điểm tới100. Argument oracle22,484051 tương ứng **33,19% phần điểm đang mất**; prefix oracle9,168945 tương ứng **13,53%**. Hai phép thử không cộng được, và dùng nhãn đúng nên không phải mức tăng kỳ vọng. Trong taxonomy độc quyền của heuristic, thay toàn gold cho nhóm wrong-argument có upper bound17,1711đ, extra-calls14,7703đ, false-empty9,8684đ, missing-read3,5714đ, wrong-tool20,8333đ. Những upper bound này thay cả trajectory, **không chứng minh một module sửa đúng từng nguyên nhân**. Kiểm tay25/30 chỉ là audit nhỏ; không chuyển thành confidence interval của toàn152.
 
+Main FT gold của D đạt31,469298 so BEST32,250418 (delta−0,781119; pairedCI95[−7,52510;+5,55246]), false-empty7 so15 (L-0021). Ít false-empty hơn chưa kéo tổng điểm lên: không chọn checkpoint chỉ theo một chỉ số. Oracle argument của main48,775063, prefix37,603383 cũng chưa chỉ ra đường90. Không ghép main gold/Mac với main audio/Kaggle để tính phần mất do ASR.
+
 Ngay oracle argument đưa baseline lên54,7345 và oracle prefix lên41,4194, vẫn chưa chứng minh đường tới90. Cần giảm nhiều loại lỗi đồng thời và kiểm tương tác trên audio thực. Không dùng public26,44 làm baseline paired cho các số gold/Mac.
 
 ## Ước lượng A30: kịch bản có điều kiện, chưa đo
@@ -76,6 +78,7 @@ Nếu R_decode chỉ10token/s, kịch bảnA thành45s và thất bại; nếu h
 ## Còn chờ trước L5
 
 - **BM25 đã xong**: gold152 đạt40,753636 so32,250418, +8,503218đ, paired bootstrap95%[+1,931227;+14,855014], 36win/13loss/103tie. State84/152 so82/152; false-empty22 so15. Chọn retrieval làm khối cần xác nhận audio/T4, không kết luận nó chữa false-empty. Thời gian Mac trung bình16,11s so16,77s là diagnostic60s, không suy A30. Nguồn `outputs/l10-dynamic-paired-01.json` (L-0017).
+- Phân rã BM25 (L-0019): true-empty đúng7/11 so6/11, đóng góp+0,657895đ; nhóm141mẫu cầncall đóng góp+7,845324đ. Có14mẫu mới thànhfalse-empty,7mẫu hếtfalse-empty (chỉ3mẫu tăngscore); nhóm vẫncall đóng góp+8,941815đ. State đúng tăng ròng2 nhưng17mẫu được cứu và15mẫu mất; không dùng con số ròng để phủ nhận churn. Nhóm gán nhãn heuristic wrong-tool/+3,9474 và argument/+3,7939 là mô tả, không là đóng góp nhân quả.
 - BoN train12×N4: greedy, first-sample, oracleN và greedy+N; chỉ ceiling selection trên pilot, không bằng chứng generalization sau SFT.
 - Grammar actual generation và đo overhead cùng prompt/model; không suy A30/T4 từ Mac.
-- D/main gold và audio/oracle transcript để phân bổ ưu tiên ASR chính xác hơn.
+- BM25 H1audio với liveASR2 và exact18-file control source snapshot34b1ce7 đãpreflight (L-0020), cap1h. D/main audio cùng nền và names/sequence oracle vẫn là phần D đang làm để phân bổ ưu tiên ASR.

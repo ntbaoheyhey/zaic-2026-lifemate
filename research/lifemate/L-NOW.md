@@ -1,15 +1,16 @@
-# L-NOW — v10 ACTIVE — 2026-11-05T00:26:27+07:00
-- Worktree train/codex/lifemate-train; R PAUSED; lịch L mỗi giờ ACTIVE; không job KaggleL.
-- L1/L2 xong: l1-task-map.md, l2-literature.md; nguồn, luật synthetic và audit5.598B đã lưu.
-- L3 draftxong l3-pipeline.md: grounded agent+trajectorySFT chính, váhẹp dựphòng; A30 chưa đo.
-- L4 BM25gold152 COMPLETE00:07:34;40.753636 vs32.250418, delta+8.503218 CI95[1.9312,14.8550].
-- KhóaMacD main-gold152 PID99515 từ00:20, deadline02:18; L không jobmodel.
-- BoN train12(3empty/3ask/6action)×(greedy+4sample) ready; cap45phút, timeout30/sample.
-- Grammar CPU9caseunionPASS; scripts/l10_grammar_generate.py paired model6decode ready, cap5phút.
-- Dependency jsonschema4.25.1/LMFE0.11.3 ởoutputs/l10-grammar-deps; preflight selection/schemaPASS.
-- Full666unittest+Ruff487PASS; coreSHAkhớpcontrol; code milestone4cf26ab đãpush.
-- Đĩa499GiB; không tải thêmmodel; mainD đãverify/convert.
-- Bước kế tiếp: chờD nhảMac, claim rồi chạytrain12BoN theooutputs/l10-bon-plan-01.json.
-- SaukhiDnhảMac: chạyBoN/grammar, ghi experiments-l, chốtL3/L5 và L_done.
-- ChờD: maingold/audio-oracle và phânrãASR; file chungoutputs/handoff/research-v10.json.
-- Ghi nhớ sửa: controlmetrics là .metrics.local.json; L-0011 preflight sửaởL-0012/13.
+# L-NOW — v10 ACTIVE — 2026-11-05T01:29:19+07:00
+- Worktree train/codex/lifemate-train; R PAUSED; lịch L ACTIVE; không job KaggleL.
+- Đã đọc lại prompt/NOW/FINDINGS/handoff sau compact; L_done=false.
+- L1/L2 xong: l1-task-map.md, l2-literature.md; nguồn/synthetic/audit5.598B đã lưu.
+- L3 draft: grounded agent+trajectorySFT chính, vá hẹp dự phòng; A30 chưa đo.
+- BM25gold152:40.753636 vs32.250418, +8.503218 CI95[1.9312,14.8550].
+- BM25 falseempty22vs15; empty/state audit mới outputs/l10-dynamic-empty-audit-01.json (L-0019).
+- D main gold31.469298 vsBEST -0.78112 CI[-7.52510,5.55246]; falseempty7.
+- KhóaMac L job l10-train-bon12-01 PID2349; deadline 2026-11-05T02:18:49.451424+07:00.
+- Supervisor session23162; BoN12(3empty3ask6action)×5rollout cap45phút; grammar6decode cap5phút nối tiếp.
+- Scripts/plan đã chốt; outputs/l10-bon-plan-01.json; không dùng dev/public để train.
+- Bước kế tiếp: lấy metrics BoN/grammar, audit kết quả và cập nhật L3/L5.
+- Đã nhận H1audio sauBoN/grammar; control45m22s, cap1h; snapshot18file khớp SHA (L-0020).
+- Full666unittest+Ruff487PASS ở milestone4cf26ab; chưa sửa code.
+- Đĩa499GiB; không tải model; dependencies riêng outputs/l10-grammar-deps.
+- Handoff chung outputs/handoff/research-v10.json; chờ D oracle names/sequence/audio.
