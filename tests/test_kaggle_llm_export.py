@@ -4,11 +4,56 @@ import tarfile
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+from unittest.mock import Mock
 
 import test_export_selected_llm_lora as fixtures
 from kaggle_llm_export import locate_result, verify_source
-from prepare_kaggle_llm_export import copy_selected_source
+from prepare_kaggle_llm_export import copy_selected_source, export_runtime_source
 from prepare_p2_llm_continuation import checkpoint_files, digest
+
+
+class ExportRuntimeBudgetTests(unittest.TestCase):
+    def test_fast_and_main_sources_obey_export_budget(self):
+        for training_budget in (4200, 5400):
+            for smoke, budget in ((True, 900), (False, 3600)):
+                with self.subTest(training_budget=training_budget, smoke=smoke):
+                    source = f"""started = time.monotonic()
+def run_stage(command, **kwargs):
+    remaining = max(1, {training_budget} - (time.monotonic() - started))
+    return subprocess.run(command, timeout=remaining, **kwargs)
+"""
+                    clock = Mock(side_effect=[100, 130])
+                    run = Mock()
+                    verify = Mock()
+                    namespace = {
+                        "time": SimpleNamespace(monotonic=clock),
+                        "subprocess": SimpleNamespace(run=run),
+                        "verify_source": verify,
+                        "INPUT": "input",
+                        "BUNDLE": "bundle",
+                        "export_spec": {},
+                        "TEMP": "temp",
+                    }
+                    exec(  # noqa: S102 - Execute only the fixed notebook fixture above.
+                        export_runtime_source(source, smoke=smoke), namespace
+                    )
+                    namespace["run_stage"](["export"], check=True)
+                    run.assert_called_once_with(
+                        ["export"], timeout=budget - 30, check=True
+                    )
+                    verify.assert_called_once_with(
+                        "input", "bundle", {}, extra_root="temp"
+                    )
+
+    def test_missing_or_ambiguous_budget_is_rejected(self):
+        assignment = "remaining = max(1, 5400 - (time.monotonic() - started))\n"
+        for source in ("remaining = custom_budget\n", assignment * 2):
+            with (
+                self.subTest(source=source),
+                self.assertRaisesRegex(ValueError, "exactly one"),
+            ):
+                export_runtime_source(source, smoke=True)
 
 
 class KernelExportInputTests(unittest.TestCase):

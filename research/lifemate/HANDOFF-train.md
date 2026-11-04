@@ -10,6 +10,7 @@
 - acc8 v8-r-asrctx-h350-01 COMPLETE, paired350 provenance PASS. Tên64,09→74,03% (+9,94đpt), CER11,92→12,06%: không đạt cổng vì CER tăng; chưa giao ready. Dùng0,28h, còn29,72h; claim done.
 - acc8 v72-b-acc8-gpu-smoke-01 COMPLETE; artifact PASS: đúng2 T4, Internet, elapsed≤300s, không model. Claim done và journal đúng1 row. Quota CLI30,00h sau smoke, độ phân giải0,01h nên không suy ra runtime bằng0.
 ## Đã xong
+- Sửa packager export: main5400/fast4200 đều đổi đúng budget smoke900/full3600; không sửa snapshot đang chạy. Full524unittest với data BTC, Ruff372file PASS; commit local chờ GitHub phục hồi.
 - Kiểm acc6 và paired smoke2 PASS đã ghi state/claims/journal; unittest513 PASS, Ruff lint/format PASS. Notebook/template lưu riêng, snapshot đã push giữ nguyên.
 - Lưu prompt v8 nguyên văn, cập nhật AGENTS/state/lịch. candidates.json đã có, chưa ứng viên ready.
 - Quota CLI15:47: acc1=21,49h; acc2=21,75h; acc3=22,03h; acc4=18,58h; acc5=26,54h; acc6=29,94h; acc7=25,83h; acc8=30h. Tổng196,16h, đã tính acc6 dùng được; job đang chạy tiếp tục trừ giờ. Reset07/11 07:00VN theo chỉ thị.

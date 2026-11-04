@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -9,6 +10,18 @@ from pathlib import Path
 from export_selected_llm_lora import selected_checkpoint
 from prepare_p2_llm_continuation import CHECKPOINT_FILES, digest
 from prepare_p2_llm_recovery import write
+
+
+def export_runtime_source(source, *, smoke):
+    budget = 900 if smoke else 3600
+    source, replaced = re.subn(
+        r"remaining = max\(1, \d+ - \(time\.monotonic\(\) - started\)\)",
+        f"remaining = max(1, {budget} - (time.monotonic() - started))",
+        source,
+    )
+    if replaced != 1:
+        raise ValueError("Expected exactly one training runtime budget")
+    return "verify_source(INPUT, BUNDLE, export_spec, extra_root=TEMP)\n" + source
 
 
 def copy_selected_source(result, checkpoint, portable):
@@ -83,9 +96,9 @@ from kaggle_llm_export import verify_source
     if portable_source:
         setup += "verify_source(INPUT, BUNDLE, export_spec, extra_root=TEMP)\n"
     notebook["cells"][0]["source"] = setup.splitlines(keepends=True)
-    install = "".join(notebook["cells"][1]["source"])
-    install = "verify_source(INPUT, BUNDLE, export_spec, extra_root=TEMP)\n" + install
-    install = install.replace("4200 -", ("900" if smoke else "3600") + " -")
+    install = export_runtime_source(
+        "".join(notebook["cells"][1]["source"]), smoke=smoke
+    )
     notebook["cells"][1]["source"] = install.splitlines(keepends=True)
     stage = """env = dict(os.environ, HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false", PYTHONPATH=str(EXPORT_CODE / "scripts") + os.pathsep + str(EXPORT_CODE / "src"))
 command = [sys.executable, str(EXPORT_CODE / "scripts/kaggle_llm_export.py"), "--spec", str(EXPORT_SPEC), "--input-root", str(INPUT), "--extra-input-root", str(TEMP), "--bundle", str(BUNDLE), "--base", str(MODEL), "--output", str(WORK / "merged-llm-fp16")]
