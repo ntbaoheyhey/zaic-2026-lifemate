@@ -1,9 +1,9 @@
-# HANDOFF v7.2 Phiên C — 2026-11-04T11:45:08+07:00 — ACTIVE
+# HANDOFF v7.2 Phiên C — 2026-11-04T11:52:12+07:00 — ACTIVE
 ## Đang làm
 Người dùng đã cho tiếp tục; user_paused=false, đúng lịch C ACTIVE. C làm một mình trong worktree deploy.
-Convolution smoke20 v7-c-asr2-flaconv-s20-01 chạy trên acc5, push 11:36:43; private đã xác minh, claim running. Kiểm status tiếp từ 11:46:44, cách nhau ít nhất 10 phút.
+Convolution s20-01 acc5: artifact báo lỗi khởi động trước mẫu đầu, 0 prediction. CLI RUNNING lúc 11:47:02; giữ claim đến lần kiểm từ 11:57:02.
 Chỉ đổi convolution Torch sang Triton của fla-core 0.6.0; giữ BEST ASR2, few-shot 2048, exact-cache, model, prompt, FP16 và watchdog 30 giây.
-Notebook kiểm số học/cache bằng tensor CUDA trước khi tải model; phải qua bước này và smoke20 trước khi mở rộng 152 mẫu.
+Tensor CUDA PASS, sai số tối đa 0,00390625, cache khớp; agent worker đóng trước mẫu đầu, chỉ còn EOFError. Gói 152 bị chặn.
 ## Giữ chỗ / Bảng tài khoản
 Dùng chung acc1–acc7, tối đa 3 tài khoản mỗi phiên. Mọi push cần mkdir lock, đọc claim/inventory/quota, ghi atomic rồi unlock; không đọc accounts.json.
 C đã chọn acc5 còn 27,23 giờ, cao nhất trong các tài khoản rảnh đủ điều kiện tại 11:30; acc7 có claim B. Đây là quota lúc claim, cần kiểm lại trước job tiếp.
@@ -29,7 +29,7 @@ Fs1024-s20-02 COMPLETE: 16,166667 điểm, 3/20 timeout, 0 lỗi, 1 mẫu không
 ASR2 lấy từ kernel output của B, kiểm SHA256 đúng weight và metadata đã đóng băng; không tải/upload lại weights. Giữ bản s20-01 bị 403 làm lịch sử.
 Bộ đóng gói public/Docker nhận entrypoint convolution đã đo; 572 unittest và Ruff PASS, smoke/gate FAIL vẫn bị chặn. Snapshot job đang chạy giữ nguyên.
 ## Kế tiếp
-Convolution smoke: tải output nhẹ khi terminal, xác minh tensor CUDA, backend trong trace, nguồn/input/runtime và chấm CPU. Chỉ một journal/summary cho mỗi run.
+Đã sửa báo lỗi khởi động qua pipe, chỉ gửi loại lỗi và vị trí code; 573 unittest và Ruff PASS. Chuẩn bị run mới để lấy nguyên nhân; không ghi đè output cũ.
 Gói flaconv-a152-01 đã preflight cả 4 bố cục, chưa push; chỉ dùng sau smoke PASS và claim mới. So cặp với control A152, không đổi BEST.
 Bộ chấm local: outputs/kaggle/v7-c-v72-inventory/score_fla_conv.py; không tải model, không đọc public prediction.
 ## Kaggle / Submission
