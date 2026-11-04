@@ -1,49 +1,19 @@
-# LifeMate — Mac và Kaggle, v6
+# LifeMate v7 — Phiên B (Train)
 
-- Nguồn chỉ thị duy nhất: `research/lifemate/codex-mega-prompt-v6.md`; đây là yêu cầu tiếp tục mới.
-- Làm một mình, trực tiếp, liên tục; không helper, subagent, AI khác, orchestrator, trình duyệt hay lịch mới.
-- Chỉ commit/push `codex/lifemate-autopilot`, cập nhật draft PR #7; không merge main, force-push hoặc rewrite history.
-- Nhánh CUDA đã hợp nhất bằng merge. `.worktrees/cuda` không dùng nữa; giữ nguyên worktree và lịch sử.
-- Giữ nguyên `HANDOFF-cuda.md` và `experiments-cuda.jsonl`; mọi journal mới vào `experiments.jsonl`.
-- Đọc AGENTS, HANDOFF, state và BEST trước khi làm hoặc sau nén context; kiểm PID, command, start time thật.
-- Một job model trên Mac; job dài detached qua launch_job/detach_job, resume chỉ khi provenance giống hệt.
-- Bất kỳ reservation active nào đều chặn job model mới của phiên này; job đang chạy được hoàn tất.
-- Không sửa reservation của phiên khác, `outputs/submissions/` hoặc `research/lifemate/public-submissions.md`.
-- State cập nhật atomic, giữ reservation và metadata của phiên khác; queue có id, command, reason, conditions.
-- Kaggle jobs nằm trong state; mỗi tài khoản một GPU job; status cách ít nhất 10 phút; còn dưới 3 giờ không gửi job dài.
-- Kaggle CLI chỉ dùng `~/.kaggle-venv/bin/kaggle`; token đọc từ access_token theo accounts.local.json, không in/commit danh tính.
-- Không chi tiền, thêm model/dataset ngoài danh sách (chỉ ngoại lệ model nghiên cứu B2, không ngoại lệ dataset), upload Drive, nộp portal hoặc đặt Kaggle public.
-- Không sửa source đang được job sử dụng; không ghi đè output cũ; giữ pub-baseline-01 abandoned-by-user.
-- Input agent không có label, final_state hay hidden environment; một ToolEnv mỗi mẫu, giữ mọi actual call, inference offline.
-- Train, few-shot và trajectory chỉ từ partition train gốc 1.081 mẫu; không sửa outputs/splits.json.
-- Không dùng public prediction/điểm để tuning; không hard-code tên app/tool/ID/argument/nội dung dev.
-- Không upload nhãn/final_state/dev-B/validation ngoài input + audio + environment.
-- Chỉ model trong configs/models.json hoặc chuyển đổi/fine-tune đúng base_model + base_revision; ngoại lệ B2 chỉ nghiên cứu độc lập; kiểm licence, hash và tensor.
-- LLM dưới 5B, tổng inference dưới 6B; đếm tensor thật sau gộp adapter và trên CUDA.
-- Audio Mac 152 dev-A cùng ID với control quyết định chất lượng; mỗi thí nghiệm một yếu tố, flag có code/test trước.
-- Giữ khi delta và CI95 lower đều dương hoặc delta ít nhất +2 điểm; empty không giảm quá 2, timeout không tăng quá 3.
-- ASR lọc CER giảm, recall tên không giảm, P95 tăng tối đa 1 giây trước agent audio.
-- Adapter LLM lọc gold theo v4 rồi audio; ask_plus_action và dev-A-rare không giảm.
-- Latency-only cần CI lower >−1 và timeout giảm ít nhất 3 hoặc P95 giảm ít nhất 2 giây; vẫn giữ guard empty/timeout.
-- CUDA đo thật; số M3, smoke, train loss và parity không chứng minh chất lượng hoặc tốc độ A30.
-- Ưu tiên B ASR fine-tune và C LLM Kaggle, D CUDA; B2 sau B khi Mac rảnh; E5a rồi E13 sau ưu tiên fine-tune.
-- Bổ sung mục 6–7 v6 ưu tiên C ngay: acc2 cap6144, acc4 cap8072 rồi acc5; LR 1e-4, FLA theo số đo; CPU ASR được phép riêng khi Mac reserved.
-- Không train lại ASR; FT1 ghi state trước, đo ASR-only, LLM-only gold/audio, rồi FT1 audio khi Mac rảnh; chọn theo gate và gói FP16 ngay.
-- Notebook/dataset luôn private; nhắn người dùng Share group Zalo AI Challenge 2026 quyền xem sau push, không chờ; không commit link chứa danh tính.
-- BEST đổi đã qua gate thì tự tạo tối đa hai public/ngày; Kaggle chỉ khi đúng config/GPU đạt cổng CUDA 152 mẫu, còn lại Mac snapshot/reservation/smoke5.
-- B2: PhoWhisper-medium, Whisper turbo, Gipformer đủ điều kiện; chỉ Mac, 152 dev-A, so control và B; mỗi ứng viên một journal kind=model-research-asr.
-- B2 giữ artifact trong outputs/model-research; CER hơn B ít nhất 2 điểm và recall tên cao hơn thì đề xuất người dùng duyệt, chưa đổi configs/BEST hay chạy train/agent.
-- Không lặp E9/E10/E6/L4/E2n/E3n/L1/A2/R1 nếu không có bằng chứng mới; T009 đã chấp nhận, không chạy lại vì log.
-- Dev-B 2/6, validation 0/2 do phiên này quản lý; ghi state/journal trước; điều kiện F trong prompt v6.
-- Sau validation không chỉnh cấu hình; chỉ train đủ 1.545 mẫu khi người dùng nhắn đúng “train full”.
-- Mỗi model run đúng một journal row, tối đa một summary JSON; run.json giữ provenance; không file plan/launch/receipt riêng.
-- Giữ mọi historical charge/journal; BEST luôn mô tả best thật; prompt đổi phải render train sang output mới.
-- Sau mỗi task/job: state, HANDOFF, commit, push; chỉ git add file thuộc việc mình; index.lock thì chờ rồi thử lại.
-- Trước code commit: full unittest với LIFEMATE_DATA_ROOT, Ruff lint và format; đỏ thì không commit code.
-- Không commit data/audio/weights/adapter/raw/prediction/secret; aggregate journal được phép. Đường dẫn repo tương đối.
-- Diagnostic tối đa 40 dòng, log chỉ tail 5; không in raw transcript/trace trừ một mẫu train/dev-A đang soi.
-- Lỗi lặp 3 lần: ghi blocker, chuyển task, quay lại đúng một lần; việc bị cấm ghi một dòng rồi tiếp tục.
-- Mỗi BEST đổi và khi hết việc: cập nhật báo cáo tiếng Việt, draft PR #7, tóm tắt chat tối đa 15 dòng.
-- HANDOFF tối đa 60 dòng, tiếng Việt có dấu cách; dùng các mục sau:
-  `Đang làm`, `BEST`, `Đã xong`, `Kế tiếp`, `Kaggle`, `Ngân sách`, `Reservation của phiên submission`, `Đã bỏ qua vì bị cấm`, `Việc người dùng làm`.
-- Không có hạn ngày tự đặt; kiểm mốc BTC trong submission-checklist, không khẳng định mốc chưa xác minh.
+- Chat B dùng worktree train và chỉ commit/push nhánh `codex/lifemate-train`; không merge main, force-push hoặc rewrite history.
+- Nguồn chỉ thị: `research/lifemate/codex-v7-B-kaggle-followup.md` ghi đè phần xung đột của `research/lifemate/codex-v7-B.md`.
+- Làm một mình, không helper/subagent/AI khác, orchestrator hoặc trình duyệt. Không dọn disk.
+- Đọc AGENTS, HANDOFF-train, train-state, outputs/BEST và handoff/models trước làm/sau nén; kiểm PID, command, start time thật.
+- Mọi train/inference/CER/gộp adapter/conversion của B chỉ trên Kaggle acc2/acc4/acc5. Không model run trên Mac.
+- Mac chỉ git, code, test/Ruff, preflight, đóng gói, CLI, chấm prediction CPU nhẹ; không tải model gộp lớn về rồi upload lại.
+- Mỗi tài khoản một GPU job; kiểm quota và inventory trước push, không gửi job dài khi còn dưới 3 giờ. Poll cách ít nhất 15 phút.
+- Notebook/dataset luôn private. Preflight bốn layout, notebook mới smoke ngắn trước run dài; nhắc Share group Zalo AI Challenge 2026 quyền xem.
+- Train/heldout chỉ partition train gốc 1.081 mẫu; không dùng dev/public để train hoặc chọn checkpoint, không sửa splits; chỉ train full khi user nói đúng train full.
+- Đúng base_model/revision trong configs/models.json; kiểm hash, từng lớp gộp và tensor thật: LLM <5B, tổng <6B.
+- Giao kaggle_source private và hash qua outputs/handoff/models.json atomic, giữ metadata/đánh giá cũ. Không ghi BEST, state/reservation A/C, không dùng dev-B/validation/public.
+- Mọi giữ/bỏ mới cùng Kaggle T4×2/dtype/pip; số Mac cũ là lịch sử. B không tự quyết BEST.
+- B sở hữu train-state, HANDOFF-train, experiments-train; mỗi run một journal row, không ghi đè output cũ hay sửa source đang chạy.
+- Sau task/job cập nhật state/HANDOFF ≤50 dòng, commit/push chỉ file B; không commit weights/data/audio/adapter/raw/prediction/secret/danh tính. Đường dẫn repo tương đối.
+- Trước code commit: `LIFEMATE_DATA_ROOT=data PYTHONPATH=src:scripts ../../.venv-full/bin/python -m unittest discover -s tests`, `../../.venv/bin/ruff check .`, `../../.venv/bin/ruff format --check .`; đỏ thì không commit code.
+- Giữ đúng một lịch B đã có, id lifemate-v7-b-ti-p-t-c-m-i-gi. User nói dừng thì pause lịch/phiên, không huỷ job Kaggle; không sửa lịch A/C.
+- Khi chờ làm CPU phù hợp; lỗi lặp ba lần ghi blocker, sang task khác, quay lại đúng một lần. Diagnostic ≤40 dòng, log tail5, không in transcript/trace.
