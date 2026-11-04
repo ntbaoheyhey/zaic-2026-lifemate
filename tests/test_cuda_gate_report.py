@@ -3,10 +3,16 @@ import hashlib
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cuda_audio import summarize_audio
-from cuda_gate_report import decide_gate, verify_evidence, verify_reference
+from cuda_gate_report import (
+    decide_gate,
+    latency_report,
+    verify_evidence,
+    verify_reference,
+)
 from prepare_kaggle_v5_audio import apply_best_snapshot
 from prepare_submission_package import best_config
 
@@ -231,6 +237,104 @@ class CudaGateReportTests(unittest.TestCase):
             del candidate["runtime"][key]
             with self.subTest(key=key), self.assertRaises(ValueError):
                 verify_reference(candidate, copy.deepcopy(candidate))
+
+    def latency_fixture(self):
+        metrics = {
+            "details": [
+                {
+                    "id": f"sample-{i}",
+                    "score": 1.0 if i < 5 else 0.0,
+                    "state_match": i < 5,
+                    "gold_calls": 0 if i < 10 else 1,
+                }
+                for i in range(152)
+            ]
+        }
+        evidence = {
+            **self.comparison_fixture(),
+            "models_sha256": "same-ASR2-and-LLM",
+            "selection_sha256": hashlib.sha256(
+                "\n".join(d["id"] for d in metrics["details"]).encode()
+            ).hexdigest(),
+            "cuda_score_with_recorded_timeouts": 500 / 152,
+            "timeouts": 0,
+            "execution_errors": 0,
+            "p95_seconds": 29.0,
+        }
+        return evidence, copy.deepcopy(evidence), metrics, copy.deepcopy(metrics)
+
+    def test_latency_requires_two_seconds_or_three_timeouts_with_score_guard(self):
+        candidate, control, metrics, old_metrics = self.latency_fixture()
+        candidate["p95_seconds"] = 27.0
+        report = latency_report(candidate, control, metrics, old_metrics)
+        self.assertTrue(report["passed"])
+        self.assertFalse(report["best_updated"])
+        self.assertEqual(report["paired"]["ci95"], [0, 0])
+        candidate["p95_seconds"] = 27.001
+        self.assertFalse(
+            latency_report(candidate, control, metrics, old_metrics)["passed"]
+        )
+        control["timeouts"] = 3
+        for d in old_metrics["details"][-3:]:
+            d["timed_out"] = True
+        self.assertTrue(
+            latency_report(candidate, control, metrics, old_metrics)["passed"]
+        )
+
+    def test_latency_lower_confidence_bound_is_strict_and_timeout_scores_count(self):
+        candidate, control, metrics, old_metrics = self.latency_fixture()
+        candidate["p95_seconds"] = 25.0
+        with patch(
+            "cuda_gate_report.paired_bootstrap", return_value={"ci95": [-1.0, 1.0]}
+        ):
+            self.assertFalse(
+                latency_report(candidate, control, metrics, old_metrics)["passed"]
+            )
+        metrics["details"][0]["timed_out"] = True
+        candidate["cuda_score_with_recorded_timeouts"] = 400 / 152
+        candidate["timeouts"] = 1
+        result = latency_report(candidate, control, metrics, old_metrics)
+        self.assertLess(result["paired"]["delta_points"], 0)
+        self.assertFalse(result["checks"]["ci95_lower_above_minus_one"])
+
+    def test_latency_rejects_model_changes_and_preserves_empty_timeout_guards(self):
+        candidate, control, metrics, old_metrics = self.latency_fixture()
+        candidate["p95_seconds"] = 25.0
+        candidate["models_sha256"] = "different-ASR"
+        self.assertFalse(
+            latency_report(candidate, control, metrics, old_metrics)["checks"][
+                "same_models"
+            ]
+        )
+        candidate["models_sha256"] = control["models_sha256"]
+        candidate["timeouts"] = 4
+        self.assertFalse(
+            latency_report(candidate, control, metrics, old_metrics)["checks"][
+                "timeouts_increase_at_most_three"
+            ]
+        )
+        for d in metrics["details"][:3]:
+            d["score"] = 0.0
+        candidate["cuda_score_with_recorded_timeouts"] = 200 / 152
+        self.assertFalse(
+            latency_report(candidate, control, metrics, old_metrics)["checks"][
+                "empty_regression_at_most_two"
+            ]
+        )
+
+    def test_latency_rejects_unbound_partial_duplicate_or_forged_scores(self):
+        for change in ("id", "partial", "duplicate", "aggregate"):
+            candidate, control, metrics, old_metrics = self.latency_fixture()
+            if change == "id":
+                metrics["details"][0]["id"] = "other"
+            elif change == "partial":
+                metrics["details"].pop()
+            elif change == "duplicate":
+                metrics["details"][0]["id"] = metrics["details"][1]["id"]
+            else:
+                candidate["cuda_score_with_recorded_timeouts"] = 100
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                latency_report(candidate, control, metrics, old_metrics)
 
     def test_partial_reordered_or_mismatched_sources_fail(self):
         for kind in ("partial", "reordered", "source", "config", "selection", "gold"):

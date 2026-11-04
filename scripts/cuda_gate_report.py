@@ -9,6 +9,7 @@ from pathlib import Path
 from cuda_asr_handoff import verify_asr_evidence
 from cuda_audio import summarize_audio
 from cuda_latency import digest
+from diagnose_runs import effective, paired_bootstrap
 from prepare_cuda_release import runtime_constraints
 from prepare_kaggle_v5_audio import apply_best_snapshot
 from submission_entrypoint import validate_predictions
@@ -197,6 +198,61 @@ def verify_reference(candidate, reference):
     }
 
 
+def latency_report(candidate, reference, metrics, reference_metrics):
+    """Report paired latency evidence; only A may promote an agent configuration."""
+    verify_reference(candidate, reference)
+    for evidence, scores in ((candidate, metrics), (reference, reference_metrics)):
+        details = scores["details"]
+        if len(details) != 152 or len({d["id"] for d in details}) != 152:
+            raise ValueError("Latency comparison requires exactly 152 unique scores")
+        ids_hash = hashlib.sha256(
+            "\n".join(d["id"] for d in details).encode()
+        ).hexdigest()
+        if ids_hash != evidence["selection_sha256"]:
+            raise ValueError("Latency scores differ from verified run IDs")
+        if not math.isclose(
+            100 * sum(effective(d) for d in details) / 152,
+            evidence["cuda_score_with_recorded_timeouts"],
+            abs_tol=1e-9,
+        ):
+            raise ValueError("Latency scores differ from the verified aggregate")
+    pair = paired_bootstrap(reference_metrics, metrics)
+    empty = [
+        sum(d["gold_calls"] == 0 and effective(d) == 1 for d in scores["details"])
+        for scores in (reference_metrics, metrics)
+    ]
+    p95 = [e.get("p95_seconds") for e in (reference, candidate)]
+    valid_p95 = all(
+        isinstance(value, (int, float)) and math.isfinite(value) and value >= 0
+        for value in p95
+    )
+    timeout_gain = reference["timeouts"] - candidate["timeouts"]
+    checks = {
+        "same_models": bool(candidate.get("models_sha256"))
+        and candidate["models_sha256"] == reference.get("models_sha256"),
+        "ci95_lower_above_minus_one": pair["ci95"][0] > -1.0,
+        "timeout_or_p95_gain": timeout_gain >= 3
+        or (valid_p95 and p95[0] - p95[1] >= 2.0),
+        "empty_regression_at_most_two": empty[0] - empty[1] <= 2,
+        "timeouts_increase_at_most_three": 0
+        <= candidate["timeouts"]
+        <= min(reference["timeouts"] + 3, 152)
+        and 0 <= reference["timeouts"] <= 152,
+        "no_execution_errors": candidate["execution_errors"] == 0,
+    }
+    return {
+        "policy": "kaggle-latency-v7.1",
+        "passed": all(checks.values()),
+        "checks": checks,
+        "paired": pair,
+        "timeout_reduction": timeout_gain,
+        "p95_reduction_seconds": p95[0] - p95[1] if valid_p95 else None,
+        "empty_full_score_samples": {"control": empty[0], "candidate": empty[1]},
+        "best_updated": False,
+        "note": "Latency proposal only; A decides agent configuration retention. Public still requires the separate CUDA gate.",
+    }
+
+
 def measured_report(results, arm, root, manifest, deployment_run):
     record = json.loads(Path(deployment_run).read_text())
     if record.get("platform") != "kaggle":
@@ -264,6 +320,9 @@ def measured_report(results, arm, root, manifest, deployment_run):
         "template_sha256": package.get("template_sha256"),
         "runtime": run["config"]["device"],
         "source_commit": record["source_commit"],
+        "models_sha256": hashlib.sha256(
+            json.dumps(run["models"], sort_keys=True).encode()
+        ).hexdigest(),
         "results": str(results),
         **{
             k: measured[k]
@@ -291,6 +350,8 @@ def measured_report(results, arm, root, manifest, deployment_run):
         and not measured["validation"]["unknown_state_hashes"],
         "provenance_verified": True,
     }
+    # Keep per-sample scores in memory for pairing, never in the aggregate report.
+    measured["metrics"] = cuda
     return result, measured
 
 
@@ -308,10 +369,13 @@ def report(
     if (reference_results is None) != (reference_deployment_run is None):
         raise ValueError("Supply both reference results and deployment provenance")
     if reference_results is not None:
-        reference, _ = measured_report(
+        reference, reference_measured = measured_report(
             reference_results, arm, root, manifest, reference_deployment_run
         )
         result["reference_comparison"] = verify_reference(result, reference)
+        result["latency"] = latency_report(
+            result, reference, measured["metrics"], reference_measured["metrics"]
+        )
     result["gate"] = decide_gate(
         measured, result["cuda_score_with_recorded_timeouts"], reference
     )
