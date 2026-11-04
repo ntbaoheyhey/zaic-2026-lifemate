@@ -1,6 +1,6 @@
 # P-NOW — v11 ACTIVE
 ## Việc đang làm
-P1 promotion DONE; merge train đang staged, giữ AGENTSP/reportD, inboxRtheirs; chờ fulltests.
+P1 DONE: mainE5BEST; merge5c8081b đãpush;697tests+RuffPASS; P2gold đangchạy.
 user_paused=false theo lệnh v11; nhận inbox research2b. Lệnh dừng D/L cũ đã được v11 thay.
 Lịch A mỗi giờ ACTIVE đã chuyển chat v11; lịch D PAUSED; không tạo lịch mới.
 Đĩa 499GiB NORMAL; không có claim Kaggle mở; D đã nhả khóa Mac.
@@ -12,14 +12,14 @@ Control main MLX: models/v10-d-main-4bit; outputs/v10-d/main-gold152-01.jsonl; a
 BM25 trên base audio+7,653509 nhưng falseempty17→32; cần P2 trên main.
 S đã tạo mainE5 public634; request done-by-S; public26,44 chỉ là đối chiếu, không chọn theo public.
 ## Job đang chạy
-P không có job model đang chạy. Repair v9 dở giữ nguyên, không resume ngoài thứ tự v11.
+v11-p-main-bm25-gold152-01 RUNNING PID18318,khóaP đến2026-11-05T08:48:29+07:00;152gold main;controlD cùng ngày.
 ## Bước kế tiếp
-Commit merge khi tests PASS, rồi chạy BM25thuần maingold152 với khóaMac; controlD cùng ngày.
+Theo dõi BM25maingold152; chuẩn bị quota-call và1E5 trên train-heldout; chấm khi job xong.
 ## Hàng đợi
 P1 merge origin/codex/lifemate-train; full unittest có DATA_ROOT+Ruff; commit/push đúng fileP.
-P2 BM25 main: thuần; quota call với ngưỡng train-heldout; BM25+1E5. Gold trước audio, Mac lock≤2h.
+P2: BM25thuần đanggold; quota-calibration-01 train-heldout150 khôngđủsupport≥5/precision≥.9→khôngngoạilệempty;1E5đangtest.
 P3 Kaggle control+≤3arm chỉ khi Mac delta>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+claim.
 P4 candidates.json; P5 Docker sauP1 (đủ+2), tái sử dụng634S nếu đúng config; P6 khoảng13–15/11.
-Research khi chờ: câu hỏi phải dựa số mới; nguồn vào p-sources.jsonl, hypothesis vào P-FINDINGS.
+Research≤45phút: BM25 falseempty+15; phân bố demo call/empty gây bias? nguồnZhao2021/Rubin2022; train-heldout.
 ## Giới hạn
-Dev-B2/6;validation0/2;không trainfull; không sửa R; không upload nhãn; watchdog30; tensor deploy cần audit.
+Dev-B2/6;validation0/2;không trainfull; không sửa R; không upload nhãn; watchdog30; tensor headers5,321,691,648PASS; chờSHAđúngV2góiDocker.
