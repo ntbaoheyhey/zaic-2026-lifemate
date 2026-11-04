@@ -1,9 +1,9 @@
-# HANDOFF v7.1 Phiên B (Train) — 2026-11-04T09:41:42+07:00
+# HANDOFF v7.1 Phiên B (Train) — 2026-11-04T09:46:38+07:00
 ## Job Kaggle đang chạy
 - B ACTIVE theo codex-v7.1-B.md; lịch lifemate-v7-b-ti-p-t-c-m-i-gi ACTIVE mỗi giờ, đã cập nhật prompt. Không dọn disk.
-- acc4 v6-ft-main-epoch-01 RUNNING lúc 09:39 ngày 04/11, gửi 00:32:56; tổng 307 update, budget 11 giờ. Lần log 09:42 chưa trả nội dung; không suy đoán tiến độ.
+- acc4 v6-ft-main-epoch-01 RUNNING lúc 09:38:12 ngày 04/11, gửi 00:32:56; tổng 307 update, budget 11 giờ. Lần log 09:42 chưa trả nội dung; không suy đoán tiến độ.
 - acc2 fast COMPLETE 131/131; smoke v7-b-fast-merge-s1-02 COMPLETE, đã tải run.json và xác minh smoke-complete trên T4×2 FP16.
-- acc5 ASR2 COMPLETE 792/792; chưa gửi thêm job.
+- acc5 ASR2 COMPLETE 792/792; v7-b-llm-common-s2-01 SUBMITTED private version1 lúc 09:45:56, T4×2, smoke2 mẫu; kiểm từ 10:00:56.
 ## Model đã giao cho A
 - llm-ft-fast-01 đã có kaggle_source adapter checkpoint-000131 trong models.json; hash adapter a57464e4… và config 095615fc…; heldout 0,088440794.
 - Smoke Kaggle đã kiểm checkpoint/optimizer hash, heldout selection, bundle và base pin; A có thể nạp adapter bằng PEFT. Chưa có điểm agent CUDA, không đổi BEST.
@@ -19,12 +19,12 @@
 - B2: theo dõi main mỗi 15 phút; khi terminal tải metadata trước, lấy checkpoint mới nhất và best có hash, resume bằng prepare_p2_llm_continuation.py nếu chưa đủ epoch.
 - Giữ cùng GPU, dtype, version, source, data, optimizer/RNG. Không sửa source job đang chạy hoặc push trùng.
 - Main xong: chọn heldout tốt nhất, gộp trên Kaggle, giao llm-ft-main-01 bằng kaggle_source.
-- B3: acc5 rảnh thì preflight lại đúng hash notebook common-s2 đã soạn; smoke trước so fast/main trên 48 ví dụ train-heldout.
+- B3 smoke s2 đã qua preflight4 hash158441073f42… và push; tải metadata khi terminal. Chỉ so đủ48 mẫu fast/main sau khi main hoàn tất.
 - B4: ASR-mix4 đã render, 178 ASR riêng, cap8072, heldout91 giữ nguyên. BEST training_render_needed=false; cờ true ưu tiên render prompt mới.
 - Dừng nhánh khi A bỏ hai model liên tiếp; không dùng dev/public chọn checkpoint.
 ## Giờ GPU
-- Quota lần 09:02: acc2 còn22,91; acc4 còn21,09; acc5 còn27,64 giờ. Kiểm quota thật/inventory trước push; acc2 đã nhường C.
+- Quota acc5 kiểm lại trước push lúc09:43: còn27,64 giờ. acc2/acc4 lần09:02 còn22,91/21,09 giờ; acc4 còn giảm, acc2 đã nhường C.
 - Reset đã ghi07/11 07:00 VN. Không job dài nếu dưới3 giờ.
 ## Việc người dùng làm
 - Notebook/dataset private acc2 fast và smoke merge, acc4 main, acc5 ASR2: mở Share thêm group Zalo AI Challenge 2026 quyền xem.
-- Link đầy đủ chỉ trong metadata local và outputs/train-state.json; không commit danh tính.
+- Mới gửi acc5 v7-b-llm-common-s2-01: notebook/dataset private, mở Share thêm group Zalo AI Challenge 2026 quyền xem. Link chỉ trong metadata local/train-state.
