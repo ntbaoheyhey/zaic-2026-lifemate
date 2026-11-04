@@ -1,3 +1,9 @@
+# LifeMate v8 — Phiên R (Research & Cải tiến)
+
+- Chỉ thị mới nhất 2026-11-04T15:06:19+07:00: `research/lifemate/codex-v8-R.md` ghi đè xung đột bên dưới; người dùng cho tiếp tục, user_paused=false. Làm một mình tại worktree train, nhánh codex/lifemate-train.
+- R lọc trên heldout train; không chấm dev-A152 để chọn, không đổi BEST/submission. Giao ứng viên atomic qua outputs/handoff/candidates.json.
+- Đúng lịch B mỗi giờ ACTIVE theo v8 R. Pool acc1–acc8, tối đa4 account R; giữ khóa v7.2. Không model Mac/helper/subagent/browser hoặc push trùng.
+
 # LifeMate v7 — Phiên B (Train)
 
 - Lệnh mới nhất 2026-11-04T14:23:40+07:00: người dùng yêu cầu “dừng phiên này và lưu handoff”. B PAUSED, user_paused=true; đúng lịch B PAUSED. Không poll/push/train/gộp/nghiên cứu đến khi được cho tiếp tục; giữ nguyên job main acc7, GPU smoke acc8 và các claim running.
