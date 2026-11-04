@@ -1,21 +1,9 @@
-# Báo cáo Phiên C v7.2 — 04/11/2026
+# Báo cáo Phiên C v7.3 — 2026-11-04T12:43:59+07:00
 
-Đã tiếp tục phiên C theo người dùng, lịch C ACTIVE. Fs1024 ASR2 smoke20 đã COMPLETE và kiểm provenance, nhưng có3timeout nên không gửi full152.
+Đã tạm dừng theo người dùng: user_paused=true và lịch C PAUSED. Không hủy job Kaggle hoặc giải phóng claim đang chạy.
 
-Đã áp dụng acc1–acc7, giữ chỗ dùng chung và gửi fs1024 smoke20 trên acc5 theo claim.
+PIPELINE-01 đã có request với BEST C1+L3+E5+L5+ASR2, source và checkpoint ghim; gate_passed=false. Đã lưu chỉ thị bổ sung. Chưa build image, chưa tạo job smoke mới; request vẫn requested. Docker daemon không chạy tại lần kiểm trước khi dừng.
 
-| Hạng mục | Kết quả |
-|---|---|
-| Tài khoản | Token/CLI/quota cả7 đã kiểm; acc6/acc7 được chuẩn hoá đường dẫn local. |
-| Acc7 | CPU/GPU smoke B COMPLETE;2×Tesla T4 và Internet PASS. |
-| Acc6 | CPU PASS; GPU ERROR do thiếu nvidia-smi dù yêu cầu T4×2; unavailable tới khi recheck đạt. |
-| Claims | Tối đa3account/phiên, mkdir lock+atomic update; không thấy job chạy thiếu claim ở lần đối chiếu29mục. |
-| FS1024 | s20-02 COMPLETE: điểm16,166667;3/20timeout,0lỗi,P9530,276s. Full152 bị chặn vì smoke chưa đạt. |
-| Nguồn | Dựng lại đúng frozen package bằng ASR2 weight hash301ea95a… từ kernel B; upload68MB không weights. |
-| Kiểm tra | 562 unittest, Ruff và preflight4 smoke/full PASS; không model run trên Mac. |
-| Public/Docker | Trial634 vẫn do A quản lý; image cuối chờ gate152 đúng BEST. |
+Khi được tiếp tục, ưu tiên Docker linux/amd64 từ runtime v7-c-py313-02, CPU structural2 và Kaggle smoke5 cùng entrypoint/pip; README và tên release phải ghi “chưa qua cổng timeout”. Giữ watchdog30; người dùng tự upload Drive.
 
-BEST giữ nguyên. Acc6 cần người dùng kiểm xác minh điện thoại/quyền GPU; các notebook/dataset
-mới phải Share group Zalo AI Challenge 2026 quyền xem và giữ private. C không tạo trùng smoke B.
-
-Quota acc5 sau smoke còn27,23giờ; dùng0,32giờ theo CLI (làm tròn0,01giờ). Giữ BEST. Control A152 đã COMPLETE:22,730263điểm,10timeout,0lỗi,P9530,267giây; cổng CUDA chưa đạt. C chỉ dùng lại output A, không chạy trùng hoặc đổi claim/state của A.
+Job latency flaconv-s20-02 trên acc5 giữ nguyên; trạng thái remote cuối cùng đã ghi là RUNNING lúc 12:32:48, chưa kiểm mới trong thao tác dừng. BEST không đổi; control A152 có10/152 timeout, cổng chưa đạt.

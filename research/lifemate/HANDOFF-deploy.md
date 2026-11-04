@@ -1,6 +1,6 @@
-# HANDOFF v7.2 Phiên C — 2026-11-04T12:34:52+07:00 — ACTIVE
+# HANDOFF v7.3 Phiên C — 2026-11-04T12:43:59+07:00 — PAUSED
 ## Đang làm
-Người dùng đã cho tiếp tục; user_paused=false, đúng lịch C ACTIVE. C làm một mình trong worktree deploy.
+Người dùng yêu cầu “tạm dừng”; user_paused=true, đúng lịch C PAUSED. Giữ nguyên job Kaggle và claim running.
 Convolution chẩn đoán s20-02 acc5 RUNNING, push 12:32:47; chỉ kiểm status từ 12:42:48, cách nhau ít nhất 10 phút.
 S20-01 ERROR trước mẫu đầu, 0 prediction; synthetic CUDA PASS chưa chứng minh chất lượng. Đã ghi đúng một journal và summary.
 S20-02 chỉ thêm báo loại lỗi/vị trí khởi động qua pipe; giữ model, prompt, few-shot 2048, exact-cache, FP16 và watchdog 30 giây.
@@ -28,9 +28,9 @@ S20-01 convolution: sai số synthetic tối đa 0,00390625, cache khớp, nhưn
 S20-02 preflight 4 bố cục PASS, snapshot code 35046f6; notebook remote đã xác nhận private, không sửa snapshot đang chạy.
 Merge A 5ba2a9f; giải xung đột bảng tài khoản theo bằng chứng mới. Full 579 unittest, Ruff lint/format 385 file PASS.
 ## Kế tiếp
-Sau status terminal: tải artifact nhỏ về thư mục riêng, chẩn đoán hoặc chấm; mỗi model run đúng một journal, không đọc public prediction.
+Chỉ sau lệnh tiếp tục: ưu tiên PIPELINE-01 theo codex-v7.3-C-addon.md; giữ đúng source/checkpoint A ghim, ghi “chưa qua cổng timeout”.
 Gói flaconv-a152-01 chưa push; chỉ chuẩn bị lại nếu smoke PASS và claim mới. So cặp control A152; A quyết định BEST.
-C3: request public hiện tại do A xử lý trên acc3, không tạo trùng. C4: image cuối chờ BEST qua gate152 hoặc final_candidate.
+PIPELINE-01 còn requested, chưa build/claim/push smoke; Docker daemon chưa chạy lúc kiểm. Không chờ gate/final_candidate khi được tiếp tục.
 ## Kaggle / Docker
 Runtime linux/amd64 Python 3.13.16/Torch 2.11.0+cu130 và CPU structure2 PASS; chưa tuyên bố chất lượng A30 hoặc image cuối.
 Không có PID model/launcher C còn chạy trên Mac; đã kiểm command, start time và claim trước phục hồi.
