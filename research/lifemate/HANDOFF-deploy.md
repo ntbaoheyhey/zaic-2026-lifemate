@@ -12,7 +12,7 @@ Cho phép control A khác model/controller; ghi rõ trường thay đổi. Gate:
 Full557 unittest với LIFEMATE_DATA_ROOT PASS; Ruff lint/format373 file PASS. Reporter latency có CI95 và guard.
 Smoke ASR2 v7-c-asr2-s20-01 COMPLETE: 3/20 timeout, 0 lỗi, P95 30,298935 giây; fingerprint khớp.
 Đã có một journal row ở experiments.jsonl của A và một summary; không tạo journal/summary thứ hai.
-ASR2 kaggle_source đã có; LLM fast chưa có. Quyền đọc ASR2 từ acc3 lần trước bị403; không tải/upload lại weights.
+B đã ghi kaggle_source cho cả ASR2 và LLM fast. Nguồn ASR2 vẫn chưa Share cho acc2; không tải/upload lại weights.
 Reporter latency: cùng model và152ID; lower CI95>−1, giảm≥3timeout hoặc≥2giâyP95, empty giảm≤2/timeout tăng≤3.
 ## Kế tiếp
 Hai notebook fs1024 chỉ đổi few-shot2048→1024; preflight4 PASS trên hash cuối, dùng lại dataset acc3.
