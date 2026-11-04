@@ -1,6 +1,6 @@
 # P-NOW — v11 ACTIVE
 ## Việc đang làm
-P1 DONE: mainE5BEST; merge5c8081b đãpush;697tests+RuffPASS; P2gold đangchạy.
+P1 DONE: mainE5BEST; merge5c8081b đãpush;701tests+RuffPASS; P2gold đangchạy.
 user_paused=false theo lệnh v11; nhận inbox research2b. Lệnh dừng D/L cũ đã được v11 thay.
 Lịch A mỗi giờ ACTIVE đã chuyển chat v11; lịch D PAUSED; không tạo lịch mới.
 Đĩa 499GiB NORMAL; không có claim Kaggle mở; D đã nhả khóa Mac.
@@ -16,10 +16,10 @@ v11-p-main-bm25-gold152-01 RUNNING PID18318,khóaP đến2026-11-05T08:48:29+07:
 ## Bước kế tiếp
 Theo dõi BM25maingold152; chuẩn bị quota-call và1E5 trên train-heldout; chấm khi job xong.
 ## Hàng đợi
-P1 merge origin/codex/lifemate-train; full unittest có DATA_ROOT+Ruff; commit/push đúng fileP.
+P1 merge/push DONE; PR7draft cập nhật. CodeP2 fd0d7fa push; label-free quota-config đangtest bổsung.
 P2: BM25thuần đanggold; quota-calibration-01 train-heldout150 khôngđủsupport≥5/precision≥.9→khôngngoạilệempty;1E5đangtest.
 P3 Kaggle control+≤3arm chỉ khi Mac delta>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+claim.
-P4 candidates.json; P5 Docker sauP1 (đủ+2), tái sử dụng634S nếu đúng config; P6 khoảng13–15/11.
+P4 candidates.json; P5 đang dựng pipeline-02 từ đúngV2 hashes; S634 config/runtime/mainmatched,khôngrerun; P6 13–15/11.
 Research≤45phút: BM25 falseempty+15; phân bố demo call/empty gây bias? nguồnZhao2021/Rubin2022; train-heldout.
 ## Giới hạn
 Dev-B2/6;validation0/2;không trainfull; không sửa R; không upload nhãn; watchdog30; tensor headers5,321,691,648PASS; chờSHAđúngV2góiDocker.

@@ -51,7 +51,16 @@ class PolicyBank(DynamicBank):
                 raise ValueError("Quota needs an audited train-heldout calibration")
             config = json.loads(Path(calibration).read_text())
             if (
-                config["partition"] != "train-heldout"
+                set(config)
+                != {
+                    "partition",
+                    "excluded_source_ids",
+                    "bank_pin",
+                    "minimum_support",
+                    "minimum_precision",
+                    "selected",
+                }
+                or config["partition"] != "train-heldout"
                 or config["bank_pin"] != self.pin
                 or config["minimum_support"] != 5
                 or config["minimum_precision"] != 0.9

@@ -15,7 +15,8 @@ from lifemate.run_io import atomic_json
 
 def calibrate(root, bank_directory, output):
     output = Path(output)
-    if output.exists():
+    policy_path = output.with_suffix(".policy.json")
+    if output.exists() or policy_path.exists():
         raise FileExistsError("Preserve previous calibration")
     rows = selected(Path(root), "train-heldout")
     bank = DynamicBank(bank_directory)
@@ -57,6 +58,21 @@ def calibrate(root, bank_directory, output):
         "no_dev_or_public": True,
     }
     atomic_json(output, result)
+    # Only this allowlisted, label-free record may enter an inference package.
+    atomic_json(
+        policy_path,
+        {
+            k: result[k]
+            for k in (
+                "partition",
+                "excluded_source_ids",
+                "bank_pin",
+                "minimum_support",
+                "minimum_precision",
+                "selected",
+            )
+        },
+    )
     return {
         k: result[k] for k in ("samples", "selected", "gold_empty", "nearest_empty")
     }
