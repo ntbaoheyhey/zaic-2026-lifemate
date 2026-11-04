@@ -1,49 +1,15 @@
-# LifeMate v8 — Phiên P: Pipeline & Submission
-
-- Chỉ thị người dùng 04/11/2026: ưu tiên FLA conv + hạn mềm dự báo 27,5 giây trên 152 dev-A, so cặp control; chỉ chặn bước kế khi dự đoán không kịp, giữ đủ token cho bước còn kịp và khoảng 2 giây hoàn tất/ghi kết quả trước watchdog30. Để soft24 full152 chạy hết, không giữ nếu điểm giảm. Grader A30 nhanh hơn T4 theo người dùng; hạn mềm là lưới an toàn, không đánh đổi điểm; số T4 không chứng minh tốc độ A30.
-- C đã kết thúc theo v8; P tiếp nhận deploy/Docker/latency. Không khởi động phiên C độc lập hoặc hủy job Kaggle hiện có.
-- Cộng tác GitHub theo yêu cầu mới: tập trung code đã push vào nhánh autopilot và hướng dẫn teammate tạo nhánh/PR riêng; không chuyển giao phiên, không snapshot state hoặc tạo tag bàn giao.
-- Phiên R tiếp tục riêng tại worktree train theo `research/lifemate/codex-v8-R.md`; P chỉ merge commit R đã push, không đổi vai trò repo chính hoặc sửa worktree R.
-- Chỉ thị mới nhất v8: `research/lifemate/codex-v8-P.md` thay vai trò A/C bằng P; user_paused=false, pool acc1–acc8 (acc6 unavailable), tiếp quản deploy/Docker/latency, giữ một lịch A mỗi giờ và tắt lịch C đã gộp vào P; ưu tiên soft deadline, không push trùng hoặc chạm job R.
-- Lệnh mới nhất 2026-11-04T14:02:33+07:00: người dùng yêu cầu “tiếp tục”; phiên A user_paused=false, đúng lịch A mỗi giờ ACTIVE với v7.3. Tiếp tục PIPELINE-01, không tạo job trùng, giữ ngoại lệ chưa qua cổng timeout.
-- Lệnh mới nhất 2026-11-04T12:44:50+07:00: người dùng yêu cầu “tạm dừng”. Phiên A user_paused=true, đúng lịch A PAUSED; giữ nguyên job Kaggle và claim running, không push job mới/nghiên cứu tiếp cho tới khi được cho tiếp tục.
-- v7.3-C bổ sung: A ghi request `pipeline-01` vào `outputs/handoff/pipeline-requests.json`, pin BEST C1+L3+E5+L5+ASR2/source/checkpoint, gate_passed=false. C được làm Docker ngay theo `research/lifemate/codex-v7.3-C-addon.md`, không chờ gate/final_candidate; README và tên release phải ghi “chưa qua cổng timeout”. Không tạo trùng hoặc sửa state/lịch riêng của C.
-- Chỉ thị mới nhất v7.3: `research/lifemate/codex-v7.3-A.md`; ưu tiên chốt PIPELINE-01 với BEST ASR2 FP16 + LLM gốc. Người dùng cho phép submission/notebook/Docker khi chưa qua cổng timeout; ghi rõ gate FAIL. A giao Docker cho C, chỉ chạy bù ID public còn thiếu nếu A0 terminal; A2 lỗi lần3 thì dừng nhánh.
-- Lệnh mới nhất 2026-11-04T11:24:50+07:00: người dùng yêu cầu “tiếp tục”; phiên A user_paused=false, khôi phục đúng lịch A mỗi giờ, tiếp tục A0–A6 theo v7.1 và pool acc1–acc7 v7.2. Không tạo job trùng, không model Mac hoặc dọn disk.
-- Lịch sử dừng 2026-11-04T10:42:54+07:00: người dùng yêu cầu “dừng phiên này để kaggle tiếp tục”. Phiên A user_paused=true, lịch A PAUSED; không hủy job Kaggle, không giải phóng claim running, không push job mới hoặc tiếp tục nghiên cứu cho tới khi người dùng cho tiếp tục.
-- v7.2 mới nhất: `research/lifemate/codex-v7.2-accounts.md` ghi đè mọi phân chia/nhường acc; A/B/C dùng chung acc1–acc7, giữ chỗ atomic qua mkdir `outputs/handoff/kaggle-claims.lockdir` và `kaggle-claims.json` trước mỗi push, tối đa3 account/phiên, chọn account rảnh có quota cao nhất đủ ước tính+3giờ; không đọc accounts.json nữa.
-- Chỉ thị mới nhất v7.1: `research/lifemate/codex-v7.1-A.md` ghi đè mọi phần xung đột bên dưới; A tiếp tục đầy đủ A0–A6, user_paused=false, bật lại đúng lịch A mỗi giờ; control mới là BEST ASR2 FP16 + LLM gốc trên acc1, theo dõi trial acc3 hiện có; A được cập nhật kết quả vào cuda.json và bảng public-submissions.md theo v7.1. Không dọn disk, không tạo job trùng.
-- Chỉ thị mới nhất: người dùng nhắn “tiếp tục việc của bạn, không cần dọn disk”. A tiếp tục xử lý đúng trial v7-a-pub-asr2-trial-01 trên acc3, version1 private, RUNNING lúc09:01:42 ngày04/11; user_paused=false, lịch A vẫn PAUSED. Giữ ngoại lệ bỏ gate chỉ trial này, model/source/runtime/watchdog30 và BEST. Không dọn disk, không mở lại nghiên cứu khác hoặc tạo job trùng.
-- Nguồn: `research/lifemate/codex-v7-kaggle-follow-up.md` ghi đè phần xung đột của `research/lifemate/codex-v7-A.md`; các luật còn lại giữ nguyên. Lệnh dừng mới nhất ưu tiên hơn yêu cầu chạy liên tục trong prompt cũ.
-- A làm một mình ở repo chính, chỉ commit/push `codex/lifemate-autopilot`, cập nhật draft PR #7; không helper/subagent/AI khác, orchestrator, trình duyệt hoặc lịch mới.
-- Mọi model run trên Kaggle. Mac chỉ git, code, test/Ruff, preflight, đóng gói, Kaggle CLI, chấm prediction CPU nhẹ, Docker build và CPU2 kiểm cấu trúc.
-- Không inference MLX, ASR CPU, merge adapter hoặc conversion trên Mac. Chỉ A có ngoại lệ khi hết GPU mọi tài khoản được giao/nhường hoặc Kaggle lỗi hệ thống liên tục >2h, ghi HANDOFF trước; không vượt lệnh dừng.
-- Tài khoản: A acc1 đánh giá; B acc2/acc4/acc5 train và merge; C acc3 CUDA, public và Docker. Chỉ mượn khi `outputs/handoff/accounts.json` có dòng nhường hợp lệ.
-- A ghi state/HANDOFF/research của A và hai BEST; B sở hữu `outputs/train-state.json`, `outputs/handoff/models.json`; C sở hữu `outputs/deploy-state.json`, `outputs/handoff/cuda.json`. A chỉ đọc file B/C.
-- Public A giao C qua `outputs/handoff/public-requests.json`: config, best_commit, status=requested. Không tạo public Mac; không tự sửa trạng thái paused hoặc reservation của B/C.
-- Yêu cầu pub-asr2-kaggle-request-01 được A tiếp quản riêng cho job v7-a-pub-asr2-trial-01 theo lệnh mới; C không tạo trùng. Ngoại lệ bỏ gate chỉ bản thử này, các bản sau vẫn cần gate; không sửa state/reservation hoặc bật lịch C.
-- Khi A được tiếp tục: control đầu tiên là C1+L3+E5+L5 với ASR/LLM gốc, CUDA sửa EOS, acc1, audio152 dev-A. Dùng smoke20 đã xác nhận từ C; thiếu thì smoke20 trước.
-- Sau control: A1 chỉ ASR FT vòng1 FP16; A3 LLM từ B gold rồi audio và tổ hợp; A4/A5 mỗi lần một yếu tố. B giao `kaggle_source` và hash; merge trên Kaggle, truyền bằng kernel_sources/dataset private, không tải9GB rồi upload lại.
-- Số Mac cũ là lịch sử. Mọi so giữ/bỏ từ nay cùng Kaggle T4×2, dtype và version pip; mọi run ghi platform/gpu/dtype.
-- Chất lượng: cùng152 ID dev-A audio; giữ nếu delta và CI95 lower đều dương hoặc delta≥2 điểm; empty không giảm quá2, timeout không tăng quá3.
-- Latency-only: CI95 lower>−1 và timeout giảm≥3 hoặc P95 giảm≥2giây; vẫn giữ guard empty/timeout. Adapter qua gold v4, ask_plus_action/dev-A-rare không giảm rồi audio.
-- C dùng cổng152 của A đúng config/GPU/runtime, không chạy trùng; chỉ public sau gate, watchdog30 giây gồm ASR, timeout≤3/152. Số Mac không quyết gate chất lượng mới hoặc chứng minh A30.
-- C tạo private public634, chia phần nếu vượt12h, smoke5 trước full; tối đa hai bản/ngày; make_submission/validate PASS. Ghi public-submissions-kaggle.md; không dùng public tuning, không portal/Drive.
-- Giữ public Mac pub-asr2-01 dừng117/634, không resume/điền mẫu; pub-baseline-01 abandoned-by-user. Không sửa outputs/submissions/ hoặc public-submissions.md.
-- Đọc AGENTS, HANDOFF, state, BEST và models.json trước làm/sau nén; kiểm PID, command, start time thật. Không sửa source đang được job dùng hoặc ghi đè output cũ; resume chỉ provenance giống hệt.
-- State atomic, giữ reservation/metadata phiên khác; queue có id, command, reason, conditions. Queue MLX cũ đã paused, chỉ là lịch sử và phải dựng lại cho Kaggle sau khi được tiếp tục.
-- Kaggle jobs trong state; mỗi tài khoản một GPU job; status cách≥10phút; dưới3h không gửi job dài. Quota30h/tuần/tài khoản, reset07/11 07:00VN theo follow-up; kiểm quota thật trước push.
-- Kaggle CLI chỉ `~/.kaggle-venv/bin/kaggle`; token từ access_token theo accounts.local.json; không in/commit token, tên tài khoản, email hoặc link chứa danh tính.
-- Notebook/dataset private; preflight bốn bố cục trước push. Sau push nhắc Share group Zalo AI Challenge 2026 quyền xem, không chờ, không dùng browser.
-- Input agent không label/final_state/hidden environment; một ToolEnv mỗi mẫu, giữ actual calls, inference offline. Không upload nhãn/final_state; dev-B/validation chỉ input+audio+environment, chấm local.
-- Train/few-shot/trajectory chỉ partition train gốc1081; không sửa outputs/splits.json, hard-code app/tool/ID/argument/nội dung dev hoặc thêm dataset.
-- Chỉ model allowlist hoặc fine-tune/conversion đúng base/revision; kiểm licence, hash, tensor sau merge và CUDA; LLM<5B, tổng<6B. Smoke/loss/parity/M3 không chứng minh chất lượng CUDA/A30.
-- A5 E5a rồi E13; không lặp R1/E9/E10/E6/L4/E2n/E3n/L1/A2 nếu thiếu bằng chứng mới; T009 đã chấp nhận, không lặp vì log. Prompt giữ mới cần render train sang output mới.
-- Dev-B2/6, validation0/2 chỉ A quản lý, nay trên acc1; journal trước charge. A6 sau tăng≥3 điểm audio cùng nền, so cặp; validation khi B hết train/A3 đo hết, tối đa hai ứng viên; sau validation không chỉnh.
-- Chỉ train1545 mẫu khi người dùng nhắn đúng “train full”. BEST luôn mô tả best thật, đồng bộ research/lifemate/BEST.json và outputs/BEST.json, không đổi theo kết quả Mac mới.
-- Giữ .worktrees/cuda, HANDOFF-cuda.md, experiments-cuda.jsonl và lịch sử. Journal mới experiments.jsonl: mỗi model run đúng một row, tối đa một summary; run.json provenance, không plan/launch/receipt riêng.
-- Không merge main, force-push, rewrite history, chi tiền hoặc đặt Kaggle public. Merge B/C vào A khi BEST đổi/cuối ngày được tiếp tục; không làm merge mới khi đang dừng.
-- Sau task/job: state, HANDOFF≤60 dòng tiếng Việt, commit/push đúng file của mình; index.lock thì chờ thử lại. Trước code commit: full unittest với LIFEMATE_DATA_ROOT, Ruff lint/format; đỏ không commit code.
-- Không commit data/audio/weights/adapter/raw/prediction/secret; aggregate journal được phép; đường dẫn repo tương đối. Diagnostic≤40 dòng, log chỉ tail5; không raw transcript/trace trừ một mẫu train/dev-A đang soi.
-- Lỗi lặp3 lần: ghi blocker, chuyển task, quay lại đúng một lần; việc cấm ghi một dòng. Mỗi BEST đổi/khi dừng cập nhật báo cáo Việt, draft PR#7; chat≤15 dòng; không tự đặt mốc BTC chưa xác minh.
-- HANDOFF: Đang làm; BEST; Đã xong; Kế tiếp; Kaggle; Ngân sách; Reservation của phiên submission; Đã bỏ qua vì bị cấm; Việc người dùng làm.
+# LifeMate — Phiên P
+- P làm ở repo chính, nhánh `codex/lifemate-autopilot`: đánh giá Kaggle, BEST, submission, notebook và Docker.
+- Đầu mỗi lượt đọc `research/lifemate/INBOX-P.md`; làm mục `[mới]`, ghi nhận vào `research/lifemate/P-NOW.md` rồi đánh dấu đã nhận.
+- Chỉ thị hiện hành: `research/lifemate/codex-v8.1-P.md`; bộ nhớ làm việc duy nhất: `research/lifemate/P-NOW.md` (≤30 dòng).
+- Đọc P-NOW, các trường state cần và `outputs/handoff/kaggle-claims.json`; viết lại P-NOW sau mỗi bước có kết quả.
+- Luật đầy đủ: `research/lifemate/codex-v8-P.md`, `research/lifemate/codex-v7.2-accounts.md`; lịch sử: `research/lifemate/AGENTS-history.md`.
+- R làm riêng ở `.worktrees/train`, giao ứng viên qua `outputs/handoff/candidates.json`; không sửa worktree, state hoặc job R.
+- Mọi model chạy trên Kaggle; so cùng T4×2/FP16/pip. Mac chỉ code, test, CLI, chấm nhẹ, đóng gói và Docker/CPU structural.
+- Claim mkdir/atomic trước push; mỗi account một GPU job, P tối đa3 account; kiểm quota và quyền truy cập thật, status cách≥10phút, không push trùng.
+- Notebook/dataset private; không upload nhãn/final_state, không tuning public; một ToolEnv/mẫu, giữ actual calls, watchdog30, LLM<5B/tổng<6B.
+- Không model Mac, dọn disk, helper/subagent, browser, merge main, force-push, chi tiền, portal/Drive hoặc tạo lịch mới.
+- Giữ đúng một lịch A mỗi giờ theo v8.1/P-NOW; khi chờ job tiếp tục theo dõi, không kết thúc lượt. Lệnh dừng: dừng lịch, không huỷ job Kaggle.
+- Không sửa snapshot/output cũ; state atomic, một journal/run; không commit dữ liệu/audio/weights/prediction/secret hoặc đường dẫn tuyệt đối.
+- Commit/push đúng file của P lên nhánh autopilot; code phải qua full unittest có LIFEMATE_DATA_ROOT và Ruff; cập nhật draft PR#7 khi cần.
+- Hạn mềm chỉ là lưới an toàn cho A30, không giữ nếu điểm giảm; không suy số A30 từ T4. Chỉ train full khi người dùng nhắn đúng “train full”.
