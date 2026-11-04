@@ -1,13 +1,16 @@
 import hashlib
 import json
 import tempfile
+import types
 import unittest
 import wave
 from pathlib import Path
 
 from asr_comparison_common import (
+    audit_gipformer_labels,
     enforce_parameter_budget,
     gipformer_has_ctc,
+    gipformer_training_text,
     normalize,
     score_transcripts,
     verified_split,
@@ -16,6 +19,39 @@ from asr_comparison_common import (
 
 
 class ASRComparisonTests(unittest.TestCase):
+    def test_gipformer_label_casing_preserves_vietnamese_and_numbers(self):
+        self.assertEqual(
+            gipformer_training_text("Mở nhạc lúc 7:30+"), "MỞ NHẠC LÚC 7 30+"
+        )
+
+    def label_tokenizer(self):
+        def encode(text):
+            pieces = [
+                types.SimpleNamespace(id=2 if word in {"7", "Ω"} else 3, surface=word)
+                for word in text.split()
+            ]
+            return types.SimpleNamespace(pieces=pieces)
+
+        return types.SimpleNamespace(unk_id=lambda: 2, encode_as_immutable_proto=encode)
+
+    def test_gipformer_label_audit_reports_representable_text_and_numeric_oov(self):
+        result = audit_gipformer_labels(
+            [{"text": "mở nhạc 7"}], self.label_tokenizer(), 0.4
+        )
+        self.assertEqual(result["case"], "uppercase")
+        self.assertEqual(result["unknown_tokens"], 1)
+        self.assertEqual(result["samples"], 1)
+
+    def test_gipformer_label_audit_rejects_unknown_letters(self):
+        with self.assertRaisesRegex(ValueError, "unknown letters"):
+            audit_gipformer_labels([{"text": "mở Ω"}], self.label_tokenizer(), 1.0)
+
+    def test_gipformer_label_audit_rejects_too_many_unknown_tokens(self):
+        with self.assertRaisesRegex(ValueError, "unknown-token limit"):
+            audit_gipformer_labels(
+                [{"text": "mở nhạc 7"}], self.label_tokenizer(), 0.01
+            )
+
     def test_gipformer_pretrained_ctc_head_is_detected_and_not_silently_dropped(self):
         self.assertFalse(gipformer_has_ctc({"encoder.weight": 1}))
         self.assertTrue(

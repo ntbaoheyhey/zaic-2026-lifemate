@@ -60,6 +60,44 @@ def normalize(text):
     return re.sub(r"\s+", " ", text).strip()
 
 
+def gipformer_training_text(text):
+    """The released Gipformer SentencePiece vocabulary uses uppercase letters."""
+    return normalize(text).upper()
+
+
+def audit_gipformer_labels(rows, tokenizer, maximum_unknown_fraction=0.01):
+    total = unknown = affected = 0
+    allowed_unknown = set("0123456789+")
+    for row in rows:
+        text = gipformer_training_text(row["text"])
+        pieces = tokenizer.encode_as_immutable_proto(text).pieces
+        if not text or not pieces:
+            raise ValueError("Empty Gipformer training label")
+        count = 0
+        for piece in pieces:
+            total += 1
+            if piece.id == tokenizer.unk_id():
+                if not piece.surface or not set(piece.surface) <= allowed_unknown:
+                    raise ValueError(
+                        "Gipformer label has unknown letters; check tokenizer casing"
+                    )
+                unknown += 1
+                count += 1
+        affected += count > 0
+    fraction = unknown / total if total else 1.0
+    if fraction > maximum_unknown_fraction:
+        raise ValueError("Gipformer labels exceed the declared unknown-token limit")
+    return {
+        "samples": len(rows),
+        "tokens": total,
+        "unknown_tokens": unknown,
+        "unknown_fraction": fraction,
+        "rows_with_unknown": affected,
+        "case": "uppercase",
+        "remaining_unknown_characters_allowed": "0123456789+",
+    }
+
+
 def edit_distance(reference, hypothesis):
     row = list(range(len(hypothesis) + 1))
     for i, left in enumerate(reference, 1):

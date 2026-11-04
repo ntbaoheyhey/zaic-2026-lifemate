@@ -16,9 +16,11 @@ import wave
 from pathlib import Path
 
 from asr_comparison_common import (
+    audit_gipformer_labels,
     digest,
     enforce_parameter_budget,
     gipformer_has_ctc,
+    gipformer_training_text,
     normalize,
     score_transcripts,
     verified_split,
@@ -173,7 +175,7 @@ class WhisperBackend:
         text = self.processor.batch_decode(tokens, skip_special_tokens=True)[0].strip()
         del model
         self.torch.cuda.empty_cache()
-        if not text:
+        if not normalize(text):
             raise ValueError("Reloaded Whisper exported an empty smoke transcript")
         return {"reload_transcription_nonempty": True}
 
@@ -234,7 +236,7 @@ class GipformerBackend:
             self.model.ctc_output.requires_grad_(False)
             self.model.use_ctc = False
         self.base_parameters = sum(p.numel() for p in self.model.parameters())
-        if not 60_000_000 <= self.base_parameters < 100_000_000:
+        if self.base_parameters != spec["expected_unique_parameters"]:
             raise ValueError(
                 f"Unexpected Gipformer architecture size: {self.base_parameters}"
             )
@@ -267,7 +269,7 @@ class GipformerBackend:
 
     def loss(self, row):
         features, lengths = self.features(row)
-        labels = self.sp.encode(normalize(row["text"]), out_type=int)
+        labels = self.sp.encode(gipformer_training_text(row["text"]), out_type=int)
         if not labels or self.params.blank_id in labels:
             raise ValueError("Gipformer label is empty or contains a blank token")
         targets = self.k2.RaggedTensor([labels])
@@ -321,7 +323,7 @@ class GipformerBackend:
         self.model.load_state_dict(state, strict=True)
         self.model.eval()
         text = self.transcribe(row)
-        if not text:
+        if not normalize(text):
             raise ValueError("Reloaded Gipformer exported an empty smoke transcript")
         return {
             "reload_transcription_nonempty": True,
@@ -362,6 +364,9 @@ def evaluate(backend, rows, path):
     return {
         **score_transcripts(predictions),
         "samples": len(rows),
+        "empty_normalized_predictions": sum(
+            not normalize(hypothesis) for _, hypothesis in predictions
+        ),
         "mean_seconds": sum(durations) / len(durations),
         "p95_seconds": durations[math.ceil(0.95 * len(durations)) - 1],
         "asr_over_30_seconds": sum(value > 30 for value in durations),
@@ -483,6 +488,19 @@ def run(args):
     scratch = args.scratch
     scratch.mkdir(parents=True, exist_ok=True)
     records = verified_split(args.data, config)
+    label_audit = None
+    if spec["family"] == "gipformer":
+        import sentencepiece as spm
+
+        tokenizer = spm.SentencePieceProcessor(model_file=str(args.model / "bpe.model"))
+        label_audit = {
+            split: audit_gipformer_labels(
+                rows, tokenizer, spec["maximum_unknown_fraction"]
+            )
+            for split, rows in records.items()
+        }
+        write_json(args.output / "label-audit.json", label_audit)
+        print(json.dumps({"stage": "label-audit", **label_audit}), flush=True)
     seed_all(config["seed"])
     backend = (
         WhisperBackend(args.model, spec, scratch)
@@ -515,6 +533,7 @@ def run(args):
         "accumulation": config["accumulation"],
         "amp_initial_loss_scale": spec.get("loss_scale", 65536.0),
         "seed": config["seed"],
+        "label_audit": label_audit,
     }
     write_json(args.output / "provenance.json", provenance)
     parameters = [p for p in backend.model.parameters() if p.requires_grad]
@@ -697,6 +716,25 @@ def run(args):
         measured.update(epoch=epoch + 1, steps=progress["steps"])
         history.append(measured)
         write_json(args.output / "history.json", history)
+        if measured["empty_normalized_predictions"] >= 0.95 * measured["samples"]:
+            save_resume(
+                backend, optimizer, scaler, args.output / "resume", progress, provenance
+            )
+            write_json(args.output / "resume/history.json", history)
+            write_json(
+                args.output / "summary.json",
+                {
+                    "status": "quality-rejected",
+                    "training_completed": False,
+                    "reason": "At least 95% of heldout transcripts are empty after normalization",
+                    "steps": progress["steps"],
+                    "history": history,
+                    "provenance": provenance,
+                },
+            )
+            raise RuntimeError(
+                "ASR decoding collapsed; stop before wasting another epoch"
+            )
         if best is None or (measured["wer"], measured["cer"]) < (
             best["wer"],
             best["cer"],

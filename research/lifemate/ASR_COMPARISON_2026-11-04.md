@@ -10,7 +10,7 @@ Giữ Qwen3.5-4B gốc của PIPELINE-01. Dùng số đếm bảo thủ trong `c
 |---|---|---:|---:|---|
 | PhoWhisper-medium | `vinai/PhoWhisper-medium` | 763.857.920 theo cấu hình HF; thường được gọi ~769M | 5.423.723.008 | Giữ |
 | Whisper turbo | `openai/whisper-large-v3-turbo` | 808.878.080 theo metadata safetensors | 5.468.743.168 | Giữ |
-| Gipformer 1.5 | `g-group-ai-lab/gipformer1.5-68M-rnnt` | 68.625.511 theo config nhà phát hành | 4.728.490.599 | Giữ; đối chiếu toàn bộ model thực tế trên GPU |
+| Gipformer 1.5 | `g-group-ai-lab/gipformer1.5-68M-rnnt` | 69.651.511 đã kiểm trên GPU, gồm 68.625.511 trainable và 1.026.000 CTC đóng băng | 4.729.516.599 | Giữ |
 | ASR2 đối chứng | Qwen3-ASR-0.6B đã FT | 938.008.576 theo registry bảo thủ của nhóm | 5.597.873.664 | Giữ nguyên |
 
 Trainer đếm lại các tham số thực tế trước train. Với Whisper, kiểm cả trường hợp giữ adapter rời; export cuối merge vào trọng số gốc. Không dùng số bit lượng tử hóa để giảm số tham số. Gipformer có thể chứa thêm projection chỉ phục vụ loss huấn luyện; toàn bộ model được đếm, không trừ phần này để qua giới hạn.
@@ -80,3 +80,11 @@ Thời gian heldout trong trainer chịu ảnh hưởng cache feature và môi t
 Các job chạy nền, không có lịch theo dõi mới. Chưa có kết quả fine-tune, WER cuối hoặc submission của ba model này tại thời điểm khởi chạy. Trạng thái thực tế cần đọc lại trên Kaggle khi người dùng nhờ kiểm tra.
 
 Lần xác nhận sau sửa: cả ba notebook **v2 RUNNING**. Gipformer v2 đã qua preflight, đang giữ package dataset version3; hai Whisper v2 dùng dataset version4 với xử lý AMP đã sửa. Không suy RUNNING thành training_completed hoặc dùng loss khác kiến trúc để chọn model thắng.
+
+## Cập nhật 22:08 VN — kết quả v2 và sửa nhãn Gipformer
+
+Cả ba v2 đã COMPLETE và summary xác nhận792/792, export tồn tại. Kết quả đầy đủ ở [báo cáo kết quả](ASR_COMPARISON_RESULTS_2026-11-04.md). Hai Whisper cải thiện WER; Gipformer v2 bị loại vì decoding collapse, không dùng export này cho submission.
+
+Nguyên nhân đã kiểm bằng tokenizer thật trên toàn bộ3.516 nhãn: vocabulary Gipformer dùng chữ hoa; nhãn chữ thường làm49.866/99.732 token thành unknown (50%). Sau sửa chữ hoa, train còn411/53.552 unknown (0,7675%), heldout37/5.894 (0,6278%); chỉ gồm chữ số và dấu cộng mà vocabulary không biểu diễn được. Không xóa mẫu hoặc tự diễn giải số.
+
+Bản sửa dùng chung hàm chuẩn hóa chữ hoa cho audit và loss, chặn unknown chữ cái/tỷ lệ>1% trước train. Probe export phải có transcript không rỗng sau chuẩn hóa; dừng nếu≥95% heldout rỗng để tránh phí epoch tiếp theo. Chạy lại riêng Gipformer từ model gốc, không resume trọng số v2 bị hỏng; giữ split, seed, hai epoch và hyperparameter. Hai Whisper v2 được giữ nguyên.
