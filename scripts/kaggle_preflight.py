@@ -49,6 +49,9 @@ def preflight(notebook, dataset):
         raise ValueError(
             "Notebook must expose its exact CPU setup as the first code cell"
         )
+    kernel = document.get("metadata", {}).get("kernelspec", {})
+    if kernel.get("name") != "python3" or kernel.get("language") != "python":
+        raise ValueError("Notebook requires an explicit Python 3 kernelspec")
     source = "".join(cells[0]["source"])
     archives = list(dataset.glob("*.tar.gz"))
     if len(archives) > 1:
