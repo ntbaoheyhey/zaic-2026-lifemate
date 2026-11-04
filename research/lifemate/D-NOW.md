@@ -1,12 +1,12 @@
-# D-NOW — v10 ACTIVE 2026-11-05T01:27:06+07:00
+# D-NOW — v10 ACTIVE 2026-11-05T01:36:47+07:00
 - Chỉ thị: codex-v10-D.md; CHONG-QUEN-CONTEXT.md; nhánh codex/lifemate-autopilot.
 - Đã xong D0/D1/D4; D3 BESTgold và fast-heldout150 có nhãn, manual30 và phản chứng nhóm.
 - D2 main gold152 COMPLETE31.469298;0timeout;D-017. L được nhả Mac01:25 cho BoN/grammar/audio.
-- Bước kế tiếp: khi L nhả lock, chạy main oracle names+sequence và initial-empty recheck; thêm main Macaudio để tách ASR cùng nền.
+- Bước kế tiếp: sau L H1audio, claim Mac chạy empty-recheck rồi oracle names/sequence từng chunk≤45m; cuối cùng main Macaudio.
 - Mac không còn job D; theo dõi L qua outputs/handoff/research-v10.json; không lấy lock trước L.
 - Lock Mac tối đa2h; L cần45min train12 BoN sau lượt main của D; phối hợp research-v10.json.
 - Conversion verified:4205751296text params,5138201600total; main MLX giống control affine4bit; D-014.
-- Oracle/recheck scripts đã685unittest+Ruff PASS; cần wrapper auto nhả lock khi jobxong.
+- Oracle/recheck scripts đã685unittest+Ruff PASS; supervisor run_plan_02.local.py; oracle/audio plan02/01 chunk38 đã sẵn.
 - Đĩa499GiB NORMAL; không tải thêm weights; không train full/đổiBEST.
 - V2 acc2 COMPLETE: E5 27.404971 FS0 23.503028 BEST22.730263; outputs/v10-d/v2-score.json.
 - acc5/7/8 terminal; không job Kaggle đang chạy thuộc D; không huỷ job nào.
@@ -17,8 +17,8 @@
 - Heldout150 E5 44falseempty thuộc FAST FT, không phải main (D-005).
 - BM25 noLLM23.179825;92/152 template cấu trúc trongtrain; không suy semantic overlap.
 - Báo cáo d0-system-walkthrough.md,d1-measurement.md,d4-data.md; trace/diagnostics outputs/v10-d/.
-- D3 draft d3-error-taxonomy.md;249nhãn lỗi BEST+heldout local d3-labels.jsonl, chờ main; D5 H1retrieval/H2empty preregistered.
+- D3 đủ364nhãn lỗi/3arms; main wrongtool42/argument32/extra18; oracle nhóm+2.73/+11.16/+5.78; D-018.
 - D5 H1BM25gold40.753636 (+8.503218 CI>0),falseempty22vs15; L đã nhận yêu cầu audio. H2chờlock.
-- Mốc D3/D4 code commit784b89c đãpush;685unittest+Ruff PASS; D2/D5/D6 còn làm.
+- Mốc mainGold eb52c5b đãpush;685unittest+Ruff PASS(chunks03); D2/D5/D6 còn làm.
 - Handoff outputs/handoff/research-v10.json; L_done=false; không chạy lại job đã có kết quả.
 - Nhãn local d3-labels.jsonl đủ364lỗi BESTgold/mainGold/fastHeldout; giữ manual override30.

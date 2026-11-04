@@ -100,10 +100,15 @@ def main():
     parser.add_argument("--mode", choices=["names", "sequence"], required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--offset", type=int, default=0)
     args = parser.parse_args()
     if args.output.exists():
         raise ValueError("Never overwrite an existing oracle artifact")
-    rows = selected(args.root, "dev-A")[: args.limit]
+    if args.offset < 0 or (args.limit is not None and args.limit < 1):
+        raise ValueError("Require a nonnegative offset and positive chunk size")
+    rows = selected(args.root, "dev-A")[args.offset :][: args.limit]
+    if not rows:
+        raise ValueError("Empty diagnostic chunk")
     catalog, runtime = (
         tools_from_catalog(args.root, "train"),
         load_runtime(args.root, "train"),
@@ -119,6 +124,7 @@ def main():
         "status": "running",
         "oracle": args.mode,
         "samples": len(rows),
+        "offset": args.offset,
         "model": args.model,
         "ids": [r["id"] for r in rows],
         "label_fields_exposed": ["tool_names"],
