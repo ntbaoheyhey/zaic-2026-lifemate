@@ -1,6 +1,6 @@
 # D2 — Thang oracle và phần điểm còn mất
 
-Bản đang hoàn thiện: đủ tám bậc; còn main audio Mac để tách ảnh hưởng đường audio cùng nền. Tập dev-A152, cùng proxy scorer D1. Chỉ dùng số có trong `D-FINDINGS.jsonl` (D-002/004/012/017/018/024/025); không dùng prediction public. Các oracle dùng nhãn chỉ ở chẩn đoán local.
+Hoàn tất: đủ tám bậc và phép đo audio/gold cùng nền cho cả BEST và main. Tập dev-A152, cùng proxy scorer D1. Bằng chứng trong `D-FINDINGS.jsonl` (D-002/004/012/017/018/024–027); không dùng prediction public. Các oracle dùng nhãn chỉ ở chẩn đoán local.
 
 | Bậc | Cấu hình | Điểm | Giới hạn diễn giải |
 |---|---|---:|---|
@@ -13,13 +13,15 @@ Bản đang hoàn thiện: đủ tám bậc; còn main audio Mac để tách ả
 | 7 | Thay argument bằng gold trên call cùng tên/occurrence | BEST54,734469; main48,775063 | Giữ tên/thứ tự/số call gốc; không phải sửa bậc6 rồi cộng tiếp |
 | 8 | Chọn prefix có điểm tốt nhất của trajectory gốc | BEST41,419363; main37,603383 | Chỉ xóa suffix; không sinh call thiếu hay cứu dừng sớm |
 
-**Phần ASR đã tách cùng nền:** BEST Mac audio17,881161→gold32,250418, tăng14,369256đ, CI95[8,116019;20,703582], nguồn `outputs/v10-d/asr-pair.json`. Can thiệp thay toàn bộ transcript yêu cầu/history và bỏ chi phí ASR khỏi deadline60s; vì vậy đây là ảnh hưởng tổng của đường audio, chưa phải CER→điểm thuần. Cần main Mac audio trước khi tách ASR cho main. Không suy A30 từ Mac hay T4.
+**Phần audio đã tách cùng nền:** BEST Mac audio17,881161→gold32,250418, tăng14,369256đ, CI95[8,116019;20,703582], nguồn `outputs/v10-d/asr-pair.json`. Main Mac audio23,863304→gold31,469298, tăng7,605994đ, CI95[1,469207;13,618421],25thắng/10thua/117hòa; nguồn `outputs/v10-d/main-mac-audio-gold-paired-01.json` (D-027). Can thiệp thay toàn bộ transcript yêu cầu/history và bỏ chi phí ASR khỏi deadline60s; đây là ảnh hưởng tổng của đường audio, chưa phải CER→điểm thuần. Main audio chạy4chunk38, reset cache/load giữa chunk; không dùng để suy latency hoặc tương tác ASR×FT. Không suy A30 từ Mac hay T4.
+
+Main audio/gold khớp19hash code và LLM manifest;534transcriptASR khớpcontrolBEST. Cả hai0timeout/execution/schema/hasherror; state đúng61→71/152, false-empty8→7, true-empty đúng7→6/11. Các thay đổi bù trừ nhau, không được suy rằng transcript gold cứu mọi mẫu. Tái tạo audit: `.venv-full/bin/python outputs/v10-d/summarize_main_audio_pair.local.py --output outputs/v10-d/main-mac-audio-gold-paired-RECHECK.json`.
 
 **Thác nước phải có nhánh.** Từ BESTgold32,250418, sửa argument giữ cấu trúc lên54,734469 (+22,484051); chọn điểm dừng prefix giữ các call còn lại lên41,419363 (+9,168945). Từ maingold31,469298, hai nhánh tương ứng là48,775063 (+17,305764) và37,603383 (+6,134085). Các nhánh sửa trên cùng control ban đầu, có thể cùng cứu một mẫu; cộng delta sẽ tính trùng. Bậc6 đã biết số call nên không thể coi một oracle dừng tiếp theo là yếu tố độc lập. Bậc5–6 cũng so riêng với bậc4: names lọc schema còn sequence giữ catalog đầy đủ, nên chênh lệch giữa chúng không tách riêng tác dụng thứ tự.
 
 **Đổi tên hậu kỳ không đủ.** Sửa tên theo vị trí mà giữ argument/count chỉ cho BEST31,574770 (−0,675647) và main32,869152 (+1,399854). Đây là replay CPU, khác phép sinh lại argument ở bậc5–6. Nhóm wrong-tool main42/152 có trần thay cả trajectory+26,809211đ, nhưng chỉ sửa tên thu lại+2,730263đ; nhãn wrong-tool thường che thiếu đọc, hỏi hoặc dữ kiện.
 
-**Empty và timeout:** BESTgold15false-empty/152, mainGold7/152; cả hai0timeout60s. Nếu thay toàn trajectory của các false-empty bằng gold, giới hạn lạc quan lần lượt+9,868421 và+4,605263đ. Không được ép mọi mẫu thành có call: dev-A có11gold-empty. Mainaudio T4 có3timeout30s và8false-empty; chưa đo oracle bỏ timeout T4, nên không gán3mẫu thành+1,973684đ thực thu. D3 phân loại và D5 ablation dừng rỗng sẽ kiểm nguyên nhân trực tiếp.
+**Empty và timeout:** BESTgold15false-empty/152, mainGold7/152; cả hai0timeout60s. Nếu thay toàn trajectory của các false-empty bằng gold, giới hạn lạc quan lần lượt+9,868421 và+4,605263đ. Không được ép mọi mẫu thành có call: dev-A có11gold-empty. Mainaudio T4 có3timeout30s và8false-empty; chưa đo oracle bỏ timeout T4, nên không gán3mẫu thành+1,973684đ thực thu. Main audio Mac có8false-empty,0timeout60s. D5 reminder đã cho delta0 dù false-empty7→6; chưa chứng minh nguyên nhân nằm ở training/EOS.
 
 Tái tạo các replay: `.venv-full/bin/python scripts/diagnose_v10.py arm --root "$LIFEMATE_DATA_ROOT" --predictions outputs/v10-d/main-gold152-01.jsonl --output outputs/v10-d/main-gold-RECHECK.json`. Tái tạo bậc5/6: `scripts/diagnostic_oracles_v10.py --mode names` hoặc `--mode sequence`, cùng main MLX4bit/bank/budget, có khóa Mac; bốn chunk38 mẫu để mỗi bước≤45phút, hợp nhất đúng152ID trước chấm. Chi tiết oracle được ghi ở `oracle_interventions`; không upload bất kỳ nhãn nào.
 

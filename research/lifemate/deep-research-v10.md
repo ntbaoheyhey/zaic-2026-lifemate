@@ -1,6 +1,6 @@
 # LifeMate v10 — Chẩn đoán D và hướng kỹ thuật L
 
-**Bản chờ phép đo cuối: main audio cùng nền.** Cập nhật 05/11/2026. Phạm vi: train, train-heldout và dev-A; không đọc prediction public. Kết luận lấy từ `D-FINDINGS.jsonl` và `.worktrees/train/research/lifemate/L-FINDINGS.jsonl`. Điểm dùng cùng proxy scorer đã kiểm ở D1; chưa chứng minh tương đương hoàn toàn scorer BTC.
+**Báo cáo hoàn tất D0–D6, 05/11/2026.** Phạm vi: train, train-heldout và dev-A; không đọc prediction public. Kết luận lấy từ `D-FINDINGS.jsonl` và `.worktrees/train/research/lifemate/L-FINDINGS.jsonl`. Điểm dùng cùng proxy scorer đã kiểm ở D1; chưa chứng minh tương đương hoàn toàn scorer BTC.
 
 ## 1. Hệ thống thật và mười kết luận
 
@@ -19,7 +19,7 @@ flowchart LR
 1. E5 chọn **2–3 ví dụ theo app/độ dài/ID**, không phải năm ví dụ gần nghĩa. D-006.
 2. `final_text` kết thúc lượt dù yêu cầu chưa được làm. False-empty main/fast đã kiểm đều là chuỗi rỗng; main gold dừng sau một token, không phải lời xác nhận. D-019.
 3. Replay gold đạt **100/100 trên 1.081 train + 152 dev-A**; hash, kết quả tool và call log khớp. D-003.
-4. BEST cùng Mac: audio **17,88 → gold 32,25**, tăng 14,37 điểm, CI95 [8,12;20,70]. Thay transcript đúng chưa đủ giải quyết bài toán. D-012.
+4. Cùng Mac, BEST audio **17,88 → gold 32,25**; main **23,86 → 31,47**. Gain tương ứng 14,37 và 7,61, đều có CI95 dương. Transcript đúng chưa đủ. D-012/027.
 5. Main gold **31,47**, so BEST 32,25: delta −0,78, CI95 [−7,53;5,55]. Chưa có bằng chứng FT cải thiện trên gold. D-017.
 6. Main gold có **42 sai tool, 32 sai argument, 18 thừa call**, chỉ 7 false-empty. Giảm empty không đồng nghĩa tăng tổng điểm. D-018.
 7. Cung cấp tập tool đúng cho main đạt **50,54**; cung cấp chuỗi đúng đạt **47,87**, nhưng chỉ thực thi đủ chuỗi ở 104/152 mẫu. D-024/025.
@@ -35,10 +35,12 @@ Chi tiết: [D0](d0-system-walkthrough.md), [D1](d1-measurement.md), [D3](d3-err
 |---|---:|---|
 | T4 audio, BEST → main E5 | 22,73 → 27,40 | +4,67; CI95 [−0,27;10,18], chưa đủ chắc chắn |
 | Mac BEST, audio → gold | 17,88 → 32,25 | Transcript đúng và bỏ thời gian ASR |
-| Mac main, audio → gold | Đang đo → 31,47 | Phải so cùng nền, không trừ với 27,40 T4 |
+| Mac main, audio → gold | 23,86 → 31,47 | +7,61; CI95 [1,47;13,62], không timeout 60s |
 | Main gold → oracle tập tên / chuỗi | 31,47 → 50,54 / 47,87 | Hai can thiệp có nhãn, LLM sinh argument |
 | BEST gold → oracle argument / prefix | 32,25 → 54,73 / 41,42 | Hai nhánh độc lập trên cùng control |
 | Main gold → oracle argument / prefix | 31,47 → 48,78 / 37,60 | Hai nhánh độc lập trên cùng control |
+
+Main audio/gold khớp 19 hash code và LLM manifest; 534 transcript ASR khớp BEST. Gold sửa cả request/history và bỏ thời gian ASR; đây chưa phải tác động thuần của lỗi phiên âm hay benchmark latency. D-027.
 
 Oracle tập tên tăng **19,07** điểm, CI95 [13,16;25,17]; trong đó 3,29 điểm do biết đúng các mẫu gold-empty. Thêm argument gold trên trajectory mới này đạt **70,51** (D-024). Oracle chuỗi tăng **16,40**, CI95 [9,20;23,44], còn 8 timeout và 36 mẫu hết lượt sinh. Names lọc schema; sequence giữ catalog đầy đủ. Vì thế không coi chênh lệch hai arm là tác dụng riêng của thứ tự, cũng không gọi 47,87 là trần khi chuỗi được thực thi hoàn hảo (D-025).
 
@@ -102,4 +104,6 @@ Kế hoạch dưới đây chỉ mở sau khi người dùng chọn hướng. Ư
 
 Inference cần watchdog 30s; latency Mac/T4 không suy ra A30. Notebook/dataset private; người dùng chia sẻ group **“Zalo AI Challenge 2026”** khi có artifact mới cần BTC truy cập. Không train full trước đúng lệnh **“train full”**; BEST giữ nguyên trong đợt nghiên cứu.
 
-**Chưa có bằng chứng hỗ trợ mục tiêu 90.** Gold hiện chỉ 31–32; retrieval gold 40,75; oracle tập tên 50,54 và thêm argument gold lên 70,51. Đây là phép chẩn đoán có nhãn, không phải điểm triển khai, cũng không chứng minh 90 bất khả thi. Cần sửa đồng thời ý định, grounding, quỹ đạo, dừng và audio; chưa đo được mức tăng tổng đó. L đã hoàn tất; D đang hoàn tất main audio cùng nền, sau đó khóa báo cáo, tạm dừng lịch D và chờ người dùng chọn hướng.
+**Chưa có bằng chứng hỗ trợ mục tiêu 90.** Gold hiện chỉ 31–32; retrieval gold 40,75; oracle tập tên 50,54 và thêm argument gold lên 70,51. Đây là phép chẩn đoán có nhãn, không phải điểm triển khai, cũng không chứng minh 90 bất khả thi. Cần sửa đồng thời ý định, grounding, quỹ đạo, dừng và audio; chưa đo được mức tăng tổng đó. D/L đã hoàn tất nghiên cứu được giao. Bước tiếp theo là người dùng chọn hướng trong kế hoạch; không tự mở thêm thí nghiệm hoặc train full.
+
+Bàn giao D-028: lịch D đã **PAUSED**, job cuối hoàn tất và khóa Mac đã nhả. BEST giữ nguyên; chờ người dùng chọn hướng.
