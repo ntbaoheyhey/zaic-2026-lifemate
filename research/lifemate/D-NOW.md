@@ -1,12 +1,16 @@
 # D-NOW — v10 ACTIVE 2026-11-04T23:22:05+07:00
 - Chỉ thị: codex-v10-D.md; chống quên: CHONG-QUEN-CONTEXT.md; nhánh codex/lifemate-autopilot.
-- Đang làm: mục 1 tiếp quản; D0 đọc luồng thực và D1 kiểm phép đo.
+- D0/D1 đã có báo cáo và3trace token/call/hash khớp; gold replay100%. D3manual30=25/30đồngý; D4BM25đangchạy.
 - Đĩa: 510 GiB trống, NORMAL; không tải weights chưa cần.
 - Lịch D lifemate-v10-d-ch-n-o-n-m-i-gi ACTIVE mỗi giờ; P/R đã PAUSED; đã gửi INBOX-P và INBOX-R. Không sửa state/job R; không huỷ Kaggle.
-- V2 acc2 COMPLETE 23:22; tải nhẹ xong outputs/v10-d/v2-results; đang chấm bằng score_paired_main_audio.py.
+- V2 acc2 COMPLETE 23:22; tải nhẹ xong outputs/v10-d/v2-results; đã chấm: E5 27,404971;FS0 23,503028;BEST22,730263. Report outputs/v10-d/v2-score.json.
 - Claim unknown acc5/7 COMPLETE→done; acc8 RUNNING 23:22, kiểm sau 23:32; không huỷ.
 - Mac không có lockdir lúc tiếp quản; repair P dở giữ nguyên.
-- Bước kế tiếp: replay gold train partition+dev-A và phân loại control gold; chuẩn bị main MLX cho bậc4.
+- Bước kế tiếp: xácminh main download+convertMLX, claim Mac rồi chạy main gold152 bậc4; CPU làm D3/D4.
 - Đầu ra: D-NOW.md, D-FINDINGS.jsonl; chưa có kết luận chuyên môn.
 - Chờ L trao đổi qua outputs/handoff/research-v10.json; không chờ để làm D0–D4.
 - Phạm vi: train/dev-A; không đọc dev-B, validation, prediction public; không train full/đổi BEST.
+- Main selected checkpoint đang tải để chạy MLX bậc4; PID93081, log outputs/v10-d/main-download.log.
+- Kết quả: gold train1081/devA152=100%; BESTgold32,25; argument-oracle54,73; best-prefix41,42; name-only31,57.
+- Đầu ra mới: d0-system-walkthrough.md,d1-measurement.md; outputs/v10-d/d0-full-traces.json,manual30-review.json.
+- Correction: heldout150 E5 44falseempty thuộc fast FT, không phải main; D-005.
