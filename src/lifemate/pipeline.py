@@ -28,6 +28,7 @@ def run_sample(
     recheck_empty_done=False,
     compact_tool_spec=False,
     normalize_arguments=False,
+    argument_repair_rules=None,
     ask_policy_fix=False,
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
@@ -63,6 +64,8 @@ def run_sample(
         raise ValueError("latency controls support native only")
     if normalize_arguments and controller != "native":
         raise ValueError("normalize-arguments supports native only")
+    if argument_repair_rules is not None and controller != "native":
+        raise ValueError("argument repair supports native only")
     if compact_tool_spec and controller != "native":
         raise ValueError("compact-tool-spec supports native only")
     if ask_continues and controller not in {"baseline", "native"}:
@@ -138,6 +141,8 @@ def run_sample(
             options["recheck_empty_done"] = True
         if normalize_arguments:
             options["normalize_arguments"] = True
+        if argument_repair_rules is not None:
+            options["argument_repair_rules"] = argument_repair_rules
         if compact_tool_spec:
             options["compact_tool_spec"] = True
         if ask_policy_fix:

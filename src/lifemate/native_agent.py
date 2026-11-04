@@ -364,6 +364,7 @@ def run_agent(
     asr_aware_prompt=False,
     current_read_prompt=False,
     batch_grounded_reads=False,
+    argument_repair_rules=None,
 ):
     if (
         not isinstance(soft_stop_seconds, (int, float))
@@ -395,6 +396,11 @@ def run_agent(
         if soft_deadline is not None
         else deadline
     )
+    initial_environment = None
+    if argument_repair_rules is not None:
+        from .argument_repair import repair_call
+
+        initial_environment = copy.deepcopy(env.get_state())
     protocol = "xml"
     if hasattr(backend, "tokenizer"):
         protocol = native_protocol(getattr(backend.tokenizer, "chat_template", None))
@@ -622,6 +628,17 @@ def run_agent(
             try:
                 if name not in allowed or name not in catalog:
                     raise ValueError("Tool is not available for this sample")
+                if argument_repair_rules is not None:
+                    repaired = repair_call(
+                        action,
+                        catalog,
+                        initial_environment,
+                        argument_repair_rules,
+                        enabled=True,
+                    )
+                    event["argument_repair_applied"] = repaired != action
+                    action, args = repaired, repaired["arguments"]
+                    proposals[-1]["function"] = action
                 if normalize_arguments:
                     args = normalize_tool_arguments(args, catalog[name]["parameters"])
                     action = {"name": name, "arguments": args}

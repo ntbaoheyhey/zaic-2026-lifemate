@@ -95,6 +95,11 @@ def main():
             )
             p.add_argument("--asr-language", default="Vietnamese")
             p.add_argument(
+                "--repair-env-arguments",
+                metavar="RULES_JSON",
+                help="Experimental: repair tool arguments using frozen rules and the sample's initial environment",
+            )
+            p.add_argument(
                 "--asr-context-from-env",
                 action="store_true",
                 help="Experimental: hint live ASR with initial environment names, capped at 200 tokens",
@@ -197,6 +202,12 @@ def main():
             parser.error("Latency controls support --controller native only")
     if args.command == "infer" and args.ask_policy_fix and args.controller != "native":
         parser.error("--ask-policy-fix supports native only")
+    if (
+        args.command == "infer"
+        and args.repair_env_arguments
+        and args.controller != "native"
+    ):
+        parser.error("--repair-env-arguments supports native only")
     if (
         args.command == "infer"
         and args.normalize_arguments
@@ -351,10 +362,16 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
         "output",
         "transcripts",
         "fewshot_bank",
+        "repair_env_arguments",
     ):
         if config.get(key):
             config[key] = os.path.relpath(Path(config[key]).expanduser())
     fewshot_bank = None
+    argument_repair_rules = None
+    if getattr(args, "repair_env_arguments", None):
+        repair_path = Path(args.repair_env_arguments)
+        argument_repair_rules = json.loads(repair_path.read_text())
+        config["argument_repair_rules_sha256"] = digest(repair_path)
     if getattr(args, "fewshot_bank", None):
         from .fewshot import FewShotBank
 
@@ -446,6 +463,7 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 recheck_empty_done=getattr(args, "recheck_empty_done", False),
                 compact_tool_spec=getattr(args, "compact_tool_spec", False),
                 normalize_arguments=getattr(args, "normalize_arguments", False),
+                argument_repair_rules=argument_repair_rules,
                 ask_policy_fix=getattr(args, "ask_policy_fix", False),
                 block_repeated_calls=getattr(args, "block_repeated_calls", False),
                 soft_stop_seconds=getattr(args, "soft_stop_seconds", 0.0),
