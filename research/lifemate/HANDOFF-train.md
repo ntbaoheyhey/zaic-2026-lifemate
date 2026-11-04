@@ -33,3 +33,5 @@
 ## Việc người dùng làm
 - Share notebook/dataset main-merge-fp16-02 acc8, main-common48-01 acc5 và fastpair-h150-01 acc6 cho group Zalo AI Challenge 2026 quyền xem, giữ private; link chỉ lưu trong state local.
 - Nhắn tiếp tục khi muốn R thu kết quả/chấm và giao main cho P. Kaggle vẫn tự chạy khi chat/lịch R pause.
+
+- 2026-11-04T19:33:06+07:00: người dùng cho tiếp tục v9; đã nhận INBOX v9/v8.2, R-NOW là bộ nhớ hiện hành; chỉ thị pause cũ hết hiệu lực.

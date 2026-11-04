@@ -1,0 +1,13 @@
+# R-NOW — 2026-11-04T19:33:06+07:00
+- ACTIVE theo lệnh người dùng và v9; user_paused=false; R làm worktree train.
+- Đã nhận INBOX 19:30 v9 và 19:00 v8.2; AGENTS rút14 dòng, lịch sử chuyển AGENTS-history-R.
+- R0: đang chuẩn bị merge origin/codex/lifemate-autopilot, test/Ruff/push; lịch R đang khôi phục.
+- R1: main checkpoint200 export FP16 verified; giao ngay r-llm-main-200 để P đánh giá E5 2048/fewshot0.
+- Main common48 loss0,0697934 vs fast0,0884408; LLM4.539.265.536, tổng5.477.274.112; không thay điểm audio.
+- Job R: acc6 v8-r-fastpair-h150-01 RUNNING lần kiểm18:30:54; được kiểm lại từ18:45:54.
+- R2: thu/chấm paired150 khi terminal, kết luận empty≤10 dòng; dùng cho R4.
+- R3: ASR context350 recall64,09→74,03%; CER11,9247→12,0612%, đạt cổng v9; giao r-asrctx-01.
+- R4: luật train931 đã cố định; replay từng yếu tố trên prediction150 và dev-A control có sẵn, không chọn theo dev-A.
+- R5: chờ R2 và P/V2 trước recipe LoRA MLX≤1h; R6 chỉ theo bằng chứng tên riêng, không train full.
+- Đĩa518GiB trống; shared outputs, không model run Mac đang giữ khóa bởi R.
+- Bước kế tiếp: hoàn tất R0, giao R1 rồi chấm R2/R3/R4; không kết thúc khi còn job R.
