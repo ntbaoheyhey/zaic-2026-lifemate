@@ -86,7 +86,7 @@ def verified_adapter(training_result, model_manifest, data_manifest):
     if (
         config["r"] != provenance["config"]["rank"]
         or config["lora_alpha"] != provenance["config"]["alpha"]
-        or set(config["target_modules"]) != set(record["modules"])
+        or not adapter_targets_match(config["target_modules"], record["modules"])
         or config.get("bias") != "none"
     ):
         raise ValueError("Adapter configuration differs from completed training")
@@ -97,6 +97,19 @@ def verified_adapter(training_result, model_manifest, data_manifest):
         "base_parameters": summary["base_parameters"],
         "adapter_parameters": summary["adapter_parameters"],
     }
+
+
+def adapter_targets_match(targets, modules):
+    """PEFT saves compact suffixes; require exact coverage of the audited modules."""
+    if not isinstance(targets, list) or not targets or not modules:
+        return False
+    matched = {
+        target: {
+            name for name in modules if name == target or name.endswith("." + target)
+        }
+        for target in targets
+    }
+    return all(matched.values()) and set.union(*matched.values()) == set(modules)
 
 
 def transcribe_request(request, bundle, backend):

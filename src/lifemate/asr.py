@@ -126,7 +126,7 @@ class TransformersASR:
         ).eval()
         self.language, self.max_tokens = language, max_tokens
 
-    def transcribe(self, path, deadline=None):
+    def transcribe(self, path, deadline=None, context=""):
         import numpy as np
         import torch
         from transformers import (
@@ -155,7 +155,7 @@ class TransformersASR:
         # Match the original Qwen-ASR frontend. The convenience transcription
         # helper changed its prompt semantics between Transformers 5.13 releases.
         messages = [
-            {"role": "system", "content": ""},
+            {"role": "system", "content": context},
             {"role": "user", "content": [{"type": "audio", "audio": ""}]},
         ]
         prompt = self.processor.apply_chat_template(
