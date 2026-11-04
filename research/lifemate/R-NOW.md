@@ -1,6 +1,6 @@
-# R-NOW — v9 ACTIVE — 2026-11-04T22:04:49+07:00
+# R-NOW — v9 ACTIVE — 2026-11-04T22:11:00+07:00
 - R làm worktree train/codex/lifemate-train; INBOX v9/v8.2 đã nhận; user_paused=false.
-- R0 xong: merge autopilot59b1832 đã push; AGENTS14dòng; lịch R hiện có ACTIVE mỗi giờ, không lịch mới.
+- R0 xong:merge autopilot59b1832;AGENTS14dòng;đúng1 lịch R ACTIVE mỗi giờ,đã chuyển từ chat cũ sang chat R hiện tại theo lệnh user;API+TOML xác nhận.
 - R1 xong: r-llm-main-200 ready atomic+có models.json; P đánh giá E5 2048 và fewshot0; export hash/tensor đã kiểm.
 - Main ckpt200: LLM4.539.265.536/tổng5.477.274.112,124lớp; common48 loss0,0697934 vs fast0,0884408.
 - R2 xong: fastpair150 COMPLETE/verified; acc6 claim done; dùng1,56h/còn28,27h; diagnostic10dòng đã giao P.
