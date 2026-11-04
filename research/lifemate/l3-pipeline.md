@@ -1,6 +1,6 @@
 # L3 — Pipeline đề xuất, v10
 
-Trạng thái: đã có L4 paired BM25; main gold của D đã có; BoN/grammar đã xong; chờ BM25 audio để chốt ưu tiên. Không phải cam kết vượt90. Toàn bộ nguồn model, benchmark, license và ngày phát hành ở `l2-literature.md`; số nội bộ từ `outputs/v10-d/best-gold-diagnosis.json`.
+Trạng thái: L1–L5 của L đã hoàn tất; BM25 gold/audio, BoN và grammar có kết quả. D tiếp tục phần chẩn đoán riêng; L dừng chờ người dùng chọn hướng. Không phải cam kết vượt90. Toàn bộ nguồn model, benchmark, license và ngày phát hành ở `l2-literature.md`; số nội bộ từ `outputs/v10-d/best-gold-diagnosis.json`.
 
 ## Quyết định chính
 
@@ -75,10 +75,12 @@ Nếu R_decode chỉ10token/s, kịch bảnA thành45s và thất bại; nếu h
 5. **Grammar chỉ bật khi đạt**: schema union theo tool+finish, output đúng protocol, test empty/ask/multiple independent writes, đo score và token/latency paired. Smoke3case không thay152. Finite logit/mask/EOS fail phải lưu nguyên actual calls.
 6. **Xác nhận**: một notebook private gom control và tối đa3biến thể trên cùngT4×2/FP16/pip; CPU2 và preflight4, claim/quota thật. Không BEST/submission trong phiênL; không train full khi chưa được lệnh. Nếu có upload private, người dùng chia sẻ group “Zalo AI Challenge 2026”.
 
-## Còn chờ trước L5
+## Kết quả L4 đã bàn giao và phần D tiếp tục
 
 - **BM25 đã xong**: gold152 đạt40,753636 so32,250418, +8,503218đ, paired bootstrap95%[+1,931227;+14,855014], 36win/13loss/103tie. State84/152 so82/152; false-empty22 so15. Chọn retrieval làm khối cần xác nhận audio/T4, không kết luận nó chữa false-empty. Thời gian Mac trung bình16,11s so16,77s là diagnostic60s, không suy A30. Nguồn `outputs/l10-dynamic-paired-01.json` (L-0017).
 - Phân rã BM25 (L-0019): true-empty đúng7/11 so6/11, đóng góp+0,657895đ; nhóm141mẫu cầncall đóng góp+7,845324đ. Có14mẫu mới thànhfalse-empty,7mẫu hếtfalse-empty (chỉ3mẫu tăngscore); nhóm vẫncall đóng góp+8,941815đ. State đúng tăng ròng2 nhưng17mẫu được cứu và15mẫu mất; không dùng con số ròng để phủ nhận churn. Nhóm gán nhãn heuristic wrong-tool/+3,9474 và argument/+3,7939 là mô tả, không là đóng góp nhân quả.
 - **BoN đã xong** (L-0024): 60rollout, greedy41,6667; sample1 33,3333; oracleN và greedy+N45,8333. Gain4,1667đ chỉ từ một mẫu0→0,5; fullsuccess5/12khôngđổi. Empty3/3,ask0/3,action2/6; khôngtimeout/error/hashinvalid. Đây là ceiling train12 có stratification cốđịnh, khôngước lượng generalization. Ưu tiên sửa dữ liệu/grounding, chưa mở rộng sampling/GRPO.
 - **Grammar đã xong** (L-0026): baseline3/3 và constrained3/3 schema+semantic đúng, từngcặp output giốngnhau; setup1,468s, overhead từngcặp+0,249/+0,023/+0,111s. Maskmedian21,912ms gồmMLXsync, không so trực tiếp với CPUmask. Smoke nhỏ không chứng minh cải thiện LifeMate/nativeprotocol/T4/A30; chưa tíchhợpproduction.
-- BM25 H1audio với liveASR2 và exact18-file control source snapshot34b1ce7 đãpreflight (L-0020), cap1h. D/main audio cùng nền và names/sequence oracle vẫn là phần D đang làm để phân bổ ưu tiên ASR.
+- **BM25 H1audio đã xong** (L-0028): 25,534670 so17,881161, +7,653509đ, CI95[+2,188244;+13,491659];24win/9loss/119tie. 18coreSHA và534ASR transcript khớp control. State64/152 so58/152; false-empty32 so17; true-empty7/11 so4/11. Gain nhóm cầncall+5,679825đ, empty+1,973684đ. Qua sàng lọc gold/audio Mac; ưu tiên xác nhận T4 nhưng không tuyên bố chữa stop.
+- Audio diagnostic60s chạy40phút02, mean15,788s so17,889s; 1mẫu>30s so9, không dự báo score watchdog30 hoặc A30 từ đó. Không BEST/submission, không train full.
+- D/main audio cùng nền và names/sequence oracle là phần D tiếp tục; không cản hoàn tất deliverable của L. Phần L báo cáo chung ở `deep-research-v10.md`.

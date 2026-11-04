@@ -1,18 +1,16 @@
-# L-NOW — v10 ACTIVE — 2026-11-05T01:48:39+07:00
-- Worktree train/codex/lifemate-train; R PAUSED; lịch L ACTIVE; không KaggleL; L_done=false.
-- L1/L2 xong; L3 và phầnL deep-research-v10.md có pipeline/kếhoạch05–16/11, chờaudio đểchốt.
-- BM25gold152:40.753636 vs32.250418, +8.503218 CI95[1.9312,14.8550];falseempty22vs15.
-- Empty/state audit outputs/l10-dynamic-empty-audit-01.json;trueempty7/11vs6/11 (L-0019).
-- D mainGold31.469298;CIsoBEST chứa0; falseempty7; cầnmainAudio cùngnền (L-0021).
-- BoN12×5 COMPLETE: greedy41.666667→oracle45.833333;fullsuccess5/12khôngđổi;ask0/3 (L-0024).
-- BoNaudit outputs/l10-bon-audit-01.json; lỗiask có chọnIDthayhỏi vàtext-only (L-0023).
-- Grammar01 failthiếutorchtrướcmodel; đãsửa adapter APIkhôngtorch, khôngcài dependency nặng.
-- Grammar02 COMPLETE6decode: baseline3/3,mask3/3 đúng vàgiốngoutput; feasibilityonly (L-0026).
-- Codefix full666unittest+Ruff489PASS; chuẩn bịcommit mốckếtquả (L-0027).
-- H1audio l10-dynamic-audio152-01 RUNNING PID4352, supervisor session73426.
-- KhóaMac L 01:47:29→deadline02:47:29; cap3540s;sourcecontrol18file SHAkhớp34b1ce7.
-- Controlaudio17.881161;liveASR2,timeout60diagnostic;BM25khôngtuning;khôngsuyA30.
-- Bước kế tiếp: khi H1audioxong, chạy outputs/l10-audio-paired.local.py vớiPYTHONPATH=src:scripts.
-- Sau score: báoDnhảMac, cậpnhậtL2/L3/L5,FINDINGS/experiments,handoffL_done=true;commit/push, dừng.
-- D cầnMac sauL chooracle/recheck/mainAudio; khôngjobmodelL nào sauH1audio.
-- Đĩa499GiB;khôngtảiweights; outputcũbấtbiến;giaoDquaoutputs/handoff/research-v10.json.
+# L-NOW — v10 DONE — 2026-11-05T02:30:28+07:00
+- L_done=true; L1–L5 hoàn tất. Dừng nghiên cứu, chờ người dùng chọn hướng.
+- Bước kế tiếp: chỉ chờ lựa chọn mới; heartbeat thấy L_done=true thì không mở job hay nghiên cứu tiếp.
+- Worktree train/codex/lifemate-train; R PAUSED; không job Mac/Kaggle của L.
+- Báo cáo phần L: research/lifemate/deep-research-v10.md; D ghép phần chẩn đoán riêng.
+- Chi tiết: l1-task-map.md, l2-literature.md, l3-pipeline.md; nguồn l-sources.jsonl.
+- Gold BM25:40.753636 vs32.250418,+8.503218 CI95[1.931227,14.855014];falseempty22vs15.
+- Audio BM25:25.534670 vs17.881161,+7.653509 CI95[2.188244,13.491659];falseempty32vs17.
+- Audio18coreSHA/534transcriptASR khớpcontrol;state64vs58/152,trueempty7vs4/11;0timeoutvs1.
+- BoN12×5:41.666667→45.833333oracle;fullsuccess5/12khôngđổi,ask0/3;chưa mở rộngRFT/GRPO.
+- Grammar6decode:baseline3/3 vàmask3/3 đúng,outputgiốngnhau;feasibilityMLX,khônggainLifeMate.
+- Giữretrieval đểxácnhậnT4;ưu tiên grounding/ask/stop và dữliệuquỹđạo;chưa cóbằngchứng90.
+- Mac đãnhả02:27:31 choD; D tiếp tục oracle/recheck/mainAudio độc lập.
+- Handoff và L_done: outputs/handoff/research-v10.json; findingsL-0001..L-0029;experiments7run.
+- Codegrammarfix05b7404 đãpush; full666unittest+Ruff489PASS; docs kiểmJSON/ref/diffPASS.
+- Đĩa499GiB;khôngtảiweights/đổiBEST/trainfull; khôngsuyT4/A30 từMac60s diagnostic.
