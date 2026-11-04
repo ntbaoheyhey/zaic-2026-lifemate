@@ -1,7 +1,7 @@
-# HANDOFF v8 Phiên R — 04/11/2026 17:27 VN — ACTIVE
+# HANDOFF v8 Phiên R — 04/11/2026 18:20 VN — ACTIVE
 ## Đang làm
-- Người dùng yêu cầu dùng model main fine-tuned để sinh submission634 trên Kaggle, giữ ASR2. Request user-main-ft-submission-01 đã ghi atomic vào candidates.json: main đã COMPLETE307/307, đang smoke gộp; R giao model đã kiểm và needs; P đánh giá/chạy pipeline submission theo các cổng hiện có.
-- Người dùng gửi codex-v8-R.md, cho tiếp tục; user_paused=false, đúng lịch B mỗi giờ ACTIVE theo v8 R đã xác minh. Làm một mình trong worktree train, nhánh codex/lifemate-train.
+- Người dùng yêu cầu dùng model main fine-tuned để sinh submission634 trên Kaggle, giữ ASR2. Request user-main-ft-submission-01 đã ghi atomic vào candidates.json: main đã COMPLETE307/307, smoke gộp và common-heldout đều PASS; R giao model đã kiểm và needs; P đánh giá/chạy pipeline submission theo các cổng hiện có.
+- Người dùng gửi codex-v8-R.md, cho tiếp tục; user_paused=false, lịch B cũ bị PAUSED dù state cũ ghi ACTIVE, đã khôi phục ACTIVE theo lệnh tiếp tục, giữ id/target. Làm một mình trong worktree train, nhánh codex/lifemate-train.
 - Các claim được chuyển A/C→P, B→R theo v8, giữ job/status. R theo dõi job R ở acc6/acc7/acc8; không chạm job P hoặc tạo trùng.
 ## Job Kaggle
 - acc6: v8-r-acc6-gpu-recheck-01 COMPLETE/PASS15:28, T4×2/CUDA/Internet, smoke6,71s/cap300; quota29,99h; claim done, đã gỡ unavailable bằng khóa chung.
@@ -10,7 +10,7 @@
 - acc8 v8-r-asrctx-h350-01 COMPLETE, paired350 provenance PASS. Tên64,09→74,03% (+9,94đpt), CER11,92→12,06%: không đạt cổng vì CER tăng; chưa giao ready. Dùng0,28h, còn29,72h; claim done.
 - acc8 v72-b-acc8-gpu-smoke-01 COMPLETE; artifact PASS: đúng2 T4, Internet, elapsed≤300s, không model. Claim done và journal đúng1 row. Quota CLI30,00h sau smoke, độ phân giải0,01h nên không suy ra runtime bằng0.
 ## Đã xong
-- Sửa packager export: main5400/fast4200 đều đổi đúng budget smoke900/full3600; không sửa snapshot đang chạy. Full524unittest với data BTC, Ruff374file PASS; commit local chờ GitHub phục hồi.
+- Sửa metadata export theo phát hiện tích hợp của P: run.json và conversion manifest nhận cùng runtime Kaggle; 526unittest/Ruff PASS, chưa model Mac. Sửa chỉ snapshot mới fp16-02; đã báo qua candidates.json, chờ artifact full để xác minh.
 - Kiểm acc6 và paired smoke2 PASS đã ghi state/claims/journal; unittest513 PASS, Ruff lint/format PASS. Notebook/template lưu riêng, snapshot đã push giữ nguyên.
 - Lưu prompt v8 nguyên văn, cập nhật AGENTS/state/lịch. candidates.json đã có, chưa ứng viên ready.
 - Quota CLI15:47: acc1=21,49h; acc2=21,75h; acc3=22,03h; acc4=18,58h; acc5=26,54h; acc6=29,94h; acc7=25,83h; acc8=30h. Tổng196,16h, đã tính acc6 dùng được; job đang chạy tiếp tục trừ giờ. Reset07/11 07:00VN theo chỉ thị.
@@ -19,8 +19,8 @@
 - R2 code đã push9e09fe7; scorer paired350 kiểm hash/T4×2/FP16/context≤200, CER và recall tên environment/số. Recall tên này khác heuristic label-slot cũ, chỉ so hai arm cùng định nghĩa.
 - R5 hoàn tất research-v8.md; chọn context ASR và constrained decoding sau audit lỗi parser. Không có audio-LLM mới được xác nhận đủ language/license/tensor/latency để chạy.
 ## Kế tiếp
-- R0 v8-r-main-merge-s1-01 private acc8 RUNNING17:24, quota29,60h, budget900s; status từ17:39:39. Full v8-r-main-merge-fp16-01 đã preflight4/đóng gói, chưa claim/push; chỉ chạy khi smoke PASS. Không tải/gửi lại9GB base.
-- R1 s2-03 acc6 COMPLETE/PASS16:49:2mẫu/arm,0timeout/0lỗi, tensor4.555.497.984; PEFT0.21.2/FP16/T4×2. Dùng0,11h, còn29,83h. Full150 đã push private đúng1lần trên acc6 lúc16:58, sau dataset READY; budget4h, preflight4 PASS, state/claim running. RUNNING17:13, status từ17:28:09.
+- R0 smoke gộp acc8 và common2 acc5 COMPLETE/PASS; selected200/hash/T4×2/FP16/PEFT0.18.1 khớp. Full v8-r-main-merge-fp16-02 acc8 và common48-01 acc5 RUNNING18:20/18:21 sau claim quota cao nhất và preflight4 PASS; status tiếp18:35/18:36; mỗi job cap3600s. fp16-01 chưa push, giữ nguyên snapshot cũ.
+- R1 s2-03 acc6 COMPLETE/PASS16:49:2mẫu/arm,0timeout/0lỗi, tensor4.555.497.984; PEFT0.21.2/FP16/T4×2. Dùng0,11h, còn29,83h. Full150 đã push private đúng1lần trên acc6 lúc16:58, sau dataset READY; budget4h, preflight4 PASS, state/claim running. RUNNING18:12, status tiếp từ18:27:08.
 - Preflight đã bắt thiếu kernelspec ngay local;522tests/Ruff PASS. Tracked notebook đã format, AST không đổi; snapshot smoke đang chạy giữ nguyên. Smoke đạt mới full150; launcher local giữ cổng smoke/4h+dự phòng3h/atomic claim; gold không chứng minh nguyên nhân audio.
 - R3/R4 đã chuẩn bị postproc mặc định tắt và scorer replay1yếu tố; rule chỉ931train ngoàiheldout150. Tên1association, đọc3association không cần argument; không fuzzy ID. Chờ paired150 để đo F1/state/empty, không dùng calibration làm số chất lượng.
 - R2 đã chấm và journal đúng1row, summary v8-r-asrctx-h350-01-summary.json. Context giảm lỗi84 mẫu/tăng85/giữ181, tăng28 lỗi ký tự tổng; không chọn luật theo nhóm heldout. Nhánh chưa tạo ứng viên ready.
@@ -28,7 +28,7 @@
 ## Model và ngân sách
 - GitHub vẫn Internal Server Error ở lần thử cuối17:05; remote0ce8e66, các commit mới giữ local. Request submission đã có trong file chung; blocker đã ghi, không lặp push khi chưa có tín hiệu máy chủ phục hồi. GitHub Status17:23 vẫn xác nhận Git Operations degraded, incident investigating; Kaggle tiếp tục.
 - BEST P quản lý: C1+L3+E5+L5+ASR2, Kaggle dev-A22,73/public22,59; chưa qua cổng timeout. R không đổi BEST/submission hoặc dùng dev-A152 để chọn.
-- Fast llm-ft-fast-01 bị loại một lần vì chất lượng18,0519/delta−4,6784. ASR2 đã giao. Main48 đã có selected200, chờ chuẩn bị; common token hash phải khớp fast48.
+- Fast llm-ft-fast-01 bị loại một lần vì chất lượng18,0519/delta−4,6784. ASR2 đã giao. Main48 selected200 đã đóng gói và claim; common token hash phải khớp fast48.
 - Pool acc1–acc8, R tối đa4 claim, mkdir/atomic trước mọi cập nhật/push; quota cao nhất đủ estimate+3h, không đọc accounts.json. Mỗi account1 GPU job; mọi model run/merge chỉ Kaggle.
 - Ba lỗi escape newline của lệnh resume inline đã xử lý bằng file riêng, không mutation trước lỗi. Không model Mac/dọn disk/helper/browser, không ghi BEST, main/force-push/portal/Drive.
 ## Việc người dùng làm

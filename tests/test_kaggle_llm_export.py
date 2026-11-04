@@ -8,9 +8,43 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import test_export_selected_llm_lora as fixtures
-from kaggle_llm_export import locate_result, verify_source
+from kaggle_llm_export import locate_result, record_export_runtime, verify_source
 from prepare_kaggle_llm_export import copy_selected_source, export_runtime_source
 from prepare_p2_llm_continuation import checkpoint_files, digest
+
+
+class ExportReceiptTests(unittest.TestCase):
+    def test_final_receipt_matches_runtime_record_and_preserves_hashes(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            record = {
+                "status": "export-complete",
+                "files_sha256": {"model.safetensors": "a" * 64},
+                "checkpoint": "checkpoint-000200",
+            }
+            manifest = {"repo_id": "pinned-base", "conversion": record}
+            (root / "run.json").write_text(json.dumps(record))
+            (root / "download-manifest.json").write_text(json.dumps(manifest))
+            runtime = {"platform": "kaggle", "dtype": "torch.float16"}
+            record_export_runtime(root, runtime)
+            saved = json.loads((root / "run.json").read_text())
+            receipt = json.loads((root / "download-manifest.json").read_text())
+            self.assertEqual(saved, {**record, **runtime})
+            self.assertEqual(receipt["conversion"], saved)
+            self.assertEqual(receipt["repo_id"], manifest["repo_id"])
+
+    def test_mismatched_receipt_is_rejected_without_writing(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            record = {"status": "export-complete", "checkpoint": "selected"}
+            original = json.dumps(record)
+            (root / "run.json").write_text(original)
+            (root / "download-manifest.json").write_text(
+                json.dumps({"conversion": {**record, "checkpoint": "other"}})
+            )
+            with self.assertRaisesRegex(ValueError, "receipt differ"):
+                record_export_runtime(root, {"platform": "kaggle"})
+            self.assertEqual((root / "run.json").read_text(), original)
 
 
 class ExportRuntimeBudgetTests(unittest.TestCase):

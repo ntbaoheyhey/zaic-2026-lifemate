@@ -38,6 +38,19 @@ def verify_source(root, bundle, spec, extra_root=None):
     return result, record, checkpoint
 
 
+def record_export_runtime(output, runtime):
+    """Keep the conversion receipt identical to the finalized export record."""
+    run = json.loads((output / "run.json").read_text())
+    manifest = json.loads((output / "download-manifest.json").read_text())
+    if run.get("status") != "export-complete" or manifest.get("conversion") != run:
+        raise ValueError("Export record and conversion receipt differ")
+    finalized = {**run, **runtime}
+    atomic_json(output / "run.json", finalized)
+    atomic_json(
+        output / "download-manifest.json", {**manifest, "conversion": finalized}
+    )
+
+
 def main(args):
     spec = json.loads(args.spec.read_text())
     result, record, checkpoint = verify_source(
@@ -97,8 +110,7 @@ def main(args):
                 registry=registry,
             )
         )
-        run = json.loads((args.output / "run.json").read_text())
-        atomic_json(args.output / "run.json", {**run, **runtime})
+        record_export_runtime(args.output, runtime)
     print(
         json.dumps(
             {"status": "smoke-complete" if args.smoke else "export-complete", **runtime}
