@@ -79,6 +79,34 @@ def verify_adapter(root, spec):
     return adapter, {"adapter_parameters": elements, "adapter_layers": len(pairs)}
 
 
+def configure_fp16_dispatch(config, model, torch, lora_linear, expected_layers):
+    """Use PEFT's ordinary Linear implementation for verified plain FP16 targets.
+
+    PEFT 0.21.2 probes optional TorchAO before its default Linear dispatcher and
+    rejects Kaggle's installed TorchAO 0.10. Keep the control's packages intact:
+    select the same standard PEFT Linear through its explicit module mapping.
+    Reject subclasses and tensor subclasses so quantized layers cannot enter.
+    """
+    targets = config.target_modules
+    if (
+        not isinstance(targets, (list, set))
+        or len(targets) != expected_layers
+        or len(set(targets)) != expected_layers
+        or config.fan_in_fan_out
+    ):
+        raise ValueError("Expected the audited explicit ordinary Linear targets")
+    for name in targets:
+        layer = model.get_submodule(name)
+        if (
+            type(layer) is not torch.nn.Linear
+            or type(layer.weight) is not torch.nn.Parameter
+            or layer.weight.dtype != torch.float16
+            or layer.weight.device.type != "cuda"
+        ):
+            raise ValueError("Explicit LoRA dispatch requires plain CUDA FP16 Linear")
+    config._register_custom_module({torch.nn.Linear: lora_linear})
+
+
 class LoraCudaAudioSample(CudaAudioSample):
     def __init__(self, settings):
         if platform.system() != "Linux" or not Path("/kaggle").is_dir():
@@ -123,13 +151,20 @@ class LoraCudaAudioSample(CudaAudioSample):
             raise ValueError("PEFT version differs from the frozen control runtime")
         self._startup_event("load-base-and-asr")
         super().__init__(settings)
-        from peft import PeftModel
+        import torch
+        from peft import LoraConfig, PeftModel
+        from peft.tuners.lora.layer import Linear
 
         self._startup_event("load-peft")
         base_count = self.tensor_count
+        config = LoraConfig.from_pretrained(str(adapter), local_files_only=True)
+        configure_fp16_dispatch(
+            config, self.backend.model, torch, Linear, audit["adapter_layers"]
+        )
         self.backend.model = PeftModel.from_pretrained(
             self.backend.model,
             str(adapter),
+            config=config,
             is_trainable=False,
             autocast_adapter_dtype=False,
             local_files_only=True,
@@ -152,6 +187,7 @@ class LoraCudaAudioSample(CudaAudioSample):
             "adapter_checkpoint": spec["checkpoint"],
             "adapter_peft_version": spec["peft_version"],
             "adapter_load_method": "PEFT-direct-no-merge",
+            "adapter_dispatch": "PEFT-standard-Linear-explicit-CUDA-FP16",
             "base_llm_parameters": base_count,
         }
         self.backend.prefix_cache = CudaPrefixCache(exact_boundary=True)

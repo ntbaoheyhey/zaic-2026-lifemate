@@ -1,0 +1,24 @@
+{
+  "id": "v71-a-llm-fast-a152-02",
+  "partition": "dev-A-audio",
+  "platform": "kaggle",
+  "account": "acc2",
+  "gpu": "Tesla T4",
+  "gpu_count_used": 1,
+  "dtype": "float16",
+  "status": "failed-before-first-sample",
+  "samples_completed": 0,
+  "samples_requested": 152,
+  "quality_claim": false,
+  "notebook_sha256": "e2790d5b7f4f1f925a1a75265cf19276082bbe1f20ed89a448d5c825866e3d5b",
+  "failure": {
+    "stage": "load-peft",
+    "type": "ImportError",
+    "cause": "PEFT0.21.2 dispatch_torchao checks TorchAO>=0.16.0, but the unchanged control environment has0.10.0, even for ordinary FP16 Linear layers."
+  },
+  "gpu_hours_actual": 0.12,
+  "gpu_hours_precision": 0.01,
+  "quota_remaining_after": 22.6,
+  "recorded_at": "2026-11-04T12:24:47+07:00",
+  "next": "Validate explicit ordinary FP16 LoRA dispatch without changing any installed package version."
+}
