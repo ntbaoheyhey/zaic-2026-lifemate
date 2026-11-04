@@ -3,7 +3,7 @@
 Người dùng yêu cầu tiếp tục; user_paused=false, lịch C ACTIVE. Fs1024 acc5 COMPLETE lúc11:21; đã kiểm hash/runtime và chấm20, 3 timeout nên không mở rộng152.
 Đã lưu nguyên prompt acc1–acc7; tối đa3 account/phiên. Bỏ cơ chế nhường cũ, không đọc accounts.json.
 ## Giữ chỗ / Bảng tài khoản
-Claim C acc5 đã done sau CLI COMPLETE; quota đã dùng 0,32 giờ (độ chính xác CLI0,01 giờ). Giữ nguyên claim A/B.
+C giữ claim acc5 cho flaconv-s20-01; chọn27,23giờ cao nhất trong acc1/2/5 đủ điều kiện. Claims fs1024 đã done.
 CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job chạy thiếu claim. Không khóa kẹt.
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
@@ -11,7 +11,7 @@ CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job
 | acc2 | Có | Có | T4×2, run đã xác minh | 22.85 | Rảnh; nguồn ASR2 private còn403 |
 | acc3 | Có | Có | T4×2, run đã xác minh | 25.64 | A trial634; claim running |
 | acc4 | Có | Có | T4×2, run đã xác minh | 20.06 | B main epoch; claim running |
-| acc5 | Có | Có | T4×2, run đã xác minh | 27.23 | C smoke COMPLETE; claim done |
+| acc5 | Có | Có | T4×2, run đã xác minh | 27.23 | C flaconv-s20-01 đã claim; đang upload |
 | acc6 | Có | Có | ERROR; unavailable | 30.00 | CPU PASS; GPU thiếu nvidia-smi, cần kiểm quyền |
 | acc7 | Có | Có | T4×2 + Internet PASS | 30.00 | CPU/GPU smoke B COMPLETE; đủ điều kiện chọn |
 B đã hoàn tất onboarding: acc7 GPU T4×2+Internet PASS; acc6 GPU ERROR, claim unavailable. C không chạy trùng.
@@ -21,7 +21,7 @@ BEST giữ nguyên. Control A152 COMPLETE, C kiểm provenance/chấm:22,730263�
 Reporter chỉ so Kaggle cùng input/152ID, T4, dtype và pip; gate timeout≤3, không lỗi, điểm≥control−1.
 Latency: lowerCI95>−1 và giảm≥3timeout hoặc≥2giâyP95; giữ guard empty/timeout và cùng model.
 ## Đã xong
-Bootstrap ngoài package đã562 unittest và Ruff PASS; hash toàn bộ package/runtime cũ giữ nguyên. Code6ce017a đã push.
+Đã merge A 83d78b5; preflight giữ cả kernel sources và extra datasets. FLA conv:571 unittest và Ruff385file PASS; code5549b02.
 ASR2 smoke20 COMPLETE: 3timeout,0lỗi,P9530,298935giây; đã có một journal/summary, không ghi trùng.
 B đã giao kaggle_source cho ASR2 và LLM fast; dùng đúng hash nếu A chọn model, không tải/upload lại weights.
 ## Kế tiếp
@@ -29,7 +29,7 @@ Smoke ASR2 fs1024: điểm16,166667;3timeout;0lỗi;1không call;P5020,482/P9530
 FS1024-s20-02 dùng ASR2 kernel output acc5, giữ đúng hash weights và metadata/source/input đã đóng băng; preflight4 PASS.
 Đã tải/chấm smoke20; provenance/source/runtime PASS, journal đúng một dòng, summary đã lưu.
 Giữ bản s20-01 bị403 làm lịch sử; không sửa snapshot cũ. Chọn account nguồn đọc được, đủ estimate+3giờ trước push.
-Full152-02 BLOCKED vì smoke3/20 timeout; không push. Kiểm nút thắt runtime rồi chọn đúng một thay đổi.
+Full152-02 BLOCKED vì smoke3/20 timeout; không push. FLA conv mới chỉ đổi Torch convolution sang Triton từ wheel0.6.0; giữ fs2048, model và prompt.
 ## Kaggle / Submission
 Trial v7-a-pub-asr2-trial-01 thuộc A trên acc3; request do A xử lý, C không tạo trùng.
 ## Docker
