@@ -1,4 +1,4 @@
-"""Download pinned base models and seal an optionally premerged ASR template."""
+"""Download missing base models and seal audited premerged ASR/LLM templates."""
 
 import argparse
 import json
@@ -34,8 +34,12 @@ def main():
     registry = json.loads((package / "configs/models.json").read_text())
     template_hash = digest(package / "package.json")
     merged = manifest.get("merged_checkpoints", {})
-    if set(merged) - {"asr"}:
+    if set(merged) - {"asr", "model"}:
         raise ValueError("Unsupported uploaded model role")
+    if "model" in merged:
+        from cuda_llm_handoff import verify_staged_llm
+
+        verify_staged_llm(package, manifest)
     if "asr" in merged:
         from cuda_asr_handoff import verify_staged_asr
 

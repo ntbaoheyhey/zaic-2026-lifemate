@@ -10,6 +10,7 @@ from pathlib import Path
 
 from cuda_asr_handoff import asr_binding
 from cuda_latency import digest, verify_bundle
+from cuda_llm_handoff import llm_binding
 from kaggle_preflight import setup_cell
 from prepare_kaggle_v5_train import cell
 from prepare_submission_package import best_config
@@ -20,6 +21,7 @@ from lifemate.fewshot import FewShotBank
 
 def apply_best_snapshot(meta, best, bank_pin, cuda_overrides=None):
     asr_binding(best, meta)
+    llm_binding(best, meta)
     if (
         best["llm"]["model_key"] != meta["model_key"]
         or best["llm"]["adapter"] is not None

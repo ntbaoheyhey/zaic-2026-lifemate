@@ -9,6 +9,7 @@ from pathlib import Path
 from cuda_asr_handoff import verify_asr_evidence
 from cuda_audio import summarize_audio
 from cuda_latency import digest
+from cuda_llm_handoff import verify_llm_evidence
 from diagnose_runs import effective, paired_bootstrap
 from prepare_cuda_release import runtime_constraints
 from prepare_kaggle_v5_audio import apply_best_snapshot
@@ -50,10 +51,6 @@ def verify_evidence(
         raise ValueError("CUDA runtime override differs from the frozen deployment")
     if any(package.get(k) != expected[k] for k in ("best_id", "best_commit", "config")):
         raise ValueError("CUDA configuration differs from the frozen BEST")
-    if set(best["llm"]) - {"model_key", "precision", "adapter"} or best["llm"].get(
-        "adapter"
-    ):
-        raise ValueError("Fine-tuned BEST requires an explicit merged-checkpoint audit")
     selection_hash = hashlib.sha256("\n".join(ids).encode()).hexdigest()
     if (
         run.get("mode") != "live-audio"
@@ -80,6 +77,7 @@ def verify_evidence(
                 raise ValueError("Checkpoint differs from the pinned package")
         counts.append(model["tensor_elements_conservative"])
     verify_asr_evidence(best, package, run["models"]["asr"])
+    verify_llm_evidence(best, package, run["models"]["llm"])
     if (
         any(type(n) is not int or n <= 0 for n in counts)
         or counts[0] >= 5e9

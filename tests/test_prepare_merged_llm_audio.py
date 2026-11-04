@@ -1,0 +1,149 @@
+import contextlib
+import copy
+import json
+import shutil
+import sys
+import tarfile
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import test_cuda_llm_handoff
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from cuda_latency import digest
+from prepare_merged_llm_audio import prepare
+
+
+class PrepareMergedLlmAudioTests(unittest.TestCase):
+    def test_main_uses_private_kernel_weights_and_preserves_inference_source(self):
+        repo = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
+            best, package, registry = (
+                test_cuda_llm_handoff.CudaLlmHandoffTests().fixture()
+            )
+            best.update(
+                id="synthetic-main",
+                commit="pushed-source",
+                flags=[],
+                inference={},
+                fewshot_bank="bank",
+            )
+            control = Path("control")
+            original = control / "payload/package"
+            original.mkdir(parents=True)
+            export = Path("export-metadata")
+            export.mkdir()
+            for name in ("run.json", "download-manifest.json"):
+                shutil.copy2(Path("models/llm") / name, export / name)
+            shutil.copytree("models/asr", original / "models/asr")
+            (original / "scripts").mkdir()
+            (original / "scripts/inference.py").write_text("# immutable inference\n")
+            (original / "configs").mkdir()
+            registry["qwen3-asr"].update(
+                base_model=package["asr"]["repo_id"],
+                base_revision="pinned",
+                base_parameter_count=6,
+            )
+            (original / "configs/models.json").write_text(json.dumps(registry))
+            package["merged_checkpoints"].pop("model")
+            package.update(config={}, requires_model_download=True)
+            package["files_sha256"] = {
+                str(p.relative_to(original)): digest(p)
+                for p in original.rglob("*")
+                if p.is_file()
+            }
+            (original / "package.json").write_text(json.dumps(package))
+            (control / "payload/setup").mkdir()
+            (control / "kernel").mkdir()
+            notebook = {
+                "cells": [
+                    {
+                        "cell_type": "code",
+                        "metadata": {"tags": ["lifemate-preflight"]},
+                        "source": [
+                            "WORK = Path.cwd()\n",
+                            'prepared = prepare_input(INPUT, TEMP, "audio")\n',
+                            "SAMPLES = 152\n",
+                        ],
+                    },
+                    {
+                        "cell_type": "code",
+                        "metadata": {},
+                        "source": [
+                            'with (WORK / "setup.log").open("x") as log:\n',
+                            "    pass\n",
+                        ],
+                    },
+                ]
+            }
+            (control / "kernel/notebook.ipynb").write_text(json.dumps(notebook))
+            (control / "kernel/kernel-metadata.json").write_text(
+                json.dumps({"id": "private-owner/control", "is_private": True})
+            )
+            record = {
+                "id": "control",
+                "best_snapshot": copy.deepcopy(best),
+                "notebook_sha256": digest(control / "kernel/notebook.ipynb"),
+                "input_sha256": "input-pin",
+                "bundle_sha256": "bundle-pin",
+            }
+            record["best_snapshot"]["llm"] = {
+                "model_key": "qwen3.5-4b",
+                "precision": "float16",
+                "adapter": None,
+            }
+            (control / "run.json").write_text(json.dumps(record))
+            Path("scripts").symlink_to(repo / "scripts", target_is_directory=True)
+            prior = (original / "scripts/inference.py").read_bytes()
+            source = {"ref": "private-owner/asr", "path": "merged-asr", "private": True}
+            with patch(
+                "prepare_merged_llm_audio.subprocess.check_output",
+                return_value="pushed-source",
+            ):
+                result = prepare(
+                    control,
+                    export,
+                    best,
+                    "candidate",
+                    "synthetic-main",
+                    "private-owner/main",
+                    source,
+                )
+            self.assertEqual(result["samples"], 20)
+            self.assertFalse(result["llm_weights_downloaded_to_mac"])
+            self.assertEqual(
+                Path("candidate/payload/package/scripts/inference.py").read_bytes(),
+                prior,
+            )
+            meta = json.loads(Path("candidate/kernel/kernel-metadata.json").read_text())
+            self.assertTrue(meta["is_private"])
+            self.assertEqual(
+                meta["kernel_sources"], ["private-owner/asr", "private-owner/main"]
+            )
+            with tarfile.open("candidate/dataset/bundle.tar.gz") as archive:
+                self.assertFalse(
+                    any(x.name.endswith(".safetensors") for x in archive.getmembers())
+                )
+            generated = json.loads(Path("candidate/kernel/notebook.ipynb").read_text())
+            for cell in generated["cells"]:
+                compile("".join(cell["source"]), "notebook", "exec")
+            self.assertIn(
+                "stage_kaggle_llm.py", "".join(generated["cells"][1]["source"])
+            )
+            self.assertEqual((original / "scripts/inference.py").read_bytes(), prior)
+            stale = json.loads((export / "download-manifest.json").read_text())
+            stale["conversion"].pop("platform")
+            (export / "download-manifest.json").write_text(json.dumps(stale))
+            with self.assertRaisesRegex(ValueError, "same completed export"):
+                prepare(
+                    control,
+                    export,
+                    best,
+                    "bad-candidate",
+                    "synthetic-bad",
+                    "private-owner/main",
+                    source,
+                )
+            self.assertFalse(Path("bad-candidate").exists())

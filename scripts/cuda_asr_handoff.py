@@ -31,10 +31,10 @@ def asr_binding(best, package):
     """Reject an undeclared or stale trained checkpoint, including base fallback."""
     asr = best["asr"]
     merged = package.get("merged_checkpoints", {})
-    if not isinstance(merged, dict) or set(merged) - {"asr"}:
-        raise ValueError("Only an explicitly audited ASR export is supported")
+    if not isinstance(merged, dict) or set(merged) - {"asr", "model"}:
+        raise ValueError("Only explicitly audited ASR/LLM exports are supported")
     if asr.get("fine_tuned") is not True:
-        if set(asr) - BASE_FIELDS or merged:
+        if set(asr) - BASE_FIELDS or "asr" in merged:
             raise ValueError(
                 "ASR configuration requires an explicit merged-checkpoint audit"
             )
