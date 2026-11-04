@@ -18,4 +18,4 @@
 BEST giữ nguyên. Acc6 cần người dùng kiểm xác minh điện thoại/quyền GPU; các notebook/dataset
 mới phải Share group Zalo AI Challenge 2026 quyền xem và giữ private. C không tạo trùng smoke B.
 
-Quota acc5 sau smoke còn27,23giờ; dùng0,32giờ theo CLI (làm tròn0,01giờ). Giữ BEST và gate chờ control152 của A.
+Quota acc5 sau smoke còn27,23giờ; dùng0,32giờ theo CLI (làm tròn0,01giờ). Giữ BEST. Control A152 đã COMPLETE:22,730263điểm,10timeout,0lỗi,P9530,267giây; cổng CUDA chưa đạt. C chỉ dùng lại output A, không chạy trùng hoặc đổi claim/state của A.

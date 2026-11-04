@@ -7,7 +7,7 @@ Claim C acc5 đã done sau CLI COMPLETE; quota đã dùng 0,32 giờ (độ chí
 CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job chạy thiếu claim. Không khóa kẹt.
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
-| acc1 | Có | Có | T4×2, run đã xác minh | 22.61 | A control152; claim running |
+| acc1 | Có | Có | T4×2, run đã xác minh | 22.61 | A control152 COMPLETE; claim của A giữ nguyên |
 | acc2 | Có | Có | T4×2, run đã xác minh | 22.85 | Rảnh; nguồn ASR2 private còn403 |
 | acc3 | Có | Có | T4×2, run đã xác minh | 25.64 | A trial634; claim running |
 | acc4 | Có | Có | T4×2, run đã xác minh | 20.06 | B main epoch; claim running |
@@ -17,7 +17,7 @@ CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job
 B đã hoàn tất onboarding: acc7 GPU T4×2+Internet PASS; acc6 GPU ERROR, claim unavailable. C không chạy trùng.
 Acc6 cần người dùng kiểm phone/quyền GPU rồi recheck; CLI không trả cờ phone. Acc7 đủ bằng chứng vận hành.
 ## BEST / Cổng CUDA
-BEST C1+L3+E5+L5+ASR2 giữ nguyên. Chưa có gate152 Kaggle hiện hành; C không sửa BEST.
+BEST giữ nguyên. Control A152 COMPLETE, C kiểm provenance/chấm:22,730263điểm;10timeout;0lỗi;P9530,267giây. Gate FAIL.
 Reporter chỉ so Kaggle cùng input/152ID, T4, dtype và pip; gate timeout≤3, không lỗi, điểm≥control−1.
 Latency: lowerCI95>−1 và giảm≥3timeout hoặc≥2giâyP95; giữ guard empty/timeout và cùng model.
 ## Đã xong
