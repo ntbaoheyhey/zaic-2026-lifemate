@@ -254,6 +254,10 @@ def latency_report(candidate, reference, metrics, reference_metrics):
         and 0 <= reference["timeouts"] <= 152,
         "no_execution_errors": candidate["execution_errors"] == 0,
     }
+    if candidate.get("configuration", {}).get("soft_deadline_seconds", 0):
+        # User's A30 policy: a soft deadline is a safety net. Even a small mean
+        # score loss inside the older latency tolerance cannot justify keeping it.
+        checks["soft_deadline_no_score_regression"] = pair["delta_points"] >= 0
     return {
         "policy": "kaggle-latency-v7.1",
         "passed": all(checks.values()),

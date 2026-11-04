@@ -351,6 +351,26 @@ class CudaGateReportTests(unittest.TestCase):
         self.assertLess(result["paired"]["delta_points"], 0)
         self.assertFalse(result["checks"]["ci95_lower_above_minus_one"])
 
+    def test_soft_deadline_cannot_trade_even_small_score_loss_for_latency(self):
+        candidate, control, metrics, old_metrics = self.latency_fixture()
+        candidate["p95_seconds"] = 25.0
+        metrics["details"][0]["score"] = 0.9
+        candidate["cuda_score_with_recorded_timeouts"] = 490 / 152
+        # This small real paired loss passes the older latency tolerance.
+        report = latency_report(candidate, control, metrics, old_metrics)
+        self.assertTrue(report["passed"])
+        for seconds in (24.0, 27.5):
+            candidate["configuration"]["soft_deadline_seconds"] = seconds
+            report = latency_report(candidate, control, metrics, old_metrics)
+            self.assertTrue(report["checks"]["ci95_lower_above_minus_one"])
+            self.assertFalse(report["checks"]["soft_deadline_no_score_regression"])
+            self.assertFalse(report["passed"])
+        metrics["details"][0]["score"] = 1.0
+        candidate["cuda_score_with_recorded_timeouts"] = 500 / 152
+        self.assertTrue(
+            latency_report(candidate, control, metrics, old_metrics)["passed"]
+        )
+
     def test_latency_rejects_model_changes_and_preserves_empty_timeout_guards(self):
         candidate, control, metrics, old_metrics = self.latency_fixture()
         candidate["p95_seconds"] = 25.0
