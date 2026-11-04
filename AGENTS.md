@@ -1,5 +1,6 @@
 # LifeMate v7.2 — Phiên C, worktree deploy
 
+- Chỉ thị v8 đã có hiệu lực: Phiên C kết thúc, P tiếp nhận deploy/Docker/latency theo `research/lifemate/codex-v8-P.md` ở repo chính. Đối chiếu 2026-11-04T15:09:11+07:00: claim flaconv-s20-03 thuộc P; lịch C đã xóa vì được gộp vào P. Không tiếp tục công việc hoặc tạo job độc lập của C; không hủy job Kaggle.
 - Lệnh mới nhất 2026-11-04T14:04:03+07:00: người dùng yêu cầu “tiếp tục công việc”; C user_paused=false, lịch C ACTIVE. Ưu tiên PIPELINE-01 theo codex-v7.3-C-addon.md, không chờ gate; giữ claim và job hiện có, không tạo trùng.
 - Lệnh mới nhất 2026-11-04T12:43:59+07:00: người dùng yêu cầu “tạm dừng”; C user_paused=true, lịch C PAUSED. Không build/push job mới hoặc tiếp tục nghiên cứu; giữ nguyên job Kaggle và claim running. PIPELINE-01 chưa build; chỉ tiếp tục sau lệnh người dùng.
 - Lệnh tiếp tục mới nhất 2026-11-04T11:21:34+07:00: người dùng yêu cầu tiếp tục phiên C; user_paused=false, lịch C ACTIVE. Xử lý job hiện có, tiếp tục C1–C4 theo v7.1 và pool v7.2; không chạy trùng A/B.
