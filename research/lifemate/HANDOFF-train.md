@@ -1,7 +1,7 @@
-# HANDOFF v7.2 Phiên B (Train) — 2026-11-04T12:22:11+07:00
+# HANDOFF v7.2 Phiên B (Train) — 2026-11-04T12:43:29+07:00 — PAUSED
 ## Job Kaggle đang chạy
-- B ACTIVE theo lệnh tiếp tục11:21; user_paused=false, đúng lịch B ACTIVE. Mọi model run chỉ Kaggle; pool acc1–acc7, khóa mkdir, tối đa3 account, dự phòng3h.
-- acc7 v7-b-main-resume-01 private RUNNING lúc 12:17:35; log lúc 12:19:47 xác nhận 212/307 update, bước mới nhất không skip. Giữ best200; kiểm tiếp từ 12:32:35. Budget 25200 giây đến 18:47; source/data/GPU T4×2/dtype FP16/pip giữ nguyên.
+- Người dùng yêu cầu “tạm dừng”; user_paused=true, đúng lịch B đã PAUSED và xác minh. Dừng theo dõi/nghiên cứu/push; giữ job Kaggle và claim acc7 running. Không đổi trạng thái hoặc lịch A/C.
+- acc7 v7-b-main-resume-01: lần kiểm cuối RUNNING lúc 12:32:48; log lúc 12:35:50 xác nhận 218/307 update, bước mới nhất không skip. Giữ best200; budget đến 18:47. Runtime sau cài đặt T4×2/FP16/Torch/Transformers/PEFT khớp run trước.
 - Main cũ acc4 v6-ft-main-epoch-01 ERROR11:36 do hết budget11h; run207 update nhưng boundary hoàn chỉnh205. Checkpoint200 loss0,067689581 là minimum heldout91; không so trực tiếp với fast48.
 - Đã kiểm hash4 file mỗi checkpoint200/205, CRC optimizer/RNG và16.232.448 tham số adapter; gói resume368.367.414byte, không tải base/gộp9GB. Claim acc4 failed và rảnh.
 ## Model đã giao cho A
@@ -14,8 +14,8 @@
 - B hiện chỉ giữ1 claim bận trên acc7; không đụng claim/state/lịch A/C. acc6 vẫn unavailable vì GPU smoke thiếu nvidia-smi; acc7 smoke T4×2/Internet PASS.
 - Bước gộp hỗ trợ --portable-source: chỉ checkpoint được chọn và metadata boundary cuối, không phụ thuộc quyền kernel chéo account; preflight4 checkpoint thật PASS,501 unittest/Ruff344 file PASS. Dùng tùy chọn này khi B2 xong.
 - Chuẩn bị bộ thu checkpoint cục bộ: terminal-metadata rồi selected-collect trong outputs/kaggle/v72-b-*.local.py; kế hoạch fast/main cũ và chặn job RUNNING PASS. Chỉ tải selected, thêm boundary cuối khi cần resume; hash/tensor/CRC; không nạp model Mac.
-## Kế tiếp
-- B2: kiểm resume cách≥15phút; nếu terminal lấy metadata trước, kiểm provenance/checkpoint. Epoch xong chọn minimum heldout train, smoke/gộp FP16 trên Kaggle và giao llm-ft-main-01 bằng nguồn private+hash/tensor/lớp.
+## Kế tiếp khi người dùng cho tiếp tục
+- B2: kiểm đúng resume hiện có trước; không trước 12:47:48 cho status và 12:50:50 cho log, các mốc này không tự bật phiên. Terminal thì lấy metadata, checkpoint selected và boundary cuối nếu cần resume; kiểm provenance/hash/tensor/CRC. Epoch xong chọn minimum heldout, gộp trên Kaggle và giao main.
 - B3: main48 sau B2, cùng token hash391164502c13…/runtime/GPU/dtype với fast48; A quyết agent audio. Fast48 đã xong, không chạy lại.
 - B4: ASR-mix4 đã render178 ASR riêng thành712 lượt/2.984 train cap8072, heldout91 nguyên byte. Chờ B2/chọn config; training_render_needed=false; không LR5e-5 khi thiếu overfit, dừng nhánh nếu A loại2 model liên tiếp.
 - Khi cần push chọn lại quota/inventory/claim trong khóa, ưu tiên A đánh giá rồi B resume rồi C deploy rồi B biến thể. Không đọc accounts.json, không dọn disk hoặc model Mac.
