@@ -1,38 +1,27 @@
-# HANDOFF v7 Phiên B (Train) — 2026-11-04T05:50:48+07:00, commit nền c0cb3ef
-## Job Kaggle đang chạy (tài khoản, slug, gửi lúc, update hiện tại / tổng, dự kiến xong)
-- acc2: v6-ft-fast-epoch-01, gửi 2026-11-04T00:32:48+07:00; RUNNING lúc 2026-11-04T05:40:18+07:00. Log 117/131 update lúc 2026-11-04T05:41:02+07:00; chưa có ETA mới đã xác minh.
-- acc4: v6-ft-main-epoch-01, gửi 2026-11-04T00:32:56+07:00; RUNNING lúc 2026-11-04T05:40:20+07:00. Log 99/307 update lúc 2026-11-04T05:41:02+07:00; chưa có ETA mới đã xác minh.
-- Kiểm tiếp hai LLM không trước 2026-11-04T05:55:20+07:00. Vòng sleep 900 đã chạy; không push lại. Main có thể cần resume khi hết budget 11 giờ.
-- acc5: v7-b-asr2-epoch-01 COMPLETE, đủ 792/792 update. Checkpoint 792 có heldout loss thấp nhất 0,451962; đã tải đủ 46 file, kiểm hash/provenance và journal.
-## Model đã giao cho A (id, đường dẫn, heldout loss, A đã đo chưa, kết quả)
-- asr-ft-epoch2-01 được A GIỮ lúc 05:48:29: audio152 đạt 18,283873, delta +3,465577; CI95 [−1,732340;8,958893]. Giữ theo nhánh delta ≥2; timeout 1→2 và empty 5→4 đạt guard. Registry evaluated_by_A đã ghi đầy đủ.
-- FP16: models/v7-b-asr2-fp16-01; MLX8: models/v7-b-asr2-8bit-01. Heldout loss 0,451962; CPU CER13,0063%, tên17/26; Mac ASR CER12,8715%, P95 1,9126 giây. BEST của A nay có ASR2; chưa có kết luận tốc độ CUDA.
-- Chưa có adapter LLM terminal để gộp. Hai job vẫn RUNNING; ưu tiên bản nhanh khi hoàn tất. training_render_needed của BEST vẫn false lúc 05:50.
+# HANDOFF v7.2 Phiên B (Train) — 2026-11-04T14:23:40+07:00 — PAUSED
+## Job Kaggle đang chạy
+- Người dùng yêu cầu “dừng phiên này và lưu handoff”; user_paused=true, đúng lịch B PAUSED đã xác minh. Dừng poll/push/train/gộp/nghiên cứu tới khi được cho tiếp tục. Giữ job/claim Kaggle, không sửa lịch/state A/C.
+- acc7 v7-b-main-resume-01: RUNNING lần kiểm 2026-11-04T14:18:58+07:00; log 2026-11-04T14:08:22+07:00 đạt249/307 update, bước mới nhất không skip. Budget đến18:47; runtime T4×2/FP16/pip khớp run trước. Không có log mới sau249.
+- acc8 v72-b-acc8-gpu-smoke-01: push private thành công 2026-11-04T14:17:32+07:00; chưa poll lần đầu hoặc xác minh output. Hard limit300s; claim running. Mốc kiểm đầu 2026-11-04T14:22:32+07:00 không tự bật lại phiên.
+- Main cũ acc4 ERROR vì budget11h; observed207/saved205, best200 loss0,067689581. Checkpoint200/205 đủ4 hash, CRC optimizer/RNG và16.232.448 tham số adapter đã kiểm.
+## Model đã giao cho A
+- llm-ft-fast-01: nguồn PEFT checkpoint131 đã giao; common heldout CUDA48 loss0,088440794,1262 token, token hash391164502c13…; không so trực tiếp với native main91.
+- A đã loại fast trên Kaggle audio152: score18,0519, delta−4,6784 điểm, CI95[−11,3122;1,7802], timeout2. Summary/journal remote đã pin; registry giữ metadata và thêm evaluated_by_A/A_evaluations. LLM mới1 lần loại; startup lỗi không tính.
+- asr-ft-epoch2-01: nguồn merged FP16 checkpoint792 và hash đã giao. BEST vẫn C1+L3+E5+L5+ASR2, training_render_needed=false; B không sửa BEST.
 ## Đã xong
-- Prompt research/lifemate/codex-v7-B.md thay phạm vi v6 của riêng phiên B. Worktree .worktrees/train, chỉ commit/push codex/lifemate-train; không PR riêng, không sửa BEST/state/reservation của A.
-- Đã tạo đúng một heartbeat LifeMate v7 B — tiếp tục mỗi giờ, id lifemate-v7-b-ti-p-t-c-m-i-gi. Không tạo lịch khác.
-- ASR2 được v7 cho phép train mới hai epoch vì checkpoint 396 không thể kéo dài đúng scheduler/provenance. Smoke 5 update và continuation giữ nguyên byte payload, 4/4 preflight PASS.
-- Gộp ASR2 CPU nice 19, kiểm đúng 196 lớp; MLX8 ép CPU. ASR có 782.426.112 tham số; tổng thận trọng cùng control LLM là 5.471.715.840, dưới giới hạn.
-- CPU152 v7-b-asr2-cpu152-01 đã hoàn tất và PID 86384 đã kết thúc; dùng hai luồng, đúng ID/audio/hash control. Summary ở outputs/v7-b-asr2-cpu152-01/summary.json; đã journal đúng một dòng.
-- Base ASR models/hf-qwen3-asr-native-v4-02 khớp pin, converter và mọi file. Manifest local/Kaggle khác byte nhưng trùng đúng cặp đã dùng để gộp checkpoint 396; bằng chứng trong train-state.
-- Base LLM models/hf-qwen3.5-4b khớp pin và byte của cả hai smoke. Gộp bằng ../../.venv-torch-check/bin/python, chuyển MLX bằng ../../.venv-full/bin/python, nice 19 và kiểm RAM trước.
-- LLM chuẩn có 426 tensor ngôn ngữ; FP16 runtime 4.539.265.536 tham số, MLX text 4.205.751.296. Converter bỏ vision đúng thiết kế, kiểm toàn bộ inventory với control và cả hai giới hạn tensor.
-- 483 unittest PASS với DATA_ROOT/PYTHONPATH, Ruff lint/format 324 file PASS; log outputs/logs/v7-b-tests-14.log. Hai kiểm Torch merge trước đó vẫn PASS; không đổi exporter.
-- Đã đọc kết quả A: ASR FT1 tăng audio 2,702780 điểm nhưng timeout 1→5 nên không giữ; không tính đó là model do B v7 giao.
-- Audit partition: 803 nguồn train và 34 nguồn heldout không giao nhau, đều thuộc 1.081 train gốc; fast giữ 386/16 nguồn, main 803/34. Heldout đều chỉ có 4 ví dụ ASR; không suy chất lượng audio từ loss.
-- Chuẩn bị outputs/v7-b-llm-common-heldout-01: đúng 48 ví dụ/16 nguồn train-heldout chung, cùng source/runtime bytes, không nạp model. scripts/prepare_llm_heldout_comparison.py có 5 test chống đổi target/runtime, overlap và sai hash.
-## Kế tiếp
-- B1: kiểm hai LLM cách ít nhất 15 phút. Terminal thì tải đầy đủ vào outputs/kaggle/<job>/results mới, xác minh checkpoint/hash/provenance, chọn heldout thấp nhất. CLI output tự phân trang.
-- Nếu LLM hết phiên trước đủ epoch, dùng scripts/prepare_p2_llm_continuation.py từ checkpoint mới nhất đã kiểm; giữ GPU, dtype, version và mọi byte source/data. Acc5 hiện rảnh nhưng kiểm inventory/quota lại trước push.
-- B2: gộp CPU từng model, không chạy inference/train Mac; một tiến trình gộp khi A đang dùng MLX. Kiểm từng lớp, MLX4 cùng control, hash và tensor, rồi đăng ký bằng scripts/register_training_model.py.
-- B3: ASR-mix4 đã render ở outputs/v7-b-asr-mix4-bundle-01: 178 ví dụ ASR riêng, 712/2.984 lượt train, 91 heldout giữ nguyên byte. Preparer scripts/prepare_asr_mix_llm.py đã kiểm cả baseline fast/main; chưa chọn config/chưa push.
-- Heldout fast 48/91 và main 91/91 không so loss trực tiếp. Dùng bộ common-heldout đã chuẩn bị để so hai adapter trên cùng CUDA runtime sau khi tải đủ; cần dựng notebook private, preflight4 và smoke trước. A vẫn quyết định bằng audio.
-- Đọc kết quả A qua git fetch và git show origin/codex/lifemate-autopilot:research/lifemate/experiments.jsonl. Nếu outputs/BEST.json bật training_render_needed, render prompt mới vào output mới trước ASR-mix/LR.
-- A đã hoàn tất v7-a1-asr2-agent-audio-152-01 và giữ model; không còn job đó khi kiểm 05:50. B chỉ cập nhật registry/state riêng; bằng chứng gốc ở journal A, không thêm journal row trùng model run.
-## Giờ GPU (acc2, acc4, acc5)
-- acc2 dùng 3,20 giờ/còn 26,80 và acc4 dùng 2,31/còn 27,69 lúc 02:27; đang chạy nên số này đã cũ. Cập nhật sau mỗi job.
-- acc5 sau ASR2 dùng 2,36 giờ/còn 27,64; ASR2 dùng khoảng 1,26 giờ theo chênh lệch quota làm tròn. Smoke trước đó khoảng 0,12 giờ.
-- Reset đã ghi trong quota: 07/11 07:00 VN. Không gửi job dài khi tài khoản còn dưới 3 giờ; mỗi tài khoản một GPU job.
-## Việc người dùng làm (chia sẻ notebook vào group)
-- acc2 v6-ft-fast-epoch-01 và acc4 v6-ft-main-epoch-01: mở Share, thêm group Zalo AI Challenge 2026, quyền xem, giữ private. Link local ở outputs/kaggle/<job>/kernel/kernel-metadata.json.
-- acc5 v7-b-asr2-s5-01 và v7-b-asr2-epoch-01, cả notebook/dataset: mở Share, thêm group Zalo AI Challenge 2026, quyền xem, giữ private. Link đầy đủ ở outputs/train-state.json mục share_actions, không đưa danh tính vào Git.
+- Đã mở lại B theo yêu cầu, xác minh lịch ACTIVE, rồi pause theo lệnh mới nhất. Commit pool acc8 là1c6cba6; phần dừng này sẽ commit/push riêng.
+- acc8 token local mode600, đường dẫn cấu hình ~/.kaggle-acc8 dùng chung qua symlink; không commit credential/danh tính. kernels/datasets/quota CLI PASS30h; CPU smoke COMPLETE/PASS14:17, dùng0h và đã ghi đúng1 journal row.
+- Mã B và đúng lịch B hỗ trợ acc1–acc8; tối đa3 tài khoản/phiên, ưu tiên/quota dự phòng3h và khóa mkdir giữ nguyên. Smoke CPU/GPU acc8 đều private, preflight4;501 unittest/Ruff344 file PASS, log outputs/logs/v72-b-acc8-unittest.log.
+- Bộ dữ liệu main-resume khớp nguyên byte bản main trước; common heldout48 đã kiểm lại. Bộ gộp --portable-source sẵn sàng; các lệnh có điều kiện nằm trong train-state/llm_export_preparation/next_commands.
+- Bộ thu terminal-metadata rồi selected-collect ở outputs/kaggle/v72-b-*.local.py: chỉ metadata/checkpoint chọn và boundary cuối nếu cần resume; kiểm hash/tensor/CRC, không nạp model Mac hoặc tải/gửi lại9GB base.
+## Kế tiếp khi người dùng cho tiếp tục
+- Kiểm job main hiện có trước, theo next_status_after và tối thiểu15 phút giữa các lần; không tạo trùng. Terminal thì lấy metadata, selected/boundary; epoch xong chọn minimum heldout, smoke gộp rồi xuất FP16 trên Kaggle và giao main qua models.json.
+- Kiểm GPU smoke acc8, tải account-smoke.json nhẹ sau terminal; PASS khi đúng2 T4/Internet và elapsed≤300s. Khi PASS ghi done/giờ GPU/quota dưới khóa, thêm1 journal row, cập nhật bảng/registry onboarding. Khi ERROR ghi failed+unavailable và lý do; không tự coi acc8 đã sẵn sàng.
+- B3: main48 sau B2, cùng token hash/GPU/dtype/pip với fast48. B4: ASR-mix4 đã render2.984 ví dụ cap8072,712 lượt từ178 ASR riêng; heldout91 nguyên byte. Chờ B2/chọn cấu hình; dừng nhánh nếu A loại2 model liên tiếp, không LR5e-5 khi chưa có overfit.
+- Ước tính trước khi dừng: main17:30–18:00, gộp/bàn giao thêm30–90 phút nếu không lỗi; chưa phải cam kết hoàn tất mọi B3/B4. Chỉ kiểm lại khi được tiếp tục.
+## Giờ GPU và giữ chỗ
+- acc7 còn29,84h trước resume; acc4 còn18,58h sau main cũ; acc8 còn30h trước GPU smoke. Đo lại quota/inventory khi claim mới; reset07/11 07:00VN. B giữ2 claim running acc7/acc8; acc6 vẫn unavailable. Không giải phóng claim khi user pause.
+- Pool acc1–acc8 theo bổ sung người dùng; không đọc accounts.json. Notebook/dataset private; không model Mac, dọn disk, portal hoặc chạy lại public.
+## Việc người dùng làm
+- Mở Share, thêm group Zalo AI Challenge 2026 quyền xem cho notebook smoke CPU/GPU acc8 và notebook/dataset resume/fast48 acc7. Link chỉ trong train-state/share_actions local.
+- acc6 cần kiểm phone verification/quyền GPU; acc8 chưa xác minh GPU xong. Submission do A/C xử lý.

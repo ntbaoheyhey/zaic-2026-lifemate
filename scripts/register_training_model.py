@@ -130,7 +130,7 @@ def main():
     parser.add_argument("--train-run", required=True)
     parser.add_argument("--fp16", type=Path, required=True)
     parser.add_argument("--mlx", type=Path, required=True)
-    parser.add_argument("--asr", type=Path, default=Path("models/v6-asr-ft-8bit-01"))
+    parser.add_argument("--asr", type=Path, required=True)
     args = parser.parse_args()
     candidate = llm_candidate(args.id, args.train_run, args.fp16, args.mlx, args.asr)
     added = register(Path("outputs/handoff/models.json"), candidate)

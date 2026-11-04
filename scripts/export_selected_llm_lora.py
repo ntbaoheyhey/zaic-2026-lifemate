@@ -18,6 +18,37 @@ def read(path):
     return json.loads(Path(path).read_text())
 
 
+def verify_selection_history(progress):
+    """Bind the chosen checkpoint to the earliest minimum heldout evaluation."""
+    history = progress.get("evaluation_history", [])
+    if not history:
+        raise ValueError("Selected checkpoint has no heldout evaluation history")
+    previous = 0
+    previous_attempt = 0
+    for item in history:
+        step, attempt, loss = item.get("step"), item.get("attempt"), item.get("loss")
+        if (
+            type(step) is not int
+            or type(attempt) is not int
+            or not previous < step <= progress["optimizer_updates"]
+            or not previous_attempt < attempt <= progress["step"]
+            or attempt < step
+            or isinstance(loss, bool)
+            or not isinstance(loss, (int, float))
+            or not math.isfinite(loss)
+            or loss < 0
+        ):
+            raise ValueError("Invalid heldout evaluation history")
+        previous, previous_attempt = step, attempt
+    chosen = min(history, key=lambda item: item["loss"])
+    if (
+        chosen["loss"] != progress["best_loss"]
+        or f"checkpoint-{chosen['attempt']:06d}" != progress["best_checkpoint"]
+    ):
+        raise ValueError("Selected checkpoint is not the earliest heldout minimum")
+    return chosen
+
+
 def selected_checkpoint(result, bundle):
     record = read(result / "run.json")
     latest = (result / record["checkpoint"]).resolve()
@@ -34,6 +65,14 @@ def selected_checkpoint(result, bundle):
     progress = saved["progress"]
     if not math.isfinite(progress["best_loss"]):
         raise ValueError("Nonfinite heldout loss")
+    chosen = verify_selection_history(progress)
+    selected_progress = read(result / name / "progress.json")["progress"]
+    if (
+        selected_progress["optimizer_updates"] != chosen["step"]
+        or selected_progress["step"] != chosen["attempt"]
+        or verify_selection_history(selected_progress) != chosen
+    ):
+        raise ValueError("Selected checkpoint boundary differs from heldout history")
     observed = record.get("progress", progress)
     if any(
         observed.get(k) != progress.get(k) for k in ("best_checkpoint", "best_loss")
