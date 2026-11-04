@@ -267,7 +267,7 @@ class TransformersBackend:
         self.last_generate_seconds = ended_at - (
             first_token_at[0] if first_token_at else ended_at
         )
-        if time.monotonic() >= deadline:
+        if time.monotonic() >= deadline and not ended:
             raise TimeoutError("Local generation deadline exceeded")
         return self.decode_completion(
             output[0, size:].tolist(), native=tools is not None

@@ -1,5 +1,6 @@
 # LifeMate v8 — Phiên P: Pipeline & Submission
 
+- Chỉ thị người dùng 04/11/2026: ưu tiên FLA conv + hạn mềm dự báo 27,5 giây trên 152 dev-A, so cặp control; chỉ chặn bước kế khi dự đoán không kịp, giữ đủ token cho bước còn kịp và khoảng 2 giây hoàn tất/ghi kết quả trước watchdog30. Để soft24 full152 chạy hết, không giữ nếu điểm giảm. Grader A30 nhanh hơn T4 theo người dùng; hạn mềm là lưới an toàn, không đánh đổi điểm; số T4 không chứng minh tốc độ A30.
 - C đã kết thúc theo v8; P tiếp nhận deploy/Docker/latency. Không khởi động phiên C độc lập hoặc hủy job Kaggle hiện có.
 - Cộng tác GitHub theo yêu cầu mới: tập trung code đã push vào nhánh autopilot và hướng dẫn teammate tạo nhánh/PR riêng; không chuyển giao phiên, không snapshot state hoặc tạo tag bàn giao.
 - Phiên R tiếp tục riêng tại worktree train theo `research/lifemate/codex-v8-R.md`; P chỉ merge commit R đã push, không đổi vai trò repo chính hoặc sửa worktree R.

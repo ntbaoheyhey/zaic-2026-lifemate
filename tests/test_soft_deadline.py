@@ -17,6 +17,10 @@ class SoftDeadlineTests(unittest.TestCase):
         budgets = []
 
         class Backend(NativeBackend):
+            prefix_cache = object()
+            last_prefill_seconds = 18.0
+            last_cached_tokens = 0
+
             def complete(self, *args, **kwargs):
                 budgets.append((kwargs["max_tokens"], kwargs["deadline"]))
                 if len(budgets) == 2:
@@ -30,7 +34,7 @@ class SoftDeadlineTests(unittest.TestCase):
             prediction, trace = run_agent(
                 item(), CATALOG, env, Backend([xml("light.list")]), soft_deadline=24
             )
-        self.assertEqual(budgets, [(256, 24), (128, 24)])
+        self.assertEqual(budgets, [(256, 24), (256, 24)])
         self.assertEqual(prediction["tool_calls"], env.get_tool_calls())
         self.assertEqual(len(prediction["tool_calls"]), 1)
         self.assertEqual(prediction["state_hash"], env.get_state_hash())
@@ -127,3 +131,87 @@ class SoftDeadlineTests(unittest.TestCase):
                 runtime_config({"soft_deadline_seconds": value})
         with self.assertRaises(ValueError):
             runtime_config({"controller": "baseline", "soft_deadline_seconds": 24})
+
+    def test_predicts_next_step_from_current_gpu_and_keeps_completed_calls(self):
+        clock = [0.0]
+
+        class Backend(NativeBackend):
+            def complete(self, *args, **kwargs):
+                clock[0] += 14
+                return super().complete(*args, **kwargs)
+
+        backend = Backend([xml("light.list"), "must not generate"])
+        env = FakeEnv()
+        with patch("time.monotonic", side_effect=lambda: clock[0]):
+            pred, trace = run_agent(item(), CATALOG, env, backend, soft_deadline=27.5)
+        self.assertEqual(len(backend.messages), 1)
+        self.assertEqual(len(pred["tool_calls"]), 1)
+        self.assertEqual(trace["stop_reason"], "soft_deadline")
+        self.assertEqual(trace["trace"][-1]["estimated_step_seconds"], 14)
+        self.assertEqual(trace["trace"][-1]["remaining_seconds"], 13.5)
+        self.assertFalse(trace["timed_out"])
+
+    def test_fast_cached_step_keeps_full_tokens_even_near_soft_boundary(self):
+        clock, budgets = [0.0], []
+
+        class Backend(NativeBackend):
+            prefix_cache = object()
+            last_prefill_seconds = 25.0
+            last_cached_tokens = 0
+
+            def complete(self, *args, **kwargs):
+                budgets.append(kwargs["max_tokens"])
+                clock[0] = 26.0 if len(budgets) == 1 else 27.0
+                return super().complete(*args, **kwargs)
+
+        backend = Backend([xml("light.list"), "Done"])
+        with patch("time.monotonic", side_effect=lambda: clock[0]):
+            _, trace = run_agent(
+                item(),
+                CATALOG,
+                FakeEnv(),
+                backend,
+                soft_deadline=27.5,
+                min_generation_seconds=3,
+            )
+        self.assertEqual(budgets, [256, 256])
+        self.assertEqual(trace["stop_reason"], "final_text")
+        self.assertFalse(trace["timed_out"])
+
+    def test_completed_response_gets_reserve_but_no_new_generation(self):
+        clock = [0.0]
+
+        class Backend(NativeBackend):
+            def complete(self, *args, **kwargs):
+                clock[0] = 27.6
+                return super().complete(*args, **kwargs)
+
+        backend = Backend([xml("light.list"), "must not generate"])
+        env = FakeEnv()
+        with patch("time.monotonic", side_effect=lambda: clock[0]):
+            pred, trace = run_agent(item(), CATALOG, env, backend, soft_deadline=27.5)
+        self.assertEqual(len(pred["tool_calls"]), 1)
+        self.assertEqual(pred["state_hash"], env.get_state_hash())
+        self.assertEqual(len(backend.messages), 1)
+        self.assertEqual(trace["stop_reason"], "soft_deadline")
+        self.assertFalse(trace["timed_out"])
+
+    def test_completion_reserve_leaves_time_to_write_results(self):
+        clock = [0.0]
+
+        class Backend(NativeBackend):
+            def complete(self, *args, **kwargs):
+                clock[0] = 29.5
+                return super().complete(*args, **kwargs)
+
+        with patch("time.monotonic", side_effect=lambda: clock[0]):
+            pred, trace = run_agent(
+                item(),
+                CATALOG,
+                FakeEnv(),
+                Backend([xml("light.list")]),
+                soft_deadline=27.5,
+            )
+        self.assertEqual(pred["tool_calls"], [])
+        self.assertEqual(trace["stop_reason"], "soft_deadline")
+        self.assertFalse(trace["timed_out"])

@@ -1,5 +1,6 @@
 # HANDOFF v8 Phiên P — ACTIVE
 ## Đang làm
+Chỉ thị mới: ưu tiên FLA conv + soft27,5 dự báo trên152; không chọn soft24 hay hạn mềm mới nếu điểm giảm. Grader A30 nhanh hơn T4 theo người dùng; hạn mềm là lưới an toàn, chưa có số A30.
 Người dùng yêu cầu đồng bộ code để teammate cùng phát triển; phạm vi là nhánh chung + hướng dẫn, không chuyển giao phiên chạy. Tài liệu: docs/COLLABORATION.md.
 P tiếp quản A/C theo codex-v8-P.md; user_paused=false. Lịch A mỗi giờ ACTIVE theo v8; lịch C đã được xóa sau khi gộp vào P, đối chiếu16:13.
 Đã chuyển claim A/C→P, B→R giữ status/kernel; không poll hoặc chạm job R. Không có model process Mac đang chạy.
@@ -9,6 +10,7 @@ P2 flaconv-s20-03 COMPLETE, provenance PASS: điểm22,5/20,1timeout,0lỗi,0zer
 C1+L3+E5+L5+ASR2 FP16 + LLM gốc giữ nguyên. Control Kaggle22,730263/152,10timeout,11zero-call,P95 30,267403giây; chưa qua cổng timeout≤3.
 Dev-B2/6, validation0/2; chưa final_candidate. Không lấy số Mac hoặc smoke làm quyết định BEST.
 ## Đã xong
+Soft27,5: bỏ co token32/giây; dự báo bước kế theo thời gian thực đo, trừ prefill lạnh đã cache; giữ token nếu còn kịp. Cho2giây hoàn tất plan đã sinh, giữ0,5giây ghi kết quả; hard30 không đổi. Full614unittest có data BTC +3test Torch không model, Ruff422file PASS.
 P0 đã merge deploy92056f3 và train521c866 vào nhánh autopilot; merge commit4c69296 đã push. Full599unittest/Ruff415file PASS.
 PIPELINE-01 hoàn tất: public634 make_submission/validate PASS, người dùng đã nộp22,59;59timeout,58zero-call, không tuning public.
 Notebook smoke5 acc5 COMPLETE: source/model/runtime trùng A0,5mẫu,0timeout,0lỗi,0zero-call; make_submission/validate PASS, không điền mẫu.
@@ -22,9 +24,9 @@ Kiểm cộng tác:605unittest với data BTC, Ruff418file, liên kết tài li�
 FLA152 đã gửi private acc5 version1 lúc15:44:03, tối đa3giờ GPU; RUNNING lúc16:15:39. Claim acc8 cũ released vì thiếu quyền đọc nguồn private, không có kernel đã gửi ở acc8.
 Soft24 full152 đã gửi private acc3 version1 lúc16:17:23, quota21,76h/ước tính3h; preflight4 và source/model/runtime PASS. So cặp theo latency CI95lower>−1 và timeout giảm≥3 hoặc P95 giảm≥2giây, giữ guard empty/timeout.
 Đọc candidates.json của R theo thứ tự, tối đa2run/ứng viên; file đã có, chưa ứng viên. Main acc7 thuộc R; onboarding acc8 đã PASS theo HANDOFF R.
-P2 probe vLLM0.25.0: code wheel-only, pin model/runtime, FP16/T4×2, deadline90giây kill cả process group. Full610unittest và Ruff422file PASS; preflight4 PASS, claim acc2 quota21,75h/ước tính0,25h.
+P2 probe vLLM acc2 ERROR trước model: notebook thiếu kernelspec.name; journal1row, claim failed. Chưa kết luận khả năng engine; thử lại sau tổ hợp ưu tiên.
 ## Kaggle
-Snapshot16:28: P FLA152 acc5 running, soft24 full152 acc3 running, vLLM probe acc2 submitted16:28:36; R giữ acc7/main,acc8/ASR-context,acc6/fastpair. P chỉ đọc claims, không poll job R; R đã xác nhận lại GPU acc6.
+Snapshot16:43: FLA152 acc5 và soft24 full152 acc3 RUNNING; probe acc2 ERROR trước engine đã chốt. P chỉ đọc claims, không poll job R.
 Mỗi account một GPU job, mỗi phiên≤3claim, status cách≥10phút; mkdir lock và atomic claim trước push.
 ## Ngân sách
 Quota lúc claim: acc5 còn26,60h cho FLA152/ước tính3h; acc3 còn22,03h cho soft20/ước tính1h, kiểm lại15:51 vẫn22,03h. Soft smoke đã dùng0,27h theo quota trước/sau, acc3 còn21,76h; FLA152 chưa terminal.

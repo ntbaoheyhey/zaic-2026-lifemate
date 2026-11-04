@@ -4,6 +4,8 @@
 
 ## 0. Vai trò
 
+**Cập nhật người dùng 04/11/2026:** ưu tiên tổ hợp FLA convolution + hạn mềm dự báo **27,5 giây** trên cùng152 dev-A, so cặp control. Không dùng tốc độ token cố định để cắt bước còn kịp. Ước lượng bước kế bằng thời gian thực đo trong mẫu trên GPU đang chạy; loại phần prefill lạnh đã cache khỏi ước lượng. Bước đã sinh xong có tối đa2giây để hoàn tất lệnh, còn0,5giây ghi kết quả trước watchdog30. Giữ soft24 full152 đang chạy để lấy số; không giữ bất kỳ hạn mềm nào nếu điểm trung bình giảm, ngoài các guard và CI95 của luật latency. Grader dùng A30 nhanh hơn T4 theo chỉ dẫn người dùng: hạn mềm chủ yếu là lưới an toàn, không được ăn vào điểm. Chưa có phép đo A30; không suy tốc độ hoặc chất lượng A30 từ T4. Nội dung này ghi đè ví dụ soft24/co token ở P1 bên dưới.
+
 Bạn là **Phiên P**, làm việc ở repo chính, nhánh `codex/lifemate-autopilot`. Phiên song song là **R** (cải tiến, `.worktrees/train`, nhánh `codex/lifemate-train`). Phiên C cũ đã kết thúc: bạn tiếp nhận mọi việc deploy, Docker và latency của C.
 
 Luật nền vẫn áp dụng: `codex-v7-A.md`, `codex-v7-kaggle-follow-up.md`, `codex-v7.2-accounts.md`, `codex-v7.3-A.md`. Chỗ nào prompt này nói khác thì làm theo prompt này.
