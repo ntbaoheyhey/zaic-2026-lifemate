@@ -10,6 +10,7 @@ P2 FLA full152 COMPLETE:22,072368 so control22,730263, delta−0,657895 CI95[−
 C1+L3+E5+L5+ASR2 FP16 + LLM gốc giữ nguyên. Control Kaggle22,730263/152,10timeout,11zero-call,P95 30,267403giây; chưa qua cổng timeout≤3.
 Dev-B2/6, validation0/2; chưa final_candidate. Không lấy số Mac hoặc smoke làm quyết định BEST.
 ## Đã xong
+Đã sửa kernelspec Python3 của notebook probe vLLM để tránh lỗi trước khởi động; full615unittest có data BTC và Ruff422file PASS. Bản lỗi01 giữ nguyên; nếu thử lại dùng snapshot02 mới.
 Soft27,5: bỏ co token32/giây; dự báo bước kế theo thời gian thực đo, trừ prefill lạnh đã cache; giữ token nếu còn kịp. Cho2giây hoàn tất plan đã sinh, giữ0,5giây ghi kết quả; hard30 không đổi. Full615unittest có data BTC +3test Torch không model, Ruff422file PASS; reporter tự loại mọi hạn mềm nếu delta điểm<0.
 P0 đã merge deploy92056f3 và train521c866 vào nhánh autopilot; merge commit4c69296 đã push. Full599unittest/Ruff415file PASS.
 PIPELINE-01 hoàn tất: public634 make_submission/validate PASS, người dùng đã nộp22,59;59timeout,58zero-call, không tuning public.
