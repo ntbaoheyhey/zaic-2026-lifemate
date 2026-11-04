@@ -1,16 +1,23 @@
-# D-NOW — v10 ACTIVE 2026-11-04T23:22:05+07:00
-- Chỉ thị: codex-v10-D.md; chống quên: CHONG-QUEN-CONTEXT.md; nhánh codex/lifemate-autopilot.
-- D0/D1 đã có báo cáo và3trace token/call/hash khớp; gold replay100%. D3manual30=25/30đồngý; D4BM25đangchạy.
-- Đĩa: 510 GiB trống, NORMAL; không tải weights chưa cần.
-- Lịch D lifemate-v10-d-ch-n-o-n-m-i-gi ACTIVE mỗi giờ; P/R đã PAUSED; đã gửi INBOX-P và INBOX-R. Không sửa state/job R; không huỷ Kaggle.
-- V2 acc2 COMPLETE 23:22; tải nhẹ xong outputs/v10-d/v2-results; đã chấm: E5 27,404971;FS0 23,503028;BEST22,730263. Report outputs/v10-d/v2-score.json.
-- Claim unknown acc5/7 COMPLETE→done; acc8 RUNNING 23:22, kiểm sau 23:32; không huỷ.
-- Mac không có lockdir lúc tiếp quản; repair P dở giữ nguyên.
-- Bước kế tiếp: xácminh main download+convertMLX, claim Mac rồi chạy main gold152 bậc4; CPU làm D3/D4.
-- Đầu ra: D-NOW.md, D-FINDINGS.jsonl; chưa có kết luận chuyên môn.
-- Chờ L trao đổi qua outputs/handoff/research-v10.json; không chờ để làm D0–D4.
-- Phạm vi: train/dev-A; không đọc dev-B, validation, prediction public; không train full/đổi BEST.
-- Main selected checkpoint đang tải để chạy MLX bậc4; PID93081, log outputs/v10-d/main-download.log.
-- Kết quả: gold train1081/devA152=100%; BESTgold32,25; argument-oracle54,73; best-prefix41,42; name-only31,57.
-- Đầu ra mới: d0-system-walkthrough.md,d1-measurement.md; outputs/v10-d/d0-full-traces.json,manual30-review.json.
-- Correction: heldout150 E5 44falseempty thuộc fast FT, không phải main; D-005.
+# D-NOW — v10 ACTIVE 2026-11-05T00:20:01+07:00
+- Chỉ thị: codex-v10-D.md; CHONG-QUEN-CONTEXT.md; nhánh codex/lifemate-autopilot.
+- Đã xong D0/D1/D4; D3 BESTgold và fast-heldout150 có nhãn, manual30 và phản chứng nhóm.
+- Bước đang làm D2: main gold152 RUNNING PID99515; models/v10-d-main-4bit; timeout60.
+- Bước kế tiếp: đợi main gold đủ152, chấm diagnose_v10.py rồi nhả Mac cho L BoN.
+- Mac D đã mkdir claim 2026-11-05T00:18:25+07:00; convert main4bit, deadline2h; L đã nhả khóa.
+- Lock Mac tối đa2h; L cần45min train12 BoN sau lượt main của D; phối hợp research-v10.json.
+- Conversion verified:4205751296text params,5138201600total; main MLX giống control affine4bit; D-014.
+- Script oracle names/sequence scripts/diagnostic_oracles_v10.py chưa chạy model; chờ test.
+- Đĩa502GiB NORMAL; không tải thêm weights; không train full/đổiBEST.
+- V2 acc2 COMPLETE: E5 27.404971 FS0 23.503028 BEST22.730263; outputs/v10-d/v2-score.json.
+- acc5/7/8 terminal; không job Kaggle đang chạy thuộc D; không huỷ job nào.
+- Lịch D lifemate-v10-d-ch-n-o-n-m-i-gi ACTIVE mỗi giờ; P/R PAUSED; INBOX takeover đã ghi.
+- Gold replay train1081+devA152=100%; BESTgold32.250418, argument oracle54.734469, prefix41.419363.
+- Nhóm BESTgold wrongtool33,wrongarg33,extra29; sửa riêng nhóm +2.127193/+13.223684/+9.035610.
+- Manual30 đồng ý25/30 (83.33%);5 lệch trong manual30-review.json; không coi nhãn là causal truth.
+- Heldout150 E5 44falseempty thuộc FAST FT, không phải main (D-005).
+- BM25 noLLM23.179825;92/152 template cấu trúc trongtrain; không suy semantic overlap.
+- Báo cáo d0-system-walkthrough.md,d1-measurement.md,d4-data.md; trace/diagnostics outputs/v10-d/.
+- D3 draft d3-error-taxonomy.md;249nhãn lỗi BEST+heldout local d3-labels.jsonl, chờ main; D5 H1retrieval/H2empty preregistered.
+- D2/D3/D5/D6 còn làm; D5 empty-recheck+kỹ thuật L, control gold rồi audio nếu qua cổng.
+- Mốc D0/D1 push920b629;683unittest+Ruff PASS; đang thêm empty script, sẽ fullchecks trước commit.
+- Handoff outputs/handoff/research-v10.json; L_done=false; không chạy lại job đã có kết quả.
