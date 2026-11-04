@@ -1,12 +1,12 @@
-# LifeMate — báo cáo v7 Phiên A, 2026-11-04T06:47:08+07:00
+# LifeMate — báo cáo v7 Phiên A, 2026-11-04T08:52:13+07:00
 
 ## Public thử được người dùng cho phép — 04/11/2026
 
-Người dùng yêu cầu khởi tạo submission và xác nhận bỏ gate cho đúng một bản thử private ASR2 trên acc3. Smoke20 đã hoàn tất:3 timeout/20, P9530,298935giây, không lỗi thực thi; gate vẫn chưa đạt. Job v7-a-pub-asr2-trial-01 đang đóng gói634 mẫu, giữ model/source/runtime/watchdog30 đã đo; không đổi BEST, không mở lại nghiên cứu hoặc lịch tự chạy. Code hỗ trợ trial có543 unittest và Ruff lint/format PASS.
+Người dùng yêu cầu khởi tạo submission và xác nhận bỏ gate cho đúng một bản thử private ASR2 trên acc3. Smoke20 đã hoàn tất:3 timeout/20, P9530,298935giây, không lỗi thực thi; gate vẫn chưa đạt. Job v7-a-pub-asr2-trial-01 đã push private version1 lúc08:51:27 ngày04/11, Kaggle báo RUNNING lúc08:51:28. Dataset READY; remote notebook private đã xác minh. Job tự smoke5 rồi full634, giữ model/source/runtime/watchdog30; chưa có file nộp. Code có543 unittest và Ruff lint/format PASS, preflight4 PASS. A đã lưu state/HANDOFF và dừng, user_paused=true; job remote tiếp tục, lịch A vẫn PAUSED.
 
 Phiên A đã dừng theo người dùng; lịch cũ A đã PAUSED. Từ follow-up mới, mọi model run chuyển lên Kaggle: A acc1, B acc2/acc4/acc5, C acc3; Mac chỉ làm việc hỗ trợ. Số Mac dưới đây giữ làm lịch sử, mọi quyết định giữ/bỏ tiếp theo phải so cùng T4×2, FP16 và phiên bản pip. Chưa chạy control Kaggle mới.
 
-Yêu cầu tạo public ASR2 đã bàn giao qua `outputs/handoff/public-requests.json` cho C/acc3, trạng thái requested. Chưa push job public vì chưa có gate CUDA152 đạt đúng cấu hình; giữ117 mẫu public Mac đã dừng. CPU kiểm tokenizer hoàn tất5.082 chuỗi, không lệch token/decode. Không phát sinh đánh giá hoặc charge mới trong lần dừng này.
+Yêu cầu public ASR2 trong `outputs/handoff/public-requests.json` đã chuyển sang running-authorized-ungated-trial, A tiếp quản trên acc3 theo người dùng; C không tạo trùng. Acc3 còn26,86 giờ trước push; trial T4×2/FP16 có giới hạn7 giờ. Giữ nguyên117 mẫu public Mac đã dừng. CPU kiểm tokenizer hoàn tất5.082 chuỗi, không lệch token/decode. Dev-B/validation không phát sinh charge.
 
 BEST mới **C1+L3+E5+L5+ASR2** đạt **18,283873 audio** trên cùng152 dev-A, tăng **+3,465577** so L5. CI95 **[−1,732340;8,958893]** còn qua0; giữ theo nhánh tăng≥2 điểm. Timeout **1→2**, empty đủ điểm **5→4**, P95 **28,0554→27,3591 giây**. Đây là số đo Mac, chưa chứng minh CUDA/A30.
 
@@ -22,7 +22,7 @@ ASR là Qwen3-ASR-0.6B fine-tune epoch2, MLX8; LLM Qwen3.5-4B MLX4 chưa fine-tu
 
 ASR2 ASR-only: CER **12,871473%**, recall tên **17/26**, P95 **1,912602 giây**; đã qua filter control. [Summary agent](v7-a1-asr2-agent-audio-summary.json) và journal chứa đúng một kết quả cho run audio152.
 
-Public hiện có pub-l5-01 PASS634,5 timeout,149 mẫu0call. **pub-asr2-01 đã dừng theo người dùng ở117/634 lúc06:39**, giữ output và không resume; chưa tạo submission. Người dùng chuyển public sang Kaggle: smoke ASR2 có trạng thái cuối RUNNING trên acc3 (chưa kiểm lại), full152 acc1 đã chuẩn bị; chỉ public634 sau gate CUDA152 đúng cấu hình/GPU. Điểm public không dùng tuning.
+Public hiện có pub-l5-01 PASS634,5 timeout,149 mẫu0call. **pub-asr2-01 đã dừng theo người dùng ở117/634 lúc06:39**, giữ output và không resume; chưa tạo submission. Smoke ASR2 đã COMPLETE và chưa qua gate; người dùng cho phép riêng trial634 bỏ gate, đã RUNNING trên acc3. Mọi bản khác vẫn cần gate đúng cấu hình/GPU/runtime. Xem public-submissions-kaggle.md; điểm public không dùng tuning.
 
 Dev-B **2/6**, validation **0/2**; ASR2 đủ điều kiện xác nhận dev-B nhưng chưa charge. Validation chỉ sau B hoàn tất train và A3 đã đo hết; BEST chưa là final_candidate. Code B/C đã hợp nhất bằng merge không xung đột;531 unittest với DATA_ROOT và Ruff lint/format toàn repo PASS trước commit. Draft PR#7 giữ mở, không merge main.
 

@@ -1,28 +1,30 @@
-# HANDOFF v7 Phiên A — 2026-11-04T06:56:44+07:00, code 114573b
+# HANDOFF v7 Phiên A — 2026-11-04T08:52:13+07:00, code 2ccc11d
 ## Đang làm
-Người dùng yêu cầu khởi tạo submission, rồi xác nhận rõ: “Tạo bản submission thử trên Kaggle, cho phép bỏ gate hiện tại”. A chỉ tiếp quản một bản thử ASR2 private634 trên acc3; không mở lại nghiên cứu A3/A5 hoặc lịch tự chạy.
-Job v7-a-pub-asr2-trial-01 đang đóng gói/preflight; chưa push. C không tạo trùng yêu cầu pub-asr2-kaggle-request-01. Quyền bỏ gate nằm trong trial_authorization, gắn đúng job và fingerprint smoke20.
-Mac chỉ CPU đóng gói/test; không có model Mac. Output pub-asr2-01 dừng117/634 giữ nguyên, không resume.
+Đã khởi tạo v7-a-pub-asr2-trial-01 trên Kaggle acc3, private, version1; push08:51:27, trạng thái RUNNING08:51:28. Job tự smoke5 dev-A rồi chạy đủ634 public; chưa có file submission hoàn tất.
+Người dùng cho phép bỏ gate hiện tại và nhắn tiếp tục đẩy lên. Ngoại lệ chỉ một trial ASR2 này; quality_gate_passed=false, không đổi BEST hoặc final_candidate.
+A đã lưu state, user_paused=true, lịch A vẫn PAUSED; dừng tại đây, không mở nghiên cứu hoặc job khác. Job Kaggle đã gửi tiếp tục chạy độc lập.
 ## BEST
-C1+L3+E5+L5+ASR2 giữ nguyên: audio Mac18,283873, gold32,425856; timeout2/152, P9527,3591giây. Số Mac lịch sử, chưa có BEST Kaggle mới.
-Không đổi model, controller, few-shot2048, max_tokens256 hoặc watchdog30; ASR2 FP16 từ checkpoint792, LLM gốc. Bản thử không được ghi là qua gate hoặc final_candidate.
+C1+L3+E5+L5+ASR2 giữ nguyên: audio Mac18,283873, gold32,425856; timeout2/152, P9527,3591giây. Đây là số Mac lịch sử, chưa có BEST Kaggle mới.
+Trial dùng ASR2 FP16 checkpoint792, LLM gốc, few-shot2048, max_tokens256, watchdog30; model/source/runtime đóng băng theo smoke20.
 ## Đã xong
-Smoke v7-c-asr2-s20-01 COMPLETE đã tải và kiểm provenance:20 mẫu,3 timeout,0 execution error, P9530,298935giây; fail operational smoke≤1timeout. Điểm tính timeout17,5; không dùng smoke hoặc so Mac để giữ/bỏ.
-Đã ghi đúng một summary/journal cho smoke20. Runtime T4/FP16, Torch2.11.0+cu130, Python3.13.16, Transformers5.13.0; đã đóng băng hash model/source.
-Chế độ trial cần xác nhận người dùng đúng reference; mặc định gate vẫn bắt buộc. Full634 giữ đúng thứ tự ID, không đưa nhãn vào input; smoke5 vẫn chặn lỗi thực thi, state không rõ hoặc thay model/runtime.
-543 unittest với DATA_ROOT và Ruff lint/format toàn repo PASS; CPU tokenizer trước đó xong5.082 chuỗi, không lệch token/decode.
+Smoke v7-c-asr2-s20-01 COMPLETE:20 mẫu,3 timeout,0 execution error, P9530,298935giây; fail operational smoke, chưa qua gate CUDA152. Đã có đúng một summary/journal cho smoke20.
+Code trial 2ccc11d đã push:543 unittest với LIFEMATE_DATA_ROOT và Ruff lint/format toàn repo PASS; gói634 preflight cả4 bố cục PASS, giữ đúng ID và không upload nhãn/final_state.
+Dataset private version1 đã upload và READY; phản hồi403 ban đầu hết sau khi Kaggle xử lý. Notebook version1 đã push, kiểm lại remote is_private=true.
+Run/provenance: outputs/kaggle/v7-a-pub-asr2-trial-01/run.json. Chưa ghi dòng kết quả trial khi chưa có outcome; không thêm launch/receipt row vào experiments.jsonl.
+Mac không chạy model; CPU tokenizer đã xong5.082 chuỗi, không lệch token/decode. Public Mac pub-asr2-01 dừng117/634 giữ nguyên, không resume.
 ## Kế tiếp
-Hoàn tất preflight4, commit/push code, upload dataset private và push notebook trial acc3; ghi trạng thái/khe GPU trước push, không chạy trùng job.
-Sau job: tải prediction/traces, make_submission và validate đúng634 ID; mô tả rõ trial chưa qua gate. Không dùng public để tuning; người dùng tự nộp portal.
-Control/đánh giá A acc1, train B acc2/acc4/acc5 vẫn chờ lệnh tiếp tục riêng. Ngoại lệ acc3 chỉ bản thử này; không sửa state/reservation hoặc lịch B/C.
+Chờ lệnh người dùng. Khi được yêu cầu, kiểm job hiện tại không trước09:01:28 ngày04/11; không push lại hoặc tạo trùng. Tải output vào outputs/kaggle/v7-a-pub-asr2-trial-01/results.
+Sau khi job xong: kiểm aggregate/provenance, make_submission và validate đủ634 ID, mô tả trial chưa qua gate; ghi đúng một kết quả journal và tối đa một summary. Không đọc public prediction để tuning.
+Control A acc1, train B acc2/acc4/acc5 và mọi nghiên cứu khác vẫn chờ lệnh riêng. Không sửa state/reservation hoặc bật lịch B/C.
 ## Kaggle
-Acc3 kiểm trực tiếp còn26,86h/30h, inventory mới nhất ASR2 smoke đã COMPLETE; acc1 còn22,87h. Mỗi tài khoản chỉ một GPU job; public trial dùng T4×2, FP16, cùng pip với reference.
-Các notebook/dataset luôn private. Lịch cũ A vẫn PAUSED; không thêm lịch. State A active chỉ scope public thử, không phục hồi hàng đợi nghiên cứu.
+Acc3 còn26,86/30 giờ GPU trước push; job cũ ASR2 smoke COMPLETE, không có notebook mới hơn trong inventory. Trial yêu cầu T4×2, FP16; giới hạn25200giây, cùng Python/Torch/pip/model/source với reference.
+Nguồn đối chiếu: Torch2.11.0+cu130, Python3.13.16, Transformers5.13.0. Smoke5 vẫn chặn lỗi thực thi, state không rõ hoặc model/runtime khác; timeout được ghi thật, không đổi watchdog.
+Notebook/dataset private; yêu cầu pub-asr2-kaggle-request-01 đã được A thực hiện, C không tạo trùng. Không tạo lịch theo dõi mới.
 ## Ngân sách
-Dev-B2/6, validation0/2; không charge mới. Một bản public thử trong giới hạn tối đa2/ngày; không bỏ bất kỳ historical journal/charge nào.
+Dev-B2/6, validation0/2, không charge mới. Đã khởi tạo một public trial; vẫn giữ giới hạn tối đa2 bản/ngày, không tuning từ public.
 ## Reservation của phiên submission
-Giữ nguyên mọi reservation và metadata khác. Các reservation public Mac đã released; các reservation nghiên cứu waiting không tự chạy.
+Giữ nguyên hash reservation A, state B/C, handoff models/cuda và cả hai BEST. Không khôi phục reservation public Mac đã released.
 ## Đã bỏ qua vì bị cấm
-Không chạy Mac, không đổi BEST, không giả gate PASS, không sửa output public cũ, không đọc public prediction để tuning, không nộp portal/Drive.
+Không model Mac, không sửa output public cũ, không giả gate PASS, không đổi BEST, không mở nghiên cứu/lịch mới, không nộp portal/Drive.
 ## Việc người dùng làm
-Sau push, Share notebook và dataset private cho group Zalo AI Challenge 2026 quyền xem; tự nộp portal khi có file validate PASS. Bản thử này chấp nhận rủi ro timeout theo xác nhận của người dùng.
+Share notebook và dataset private cho group Zalo AI Challenge 2026 quyền xem. Khi có file make_submission/validate PASS, người dùng tự nộp portal; bản thử này được cho phép bỏ gate, chưa có chứng nhận chất lượng CUDA152.
