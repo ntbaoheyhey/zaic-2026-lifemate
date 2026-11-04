@@ -1,13 +1,13 @@
-# D-NOW — v10 ACTIVE 2026-11-05T00:20:01+07:00
+# D-NOW — v10 ACTIVE 2026-11-05T01:27:06+07:00
 - Chỉ thị: codex-v10-D.md; CHONG-QUEN-CONTEXT.md; nhánh codex/lifemate-autopilot.
 - Đã xong D0/D1/D4; D3 BESTgold và fast-heldout150 có nhãn, manual30 và phản chứng nhóm.
-- Bước đang làm D2: main gold152 RUNNING PID99515; models/v10-d-main-4bit; timeout60.
-- Bước kế tiếp: đợi main gold đủ152, chấm diagnose_v10.py rồi nhả Mac cho L BoN.
-- Mac D đã mkdir claim 2026-11-05T00:18:25+07:00; convert main4bit, deadline2h; L đã nhả khóa.
+- D2 main gold152 COMPLETE31.469298;0timeout;D-017. L được nhả Mac01:25 cho BoN/grammar/audio.
+- Bước kế tiếp: khi L nhả lock, chạy main oracle names+sequence và initial-empty recheck; thêm main Macaudio để tách ASR cùng nền.
+- Mac không còn job D; theo dõi L qua outputs/handoff/research-v10.json; không lấy lock trước L.
 - Lock Mac tối đa2h; L cần45min train12 BoN sau lượt main của D; phối hợp research-v10.json.
 - Conversion verified:4205751296text params,5138201600total; main MLX giống control affine4bit; D-014.
-- Script oracle names/sequence scripts/diagnostic_oracles_v10.py chưa chạy model; chờ test.
-- Đĩa502GiB NORMAL; không tải thêm weights; không train full/đổiBEST.
+- Oracle/recheck scripts đã685unittest+Ruff PASS; cần wrapper auto nhả lock khi jobxong.
+- Đĩa499GiB NORMAL; không tải thêm weights; không train full/đổiBEST.
 - V2 acc2 COMPLETE: E5 27.404971 FS0 23.503028 BEST22.730263; outputs/v10-d/v2-score.json.
 - acc5/7/8 terminal; không job Kaggle đang chạy thuộc D; không huỷ job nào.
 - Lịch D lifemate-v10-d-ch-n-o-n-m-i-gi ACTIVE mỗi giờ; P/R PAUSED; INBOX takeover đã ghi.
@@ -18,6 +18,7 @@
 - BM25 noLLM23.179825;92/152 template cấu trúc trongtrain; không suy semantic overlap.
 - Báo cáo d0-system-walkthrough.md,d1-measurement.md,d4-data.md; trace/diagnostics outputs/v10-d/.
 - D3 draft d3-error-taxonomy.md;249nhãn lỗi BEST+heldout local d3-labels.jsonl, chờ main; D5 H1retrieval/H2empty preregistered.
-- D2/D3/D5/D6 còn làm; D5 empty-recheck+kỹ thuật L, control gold rồi audio nếu qua cổng.
-- Mốc D0/D1 push920b629;683unittest+Ruff PASS; đang thêm empty script, sẽ fullchecks trước commit.
+- D5 H1BM25gold40.753636 (+8.503218 CI>0),falseempty22vs15; L đã nhận yêu cầu audio. H2chờlock.
+- Mốc D3/D4 code commit784b89c đãpush;685unittest+Ruff PASS; D2/D5/D6 còn làm.
 - Handoff outputs/handoff/research-v10.json; L_done=false; không chạy lại job đã có kết quả.
+- Nhãn local d3-labels.jsonl đủ364lỗi BESTgold/mainGold/fastHeldout; giữ manual override30.
