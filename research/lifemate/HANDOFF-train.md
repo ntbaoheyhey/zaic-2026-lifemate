@@ -1,10 +1,10 @@
-# HANDOFF v8 Phiên R — 04/11/2026 16:12 VN — ACTIVE
+# HANDOFF v8 Phiên R — 04/11/2026 16:21 VN — ACTIVE
 ## Đang làm
 - Người dùng gửi codex-v8-R.md, cho tiếp tục; user_paused=false, đúng lịch B mỗi giờ ACTIVE theo v8 R đã xác minh. Làm một mình trong worktree train, nhánh codex/lifemate-train.
 - Các claim được chuyển A/C→P, B→R theo v8, giữ job/status. Chỉ R theo dõi acc7/acc8; không chạm job P hoặc tạo trùng.
 ## Job Kaggle
 - acc6: v8-r-acc6-gpu-recheck-01 COMPLETE/PASS15:28, T4×2/CUDA/Internet, smoke6,71s/cap300; quota29,99h; claim done, đã gỡ unavailable bằng khóa chung.
-- acc7 v7-b-main-resume-01 RUNNING15:46; log16:03 đạt289/307 update, không skip, budget đến18:47. Status tiếp từ16:17:28, log từ16:18:46; giữ snapshot và provenance.
+- acc7 v7-b-main-resume-01 RUNNING15:46; log16:19 đạt294/307 update, không skip, budget đến18:47. Status tiếp từ16:32:40, log từ16:34:31; giữ snapshot và provenance.
 - acc6 v8-r-asrctx-s2-01 COMPLETE/PASS; paired2, T4×2/FP16, context≤200, inference9,66s, hash đầy đủ; quota29,94h, dùng0,05h. Chỉ chứng minh đường chạy.
 - acc8 v8-r-asrctx-h350-01 RUNNING16:02, paired350 cùngASR2/runtime, private cap3600s, preflight4 PASS; status sau16:17. Giữ snapshot, không push trùng.
 - acc8 v72-b-acc8-gpu-smoke-01 COMPLETE; artifact PASS: đúng2 T4, Internet, elapsed≤300s, không model. Claim done và journal đúng1 row. Quota CLI30,00h sau smoke, độ phân giải0,01h nên không suy ra runtime bằng0.
@@ -19,8 +19,8 @@
 ## Kế tiếp
 - R0 main terminal: thu metadata nhẹ rồi selected/boundary bằng collector đã có; chọn minimum heldout, kiểm4hash/tensor/CRC, smoke gộp rồi full trên Kaggle. Không tải/gửi lại9GB base.
 - R1 heldout-agent150 hash7230e71d…fb1876 độc lập train/E5/request-text; acc6 v8-r-fastpair-s2-02 RUNNING16:11, smoke2 paired E5/fewshot0, cap900s, status sau16:26. Runtime ghim BEST, PEFT0.21.2/FLA/exact-cache; s2-01 chỉ draft chưa push, giữ trong outputs.
-- R1 scorer phân biệt zero-call đúng/false-empty/timeout/parser; 517tests và Ruff PASS. Smoke đạt mới full150; gold không chứng minh nguyên nhân suy giảm audio.
-- R3/R4 audit931 train ngoàiheldout150: entity text hữu ích chủ yếu contacts.search (97/108); ID chiếm đa số nên không fuzzy-sửa ID. Read-before-write cao nhất41/43, chưa đủ để tự chèn không điều kiện.
+- R1 scorer phân biệt zero-call đúng/false-empty/timeout/parser; R3/R4 guards bổ sung,521tests và Ruff PASS. Smoke đạt mới full150; gold không chứng minh nguyên nhân suy giảm audio.
+- R3/R4 đã chuẩn bị postproc mặc định tắt và scorer replay1yếu tố; rule chỉ931train ngoàiheldout150. Tên1association, đọc3association không cần argument; không fuzzy ID. Chờ paired150 để đo F1/state/empty, không dùng calibration làm số chất lượng.
 - R2 đang chạy ASR2 control/context cùngT4×2/FP16/pip; name recall tăng≥5 điểm phần trăm và CER không xấu mới giao P.
 - R3/R4 hậu xử lý argument/call đọc mặc định tắt, ngưỡng chỉ train, đo heldout trước giao; R5 nguồn sơ cấp≤2h, tối đa2 hướng mới; R6 theo kết luận R1 và giới hạn2 lần P loại.
 ## Model và ngân sách
