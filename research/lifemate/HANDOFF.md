@@ -1,8 +1,8 @@
-# HANDOFF v7.2 Phiên A — 2026-11-04T12:29:30+07:00 — ACTIVE
+# HANDOFF v7.3 Phiên A — 2026-11-04T12:44:50+07:00 — PAUSED
 ## Đang làm
-Người dùng đã cho tiếp tục; user_paused=false. Đúng lịch A mỗi giờ ACTIVE đã xác minh; không tạo lịch mới. Mac chỉ làm CPU nhẹ và Kaggle CLI.
+Người dùng yêu cầu tạm dừng; user_paused=true, đúng lịch A mỗi giờ đã PAUSED. Giữ job Kaggle và claim đang chạy, không push/nghiên cứu tiếp; không sửa lịch/state B/C.
 A2: v71-a-llm-fast-a152-03 trên acc2, push 12:29:12, RUNNING 12:29:14, private đã xác minh; kiểm tiếp từ 12:39:14. Chỉ đổi LLM sang fast PEFT checkpoint131, cùng control152, ASR2 FP16 và watchdog30.
-A0: v7-a-pub-asr2-trial-01 trên acc3, private version1, RUNNING 12:27:29; kiểm tiếp từ 12:37:29. Ngoại lệ bỏ gate đúng một trial634; chưa có submission hoàn tất.
+A0: v7-a-pub-asr2-trial-01 trên acc3, private version1, RUNNING 12:37:30; kiểm tiếp từ 12:47:30. Ngoại lệ bỏ gate đúng một trial634; chưa có submission hoàn tất.
 ## BEST
 C1+L3+E5+L5+ASR2 giữ nguyên. Control Kaggle A1: 22,730263 điểm/152, 10 timeout, 0 lỗi, 11 mẫu không call; P50 19,351575/P95 30,267403 giây. Gate public FAIL vì timeout >3.
 Mac audio18,283873/gold32,425856 chỉ là lịch sử. Hai BEST chưa đổi; chưa final_candidate.
@@ -13,8 +13,9 @@ Retry03 chọn trực tiếp PEFT Linear chuẩn sau kiểm124 target đúng ki�
 Retry03 giữ chỗ acc2 dưới mkdir lock sau inventory/quota:22,60h cao nhất trong account rảnh đủ3h+3h. Preflight4 PASS; notebook SHA256 0e9f1dac4f60d518618c09c6d13b7dbac2fd3f9dea67ab1bb5689694f473e65a; code commit4c32fc5. Dùng lại dataset adapter private của run02, bytes/hash giống hệt; không upload thêm weights.
 Adapter61,96MiB và3 hồ sơ tải bằng key owner được người dùng cho phép; hash/license/base/checkpoint đạt,16.232.448 tham số/124 layer. Không tải base9GB. Control và A2 đều chủ động dùng CUDA_VISIBLE_DEVICES=0 trên cấu hình T4; so cùng GPU/dtype/pip.
 CPU A4: control có83/143 call đọc chưa khớp (44 thiếu tên/số lượng,39 sai argument), chỉ2 mẫu zero-call với gold chỉ đọc. read-call-gap-v72-kaggle.json; ưu tiên model train, không lặp current-read.
-E5a CPU:530 ví dụ train,895 user-turn đổi sang T009 ASR; call/result/ranking giữ nguyên, hash nguồn đạt. Chờ A2 trước thí nghiệm mới; không có model run mới cho E5a.
+E5a v72-a-e5a-s2-01 đã đóng gói CPU:530 ví dụ train,895 user-turn đổi sang T009 ASR; call/result/ranking giữ nguyên. Preflight4 PASS, smoke2 cap900s; chưa claim/upload/push. Chờ A2 và kiểm lại BEST trước chạy; không có journal model run.
 ## Kế tiếp
+Chờ người dùng cho tiếp tục. PIPELINE-01 chưa hoàn tất; ưu tiên v7.3 khi trở lại, vẫn ghi “chưa qua cổng timeout”. Các bước dưới đây chỉ thực hiện sau lệnh tiếp tục.
 Poll A0/A2 cách ít nhất10 phút theo next_status_after bằng outputs/kaggle/v72-a-inventory-01/status.py; không tạo job trùng hoặc sửa snapshot đang chạy.
 A2 xong: dùng download_outputs.py lấy output nhẹ; score_returned.py trong thư mục run03 kiểm152 ID, hash/tensor/explicit dispatcher, pip và source/input rồi paired bootstrap, guard empty/timeout. Scorer dùng snapshot113 file đã kiểm hash từ run01. Chưa quyết giữ/bỏ trước khi đủ provenance.
 Nếu A2 lỗi: tải llm-adapter-startup.jsonl và log nhẹ, không tải weights; xác định nguyên nhân trước retry. Hai lần startup lỗi đã có bằng chứng; không lặp mù khi chạm quy tắc3 lỗi.

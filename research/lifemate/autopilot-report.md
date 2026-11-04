@@ -1,3 +1,7 @@
+## Tạm dừng theo người dùng — 2026-11-04T12:44:50+07:00
+
+Phiên A và đúng lịch A mỗi giờ đã PAUSED. Không hủy job Kaggle hoặc giải phóng claim. A0 trial acc3 và A2 fast retry03 acc2 giữ trạng thái ghi nhận gần nhất; không poll mới khi dừng. PIPELINE-01 chưa hoàn tất, BEST vẫn C1+L3+E5+L5+ASR2 FP16 + LLM gốc, control22,730263/152 và10 timeout: chưa qua cổng timeout. Chỉ tiếp tục v7.3 sau khi người dùng yêu cầu.
+
 ## Tiếp tục A và có mốc Kaggle — 04/11/2026 11:52 VN
 
 Control BEST ASR2 FP16 + LLM gốc đạt22,730263 điểm trên152 dev-A audio Kaggle T4×2,10 timeout,0 lỗi, P9530,267403giây. Provenance đã kiểm; đây là mốc so cặp, chưa qua gate public. Một journal và summary đã lưu, C nhận control qua cuda.json; BEST/ngân sách không đổi.
