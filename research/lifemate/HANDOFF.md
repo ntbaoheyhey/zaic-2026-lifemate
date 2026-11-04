@@ -1,6 +1,7 @@
 # HANDOFF v8 Phiên P — ACTIVE
 ## Đang làm
 Chỉ thị mới: ưu tiên FLA conv + soft27,5 dự báo trên152; không chọn soft24 hay hạn mềm mới nếu điểm giảm. Grader A30 nhanh hơn T4 theo người dùng; hạn mềm là lưới an toàn, chưa có số A30.
+Bảng so cặp tổng hợp: research/lifemate/v8-p-latency-results.md. GitHub có lỗi500 ngắt quãng nhưng push P47ebf4c đã thành công17:28; draft PR#7 đã ghi kết quả soft24.
 Người dùng yêu cầu đồng bộ code để teammate cùng phát triển; phạm vi là nhánh chung + hướng dẫn, không chuyển giao phiên chạy. Tài liệu: docs/COLLABORATION.md.
 P tiếp quản A/C theo codex-v8-P.md; user_paused=false. Lịch A mỗi giờ ACTIVE theo v8; lịch C đã được xóa sau khi gộp vào P, đối chiếu16:13.
 Đã chuyển claim A/C→P, B→R giữ status/kernel; không poll hoặc chạm job R. Không có model process Mac đang chạy.
