@@ -1,4 +1,4 @@
-# Phiên S — COMPLETE, 22:47 VN 04/11/2026
+# Phiên S — COMPLETE; public score recorded, 22:52 VN 04/11/2026
 - Worktree .worktrees/sub; branch codex/lifemate-submission từ baeba42; chỉ thị codex-v9-S.md. Không sửa P/R/BEST/lịch.
 - Submission: outputs/submissions/sub-main-e5-01/submission.jsonl; summary.json và description.txt/description.vi.txt cùng thư mục.
 - make_submission + validate PASS: 634/634 ID duy nhất đúng thứ tự, 0 điền bổ sung, 0 lỗi thực thi, 0 call không xác định.
@@ -18,6 +18,8 @@
 - CPU2 exactpip + preflight4 PASS; full632unittest cóLIFEMATE_DATA_ROOT + Ruff445files PASS; code không đổi sau kiểm.
 - Payload/archive sau push đã dọn với tombstone+manifest; output nhẹ tải sau df; disk510GiB NORMAL.
 - Journal6dòng; public-submissions.md có bản mới. candidates.json đã atomic chỉ sửa request user-main-ft-submission-01 thành done-by-S + relative paths.
-- User tự upload; chưa nộp portal/Drive; dev-A do P báo; không thay BEST hoặc tuning public.
+- User đã nộp portal22:47:47VN04/11; ảnh báo public26.44000,SLM,delta+3.85000 so pipeline-01. Dev-A do P báo; S không thay BEST hoặc tuning public.
 - Nhắc share notebook/dataset mới quyền xem cho group Zalo AI Challenge 2026.
 - Code commit62d062c đã push nhánh codex/lifemate-submission. Draft PR#9 vào codex/lifemate-autopilot: https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/9 ; mergeable, chưa merge.
+
+- Receipt public-score-20261104T224747.json + ảnh lưu riêng cùng submission; không sửa artifact/summary/journal cũ.
