@@ -78,6 +78,7 @@ def frozen_backend_plan(
             "cuda_cached.py",
             "cuda_prefill2048.py",
             "cuda_exact_cache.py",
+            "cuda_fla_conv.py",
         }
         or "scripts/" + settings["ENTRYPOINT"] not in meta["files_sha256"]
     ):

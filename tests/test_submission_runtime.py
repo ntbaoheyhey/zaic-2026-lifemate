@@ -71,7 +71,23 @@ class SyntheticSample:
         }
 
 
+class StartupFailureSample:
+    def __init__(self, settings):
+        raise ValueError("synthetic private startup content must not be logged")
+
+
 class SubmissionWatchdogTests(unittest.TestCase):
+    def test_startup_failure_reports_type_and_location_without_private_message(self):
+        watchdog = HardWatchdog(StartupFailureSample, {}, startup=10)
+        with self.assertRaisesRegex(RuntimeError, "did not initialize") as caught:
+            watchdog.start()
+        message = str(caught.exception)
+        self.assertIn("ValueError", message)
+        self.assertIn("test_submission_runtime.py", message)
+        self.assertNotIn("private startup content", message)
+        self.assertIsNone(watchdog.process)
+        self.assertIsNone(watchdog.connection)
+
     def test_smoke_failure_stops_before_sixth_sample_and_resume_preserves_it(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

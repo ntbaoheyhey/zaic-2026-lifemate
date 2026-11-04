@@ -112,6 +112,9 @@ def require_passed_gate(gate_run, gate_report):
         or gate_report.get("samples") != 152
         or gate_report.get("gate", {}).get("passed") is not True
         or gate_report["gate"].get("reasons") != []
+        or gate_report["gate"].get("policy") != "kaggle-only-v7"
+        or gate_report["gate"].get("reference_platform") != "kaggle"
+        or not gate_report["gate"].get("reference_run_fingerprint")
         or gate_report.get("gate_run_fingerprint") != fingerprint
         or gate_report.get("package_sha256") != gate_run["config"].get("package_sha256")
         or gate_report.get("configuration") != gate_run["config"].get("controller")

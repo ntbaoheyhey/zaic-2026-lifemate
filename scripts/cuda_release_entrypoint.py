@@ -104,6 +104,9 @@ def main():
         ):
             parser.error("Inference settings are fixed by the CUDA gate")
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
+    precision = release["backend"].get("cuda_dtype", "float16")
+    if precision not in {None, "auto", "float16", "bfloat16"}:
+        raise ValueError("Unsupported frozen CUDA dtype")
     sys.argv = [
         str(entrypoint),
         "--package",
@@ -112,8 +115,7 @@ def main():
         args.input,
         "--cuda-attention",
         release["backend"]["cuda_attention"],
-        "--cuda-dtype",
-        "float16",
+        *(["--cuda-dtype", precision] if precision is not None else []),
         "--output",
         args.output,
         *(["--split", args.split] if args.split else []),

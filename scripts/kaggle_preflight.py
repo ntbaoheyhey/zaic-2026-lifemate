@@ -40,7 +40,7 @@ config = prepared["config"]
     }
 
 
-def preflight(notebook, dataset, extra_datasets=()):
+def preflight(notebook, dataset, external_inputs=(), *, extra_datasets=()):
     notebook, dataset = Path(notebook), Path(dataset)
     metadata_path = notebook.parent / "kernel-metadata.json"
     if metadata_path.is_file():
@@ -71,6 +71,20 @@ def preflight(notebook, dataset, extra_datasets=()):
                 mount.mkdir(parents=True)
                 work = root / "working"
                 work.mkdir()
+                for index, external_source in enumerate(external_inputs):
+                    external = root / "input/kernels/synthetic-owner" / str(index)
+                    if nested:
+                        external /= "extra-level"
+
+                    def link_or_copy(src, dst):
+                        try:
+                            os.link(src, dst)
+                        except OSError:
+                            shutil.copyfile(src, dst)
+
+                    shutil.copytree(
+                        external_source, external, copy_function=link_or_copy
+                    )
                 if archives and compressed:
                     shutil.copy2(archives[0], mount / archives[0].name)
                 elif archives:
@@ -143,9 +157,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--notebook", type=Path, required=True)
     parser.add_argument("--dataset", type=Path, required=True)
+    parser.add_argument("--external-input", type=Path, action="append", default=[])
     parser.add_argument("--extra-dataset", type=Path, action="append", default=[])
     args = parser.parse_args()
-    print(json.dumps(preflight(args.notebook, args.dataset, args.extra_dataset)))
+    print(
+        json.dumps(
+            preflight(
+                args.notebook,
+                args.dataset,
+                args.external_input,
+                extra_datasets=args.extra_dataset,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":

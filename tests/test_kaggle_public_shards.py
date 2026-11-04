@@ -150,7 +150,13 @@ class KagglePublicShardTests(unittest.TestCase):
         report = {
             "provenance_verified": True,
             "samples": 152,
-            "gate": {"passed": True, "reasons": []},
+            "gate": {
+                "passed": True,
+                "reasons": [],
+                "policy": "kaggle-only-v7",
+                "reference_platform": "kaggle",
+                "reference_run_fingerprint": "verified-reference",
+            },
             "gate_run_fingerprint": hashlib.sha256(
                 json.dumps(gate, sort_keys=True).encode()
             ).hexdigest(),

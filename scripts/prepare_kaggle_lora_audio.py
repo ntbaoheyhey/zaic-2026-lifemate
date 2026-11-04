@@ -168,7 +168,9 @@ ENTRYPOINT = "cuda_lora_audio.py"
     kernel.mkdir()
     write(kernel / "notebook.ipynb", notebook)
     write(kernel / "kernel-metadata.json", metadata)
-    check = preflight(kernel / "notebook.ipynb", control / "dataset", [dataset])
+    check = preflight(
+        kernel / "notebook.ipynb", control / "dataset", extra_datasets=[dataset]
+    )
     record = {
         "id": job_id,
         "status": "prepared-not-submitted",

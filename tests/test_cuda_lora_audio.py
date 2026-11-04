@@ -261,6 +261,6 @@ prepared = {"config": {"synthetic": True}}
                     }
                 )
             )
-            report = preflight(notebook, dataset, [extra])
+            report = preflight(notebook, dataset, extra_datasets=[extra])
             self.assertEqual(len(report["layouts"]), 4)
             self.assertTrue(all(x["passed"] for x in report["layouts"]))

@@ -1,4 +1,11 @@
-# LifeMate v7 — Phiên A; tiếp tục xử lý trial Kaggle hiện tại
+# LifeMate v7.2 — Phiên C, worktree deploy
+
+- Lệnh mới nhất 2026-11-04T14:04:03+07:00: người dùng yêu cầu “tiếp tục công việc”; C user_paused=false, lịch C ACTIVE. Ưu tiên PIPELINE-01 theo codex-v7.3-C-addon.md, không chờ gate; giữ claim và job hiện có, không tạo trùng.
+- Lệnh mới nhất 2026-11-04T12:43:59+07:00: người dùng yêu cầu “tạm dừng”; C user_paused=true, lịch C PAUSED. Không build/push job mới hoặc tiếp tục nghiên cứu; giữ nguyên job Kaggle và claim running. PIPELINE-01 chưa build; chỉ tiếp tục sau lệnh người dùng.
+- Lệnh tiếp tục mới nhất 2026-11-04T11:21:34+07:00: người dùng yêu cầu tiếp tục phiên C; user_paused=false, lịch C ACTIVE. Xử lý job hiện có, tiếp tục C1–C4 theo v7.1 và pool v7.2; không chạy trùng A/B.
+- Chỉ thị hiện hành của worktree này: Phiên C theo `research/lifemate/codex-v7.1-C.md`; làm một mình, chỉ commit/push `codex/lifemate-deploy`, quản lý HANDOFF-deploy/deploy-state/cuda. Các mục riêng Phiên A được merge bên dưới chỉ là bối cảnh, không chuyển vai trò C.
+- Tài khoản v7.2 mới nhất: đọc `research/lifemate/codex-v7.2-accounts.md`; dùng chung acc1–acc7, tối đa3 account/phiên, mkdir lock + atomic claims trước mọi push, loại trừ unavailable và chọn quota cao nhất đủ ước tính+3giờ. Không đọc accounts.json nữa; claim phiên khác chỉ được giải phóng khi terminal và quá expected_end30phút.
+- Acc6/acc7 chỉ dùng sau onboarding CPU rồi GPU≤5phút xác nhận T4×2; kiểm claim trước để không chạy trùng. Mọi notebook/dataset private, nhắc Share group Zalo AI Challenge 2026.
 
 - Chỉ thị mới nhất v8: `research/lifemate/codex-v8-P.md` thay vai trò A/C bằng P; user_paused=false, pool acc1–acc8 (acc6 unavailable), tiếp quản deploy/Docker/latency, giữ một lịch A mỗi giờ và tắt lịch C đã gộp vào P; ưu tiên soft deadline, không push trùng hoặc chạm job R.
 - Lệnh mới nhất 2026-11-04T14:02:33+07:00: người dùng yêu cầu “tiếp tục”; phiên A user_paused=false, đúng lịch A mỗi giờ ACTIVE với v7.3. Tiếp tục PIPELINE-01, không tạo job trùng, giữ ngoại lệ chưa qua cổng timeout.

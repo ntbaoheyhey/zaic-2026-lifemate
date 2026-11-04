@@ -1,4 +1,4 @@
-"""Download pinned original models on Kaggle and seal a weights-free template."""
+"""Download pinned base models and seal an optionally premerged ASR template."""
 
 import argparse
 import json
@@ -33,6 +33,13 @@ def main():
 
     registry = json.loads((package / "configs/models.json").read_text())
     template_hash = digest(package / "package.json")
+    merged = manifest.get("merged_checkpoints", {})
+    if set(merged) - {"asr"}:
+        raise ValueError("Unsupported uploaded model role")
+    if "asr" in merged:
+        from cuda_asr_handoff import verify_staged_asr
+
+        verify_staged_asr(package, manifest)
     for role, key, target in (
         ("model", manifest["model_key"], package / manifest["model_directory"]),
         ("asr", "qwen3-asr", args.cache / "asr-original"),
@@ -44,6 +51,8 @@ def main():
             or pin["revision"] != entry["base_revision"]
         ):
             raise ValueError("Template model differs from allowlisted base pin")
+        if role in merged:
+            continue
         if target.exists():
             raise ValueError("Model target already exists; preserve old run")
         info = HfApi().model_info(
@@ -70,11 +79,12 @@ def main():
             json.dumps({"role": role, "verified_files": len(verified["files_sha256"])}),
             flush=True,
         )
-    convert(
-        args.cache / "asr-original",
-        package / manifest["asr_directory"],
-        registry["qwen3-asr"],
-    )
+    if "asr" not in merged:
+        convert(
+            args.cache / "asr-original",
+            package / manifest["asr_directory"],
+            registry["qwen3-asr"],
+        )
     manifest["requires_model_download"] = False
     manifest["template_sha256"] = template_hash
     manifest["files_sha256"] = {

@@ -3,10 +3,16 @@ import hashlib
 import sys
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cuda_audio import summarize_audio
-from cuda_gate_report import decide_gate, verify_evidence
+from cuda_gate_report import (
+    decide_gate,
+    latency_report,
+    verify_evidence,
+    verify_reference,
+)
 from prepare_kaggle_v5_audio import apply_best_snapshot
 from prepare_submission_package import best_config
 
@@ -107,18 +113,228 @@ class CudaGateReportTests(unittest.TestCase):
             {"hash": "fixed"},
         ]
 
+    def reference(self, score=15):
+        return {
+            "id": "synthetic-A-control",
+            "platform": "kaggle",
+            "provenance_verified": True,
+            "samples": 152,
+            "cuda_score_with_recorded_timeouts": score,
+            "gate_run_fingerprint": "verified-run",
+        }
+
     def test_gate_boundaries_and_no_smoke_promotion(self):
         measured = verify_evidence(*self.fixture())
         measured["timeouts"] = 3
-        self.assertTrue(decide_gate(measured, 14, 15)["passed"])
+        self.assertTrue(decide_gate(measured, 14, self.reference())["passed"])
         measured["timeouts"] = 4
-        self.assertFalse(decide_gate(measured, 14, 15)["passed"])
+        self.assertFalse(decide_gate(measured, 14, self.reference())["passed"])
         measured["timeouts"] = 0
-        self.assertFalse(decide_gate(measured, 13.999, 15)["passed"])
+        self.assertFalse(decide_gate(measured, 13.999, self.reference())["passed"])
         for count in (2, 20):
             with self.subTest(smoke=count):
                 smoke = verify_evidence(*self.fixture(count))
-                self.assertFalse(decide_gate(smoke, 100, 0)["passed"])
+                self.assertFalse(decide_gate(smoke, 100, self.reference(0))["passed"])
+
+    def test_mac_missing_or_smoke_reference_cannot_authorize_full152(self):
+        measured = verify_evidence(*self.fixture())
+        gate = decide_gate(measured, 100)
+        self.assertFalse(gate["passed"])
+        self.assertIn("requires-matching-Kaggle152-reference", gate["reasons"])
+        for reference in (
+            0,
+            {**self.reference(), "platform": "mac"},
+            {**self.reference(), "samples": 20},
+            {**self.reference(), "provenance_verified": False},
+        ):
+            with self.subTest(reference=reference), self.assertRaises(ValueError):
+                decide_gate(measured, 100, reference)
+
+    def comparison_fixture(self):
+        candidate = {
+            **self.reference(),
+            "best_sha256": "best",
+            "configuration": {"timeout": 30},
+            "cuda_runtime_overrides": {},
+            "selection_sha256": "ids",
+            "input_sha256": "input",
+            "package_sha256": "models-source-bank",
+            "runtime": {
+                "gpu_name": "Tesla T4",
+                "dtype": "float16",
+                "torch_version": "2.11.0+cu130",
+                "cuda_version": "13.0",
+                "packages": {"transformers": "5.13.0"},
+            },
+            "requirements_sha256": "pip-freeze",
+        }
+        return candidate
+
+    def test_reference_binds_ids_dtype_gpu_and_dependency_versions(self):
+        candidate = self.comparison_fixture()
+        verify_reference(candidate, copy.deepcopy(candidate))
+        for key in (
+            "selection_sha256",
+            "input_sha256",
+            "requirements_sha256",
+        ):
+            changed = copy.deepcopy(candidate)
+            changed[key] = "different"
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_reference(candidate, changed)
+        for key, value in (
+            ("gpu_name", "A100"),
+            ("dtype", "bfloat16"),
+            ("torch_version", "different"),
+            ("cuda_version", "different"),
+            ("packages", {"transformers": "different"}),
+        ):
+            changed = copy.deepcopy(candidate)
+            changed["runtime"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_reference(candidate, changed)
+
+    def test_control_may_differ_in_model_or_controller_with_verified_provenance(self):
+        candidate = self.comparison_fixture()
+        reference = copy.deepcopy(candidate)
+        reference.update(
+            best_sha256="base-ASR-control",
+            package_sha256="control-models-source-bank",
+            configuration={"timeout": 30, "fewshot_token_budget": 2048},
+        )
+        candidate["configuration"]["fewshot_token_budget"] = 1024
+        candidate["cuda_runtime_overrides"] = {"fewshot_token_budget": 1024}
+        comparison = verify_reference(candidate, reference)
+        self.assertEqual(
+            comparison["changed_fields"],
+            [
+                "best_sha256",
+                "configuration",
+                "cuda_runtime_overrides",
+                "package_sha256",
+            ],
+        )
+        self.assertFalse(comparison["identical_candidate_claim"])
+
+    def test_comparison_rejects_incomplete_or_unverified_either_run(self):
+        for side in (0, 1):
+            for key, value in (
+                ("provenance_verified", False),
+                ("platform", "mac"),
+                ("samples", 20),
+                ("best_sha256", None),
+                ("configuration", {}),
+                ("package_sha256", None),
+            ):
+                pair = [self.comparison_fixture(), self.comparison_fixture()]
+                pair[side][key] = value
+                with self.subTest(side=side, key=key), self.assertRaises(ValueError):
+                    verify_reference(*pair)
+
+    def test_matching_but_missing_runtime_versions_cannot_authorize_comparison(self):
+        for key in ("torch_version", "cuda_version", "packages", "gpu_name", "dtype"):
+            candidate = self.comparison_fixture()
+            del candidate["runtime"][key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_reference(candidate, copy.deepcopy(candidate))
+
+    def latency_fixture(self):
+        metrics = {
+            "details": [
+                {
+                    "id": f"sample-{i}",
+                    "score": 1.0 if i < 5 else 0.0,
+                    "state_match": i < 5,
+                    "gold_calls": 0 if i < 10 else 1,
+                }
+                for i in range(152)
+            ]
+        }
+        evidence = {
+            **self.comparison_fixture(),
+            "models_sha256": "same-ASR2-and-LLM",
+            "selection_sha256": hashlib.sha256(
+                "\n".join(d["id"] for d in metrics["details"]).encode()
+            ).hexdigest(),
+            "cuda_score_with_recorded_timeouts": 500 / 152,
+            "timeouts": 0,
+            "execution_errors": 0,
+            "p95_seconds": 29.0,
+        }
+        return evidence, copy.deepcopy(evidence), metrics, copy.deepcopy(metrics)
+
+    def test_latency_requires_two_seconds_or_three_timeouts_with_score_guard(self):
+        candidate, control, metrics, old_metrics = self.latency_fixture()
+        candidate["p95_seconds"] = 27.0
+        report = latency_report(candidate, control, metrics, old_metrics)
+        self.assertTrue(report["passed"])
+        self.assertFalse(report["best_updated"])
+        self.assertEqual(report["paired"]["ci95"], [0, 0])
+        candidate["p95_seconds"] = 27.001
+        self.assertFalse(
+            latency_report(candidate, control, metrics, old_metrics)["passed"]
+        )
+        control["timeouts"] = 3
+        for d in old_metrics["details"][-3:]:
+            d["timed_out"] = True
+        self.assertTrue(
+            latency_report(candidate, control, metrics, old_metrics)["passed"]
+        )
+
+    def test_latency_lower_confidence_bound_is_strict_and_timeout_scores_count(self):
+        candidate, control, metrics, old_metrics = self.latency_fixture()
+        candidate["p95_seconds"] = 25.0
+        with patch(
+            "cuda_gate_report.paired_bootstrap", return_value={"ci95": [-1.0, 1.0]}
+        ):
+            self.assertFalse(
+                latency_report(candidate, control, metrics, old_metrics)["passed"]
+            )
+        metrics["details"][0]["timed_out"] = True
+        candidate["cuda_score_with_recorded_timeouts"] = 400 / 152
+        candidate["timeouts"] = 1
+        result = latency_report(candidate, control, metrics, old_metrics)
+        self.assertLess(result["paired"]["delta_points"], 0)
+        self.assertFalse(result["checks"]["ci95_lower_above_minus_one"])
+
+    def test_latency_rejects_model_changes_and_preserves_empty_timeout_guards(self):
+        candidate, control, metrics, old_metrics = self.latency_fixture()
+        candidate["p95_seconds"] = 25.0
+        candidate["models_sha256"] = "different-ASR"
+        self.assertFalse(
+            latency_report(candidate, control, metrics, old_metrics)["checks"][
+                "same_models"
+            ]
+        )
+        candidate["models_sha256"] = control["models_sha256"]
+        candidate["timeouts"] = 4
+        self.assertFalse(
+            latency_report(candidate, control, metrics, old_metrics)["checks"][
+                "timeouts_increase_at_most_three"
+            ]
+        )
+        for d in metrics["details"][:3]:
+            d["score"] = 0.0
+        candidate["cuda_score_with_recorded_timeouts"] = 200 / 152
+        self.assertFalse(
+            latency_report(candidate, control, metrics, old_metrics)["checks"][
+                "empty_regression_at_most_two"
+            ]
+        )
+
+    def test_latency_rejects_unbound_partial_duplicate_or_forged_scores(self):
+        for change in ("id", "partial", "duplicate", "aggregate"):
+            candidate, control, metrics, old_metrics = self.latency_fixture()
+            if change == "id":
+                metrics["details"][0]["id"] = "other"
+            elif change == "partial":
+                metrics["details"].pop()
+            elif change == "duplicate":
+                metrics["details"][0]["id"] = metrics["details"][1]["id"]
+            else:
+                candidate["cuda_score_with_recorded_timeouts"] = 100
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                latency_report(candidate, control, metrics, old_metrics)
 
     def test_partial_reordered_or_mismatched_sources_fail(self):
         for kind in ("partial", "reordered", "source", "config", "selection", "gold"):
@@ -150,9 +366,11 @@ class CudaGateReportTests(unittest.TestCase):
         measured = verify_evidence(*self.fixture())
         for key in ("execution_errors", "uncertain_tool_calls"):
             with self.subTest(key=key):
-                self.assertFalse(decide_gate({**measured, key: 1}, 100, 0)["passed"])
+                self.assertFalse(
+                    decide_gate({**measured, key: 1}, 100, self.reference(0))["passed"]
+                )
         measured["validation"]["unknown_state_hashes"] = 1
-        self.assertFalse(decide_gate(measured, 100, 0)["passed"])
+        self.assertFalse(decide_gate(measured, 100, self.reference(0))["passed"])
 
     def test_missing_or_excess_real_cuda_tensor_count_is_rejected(self):
         for value in (None, 5_000_000_000):
@@ -175,7 +393,7 @@ class CudaGateReportTests(unittest.TestCase):
         measured = verify_evidence(*self.fixture())
         for value in (float("nan"), float("inf"), -1, 101):
             with self.assertRaises(ValueError):
-                decide_gate(measured, value, 15)
+                decide_gate(measured, value, self.reference())
 
     def test_cuda_budget_change_requires_frozen_declaration_and_keeps_best(self):
         data = self.fixture()

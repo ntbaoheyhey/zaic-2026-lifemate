@@ -12,6 +12,15 @@ from kaggle_public_shards import require_public_reference
 
 
 class PublicGateTests(unittest.TestCase):
+    def test_historical_mac_gate_cannot_authorize_new_public_or_docker(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, _, run, report, _ = self.fixture(Path(tmp))
+            for key in ("policy", "reference_platform", "reference_run_fingerprint"):
+                changed = copy.deepcopy(report)
+                changed["gate"].pop(key)
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    require_public_reference(run, changed)
+
     def trial_fixture(self, root):
         notebook, deployment, run, report, package = self.fixture(root)
         document = json.loads(notebook.read_text())
@@ -106,7 +115,13 @@ class PublicGateTests(unittest.TestCase):
             "id": "synthetic-gate",
             "samples": 152,
             "provenance_verified": True,
-            "gate": {"passed": True, "reasons": []},
+            "gate": {
+                "passed": True,
+                "reasons": [],
+                "policy": "kaggle-only-v7",
+                "reference_platform": "kaggle",
+                "reference_run_fingerprint": "verified-reference",
+            },
             "template_sha256": template,
             "gate_run_fingerprint": hashlib.sha256(
                 json.dumps(run, sort_keys=True).encode()
@@ -238,6 +253,28 @@ class PublicGateTests(unittest.TestCase):
                     (package / "unexpected.py").write_text("# not measured\n")
                 with self.assertRaises(ValueError):
                     frozen_backend_plan(notebook, deployment, run, report, package)
+
+    def test_convolution_release_preserves_backend_and_requires_full_passed_gate(self):
+        for change in (None, "source", "failed-gate", "smoke"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                args = self.fixture(Path(tmp), "cuda_fla_conv.py")
+                _notebook, deployment, run, report, package = args
+                if change is None:
+                    plan = frozen_backend_plan(*args)
+                    self.assertEqual(plan["entrypoint"], "scripts/cuda_fla_conv.py")
+                    self.assertEqual(
+                        plan["requirements"],
+                        ["flash-linear-attention==0.6.0", "fla-core==0.6.0"],
+                    )
+                    continue
+                if change == "source":
+                    (package / "scripts/cuda_fla_conv.py").write_text("# drift\n")
+                elif change == "failed-gate":
+                    report["gate"]["passed"] = False
+                else:
+                    deployment["samples"] = run["samples"] = 20
+                with self.assertRaises(ValueError):
+                    frozen_backend_plan(*args)
 
     def test_smoke_requires_five_samples_and_identical_gpu_model_source(self):
         with tempfile.TemporaryDirectory() as tmp:
