@@ -1,9 +1,13 @@
-# Báo cáo Phiên C v7.3 — 2026-11-04T12:43:59+07:00
+# Báo cáo Phiên C v7.3 — 2026-11-04T14:25:01+07:00
 
-Đã tạm dừng theo người dùng: user_paused=true và lịch C PAUSED. Không hủy job Kaggle hoặc giải phóng claim đang chạy.
+PIPELINE-01 đã build linux/amd64 từ runtime v7-c-py313-02. Gói57file khớp toàn bộ hash source/checkpoint A yêu cầu; không đổi BEST. CPU structural2 PASS:2input/2audio, không nạp model.
 
-PIPELINE-01 đã có request với BEST C1+L3+E5+L5+ASR2, source và checkpoint ghim; gate_passed=false. Đã lưu chỉ thị bổ sung. Chưa build image, chưa tạo job smoke mới; request vẫn requested. Docker daemon không chạy tại lần kiểm trước khi dừng.
+Docker save đã xong: outputs/release/pipeline-01/pipeline-01-chua-qua-cong-timeout.tar (13506831360byte).
+SHA256: 9c7c7599efeff054036f5af16fefefb40e67583bc3587405005a9276e34cfa19.
+README tiếng Việt9bước và SHA256SUMS có trong cùng thư mục. Chưa bàn giao done vì smoke5 v73-c-pipeline01-s5-01 acc3 vẫn RUNNING lúc14:23:21; kiểm tiếp từ14:33:21.
 
-Khi được tiếp tục, ưu tiên Docker linux/amd64 từ runtime v7-c-py313-02, CPU structural2 và Kaggle smoke5 cùng entrypoint/pip; README và tên release phải ghi “chưa qua cổng timeout”. Giữ watchdog30; người dùng tự upload Drive.
+Gate FAIL: control152 có10timeout, vượt3. README/tên image ghi “chưa qua cổng timeout”. Frozen source dùng FP16 trên T4, tự chọn BF16 trên A30; không chứng minh chất lượng/latency A30.
 
-Job latency flaconv-s20-02 trên acc5 giữ nguyên; trạng thái remote cuối cùng đã ghi là RUNNING lúc 12:32:48, chưa kiểm mới trong thao tác dừng. BEST không đổi; control A152 có10/152 timeout, cổng chưa đạt.
+Nhánh latency flaconv-s20-02 lỗi cache lúc startup,0prediction, đã ghi đúng1journal. Sửa cache view và kiểm581unittest/Ruff PASS; flaconv-s20-03 acc1 RUNNING từ14:21:17, kiểm từ14:31:20; lỗi lần3 thì dừng nhánh.
+
+Mọi model run trên Kaggle. Người dùng tự upload Drive; không nộp portal, không dọn disk, không thay state/lịch A/B.

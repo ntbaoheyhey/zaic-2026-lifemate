@@ -3,7 +3,7 @@
 Người dùng đã cho tiếp tục; C user_paused=false, đúng lịch C ACTIVE. Ưu tiên PIPELINE-01.
 PIPELINE-01 in_progress; image linux/amd64 và CPU structural2 PASS, không model Mac.
 Tar 13.506.831.360 byte đã xuất, manifest Docker/OCI đúng image và SHA256 9c7c7599…34cfa19.
-Smoke5 v73-c-pipeline01-s5-01 private acc3; kiểm tiếp từ 14:22:53, cách status ít nhất10phút.
+Smoke5 v73-c-pipeline01-s5-01 private acc3; kiểm tiếp từ 14:33:21, cách status ít nhất10phút.
 ## BEST
 C1+L3+E5+L5+ASR2 giữ nguyên. Control A152:22,730263điểm,10timeout,0lỗi; gate FAIL.
 PIPELINE-01 được ngoại lệ build trước gate/final_candidate; README/tên release ghi “chưa qua cổng timeout”.
