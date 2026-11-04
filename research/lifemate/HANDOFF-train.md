@@ -1,10 +1,10 @@
 # HANDOFF v7.2 Phiên B (Train) — 2026-11-04T10:18:42+07:00
 ## Job Kaggle đang chạy
 - B ACTIVE theo codex-v7.1-B.md và codex-v7.2-accounts.md; lịch B đúng id ACTIVE. Không dọn disk, không model Mac, không sửa state/reservation A/C.
-- acc4 v6-ft-main-epoch-01 RUNNING lúc10:24:45; tiến độ cũ179/307, budget đến khoảng11:32:56. Kiểm tiếp không trước10:39:45.
+- acc4 v6-ft-main-epoch-01 RUNNING lúc10:24:45; tiến độ191/307 xác minh10:32:53, budget đến khoảng11:32:56. Kiểm tiếp không trước10:39:45.
 - Smoke common-s2-01 trên acc5 COMPLETE; đủ2 ví dụ/47 completion token, đúng T4×2, FP16 và tất cả pip/torch của train, loss0,2190969 chỉ là smoke.
-- acc6/acc7: CPU smoke private PASS; GPU smoke private đã push, giới hạn300giây; kiểm tiếp10:41:34. B đang giữ đúng3 tài khoản gồm acc4.
-- Fast48 đã preflight4 PASS; chờ onboarding xong để chọn lại tài khoản đủ quota lớn nhất, chưa push.
+- acc7 CPU/GPU PASS T4×2 và Internet; claim done. acc6 GPU ERROR thiếu nvidia-smi dù remote metadata T4×2; claim failed + unavailable, chờ kiểm quyền GPU/phone.
+- Fast48 đã preflight4 PASS; onboarding xong, chọn lại tài khoản đủ quota lớn nhất trước push.
 ## Model đã giao cho A
 - llm-ft-fast-01: kaggle_source PEFT checkpoint-000131, hash adapter/config/progress đã kiểm trên Kaggle, heldout gốc0,088440794. Chưa có đánh giá agent CUDA.
 - asr-ft-epoch2-01: nguồn FP16 asr-lora-result/merged-asr, weight301ea95a… và7artifact đã kiểm. Metadata native và local chuẩn hoá có bộ hash riêng.
@@ -26,7 +26,7 @@
 - acc4 main còn chạy; cập nhật giờ thực sau terminal. Không dùng training wall time thay quota khi thiếu mẫu trước/sau.
 ## Việc người dùng làm
 - Với notebook/dataset private đã push: mở Share, thêm group Zalo AI Challenge 2026 quyền xem. Link chỉ trong metadata local và train-state/share_actions, không commit danh tính.
-- Common-s2-01 đã gửi trước; fast48 chưa push tại lúc ghi handoff, sẽ cập nhật ngay khi có kết quả gửi.
+- Người dùng kiểm phone verification/quyền GPU acc6; chưa dùng acc6 tới khi smoke GPU đạt. Share các smoke mới cho group Zalo AI Challenge 2026.
 ## Kiểm 7 tài khoản (quét theo yêu cầu10:25 VN)
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
@@ -35,5 +35,5 @@
 | acc3 | OK | OK | Đã có run T4×2 | 25.3 | A trial đang chạy |
 | acc4 | OK | OK | Đã có run T4×2 | 19.73 | B train chính đang chạy |
 | acc5 | OK | OK | Đã có run T4×2 | 27.55 | Common smoke đã xong |
-| acc6 | OK | OK | Chờ smoke | 30.0 | CPU smoke PASS; GPU smoke đang kiểm |
-| acc7 | OK | OK | Chờ smoke | 30.0 | CPU smoke PASS; GPU smoke đang kiểm |
+| acc6 | OK | OK | ERROR / unavailable | 30.00 | Thiếu nvidia-smi dù yêu cầu T4×2; kiểm phone/GPU, chưa dùng |
+| acc7 | OK | OK | PASS T4×2 + Internet | 30.00 | CPU và GPU smoke private đều PASS |
