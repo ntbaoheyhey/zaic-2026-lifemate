@@ -12,7 +12,7 @@ from cuda_latency import digest
 from diagnose_runs import effective, paired_bootstrap
 from prepare_cuda_release import runtime_constraints
 from prepare_kaggle_v5_audio import apply_best_snapshot
-from submission_entrypoint import validate_predictions
+from submission_entrypoint import runtime_config, validate_predictions
 
 from lifemate.data import (
     load_runtime,
@@ -25,13 +25,27 @@ from lifemate.fewshot import FewShotBank
 
 
 def verify_evidence(
-    predictions, traces, summary, run, package, best, ids, bank_pin, cuda_overrides=None
+    predictions,
+    traces,
+    summary,
+    run,
+    package,
+    best,
+    ids,
+    bank_pin,
+    cuda_overrides=None,
+    *,
+    soft_deadline_seconds=None,
 ):
     """Require recorded CUDA evidence and exact paired IDs, including every timeout."""
     if len(ids) not in {2, 20, 152} or len(set(ids)) != len(ids):
         raise ValueError("Only smoke2, smoke20 or complete152 dev-A can be reported")
     validation = validate_predictions(predictions, traces, ids)
     expected = apply_best_snapshot(package, best, bank_pin, cuda_overrides)
+    if soft_deadline_seconds is not None:
+        expected["config"] = runtime_config(
+            {**expected["config"], "soft_deadline_seconds": soft_deadline_seconds}
+        )
     if package.get("cuda_runtime_overrides", {}) != (cuda_overrides or {}):
         raise ValueError("CUDA runtime override differs from the frozen deployment")
     if any(package.get(k) != expected[k] for k in ("best_id", "best_commit", "config")):
@@ -253,6 +267,19 @@ def latency_report(candidate, reference, metrics, reference_metrics):
     }
 
 
+def frozen_soft_deadline(deployment_run, record, package):
+    """Authorize the deadline only from the hash pinned before the upload."""
+    if "soft_deadline_seconds" not in package["config"]:
+        return None
+    frozen = Path(deployment_run).parent / "expected-package.json"
+    if not frozen.is_file() or digest(frozen) != record["frozen_package_sha256"]:
+        raise ValueError("Soft deadline requires the original frozen package")
+    config = json.loads(frozen.read_text())["config"]
+    if config != package["config"]:
+        raise ValueError("Returned configuration differs from the frozen upload")
+    return config["soft_deadline_seconds"]
+
+
 def measured_report(results, arm, root, manifest, deployment_run):
     record = json.loads(Path(deployment_run).read_text())
     if record.get("platform") != "kaggle":
@@ -291,6 +318,7 @@ def measured_report(results, arm, root, manifest, deployment_run):
         ids,
         bank_pin,
         record.get("cuda_runtime_overrides"),
+        soft_deadline_seconds=frozen_soft_deadline(deployment_run, record, package),
     )
     runtime = load_runtime(root, "train")
     catalog = tools_from_catalog(root, "train")

@@ -15,6 +15,7 @@ Notebook smoke5 acc5 COMPLETE: source/model/runtime trùng A0,5mẫu,0timeout,0l
 Docker outputs/release/pipeline-01/pipeline-01-chua-qua-cong-timeout.tar đã có SHA256/README; CPU2 và Kaggle smoke5 PASS theo C, gate vẫn FAIL.
 Hai job vừa nhận được journal đúng một dòng trong experiments.jsonl và một summary mỗi run; claim đã done.
 P1 full605unittest PASS; Ruff418file PASS. Watchdog hiện đã khôi phục call journal khi kill; không xóa call đã thực thi.
+Reporter local đã nhận soft24 chỉ từ expected-package.json đúng hash trước upload; thay đổi khác vẫn bị từ chối. Full608unittest với data BTC và Ruff419file PASS; không sửa snapshot Kaggle.
 Đã tích hợp commit train581a5b6 và deploy7d61049, giữ vai trò P khi giải xung đột; không sửa worktree R. README/CONTRIBUTING hướng về nhánh chung và PR riêng.
 Kiểm cộng tác:605unittest với data BTC, Ruff418file, liên kết tài liệu và quét11file thay đổi PASS; đường dẫn lịch sử cũ giữ nguyên theo phạm vi code đã được người dùng làm rõ.
 ## Kế tiếp

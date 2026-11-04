@@ -1,6 +1,8 @@
 import copy
 import hashlib
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -9,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cuda_audio import summarize_audio
 from cuda_gate_report import (
     decide_gate,
+    frozen_soft_deadline,
     latency_report,
     verify_evidence,
     verify_reference,
@@ -135,6 +138,57 @@ class CudaGateReportTests(unittest.TestCase):
             with self.subTest(smoke=count):
                 smoke = verify_evidence(*self.fixture(count))
                 self.assertFalse(decide_gate(smoke, 100, self.reference(0))["passed"])
+
+    def test_soft_deadline_requires_matching_frozen_configuration(self):
+        data = self.fixture(20)
+        data[4]["config"]["soft_deadline_seconds"] = 24.0
+        data[3]["config"]["controller"] = copy.deepcopy(data[4]["config"])
+        with self.assertRaises(ValueError):
+            verify_evidence(*data)
+        with tempfile.TemporaryDirectory() as directory:
+            frozen = Path(directory) / "expected-package.json"
+            frozen.write_text(json.dumps(data[4]))
+            record = {
+                "frozen_package_sha256": hashlib.sha256(frozen.read_bytes()).hexdigest()
+            }
+            deployment = Path(directory) / "run.json"
+            seconds = frozen_soft_deadline(deployment, record, data[4])
+            measured = verify_evidence(*data, soft_deadline_seconds=seconds)
+            self.assertEqual(measured["samples"], 20)
+            self.assertFalse(decide_gate(measured, 100)["passed"])
+            changed = copy.deepcopy(data[4])
+            changed["config"]["soft_deadline_seconds"] = 25.0
+            with self.assertRaisesRegex(ValueError, "configuration"):
+                frozen_soft_deadline(deployment, record, changed)
+            frozen.write_text(json.dumps(changed))
+            with self.assertRaisesRegex(ValueError, "original frozen"):
+                frozen_soft_deadline(deployment, record, changed)
+            frozen.unlink()
+            with self.assertRaisesRegex(ValueError, "original frozen"):
+                frozen_soft_deadline(deployment, record, data[4])
+
+    def test_soft_deadline_does_not_allow_other_changes_or_invalid_budget(self):
+        for change in (
+            {"soft_deadline_seconds": 30},
+            {"soft_deadline_seconds": -1},
+            {"soft_deadline_seconds": float("nan")},
+            {"soft_deadline_seconds": 24, "max_steps": 11},
+            {"soft_deadline_seconds": 24, "timeout": 31},
+            {"soft_deadline_seconds": 24, "block_repeated_calls": True},
+        ):
+            with self.subTest(change=change):
+                data = self.fixture(20)
+                data[4]["config"].update(change)
+                data[3]["config"]["controller"] = copy.deepcopy(data[4]["config"])
+                with self.assertRaises(ValueError):
+                    verify_evidence(
+                        *data, soft_deadline_seconds=change["soft_deadline_seconds"]
+                    )
+
+    def test_control_does_not_require_a_new_frozen_deadline_artifact(self):
+        data = self.fixture()
+        self.assertIsNone(frozen_soft_deadline("missing/run.json", {}, data[4]))
+        self.assertEqual(verify_evidence(*data)["samples"], 152)
 
     def test_mac_missing_or_smoke_reference_cannot_authorize_full152(self):
         measured = verify_evidence(*self.fixture())
