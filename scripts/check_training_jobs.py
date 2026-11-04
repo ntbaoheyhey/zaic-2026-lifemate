@@ -10,7 +10,7 @@ from pathlib import Path
 
 from autopilot_state import now, update_state
 
-ACCOUNTS = {"acc2", "acc4", "acc5"}
+ACCOUNTS = {"acc1", "acc2", "acc3", "acc4", "acc5", "acc6", "acc7"}
 STATUSES = {
     "QUEUED",
     "RUNNING",
@@ -18,9 +18,10 @@ STATUSES = {
     "ERROR",
     "CANCEL_REQUESTED",
     "CANCEL_ACKNOWLEDGED",
+    "CANCELLED",
     "NEW_SCRIPT",
 }
-TERMINAL = {"COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED"}
+TERMINAL = {"COMPLETE", "ERROR", "CANCEL_ACKNOWLEDGED", "CANCELLED"}
 
 
 def parse_status(output):
@@ -35,7 +36,7 @@ def parse_status(output):
 
 def query(job):
     if job["account"] not in ACCOUNTS:
-        raise ValueError("Only the three training accounts are allowed")
+        raise ValueError("Only the seven shared Kaggle accounts are allowed")
     ident = job["id"]
     if Path(ident).name != ident or ident in {"", ".", ".."}:
         raise ValueError("Invalid job ID")

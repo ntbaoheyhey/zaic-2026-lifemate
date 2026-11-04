@@ -1,11 +1,12 @@
 # LifeMate v7 — Phiên B (Train)
 
 - Chat B dùng worktree train và chỉ commit/push nhánh `codex/lifemate-train`; không merge main, force-push hoặc rewrite history.
-- Chỉ thị mới nhất: `research/lifemate/codex-v7.1-B.md` ghi đè mọi phần xung đột; tiếp tục B0–B5, nhường acc2 cho C theo accounts.json, mọi model run chỉ trên Kaggle.
+- Chỉ thị tài khoản mới nhất: `research/lifemate/codex-v7.2-accounts.md` ghi đè mọi phân chia/nhường cũ; dùng chung acc1–acc7 qua kaggle-claims.json, khóa mkdir trước mọi cập nhật/push, tối đa3 tài khoản/phiên, chọn quota lớn nhất đủ job+3h; không đọc handoff/accounts.json nữa.
+- Chỉ thị công việc: `research/lifemate/codex-v7.1-B.md` ghi đè mọi phần xung đột; tiếp tục B0–B5, mọi model run chỉ trên Kaggle.
 - Nguồn chỉ thị: `research/lifemate/codex-v7-B-kaggle-followup.md` ghi đè phần xung đột của `research/lifemate/codex-v7-B.md`.
 - Làm một mình, không helper/subagent/AI khác, orchestrator hoặc trình duyệt. Không dọn disk.
 - Đọc AGENTS, HANDOFF-train, train-state, outputs/BEST và handoff/models trước làm/sau nén; kiểm PID, command, start time thật.
-- Mọi train/inference/CER/gộp adapter/conversion của B chỉ trên Kaggle acc2/acc4/acc5. Không model run trên Mac.
+- Mọi train/inference/CER/gộp adapter/conversion của B chỉ trên Kaggle acc1–acc7 đã giữ chỗ theo v7.2. Không model run trên Mac.
 - Mac chỉ git, code, test/Ruff, preflight, đóng gói, CLI, chấm prediction CPU nhẹ; không tải model gộp lớn về rồi upload lại.
 - Mỗi tài khoản một GPU job; kiểm quota và inventory trước push, không gửi job dài khi còn dưới 3 giờ. Poll cách ít nhất 15 phút.
 - Notebook/dataset luôn private. Preflight bốn layout, notebook mới smoke ngắn trước run dài; nhắc Share group Zalo AI Challenge 2026 quyền xem.
