@@ -1,4 +1,4 @@
-# HANDOFF v8 Phiên R — 04/11/2026 16:21 VN — ACTIVE
+# HANDOFF v8 Phiên R — 04/11/2026 16:31 VN — ACTIVE
 ## Đang làm
 - Người dùng gửi codex-v8-R.md, cho tiếp tục; user_paused=false, đúng lịch B mỗi giờ ACTIVE theo v8 R đã xác minh. Làm một mình trong worktree train, nhánh codex/lifemate-train.
 - Các claim được chuyển A/C→P, B→R theo v8, giữ job/status. Chỉ R theo dõi acc7/acc8; không chạm job P hoặc tạo trùng.
@@ -18,7 +18,7 @@
 - R5 hoàn tất research-v8.md; chọn context ASR và constrained decoding sau audit lỗi parser. Không có audio-LLM mới được xác nhận đủ language/license/tensor/latency để chạy.
 ## Kế tiếp
 - R0 main terminal: thu metadata nhẹ rồi selected/boundary bằng collector đã có; chọn minimum heldout, kiểm4hash/tensor/CRC, smoke gộp rồi full trên Kaggle. Không tải/gửi lại9GB base.
-- R1 heldout-agent150 hash7230e71d…fb1876 độc lập train/E5/request-text; acc6 v8-r-fastpair-s2-02 RUNNING16:11, smoke2 paired E5/fewshot0, cap900s, status sau16:26. Runtime ghim BEST, PEFT0.21.2/FLA/exact-cache; s2-01 chỉ draft chưa push, giữ trong outputs.
+- R1 heldout-agent150 hash7230e71d…fb1876 độc lập train/E5/request-text. Smoke s2-02 ERROR trước chạy vì thiếu kernelspec Python; không có số đo model. Đã sửa, chuẩn bị s2-03, preflight4/521tests/Ruff PASS; s2-01 chỉ draft.
 - R1 scorer phân biệt zero-call đúng/false-empty/timeout/parser; R3/R4 guards bổ sung,521tests và Ruff PASS. Smoke đạt mới full150; gold không chứng minh nguyên nhân suy giảm audio.
 - R3/R4 đã chuẩn bị postproc mặc định tắt và scorer replay1yếu tố; rule chỉ931train ngoàiheldout150. Tên1association, đọc3association không cần argument; không fuzzy ID. Chờ paired150 để đo F1/state/empty, không dùng calibration làm số chất lượng.
 - R2 đang chạy ASR2 control/context cùngT4×2/FP16/pip; name recall tăng≥5 điểm phần trăm và CER không xấu mới giao P.

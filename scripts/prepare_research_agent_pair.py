@@ -181,7 +181,13 @@ print({k: record[k] for k in ("status", "samples", "completed_arms")})
     notebook = {
         "nbformat": 4,
         "nbformat_minor": 5,
-        "metadata": {},
+        "metadata": {
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            }
+        },
         "cells": [setup, install, measure],
     }
     tracked.mkdir(parents=True)
