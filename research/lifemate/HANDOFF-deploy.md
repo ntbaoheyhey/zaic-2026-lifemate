@@ -19,7 +19,7 @@ Hai notebook fs1024 chỉ đổi few-shot2048→1024; preflight4 PASS trên hash
 Acc2 rảnh, quota22,85/30 giờ đã query; ba nguồn acc3/acc1/acc5 đều403. Chờ quyền xem, chưa push.
 Chờ control/ASR2 audio152 của A trên acc1 để so cặp CI95 và quyết định latency; không chạy trùng baseline.
 Chưa có wheel causal-conv1d cp313/Torch2.11/CUDA13 trong5release đã kiểm; không build lâu. Exact-cache đã có trong nền.
-Đã ghi blocker sau3nguồn403; chuyển làm reporter, chỉ retry nguồn đúng1lần sau khoảng10phút hoặc sau Share.
+Người dùng xác nhận chưa Share; chỉ retry nguồn đúng1lần sau khi quyền đổi, hoặc chờ A trả acc3.
 ## Kaggle / Submission
 A sở hữu trial v7-a-pub-asr2-trial-01 trên acc3; request đang running-authorized-ungated-trial; C bỏ qua.
 Không đụng source/output trial hoặc reservation A/B; chưa có submission mới của C.
