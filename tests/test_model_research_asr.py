@@ -80,6 +80,7 @@ class ResearchASRTests(unittest.TestCase):
             research.require_v6_model_slot(state, 123)
 
     def test_b2_requires_completed_b_measurement(self):
+        Path("outputs").mkdir(exist_ok=True)
         with tempfile.TemporaryDirectory(dir="outputs") as directory:
             path = Path(directory)
             summary = self.summary()

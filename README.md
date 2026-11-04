@@ -8,9 +8,9 @@ Repository private của nhóm dùng để phát triển giải pháp ASR tiến
 
 BEST là **C1+L3+E5+L5+ASR2 FP16 + Qwen3.5-4B gốc**. Control trên Kaggle T4×2 đạt **22,730263** trên 152 mẫu dev-A audio, có **10 timeout/152**. PIPELINE-01 đã tạo đủ 634 dòng submission và được người dùng báo điểm public **22,59**. Public chỉ dùng ghi nhận kết quả, không dùng để tuning.
 
-PIPELINE-01 **chưa qua cổng timeout ≤3/152**. Docker và smoke5 đã hoàn tất; A30 chưa được kiểm. Adapter LLM fast bị loại do giảm chất lượng. Cờ `--soft-deadline-seconds` mặc định tắt; FLA smoke20 đã đạt điều kiện chạy tiếp, nhưng các thay đổi latency vẫn cần đánh giá đủ 152 mẫu trước khi đổi BEST.
+PIPELINE-01 **chưa qua cổng timeout ≤3/152**. Docker và smoke5 đã hoàn tất; A30 chưa được kiểm. Adapter LLM fast bị loại do giảm chất lượng. Cờ `--soft-deadline-seconds` mặc định tắt. FLA riêng, soft24 và tổ hợp FLA+soft27,5 đều đã bị loại sau đánh giá đủ152 mẫu; BEST không đổi. Xem [kết quả so cặp](research/lifemate/v8-p-latency-results.md).
 
-Phiên P phụ trách pipeline, đánh giá và submission; phiên R nghiên cứu, train và giao ứng viên. Xem [HANDOFF của P](research/lifemate/HANDOFF.md), [HANDOFF của R](research/lifemate/HANDOFF-train.md), [prompt P](research/lifemate/codex-v8-P.md) và [prompt R](research/lifemate/codex-v8-R.md). Các số Mac/v4 trong tài liệu cũ là lịch sử.
+Phiên P phụ trách pipeline, đánh giá và submission; phiên R nghiên cứu, train và giao ứng viên. Xem [bộ nhớ làm việc của P](research/lifemate/P-NOW.md), [HANDOFF của R](research/lifemate/HANDOFF-train.md), [prompt P](research/lifemate/codex-v8.1-P.md) và [prompt R](research/lifemate/codex-v8-R.md). Các số Mac/v4 trong tài liệu cũ là lịch sử.
 
 ## Bản đồ code
 

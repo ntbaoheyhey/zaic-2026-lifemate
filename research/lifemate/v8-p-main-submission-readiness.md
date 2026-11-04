@@ -19,3 +19,5 @@ Kế tiếp: nhận export ready và needs từ R; kiểm metadata/tensor/licens
 Kiểm tra mới:624 unittest với data BTC, Ruff429file PASS. Test tích hợp tạo đủ634 input giả lập, nguồn main/ASR giả lập và cả4 bố cục mount; kiểm BEST không đổi, gate FAIL không bị ghi thành PASS, và ứng viên sai snapshot/thiếu authorization bị từ chối. Đây là kiểm công cụ; chưa chạy model main hoặc sinh634 prediction thật.
 
 CI GitHub ở commit c5af999 báo27 lỗi môi trường: thiếu đường dẫn scripts và thiếu mlx/mlx_lm cho các test tensor/optimizer/checkpoint CPU. Workflow bổ sung PYTHONPATH=src:scripts và cài mlx[cpu]/mlx-lm[cpu]0.32.2, có wheel Linux được xác minh trên PyPI. Giữ nguyên test; không tải hoặc chạy checkpoint thật. Local624test với data BTC PASS; chế độ không có data BTC cũng PASS, skip2test cần dữ liệu. Kết quả Linux CI mới phải được kiểm riêng sau push.
+
+CI Linux37417c4 cài dependency thành công, chỉ còn1lỗi do test_b2_requires_completed_b_measurement tạo TemporaryDirectory trong outputs chưa tồn tại ở checkout sạch. Test nay tự tạo thư mục outputs, giữ nguyên các kiểm tra provenance;8test của module PASS từ cwd trống.
