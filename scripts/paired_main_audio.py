@@ -158,8 +158,6 @@ def main():
                     str(output),
                     "--cuda-attention",
                     "memory-efficient",
-                    "--cuda-dtype",
-                    "float16",
                 ]
                 entry.main()
                 summary = json.loads(output.with_suffix(".summary.json").read_text())

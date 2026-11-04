@@ -1,9 +1,13 @@
+import argparse
 import copy
+import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+import paired_main_audio as paired
 from paired_main_audio import (
     ArmWatchdog,
     PairedMainSample,
@@ -15,6 +19,88 @@ from test_submission_runtime import SyntheticSample
 
 
 class PairedMainTests(unittest.TestCase):
+    def test_complete_orchestration_accepts_frozen_control_cli(self):
+        stages = []
+        runtime = {
+            "gpu_name": "Tesla T4",
+            "dtype": "float16",
+            "torch_version": "pin",
+            "cuda_version": "pin",
+            "python_version": "pin",
+            "packages": {},
+            "attention_backend": "memory-efficient",
+        }
+
+        def frozen_entrypoint():
+            # This is the frozen control's public CLI, before explicit dtype was
+            # added. T4 already selects FP16; the paired runtime guard checks it.
+            parser = argparse.ArgumentParser()
+            for name in (
+                "package",
+                "input",
+                "split",
+                "output",
+                "dev-a-bundle",
+                "cuda-attention",
+            ):
+                parser.add_argument("--" + name, required=True)
+            parser.add_argument("--dev-a-limit", type=int, required=True)
+            args = parser.parse_args()
+            budget = paired.entry.runtime_config({"fewshot_token_budget": 2048})[
+                "fewshot_token_budget"
+            ]
+            stages.append((Path(args.output).stem, args.dev_a_limit, budget))
+            Path(args.output).with_suffix(".summary.json").write_text(
+                json.dumps(
+                    {
+                        **runtime,
+                        "samples": args.dev_a_limit,
+                        "execution_errors": 0,
+                        "watchdog_seconds": 30,
+                        "p50_seconds": 1,
+                        "p95_seconds": 2,
+                        "cuda_peak_observed_gib": 1,
+                        "timeouts": 0,
+                    }
+                )
+            )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            reference = root / "runtime.json"
+            reference.write_text(json.dumps(runtime))
+            output = root / "results"
+            argv = [
+                "paired-main",
+                "--package",
+                str(root),
+                "--bundle",
+                str(root),
+                "--output",
+                str(output),
+                "--runtime-reference",
+                str(reference),
+            ]
+            with (
+                patch.object(sys, "argv", argv),
+                patch.object(
+                    paired.entry, "runtime_config", lambda config: dict(config)
+                ),
+                patch.object(paired.entry, "main", frozen_entrypoint),
+            ):
+                paired.main()
+            progress = json.loads((output / "progress.json").read_text())
+            self.assertEqual(len(progress["stages"]), 4)
+        self.assertEqual(
+            stages,
+            [
+                ("smoke20-main-e5", 20, 2048),
+                ("smoke20-main-fs0", 20, 0),
+                ("audio152-main-e5", 152, 2048),
+                ("audio152-main-fs0", 152, 0),
+            ],
+        )
+
     def test_shared_worker_persists_and_real_timeout_preserves_calls(self):
         with tempfile.TemporaryDirectory() as tmp:
             worker = HardWatchdog(SyntheticSample, {}, seconds=0.15, startup=10)
