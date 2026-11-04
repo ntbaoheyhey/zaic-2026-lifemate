@@ -1,21 +1,20 @@
-# Báo cáo phiên B Train v7.2 — 2026-11-04T11:26:53+07:00
+# Báo cáo phiên B Train v7.2 — 2026-11-04T11:48:18+07:00
 
-B đã tiếp tục theo lệnh11:21; user_paused=false và đúng lịch B ACTIVE. Mọi model run ở Kaggle, dùng pool acc1–acc7 với khóa claim; hiện B giữ acc4 và acc7.
+B ACTIVE, lịch B ACTIVE. Đã resume train chính bằng job private v7-b-main-resume-01 trên acc7 lúc11:47:04, từ checkpoint205/307, giữ checkpoint200 tốt nhất. Budget7h; lần kiểm đầu12:02:04. Source, dữ liệu, optimizer/RNG, T4×2, FP16 và pip giữ nguyên.
 
-| Run | Trạng thái đã xác minh | Kết quả / bước tiếp |
+| Run | Kết quả đã xác minh | Bàn giao / bước tiếp |
 |---|---|---|
-| v6-ft-fast-epoch-01 | COMPLETE131/131 | Checkpoint131, heldout gốc0,088440794; kaggle_source PEFT và hash đã giao A |
-| v6-ft-main-epoch-01 | RUNNING11:21:04, log191/307 lúc10:32 | Budget dự kiến11:32:56; lấy metadata và checkpoint cùng optimizer/RNG khi terminal, resume nếu chưa đủ epoch |
-| v7-b-asr2-epoch-01 | COMPLETE792/792 | Checkpoint792, heldout0,451962382; nguồn merged FP16 đã giao A |
-| v7-b-llm-common-s2-01 | COMPLETE, smoke PASS | T4×2 FP16,2 ví dụ,47 completion token; smoke không phải chất lượng agent |
-| v7-b-llm-common-fast48-01 | Push private acc7 lúc11:23:08 | Dataset READY, preflight4, cùng notebook hash đã kiểm; budget4200giây, chờ đủ48 ví dụ |
+| v6-ft-fast-epoch-01 | COMPLETE131/131; checkpoint131, heldout gốc0,088440794 | Nguồn PEFT và hash đã giao A |
+| v6-ft-main-epoch-01 | ERROR do budget11h; observed207, saved205; best200 loss0,067689581 | Resume cùng provenance; epoch chưa hoàn tất |
+| v7-b-main-resume-01 | Push private acc7 lúc11:47:04, budget25200giây | Còn102 update; chọn best heldout rồi gộp trên Kaggle |
+| v7-b-asr2-epoch-01 | COMPLETE792/792; heldout0,451962382 | Nguồn merged FP16 đã giao A |
+| v7-b-llm-common-s2-01 | COMPLETE, smoke2 ví dụ PASS | Đúng runtime T4×2 FP16; smoke không phải agent quality |
+| v7-b-llm-common-fast48-01 | COMPLETE48 ví dụ,1262 token, loss0,088440794 | Token hash391164502c13…; chờ main48 cùng nền; dùng0,16h GPU |
 
-Loss gốc fast48 và main91 không so trực tiếp. Chỉ so trên bộ48 ví dụ train-heldout chung khi token hash, GPU/dtype/pip và provenance khớp. A quyết model bằng đánh giá agent CUDA; các số Mac cũ chỉ là lịch sử.
+Không so loss fast48 với main91. So sánh chung phải khớp token hash, GPU/dtype/pip và provenance. A quyết model bằng đánh giá agent CUDA; số Mac cũ chỉ lịch sử. Registry fast đã bổ sung common_heldout_cuda, giữ nguyên đánh giá A và BEST.
 
-ASR-mix4 đã render178 ví dụ ASR riêng thành712 lượt trong2.984 ví dụ train cap8072, heldout91 nguyên byte. Chờ main và bằng chứng chọn cấu hình. training_render_needed=false; chưa có bằng chứng overfit để chạy LR5e-5. Chưa có2 model bị A loại liên tiếp.
+Checkpoint200/205 đã kiểm đủ4 hash, CRC optimizer/RNG và16.232.448 tham số adapter. Resume preflight4,499 unittest và Ruff344 file PASS. Chỉ tải checkpoint nhỏ; không tải model gộp9GB về Mac. Main cũ thiếu quota chính xác ngay trước run nên chưa ghi GPU thực; quota sau18,58h. acc7 trước resume29,84h.
 
-acc7 đã PASS smoke T4×2 và Internet; quota30h lúc claim11:22. acc6 CPU PASS nhưng GPU ERROR thiếu nvidia-smi; unavailable cho tới khi kiểm lại đạt. Cần người dùng kiểm phone verification/quyền GPU acc6.
+ASR-mix4 đã chuẩn bị2.984 ví dụ cap8072, gồm712 lượt từ178 ASR riêng, heldout91 nguyên byte. Chờ B2/chọn cấu hình; training_render_needed=false, chưa có dấu overfit để chạy LR5e-5 hoặc2 model bị A loại liên tiếp.
 
-Kiểm code gần nhất:499 unittest, Ruff lint/format343 file PASS. Lần cập nhật này chỉ tài liệu/trạng thái. Không tải model gộp9GB về Mac, không đổi BEST/state A/C.
-
-Người dùng mở Share, thêm group Zalo AI Challenge 2026 quyền xem cho notebook và dataset fast48 private trên acc7, cùng các mục trong outputs/train-state.json → share_actions. Người dùng tự nộp submission khi phiên A/C báo đạt.
+acc6 unavailable do thiếu nvidia-smi trong GPU smoke; người dùng kiểm phone/GPU. acc7 đã PASS T4×2/Internet. Người dùng mở Share, thêm group Zalo AI Challenge 2026 quyền xem cho notebook/dataset resume và fast48 trên acc7; link trong train-state/share_actions local. Submission do A/C xử lý.
