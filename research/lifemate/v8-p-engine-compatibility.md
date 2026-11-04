@@ -1,13 +1,13 @@
 # P2 — Kiểm khả năng dùng engine, 04/11/2026
 
-Đây là kiểm metadata/source, chưa chạy model và không phải bằng chứng tốc độ hay chất lượng.
+Kiểm metadata/source đã được bổ sung bằng probe Kaggle02; đây không phải bằng chứng tốc độ hay chất lượng.
 Control cần Python 3.13, Torch 2.11.0+cu130, Transformers 5.13.0, Tokenizers 0.22.2,
 NumPy 2.1.3, T4×2 và FP16. Không đổi môi trường của các notebook đang chạy.
 
 | Engine | Bằng chứng | Quyết định hiện tại |
 | --- | --- | --- |
 | vLLM 0.33.0 | Wheel Linux có, nhưng ghim Torch 2.14.0 và Transformers ≥5.16.1. | Bỏ bản mới nhất vì khác runtime control. |
-| vLLM 0.25.0 | Wheel cp38-abi3 Linux x86_64; Torch 2.11.0, Transformers ≥5.5.3; source có Qwen3.5 hybrid và nhánh Triton/FLA. | Có thể kiểm tiếp; chưa xác nhận cài đủ wheel, chạy FP16 trên T4, bộ nhớ và khởi động <90 giây. |
+| vLLM 0.25.0 | Probe02 cài wheel và kiểm đúng runtime/checkpoint/tensor trên T4×2 FP16; engine chưa khởi động xong trong90giây. | Loại theo giới hạn khởi động; chưa có generation, số bộ nhớ ổn định hoặc phép đo latency/chất lượng. |
 | SGLang 0.5.23 | Wheel cp313 Linux có, nhưng ghim Torch 2.14.1 và Transformers 5.19.0. | Bỏ bản mới nhất vì khác runtime control. |
 | SGLang 0.5.11–0.5.17 | Torch 2.11.0 nhưng ghim Transformers 5.6.0, 5.8.1 hoặc 5.12.1. | Các bản đã kiểm không khớp Transformers 5.13.0. |
 | SGLang 0.5.18 | Torch 2.13.0 và Transformers 5.12.1. | Không khớp runtime control. |
@@ -39,3 +39,5 @@ Nguồn kiểm trực tiếp: [PyPI vLLM 0.25.0](https://pypi.org/pypi/vllm/0.25
 Probe tái lập ở `scripts/prepare_engine_probe.py` và `scripts/cuda_engine_probe.py`: chỉ Kaggle, wheel-only, pin Python/runtime/model theo control, xác minh SHA256 và tensor, FP16/2T4, prefix cache và CUDA graph. Ngắt cả process group sau90giây; model chỉ ở thư mục tạm Kaggle. Hai test gồm kill cả tiến trình con và chặn model trên Mac; full610unittest có data BTC và Ruff422file PASS. Chưa có kết quả GPU cho probe.
 
 Probe01 lỗi metadata trước khi chạy model, không chứng minh khả năng engine. Probe02 sửa kernelspec Python3 bằng snapshot mới; full615unittest có data BTC và Ruff422file PASS trước commit880b579. Không sửa notebook01 hoặc hai job hạn mềm đang chạy.
+
+Probe02 COMPLETE17:17:23, acc8 dùng0,12h theo quota trước/sau. Wheel/runtime, SHA256 checkpoint và4.659.865.088 tensor elements khớp control; watchdog90giây dừng cả process group ở bước engine-startup. Không kéo dài giới hạn hoặc thử lại khi chưa có bằng chứng mới. Kết quả ở `v8-p-vllm-probe-02-summary.json`; journal đúng một dòng, claim done. Không suy ra mọi cấu hình vLLM/T4 đều không hỗ trợ từ lần thử này.

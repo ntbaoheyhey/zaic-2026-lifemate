@@ -25,13 +25,13 @@ Kiểm cộng tác:605unittest với data BTC, Ruff418file, liên kết tài li�
 Ưu tiên FLA conv + soft27,5 dự báo full152: private acc2 version1 đã gửi16:55:58, quota21,74h/ước tính3h, preflight4 PASS. Source49e89c3 và snapshot control đóng băng; không sửa job soft24.
 Soft24 full152 đã gửi private acc3 version1 lúc16:17:23, quota21,76h/ước tính3h; preflight4 và source/model/runtime PASS. So cặp theo latency CI95lower>−1 và timeout giảm≥3 hoặc P95 giảm≥2giây, giữ guard empty/timeout.
 Đọc candidates.json của R theo thứ tự, tối đa2run/ứng viên; file đã có, chưa ứng viên. Main acc7 thuộc R; onboarding acc8 đã PASS theo HANDOFF R.
-P2 probe vLLM01 acc2 ERROR trước model do thiếu kernelspec.name; journal1row, claim failed. Bản02 đã sửa, preflight4 PASS, private acc8 version1 gửi17:06:53; giới hạn15phút GPU và90giây khởi động, chưa có kết quả engine.
+P2 vLLM02 COMPLETE nhưng loại: cài wheel/runtime, hash checkpoint và tensor PASS trênT4×2 FP16; engine quá90giây nên dừng cả process group, chưa sinh kết quả. Journal1row, claim acc8 done; không kéo dài giới hạn hoặc thử lại khi chưa có bằng chứng mới.
 ## Kaggle
-Snapshot17:07: soft24 full152 acc3 RUNNING17:04:32; tổ hợp soft27,5 acc2 RUNNING17:06:07; vLLM02 acc8 SUBMITTED17:06:53. FLA152 và probe01 đã chốt; không poll/chạm R.
+Snapshot17:18: soft24 full152 acc3 RUNNING17:15:05; tổ hợp soft27,5 acc2 RUNNING17:17:21. VLLM02 COMPLETE17:17:23 đã chốt; FLA152 và probe01 đã chốt; không poll/chạm R.
 Mỗi account một GPU job, mỗi phiên≤3claim, status cách≥10phút; mkdir lock và atomic claim trước push.
 ## Ngân sách
 Quota lúc claim: acc5 còn26,60h cho FLA152/ước tính3h; acc3 còn22,03h cho soft20/ước tính1h, kiểm lại15:51 vẫn22,03h. Soft smoke đã dùng0,27h theo quota trước/sau, acc3 còn21,76h; FLA152 đã dùng1,12h theo quota trước/sau, acc5 còn25,48h; tổ hợp soft27,5 acc2 còn21,74h lúc claim.
-Probe02 acc8 còn29,72h lúc claim, ước tính0,25h. Reset07/11 07:00VN; chưa dùng thêm dev-B/validation.
+Probe02 acc8 dùng0,12h theo quota trước/sau, còn29,60h. Reset07/11 07:00VN; chưa dùng thêm dev-B/validation.
 ## Reservation của phiên submission
 PIPELINE-01 đã hoàn tất; không chạy lại634. BEST đổi mới làm PIPELINE-0N, tối đa2bản/ngày; Docker khi tăng≥2 hoặc final_candidate.
 ## Đã bỏ qua vì bị cấm
