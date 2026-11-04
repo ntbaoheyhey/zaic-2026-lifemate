@@ -113,7 +113,7 @@ def main():
                     "fewshot_token_budget": 2048,
                 }
                 env = runtime.ToolEnv("train", ident, root=args.root)
-                checked, checked_trace = run_sample(
+                checked, checked_trace, _ = run_sample(
                     row, "train", args.root, catalog, env, model, **options
                 )
                 checked["id"] = ident
@@ -135,7 +135,7 @@ def main():
                     )
                 report["controls_verified"].append(ident)
                 env = runtime.ToolEnv("train", ident, root=args.root)
-                pred, trace = run_sample(
+                pred, trace, _ = run_sample(
                     row,
                     "train",
                     args.root,

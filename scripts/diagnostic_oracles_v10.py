@@ -142,7 +142,7 @@ def main():
             names = [c["name"] for c in row["label"]["tool_calls"]]
             wrapped = OracleBackend(backend, names, args.mode, env, catalog)
             started = time.monotonic()
-            prediction, trace = run_sample(
+            prediction, trace, _ = run_sample(
                 row,
                 "train",
                 args.root,

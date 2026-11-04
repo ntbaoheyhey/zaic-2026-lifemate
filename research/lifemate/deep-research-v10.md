@@ -25,7 +25,7 @@ flowchart LR
 7. Sửa argument giữ trajectory cho BEST54,73/main48,78; chọn prefix cho41,42/37,60. Các mức tăng không cộng (D-004/017).
 8. Heldout150 với44false-empty thuộc **fast FT**, không phải main; mọi mẫu nằm ngoài803nguồntrain FT (D-005/013).
 9. 142/924ví dụFT bước0 không-call đều là gold-empty; giả thuyết nhãn dừng đầu lượt sai bị bác bỏ trong artifact này (D-013/015).
-10. BM25 few-shot gold40,75, +8,50 CI95[1,93;14,86], nhưng false-empty15→22. Baseline BM25 khôngLLM23,18 (D-008/016).
+10. BM25 tăng gold+8,50 vàaudio+7,65đ vớiCI95 dương, nhưng false-empty audio17→32 nên chưa qua cổngKaggle. Baseline khôngLLM23,18 (D-008/016/021).
 
 Chi tiết và lệnh tái tạo: `d0-system-walkthrough.md`, `d1-measurement.md`, `d3-error-taxonomy.md`, `d4-data.md`. Nhãn364lỗi có predicted/gold calls lưu local, không commit/upload. Kiểm tay30BEST đồng ý25/30=83,33%; chưa coi nhãn heuristic là nguyên nhân duy nhất.
 
@@ -60,9 +60,9 @@ Không có bằng chứng scorer/runtime tự làm gold sai; không có nhãn fi
 
 | Phép thử đã đăng ký | Kết quả / quyết định |
 |---|---|
-| H1: BM25 few-shot, cùngmodel/bank/controller | Gold thắng; audio chờL. Chỉ gửi Kaggle nếu audio delta>0, CI95 dưới>−0,5 và empty không xấu quá2. |
+| H1: BM25 few-shot, cùngmodel/bank/controller | Gold+8,50; audio+7,65 CI95[2,19;13,49], nhưng false-empty+15. Giữ tín hiệu nghiên cứu, chưa gửi Kaggle do không đạt cổng empty≤+2. |
 | H2: nhắc lại đúng nhánh dừng rỗng ban đầu | Chờ Mac; control rerun phải khớp output đầu tiên trước can thiệp. Bao gồm cả gold-empty hợp lệ; gold tăng≥1 mới chạy audio. |
-| L: BoN train12×5 và grammar generation | Chờ bàn giao cuối. BoN là khả năng tìm quỹ đạo, chưa phải hiệu quảSFT; grammar là syntax, chưa phải semantic gain. |
+| L: BoN train12×5 và grammar generation | BoN41,67→45,83, chỉ1mẫu được thêm0,5; số mẫu đúng hoàn toàn5/12 không đổi. Chưa đủ bằng chứng để scale model chưa sửa. Grammar cả3cặp output giống nhau và đúng schema/semantic; chưa có gain. D-020/L-0024/0026. |
 
 D5 chọn hai giả thuyết; không mở vòng tuning mới trên dev-A. D5 ghi rõ giữ/loại/chưa đủ bằng chứng sau kết quả cuối.
 
@@ -89,10 +89,10 @@ L-0009/0014; tài liệu nguồn và trích dẫn trong L2. Dự phòng: giữ c
 |---|---|---:|
 | 1 —06–07/11 | RetrievalT4 cùngcontrol nếu Macaudio qua gate; giữ theoCI95 dưới>0, không thêm schema/replay lỗi, báo empty/timeout riêng | ≤4, mộtjob2T4≤2h |
 | 2 —07–09/11 | Grounding hoặc stop/ask riêng trêntrain-heldout; giữ khi state vàscore tăng, không chỉ giảmempty | ≤2 mỗi pilot |
-| 3 —09–11/11 | NếuBoN cóheadroom:256train×4rollout, replay/audit, SFTngắn, heldout paired; không có quỹ đạo đúng thì sửa dữ liệu trước | Sinh4,27–8,53 theo giả định15–30s/rollout; SFT≤2/pilot |
+| 3 —09–11/11 | Sau sửa grounding, chỉ khi pilot mới có thêm quỹ đạo đúng:256train×4rollout, replay/audit, SFTngắn, heldout paired; không có quỹ đạo đúng thì sửa dữ liệu trước | Sinh4,27–8,53 theo giả định15–30s/rollout; SFT≤2/pilot |
 | 4 —11–13/11 | ASRcontext/n-best cócăn cứ từgap cùngnền; grammar chỉ khipaired không giảmsemantic | ≤2 mỗi ablation |
 | 5 —14–16/11 | Regression/replay, latencyA30 nếu có quyền truy cập, đóng gói/provenance | Theo quota/thiết bị thật; không thuêGPU |
 
 Không train full trước đúng lệnh “train full”. Không đổiBEST trong đợt nghiên cứu. Inference cần watchdog30s; mọi latencyMac không phảiA30. Notebook/dataset private; người dùng chia sẻ group **“Zalo AI Challenge 2026”** khi có artifact mới cần BTC truy cập.
 
-**Mục tiêu90 chưa được dữ liệu hiện có hỗ trợ.** Gold chỉ31–32 cho cấu hình hiện tại, retrievalgold40,75, sửa toàn argument cùng cấu trúc còn dưới55. Muốn90 cần sửa đồng thời ý định, grounding, quỹ đạo, dừng và audio; chưa có thí nghiệm đo mức tăng tổng đó. Chốt báo cáo xong sẽ tạm dừng lịchD và chờ lựa chọn hướng, không tự mở train full.
+**Mục tiêu90 chưa được dữ liệu hiện có hỗ trợ.** Gold chỉ31–32 cho cấu hình hiện tại, retrievalgold40,75, sửa toàn argument cùng cấu trúc còn dưới55. Muốn90 cần sửa đồng thời ý định, grounding, quỹ đạo, dừng và audio; chưa có thí nghiệm đo mức tăng tổng đó. L đã hoàn tất và nhả Mac; D còn các phép đo đang chạy. Chốt báo cáo xong sẽ tạm dừng lịchD và chờ lựa chọn hướng, không tự mở train full.

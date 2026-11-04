@@ -1,10 +1,10 @@
-# D-NOW — v10 ACTIVE 2026-11-05T01:36:47+07:00
+# D-NOW — v10 ACTIVE 2026-11-05T02:34:02+07:00
 - Chỉ thị: codex-v10-D.md; CHONG-QUEN-CONTEXT.md; nhánh codex/lifemate-autopilot.
 - Đã xong D0/D1/D4; D3 BESTgold và fast-heldout150 có nhãn, manual30 và phản chứng nhóm.
 - D2 main gold152 COMPLETE31.469298;0timeout;D-017. L được nhả Mac01:25 cho BoN/grammar/audio.
-- Bước kế tiếp: sau L H1audio, claim Mac chạy empty-recheck rồi oracle names/sequence từng chunk≤45m; cuối cùng main Macaudio.
-- Mac không còn job D; theo dõi L qua outputs/handoff/research-v10.json; không lấy lock trước L.
-- Lock Mac tối đa2h; L cần45min train12 BoN sau lượt main của D; phối hợp research-v10.json.
+- Bước kế tiếp: theo dõi main-empty-recheck-03; chấm H2 khi xong, supervisor tiếp names4chunk/sequence4chunk; mainaudio sau.
+- D Mac RUNNING d10-main-oracle-chunks-03; session2005/PID6842; deadline04:28:07; chunk38≤45m.
+- L H1audio25.534670 vs17.881161,+7.653509 CI>0; falseempty32vs17 => khôngquaKagglegate. L nhảMac02:27.
 - Conversion verified:4205751296text params,5138201600total; main MLX giống control affine4bit; D-014.
 - Oracle/recheck scripts đã685unittest+Ruff PASS; supervisor run_plan_02.local.py; oracle/audio plan02/01 chunk38 đã sẵn.
 - Đĩa499GiB NORMAL; không tải thêm weights; không train full/đổiBEST.
@@ -18,9 +18,10 @@
 - BM25 noLLM23.179825;92/152 template cấu trúc trongtrain; không suy semantic overlap.
 - Báo cáo d0-system-walkthrough.md,d1-measurement.md,d4-data.md; trace/diagnostics outputs/v10-d/.
 - D3 đủ364nhãn lỗi/3arms; main wrongtool42/argument32/extra18; oracle nhóm+2.73/+11.16/+5.78; D-018.
-- D5 H1BM25gold40.753636 (+8.503218 CI>0),falseempty22vs15; L đã nhận yêu cầu audio. H2chờlock.
-- Mốc mainGold eb52c5b đãpush;685unittest+Ruff PASS(chunks03); D2/D5/D6 còn làm.
-- Handoff outputs/handoff/research-v10.json; L_done=false; không chạy lại job đã có kết quả.
+- D5 H1gold+8.50/audio+7.65 CI>0, audiofalseempty+15=>khôngquaKagglegate; D-021. H2-03đangchạy.
+- Mốc mainGold eb52c5b đãpush;687unittest+Ruff PASS(runners03); D2/D5/D6 còn làm.
+- Handoff outputs/handoff/research-v10.json; L_done=true; không chạy lại job đã có kết quả.
 - Nhãn local d3-labels.jsonl đủ364lỗi BESTgold/mainGold/fastHeldout; giữ manual override30.
 - D-019: FT falseempty đều decodedrỗng (mainGold7/mainAudio8/fast44), không phải câu xác nhận; H2 giữEOS/template.
-- D6 draft deep-research-v10.md1462từ; chờ D2/H2/L_done trước chốt≤5trang và pause lịch.
+- D6 draft≤5trang; D-030: BoNfullsuccess5/12 khôngtăng, grammar3pairsidentical; chờ D2/H2/H1audio/L_done.
+- Attempt02 FAILED trước canthiệp: run_sample trả3giátrị, scriptsunpack2; đãfix, thêm2integrationtests; output02giữnguyên.
