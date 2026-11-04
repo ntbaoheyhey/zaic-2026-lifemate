@@ -16,15 +16,15 @@ Khi cập nhật công việc, dùng ba dòng: **Đã làm / Tiếp theo / Đang
 | Agent | Schema động, history, tool loop, missing info | Chưa phân công |
 | Evaluation và Docker | Holdout, scorer, phân tích lỗi, chạy offline | Chưa phân công |
 
-Username của các thành viên sẽ được bổ sung sau khi nhận lời mời repo. Phân công theo module; mỗi thay đổi lớn nên được một bạn khác review.
+Phân công theo module; mỗi thay đổi lớn nên được một bạn khác review. Xem [hướng dẫn cùng phát triển](docs/COLLABORATION.md) để clone nhánh tích hợp hiện tại và chạy test.
 
 ## Làm việc với Git
 
-1. Cập nhật `main`, tạo branch riêng; ví dụ `codex/12-asr-baseline`.
+1. Fetch nhánh `codex/lifemate-autopilot`, tạo branch riêng từ đó; ví dụ `codex/lifemate-ten-asr`.
 2. Chỉ làm phần việc thuộc Issue; giữ commit nhỏ và mô tả rõ.
-3. Mở draft PR sớm nếu cần đồng đội góp ý.
+3. Mở draft PR vào `codex/lifemate-autopilot` sớm nếu cần đồng đội góp ý; không push trực tiếp lên nhánh này.
 4. Ghi cách kiểm tra và kết quả thực tế trong PR. Không gọi replay gold là model accuracy.
-5. Sau review, squash merge rồi xóa branch đã merge.
+5. Sau review, người phụ trách tích hợp thay đổi bằng merge commit, giữ lịch sử thí nghiệm. Không merge `main`, force-push hoặc tự xóa nhánh người khác.
 
 Đây là quy ước phối hợp của nhóm, không phải branch protection đã được thiết lập trên server.
 

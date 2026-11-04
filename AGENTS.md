@@ -1,5 +1,6 @@
 # LifeMate v8 — Phiên P: Pipeline & Submission
 
+- C đã kết thúc theo v8; P tiếp nhận deploy/Docker/latency. Không khởi động phiên C độc lập hoặc hủy job Kaggle hiện có.
 - Cộng tác GitHub theo yêu cầu mới: tập trung code đã push vào nhánh autopilot và hướng dẫn teammate tạo nhánh/PR riêng; không chuyển giao phiên, không snapshot state hoặc tạo tag bàn giao.
 - Phiên R tiếp tục riêng tại worktree train theo `research/lifemate/codex-v8-R.md`; P chỉ merge commit R đã push, không đổi vai trò repo chính hoặc sửa worktree R.
 - Chỉ thị mới nhất v8: `research/lifemate/codex-v8-P.md` thay vai trò A/C bằng P; user_paused=false, pool acc1–acc8 (acc6 unavailable), tiếp quản deploy/Docker/latency, giữ một lịch A mỗi giờ và tắt lịch C đã gộp vào P; ưu tiên soft deadline, không push trùng hoặc chạm job R.
