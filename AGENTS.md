@@ -1,4 +1,8 @@
-# LifeMate v7 — Phiên A; tiếp tục xử lý trial Kaggle hiện tại
+# LifeMate v7.2 — Phiên C, worktree deploy
+
+- Chỉ thị hiện hành của worktree này: Phiên C theo `research/lifemate/codex-v7.1-C.md`; làm một mình, chỉ commit/push `codex/lifemate-deploy`, quản lý HANDOFF-deploy/deploy-state/cuda. Các mục riêng Phiên A được merge bên dưới chỉ là bối cảnh, không chuyển vai trò C.
+- Tài khoản v7.2 mới nhất: đọc `research/lifemate/codex-v7.2-accounts.md`; dùng chung acc1–acc7, tối đa3 account/phiên, mkdir lock + atomic claims trước mọi push, loại trừ unavailable và chọn quota cao nhất đủ ước tính+3giờ. Không đọc accounts.json nữa; claim phiên khác chỉ được giải phóng khi terminal và quá expected_end30phút.
+- Acc6/acc7 chỉ dùng sau onboarding CPU rồi GPU≤5phút xác nhận T4×2; kiểm claim trước để không chạy trùng. Mọi notebook/dataset private, nhắc Share group Zalo AI Challenge 2026.
 
 - Chỉ thị mới nhất v7.1: `research/lifemate/codex-v7.1-A.md` ghi đè mọi phần xung đột bên dưới; A tiếp tục đầy đủ A0–A6, user_paused=false, bật lại đúng lịch A mỗi giờ; control mới là BEST ASR2 FP16 + LLM gốc trên acc1, theo dõi trial acc3 hiện có; A được cập nhật kết quả vào cuda.json và bảng public-submissions.md theo v7.1. Không dọn disk, không tạo job trùng.
 - Chỉ thị mới nhất: người dùng nhắn “tiếp tục việc của bạn, không cần dọn disk”. A tiếp tục xử lý đúng trial v7-a-pub-asr2-trial-01 trên acc3, version1 private, RUNNING lúc09:01:42 ngày04/11; user_paused=false, lịch A vẫn PAUSED. Giữ ngoại lệ bỏ gate chỉ trial này, model/source/runtime/watchdog30 và BEST. Không dọn disk, không mở lại nghiên cứu khác hoặc tạo job trùng.

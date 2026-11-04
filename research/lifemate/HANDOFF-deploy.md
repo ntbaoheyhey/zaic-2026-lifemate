@@ -1,37 +1,44 @@
-# HANDOFF v7.1 Phiên C — 2026-11-04T10:00:52+07:00
+# HANDOFF v7.2 Phiên C — 2026-11-04T10:10:19+07:00
 ## Đang làm
-Đã tiếp tục theo codex-v7.1-C.md; làm một mình trong .worktrees/deploy, nhánh codex/lifemate-deploy.
-Lịch lifemate-v7-c-ti-p-t-c-m-i-gi ACTIVE, đã đổi prompt sang v7.1-C; chỉ dùng lịch này.
-Đã soạn fs1024 smoke20/152 trên BEST ASR2; B đã nhường acc2 lúc09:38:43; nguồn private đang403.
+C làm một mình trong .worktrees/deploy, nhánh codex/lifemate-deploy; lịch C ACTIVE, không lịch mới.
+Đã lưu nguyên prompt acc1–acc7; tối đa3 account/phiên. Bỏ cơ chế nhường cũ, không đọc accounts.json.
+## Giữ chỗ / Bảng tài khoản
+Đã lấy mkdir lock kiểm file chung; C không có job đang chạy. Giữ nguyên claim A/B; không push trùng.
+CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job chạy thiếu claim. Không khóa kẹt.
+| Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
+|---|---|---|---|---:|---|
+| acc1 | Có | Có | T4×2, run đã xác minh | 22.61 | A control152; claim running |
+| acc2 | Có | Có | T4×2, run đã xác minh | 22.85 | Rảnh; nguồn ASR2 private còn403 |
+| acc3 | Có | Có | T4×2, run đã xác minh | 25.64 | A trial634; claim running |
+| acc4 | Có | Có | T4×2, run đã xác minh | 20.06 | B main epoch; claim running |
+| acc5 | Có | Có | T4×2, run đã xác minh | 27.55 | B smoke COMPLETE; claim done |
+| acc6 | Có | Có | Chờ smoke B | 30.00 | B đã claim onboarding CPU/GPU; C không chạy trùng |
+| acc7 | Có | Có | Chờ smoke B | 30.00 | B đã claim onboarding CPU/GPU; C không chạy trùng |
+B nhận onboarding acc6/acc7 bằng claim trước C; C đã soạn CPU preflight4 nhưng chưa push, không chạy trùng.
+Không coi token/quota là bằng chứng phone/GPU; chờ smoke GPU T4×2 của B, tài khoản lỗi phải unavailable.
 ## BEST / Cổng CUDA
-BEST vẫn C1+L3+E5+L5+ASR2; C không sửa BEST. Chưa có gate152 Kaggle hiện hành.
-Reporter chỉ so Kaggle: cùng input/152 ID, Tesla T4, dtype, runtime và pip freeze; mỗi run tự kiểm source/model đóng băng.
-Cho phép control A khác model/controller; ghi rõ trường thay đổi. Gate: timeout ≤3, không lỗi, điểm ≥ control−1.
+BEST C1+L3+E5+L5+ASR2 giữ nguyên. Chưa có gate152 Kaggle hiện hành; C không sửa BEST.
+Reporter chỉ so Kaggle cùng input/152ID, T4, dtype và pip; gate timeout≤3, không lỗi, điểm≥control−1.
+Latency: lowerCI95>−1 và giảm≥3timeout hoặc≥2giâyP95; giữ guard empty/timeout và cùng model.
 ## Đã xong
-Đã git fetch và merge origin/codex/lifemate-autopilot a9fbb89; nhận handoff A v7.1.
-Full557 unittest với LIFEMATE_DATA_ROOT PASS; Ruff lint/format377 file PASS. Reporter latency có CI95 và guard.
-Smoke ASR2 v7-c-asr2-s20-01 COMPLETE: 3/20 timeout, 0 lỗi, P95 30,298935 giây; fingerprint khớp.
-Đã có một journal row ở experiments.jsonl của A và một summary; không tạo journal/summary thứ hai.
-B đã ghi kaggle_source cho cả ASR2 và LLM fast. Nguồn ASR2 vẫn chưa Share cho acc2; không tải/upload lại weights.
-Reporter latency: cùng model và152ID; lower CI95>−1, giảm≥3timeout hoặc≥2giâyP95, empty giảm≤2/timeout tăng≤3.
+Reporter đã qua557 unittest và Ruff; lượt v7.2 chỉ sửa tài liệu/state, không sửa code runtime.
+ASR2 smoke20 COMPLETE: 3timeout,0lỗi,P9530,298935giây; đã có một journal/summary, không ghi trùng.
+B đã giao kaggle_source cho ASR2 và LLM fast; dùng đúng hash nếu A chọn model, không tải/upload lại weights.
 ## Kế tiếp
-Hai notebook fs1024 chỉ đổi few-shot2048→1024; preflight4 PASS trên hash cuối, dùng lại dataset acc3.
-Acc2 rảnh, quota22,85/30 giờ đã query; ba nguồn acc3/acc1/acc5 đều403. Chờ quyền xem, chưa push.
-Control ASR2 audio152 của A trên acc1 RUNNING lúc09:50:01; chờ kết quả để so cặp CI95, không chạy trùng.
-Chưa có wheel causal-conv1d cp313/Torch2.11/CUDA13 trong5release đã kiểm; không build lâu. Exact-cache đã có trong nền.
-Người dùng xác nhận chưa Share; chỉ retry nguồn đúng1lần sau khi quyền đổi, hoặc chờ A trả acc3.
+FS1024 smoke20/152 đã preflight4 PASS; chỉ đổi few-shot2048→1024. Chọn acc theo v7.2 khi đủ quyền nguồn.
+Người dùng xác nhận chưa Share nguồn ASR2 cho acc2; chỉ retry403 một lần sau đổi quyền, không polling403.
+Có thể dùng account sở hữu nguồn khi claim rảnh; phải kiểm quota cao nhất đủ estimate+3giờ, giữ chỗ trước push.
+Chờ kết quả control152 của A để so cặp; không chạy trùng. Theo dõi onboarding B qua claim/state mỗi10phút.
 ## Kaggle / Submission
-A sở hữu trial v7-a-pub-asr2-trial-01 trên acc3; request đang running-authorized-ungated-trial; C bỏ qua.
-Không đụng source/output trial hoặc reservation A/B; chưa có submission mới của C.
-## Ngân sách / Reservation
-acc3 còn26,63/30 giờ theo query09:05; đây là số cũ, phải refresh trước push. Reset07/11 07:00 VN.
-accounts.json có dòng acc2 lent_to=C; giữ nguyên điều kiện B, trả khi acc3 được A trả hoặc B yêu cầu.
+Trial v7-a-pub-asr2-trial-01 thuộc A trên acc3; request do A xử lý, C không tạo trùng.
 ## Docker
-Runtime linux/amd64 Python3.13.16/Torch2.11.0+cu130 và CPU structural-smoke2 đã PASS trước đây.
-Chưa có image cuối; cần gate152 đúng BEST và kiểm cùng entrypoint trên Kaggle.
+Runtime linux/amd64 Python3.13.16/Torch2.11.0+cu130 và CPU structure2 PASS; image cuối chờ gate152.
+## Ngân sách / Reservation
+Quota30giờ/tuần, reset07/11 07:00VN; số giờ bảng là snapshot, phải refresh trước claim.
+Mọi push: mkdir lock, tránh claimed/running/unavailable, inventory rảnh, quota≥ước tính+3, atomic claim rồi unlock.
+Không giải phóng claim phiên khác trừ terminal và quá expected_end30phút; không giữ account khi chưa gửi được.
 ## Đã bỏ qua vì bị cấm
-Không model trên Mac, không dọn disk, không helper/browser, không chạy trùng trial A hoặc baseline acc1.
+Không model Mac, dọn disk, helper/browser, chạy trùng hoặc sửa state/reservation A/B; không public/portal/Drive.
 ## Việc người dùng làm
-Các dataset/notebook đã đẩy vẫn cần Share group Zalo AI Challenge 2026 quyền xem, giữ private.
-Trên acc3, Share dataset lifemate-v7-c-asr2-s20-01 cho acc2 quyền xem và group Zalo AI Challenge 2026; giữ private.
-Chưa push notebook/dataset mới trong lượt này.
+Giữ notebook/dataset private và Share group Zalo AI Challenge 2026 quyền xem, gồm smoke mới do B gửi.
+Share dataset lifemate-v7-c-asr2-s20-01 từ acc3 cho tài khoản chạy fs1024; acc2 hiện còn thiếu quyền.

@@ -1,15 +1,16 @@
-# Báo cáo Phiên C v7.1 — 04/11/2026
+# Báo cáo Phiên C v7.2 — 04/11/2026
 
-Đang chờ quyền đọc nguồn private cho acc2; chưa có GPU run mới hoặc Docker cuối.
+Đã áp dụng pool acc1–acc7 và cơ chế claim dùng chung; chưa gửi model run mới của C.
 
-| Hạng mục | Kết quả đã xác minh |
+| Hạng mục | Kết quả |
 |---|---|
-| Reporter | Chỉ Kaggle cùng dữ liệu/GPU/dtype/pip;557unittest và Ruff PASS. Có CI95 và guard latency. |
-| ASR2 smoke20 cũ | COMPLETE;3timeout,0lỗi,P95=30,299giây; không đủ gate152. |
-| ASR2 fs1024 mới | Smoke20 và152 đã soạn, preflight4 PASS; chỉ đổi few-shot2048→1024. Chưa push. |
-| Acc2 | B đã nhường; còn22,85giờ. Ba nguồn private trả403; cần Share dataset ASR2 acc3 cho acc2. |
-| Acc3/public | Trial634 do A quản lý đang chạy; C không tạo trùng. |
-| Causal-conv1d | Chưa thấy wheel cp313/Torch2.11/CUDA13 trong5release đã kiểm; giữ FLA0.6.0 hiện có. |
-| Docker | Runtime và CPU cấu trúc2 đã PASS từ trước; chưa có gate152 đúng BEST để tạo bản cuối. |
+| Quy tắc | Lưu nguyên bản7acc, tối đa3account/phiên, khóa mkdir và atomic claim, chặn unavailable. |
+| Tài khoản | Token có đủ; kernels/datasets list exit0 và quota đã kiểm cả7. acc6/acc7 còn30giờ. |
+| Onboarding | B giữ claim acc6/acc7 để kiểm CPU rồi GPU≤5phút; C không chạy trùng, chờ bằng chứng T4×2. |
+| Inventory | Đối chiếu29mục gần đây, không thấy job chạy thiếu claim; không sửa claim A/B. |
+| Reporter | Kaggle cùng dữ liệu/GPU/dtype/pip;557unittest và Ruff PASS từ lượt code trước, CI95/guard latency sẵn sàng. |
+| ASR2 fs1024 | Smoke20/152 preflight4 PASS; nguồn private chưa Share cho acc2, chưa push. |
+| Public/Docker | Trial634 thuộc A; image cuối chờ gate152 đúng BEST, runtime và CPU structure2 đã PASS. |
 
-Lịch C mỗi giờ vẫn ACTIVE theo codex-v7.1-C.md. BEST và state A/B giữ nguyên; không model trên Mac, không dọn disk.
+B đã giao nguồn Kaggle ASR2 và LLM fast; BEST giữ nguyên. Bảng7acc trong
+kaggle/ACCOUNTS.md và HANDOFF-deploy.md; state C cập nhật atomic, không đọc accounts.json.
