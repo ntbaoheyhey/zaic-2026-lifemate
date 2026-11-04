@@ -144,7 +144,7 @@ class CudaGateReportTests(unittest.TestCase):
             with self.subTest(reference=reference), self.assertRaises(ValueError):
                 decide_gate(measured, 100, reference)
 
-    def test_reference_binds_ids_config_dtype_gpu_and_dependency_versions(self):
+    def comparison_fixture(self):
         candidate = {
             **self.reference(),
             "best_sha256": "best",
@@ -153,17 +153,23 @@ class CudaGateReportTests(unittest.TestCase):
             "selection_sha256": "ids",
             "input_sha256": "input",
             "package_sha256": "models-source-bank",
-            "runtime": {"gpu_name": "Tesla T4", "dtype": "float16"},
+            "runtime": {
+                "gpu_name": "Tesla T4",
+                "dtype": "float16",
+                "torch_version": "2.11.0+cu130",
+                "cuda_version": "13.0",
+                "packages": {"transformers": "5.13.0"},
+            },
             "requirements_sha256": "pip-freeze",
         }
+        return candidate
+
+    def test_reference_binds_ids_dtype_gpu_and_dependency_versions(self):
+        candidate = self.comparison_fixture()
         verify_reference(candidate, copy.deepcopy(candidate))
         for key in (
-            "best_sha256",
-            "configuration",
-            "cuda_runtime_overrides",
             "selection_sha256",
             "input_sha256",
-            "package_sha256",
             "requirements_sha256",
         ):
             changed = copy.deepcopy(candidate)
@@ -174,12 +180,57 @@ class CudaGateReportTests(unittest.TestCase):
             ("gpu_name", "A100"),
             ("dtype", "bfloat16"),
             ("torch_version", "different"),
-            ("packages", {}),
+            ("cuda_version", "different"),
+            ("packages", {"transformers": "different"}),
         ):
             changed = copy.deepcopy(candidate)
             changed["runtime"][key] = value
             with self.subTest(key=key), self.assertRaises(ValueError):
                 verify_reference(candidate, changed)
+
+    def test_control_may_differ_in_model_or_controller_with_verified_provenance(self):
+        candidate = self.comparison_fixture()
+        reference = copy.deepcopy(candidate)
+        reference.update(
+            best_sha256="base-ASR-control",
+            package_sha256="control-models-source-bank",
+            configuration={"timeout": 30, "fewshot_token_budget": 2048},
+        )
+        candidate["configuration"]["fewshot_token_budget"] = 1024
+        candidate["cuda_runtime_overrides"] = {"fewshot_token_budget": 1024}
+        comparison = verify_reference(candidate, reference)
+        self.assertEqual(
+            comparison["changed_fields"],
+            [
+                "best_sha256",
+                "configuration",
+                "cuda_runtime_overrides",
+                "package_sha256",
+            ],
+        )
+        self.assertFalse(comparison["identical_candidate_claim"])
+
+    def test_comparison_rejects_incomplete_or_unverified_either_run(self):
+        for side in (0, 1):
+            for key, value in (
+                ("provenance_verified", False),
+                ("platform", "mac"),
+                ("samples", 20),
+                ("best_sha256", None),
+                ("configuration", {}),
+                ("package_sha256", None),
+            ):
+                pair = [self.comparison_fixture(), self.comparison_fixture()]
+                pair[side][key] = value
+                with self.subTest(side=side, key=key), self.assertRaises(ValueError):
+                    verify_reference(*pair)
+
+    def test_matching_but_missing_runtime_versions_cannot_authorize_comparison(self):
+        for key in ("torch_version", "cuda_version", "packages", "gpu_name", "dtype"):
+            candidate = self.comparison_fixture()
+            del candidate["runtime"][key]
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                verify_reference(candidate, copy.deepcopy(candidate))
 
     def test_partial_reordered_or_mismatched_sources_fail(self):
         for kind in ("partial", "reordered", "source", "config", "selection", "gold"):

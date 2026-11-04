@@ -155,28 +155,46 @@ def decide_gate(measured, cuda_score, reference=None):
 
 
 def verify_reference(candidate, reference):
-    """Match the measured environment, input IDs and frozen configuration."""
-    if reference.get("platform") != "kaggle" or reference.get("samples") != 152:
-        raise ValueError("Reference must be a complete Kaggle152 evaluation")
-    for key in (
-        "best_sha256",
-        "configuration",
-        "cuda_runtime_overrides",
-        "selection_sha256",
-        "input_sha256",
-        "package_sha256",
-        "runtime",
-        "requirements_sha256",
-    ):
+    """Pair independently verified candidates with A's same-environment control."""
+    for evidence in (candidate, reference):
+        if (
+            evidence.get("platform") != "kaggle"
+            or evidence.get("samples") != 152
+            or evidence.get("provenance_verified") is not True
+        ):
+            raise ValueError("Comparison requires verified complete Kaggle152 runs")
+        for key in ("best_sha256", "configuration", "package_sha256"):
+            if not evidence.get(key):
+                raise ValueError(f"Kaggle evidence lacks frozen provenance: {key}")
+        runtime = evidence.get("runtime", {})
+        if (
+            runtime.get("gpu_name") != "Tesla T4"
+            or runtime.get("dtype") not in {"float16", "bfloat16"}
+            or not all(
+                runtime.get(key)
+                for key in ("torch_version", "cuda_version", "packages")
+            )
+        ):
+            raise ValueError("Require a measured Tesla T4, dtype and runtime versions")
+    for key in ("selection_sha256", "input_sha256", "runtime", "requirements_sha256"):
         if not candidate.get(key) or candidate[key] != reference.get(key):
-            if (
-                key == "cuda_runtime_overrides"
-                and candidate.get(key) == reference.get(key) == {}
-            ):
-                continue
             raise ValueError(f"Kaggle reference differs or lacks evidence: {key}")
-    if candidate["runtime"].get("gpu_name") != "Tesla T4":
-        raise ValueError("The Kaggle-only policy requires a measured Tesla T4")
+    # Model, controller and package changes are the subject of the quality gate.
+    # Each run has already been checked against its own frozen BEST and source.
+    return {
+        "policy": "kaggle-control-v7.1",
+        "changed_fields": [
+            key
+            for key in (
+                "best_sha256",
+                "configuration",
+                "cuda_runtime_overrides",
+                "package_sha256",
+            )
+            if candidate.get(key) != reference.get(key)
+        ],
+        "identical_candidate_claim": False,
+    }
 
 
 def measured_report(results, arm, root, manifest, deployment_run):
@@ -293,7 +311,7 @@ def report(
         reference, _ = measured_report(
             reference_results, arm, root, manifest, reference_deployment_run
         )
-        verify_reference(result, reference)
+        result["reference_comparison"] = verify_reference(result, reference)
     result["gate"] = decide_gate(
         measured, result["cuda_score_with_recorded_timeouts"], reference
     )
