@@ -10,7 +10,7 @@ BM25 few-shot trên152gold đạt **40,7536 so32,2504**, +8,5032đ; pairedbootst
 
 Main FT gold31,4693 soBEST32,2504, delta−0,7811 vớiCI95[−7,5251;+5,5525], chưa cho thấy cải thiện dù false-empty giảm15→7 (L-0021). Không chọn checkpoint chỉ theo số call. Audit training có142step0empty/924, tất cả là goldempty; chưa thấy nhãn dừng đầu lượt sai (L-0018).
 
-Kết quả BoN, grammar generation và H1audio sẽ được điền sau khi mỗi run hoàn tất; không dùng số trung gian làm kết luận.
+**BoN train12×5 đã xong:** greedy41,6667→oracle45,8333, chỉ một mẫu tăng0→0,5; sốmẫu điểm1 vẫn5/12. Nhómask cả15rollout đều0: tựchọn thực thể thayhỏi hoặc text-only (L-0023/L-0024). Chưa mở rộng RFT từ model hiện tại; sửa grounding/dữliệu trước. **Grammar:** cảbaseline vàconstrained đều đúng3/3, outputgiốngnhau; đây là feasibilityMLX, chưa cógain LifeMate (L-0026). H1audio đangchạy, không dùng số trunggian.
 
 ## Pipeline chính và dự phòng
 
@@ -51,11 +51,11 @@ Luật BTC cho phép synthetic ở development: “Synthetic data may be generat
 | 05–06/11 | D hoàn tất paired main gold/audio và oracle; L bàn giao BM25/BoN/grammar. Chốt baseline, hash, manifest; không đổi BEST trong nghiên cứu. | Phép thử Mac riêng≤1h, khóa chung≤2h; không train. |
 | 06–07/11 | Xác nhận BM25 cùng control trên T4×2/FP16/pip. Giữ nếu audio pairedCI95 dưới>0, không lỗi replay/schema mới; báo riêng true-empty, false-empty và timeout. Nếu không đạt, giữ baseline. | Một job≤2h wall: tối đa4GPU-device-hours nếu dùng cả2T4; quota thực phải đủ job+3h. |
 | 07–09/11 | Thử riêng grounding và stop/ask trên train/heldout-train; không ghép nhiều thay đổi. Giữ khi state+score tăng, không chỉ giảm empty. | Pilot≤1h/job, tối đa2GPU-device-hours/job trên2T4; chỉ mở job tiếp khi có kết quả. |
-| 09–11/11 | Nếu BoN cho thấy headroom: sinh M=256train,N=4; replay, audit chosen/rejected, SFT ngắn rồi heldout-train paired. Nếu không có quỹ đạo đúng, sửa nguồn dữ liệu/grounding trước; không chuyển thẳng GRPO. | Với giả định15–30s/rollout:4,27–8,53GPU-device-hours sinh; SFT pilot≤1h/job. Không suy thời gian full train. |
+| 09–11/11 | BoN12 hiện chưa đủ mạnh: sau sửa grounding/dữliệu, kiểm M=64,N=4 trước; chỉ tăng M=256 khi có trajectory đúng mới và heldout gain; replay, audit chosen/rejected, SFT ngắn rồi heldout-train paired. Nếu không có quỹ đạo đúng, sửa nguồn dữ liệu/grounding trước; không chuyển thẳng GRPO. | Với giả định15–30s/rollout:4,27–8,53GPU-device-hours sinh; SFT pilot≤1h/job. Không suy thời gian full train. |
 | 11–13/11 | Chỉ thử ASR context/n-best deterministic khi D đã đo phần mất do ASR cùng nền. Grammar chỉ tích hợp khi paired protocol không làm giảm semantic score. | Mỗi ablation≤1h/job; không tải model mới trước nhu cầu đo cụ thể. |
 | 14–16/11 | D/P xác nhận regression, latency thực trên A30 nếu có quyền truy cập, đóng gói/replay và provenance. L không đổi BEST/submission. | Đặt ngân sách theo quota/thiết bị thật; không thuê GPU. Không nộp khi chưa đạt cổng kỹ thuật. |
 
-Inference phải có watchdog30s và actual calls. Ước tính A30 chỉ theo công thức `ASR + tổng prefill + tokens/Rdecode + tools/control`: giả định4s+4s+360/(20–40token/s)+1s cho18–27s; nếu chỉ10token/s thì45s và thất bại. Đây là kịch bản **chưa đo**, không suy từ Mac/T4 (L-0014). Đo p95/max với mọi audio history; không giữ deadline mềm nếu làm mất điểm. Mọi notebook/dataset private; khi có upload, người dùng chia sẻ group “Zalo AI Challenge 2026”.
+Inference phải có watchdog30s và actual calls. Ước tính A30 chỉ theo công thức `ASR + tổng prefill + tokens/Rdecode + tools/control`: giả định4s+4s+360/(20–40token/s)+1s cho18–27s; nếu chỉ10token/s thì45s và thất bại. Đây là kịch bản **chưa đo**, không suy từ Mac/T4 (L-0014). Đo p95/max với mọi audio history; không giữ deadline mềm nếu làm mất điểm. Full666unittest vàRuff489PASS sau sửaadaptergrammar; smoke6decodePASS (L-0027). Mọi notebook/dataset private; khi có upload, người dùng chia sẻ group “Zalo AI Challenge 2026”.
 
 ## Mục tiêu90
 

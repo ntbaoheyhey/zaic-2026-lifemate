@@ -83,3 +83,9 @@ Hai model **đang có** được chọn cho phương án chính/dự phòng: Qwe
 ## 10. Quyết định khảo sát
 
 Ưu tiên controller grounding/stop và scorer-filtered trajectory SFT. BM25 là thử rẻ đang có control; grammar thêm sau khi protocol thống nhất và chứng minh không làm giảm semantic score. DPO chỉ sau khi có cặp hữu ích; GRPO, đổi ASR, end-to-end chưa là ưu tiên. Không có nguồn nào chứng minh các thay đổi này đưa LifeMate vượt90; mức tăng cần đo tuần tự với control, confidence interval và gate state/calls/latency.
+
+## 11. Cập nhật thử nghiệm L4 ngày05/11
+
+BoN12train đãchốt3empty/3ask/6action, greedy+N4:41,6667→45,8333oracle; chỉ mộtmẫu tăng0→0,5, fullsuccess5/12khôngđổi, ask0/3. Đây là headroom nhỏ của pilot chứ không phải gain RFT; chưa mở rộng sampling/GRPO từ model chưa sửa (L-0024, `outputs/l10-bon-audit-01.json`).
+
+Grammar MLX6decode paired3case: baseline vàconstrained đều3/3 đúngschema+ngữ nghĩa, từngcặp output giốngnhau. Setup1,468s, delta+0,249/+0,023/+0,111s; maskmedian21,912ms gồmMLXsync nên không là overhead parser thuần. Attempt01 thiếuTorch do adapterTransformers, retry02 dùng TokenEnforcerTokenizerData đãpassCPU; không càiTorch. Chưa chứngminh gainLifeMate hoặc tương thíchT4 (L-0025/L-0026, `outputs/l10-grammar-generate-02.json`).

@@ -1,17 +1,18 @@
-# L-NOW — v10 ACTIVE — 2026-11-05T01:29:19+07:00
-- Worktree train/codex/lifemate-train; R PAUSED; lịch L ACTIVE; không job KaggleL.
-- Đã đọc lại prompt/NOW/FINDINGS/handoff sau compact; L_done=false.
-- L1/L2 xong: l1-task-map.md, l2-literature.md; nguồn/synthetic/audit5.598B đã lưu.
-- L3 draft: grounded agent+trajectorySFT chính, vá hẹp dự phòng; A30 chưa đo.
-- BM25gold152:40.753636 vs32.250418, +8.503218 CI95[1.9312,14.8550].
-- BM25 falseempty22vs15; empty/state audit mới outputs/l10-dynamic-empty-audit-01.json (L-0019).
-- D main gold31.469298 vsBEST -0.78112 CI[-7.52510,5.55246]; falseempty7.
-- KhóaMac L job l10-train-bon12-01 PID2349; deadline 2026-11-05T02:18:49.451424+07:00.
-- Supervisor session23162; BoN12(3empty3ask6action)×5rollout cap45phút; grammar6decode cap5phút nối tiếp.
-- Scripts/plan đã chốt; outputs/l10-bon-plan-01.json; không dùng dev/public để train.
-- L5 draft deep-research-v10.md đã có phần L và kế hoạch05–16/11; chờ3kếtquả để chốt.
-- Bước kế tiếp: lấy metrics BoN/grammar, rồi claim H1audio nếu lock tựdo.
-- Đã nhận H1audio sauBoN/grammar; control45m22s, cap1h; snapshot18file khớp SHA (L-0020).
-- Full666unittest+Ruff487PASS ở milestone4cf26ab; chưa sửa code.
-- Đĩa499GiB; không tải model; dependencies riêng outputs/l10-grammar-deps.
-- Handoff chung outputs/handoff/research-v10.json; chờ D oracle names/sequence/audio.
+# L-NOW — v10 ACTIVE — 2026-11-05T01:48:39+07:00
+- Worktree train/codex/lifemate-train; R PAUSED; lịch L ACTIVE; không KaggleL; L_done=false.
+- L1/L2 xong; L3 và phầnL deep-research-v10.md có pipeline/kếhoạch05–16/11, chờaudio đểchốt.
+- BM25gold152:40.753636 vs32.250418, +8.503218 CI95[1.9312,14.8550];falseempty22vs15.
+- Empty/state audit outputs/l10-dynamic-empty-audit-01.json;trueempty7/11vs6/11 (L-0019).
+- D mainGold31.469298;CIsoBEST chứa0; falseempty7; cầnmainAudio cùngnền (L-0021).
+- BoN12×5 COMPLETE: greedy41.666667→oracle45.833333;fullsuccess5/12khôngđổi;ask0/3 (L-0024).
+- BoNaudit outputs/l10-bon-audit-01.json; lỗiask có chọnIDthayhỏi vàtext-only (L-0023).
+- Grammar01 failthiếutorchtrướcmodel; đãsửa adapter APIkhôngtorch, khôngcài dependency nặng.
+- Grammar02 COMPLETE6decode: baseline3/3,mask3/3 đúng vàgiốngoutput; feasibilityonly (L-0026).
+- Codefix full666unittest+Ruff489PASS; chuẩn bịcommit mốckếtquả (L-0027).
+- H1audio l10-dynamic-audio152-01 RUNNING PID4352, supervisor session73426.
+- KhóaMac L 01:47:29→deadline02:47:29; cap3540s;sourcecontrol18file SHAkhớp34b1ce7.
+- Controlaudio17.881161;liveASR2,timeout60diagnostic;BM25khôngtuning;khôngsuyA30.
+- Bước kế tiếp: khi H1audioxong, chạy outputs/l10-audio-paired.local.py vớiPYTHONPATH=src:scripts.
+- Sau score: báoDnhảMac, cậpnhậtL2/L3/L5,FINDINGS/experiments,handoffL_done=true;commit/push, dừng.
+- D cầnMac sauL chooracle/recheck/mainAudio; khôngjobmodelL nào sauH1audio.
+- Đĩa499GiB;khôngtảiweights; outputcũbấtbiến;giaoDquaoutputs/handoff/research-v10.json.

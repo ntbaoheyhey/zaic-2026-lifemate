@@ -39,6 +39,32 @@ def action_schema():
     }
 
 
+def tokenizer_data_without_torch(tokenizer):
+    """Use LMFE's token data API without importing its PyTorch adapter.
+
+    This is the same tokenizer construction exercised by contract-02. The
+    decoder below uses MLX, so Transformers generation/torch is unnecessary.
+    """
+    from lmformatenforcer import TokenEnforcerTokenizerData
+
+    zero = tokenizer.encode("0", add_special_tokens=False)[-1]
+    special = set(tokenizer.all_special_ids)
+    regular = []
+    for token_id in range(len(tokenizer)):
+        if token_id in special:
+            continue
+        after = tokenizer.decode([zero, token_id])[1:]
+        single = tokenizer.decode([token_id])
+        regular.append((token_id, after, len(after) > len(single)))
+    return TokenEnforcerTokenizerData(
+        regular,
+        lambda ids: tokenizer.decode(ids).rstrip("�"),
+        tokenizer.eos_token_id,
+        False,
+        len(tokenizer),
+    )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", default="models/qwen3.5-4b-4bit")
@@ -54,9 +80,6 @@ def main():
     import jsonschema
     import mlx.core as mx
     from lmformatenforcer import JsonSchemaParser, TokenEnforcer
-    from lmformatenforcer.integrations.transformers import (
-        build_token_enforcer_tokenizer_data,
-    )
     from mlx_lm import load, stream_generate
     from mlx_lm.sample_utils import make_sampler
     from transformers import AutoTokenizer
@@ -64,7 +87,7 @@ def main():
     model, tokenizer = load(args.model)
     hf_tokenizer = AutoTokenizer.from_pretrained(args.model, local_files_only=True)
     setup_at = time.perf_counter()
-    tokenizer_data = build_token_enforcer_tokenizer_data(hf_tokenizer)
+    tokenizer_data = tokenizer_data_without_torch(hf_tokenizer)
     setup = time.perf_counter() - setup_at
     schema = action_schema()
     requests = [
