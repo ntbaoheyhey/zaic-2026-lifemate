@@ -14,32 +14,62 @@ def frozen_backend_plan(
     """Read literal notebook settings without executing notebook/model code."""
     require_public_reference(gate_run, gate_report, trial_authorization)
     notebook, package = Path(notebook), Path(package)
+    meta = json.loads((package / "package.json").read_text())
+    template_hash = hashlib.sha256((package / "package.json").read_bytes()).hexdigest()
+    projected = meta
+    if "model" in meta.get("merged_checkpoints", {}):
+        from stage_kaggle_llm import staged_manifest
+
+        projected = staged_manifest(meta)
+        template_hash = hashlib.sha256(
+            (
+                json.dumps(projected, ensure_ascii=False, indent=2, allow_nan=False)
+                + "\n"
+            ).encode()
+        ).hexdigest()
     if (
         hashlib.sha256(notebook.read_bytes()).hexdigest()
         != deployment["notebook_sha256"]
         or deployment["samples"] != gate_run["samples"]
         or deployment["id"] != gate_report["id"]
-        or hashlib.sha256((package / "package.json").read_bytes()).hexdigest()
-        != deployment["frozen_package_sha256"]
+        or template_hash != deployment["frozen_package_sha256"]
         or gate_report["template_sha256"] != deployment["frozen_package_sha256"]
     ):
         raise ValueError("Release must use the exact notebook and template of the gate")
-    meta = json.loads((package / "package.json").read_text())
+    external = deployment.get("external_weights", {})
+    omitted = set()
+    for name, spec in external.items():
+        relative = name.removeprefix("package/")
+        if (
+            not name.startswith("package/")
+            or not relative.endswith(".safetensors")
+            or meta["files_sha256"].get(relative) != spec.get("sha256")
+        ):
+            raise ValueError("External weights differ from the frozen template")
+        omitted.add(relative)
     actual = {
         str(p.relative_to(package))
         for p in package.rglob("*")
         if p.is_file() and p.name != "package.json" and "__pycache__" not in p.parts
     }
-    if actual != set(meta["files_sha256"]):
+    if actual != set(meta["files_sha256"]) - omitted:
         raise ValueError("Frozen package inventory changed")
     for name, expected in meta["files_sha256"].items():
         target = (package / name).resolve()
         if (
             not target.is_relative_to(package.resolve())
-            or hashlib.sha256(target.read_bytes()).hexdigest() != expected
+            or (
+                name not in omitted
+                and hashlib.sha256(target.read_bytes()).hexdigest() != expected
+            )
             or gate_run["source_sha256"].get(name) != expected
         ):
             raise ValueError("Frozen package differs from the measured source")
+    if any(
+        gate_run["source_sha256"].get(k) != v
+        for k, v in projected["files_sha256"].items()
+    ):
+        raise ValueError("Staged main differs from the measured model files")
     settings = {}
     names = {
         "ENTRYPOINT",

@@ -1,6 +1,6 @@
 # HANDOFF v8 Phiên P — ACTIVE
 ## Đang làm
-Người dùng yêu cầu tiếp tục17:39; user_paused=false. P đang chuẩn bị main FT + ASR2 theo request user-main-ft-submission-01; chưa có candidate ready, không tạo job trùng hoặc chạm job R.
+Người dùng tiếp tục yêu cầu chạy; user_paused=false. P đã nối đánh giá và public main FT + ASR2 theo user-main-ft-submission-01; còn chờ export ready, không tạo job trùng hoặc chạm job R.
 Chỉ thị mới: ưu tiên FLA conv + soft27,5 dự báo trên152; không chọn soft24 hay hạn mềm mới nếu điểm giảm. Grader A30 nhanh hơn T4 theo người dùng; hạn mềm là lưới an toàn, chưa có số A30.
 Bảng so cặp tổng hợp: research/lifemate/v8-p-latency-results.md. GitHub có lỗi500 ngắt quãng nhưng push P47ebf4c đã thành công17:28; draft PR#7 đã ghi kết quả soft24.
 Người dùng yêu cầu đồng bộ code để teammate cùng phát triển; phạm vi là nhánh chung + hướng dẫn, không chuyển giao phiên chạy. Tài liệu: docs/COLLABORATION.md.
@@ -13,6 +13,7 @@ C1+L3+E5+L5+ASR2 FP16 + LLM gốc giữ nguyên. Control Kaggle22,730263/152,10t
 Dev-B2/6, validation0/2; chưa final_candidate. Không lấy số Mac hoặc smoke làm quyết định BEST.
 ## Đã xong
 Đường nhận main FP16 private đã có: kiểm hash/base/checkpoint/tensor, stage trong Kaggle, giữ ASR2 và nguồn inference control.622unittest có data BTC, Ruff428file và preflight4 với metadata main tổng hợp PASS; chưa phải smoke model main. Chi tiết v8-p-main-submission-readiness.md.
+Public main nhận snapshot đã đo riêng với authorization, không buộc nâng BEST; giữ kernel private, stage weights trong Kaggle và kiểm hash/source/runtime.624unittest với data BTC, Ruff429file và preflight4 với634input giả lập PASS; chưa tạo prediction main thật.
 Đã sửa kernelspec Python3 của notebook probe vLLM để tránh lỗi trước khởi động; full615unittest có data BTC và Ruff422file PASS. Bản lỗi01 giữ nguyên; nếu thử lại dùng snapshot02 mới.
 Soft27,5: bỏ co token32/giây; dự báo bước kế theo thời gian thực đo, trừ prefill lạnh đã cache; giữ token nếu còn kịp. Cho2giây hoàn tất plan đã sinh, giữ0,5giây ghi kết quả; hard30 không đổi. Full615unittest có data BTC +3test Torch không model, Ruff422file PASS; reporter tự loại mọi hạn mềm nếu delta điểm<0.
 P0 đã merge deploy92056f3 và train521c866 vào nhánh autopilot; merge commit4c69296 đã push. Full599unittest/Ruff415file PASS.
@@ -31,7 +32,7 @@ Tổ hợp27,5 phải có mean delta≥0, CI95lower>−1, timeout giảm≥3 ho�
 Đọc candidates.json của R theo thứ tự, tối đa2run/ứng viên; file đã có, chưa ứng viên. Main acc7 thuộc R; onboarding acc8 đã PASS theo HANDOFF R.
 P2 vLLM02 COMPLETE nhưng loại: cài wheel/runtime, hash checkpoint và tensor PASS trênT4×2 FP16; engine quá90giây nên dừng cả process group, chưa sinh kết quả. Journal1row, claim acc8 done; không kéo dài giới hạn hoặc thử lại khi chưa có bằng chứng mới.
 ## Kaggle
-Snapshot17:48: tổ hợp soft27,5 acc2 RUNNING17:48:03; kiểm tiếp từ17:58:03. Claims R đang ghi acc6 fastpair150, acc8 main-merge smoke và acc5 main-common smoke; P không poll/chạm R. Các job P cũ đã chốt.
+Snapshot17:58: tổ hợp soft27,5 acc2 RUNNING17:58:08; kiểm tiếp từ18:08:08. Claims R đang ghi acc6 fastpair150, acc8 main-merge smoke và acc5 main-common smoke; P không poll/chạm R. Các job P cũ đã chốt.
 Mỗi account một GPU job, mỗi phiên≤3claim, status cách≥10phút; mkdir lock và atomic claim trước push.
 ## Ngân sách
 Quota lúc claim: acc5 còn26,60h cho FLA152/ước tính3h; acc3 còn22,03h cho soft20/ước tính1h, kiểm lại15:51 vẫn22,03h. Soft smoke đã dùng0,27h theo quota trước/sau, acc3 còn21,76h; FLA152 đã dùng1,12h theo quota trước/sau, acc5 còn25,48h; tổ hợp soft27,5 acc2 còn21,74h lúc claim.

@@ -19,6 +19,18 @@ def write_json(path, value):
     path.write_text(json.dumps(value, indent=2) + "\n")
 
 
+def select_snapshot(deployment, current_best, requested=None, authorization=None):
+    """Keep an explicitly requested measured candidate separate from BEST."""
+    selected = current_best if requested is None else requested
+    if requested is not None and (
+        authorization is None or authorization.get("user_approved") is not True
+    ):
+        raise ValueError("A separate candidate requires explicit trial authorization")
+    if selected != deployment["best_snapshot"]:
+        raise ValueError("Selected snapshot changed since the CUDA evaluation")
+    return selected
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job-id", required=True)
@@ -30,6 +42,8 @@ def main():
     )
     parser.add_argument("--shard-index", type=int, choices=(0, 1))
     parser.add_argument("--trial-request", type=Path)
+    parser.add_argument("--candidate-snapshot", type=Path)
+    parser.add_argument("--external-input", type=Path, action="append", default=[])
     parser.add_argument("--full-public", action="store_true")
     parser.add_argument("--smoke-only", action="store_true")
     args = parser.parse_args()
@@ -55,10 +69,32 @@ def main():
         raise ValueError("Require one scored gate in the CUDA handoff")
     report = reports[0]
     gate_run = json.loads((args.gate_job / "results/b1-fla.run.json").read_text())
-    best = json.loads(Path("outputs/BEST.json").read_text())
-    if best != deployment["best_snapshot"]:
-        raise ValueError("BEST changed since the gate; repeat CUDA validation")
+    best = select_snapshot(
+        deployment,
+        json.loads(Path("outputs/BEST.json").read_text()),
+        json.loads(args.candidate_snapshot.read_text())
+        if args.candidate_snapshot
+        else None,
+        authorization,
+    )
     frozen = args.gate_job / "payload/package"
+    external = deployment.get("external_weights", {})
+    template = json.loads((frozen / "package.json").read_text())
+    merged_main = template.get("merged_checkpoints", {}).get("model")
+    kernel_sources = []
+    if external or merged_main:
+        metadata = json.loads(
+            (args.gate_job / "kernel/kernel-metadata.json").read_text()
+        )
+        kernel_sources = metadata["kernel_sources"]
+        if (
+            not metadata.get("is_private")
+            or not kernel_sources
+            or not args.external_input
+        ):
+            raise ValueError(
+                "Private model sources and external preflight inputs are required"
+            )
     backend = frozen_backend_plan(
         args.gate_job / "kernel/notebook.ipynb",
         deployment,
@@ -82,7 +118,8 @@ def main():
             ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
         )
     verify_bundle(payload / "dev-a-input", audio=True)
-    verify_package(payload / "package")
+    if not external:
+        verify_package(payload / "package")
     selection = (
         prepare_full_public(args.root, payload / "public-input")
         if args.full_public
@@ -103,6 +140,8 @@ def main():
         {
             "job_id": args.job_id,
             "best_id": best["id"],
+            "candidate_snapshot": best,
+            "promotes_best": False,
             "trial_authorization": authorization,
             "quality_gate_passed": report["gate"]["passed"],
             "backend": backend,
@@ -117,9 +156,12 @@ def main():
             "kind": "public-trial-v7" if authorization else "gated-public-audio-v7",
             "best_id": best["id"],
             "files_sha256": {
-                str(p.relative_to(payload)): digest(p)
-                for p in sorted(payload.rglob("*"))
-                if p.is_file()
+                **{
+                    str(p.relative_to(payload)): digest(p)
+                    for p in sorted(payload.rglob("*"))
+                    if p.is_file()
+                },
+                **{name: spec["sha256"] for name, spec in external.items()},
             },
         },
     )
@@ -151,12 +193,26 @@ assert plan["selection"]["count"] in (1, 2)
 assert plan["selection"]["count"] != 1 or plan.get("trial_authorization")
 """,
     )
+    setup_source = "".join(setup["source"])
+    if external:
+        setup_source = setup_source.replace(
+            "prepare_input(INPUT, TEMP, 'audio')",
+            f"prepare_input(INPUT, TEMP, 'audio', {external!r})",
+        )
+    if merged_main:
+        setup_source += f"""
+from stage_kaggle_llm import locate_export
+LLM_EXPORT = locate_export(INPUT, prepared["manifest"]["merged_checkpoints"]["model"])
+assert sha256_file(LLM_EXPORT / "download-manifest.json") == {merged_main["download_manifest_sha256"]!r}
+"""
+    setup["source"] = setup_source.splitlines(keepends=True)
     execute = cell("""
 env = dict(os.environ, CUDA_VISIBLE_DEVICES="0", PYTHONUNBUFFERED="1",
            PYTHONDONTWRITEBYTECODE="1", TOKENIZERS_PARALLELISM="false",
            PYTHONPATH=os.pathsep.join([str(BUNDLE / "package/src"), str(BUNDLE / "package/scripts")]))
 subprocess.run([sys.executable, str(BUNDLE / "setup/kaggle_submission_job.py"),
-                "--payload", str(BUNDLE), "--work", str(WORK)], env=env, check=True)
+                "--payload", str(BUNDLE), "--work", str(WORK),
+                "--input-root", str(INPUT)], env=env, check=True)
 """)
     write_json(
         kernel / "notebook.ipynb",
@@ -173,7 +229,9 @@ subprocess.run([sys.executable, str(BUNDLE / "setup/kaggle_submission_job.py"),
             "cells": [setup, execute],
         },
     )
-    preflight_result = preflight(kernel / "notebook.ipynb", dataset)
+    preflight_result = preflight(
+        kernel / "notebook.ipynb", dataset, args.external_input
+    )
     write_json(
         kernel / "kernel-metadata.json",
         {
@@ -186,7 +244,7 @@ subprocess.run([sys.executable, str(BUNDLE / "setup/kaggle_submission_job.py"),
             "enable_gpu": True,
             "enable_internet": True,
             "dataset_sources": [dataset_id],
-            "kernel_sources": [],
+            "kernel_sources": kernel_sources,
             "competition_sources": [],
         },
     )
@@ -201,6 +259,8 @@ subprocess.run([sys.executable, str(BUNDLE / "setup/kaggle_submission_job.py"),
             "trial_authorization": authorization,
             "quality_gate_passed": report["gate"]["passed"],
             "best_id": best["id"],
+            "candidate_snapshot": best,
+            "promotes_best": False,
             "source_commit": subprocess.check_output(
                 ["git", "rev-parse", "HEAD"], text=True
             ).strip(),

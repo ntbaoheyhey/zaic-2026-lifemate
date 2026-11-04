@@ -13,3 +13,7 @@ CLI nhận control, metadata nhẹ gồm run.json/download-manifest.json, snapsh
 Phát hiện tích hợp cần R xử lý trước handoff: wrapper `kaggle_llm_export.py` thêm runtime vào run.json sau khi exporter đã ghi download-manifest.json.conversion. Hai record phải đồng nhất khi giao export. P đã ghi vào `submission_requests[].P_integration_findings`; không sửa source hoặc snapshot job R.
 
 Kế tiếp: nhận export ready và needs từ R; kiểm metadata/tensor/license/hashes; preflight với metadata thật; smoke20 rồi full152 trên Kaggle, chấm và so cặp local. Sau đó đóng băng đúng main+ASR2 cho smoke5 và public634, chạy make_submission/validate. Báo chất lượng và timeout gate đúng kết quả; không tự nâng BEST, không nộp portal, không dùng public để tuning.
+
+Đã nối đường tạo public cho main dù main chưa được chọn làm BEST. `prepare_kaggle_submission.py --candidate-snapshot` chỉ nhận snapshot trùng bản đã đo và có trial authorization; giữ nguyên báo cáo gate cùng hai BEST. Notebook public giữ nguồn kernel private của main/ASR2, khôi phục đúng ASR theo hash và stage main trên Kaggle trước materialization. Template sau staging phải khớp hash đã đo; smoke5 vẫn kiểm source/model/runtime giống bản đánh giá. Không tải weights main về Mac.
+
+Kiểm tra mới:624 unittest với data BTC, Ruff429file PASS. Test tích hợp tạo đủ634 input giả lập, nguồn main/ASR giả lập và cả4 bố cục mount; kiểm BEST không đổi, gate FAIL không bị ghi thành PASS, và ứng viên sai snapshot/thiếu authorization bị từ chối. Đây là kiểm công cụ; chưa chạy model main hoặc sinh634 prediction thật.

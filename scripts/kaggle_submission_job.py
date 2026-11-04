@@ -53,6 +53,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--payload", type=Path, required=True)
     parser.add_argument("--work", type=Path, required=True)
+    parser.add_argument("--input-root", type=Path, default=Path("/kaggle/input"))
     args = parser.parse_args()
     payload, work = args.payload.resolve(), args.work.resolve()
     package, setup, smoke = (
@@ -135,6 +136,20 @@ def main():
         work / "install.log",
         env,
     )
+    template = json.loads((package / "package.json").read_text())
+    if "model" in template.get("merged_checkpoints", {}):
+        stage(
+            [
+                sys.executable,
+                str(package / "scripts/stage_kaggle_llm.py"),
+                "--package",
+                str(package),
+                "--input-root",
+                str(args.input_root),
+            ],
+            work / "main-staging.log",
+            env,
+        )
     stage(
         [
             sys.executable,

@@ -188,6 +188,7 @@ assert sha256_file(PACKAGE / "package.json") == {digest(output / "expected-packa
         "notebook_sha256": digest(kernel / "notebook.ipynb"),
         "archive_sha256": digest(dataset / "bundle.tar.gz"),
         "merged_checkpoints": expected["merged_checkpoints"],
+        "external_weights": external,
         "private": True,
         "model_loaded_on_mac": False,
         "llm_weights_downloaded_to_mac": False,
