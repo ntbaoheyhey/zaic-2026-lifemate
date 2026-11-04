@@ -2,10 +2,10 @@
 ## Việc đang làm
 User đã resume;user_paused=false;đúng lịch A hiện có ACTIVE mỗi giờ. INBOX mới đã nhận;S lo main+E5 public634,không tạo trùng.
 V1 xong:merge train952938a,disk_guard18a7cee;AGENTS14dòng;disk≈519GiB,NORMAL;2Docker images.
-V2 commit12d0689 và checkpointb7175ec đã push;scorer mới kiểm provenance/FS0/retention:664unittest với data BTC+fullRuff PASS;PR7 draft v9.
+V2 commit12d0689,scorer3124181 đãpush;664unittest với data BTC+fullRuff PASS;PR7 draft v9. Scorer kiểm hash/runtime/FS0 và luậtgiữ.
 V2 CPU2 structural với stubASR/LLM đúng pip Kaggle PASS;preflight4 PASS sau gắn đủ metadata main+ASR.
 ## Job P đang mở
-Kaggleacc6: v9-p-main-pair-a152-01,v1 SUBMITTED20:22:24VN;status kế tiếp≥20:32:24VN;ước tính2,5h.
+Kaggle V2job01 failed trước inference: setup/cuda_asr_handoff cũ shadow bản mới,reject merged{asr,model};quotaacc6 28,14h,tốn0,13h;claimfailed+journal.
 Notebook thvy2507/notebook-zaic26-v9-p-main-pair-a152-01;private,T4×2/FP16;smoke20×2 rồi audio152×2,sharedworker,watchdog30 giữ actualcalls.
 Dataset private đãready;payload/tar local đã dọn saupush,có tombstone+uploaded-manifest;không tải weights main.
 notebookSHA bfc56531f35c254c072e53cb2e6c7a006b6bce5612212537b97a389bbfe0ad71;run.json+CPU2/preflight/log tại outputs/kaggle/v9-p-main-pair-a152-01.
@@ -17,7 +17,7 @@ ASR riêngacc5/7/8 RUNNING,đã ghi claimunknown;không sửa/cancel. Rfastpaira
 Evidence nguồn/inventory: outputs/kaggle/v9-p-account-check-02;kiểmclaim trước mọi push,không chạm S/R.
 ## Bước kế tiếp
 Lấy khóaMac chung nếu rảnh,chạy V4gold152 rồiaudio152 timeout60,tốiđa2h/khóa;theo dõi V2 cách≥10phút.
-V2 terminal:tải predictions/summary/log;chạy scripts/score_paired_main_audio.py --results <job>/results --job <job> --root <BTC> --output <fresh-summary>;control22,730263 đãreplayPASS;ghi P_result/journal và báo R.
+V2 retry02: đãsửa prepare_merged_llm_audio copy setup/cuda_asr_handoff bảnmới;regressionPASS;full664+RuffPASS;chuẩn bị snapshotmới,CPU2,preflight4 rồi claim/push.
 V3 chỉ tạo634 nếu mainFS0 thắng E5;S phụ trách E5. Chỉ nâng BEST theo luật giữ Kaggle;không tuning public.
 Sau V4,sànglọc cácứngviênR trênMac,cặp cùngcontrol;tốiđa2lần/ứngviên;thắng mới xácnhận Kaggle.
 ## Số liệu chốt

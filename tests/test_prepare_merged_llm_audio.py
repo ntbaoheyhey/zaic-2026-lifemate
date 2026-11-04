@@ -1,6 +1,7 @@
 import contextlib
 import copy
 import json
+import runpy
 import shutil
 import sys
 import tarfile
@@ -56,6 +57,9 @@ class PrepareMergedLlmAudioTests(unittest.TestCase):
             }
             (original / "package.json").write_text(json.dumps(package))
             (control / "payload/setup").mkdir()
+            (control / "payload/setup/cuda_asr_handoff.py").write_text(
+                'raise RuntimeError("stale ASR-only setup verifier")\n'
+            )
             (control / "kernel").mkdir()
             notebook = {
                 "cells": [
@@ -113,6 +117,14 @@ class PrepareMergedLlmAudioTests(unittest.TestCase):
                 )
             self.assertEqual(result["samples"], 20)
             self.assertFalse(result["llm_weights_downloaded_to_mac"])
+            setup = runpy.run_path("candidate/payload/setup/cuda_asr_handoff.py")
+            prepared_package = json.loads(
+                Path("candidate/payload/package/package.json").read_text()
+            )
+            self.assertEqual(
+                setup["asr_binding"](best, prepared_package),
+                prepared_package["merged_checkpoints"]["asr"],
+            )
             self.assertEqual(
                 Path("candidate/payload/package/scripts/inference.py").read_bytes(),
                 prior,
