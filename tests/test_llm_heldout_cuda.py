@@ -93,10 +93,13 @@ class HeldoutCUDAInputTests(unittest.TestCase):
             self.write(
                 kernel / "notebook.ipynb",
                 {
+                    "metadata": {
+                        "kernelspec": {"name": "python3", "language": "python"}
+                    },
                     "cells": [
                         setup_cell("llm-train", ident + "-smoke", ""),
                         {"cell_type": "code", "source": ["pass\n"], "metadata": {}},
-                    ]
+                    ],
                 },
             )
             self.write(

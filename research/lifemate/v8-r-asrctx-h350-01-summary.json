@@ -1,0 +1,70 @@
+{
+  "samples": 350,
+  "arms": {
+    "asr2": {
+      "surface": {
+        "turns": 350,
+        "words": 4952,
+        "chars": 20512,
+        "word_errors": 967,
+        "char_errors": 2446,
+        "wer": 0.1952746365105008,
+        "cer": 0.11924726989079563
+      },
+      "names": 181,
+      "names_found": 116,
+      "numbers": 231,
+      "numbers_found": 209,
+      "empty": 0,
+      "with_context": 0,
+      "name_recall": 0.6408839779005525,
+      "number_recall": 0.9047619047619048,
+      "p95_seconds": 2.3505066669999906
+    },
+    "asr2-context": {
+      "surface": {
+        "turns": 350,
+        "words": 4952,
+        "chars": 20512,
+        "word_errors": 974,
+        "char_errors": 2474,
+        "wer": 0.19668820678513732,
+        "cer": 0.12061232449297972
+      },
+      "names": 181,
+      "names_found": 134,
+      "numbers": 231,
+      "numbers_found": 213,
+      "empty": 0,
+      "with_context": 350,
+      "name_recall": 0.7403314917127072,
+      "number_recall": 0.922077922077922,
+      "p95_seconds": 2.26524376999987
+    }
+  },
+  "name_recall_delta_pp": 9.944751381215466,
+  "checks": {
+    "name_recall_gain_at_least_5pp": true,
+    "cer_not_worse": false
+  },
+  "passed": false,
+  "metric_definition": "Micro recall per unique audio: environment names present in reference, and unique numeric tokens after Vietnamese number normalization. CER is NFC/lowercase with punctuation removed. Name recall is distinct from historical name-or-other-text label-slot recall; only compare these paired arms.",
+  "platform": "kaggle",
+  "gpu": [
+    "Tesla T4",
+    "Tesla T4"
+  ],
+  "dtype": "torch.float16",
+  "packages": {
+    "torch": "2.11.0+cu130",
+    "transformers": "5.13.0",
+    "peft": "0.18.1",
+    "tokenizers": "0.22.2"
+  },
+  "run_sha256": "393462501e3217868154904f25bcc2af3b1a34232cebac83ecb9a2e6f03d326e",
+  "scoring_source_sha256": "3307e587940d25cce1de79ac2dccb62739f7b9e12c6c458daa64ef408cffb413",
+  "input_manifest_sha256": "57ecfab77ae00fb07e3eee1159a611537ae98909db4ef05ca835fb21977a89cd",
+  "predictions_sha256": "2c38af34cf9989e304b790bee66aba76e3072a800ca54baa5e4ff89735e97b1b",
+  "partition": "train-heldout",
+  "agent_evaluation_required": true
+}

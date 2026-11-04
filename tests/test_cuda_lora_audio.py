@@ -251,13 +251,16 @@ prepared = {"config": {"synthetic": True}}
             notebook.write_text(
                 json.dumps(
                     {
+                        "metadata": {
+                            "kernelspec": {"name": "python3", "language": "python"}
+                        },
                         "cells": [
                             {
                                 "cell_type": "code",
                                 "metadata": {"tags": ["lifemate-preflight"]},
                                 "source": source.splitlines(keepends=True),
                             }
-                        ]
+                        ],
                     }
                 )
             )

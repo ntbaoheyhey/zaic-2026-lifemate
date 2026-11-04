@@ -1,6 +1,6 @@
 # P-NOW — v9 ACTIVE, 2026-11-04T19:23:25+07:00
 ## Việc đang làm
-Đã nhận inbox v9; người dùng resume Phiên P; user_paused=false. V1 đang làm: merge train, test/Ruff, AGENTS≤15, lịch A, disk_guard.
+Đã nhận inbox v9; người dùng resume Phiên P; user_paused=false. V1: đã nhận merge train, xử lý3 conflict giữ luật v9 và cả2 test preflight; 649 unittest có data BTC PASS và Ruff PASS; thêm kernelspec cho2 fixture cũ. AGENTS14dòng/lịch A xong; disk_guard kế tiếp.
 Đĩa đầu lượt 518GiB; theo disk-policy.md ngưỡng200/120/60; không cleanup ngoài phạm vi được phép.
 ## Job hiện tại
 P không có job/claim chạy. R fastpair-h150 acc6 đang running, expected21:08VN04/11; không sửa/poll job R.

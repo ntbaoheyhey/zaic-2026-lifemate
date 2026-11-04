@@ -1,0 +1,61 @@
+{
+  "partition": "original-train-excluding-heldout-agent",
+  "samples": 931,
+  "selection_sha256": "143d4cca88214fff6f077dbd41c25b8e1c142b0984cc94994df7a81291e64564",
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "heldout_manifest_sha256": "ca2993b8de320c014c00501c1304e52319579894b970c28dcfedc60ac3e3fa3e",
+  "source_sha256": "61ce0588621bfe4b57a0068b1efb580102c2204f4b2623b7298d1e99fd6df61b",
+  "enabled_by_default": false,
+  "entity_arguments": [
+    {
+      "tool": "contacts.search",
+      "argument": "query",
+      "path": "contacts/[]/name",
+      "support": 108,
+      "path_matches": 97
+    }
+  ],
+  "matching": {
+    "max_distance": 2,
+    "min_ratio": 0.85,
+    "min_margin": 0.1
+  },
+  "reads_before_write": [
+    {
+      "write": "banking.transfer",
+      "read": "banking.get_balance",
+      "write_support": 43,
+      "preceded_by_empty_read": 41,
+      "probability": 0.9534883720930233
+    },
+    {
+      "write": "banking.transfer",
+      "read": "banking.list_beneficiaries",
+      "write_support": 43,
+      "preceded_by_empty_read": 41,
+      "probability": 0.9534883720930233
+    },
+    {
+      "write": "bill_payment.pay",
+      "read": "bill_payment.list_bills",
+      "write_support": 51,
+      "preceded_by_empty_read": 46,
+      "probability": 0.9019607843137255
+    }
+  ],
+  "calibration": {
+    "matching": {
+      "max_distance": 2,
+      "min_ratio": 0.85,
+      "min_margin": 0.1
+    },
+    "clean_samples": 108,
+    "clean_correct": 108,
+    "clean_wrong_change": 0,
+    "synthetic_samples": 184,
+    "synthetic_correct": 137,
+    "synthetic_wrong_change": 0
+  },
+  "calibration_scope": "Clean train arguments plus deterministic synthetic text perturbations. This is threshold calibration, not heldout accuracy or ASR evidence.",
+  "evaluation_required": "Replay both single-factor transformations on frozen heldout predictions; measure exact calls/F1/state and keep timeout outcomes. Never infer quality from calibration."
+}

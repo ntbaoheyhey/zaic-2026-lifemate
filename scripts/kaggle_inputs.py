@@ -43,6 +43,8 @@ def find_bundle(root, kind):
         "llm-train": "manifest.json",
         "asr-train": "bundle-manifest.json",
         "asr-eval": "bundle-manifest.json",
+        "research-asr": "research-manifest.json",
+        "research-agent": "research-manifest.json",
     }
     result = []
     for marker in Path(root).rglob(markers[kind]):
@@ -53,7 +55,7 @@ def find_bundle(root, kind):
                 and (candidate / "dev-a-input/bundle.json").is_file()
                 and (candidate / "setup/materialize_cuda_package.py").is_file()
             )
-        elif kind == "llm-train":
+        elif kind in {"llm-train", "research-asr", "research-agent"}:
             candidate = marker.parent
             valid = (candidate / "config.json").is_file()
         else:
@@ -161,7 +163,16 @@ def prepare_input(input_root, temporary, kind, external_weights=None):
             "manifest": manifest,
             "samples": len(ids),
         }
-    if kind == "llm-train":
+    if kind in {"research-asr", "research-agent"}:
+        manifest = verify_files(bundle, "research-manifest.json")
+        sys.path[:0] = [str(bundle / "scripts"), str(bundle / "src")]
+        if kind == "research-asr":
+            from research_asr_context import verify_input
+        else:
+            from research_agent_pair import verify_input
+
+        config = verify_input(bundle)
+    elif kind == "llm-train":
         manifest = verify_files(bundle, "manifest.json")
         sys.path.insert(0, str(bundle))
         from train_lora_cuda import verify_bundle

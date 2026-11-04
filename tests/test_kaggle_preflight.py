@@ -99,7 +99,14 @@ class KagglePreflightTests(unittest.TestCase):
             )
             notebook = root / "notebook.ipynb"
             notebook.write_text(
-                json.dumps({"cells": [setup_cell("asr-eval", "synthetic", "")]})
+                json.dumps(
+                    {
+                        "metadata": {
+                            "kernelspec": {"name": "python3", "language": "python"}
+                        },
+                        "cells": [setup_cell("asr-eval", "synthetic", "")],
+                    }
+                )
             )
             result = preflight(notebook, payload)
             self.assertEqual(len(result["layouts"]), 4)
@@ -139,6 +146,9 @@ class KagglePreflightTests(unittest.TestCase):
         notebook.write_text(
             json.dumps(
                 {
+                    "metadata": {
+                        "kernelspec": {"name": "python3", "language": "python"}
+                    },
                     "cells": [
                         setup_cell("llm-train", "synthetic", ""),
                         {
@@ -146,7 +156,7 @@ class KagglePreflightTests(unittest.TestCase):
                             "metadata": {},
                             "source": ["raise RuntimeError('weights must not load')"],
                         },
-                    ]
+                    ],
                 }
             )
         )
@@ -176,6 +186,18 @@ class KagglePreflightTests(unittest.TestCase):
             self.assertTrue(
                 all(r["passed"] for r in preflight(notebook, dataset)["layouts"])
             )
+
+    def test_missing_python_kernel_rejected_before_setup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dataset, notebook = self.fixture(Path(tmp))
+            document = json.loads(notebook.read_text())
+            document["metadata"] = {}
+            document["cells"][0]["source"] = [
+                "raise RuntimeError('setup must not run without a kernel')"
+            ]
+            notebook.write_text(json.dumps(document))
+            with self.assertRaisesRegex(ValueError, "Python 3 kernelspec"):
+                preflight(notebook, dataset)
 
     def test_corruption_and_unlisted_files_fail_before_load(self):
         for change in ("corrupt", "extra", "missing"):
