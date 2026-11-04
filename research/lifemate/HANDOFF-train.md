@@ -1,39 +1,27 @@
-# HANDOFF v7.2 Phiên B (Train) — 2026-11-04T14:09:01+07:00 — ACTIVE
+# HANDOFF v7.2 Phiên B (Train) — 2026-11-04T14:23:40+07:00 — PAUSED
 ## Job Kaggle đang chạy
-- Người dùng đã yêu cầu tiếp tục; user_paused=false, đúng lịch B mỗi giờ ACTIVE đã xác minh. Tiếp tục B2–B5, giữ job hiện có và không tạo trùng; không đổi state/lịch A/C.
-- acc7 v7-b-main-resume-01: RUNNING lúc 14:03:24; log 14:08:22 xác nhận 249/307 update, bước mới nhất không skip. Giữ best200 đến lần heldout mới; budget đến 18:47. Runtime T4×2/FP16/Torch/Transformers/PEFT khớp run trước.
-- Main cũ acc4 v6-ft-main-epoch-01 ERROR11:36 do hết budget11h; run207 update nhưng boundary hoàn chỉnh205. Checkpoint200 loss0,067689581 là minimum heldout91; không so trực tiếp với fast48.
-- Đã kiểm hash4 file mỗi checkpoint200/205, CRC optimizer/RNG và16.232.448 tham số adapter; gói resume368.367.414byte, không tải base/gộp9GB. Claim acc4 failed và rảnh.
+- Người dùng yêu cầu “dừng phiên này và lưu handoff”; user_paused=true, đúng lịch B PAUSED đã xác minh. Dừng poll/push/train/gộp/nghiên cứu tới khi được cho tiếp tục. Giữ job/claim Kaggle, không sửa lịch/state A/C.
+- acc7 v7-b-main-resume-01: RUNNING lần kiểm 2026-11-04T14:18:58+07:00; log 2026-11-04T14:08:22+07:00 đạt249/307 update, bước mới nhất không skip. Budget đến18:47; runtime T4×2/FP16/pip khớp run trước. Không có log mới sau249.
+- acc8 v72-b-acc8-gpu-smoke-01: push private thành công 2026-11-04T14:17:32+07:00; chưa poll lần đầu hoặc xác minh output. Hard limit300s; claim running. Mốc kiểm đầu 2026-11-04T14:22:32+07:00 không tự bật lại phiên.
+- Main cũ acc4 ERROR vì budget11h; observed207/saved205, best200 loss0,067689581. Checkpoint200/205 đủ4 hash, CRC optimizer/RNG và16.232.448 tham số adapter đã kiểm.
 ## Model đã giao cho A
-- A đã ghi loại fast lúc14:06:52: audio152 giảm4,6784 điểm, CI95[-11,3122;1,7802]; đây là lần loại LLM thứ nhất. Summary local của A; chờ journal lên remote để pin commit. Không đổi BEST hoặc dùng dev chọn checkpoint.
-- llm-ft-fast-01: kaggle_source PEFT checkpoint131 đã kiểm; common heldout CUDA48 COMPLETE,1262 completion token, loss0,088440794, T4×2/FP16/pip khớp train. Registry thêm common_heldout_cuda, giữ nguyên đánh giá A.
-- asr-ft-epoch2-01: nguồn merged FP16 checkpoint792 cùng hash đã giao. Số Mac chỉ lịch sử; không đổi BEST hay suy ra chất lượng agent từ loss.
+- llm-ft-fast-01: nguồn PEFT checkpoint131 đã giao; common heldout CUDA48 loss0,088440794,1262 token, token hash391164502c13…; không so trực tiếp với native main91.
+- A đã loại fast trên Kaggle audio152: score18,0519, delta−4,6784 điểm, CI95[−11,3122;1,7802], timeout2. Summary/journal remote đã pin; registry giữ metadata và thêm evaluated_by_A/A_evaluations. LLM mới1 lần loại; startup lỗi không tính.
+- asr-ft-epoch2-01: nguồn merged FP16 checkpoint792 và hash đã giao. BEST vẫn C1+L3+E5+L5+ASR2, training_render_needed=false; B không sửa BEST.
 ## Đã xong
-- Người dùng thêm acc8; token local mode600, CLI/kernels/datasets/quota PASS30h. CPU smoke private đã push sau claim; GPU smoke đã preflight4, chờ CPU đạt. Pool acc1–acc8, giới hạn3 acc/phiên giữ nguyên.
-- Hỗ trợ acc8:501 unittest, Ruff lint/format344 file PASS; không commit credential hoặc danh tính.
-- Fast48 acc7 private COMPLETE11:38; runtime/input/checkpoint/hash và đủ48 mẫu PASS. Claim done, dùng0,16h theo quota30→29,84; đúng1 journal row và1 summary.
-- Main cũ ghi đúng1 journal row và1 summary; GPU thực chưa xác định vì thiếu quota ngay trước run, không dùng wall time thay. Quota sau còn18,58h.
-- Resume preflight4 PASS trên notebook hashc2d3d2ee…;499 unittest và Ruff lint/format344 file PASS, log outputs/logs/v7-b-resume-tests-27.log. Dataset READY trước push; chọn acc7 có quota29,84h cao nhất đủ điều kiện.
-- B hiện chỉ giữ1 claim bận trên acc7; không đụng claim/state/lịch A/C. acc6 vẫn unavailable vì GPU smoke thiếu nvidia-smi; acc7 smoke T4×2/Internet PASS.
-- Bước gộp hỗ trợ --portable-source: chỉ checkpoint được chọn và metadata boundary cuối, không phụ thuộc quyền kernel chéo account; preflight4 checkpoint thật PASS,501 unittest/Ruff344 file PASS. Dùng tùy chọn này khi B2 xong.
-- Chuẩn bị bộ thu checkpoint cục bộ: terminal-metadata rồi selected-collect trong outputs/kaggle/v72-b-*.local.py; kế hoạch fast/main cũ và chặn job RUNNING PASS. Chỉ tải selected, thêm boundary cuối khi cần resume; hash/tensor/CRC; không nạp model Mac.
-## Kế tiếp
-- B2: kiểm đúng resume hiện có trước; không trước 14:18:24 cho status và 14:23:22 cho log. Terminal thì lấy metadata, checkpoint selected và boundary cuối nếu cần resume; kiểm provenance/hash/tensor/CRC. Epoch xong chọn minimum heldout, gộp trên Kaggle và giao main.
-- B3: main48 sau B2, cùng token hash391164502c13…/runtime/GPU/dtype với fast48; A quyết agent audio. Fast48 đã xong, không chạy lại.
-- B4: ASR-mix4 đã render178 ASR riêng thành712 lượt/2.984 train cap8072, heldout91 nguyên byte. Chờ B2/chọn config; training_render_needed=false; không LR5e-5 khi thiếu overfit, dừng nhánh nếu A loại2 model liên tiếp.
-- Khi cần push chọn lại quota/inventory/claim trong khóa, ưu tiên A đánh giá rồi B resume rồi C deploy rồi B biến thể. Không đọc accounts.json, không dọn disk hoặc model Mac.
-## Giờ GPU
-- acc7 còn29,84h trước resume11:43; acc4 còn18,58h sau main11:36. Các số khác trong bảng dưới là snapshot lịch sử10:25, phải đo lại trước claim; reset07/11 07:00VN.
+- Đã mở lại B theo yêu cầu, xác minh lịch ACTIVE, rồi pause theo lệnh mới nhất. Commit pool acc8 là1c6cba6; phần dừng này sẽ commit/push riêng.
+- acc8 token local mode600, đường dẫn cấu hình ~/.kaggle-acc8 dùng chung qua symlink; không commit credential/danh tính. kernels/datasets/quota CLI PASS30h; CPU smoke COMPLETE/PASS14:17, dùng0h và đã ghi đúng1 journal row.
+- Mã B và đúng lịch B hỗ trợ acc1–acc8; tối đa3 tài khoản/phiên, ưu tiên/quota dự phòng3h và khóa mkdir giữ nguyên. Smoke CPU/GPU acc8 đều private, preflight4;501 unittest/Ruff344 file PASS, log outputs/logs/v72-b-acc8-unittest.log.
+- Bộ dữ liệu main-resume khớp nguyên byte bản main trước; common heldout48 đã kiểm lại. Bộ gộp --portable-source sẵn sàng; các lệnh có điều kiện nằm trong train-state/llm_export_preparation/next_commands.
+- Bộ thu terminal-metadata rồi selected-collect ở outputs/kaggle/v72-b-*.local.py: chỉ metadata/checkpoint chọn và boundary cuối nếu cần resume; kiểm hash/tensor/CRC, không nạp model Mac hoặc tải/gửi lại9GB base.
+## Kế tiếp khi người dùng cho tiếp tục
+- Kiểm job main hiện có trước, theo next_status_after và tối thiểu15 phút giữa các lần; không tạo trùng. Terminal thì lấy metadata, selected/boundary; epoch xong chọn minimum heldout, smoke gộp rồi xuất FP16 trên Kaggle và giao main qua models.json.
+- Kiểm GPU smoke acc8, tải account-smoke.json nhẹ sau terminal; PASS khi đúng2 T4/Internet và elapsed≤300s. Khi PASS ghi done/giờ GPU/quota dưới khóa, thêm1 journal row, cập nhật bảng/registry onboarding. Khi ERROR ghi failed+unavailable và lý do; không tự coi acc8 đã sẵn sàng.
+- B3: main48 sau B2, cùng token hash/GPU/dtype/pip với fast48. B4: ASR-mix4 đã render2.984 ví dụ cap8072,712 lượt từ178 ASR riêng; heldout91 nguyên byte. Chờ B2/chọn cấu hình; dừng nhánh nếu A loại2 model liên tiếp, không LR5e-5 khi chưa có overfit.
+- Ước tính trước khi dừng: main17:30–18:00, gộp/bàn giao thêm30–90 phút nếu không lỗi; chưa phải cam kết hoàn tất mọi B3/B4. Chỉ kiểm lại khi được tiếp tục.
+## Giờ GPU và giữ chỗ
+- acc7 còn29,84h trước resume; acc4 còn18,58h sau main cũ; acc8 còn30h trước GPU smoke. Đo lại quota/inventory khi claim mới; reset07/11 07:00VN. B giữ2 claim running acc7/acc8; acc6 vẫn unavailable. Không giải phóng claim khi user pause.
+- Pool acc1–acc8 theo bổ sung người dùng; không đọc accounts.json. Notebook/dataset private; không model Mac, dọn disk, portal hoặc chạy lại public.
 ## Việc người dùng làm
-- Notebook/dataset resume acc7 và fast48 private: mở Share, thêm group Zalo AI Challenge 2026 quyền xem. Link ở outputs/train-state.json/share_actions local, không commit danh tính.
-- Kiểm phone verification/quyền GPU acc6; chưa dùng tới khi smoke GPU đạt. Submission do A/C xử lý, người dùng tự nộp portal.
-## Kiểm 7 tài khoản (quét theo yêu cầu10:25 VN)
-| Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
-|---|---|---|---|---:|---|
-| acc1 | OK | OK | Đã có run T4×2 | 22.28 | A control đang chạy |
-| acc2 | OK | OK | Đã có run T4×2 | 22.85 | Rảnh ở lần kiểm inventory |
-| acc3 | OK | OK | Đã có run T4×2 | 25.3 | A trial đang chạy |
-| acc4 | OK | OK | Đã có run T4×2 | 19.73 | B train chính đang chạy |
-| acc5 | OK | OK | Đã có run T4×2 | 27.55 | Common smoke đã xong |
-| acc6 | OK | OK | ERROR / unavailable | 30.00 | Thiếu nvidia-smi dù yêu cầu T4×2; kiểm phone/GPU, chưa dùng |
-| acc7 | OK | OK | PASS T4×2 + Internet | 30.00 | CPU và GPU smoke private đều PASS |
+- Mở Share, thêm group Zalo AI Challenge 2026 quyền xem cho notebook smoke CPU/GPU acc8 và notebook/dataset resume/fast48 acc7. Link chỉ trong train-state/share_actions local.
+- acc6 cần kiểm phone verification/quyền GPU; acc8 chưa xác minh GPU xong. Submission do A/C xử lý.

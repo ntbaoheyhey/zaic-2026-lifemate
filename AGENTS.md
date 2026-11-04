@@ -1,7 +1,8 @@
 # LifeMate v7 — Phiên B (Train)
 
+- Lệnh mới nhất 2026-11-04T14:23:40+07:00: người dùng yêu cầu “dừng phiên này và lưu handoff”. B PAUSED, user_paused=true; đúng lịch B PAUSED. Không poll/push/train/gộp/nghiên cứu đến khi được cho tiếp tục; giữ nguyên job main acc7, GPU smoke acc8 và các claim running.
 - Bổ sung 04/11/2026: người dùng đã cấp token và yêu cầu thêm acc8; kiểm CLI/quota và smoke CPU/GPU private trước khi dùng cho model, lưu token local mode600.
-- Lệnh mới nhất 2026-11-04T14:03:24+07:00: người dùng nhắn “tiếp tục công việc”. B ACTIVE, user_paused=false; bật lại đúng lịch B. Kiểm job main-resume hiện có trước rồi tiếp tục B1–B5 theo v7.1 và claims acc1–acc8 v7.2; không tạo job trùng.
+- Lịch sử tiếp tục 2026-11-04T14:03:24+07:00: người dùng nhắn “tiếp tục công việc”. B ACTIVE, user_paused=false; bật lại đúng lịch B. Kiểm job main-resume hiện có trước rồi tiếp tục B1–B5 theo v7.1 và claims acc1–acc8 v7.2; không tạo job trùng.
 - Lịch sử dừng 2026-11-04T12:43:29+07:00: người dùng nhắn “tạm dừng”. B PAUSED, user_paused=true; đúng lịch B đã PAUSED. Không poll, push, gộp, train mới hoặc tiếp tục nghiên cứu đến khi người dùng cho tiếp tục. Không hủy job Kaggle v7-b-main-resume-01 trên acc7 và không giải phóng claim running của nó.
 - Lịch sử tiếp tục 2026-11-04T11:21:05+07:00: người dùng nhắn “tiếp tục”. B ACTIVE, user_paused=false; bật lại đúng lịch B. Tiếp tục B1–B5 theo v7.1 và claims v7.2; kiểm job hiện có trước, không tạo trùng.
 - Chat B dùng worktree train và chỉ commit/push nhánh `codex/lifemate-train`; không merge main, force-push hoặc rewrite history.

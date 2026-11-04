@@ -1,6 +1,6 @@
-# Báo cáo phiên B Train v7.2 — 2026-11-04T14:15:00+07:00 — ACTIVE
+# Báo cáo phiên B Train v7.2 — 2026-11-04T14:23:40+07:00 — PAUSED
 
-Người dùng đã cho tiếp tục. B user_paused=false, đúng lịch B mỗi giờ ACTIVE. Main-resume trên acc7 RUNNING lúc14:03:24; log14:08:22 đạt249/307 update. Budget đến18:47; giữ cùng provenance và chờ epoch hoàn tất để chọn checkpoint.
+Người dùng yêu cầu dừng và lưu handoff. B user_paused=true, đúng lịch B PAUSED đã xác minh. Giữ main-resume acc7 và GPU smoke acc8 cùng claim running; không poll/push hoặc nghiên cứu tiếp đến khi người dùng cho phép. Main lần kiểm RUNNING14:18:58; log gần nhất249/307 lúc14:08:22.
 
 | Run | Kết quả đã xác minh | Bàn giao / bước tiếp |
 |---|---|---|
@@ -23,4 +23,4 @@ acc6 unavailable do thiếu nvidia-smi trong GPU smoke; người dùng kiểm ph
 
 A ghi loại LLM fast trên Kaggle audio152 lúc14:06:52: delta−4,6784 điểm, CI95[−11,3122;1,7802]. Đây là lần loại thứ nhất; lỗi startup trước đó không tính. BEST do A giữ nguyên.
 
-Người dùng đã thêm acc8: token local mode600, CLI/kernels/datasets/quota PASS30h, CPU smoke private đã push; GPU smoke T4×2/Internet đang chờ CPU. Mã pool8 qua501 unittest và Ruff.
+Người dùng đã thêm acc8: token local mode600, CLI/kernels/datasets/quota PASS30h, CPU smoke COMPLETE/PASS, GPU smoke private đã push và chưa kiểm terminal; chưa xác minh T4×2/Internet. Mã pool8 qua501 unittest và Ruff.
