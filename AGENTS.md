@@ -1,6 +1,7 @@
 # LifeMate v7 — Phiên B (Train)
 
 - Chat B dùng worktree train và chỉ commit/push nhánh `codex/lifemate-train`; không merge main, force-push hoặc rewrite history.
+- Chỉ thị mới nhất: `research/lifemate/codex-v7.1-B.md` ghi đè mọi phần xung đột; tiếp tục B0–B5, nhường acc2 cho C theo accounts.json, mọi model run chỉ trên Kaggle.
 - Nguồn chỉ thị: `research/lifemate/codex-v7-B-kaggle-followup.md` ghi đè phần xung đột của `research/lifemate/codex-v7-B.md`.
 - Làm một mình, không helper/subagent/AI khác, orchestrator hoặc trình duyệt. Không dọn disk.
 - Đọc AGENTS, HANDOFF-train, train-state, outputs/BEST và handoff/models trước làm/sau nén; kiểm PID, command, start time thật.
