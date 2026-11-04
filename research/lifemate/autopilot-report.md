@@ -1,4 +1,62 @@
-# LifeMate — báo cáo tiến độ v6, Mac và Kaggle
+## PIPELINE-01 và đánh giá LLM fast — 2026-11-04T14:13:31+07:00
+
+Public A0 đã PASS634/634,0 điền mẫu,59 timeout,58 mẫu không call; người dùng nộp đạt22.59000 nhóm SLM lúc14:05:49, tăng3.72000 so pub-l5-01. Bản giữ ASR fine-tune vòng2 FP16 và LLM gốc; vẫn chưa qua cổng timeout. Không tuning theo public.
+
+LLM fast đạt18,051901/152, giảm4,678363 so control22,730263; CI95[−11,312226;1,780154]. Timeout giảm10→2 nhưng chất lượng không đạt, loại; BEST/ngân sách giữ nguyên. Hai run đã chấm provenance và ghi journal, claim done. Notebook tái chạy và smoke5 preflight4 PASS,555 unittest/Ruff374 PASS; claim acc5 trước push. Docker C in_progress14:04.
+
+## Tạm dừng theo người dùng — 2026-11-04T12:44:50+07:00
+
+Phiên A và đúng lịch A mỗi giờ đã PAUSED. Không hủy job Kaggle hoặc giải phóng claim. A0 trial acc3 và A2 fast retry03 acc2 giữ trạng thái ghi nhận gần nhất; không poll mới khi dừng. PIPELINE-01 chưa hoàn tất, BEST vẫn C1+L3+E5+L5+ASR2 FP16 + LLM gốc, control22,730263/152 và10 timeout: chưa qua cổng timeout. Chỉ tiếp tục v7.3 sau khi người dùng yêu cầu.
+
+## Tiếp tục A và có mốc Kaggle — 04/11/2026 11:52 VN
+
+Control BEST ASR2 FP16 + LLM gốc đạt22,730263 điểm trên152 dev-A audio Kaggle T4×2,10 timeout,0 lỗi, P9530,267403giây. Provenance đã kiểm; đây là mốc so cặp, chưa qua gate public. Một journal và summary đã lưu, C nhận control qua cuda.json; BEST/ngân sách không đổi.
+
+LLM fast PEFT checkpoint131 đã push private trên acc2 lúc11:49:23 sau claim atomic, quota22,85h và preflight4 PASS; nguồn control private đọc được trực tiếp, chỉ upload adapter nhỏ. RUNNING11:49:25, cap3h. Trial public acc3 còn RUNNING11:46:21. Lịch A cũ mỗi giờ ACTIVE; phiên A tiếp tục theo lệnh mới. Mọi model chạy Kaggle; chưa có điểm A2 hoặc submission trial hoàn tất.
+
+## Tạm dừng theo người dùng — 2026-11-04T10:42:54+07:00
+
+Phiên A và lịch A đã tạm dừng; các job Kaggle tiếp tục, claim đang chạy giữ nguyên. Control acc1 và trial acc3 lần cuối RUNNING lúc10:32; chưa có kết quả mới. Helper A2 hỗ trợ chọn acc1–acc7 (commit a07dbb8), 549 unittest và Ruff PASS. Chưa push A2, BEST/ngân sách giữ nguyên.
+
+## Cập nhật v7.2 — 04/11/2026 10:16 VN
+
+Pool acc1–acc7 dùng chung bằng claim atomic, tối đa3 tài khoản/phiên; không đọc accounts.json cũ. A đã kiểm token/CLI/quota cả7; B giữ claim kiểm CPU/GPU acc6–acc7 nên A không tạo smoke trùng. Control ASR2 acc1 và trial acc3 RUNNING lúc10:11; BEST chưa đổi, dev-B2/6 và validation0/2.
+
+LLM fast checkpoint131 đã lấy bằng key chủ sở hữu theo phép người dùng, chỉ61,96MiB adapter và hồ sơ; không tải model9GB. Gói PEFT kiểm hash/tensor16.232.448 tham số bổ sung, preflight4 PASS, chờ A1 và chọn account theo v7.2 trước push. Full549 unittest và Ruff370 file PASS.
+
+# LifeMate — báo cáo v7 Phiên A, 2026-11-04T08:52:13+07:00
+
+## Public thử được người dùng cho phép — 04/11/2026
+
+Người dùng yêu cầu khởi tạo submission và xác nhận bỏ gate cho đúng một bản thử private ASR2 trên acc3. Smoke20 đã hoàn tất:3 timeout/20, P9530,298935giây, không lỗi thực thi; gate vẫn chưa đạt. Job v7-a-pub-asr2-trial-01 đã push private version1 lúc08:51:27 ngày04/11, Kaggle báo RUNNING lúc08:51:28. Dataset READY; remote notebook private đã xác minh. Job tự smoke5 rồi full634, giữ model/source/runtime/watchdog30; chưa có file nộp. Code có543 unittest và Ruff lint/format PASS, preflight4 PASS. A đã lưu state/HANDOFF và dừng, user_paused=true; job remote tiếp tục, lịch A vẫn PAUSED.
+
+Phiên A đã dừng theo người dùng; lịch cũ A đã PAUSED. Từ follow-up mới, mọi model run chuyển lên Kaggle: A acc1, B acc2/acc4/acc5, C acc3; Mac chỉ làm việc hỗ trợ. Số Mac dưới đây giữ làm lịch sử, mọi quyết định giữ/bỏ tiếp theo phải so cùng T4×2, FP16 và phiên bản pip. Chưa chạy control Kaggle mới.
+
+Yêu cầu public ASR2 trong `outputs/handoff/public-requests.json` đã chuyển sang running-authorized-ungated-trial, A tiếp quản trên acc3 theo người dùng; C không tạo trùng. Acc3 còn26,86 giờ trước push; trial T4×2/FP16 có giới hạn7 giờ. Giữ nguyên117 mẫu public Mac đã dừng. CPU kiểm tokenizer hoàn tất5.082 chuỗi, không lệch token/decode. Dev-B/validation không phát sinh charge.
+
+BEST mới **C1+L3+E5+L5+ASR2** đạt **18,283873 audio** trên cùng152 dev-A, tăng **+3,465577** so L5. CI95 **[−1,732340;8,958893]** còn qua0; giữ theo nhánh tăng≥2 điểm. Timeout **1→2**, empty đủ điểm **5→4**, P95 **28,0554→27,3591 giây**. Đây là số đo Mac, chưa chứng minh CUDA/A30.
+
+ASR là Qwen3-ASR-0.6B fine-tune epoch2, MLX8; LLM Qwen3.5-4B MLX4 chưa fine-tune. LLM, prompt, bank và cờ không đổi, nên gold giữ bằng chứng **32,425856**. Hash, pin, licence và tensor đã kiểm; tổng bảo thủ **5.471.715.840**, dưới6B. Cả hai BEST đã đồng bộ; training_render_needed=false.
+
+| Thí nghiệm v7 | Gold | Audio | Delta audio / timeout | Quyết định |
+|---|---:|---:|---|---|
+| ASR FT vòng1 | Không đổi | 17,521075 | +2,702780 /5 | Bỏ, vượt guard timeout |
+| A4 current-read prompt | 31,644215 | 13,870614 | −0,947682 /1 | Bỏ |
+| ASR2 epoch2 | Không đổi | 18,283873 | +3,465577 /2 | Giữ |
+| E5a / E13 | Chưa chạy | Chưa chạy | Kế thừa ASR2, mỗi lần một yếu tố | Tạm dừng; chuyển Kaggle khi tiếp tục |
+| LLM fine-tune nhanh B | Chưa đo | Chưa đo | Artifact, tokenizer parity và train-only đã kiểm | Tạm dừng; chờ kaggle_source và control acc1 |
+
+ASR2 ASR-only: CER **12,871473%**, recall tên **17/26**, P95 **1,912602 giây**; đã qua filter control. [Summary agent](v7-a1-asr2-agent-audio-summary.json) và journal chứa đúng một kết quả cho run audio152.
+
+Public hiện có pub-l5-01 PASS634,5 timeout,149 mẫu0call. **pub-asr2-01 đã dừng theo người dùng ở117/634 lúc06:39**, giữ output và không resume; chưa tạo submission. Smoke ASR2 đã COMPLETE và chưa qua gate; người dùng cho phép riêng trial634 bỏ gate, đã RUNNING trên acc3. Mọi bản khác vẫn cần gate đúng cấu hình/GPU/runtime. Xem public-submissions-kaggle.md; điểm public không dùng tuning.
+
+Dev-B **2/6**, validation **0/2**; ASR2 đủ điều kiện xác nhận dev-B nhưng chưa charge. Validation chỉ sau B hoàn tất train và A3 đã đo hết; BEST chưa là final_candidate. Code B/C đã hợp nhất bằng merge không xung đột;531 unittest với DATA_ROOT và Ruff lint/format toàn repo PASS trước commit. Draft PR#7 giữ mở, không merge main.
+
+Người dùng tiếp tục giữ notebook/dataset private, Share group Zalo AI Challenge2026 quyền xem; tự nộp portal khi có public PASS. Chưa khẳng định mốc BTC chưa xác minh. Các phần dưới là lịch sử tại thời điểm v6/v5/v4, không thay thế BEST hiện tại.
+
+---
+
+# Lịch sử v6, Mac và Kaggle
 
 ## Cập nhật v6 đầu ngày 04/11/2026
 

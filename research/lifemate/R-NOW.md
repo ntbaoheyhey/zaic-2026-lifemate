@@ -1,10 +1,10 @@
 # R-NOW — 2026-11-04T19:33:06+07:00
 - ACTIVE theo lệnh người dùng và v9; user_paused=false; R làm worktree train.
 - Đã nhận INBOX 19:30 v9 và 19:00 v8.2; AGENTS rút14 dòng, lịch sử chuyển AGENTS-history-R.
-- R0: đang chuẩn bị merge origin/codex/lifemate-autopilot, test/Ruff/push; lịch R đang khôi phục.
+- R0: đã merge origin/codex/lifemate-autopilot; 656 unittest PASS, Ruff472file PASS; đang commit/push; lịch R ACTIVE mỗi giờ đã xác minh.
 - R1: main checkpoint200 export FP16 verified; giao ngay r-llm-main-200 để P đánh giá E5 2048/fewshot0.
 - Main common48 loss0,0697934 vs fast0,0884408; LLM4.539.265.536, tổng5.477.274.112; không thay điểm audio.
-- Job R: acc6 v8-r-fastpair-h150-01 RUNNING lần kiểm18:30:54; được kiểm lại từ18:45:54.
+- Job R: acc6 v8-r-fastpair-h150-01 COMPLETE lúc19:36; chưa thu prediction/giải phóng claim.
 - R2: thu/chấm paired150 khi terminal, kết luận empty≤10 dòng; dùng cho R4.
 - R3: ASR context350 recall64,09→74,03%; CER11,9247→12,0612%, đạt cổng v9; giao r-asrctx-01.
 - R4: luật train931 đã cố định; replay từng yếu tố trên prediction150 và dev-A control có sẵn, không chọn theo dev-A.

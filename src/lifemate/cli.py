@@ -148,15 +148,28 @@ def main():
             )
             p.add_argument("--fewshot-token-budget", type=int, default=2048)
             p.add_argument("--min-generation-seconds", type=float, default=0.0)
+            p.add_argument("--soft-deadline-seconds", type=float, default=0.0)
             p.add_argument("--asr-aware-prompt", action="store_true")
+            p.add_argument(
+                "--current-read-prompt",
+                action="store_true",
+                help="Experimental native prompt: use current read evidence when needed",
+            )
             p.add_argument("--batch-grounded-reads", action="store_true")
         else:
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
     args = parser.parse_args()
     if args.command == "infer":
+        if (
+            not math.isfinite(args.soft_deadline_seconds)
+            or not 0 <= args.soft_deadline_seconds < args.timeout
+        ):
+            parser.error("--soft-deadline-seconds must be zero or below --timeout")
         if args.asr_aware_prompt and args.controller != "native":
             parser.error("--asr-aware-prompt supports --controller native only")
+        if args.current_read_prompt and args.controller != "native":
+            parser.error("--current-read-prompt supports --controller native only")
         if args.batch_grounded_reads and args.controller != "native":
             parser.error("--batch-grounded-reads supports --controller native only")
         if (
@@ -174,6 +187,7 @@ def main():
             args.block_repeated_calls
             or args.soft_stop_seconds
             or args.min_generation_seconds
+            or args.soft_deadline_seconds
         ) and args.controller != "native":
             parser.error("Latency controls support --controller native only")
     if args.command == "infer" and args.ask_policy_fix and args.controller != "native":
@@ -320,6 +334,19 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
         return hashlib.sha256(Path(path).read_bytes()).hexdigest() if path else None
 
     config = {k: v for k, v in vars(args).items() if k != "resume"}
+    # Keep local machine paths out of portable run provenance. Loading still
+    # uses the original resolved arguments, and resume compares these paths.
+    for key in (
+        "root",
+        "model",
+        "asr_model",
+        "manifest",
+        "output",
+        "transcripts",
+        "fewshot_bank",
+    ):
+        if config.get(key):
+            config[key] = os.path.relpath(Path(config[key]).expanduser())
     fewshot_bank = None
     if getattr(args, "fewshot_bank", None):
         from .fewshot import FewShotBank
@@ -415,7 +442,9 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 block_repeated_calls=getattr(args, "block_repeated_calls", False),
                 soft_stop_seconds=getattr(args, "soft_stop_seconds", 0.0),
                 min_generation_seconds=getattr(args, "min_generation_seconds", 0.0),
+                soft_deadline_seconds=getattr(args, "soft_deadline_seconds", 0.0),
                 asr_aware_prompt=getattr(args, "asr_aware_prompt", False),
+                current_read_prompt=getattr(args, "current_read_prompt", False),
                 batch_grounded_reads=getattr(args, "batch_grounded_reads", False),
                 fewshot_bank=fewshot_bank,
                 fewshot_token_budget=getattr(args, "fewshot_token_budget", 2048),

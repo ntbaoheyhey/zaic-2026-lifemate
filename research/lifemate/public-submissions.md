@@ -1,11 +1,12 @@
 # Public test submissions — 04/11/2026
 
-Bộ kit v3.2.0 có 634 mẫu. Đây là các file tạo bằng inference local, không có
+Bộ kit v3.2.0 có 634 mẫu. Các bản cũ được tạo bằng inference local; bản v7.3 được sinh trên Kaggle, không có
 nhãn public, không tinh chỉnh theo prediction hoặc điểm public. Người dùng tự
 upload; Codex không nộp bài trên portal.
 
 | Bản | Cấu hình | Trạng thái | SHA-256 của submission.jsonl | Điểm public |
 |---|---|---|---|---|
+| v7-a-pub-asr2-trial-01 / PIPELINE-01 | C1+L3+E5+L5+ASR2 FP16, LLM gốc; Kaggle T4 | PASS 634/634; 59 timeout; 58 mẫu 0 call; 0 điền bổ sung; **chưa qua cổng timeout** | `1cb6394c4c8fb2270fc3c14da921dc20734579fe81c3d04b41eb8f47c91e1fea` | 22.59000 |
 | pub-l5-01 | C1+L3+E5+L5: BEST chốt lúc bắt đầu; không sinh lượt mới khi còn dưới 3 giây | PASS 634/634; 5 timeout; 149 mẫu 0 call; 0 điền bổ sung | `21f0bf7c91620204302912781e83fa40b7e3b77e6353ce57d8615c6d0846b5a1` | 18.87000 |
 | pub-c1-01 | C1+L3+E5: native, chặn call lặp, few-shot train gốc tối đa 2.048 token | PASS 634/634; 37 timeout; 0 điền bổ sung | `5951464a841d040e0fe7b74a4bce2bc0adc4ffed82348cd35d3f2babfcefa25b` | 18.86000 |
 | pub-baseline-01 | Baseline JSON-action; không flag tùy chọn | Đã dừng theo người dùng ở 27/634; chưa có file nộp | Chưa có | |
@@ -57,3 +58,7 @@ Người dùng báo pub-l5-01 đạt 18.87000, nhóm SLM, nộp lúc 04/11/2026 
 So với pub-c1-01 (18.86000), delta là +0,01000 điểm. Timeout giảm 37 xuống 5
 nhưng điểm public gần như không đổi. Đây là ghi nhận cấp cấu hình; không dùng
 điểm hoặc prediction public để chỉnh policy, tạo dữ liệu hay thay BEST.
+
+PIPELINE-01: file mới đã kiểm tại `outputs/kaggle/v7-a-pub-asr2-trial-01/validated-submission/submission.jsonl`. So pub-l5-01: timeout +54 (5→59), 0 call −91 (149→58); không suy ra chất lượng từ các thống kê này. Không tuning public. Provenance, make_submission và validate đều PASS; chưa qua cổng timeout. Notebook tái chạy và Docker C còn thiếu; người dùng tự nộp portal.
+
+Người dùng xác nhận qua ảnh leaderboard: PIPELINE-01 đạt **22.59000**, nhóm SLM, nộp lúc **04/11/2026 14:05:49 (VN)**. So pub-l5-01 (18.87000), tăng **+3.72000 điểm**. Ghi nhận cấp cấu hình; không tuning theo public hoặc thay BEST từ điểm này. Bản vẫn **chưa qua cổng timeout**.

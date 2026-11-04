@@ -8,7 +8,9 @@ import subprocess
 import tarfile
 from pathlib import Path
 
+from cuda_asr_handoff import asr_binding
 from cuda_latency import digest, verify_bundle
+from cuda_llm_handoff import llm_binding
 from kaggle_preflight import setup_cell
 from prepare_kaggle_v5_train import cell
 from prepare_submission_package import best_config
@@ -17,7 +19,9 @@ from submission_entrypoint import runtime_config
 from lifemate.fewshot import FewShotBank
 
 
-def apply_best_snapshot(meta, best, bank_pin):
+def apply_best_snapshot(meta, best, bank_pin, cuda_overrides=None):
+    asr_binding(best, meta)
+    llm_binding(best, meta)
     if (
         best["llm"]["model_key"] != meta["model_key"]
         or best["llm"]["adapter"] is not None
@@ -31,10 +35,24 @@ def apply_best_snapshot(meta, best, bank_pin):
         raise ValueError("Best model/ASR/bank requires a new audited package template")
     config, _ = best_config(best)
     config.update(best["inference"])
+    overrides = {} if cuda_overrides is None else cuda_overrides
+    if not isinstance(overrides, dict) or set(overrides) - {
+        "fewshot_token_budget",
+        "max_tokens",
+    }:
+        raise ValueError("Only the v7 C2 CUDA inference budgets may be reduced")
+    for name, value in overrides.items():
+        if type(value) is not int or not 0 < value < config[name]:
+            raise ValueError(
+                "CUDA budget override must strictly reduce the BEST budget"
+            )
+    config.update(overrides)
     result = copy.deepcopy(meta)
     result.update(
         best_id=best["id"], best_commit=best["commit"], config=runtime_config(config)
     )
+    if overrides:
+        result["cuda_runtime_overrides"] = copy.deepcopy(overrides)
     return result
 
 

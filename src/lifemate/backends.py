@@ -144,7 +144,9 @@ class MLXBackend:
 
 
 class TransformersBackend:
-    def __init__(self, model, context_limit=16384, cuda_attention="auto"):
+    def __init__(
+        self, model, context_limit=16384, cuda_attention="auto", precision="auto"
+    ):
         import torch
         from transformers import (
             AutoConfig,
@@ -161,7 +163,7 @@ class TransformersBackend:
         self.tokenizer = AutoTokenizer.from_pretrained(
             model, trust_remote_code=False, local_files_only=True
         )
-        dtype = cuda_dtype(torch)
+        dtype = cuda_dtype(torch, precision=precision)
         config = AutoConfig.from_pretrained(
             model, local_files_only=True, trust_remote_code=False
         )
@@ -265,7 +267,7 @@ class TransformersBackend:
         self.last_generate_seconds = ended_at - (
             first_token_at[0] if first_token_at else ended_at
         )
-        if time.monotonic() >= deadline:
+        if time.monotonic() >= deadline and not ended:
             raise TimeoutError("Local generation deadline exceeded")
         return self.decode_completion(
             output[0, size:].tolist(), native=tools is not None

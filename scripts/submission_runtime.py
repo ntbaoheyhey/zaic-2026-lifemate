@@ -12,6 +12,7 @@ import json
 import math
 import multiprocessing
 import time
+import traceback
 from pathlib import Path
 
 from lifemate.run_io import atomic_json
@@ -22,7 +23,29 @@ HARD_LIMIT_SECONDS = 30.0
 def _worker(connection, factory, settings):
     try:
         started = time.monotonic()
-        handler = factory(settings)
+        try:
+            handler = factory(settings)
+        except Exception as error:  # noqa: BLE001 -- isolated startup boundary
+            # The parent can kill a failed worker before Python prints its traceback.
+            # Send only code locations and the type, never exception text or locals.
+            frames = traceback.extract_tb(error.__traceback__)[-3:]
+            connection.send(
+                {
+                    "ready": False,
+                    "startup_error": {
+                        "type": type(error).__name__,
+                        "frames": [
+                            {
+                                "file": Path(frame.filename).name,
+                                "line": frame.lineno,
+                                "function": frame.name,
+                            }
+                            for frame in frames
+                        ],
+                    },
+                }
+            )
+            return
         connection.send({"ready": True, "load_seconds": time.monotonic() - started})
         while True:
             directory = Path(connection.recv())
@@ -127,7 +150,11 @@ class HardWatchdog:
                 raise RuntimeError("Model startup exceeded separate startup budget")
             ready = self.connection.recv()
             if not ready.get("ready"):
-                raise RuntimeError("Submission worker did not initialize")
+                error = ready.get("startup_error", {})
+                raise RuntimeError(
+                    "Submission worker did not initialize: "
+                    + json.dumps(error, sort_keys=True)
+                )
             self.load_seconds.append(ready["load_seconds"])
         except BaseException:
             self.close()
@@ -288,6 +315,7 @@ class CudaSubmissionSample:
             settings["model"],
             context_limit=self.config["context_limit"],
             cuda_attention=settings.get("cuda_attention", "auto"),
+            precision=settings.get("cuda_dtype", "auto"),
         )
         if any(p.device.type != "cuda" for p in self.backend.model.parameters()):
             raise RuntimeError("CPU/disk offload invalidates CUDA measurement")

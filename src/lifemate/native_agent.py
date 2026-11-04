@@ -47,6 +47,16 @@ SYSTEM_ASR_AWARE = (
 )
 
 
+SYSTEM_CURRENT_READ = (
+    "Với câu hỏi về dữ liệu hiện tại trong ứng dụng, dùng tool đọc phù hợp để "
+    "lấy dữ liệu trước khi trả lời; không coi lời trả lời cũ trong history là "
+    "kết quả tra cứu cho yêu cầu mới. Nếu thao tác cần chọn đối tượng hoặc phụ "
+    "thuộc trạng thái hiện tại, đọc và đối chiếu kết quả với điều kiện của yêu "
+    "cầu cuối trước khi ghi. Chỉ đọc khi cần cho yêu cầu; nếu đã có kết quả "
+    "phù hợp trong lượt hiện tại thì dùng lại, không đọc lặp hay thêm hành động.\n"
+)
+
+
 def compact_schema(schema):
     """Remove schema annotations only; retain property names and all constraints."""
     if not isinstance(schema, dict):
@@ -76,7 +86,9 @@ def compact_schema(schema):
     return result
 
 
-def build_messages(item, *, ask_policy_fix=False, asr_aware_prompt=False):
+def build_messages(
+    item, *, ask_policy_fix=False, asr_aware_prompt=False, current_read_prompt=False
+):
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
     messages = [
@@ -85,6 +97,7 @@ def build_messages(item, *, ask_policy_fix=False, asr_aware_prompt=False):
             "content": SYSTEM
             + ("\n" + SYSTEM_ASK_POLICY_FIX if ask_policy_fix else "")
             + ("\n" + SYSTEM_ASR_AWARE if asr_aware_prompt else "")
+            + ("\n" + SYSTEM_CURRENT_READ if current_read_prompt else "")
             + "\nCURRENT CONTEXT:\n"
             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
         }
@@ -347,7 +360,9 @@ def run_agent(
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
     min_generation_seconds=0.0,
+    soft_deadline=None,
     asr_aware_prompt=False,
+    current_read_prompt=False,
     batch_grounded_reads=False,
 ):
     if (
@@ -363,6 +378,23 @@ def run_agent(
     ):
         raise ValueError("min-generation-seconds must be finite and nonnegative")
     started = time.monotonic()
+    if soft_deadline is not None and (
+        not isinstance(soft_deadline, (int, float)) or not math.isfinite(soft_deadline)
+    ):
+        raise ValueError("soft deadline must be a finite monotonic timestamp")
+    deadline = (
+        min(started + timeout, soft_deadline)
+        if soft_deadline is not None
+        else started + timeout
+    )
+    # The soft boundary admits generation; its reserve finishes an already
+    # generated plan. Leave another 0.5 s before watchdog30 for result I/O when
+    # soft_deadline is 27.5 s. Never extend the hard sample budget.
+    completion_deadline = (
+        min(started + timeout, deadline + 2.0)
+        if soft_deadline is not None
+        else deadline
+    )
     protocol = "xml"
     if hasattr(backend, "tokenizer"):
         protocol = native_protocol(getattr(backend.tokenizer, "chat_template", None))
@@ -398,7 +430,10 @@ def run_agent(
             for tool in tools
         ]
     messages = build_messages(
-        item, ask_policy_fix=ask_policy_fix, asr_aware_prompt=asr_aware_prompt
+        item,
+        ask_policy_fix=ask_policy_fix,
+        asr_aware_prompt=asr_aware_prompt,
+        current_read_prompt=current_read_prompt,
     )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
@@ -407,12 +442,18 @@ def run_agent(
     asked_targets = set()
     executed_signatures = set()
     soft_stop_requested = False
+    previous_step_started = None
     for step in range(max_steps):
         if time.monotonic() - started >= timeout:
             reason = "timeout"
             break
+        if soft_deadline is not None and time.monotonic() >= deadline:
+            reason = "soft_deadline"
+            break
         if min_generation_seconds:
-            remaining = timeout - (time.monotonic() - started)
+            # Preserve the control's existing guard against the HARD timeout;
+            # subtracting the soft reserve here would stop an extra 3 s early.
+            remaining = started + timeout - time.monotonic()
             if remaining < min_generation_seconds:
                 reason = "generation_budget_stop"
                 trace.append(
@@ -421,6 +462,33 @@ def run_agent(
                         "not_executed": "insufficient generation time",
                         "remaining_seconds": remaining,
                         "min_generation_seconds": min_generation_seconds,
+                        "executed_call_count": len(env.get_tool_calls()),
+                    }
+                )
+                break
+        if soft_deadline is not None and previous_step_started is not None:
+            current = time.monotonic()
+            estimate = max(0.0, current - previous_step_started)
+            prefill = getattr(backend, "last_prefill_seconds", None)
+            if (
+                getattr(backend, "prefix_cache", None) is not None
+                and not getattr(backend, "last_cached_tokens", 0)
+                and isinstance(prefill, (int, float))
+                and math.isfinite(prefill)
+                and prefill >= 0
+            ):
+                # Cold prefill is cached for the next step. Do not predict that
+                # entire first-turn cost again and discard a feasible action.
+                estimate = max(0.0, estimate - prefill)
+            remaining = deadline - current
+            if estimate > remaining:
+                reason = "soft_deadline"
+                trace.append(
+                    {
+                        "step": step,
+                        "not_executed": "predicted next step exceeds soft budget",
+                        "remaining_seconds": remaining,
+                        "estimated_step_seconds": estimate,
                         "executed_call_count": len(env.get_tool_calls()),
                     }
                 )
@@ -438,11 +506,22 @@ def run_agent(
             )
             soft_stop_requested = True
         try:
+            if soft_deadline is not None:
+                previous_step_started = time.monotonic()
+                if previous_step_started >= deadline:
+                    reason = "soft_deadline"
+                    break
+            # An admitted step keeps the control token budget. A fixed T4 token
+            # rate would truncate valid responses on faster GPUs such as A30.
             reply = backend.complete(
-                messages, tools=tools, max_tokens=max_tokens, deadline=started + timeout
+                messages, tools=tools, max_tokens=max_tokens, deadline=deadline
             )
         except TimeoutError:
-            reason = "timeout"
+            reason = (
+                "soft_deadline"
+                if soft_deadline is not None and time.monotonic() < started + timeout
+                else "timeout"
+            )
             break
         except Exception as error:  # noqa: BLE001 - keep actual calls on backend failure
             reason = "backend_error"
@@ -457,6 +536,9 @@ def run_agent(
             break
         if time.monotonic() - started >= timeout:
             reason = "timeout"
+            break
+        if soft_deadline is not None and time.monotonic() >= completion_deadline:
+            reason = "soft_deadline"
             break
         base_event = {
             "step": step,
@@ -525,6 +607,10 @@ def run_agent(
             if time.monotonic() - started >= timeout:
                 reason, finish = "timeout", True
                 trace.append({**event, "not_executed": "deadline"})
+                break
+            if soft_deadline is not None and time.monotonic() >= completion_deadline:
+                reason, finish = "soft_deadline", True
+                trace.append({**event, "not_executed": "soft_deadline"})
                 break
             if len(env.get_tool_calls()) >= max_calls:
                 reason, finish = "max_calls", True

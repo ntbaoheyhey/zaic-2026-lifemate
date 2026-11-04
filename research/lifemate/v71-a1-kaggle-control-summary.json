@@ -1,0 +1,85 @@
+{
+  "id": "v7-c-asr2-a152-01",
+  "platform": "kaggle",
+  "best_id": "C1+L3+E5+L5+ASR2",
+  "best_sha256": "904a1de2a5e919cf531144b4055a6a65d9916bf16e7c34a30a9ac8bed728e9bc",
+  "configuration": {
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 2048,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false
+  },
+  "cuda_runtime_overrides": {},
+  "comparison_scope": "Kaggle only; Mac results remain historical and are not read.",
+  "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+  "input_sha256": "b1587b47fcc6c298af64efd5ce66ec812f78004cf30430c2b4aae5de77563ff9",
+  "requirements_sha256": "9b40eda98594eb23360272e38a6e5b229589a0fac6e348630c5dad12e476babf",
+  "package_sha256": "260c70bdeaa8a81db04c759aa3431f12357a4c949c4adcc0ccd8b66a76fa2520",
+  "gate_run_fingerprint": "5a0139d7c2a94cf5e970b132a0f660ed5899e2f921ade7a99eca4f0c40747e35",
+  "template_sha256": "346e247fd6b2e4e5b512b437aa7271697565cc46706865f8c15e61840bd8ed40",
+  "runtime": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "dtype": "float16",
+    "python_version": "3.13.16",
+    "packages": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.12.0",
+      "numpy": "2.1.3"
+    },
+    "seed": 2026,
+    "attention_backend": "memory-efficient"
+  },
+  "source_commit": "78d60aba7bb5b2b3664d4983f8833a920e5c465f",
+  "models_sha256": "ec5d09c8ddd92dc931d5e531dcc33440cc2ba3565ce9a0254baf53adca191247",
+  "results": "outputs/kaggle/v7-c-asr2-a152-01/results",
+  "gpu": "Tesla T4",
+  "dtype": "float16",
+  "samples": 152,
+  "timeouts": 10,
+  "execution_errors": 0,
+  "p50_seconds": 19.351575153499994,
+  "p95_seconds": 30.267403004000016,
+  "zero_call_samples": 11,
+  "cuda_peak_observed_gib": 10.792654514312744,
+  "conservative_tensor_total": 5442291200,
+  "observed_parameter_pairs": [
+    [
+      4539265536,
+      782426112
+    ]
+  ],
+  "watchdog_seconds": 30,
+  "cuda_score_with_recorded_timeouts": 22.73026315789474,
+  "operational_smoke_passed": false,
+  "provenance_verified": true,
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "timeouts-over-3",
+      "requires-matching-Kaggle152-reference"
+    ],
+    "cuda_proxy_score": 22.73026315789474,
+    "policy": "kaggle-only-v7",
+    "reference_platform": null,
+    "reference_id": null,
+    "reference_run_fingerprint": null,
+    "paired_kaggle_proxy_score": null,
+    "delta_points": null,
+    "official_score_claim": false
+  }
+}

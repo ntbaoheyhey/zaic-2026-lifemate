@@ -170,6 +170,23 @@ class KagglePreflightTests(unittest.TestCase):
             self.assertTrue(all(row["passed"] for row in result["layouts"]))
             self.assertFalse(result["model_loaded"])
 
+    def test_title_mismatch_rejected_before_upload(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            dataset, notebook = self.fixture(Path(tmp))
+            metadata_path = notebook.parent / "kernel-metadata.json"
+            metadata = {
+                "id": "synthetic-owner/notebook-zaic26-smoke-02",
+                "title": "[Notebook]ZAIC26_smoke_01",
+            }
+            metadata_path.write_text(json.dumps(metadata))
+            with self.assertRaisesRegex(ValueError, "different Kaggle slug"):
+                preflight(notebook, dataset)
+            metadata["title"] = "[Notebook]ZAIC26_smoke_02"
+            metadata_path.write_text(json.dumps(metadata))
+            self.assertTrue(
+                all(r["passed"] for r in preflight(notebook, dataset)["layouts"])
+            )
+
     def test_missing_python_kernel_rejected_before_setup(self):
         with tempfile.TemporaryDirectory() as tmp:
             dataset, notebook = self.fixture(Path(tmp))
