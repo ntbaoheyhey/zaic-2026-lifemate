@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import shutil
 import sys
 import tarfile
@@ -68,7 +69,43 @@ def find_bundle(root, kind):
     return result
 
 
-def prepare_input(input_root, temporary, kind):
+def restore_external_weights(bundle, input_root, specifications):
+    """Restore declared weights from kernel outputs without changing the package."""
+    bundle, input_root = Path(bundle).resolve(), Path(input_root).resolve()
+    expected = json.loads((bundle / "kaggle-manifest.json").read_text())["files_sha256"]
+    for relative, spec in specifications.items():
+        target = (bundle / relative).resolve()
+        suffix = Path(spec["source_suffix"])
+        if (
+            not target.is_relative_to(bundle / "package/models")
+            or target.suffix != ".safetensors"
+            or target.exists()
+            or suffix.is_absolute()
+            or ".." in suffix.parts
+            or suffix.name != target.name
+            or expected.get(relative) != spec["sha256"]
+        ):
+            raise ValueError("External weight declaration differs from frozen manifest")
+        matches = [
+            p
+            for p in input_root.rglob(suffix.name)
+            if p.is_file()
+            and p.parts[-len(suffix.parts) :] == suffix.parts
+            and p.resolve().is_relative_to(input_root)
+        ]
+        if len(matches) != 1:
+            raise ValueError("Require exactly one external weight source")
+        source = matches[0]
+        if sha256_file(source) != spec["sha256"]:
+            raise ValueError("External weight hash mismatch")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.link(source, target)
+        except OSError:
+            shutil.copyfile(source, target)
+
+
+def prepare_input(input_root, temporary, kind, external_weights=None):
     """Same setup runs in the CPU preflight and Kaggle, before weight downloads."""
     temporary = Path(temporary)
     temporary.mkdir(parents=True, exist_ok=False)
@@ -95,6 +132,10 @@ def prepare_input(input_root, temporary, kind):
             raise ValueError("Archive must contain exactly one input bundle")
     bundle = temporary / "payload"
     shutil.copytree(candidates[0], bundle)
+    if external_weights:
+        if kind != "audio":
+            raise ValueError("External weights require the frozen audio manifest")
+        restore_external_weights(bundle, input_root, external_weights)
     if kind == "audio":
         verify_files(bundle, "kaggle-manifest.json")
         package, data, setup = (

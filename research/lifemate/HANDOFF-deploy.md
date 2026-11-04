@@ -14,7 +14,7 @@ CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job
 | acc5 | Có | Có | T4×2, run đã xác minh | 27.55 | B smoke COMPLETE; claim done |
 | acc6 | Có | Có | Chờ smoke B | 30.00 | B đã claim onboarding CPU/GPU; C không chạy trùng |
 | acc7 | Có | Có | Chờ smoke B | 30.00 | B đã claim onboarding CPU/GPU; C không chạy trùng |
-B nhận onboarding acc6/acc7 bằng claim trước C; C đã soạn CPU preflight4 nhưng chưa push, không chạy trùng.
+B đã hoàn tất CPU smoke acc6/acc7; GPU smoke≤5phút đang running. C không chạy trùng.
 Không coi token/quota là bằng chứng phone/GPU; chờ smoke GPU T4×2 của B, tài khoản lỗi phải unavailable.
 ## BEST / Cổng CUDA
 BEST C1+L3+E5+L5+ASR2 giữ nguyên. Chưa có gate152 Kaggle hiện hành; C không sửa BEST.
@@ -25,9 +25,9 @@ Reporter đã qua557 unittest và Ruff; lượt v7.2 chỉ sửa tài liệu/sta
 ASR2 smoke20 COMPLETE: 3timeout,0lỗi,P9530,298935giây; đã có một journal/summary, không ghi trùng.
 B đã giao kaggle_source cho ASR2 và LLM fast; dùng đúng hash nếu A chọn model, không tải/upload lại weights.
 ## Kế tiếp
-FS1024 smoke20/152 đã preflight4 PASS; chỉ đổi few-shot2048→1024. Chọn acc theo v7.2 khi đủ quyền nguồn.
-Người dùng xác nhận chưa Share nguồn ASR2 cho acc2; chỉ retry403 một lần sau đổi quyền, không polling403.
-Có thể dùng account sở hữu nguồn khi claim rảnh; phải kiểm quota cao nhất đủ estimate+3giờ, giữ chỗ trước push.
+FS1024-s20-02 dùng ASR2 kernel output acc5, giữ đúng hash weights và metadata/source/input đã đóng băng; preflight4 PASS.
+Gói mới68MB không weights; không cần quyền acc3 nếu chạy trên acc5. Đã562unittest và Ruff PASS; đang kiểm quota/claim.
+Giữ bản s20-01 bị403 làm lịch sử; không sửa snapshot cũ. Chọn account nguồn đọc được, đủ estimate+3giờ trước push.
 Chờ kết quả control152 của A để so cặp; không chạy trùng. Theo dõi onboarding B qua claim/state mỗi10phút.
 ## Kaggle / Submission
 Trial v7-a-pub-asr2-trial-01 thuộc A trên acc3; request do A xử lý, C không tạo trùng.
