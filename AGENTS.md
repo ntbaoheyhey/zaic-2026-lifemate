@@ -1,5 +1,6 @@
 # LifeMate v7 — Phiên A; tiếp tục xử lý trial Kaggle hiện tại
 
+- Chỉ thị mới nhất v8: `research/lifemate/codex-v8-P.md` thay vai trò A/C bằng P; user_paused=false, pool acc1–acc8 (acc6 unavailable), tiếp quản deploy/Docker/latency, giữ một lịch A mỗi giờ và tắt lịch C đã gộp vào P; ưu tiên soft deadline, không push trùng hoặc chạm job R.
 - Lệnh mới nhất 2026-11-04T14:02:33+07:00: người dùng yêu cầu “tiếp tục”; phiên A user_paused=false, đúng lịch A mỗi giờ ACTIVE với v7.3. Tiếp tục PIPELINE-01, không tạo job trùng, giữ ngoại lệ chưa qua cổng timeout.
 - Lệnh mới nhất 2026-11-04T12:44:50+07:00: người dùng yêu cầu “tạm dừng”. Phiên A user_paused=true, đúng lịch A PAUSED; giữ nguyên job Kaggle và claim running, không push job mới/nghiên cứu tiếp cho tới khi được cho tiếp tục.
 - v7.3-C bổ sung: A ghi request `pipeline-01` vào `outputs/handoff/pipeline-requests.json`, pin BEST C1+L3+E5+L5+ASR2/source/checkpoint, gate_passed=false. C được làm Docker ngay theo `research/lifemate/codex-v7.3-C-addon.md`, không chờ gate/final_candidate; README và tên release phải ghi “chưa qua cổng timeout”. Không tạo trùng hoặc sửa state/lịch riêng của C.

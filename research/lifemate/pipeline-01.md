@@ -12,7 +12,7 @@
 - SHA256 submission: `1cb6394c4c8fb2270fc3c14da921dc20734579fe81c3d04b41eb8f47c91e1fea`.
 - Hồ sơ public: `research/lifemate/v73-a0-public-trial-summary.json`; mô tả nằm cùng submission.
 - Notebook đầy đủ: `notebooks/pipeline-01/lifemate-pipeline-01.ipynb`; hướng dẫn: `notebooks/pipeline-01/README.md`.
-- Smoke5 riêng: `outputs/kaggle/v73-a-pipeline01-s5-01/`; không chạy lại toàn bộ634.
+- Smoke5 private acc5 RUNNING14:13:41, kiểm tiếp từ14:23:41: `outputs/kaggle/v73-a-pipeline01-s5-01/`; không chạy lại toàn bộ634.
 - Source snapshot: `outputs/kaggle/v7-a-pub-asr2-trial-01/payload/package`; commit nguồn `2ccc11dbcace81e5df63694d77a4bc711f8dff53`.
 - SHA256 sealed package: `260c70bdeaa8a81db04c759aa3431f12357a4c949c4adcc0ccd8b66a76fa2520`.
 - SHA256 ASR weights: `301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf`.

@@ -1,7 +1,7 @@
 # HANDOFF v7.3 Phiên A — 2026-11-04T14:13:31+07:00 — ACTIVE
 ## Đang làm
 Người dùng cho tiếp tục; user_paused=false, đúng lịch A mỗi giờ ACTIVE với v7.3. Ưu tiên PIPELINE-01; không tạo job trùng hoặc chạy model Mac.
-P3 v73-a-pipeline01-s5-01: đã claim acc5,26,87h cao nhất đủ điều kiện; private dataset A0 đọc được. Full notebook và smoke5 cùng source/checkpoint; mỗi bản preflight4 PASS. Chưa push ở mốc này.
+P3 v73-a-pipeline01-s5-01: đã claim acc5,26,87h cao nhất đủ điều kiện; private dataset A0 đọc được. Full notebook và smoke5 cùng source/checkpoint; mỗi bản preflight4 PASS. Đã push14:13:39, RUNNING14:13:41; status tiếp từ14:23:41, private đã xác minh.
 P4 Docker: C đã nhận pipeline-01 in_progress14:04:03. Request pin đúng source/runtime/checkpoint; A không build hoặc sửa state C.
 ## BEST
 C1+L3+E5+L5+ASR2 FP16 + LLM gốc giữ nguyên. Control A1 Kaggle22,730263/152,10 timeout,0 lỗi,11 zero-call; P95 30,267403giây. Chưa qua cổng timeout≤3.
@@ -15,7 +15,7 @@ A0/A2 mỗi run đúng1 journal và1 aggregate summary v73-a0-public-trial-summa
 Notebook notebooks/pipeline-01/lifemate-pipeline-01.ipynb chạy public→ASR→agent→make_submission→validate→result/submission.jsonl. README9 bước, không sửa tay; bản smoke chỉ5 mẫu đầu, không chạy lại634.
 Full555 unittest với PYTHONPATH=scripts:src và LIFEMATE_DATA_ROOT PASS; Ruff lint/format374 file PASS. Các lần chấm CPU đầu lỗi đường dẫn/Python hệ thống đã xử lý bằng venv-full, không model Mac.
 ## Kế tiếp
-Push đúng claim smoke5 acc5, kiểm private; status cách≥10phút. COMPLETE thì tải output nhẹ, kiểm đủ5/provenance/make_submission/validate; không dùng smoke public để tuning.
+Theo dõi đúng smoke5 acc5 đã push, private đã xác minh; status cách≥10phút. COMPLETE thì tải output nhẹ, kiểm đủ5/provenance/make_submission/validate; không dùng smoke public để tuning.
 Theo dõi Docker request in_progress; chỉ chốt PIPELINE-01 khi có artifact/SHA256/README và bằng chứng của C. pipeline-01.md đã ghi phần còn thiếu.
 A3 chờ B main acc7: log14:08 đạt249/307 update. Đánh giá theo thứ tự model B giao; BEST chỉ đổi theo so cặp Kaggle và guard.
 P6 sau P2–P4: đọc kết quả C, chỉ một thay đổi agent mặc định tắt có test, smoke20 rồi152; không lặp convolution của C. E5a CPU đã chuẩn bị, chưa chạy.
