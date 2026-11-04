@@ -1,13 +1,17 @@
-# R-NOW — 2026-11-04T19:33:06+07:00
-- ACTIVE theo lệnh người dùng và v9; user_paused=false; R làm worktree train.
-- Đã nhận INBOX 19:30 v9 và 19:00 v8.2; AGENTS rút14 dòng, lịch sử chuyển AGENTS-history-R.
-- R0: đã merge origin/codex/lifemate-autopilot; 656 unittest PASS, Ruff472file PASS; đang commit/push; lịch R ACTIVE mỗi giờ đã xác minh.
-- R1: main checkpoint200 export FP16 verified; giao ngay r-llm-main-200 để P đánh giá E5 2048/fewshot0.
-- Main common48 loss0,0697934 vs fast0,0884408; LLM4.539.265.536, tổng5.477.274.112; không thay điểm audio.
-- Job R: acc6 v8-r-fastpair-h150-01 COMPLETE lúc19:36; chưa thu prediction/giải phóng claim.
-- R2: thu/chấm paired150 khi terminal, kết luận empty≤10 dòng; dùng cho R4.
-- R3: ASR context350 recall64,09→74,03%; CER11,9247→12,0612%, đạt cổng v9; giao r-asrctx-01.
-- R4: luật train931 đã cố định; replay từng yếu tố trên prediction150 và dev-A control có sẵn, không chọn theo dev-A.
-- R5: chờ R2 và P/V2 trước recipe LoRA MLX≤1h; R6 chỉ theo bằng chứng tên riêng, không train full.
-- Đĩa518GiB trống; shared outputs, không model run Mac đang giữ khóa bởi R.
-- Bước kế tiếp: hoàn tất R0, giao R1 rồi chấm R2/R3/R4; không kết thúc khi còn job R.
+# R-NOW — v9 ACTIVE — 2026-11-04T19:44:39+07:00
+- R làm worktree train/codex/lifemate-train; INBOX v9/v8.2 đã nhận; user_paused=false.
+- R0 xong: merge autopilot59b1832 đã push; AGENTS14dòng; lịch R hiện có ACTIVE mỗi giờ, không lịch mới.
+- R1 xong: r-llm-main-200 ready atomic+có models.json; P đánh giá E5 2048 và fewshot0; export hash/tensor đã kiểm.
+- Main ckpt200: LLM4.539.265.536/tổng5.477.274.112,124lớp; common48 loss0,0697934 vs fast0,0884408.
+- R2 xong: fastpair150 COMPLETE/verified; acc6 claim done; dùng1,56h/còn28,27h; diagnostic10dòng đã giao P.
+- E5 score19,6243/fewshot0 15,4081; empty46/56,false-empty44/52; toàn bộ empty final_text,không timeout; chưa suy nguyên nhân audio/main.
+- R3: r-asrctx-01 context200 ready theo Kaggle350: name+9,9448pp,CER+0,1365pp đạt v9; default off,chờ P điểm agent.
+- MLX350 COMPLETE230,78s: CER control11,6176%;100token12,4220%;200token12,2367%; không giao100token; không so trực tiếp Mac/T4.
+- R4 xong: r-postproc-args-01 ready; train150 F1 0,438349→0,441735,empty46 không tăng,score giữ nguyên; cần tích hợp actual-call opt-in/live kiểm.
+- Audit dev-A repair+0,2193đ,read−0,2193đ; không chọn luật theo dev-A. Reads không giao vì train F1 không tăng.
+- Không còn job/claim R Kaggle hoặc Mac chạy; mac-model.lockdir đã nhả.
+- Chờ P: PAUSED19:38, V2 chưa push; nguồn main403 vớiacc1–4,ASR403 vớiacc8; cần share group private đúng chỉ thị P.
+- Bước kế tiếp R5: chỉ thử recipe LoRA MLX≤1h sau kết quả P/V2; R6 chờ bằng chứng tên riêng qua điểm agent; không train full.
+- Đĩa518,5GiB NORMAL; dùng disk_guard --root ../.. khi ở worktree. Staging R guard2h,chi tiết outputs/v9-r-cleanup-deferred.local.json.
+- P đã nhận disk-requests audit staging P/root symlink; không sửa file/state/job P, BEST hoặc submission.
+- Kiểm code:658unittest có data BTC +Ruff475file PASS trước chốt; journal một dòng/run,không raw data trong Git.
