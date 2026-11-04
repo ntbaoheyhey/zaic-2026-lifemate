@@ -1,5 +1,6 @@
 # LifeMate v7.2 — Phiên C, worktree deploy
 
+- Lệnh mới nhất 2026-11-04T14:04:03+07:00: người dùng yêu cầu “tiếp tục công việc”; C user_paused=false, lịch C ACTIVE. Ưu tiên PIPELINE-01 theo codex-v7.3-C-addon.md, không chờ gate; giữ claim và job hiện có, không tạo trùng.
 - Lệnh mới nhất 2026-11-04T12:43:59+07:00: người dùng yêu cầu “tạm dừng”; C user_paused=true, lịch C PAUSED. Không build/push job mới hoặc tiếp tục nghiên cứu; giữ nguyên job Kaggle và claim running. PIPELINE-01 chưa build; chỉ tiếp tục sau lệnh người dùng.
 - Lệnh tiếp tục mới nhất 2026-11-04T11:21:34+07:00: người dùng yêu cầu tiếp tục phiên C; user_paused=false, lịch C ACTIVE. Xử lý job hiện có, tiếp tục C1–C4 theo v7.1 và pool v7.2; không chạy trùng A/B.
 - Chỉ thị hiện hành của worktree này: Phiên C theo `research/lifemate/codex-v7.1-C.md`; làm một mình, chỉ commit/push `codex/lifemate-deploy`, quản lý HANDOFF-deploy/deploy-state/cuda. Các mục riêng Phiên A được merge bên dưới chỉ là bối cảnh, không chuyển vai trò C.

@@ -1,7 +1,7 @@
-# HANDOFF v7.3 Phiên C — 2026-11-04T12:43:59+07:00 — PAUSED
+# HANDOFF v7.3 Phiên C — 2026-11-04T14:11:53+07:00 — ACTIVE
 ## Đang làm
-Người dùng yêu cầu “tạm dừng”; user_paused=true, đúng lịch C PAUSED. Giữ nguyên job Kaggle và claim running.
-Convolution chẩn đoán s20-02 acc5 RUNNING, push 12:32:47; chỉ kiểm status từ 12:42:48, cách nhau ít nhất 10 phút.
+Người dùng đã cho tiếp tục; user_paused=false, đúng lịch C ACTIVE. Ưu tiên PIPELINE-01; không sửa state/lịch A/B.
+Convolution s20-02 acc5 ERROR: ValueError tại causal_conv1d_update khi startup; đã tải log và giải phóng claim C, chưa chạy lại.
 S20-01 ERROR trước mẫu đầu, 0 prediction; synthetic CUDA PASS chưa chứng minh chất lượng. Đã ghi đúng một journal và summary.
 S20-02 chỉ thêm báo loại lỗi/vị trí khởi động qua pipe; giữ model, prompt, few-shot 2048, exact-cache, FP16 và watchdog 30 giây.
 ## Giữ chỗ / Bảng tài khoản
@@ -28,12 +28,12 @@ S20-01 convolution: sai số synthetic tối đa 0,00390625, cache khớp, nhưn
 S20-02 preflight 4 bố cục PASS, snapshot code 35046f6; notebook remote đã xác nhận private, không sửa snapshot đang chạy.
 Merge A 5ba2a9f; giải xung đột bảng tài khoản theo bằng chứng mới. Full 579 unittest, Ruff lint/format 385 file PASS.
 ## Kế tiếp
-Chỉ sau lệnh tiếp tục: ưu tiên PIPELINE-01 theo codex-v7.3-C-addon.md; giữ đúng source/checkpoint A ghim, ghi “chưa qua cổng timeout”.
+Hoàn tất build, CPU structural2 với nice, claim/upload/push smoke5 cùng entrypoint và 58 pip pins; docker save+SHA256, ghi “chưa qua cổng timeout”.
 Gói flaconv-a152-01 chưa push; chỉ chuẩn bị lại nếu smoke PASS và claim mới. So cặp control A152; A quyết định BEST.
-PIPELINE-01 còn requested, chưa build/claim/push smoke; Docker daemon chưa chạy lúc kiểm. Không chờ gate/final_candidate khi được tiếp tục.
+PIPELINE-01 in_progress: 57 file/source/weights hash-match gói A; runtime v7-c-py313-02 đúng image ID. Docker đang build, smoke5 preflight4 PASS.
 ## Kaggle / Docker
 Runtime linux/amd64 Python 3.13.16/Torch 2.11.0+cu130 và CPU structure2 PASS; chưa tuyên bố chất lượng A30 hoặc image cuối.
-Không có PID model/launcher C còn chạy trên Mac; đã kiểm command, start time và claim trước phục hồi.
+Mac chỉ build/CPU cấu trúc; không model run. Frozen source chọn FP16 trên T4 và BF16 trên A30; ghi rõ A30 chưa kiểm.
 ## Ngân sách / Reservation
 Quota 30 giờ/tuần, reset 07/11 07:00 VN. C giữ một acc5; trước job cần quota ≥ ước tính +3 giờ.
 Chỉ giải phóng claim phiên khác khi đúng kernel terminal và quá expected_end 30 phút; mọi cập nhật claim lấy khóa.
