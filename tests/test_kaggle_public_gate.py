@@ -254,6 +254,28 @@ class PublicGateTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     frozen_backend_plan(notebook, deployment, run, report, package)
 
+    def test_convolution_release_preserves_backend_and_requires_full_passed_gate(self):
+        for change in (None, "source", "failed-gate", "smoke"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                args = self.fixture(Path(tmp), "cuda_fla_conv.py")
+                _notebook, deployment, run, report, package = args
+                if change is None:
+                    plan = frozen_backend_plan(*args)
+                    self.assertEqual(plan["entrypoint"], "scripts/cuda_fla_conv.py")
+                    self.assertEqual(
+                        plan["requirements"],
+                        ["flash-linear-attention==0.6.0", "fla-core==0.6.0"],
+                    )
+                    continue
+                if change == "source":
+                    (package / "scripts/cuda_fla_conv.py").write_text("# drift\n")
+                elif change == "failed-gate":
+                    report["gate"]["passed"] = False
+                else:
+                    deployment["samples"] = run["samples"] = 20
+                with self.assertRaises(ValueError):
+                    frozen_backend_plan(*args)
+
     def test_smoke_requires_five_samples_and_identical_gpu_model_source(self):
         with tempfile.TemporaryDirectory() as tmp:
             _, _, gate, report, _ = self.fixture(Path(tmp))
