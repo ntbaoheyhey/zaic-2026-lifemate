@@ -1,4 +1,4 @@
-# HANDOFF R v9 — 2026-11-04T19:44:39+07:00 — ACTIVE
+# HANDOFF R v9 — 2026-11-04T22:04:49+07:00 — ACTIVE
 - Bộ nhớ tiếp tục duy nhất: research/lifemate/R-NOW.md; đã nhận INBOX19:30/v9 và19:00/v8.2.
 - R0 merge autopilot59b1832, push train; AGENTS14dòng, lịch R hiện có ACTIVE mỗi giờ; user_paused=false.
 - R1 main checkpoint200 giao ready r-llm-main-200 + models.json atomic; P chạy cả E5 2048/fewshot0, không chờ diagnostic.
@@ -11,7 +11,9 @@
 - Mac paired350 control/100/200token COMPLETE230,78s: CER11,6176/12,4220/12,2367%;100token không giúp,không giao; giữ T4 và MLX riêng.
 - R4 argument repair train150 F1+0,3386pp,empty không tăng;giao r-postproc-args-01,cần tích hợp/live validation. Read factor không tăng train F1 nên không giao.
 - Dev-A chỉ audit luật đã khóa:repair score+0,2193/read−0,2193;không tuning hoặc chọn luật bằng dev-A.
-- Không còn job R chạy; khóa Mac đã nhả; P PAUSED19:38,V2 chưa push. R5 chờ V2,R6 chờ điểm agent ASR;không train full.
 - Notebook/dataset giữ private; người dùng cần Share group Zalo AI Challenge 2026 quyền xem theo yêu cầu source-access của P.
-- Đĩa518,6GiB NORMAL;dọn2file smoke lỗi R s2-02,0,117GiB file,có tombstone/ledger/private source;gói mới guard2h;P nhận disk-requests,không xoá đồ P.
-- Code có658unittest data BTC và Ruff475file PASS; source Mac run đã lưu hash/snapshot local;không weights/data/prediction/secret trong Git.
+- R5 CPU xong:128gold/10no-call +51ASR lỗi/4no-call; mỗi nhóm438cặp;control lặp gold cùng nguồn/target,đủ cả chuỗi;không lặp ASR-mix4.
+- Cả E5 và fewshot0 khớp prompt inference/target/mask876cặp;no-call tham chiếu72/911;không overlap train-heldout54/agent150;summary v9-r5-recipe-cpu-02-summary.json.
+- P V2 đang chạy,Mac V5 context200 đang giữ khóa;R5 chưa train,không còn job R. Chờ kết luận V2;2model bị loại liên tiếp thì dừng LLM. R6 chờ điểm agent ASR.
+- MLX BF16/4bit smoke cũ đều lỗi Metal499000;trước LoRA≤1h cần backward smoke có khóa. Không train full;CPU recipe không chứng minh chất lượng hay runtime.
+- 665unittest data BTC+Ruff477file PASS;đĩa515GiB,recipe36MiB;diagnostic atomic+state/journal đã lưu;không đụng P/BEST/submission.
