@@ -6,6 +6,7 @@ Việc1 đã chốt và loại FLA+soft27,5; việc2 đang chờ R giao main FP1
 Không còn job P đang chạy. v8-p-fla-soft275-a152-01 / acc2 / notebook-zaic26-v8-p-fla-soft275-a152-01: push16:55:58, COMPLETE18:08:25, chốt18:09:18; không poll lại.
 ## Bước kế tiếp
 Kiểm outputs/handoff/candidates.json và models.json; khi main ready, chuẩn bị smoke20 bằng scripts/prepare_merged_llm_audio.py, kiểm needs/hash/tensor trước claim. Lịch A hiện có ACTIVE theo v8.1 đã xác minh.
+Đã push v8.1/kết quả việc1 tại7935520. CI:624unittest có data BTC và Ruff433file PASS; sửa môi trường Linux/PYTHONPATH đang chốt, chưa có kết quả CI mới.
 ## Số liệu chốt
 BEST C1+L3+E5+L5+ASR2 + LLM gốc: control22,730263/152,10timeout,11zero-call,P95 30,267403giây; gate timeout FAIL. Public22,59; PIPELINE-01/Docker/cộng tác GitHub đã xong.
 FLA+soft27,5:20,737782/152,0timeout,13zero-call,P95 27,454426; delta−1,992481,CI95[−4,781172;+0,532581]. Claim done/journal1row, BEST không đổi.
