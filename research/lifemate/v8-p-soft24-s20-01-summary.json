@@ -1,0 +1,46 @@
+{
+  "id": "v8-p-soft24-s20-01",
+  "samples": 20,
+  "timeouts": 0,
+  "execution_errors": 0,
+  "zero_call_samples": 1,
+  "p95_seconds": 24.05355239200003,
+  "cuda_score_with_recorded_timeouts": 17.5,
+  "provenance_verified": true,
+  "operational_smoke_passed": true,
+  "partition": "dev-A-audio-smoke20",
+  "platform": "kaggle",
+  "gpu": "Tesla T4 x2",
+  "dtype": "float16",
+  "commit": "d29b052044090142291382361931e12fa410906a",
+  "completed_at": "2026-11-04T16:15:45+07:00",
+  "comparison": {
+    "samples": 20,
+    "control_score": 22.5,
+    "control_timeouts": 2,
+    "control_p95_seconds": 30.267403004000016,
+    "paired": {
+      "samples": 20,
+      "delta_points": -5.0,
+      "ci95": [
+        -15.0,
+        0.0
+      ],
+      "bootstrap_repeats": 1000,
+      "seed": 2026,
+      "higher": 0,
+      "lower": 1,
+      "equal": 19,
+      "state_fixed": 0,
+      "state_regressed": 1
+    },
+    "runtime_and_models_identical": true,
+    "quality_decision_requires_152": true
+  },
+  "decision": "operational-smoke-pass-proceed152",
+  "quality_gate_passed": false,
+  "reason": "Soft24 is operationally valid with zero hard timeouts. Smoke quality is provisional; perform the predeclared full152 comparison before retention.",
+  "summary": "research/lifemate/v8-p-soft24-s20-01-summary.json",
+  "gpu_hours_consumed_quota_delta": 0.27,
+  "gpu_hours_remaining_after": 21.76
+}
