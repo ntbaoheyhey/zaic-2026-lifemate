@@ -9,7 +9,8 @@
 - KhóaMac L job l10-train-bon12-01 PID2349; deadline 2026-11-05T02:18:49.451424+07:00.
 - Supervisor session23162; BoN12(3empty3ask6action)×5rollout cap45phút; grammar6decode cap5phút nối tiếp.
 - Scripts/plan đã chốt; outputs/l10-bon-plan-01.json; không dùng dev/public để train.
-- Bước kế tiếp: lấy metrics BoN/grammar, audit kết quả và cập nhật L3/L5.
+- L5 draft deep-research-v10.md đã có phần L và kế hoạch05–16/11; chờ3kếtquả để chốt.
+- Bước kế tiếp: lấy metrics BoN/grammar, rồi claim H1audio nếu lock tựdo.
 - Đã nhận H1audio sauBoN/grammar; control45m22s, cap1h; snapshot18file khớp SHA (L-0020).
 - Full666unittest+Ruff487PASS ở milestone4cf26ab; chưa sửa code.
 - Đĩa499GiB; không tải model; dependencies riêng outputs/l10-grammar-deps.
