@@ -22,3 +22,5 @@
 - Mốc mainGold eb52c5b đãpush;685unittest+Ruff PASS(chunks03); D2/D5/D6 còn làm.
 - Handoff outputs/handoff/research-v10.json; L_done=false; không chạy lại job đã có kết quả.
 - Nhãn local d3-labels.jsonl đủ364lỗi BESTgold/mainGold/fastHeldout; giữ manual override30.
+- D-019: FT falseempty đều decodedrỗng (mainGold7/mainAudio8/fast44), không phải câu xác nhận; H2 giữEOS/template.
+- D6 draft deep-research-v10.md1462từ; chờ D2/H2/L_done trước chốt≤5trang và pause lịch.

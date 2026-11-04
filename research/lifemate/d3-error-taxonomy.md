@@ -1,6 +1,6 @@
 # D3 — Phân loại lỗi và phản chứng
 
-Trạng thái: đã đo BEST gold152, fast FT heldout150; main gold đã đủ152. Nhãn chi tiết có cả request, predicted/gold calls nằm trong `research/lifemate/d3-labels.jsonl`, **chỉ local, không commit/upload**. Nguồn D-004–D-018 trong `D-FINDINGS.jsonl`; chưa dùng prediction public.
+Trạng thái: đã đo BEST gold152, fast FT heldout150; main gold đã đủ152. Nhãn chi tiết có cả request, predicted/gold calls nằm trong `research/lifemate/d3-labels.jsonl`, **chỉ local, không commit/upload**. Nguồn D-004–D-019 trong `D-FINDINGS.jsonl`; chưa dùng prediction public.
 
 ## Nhãn chính, không phải nguyên nhân duy nhất
 
@@ -49,6 +49,7 @@ Nguồn D-018, `outputs/v10-d/main-gold-groups.json`; cùng định nghĩa can t
 
 - Heldout E5 có46zero/44false-empty thuộc **fast FT**, không phải main. Main audio V2 chỉ14zero/8false-empty. Hai tập/checkpoint khác nhau, không gộp tỷ lệ.
 - BESTgold14/15false-empty dừng `final_text`,1hết bước; main audio8/8 và fast heldout44/44 đều `final_text`, không timeout. Mọi generation liên quan có finish=`stop`, không `length`. Ví dụ có model chỉ xác nhận đã thực hiện, có model trả lời từ history, có model hỏi bằng văn bản. Native controller chấp nhận văn bản không-call làm điểm dừng.
+- Audit chi tiết D-019: mainGold7/7, mainAudio8/8 và fastHeldout44/44 false-empty có decoded output rỗng hoàn toàn; mainGold dừng sau1token. Với các FT này, “final_text” là tên nhánh controller, không có nghĩa model đã trả một câu văn. Bằng chứng `empty-token-audit-01.json`; không suy rằng chuỗi trắng là argument hay tool-call bị parse mất.
 - Template base/main có cùng SHA256 `a4aee8af…28f715`, EOS đều `<|im_end|>`. Không thấy khác template/EOS giữa hai checkpoint. Không đủ để bác bỏ mọi ảnh hưởng của template; muốn kết luận causal phải đổi một yếu tố trong ablation.
 - Dataset FT main/fast giống nhau:2.450completion từ803nguồntrain;852terminal chỉ EOS. 142/924 ví dụ bước0 không-call, gồm71gold+71ASR, nhưng **0 ví dụ bước0 dừng rỗng khi gold cần call**. Heldout150 không giao train FT. Vì vậy giả thuyết “gán nhầm nhãn dừng cho request cần tool” bị bác bỏ trong artifact này. Loss trung bình từng completion khiến terminal có trọng số theo số ví dụ; ảnh hưởng tới empty vẫn là giả thuyết chưa ablate training.
 
