@@ -1,15 +1,15 @@
-# L-NOW — v10 ACTIVE — 2026-11-04T23:46:08+07:00
+# L-NOW — v10 ACTIVE — 2026-11-05T00:26:27+07:00
 - Worktree train/codex/lifemate-train; R PAUSED; lịch L mỗi giờ ACTIVE; không job KaggleL.
 - L1/L2 xong: l1-task-map.md, l2-literature.md; nguồn, luật synthetic và audit5.598B đã lưu.
 - L3 draftxong l3-pipeline.md: grounded agent+trajectorySFT chính, váhẹp dựphòng; A30 chưa đo.
-- L4 BM25gold152 RUNNING PID93626, started23:26:42, deadline00:26:42; control32.2504177.
-- KhóaMac L/BM25; sauBM25 nhả choD mainMLXgold152 (D tốiđa2h), rồiL BoN+grammar.
+- L4 BM25gold152 COMPLETE00:07:34;40.753636 vs32.250418, delta+8.503218 CI95[1.9312,14.8550].
+- KhóaMacD main-gold152 PID99515 từ00:20, deadline02:18; L không jobmodel.
 - BoN train12(3empty/3ask/6action)×(greedy+4sample) ready; cap45phút, timeout30/sample.
 - Grammar CPU9caseunionPASS; scripts/l10_grammar_generate.py paired model6decode ready, cap5phút.
 - Dependency jsonschema4.25.1/LMFE0.11.3 ởoutputs/l10-grammar-deps; preflight selection/schemaPASS.
 - Full666unittest+Ruff487PASS; coreSHAkhớpcontrol; code milestone4cf26ab đãpush.
-- Đĩa501GiB; không tải thêmmodel; D đang tải selectedmain.
-- Bước kế tiếp: theo dõiBM25 đếnđủ152, scorepaired/control+CI rồi nhảMac choD.
+- Đĩa499GiB; không tải thêmmodel; mainD đãverify/convert.
+- Bước kế tiếp: chờD nhảMac, claim rồi chạytrain12BoN theooutputs/l10-bon-plan-01.json.
 - SaukhiDnhảMac: chạyBoN/grammar, ghi experiments-l, chốtL3/L5 và L_done.
 - ChờD: maingold/audio-oracle và phânrãASR; file chungoutputs/handoff/research-v10.json.
 - Ghi nhớ sửa: controlmetrics là .metrics.local.json; L-0011 preflight sửaởL-0012/13.

@@ -1,6 +1,6 @@
 # L3 — Pipeline đề xuất, v10
 
-Trạng thái: thiết kế dựa trên D/BESTgold và L2; chờ L4 paired/BON và D/main để chốt ưu tiên. Không phải cam kết vượt90. Toàn bộ nguồn model, benchmark, license và ngày phát hành ở `l2-literature.md`; số nội bộ từ `outputs/v10-d/best-gold-diagnosis.json`.
+Trạng thái: đã có L4 paired BM25; chờ BoN/grammar generation và D/main để chốt ưu tiên. Không phải cam kết vượt90. Toàn bộ nguồn model, benchmark, license và ngày phát hành ở `l2-literature.md`; số nội bộ từ `outputs/v10-d/best-gold-diagnosis.json`.
 
 ## Quyết định chính
 
@@ -75,7 +75,7 @@ Nếu R_decode chỉ10token/s, kịch bảnA thành45s và thất bại; nếu h
 
 ## Còn chờ trước L5
 
-- BM25gold152, paired difference/CI và latency Mac chỉ diagnostic.
+- **BM25 đã xong**: gold152 đạt40,753636 so32,250418, +8,503218đ, paired bootstrap95%[+1,931227;+14,855014], 36win/13loss/103tie. State84/152 so82/152; false-empty22 so15. Chọn retrieval làm khối cần xác nhận audio/T4, không kết luận nó chữa false-empty. Thời gian Mac trung bình16,11s so16,77s là diagnostic60s, không suy A30. Nguồn `outputs/l10-dynamic-paired-01.json` (L-0017).
 - BoN train12×N4: greedy, first-sample, oracleN và greedy+N; chỉ ceiling selection trên pilot, không bằng chứng generalization sau SFT.
 - Grammar actual generation và đo overhead cùng prompt/model; không suy A30/T4 từ Mac.
 - D/main gold và audio/oracle transcript để phân bổ ưu tiên ASR chính xác hơn.
