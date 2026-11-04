@@ -1,3 +1,9 @@
+## PIPELINE-01 và đánh giá LLM fast — 2026-11-04T14:13:31+07:00
+
+Public A0 đã PASS634/634,0 điền mẫu,59 timeout,58 mẫu không call; người dùng nộp đạt22.59000 nhóm SLM lúc14:05:49, tăng3.72000 so pub-l5-01. Bản giữ ASR fine-tune vòng2 FP16 và LLM gốc; vẫn chưa qua cổng timeout. Không tuning theo public.
+
+LLM fast đạt18,051901/152, giảm4,678363 so control22,730263; CI95[−11,312226;1,780154]. Timeout giảm10→2 nhưng chất lượng không đạt, loại; BEST/ngân sách giữ nguyên. Hai run đã chấm provenance và ghi journal, claim done. Notebook tái chạy và smoke5 preflight4 PASS,555 unittest/Ruff374 PASS; claim acc5 trước push. Docker C in_progress14:04.
+
 ## Tạm dừng theo người dùng — 2026-11-04T12:44:50+07:00
 
 Phiên A và đúng lịch A mỗi giờ đã PAUSED. Không hủy job Kaggle hoặc giải phóng claim. A0 trial acc3 và A2 fast retry03 acc2 giữ trạng thái ghi nhận gần nhất; không poll mới khi dừng. PIPELINE-01 chưa hoàn tất, BEST vẫn C1+L3+E5+L5+ASR2 FP16 + LLM gốc, control22,730263/152 và10 timeout: chưa qua cổng timeout. Chỉ tiếp tục v7.3 sau khi người dùng yêu cầu.

@@ -1,0 +1,24 @@
+# PIPELINE-01 — chưa qua cổng timeout
+
+- Trạng thái: submission634 đã hợp lệ và người dùng đã nộp; notebook chờ smoke5; Docker C đang build.
+- Cấu hình: C1+L3+E5+L5+ASR2 FP16, Qwen3.5-4B gốc, watchdog30 giây gồm ASR.
+- ASR fine-tune vòng2 checkpoint792; LLM chưa fine-tune. A2 fast đã loại do giảm điểm dev-A.
+- Control Kaggle T4×2 (GPU0): 22,730263 điểm/152, 10 timeout, 0 lỗi; P95 30,267403 giây.
+- **Chưa qua cổng timeout**: yêu cầu ≤3/152; ngoại lệ v7.3 cho PIPELINE-01, không tuyên bố PASS.
+- Public A0: make_submission/validate PASS 634/634 ID, 59 timeout, 58 mẫu 0 call, không điền mẫu.
+- Điểm public người dùng báo bằng ảnh: **22.59000**, SLM, 04/11/2026 14:05:49 VN; +3.72000 so pub-l5-01.
+- Điểm public chỉ được ghi nhận; không tuning theo public hoặc thay BEST dựa trên điểm này.
+- File đã nộp: `outputs/kaggle/v7-a-pub-asr2-trial-01/validated-submission/submission.jsonl`.
+- SHA256 submission: `1cb6394c4c8fb2270fc3c14da921dc20734579fe81c3d04b41eb8f47c91e1fea`.
+- Hồ sơ public: `research/lifemate/v73-a0-public-trial-summary.json`; mô tả nằm cùng submission.
+- Notebook đầy đủ: `notebooks/pipeline-01/lifemate-pipeline-01.ipynb`; hướng dẫn: `notebooks/pipeline-01/README.md`.
+- Smoke5 riêng: `outputs/kaggle/v73-a-pipeline01-s5-01/`; không chạy lại toàn bộ634.
+- Source snapshot: `outputs/kaggle/v7-a-pub-asr2-trial-01/payload/package`; commit nguồn `2ccc11dbcace81e5df63694d77a4bc711f8dff53`.
+- SHA256 sealed package: `260c70bdeaa8a81db04c759aa3431f12357a4c949c4adcc0ccd8b66a76fa2520`.
+- SHA256 ASR weights: `301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf`.
+- LLM revision: `851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a`; hash từng shard được notebook kiểm.
+- Runtime: Python3.13.16, Torch2.11.0+cu130, Transformers5.13.0, tokenizers0.22.2, accelerate1.12.0, numpy2.1.3, FLA0.6.0.
+- Docker: `outputs/handoff/pipeline-requests.json`, `pipeline-01`, C nhận `in_progress` lúc14:04:03 VN.
+- Dự kiến Docker: `outputs/release/pipeline-01/`; chưa xác nhận image/SHA256/README và smoke release hoàn tất.
+- Còn thiếu: smoke notebook end-to-end trên Kaggle; gói Docker cùng bằng chứng/SHA256/README từ C.
+- Notebook/dataset private; người dùng thêm group **Zalo AI Challenge 2026** quyền xem. Người dùng tự upload portal/Drive.

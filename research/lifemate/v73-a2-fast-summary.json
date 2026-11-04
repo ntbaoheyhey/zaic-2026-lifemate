@@ -1,0 +1,116 @@
+{
+  "id": "v71-a-llm-fast-a152-03",
+  "platform": "kaggle",
+  "best_id": "C1+L3+E5+L5+ASR2",
+  "best_sha256": "904a1de2a5e919cf531144b4055a6a65d9916bf16e7c34a30a9ac8bed728e9bc",
+  "configuration": {
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 2048,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false
+  },
+  "cuda_runtime_overrides": {},
+  "comparison_scope": "Kaggle only; Mac results remain historical and are not read.",
+  "selection_sha256": "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c",
+  "input_sha256": "b1587b47fcc6c298af64efd5ce66ec812f78004cf30430c2b4aae5de77563ff9",
+  "requirements_sha256": "9b40eda98594eb23360272e38a6e5b229589a0fac6e348630c5dad12e476babf",
+  "package_sha256": "94fdf58248f610a4759b30e5dca99cf41c2ecf76e5ff91930f48751c398db4b2",
+  "gate_run_fingerprint": "ce8122b57995918cdf2f183ab2179ac2730255b684cee2e8176f2339c53f4145",
+  "template_sha256": "7df454e83f0ecbd24a07b28002127dc0f18b92f162f5b0ef6f8293048479f8f1",
+  "runtime": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "dtype": "float16",
+    "python_version": "3.13.16",
+    "packages": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.12.0",
+      "numpy": "2.1.3"
+    },
+    "seed": 2026,
+    "attention_backend": "memory-efficient"
+  },
+  "source_commit": "78d60aba7bb5b2b3664d4983f8833a920e5c465f",
+  "models_sha256": "ec5d09c8ddd92dc931d5e531dcc33440cc2ba3565ce9a0254baf53adca191247",
+  "results": "outputs/kaggle/v71-a-llm-fast-a152-03/results",
+  "gpu": "Tesla T4",
+  "dtype": "float16",
+  "samples": 152,
+  "timeouts": 2,
+  "execution_errors": 0,
+  "p50_seconds": 13.02671134000002,
+  "p95_seconds": 28.550906480999856,
+  "zero_call_samples": 69,
+  "cuda_peak_observed_gib": 10.860358238220215,
+  "conservative_tensor_total": 5442291200,
+  "observed_parameter_pairs": [
+    [
+      4555497984,
+      782426112
+    ]
+  ],
+  "watchdog_seconds": 30,
+  "cuda_score_with_recorded_timeouts": 18.05190058479532,
+  "operational_smoke_passed": false,
+  "provenance_verified": true,
+  "adapter_audit": {
+    "adapter_sha256": "a57464e4d87591abf5d75474b0de95dda45599f1da4a9ecf66b9f0fac590b921",
+    "adapter_config_sha256": "095615fcdb1c3cc892f1d467d9c5415024d62d60c0b9ac579d7b528793a1eec8",
+    "adapter_training_run_sha256": "d3fcc60eba0cce4f0f72082cc847376a1366dda0c59669c55c6e68e406c6d193",
+    "adapter_checkpoint": "checkpoint-000131",
+    "adapter_peft_version": "0.21.2",
+    "adapter_load_method": "PEFT-direct-no-merge",
+    "adapter_dispatch": "PEFT-standard-Linear-explicit-CUDA-FP16",
+    "adapter_parameters": 16232448,
+    "adapter_layers": 124
+  },
+  "paired": {
+    "samples": 152,
+    "delta_points": -4.678362573099415,
+    "ci95": [
+      -11.312225877192983,
+      1.7801535087719296
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 14,
+    "lower": 25,
+    "equal": 113,
+    "state_fixed": 16,
+    "state_regressed": 23
+  },
+  "quality_checks": {
+    "same_152_ids": true,
+    "quality": false,
+    "empty_regression_at_most_two": true,
+    "timeouts_increase_at_most_three": true,
+    "no_execution_errors": true
+  },
+  "retain": false,
+  "empty_full_score_samples": {
+    "control": 3,
+    "candidate": 10
+  },
+  "control_id": "v7-c-asr2-a152-01",
+  "conservative_tensor_total_with_adapter": 5458523648,
+  "recorded_at": "2026-11-04T14:06:52+07:00",
+  "gpu_hours_actual": 0.85,
+  "gpu_hours_actual_basis": "Exclusive account quota difference, before 22.60h and after 21.75h; CLI precision0.01h",
+  "decision": "discard-quality-regression",
+  "best_changed": false,
+  "scoring_template_verification": "Exact control template plus hash-bound loader and sorted-key adapter spec reconstructs returned template SHA256; original sources unchanged."
+}

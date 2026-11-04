@@ -1,16 +1,16 @@
-# Kaggle — v7.2, đối chiếu 04/11/2026 11:52 VN
+# Kaggle — v7.2, đối chiếu 04/11/2026 14:10 VN
 
 Pool acc1–acc7 dùng chung qua mkdir lock và claims atomic, tối đa3 account/phiên; chọn quota cao nhất đủ estimate+3h. Không đọc accounts.json. Quota trong bảng có thời điểm riêng, cần refresh trước claim.
 
-| Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
+| Tài khoản | Token | CLI | GPU | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
-| acc1 | OK | OK | T4×2 | 21,79h | A control COMPLETE; quota trước claim A2 |
-| acc2 | OK | OK | T4×2 | 22,85h | A2 đã claim/push; quota trước chạy |
-| acc3 | OK | OK | T4×2 | 25,30h lúc10:25 | Trial A còn chạy; quota cần refresh |
-| acc4 | OK | OK | T4×2 | 18,58h | Main cũ B đã terminal; quota trước claim A2 |
-| acc5 | OK | OK | T4×2 | 27,23h lúc11:30 | Claim C convolution; không chạm |
-| acc6 | OK | OK | ERROR | 30h lịch sử | B đánh unavailable, chờ quyền GPU/phone |
-| acc7 | OK | OK | T4×2+Internet | Cần refresh | Claim B main-resume; không chạm |
+| acc1 | OK | OK | T4×2 |21,79h| Rảnh, quota14:10 |
+| acc2 | OK | OK | T4×2 |21,75h| A2 COMPLETE, loại; quota14:10 |
+| acc3 | OK | OK | T4×2 |22,19h| A0 COMPLETE, submission PASS; quota14:10 |
+| acc4 | OK | OK | T4×2 |18,58h| B main cũ terminal; quota14:10 |
+| acc5 | OK | OK | T4×2 |26,87h| A claim notebook smoke5; quota trước push |
+| acc6 | OK | OK | ERROR |30h lịch sử| unavailable, cần quyền GPU/phone |
+| acc7 | OK | OK | T4×2+Internet |27,57h lúc14:03| B main-resume; không chạm |
 B onboarding acc7 CPU/GPU T4×2+Internet PASS; acc6 GPU ERROR thiếu nvidia-smi, giữ unavailable tới khi kiểm lại đạt. Notebook/dataset private; thêm group Zalo AI Challenge 2026 quyền xem.
 
 ## Lịch sử và hướng dẫn CLI
