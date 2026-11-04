@@ -1,12 +1,12 @@
-# Báo cáo phiên B Train v7.2 — 2026-11-04T11:48:18+07:00
+# Báo cáo phiên B Train v7.2 — 2026-11-04T12:03:50+07:00
 
-B ACTIVE, lịch B ACTIVE. Đã resume train chính bằng job private v7-b-main-resume-01 trên acc7 lúc11:47:04, từ checkpoint205/307, giữ checkpoint200 tốt nhất. Budget7h; lần kiểm đầu12:02:04. Source, dữ liệu, optimizer/RNG, T4×2, FP16 và pip giữ nguyên.
+B ACTIVE, lịch B ACTIVE. Đã resume train chính bằng job private v7-b-main-resume-01 trên acc7 lúc11:47:04, từ checkpoint205/307, giữ checkpoint200 tốt nhất. Budget 7 giờ; RUNNING lúc 12:02:19, log xác nhận 207/307 update lúc 12:03:50. Kiểm tiếp từ 12:17:19. Source, dữ liệu, optimizer/RNG, T4×2, FP16 và pip giữ nguyên.
 
 | Run | Kết quả đã xác minh | Bàn giao / bước tiếp |
 |---|---|---|
 | v6-ft-fast-epoch-01 | COMPLETE131/131; checkpoint131, heldout gốc0,088440794 | Nguồn PEFT và hash đã giao A |
 | v6-ft-main-epoch-01 | ERROR do budget11h; observed207, saved205; best200 loss0,067689581 | Resume cùng provenance; epoch chưa hoàn tất |
-| v7-b-main-resume-01 | Push private acc7 lúc11:47:04, budget25200giây | Còn102 update; chọn best heldout rồi gộp trên Kaggle |
+| v7-b-main-resume-01 | RUNNING acc7 lúc 12:02:19; log 207/307, không skip ở 206–207 | Còn 100 update; chưa có heldout mới; chọn best cuối epoch rồi gộp trên Kaggle |
 | v7-b-asr2-epoch-01 | COMPLETE792/792; heldout0,451962382 | Nguồn merged FP16 đã giao A |
 | v7-b-llm-common-s2-01 | COMPLETE, smoke2 ví dụ PASS | Đúng runtime T4×2 FP16; smoke không phải agent quality |
 | v7-b-llm-common-fast48-01 | COMPLETE48 ví dụ,1262 token, loss0,088440794 | Token hash391164502c13…; chờ main48 cùng nền; dùng0,16h GPU |

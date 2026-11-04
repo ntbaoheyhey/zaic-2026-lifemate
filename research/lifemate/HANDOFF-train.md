@@ -1,7 +1,7 @@
-# HANDOFF v7.2 Phiên B (Train) — 2026-11-04T11:48:18+07:00
+# HANDOFF v7.2 Phiên B (Train) — 2026-11-04T12:03:50+07:00
 ## Job Kaggle đang chạy
 - B ACTIVE theo lệnh tiếp tục11:21; user_paused=false, đúng lịch B ACTIVE. Mọi model run chỉ Kaggle; pool acc1–acc7, khóa mkdir, tối đa3 account, dự phòng3h.
-- acc7 v7-b-main-resume-01 private đã push11:47:04; claim running, budget25200giây đến18:47, kiểm từ12:02:04. Resume205/307, giữ best200, còn102 update; source/data/GPU T4×2/dtype FP16/pip giữ nguyên.
+- acc7 v7-b-main-resume-01 private RUNNING lúc 12:02:19; log lúc 12:03:50 xác nhận 207/307 update, không skip ở 206–207. Giữ best200; kiểm tiếp từ 12:17:19. Budget 25200 giây đến 18:47; source/data/GPU T4×2/dtype FP16/pip giữ nguyên.
 - Main cũ acc4 v6-ft-main-epoch-01 ERROR11:36 do hết budget11h; run207 update nhưng boundary hoàn chỉnh205. Checkpoint200 loss0,067689581 là minimum heldout91; không so trực tiếp với fast48.
 - Đã kiểm hash4 file mỗi checkpoint200/205, CRC optimizer/RNG và16.232.448 tham số adapter; gói resume368.367.414byte, không tải base/gộp9GB. Claim acc4 failed và rảnh.
 ## Model đã giao cho A
