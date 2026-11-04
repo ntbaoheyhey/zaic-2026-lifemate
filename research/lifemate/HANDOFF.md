@@ -22,9 +22,9 @@ Kiểm cộng tác:605unittest với data BTC, Ruff418file, liên kết tài li�
 FLA152 đã gửi private acc5 version1 lúc15:44:03, tối đa3giờ GPU; RUNNING lúc16:15:39. Claim acc8 cũ released vì thiếu quyền đọc nguồn private, không có kernel đã gửi ở acc8.
 Soft24 full152 đã gửi private acc3 version1 lúc16:17:23, quota21,76h/ước tính3h; preflight4 và source/model/runtime PASS. So cặp theo latency CI95lower>−1 và timeout giảm≥3 hoặc P95 giảm≥2giây, giữ guard empty/timeout.
 Đọc candidates.json của R theo thứ tự, tối đa2run/ứng viên; file đã có, chưa ứng viên. Main acc7 thuộc R; onboarding acc8 đã PASS theo HANDOFF R.
-P2 đã kiểm metadata/source: vLLM0.25.0 có wheel và dependency phù hợp sơ bộ; còn probe T4/FP16/startup<90giây. Các bản SGLang đã kiểm khác runtime; xem v8-p-engine-compatibility.md.
+P2 probe vLLM0.25.0: code wheel-only, pin model/runtime, FP16/T4×2, deadline90giây kill cả process group. Full610unittest và Ruff422file PASS; preflight4 PASS, claim acc2 quota21,75h/ước tính0,25h.
 ## Kaggle
-Snapshot16:17: P FLA152 acc5 running, soft24 full152 acc3 submitted; R giữ acc7/main,acc8/ASR-context,acc6/fastpair. P chỉ đọc claims, không poll job R; R đã xác nhận lại GPU acc6.
+Snapshot16:28: P FLA152 acc5 running, soft24 full152 acc3 running, vLLM probe acc2 submitted16:28:36; R giữ acc7/main,acc8/ASR-context,acc6/fastpair. P chỉ đọc claims, không poll job R; R đã xác nhận lại GPU acc6.
 Mỗi account một GPU job, mỗi phiên≤3claim, status cách≥10phút; mkdir lock và atomic claim trước push.
 ## Ngân sách
 Quota lúc claim: acc5 còn26,60h cho FLA152/ước tính3h; acc3 còn22,03h cho soft20/ước tính1h, kiểm lại15:51 vẫn22,03h. Soft smoke đã dùng0,27h theo quota trước/sau, acc3 còn21,76h; FLA152 chưa terminal.
@@ -34,5 +34,5 @@ PIPELINE-01 đã hoàn tất; không chạy lại634. BEST đổi mới làm PIP
 ## Đã bỏ qua vì bị cấm
 Không model Mac/dọn disk/helper/browser, không tuning public, không giả gate PASS, không portal/Drive hoặc tạo lịch mới.
 ## Việc người dùng làm
-Share notebook/dataset PIPELINE-01, Docker smoke, flaconv-smoke03, FLA152 acc5, soft24-smoke20 và soft24-full152 acc3 cho group Zalo AI Challenge 2026 quyền xem; giữ private.
+Share notebook/dataset PIPELINE-01, Docker smoke, flaconv-smoke03, FLA152 acc5, soft24-smoke20 và soft24-full152 acc3 và probe vLLM acc2 cho group Zalo AI Challenge 2026 quyền xem; giữ private.
 Người dùng tự upload Docker; theo v8 BTC nhận tối đa2lần nộp solution, chỉ nộp bản tốt nhất. Acc6 đã được R kiểm lại và đang dùng; không yêu cầu người dùng kiểm lại.
