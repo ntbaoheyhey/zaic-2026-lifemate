@@ -1,10 +1,10 @@
-# HANDOFF v7.2 Phiên B (Train) — 2026-11-04T10:18:42+07:00
+# HANDOFF v7.2 Phiên B (Train) — 2026-11-04T10:43:03+07:00
 ## Job Kaggle đang chạy
-- B ACTIVE theo codex-v7.1-B.md và codex-v7.2-accounts.md; lịch B đúng id ACTIVE. Không dọn disk, không model Mac, không sửa state/reservation A/C.
-- acc4 v6-ft-main-epoch-01 RUNNING lúc10:24:45; tiến độ191/307 xác minh10:32:53, budget đến khoảng11:32:56. Kiểm tiếp không trước10:39:45.
+- B PAUSED theo yêu cầu người dùng; user_paused=true, đúng lịch B đã PAUSED. Job Kaggle giữ chạy; không poll/push/resume thêm tới khi được tiếp tục.
+- acc4 v6-ft-main-epoch-01 RUNNING lúc10:40; log gần nhất191/307 update. Giữ job chạy, budget dự kiến đến11:32:56; lần sau kiểm terminal/checkpoint trước resume.
 - Smoke common-s2-01 trên acc5 COMPLETE; đủ2 ví dụ/47 completion token, đúng T4×2, FP16 và tất cả pip/torch của train, loss0,2190969 chỉ là smoke.
 - acc7 CPU/GPU PASS T4×2 và Internet; claim done. acc6 GPU ERROR thiếu nvidia-smi dù remote metadata T4×2; claim failed + unavailable, chờ kiểm quyền GPU/phone.
-- Fast48 đã preflight4 PASS; onboarding xong, chọn lại tài khoản đủ quota lớn nhất trước push.
+- Fast48 CHƯA PUSH notebook: chọn acc7 theo quota, upload dataset chạm55giây; inventory acc7 không có dataset mới lúc10:40. Claim đã released khi dừng; không GPU job fast48.
 ## Model đã giao cho A
 - llm-ft-fast-01: kaggle_source PEFT checkpoint-000131, hash adapter/config/progress đã kiểm trên Kaggle, heldout gốc0,088440794. Chưa có đánh giá agent CUDA.
 - asr-ft-epoch2-01: nguồn FP16 asr-lora-result/merged-asr, weight301ea95a… và7artifact đã kiểm. Metadata native và local chuẩn hoá có bộ hash riêng.
@@ -14,8 +14,8 @@
 - Đã nhập claim B main/acc4 và smoke/acc5. Smoke đã terminal và xác minh output nên claim acc5 đổi done dưới cùng khóa; giữ nguyên claim A/C.
 - Common smoke đã ghi đúng1 journal row; kiểm input hash, checkpoint, runtime, GPU/dtype, completion token và loss hữu hạn. GPU dùng0,09h theo quota làm tròn.
 - Helper claims có kiểm không sửa claim phiên khác, quota/idle/reserve/max3, khóa cạnh tranh và hồi phục khóa>10phút. 499 unittest PASS; Ruff lint/format343 file PASS; log outputs/logs/v72-b-tests-26.log.
-- Fast48 chỉ thêm số ví dụ từ2 lên48, cùng input/runtime; không dùng loss smoke để chọn model hay suy chất lượng agent.
-## Kế tiếp
+- Fast48 chỉ đổi2→48 ví dụ, cùng input/runtime. Trước tiếp tục cần reconcile dataset private rồi claim lại; không coi smoke là chất lượng agent.
+## Kế tiếp khi người dùng cho tiếp tục
 - B2: main terminal thì tải metadata trước, lấy checkpoint mới nhất/best cùng optimizer/RNG; resume bằng prepare_p2_llm_continuation.py nếu chưa đủ epoch. Không train lại từ đầu hay đổi provenance.
 - Main xong chọn minimum heldout train, gộp trên Kaggle và giao llm-ft-main-01 bằng nguồn private đã kiểm hash/tensor/lớp.
 - B3: fast48 sau smoke đạt; main48 sau B2. Chỉ so khi cùng token hash, runtime/GPU/dtype và dữ liệu48 ví dụ train-heldout; A quyết bằng agent audio.

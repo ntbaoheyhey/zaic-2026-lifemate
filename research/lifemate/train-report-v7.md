@@ -1,3 +1,13 @@
+# Cập nhật dừng phiên B — 2026-11-04T10:43:03+07:00
+
+B và lịch B đã PAUSED theo yêu cầu; job Kaggle được giữ chạy.
+
+- Main acc4 RUNNING lúc10:40, tiến độ log191/307; sau khi được tiếp tục phải kiểm terminal và checkpoint đúng provenance.
+- Fast và ASR2 đã giao kaggle_source; chưa có đánh giá agent CUDA mới của A để chọn LLM.
+- acc7 CPU/GPU smoke PASS T4×2 và Internet, quota hiển thị30h. acc6 CPU PASS, GPU ERROR thiếu nvidia-smi dù metadata T4×2; đã unavailable, cần kiểm phone/quyền GPU.
+- Fast48 chưa push notebook; upload private dataset acc7 timeout55giây, chưa thấy dataset trong inventory; claim đã trả.
+- Kiểm code gần nhất:499 unittest, Ruff lint/format343 file PASS. Không model run trên Mac.
+
 # Báo cáo phiên B Train v7
 
 Cập nhật 2026-11-04T06:45:28+07:00. ĐÃ DỪNG theo yêu cầu sau khi đọc follow-up Kaggle; heartbeat PAUSED. Phiên B chưa chạy hoặc push tác vụ mới.
