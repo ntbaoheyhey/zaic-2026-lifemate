@@ -386,29 +386,66 @@ def restore_trainable(model, state):
 
 
 def update(backend, rows, optimizer, scaler):
+    import numpy as np
     import torch
 
     backend.model.train()
-    optimizer.zero_grad(set_to_none=True)
-    losses = []
-    for row in rows:
-        with torch.autocast("cuda", dtype=torch.float16):
-            loss = backend.loss(row)
-        if not torch.isfinite(loss):
-            raise FloatingPointError(
-                "Non-finite ASR loss; checkpoint preserved, no skipped sample"
-            )
-        losses.append(float(loss.detach()))
-        scaler.scale(loss / len(rows)).backward()
-    scaler.unscale_(optimizer)
-    norm = torch.nn.utils.clip_grad_norm_(
-        [p for p in backend.model.parameters() if p.requires_grad], 5.0
+    rng = (
+        random.getstate(),
+        np.random.get_state(),
+        torch.get_rng_state(),
+        torch.cuda.get_rng_state_all(),
     )
-    if not torch.isfinite(norm):
-        raise FloatingPointError("Non-finite ASR gradient; refusing a skipped update")
-    scaler.step(optimizer)
-    scaler.update()
-    return sum(losses) / len(losses)
+    buffers = {
+        name: value.detach().clone() for name, value in backend.model.named_buffers()
+    }
+    for attempt in range(16):
+        if attempt:
+            random.setstate(rng[0])
+            np.random.set_state(rng[1])
+            torch.set_rng_state(rng[2])
+            torch.cuda.set_rng_state_all(rng[3])
+            with torch.no_grad():
+                for name, value in backend.model.named_buffers():
+                    value.copy_(buffers[name])
+        optimizer.zero_grad(set_to_none=True)
+        losses = []
+        for row in rows:
+            with torch.autocast("cuda", dtype=torch.float16):
+                loss = backend.loss(row)
+            if not torch.isfinite(loss):
+                raise FloatingPointError(
+                    "Non-finite ASR loss; no sample or optimizer update was skipped"
+                )
+            losses.append(float(loss.detach()))
+            scaler.scale(loss / len(rows)).backward()
+        scaler.unscale_(optimizer)
+        norm = torch.nn.utils.clip_grad_norm_(
+            [p for p in backend.model.parameters() if p.requires_grad], 5.0
+        )
+        if not torch.isfinite(norm):
+            previous = scaler.get_scale()
+            scaler.update(new_scale=previous * 0.5)
+            print(
+                json.dumps(
+                    {
+                        "stage": "amp-retry",
+                        "attempt": attempt + 1,
+                        "old_scale": previous,
+                        "new_scale": scaler.get_scale(),
+                        "batch_examples": len(rows),
+                        "skipped_examples": 0,
+                    }
+                ),
+                flush=True,
+            )
+            continue
+        scaler.step(optimizer)
+        scaler.update()
+        return sum(losses) / len(losses)
+    raise FloatingPointError(
+        "Gradient still non-finite after 16 lower-scale retries of the same batch"
+    )
 
 
 def save_resume(backend, optimizer, scaler, path, progress, provenance):
@@ -498,7 +535,13 @@ def run(args):
     optimizer = optimizer_new()
     scaler = scaler_new()
     extremes = sorted(records["train"], key=lambda row: row["seconds"])
-    smoke_rows = [extremes[0], extremes[-1], *records["train"][1:15]]
+    first_order = list(range(len(records["train"])))
+    random.Random(config["seed"]).shuffle(first_order)
+    smoke_rows = [
+        extremes[0],
+        extremes[-1],
+        *[records["train"][index] for index in first_order[:14]],
+    ]
     before = sum(float(value.float().square().sum()) for value in initial.values())
     for step in range(2):
         loss = update(backend, smoke_rows[step * 8 : (step + 1) * 8], optimizer, scaler)

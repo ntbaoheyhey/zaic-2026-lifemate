@@ -36,7 +36,9 @@ Tái dùng đúng dataset private `thanhthanh0217/dataset-zaic26-v7-b-asr2-epoch
 - Chọn epoch đã train có WER heldout thấp nhất; CER phá hòa. Đo cả model gốc trước FT. Dùng NFC, chữ thường, bỏ dấu câu, không mở rộng số. Loss của các kiến trúc khác nhau không dùng để xếp hạng model.
 - Kiểm trước GPU: cả 3.516 transcript vừa context Whisper; tối đa120 token PhoWhisper và112 token turbo. Không tải weights về máy phát triển.
 
-`MODE="preflight"` và `MODE="full"` dùng cùng notebook và cùng trainer. Full luôn chạy preflight hai optimizer update, dùng cả audio dài nhất, kiểm gradient/giới hạn tham số, export và nạp lại model để nhận dạng. Sau đó khôi phục tham số/seed trước train chính thức. Nếu preflight lỗi thì không vào vòng train dài.
+`MODE="preflight"` và `MODE="full"` dùng cùng notebook và cùng trainer. Full luôn chạy preflight hai optimizer update, dùng audio ngắn/dài nhất và các mẫu đầu theo thứ tự shuffle của train, kiểm gradient/giới hạn tham số, export và nạp lại model để nhận dạng. Sau đó khôi phục tham số/seed trước train chính thức. Nếu preflight lỗi thì không vào vòng train dài.
+
+Whisper bắt đầu AMP loss scale128. Khi gradient tràn, giảm scale một nửa và chạy lại đúng batch, khôi phục RNG và buffer, không tăng optimizer step hoặc bỏ mẫu. Giới hạn16 lần thử lại; lỗi loss thật hoặc gradient vẫn không hữu hạn sẽ dừng và giữ checkpoint gần nhất. Có regression test cho trường hợp hồi phục và trường hợp vượt giới hạn retry.
 
 ## Tài nguyên Kaggle
 
@@ -69,6 +71,12 @@ Sau khi cả ba xong: đối chiếu WER/CER trước/sau, rồi chạy smoke t�
 - [Gipformer1.5](https://www.kaggle.com/code/gianghuongtruong/notebook-zaic26-asr-gipformer15-ft), notebook v2, chạy lại sau khi preflight v1 phát hiện head CTC chưa được dựng. V1 dừng trước vòng train chính; không bỏ qua trọng số để tiếp tục.
 - [Dataset mã nguồn](https://www.kaggle.com/datasets/thanhthanh0217/dataset-zaic26-asr-compare-v1): Whisper giữ snapshot version1; Gipformer v2 dùng package đã sửa (dataset version3). Resume phải dùng đúng source/config hash của job trước, không tự chuyển sang package mới nhất.
 
-Kiểm CPU: 3.516 transcript vừa decoder; 106 file Python trong archive icefall đã compile; hash package/cell notebook/tên/private đều qua kiểm. Full unittest631 PASS trên Python3.11 có data BTC trước bản sửa CTC; 8 test ASR comparison PASS sau bản sửa. Ruff các file thay đổi PASS, format toàn repo332 file PASS. Lint mặc định toàn repo còn lỗi E402 ở notebook lịch sử và các lỗi cũ ngoài task; không sửa các snapshot đó.
+Hai notebook Whisper v1 sau đó dừng ở các full update đầu vì scale FP16 mặc định quá cao. Bản v2 dùng dataset version4, có cùng-batch AMP retry và preflight đại diện ở trên. Không hủy hoặc chạy lại Gipformer v2 đang hoạt động. Các lần lỗi được lưu lịch sử riêng; không tính là fine-tune hoàn tất.
+
+Kiểm CPU cuối: **634 unittest PASS** trên Python3.11 có data BTC, gồm10 test ASR comparison/AMP. 3.516 transcript vừa decoder; 106 file Python trong archive icefall đã compile; hash package/cell notebook/tên/private đều qua kiểm. Ruff các file thay đổi PASS, format toàn repo333 file PASS. Lint mặc định toàn repo còn lỗi E402 ở notebook lịch sử và các lỗi cũ ngoài task; không sửa các snapshot đó.
+
+Thời gian heldout trong trainer chịu ảnh hưởng cache feature và môi trường riêng của kiến trúc; dùng để chẩn đoán, không thay cho đo latency trên pipeline audio đầy đủ. WER/CER và checkpoint selection không dùng nhãn ở ngoài heldout đã khóa.
 
 Các job chạy nền, không có lịch theo dõi mới. Chưa có kết quả fine-tune, WER cuối hoặc submission của ba model này tại thời điểm khởi chạy. Trạng thái thực tế cần đọc lại trên Kaggle khi người dùng nhờ kiểm tra.
+
+Lần xác nhận sau sửa: cả ba notebook **v2 RUNNING**. Gipformer v2 đã qua preflight, đang giữ package dataset version3; hai Whisper v2 dùng dataset version4 với xử lý AMP đã sửa. Không suy RUNNING thành training_completed hoặc dùng loss khác kiến trúc để chọn model thắng.
