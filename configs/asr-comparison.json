@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "seed": 2026,
+  "epochs": 2,
+  "accumulation": 8,
+  "max_audio_seconds": 30,
+  "llm_parameters_conservative": 4659865088,
+  "total_parameter_limit_exclusive": 6000000000,
+  "source_dataset": "thanhthanh0217/dataset-zaic26-v7-b-asr2-epoch-01",
+  "data_manifest_sha256": "0f47bb1bf49a868255cef12d4542a2b71fd63974872e6ab2308be1b2d488426b",
+  "train_audio": 3166,
+  "heldout_audio": 350,
+  "checkpoint_selection": "minimum heldout WER; CER breaks ties; trained epochs only",
+  "normalization": "Unicode NFC, lowercase, punctuation to spaces, collapse whitespace; no number expansion",
+  "models": {
+    "phowhisper-medium": {
+      "repo_id": "vinai/PhoWhisper-medium",
+      "revision": "55a7e3eb6c906de891f8f06a107754427dd3be79",
+      "family": "whisper",
+      "expected_unique_parameters": 763857920,
+      "learning_rate": 0.0001,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": ["q_proj", "v_proj"]
+    },
+    "whisper-turbo": {
+      "repo_id": "openai/whisper-large-v3-turbo",
+      "revision": "41f01f3fe87f28c78e2fbf8b568835947dd65ed9",
+      "family": "whisper",
+      "expected_unique_parameters": 808878080,
+      "learning_rate": 0.0001,
+      "rank": 8,
+      "alpha": 16,
+      "dropout": 0.05,
+      "target_modules": ["q_proj", "v_proj"]
+    },
+    "gipformer15": {
+      "repo_id": "g-group-ai-lab/gipformer1.5-68M-rnnt",
+      "revision": "dd9227dcd8705c13f33bdbe59728d546ab94480f",
+      "family": "gipformer",
+      "advertised_parameters": 68625511,
+      "learning_rate": 0.00001,
+      "loss_scale": 1.0,
+      "icefall_revision": "9c966762e058bd7ba79d9da71e42fc06b64b703e",
+      "gipformer_source_revision": "0cac5b183d2e1a9e3429ff69080e09cc62ebdf9b"
+    }
+  }
+}
