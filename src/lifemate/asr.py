@@ -37,6 +37,10 @@ class MLXASR:
         self.language = language
         self.max_tokens = max_tokens
 
+    @property
+    def tokenizer(self):
+        return self.model._tokenizer
+
     def transcribe(self, path, deadline=None, context=""):
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
@@ -128,6 +132,10 @@ class TransformersASR:
         ).eval()
         self.language, self.max_tokens = language, max_tokens
 
+    @property
+    def tokenizer(self):
+        return self.processor.tokenizer
+
     def transcribe(self, path, deadline=None, context=""):
         import numpy as np
         import torch
@@ -202,13 +210,15 @@ def load_asr(backend, model_path, language="Vietnamese"):
     return (MLXASR if backend == "mlx" else TransformersASR)(model_path, language)
 
 
-def transcribe_row(row, root, split, backend, deadline=None):
+def transcribe_row(row, root, split, backend, deadline=None, *, context=""):
     # Per-sample only: a prior sample's cache must not hide ASR latency.
     result, segments = {}, []
     for relative in audio_references(row):
         started = time.monotonic()
         result[relative] = backend.transcribe(
-            audio_path(root, split, relative), deadline=deadline
+            audio_path(root, split, relative),
+            deadline=deadline,
+            **({"context": context} if context else {}),
         )
         segments.append(
             {

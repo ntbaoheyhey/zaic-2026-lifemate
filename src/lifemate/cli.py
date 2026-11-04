@@ -95,6 +95,11 @@ def main():
             )
             p.add_argument("--asr-language", default="Vietnamese")
             p.add_argument(
+                "--asr-context-from-env",
+                action="store_true",
+                help="Experimental: hint live ASR with initial environment names, capped at 200 tokens",
+            )
+            p.add_argument(
                 "--asr-backend", choices=["mlx", "transformers"], default="mlx"
             )
             p.add_argument(
@@ -290,6 +295,8 @@ def main():
     os.environ["TRANSFORMERS_OFFLINE"] = "1"
     if args.asr_model and args.transcripts:
         parser.error("Use live --asr-model OR --transcripts, not both.")
+    if args.asr_context_from_env and not args.asr_model:
+        parser.error("--asr-context-from-env requires live --asr-model.")
     if split_name != "train" and not (args.asr_model or args.transcripts):
         parser.error(
             "Public/private inference requires live ASR or predicted transcripts."
@@ -432,6 +439,7 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 timeout=args.timeout,
                 max_tokens=args.max_tokens,
                 asr=asr,
+                asr_context_from_env=getattr(args, "asr_context_from_env", False),
                 transcripts=transcripts,
                 controller=args.controller,
                 ask_continues=getattr(args, "ask_continues", False),

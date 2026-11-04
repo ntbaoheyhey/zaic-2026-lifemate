@@ -21,6 +21,7 @@ def run_sample(
     max_steps=10,
     max_tokens=256,
     asr=None,
+    asr_context_from_env=False,
     transcripts=None,
     controller="baseline",
     ask_continues=False,
@@ -41,6 +42,8 @@ def run_sample(
     """One existing environment; includes all history ASR in sample timing."""
     if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
         raise ValueError("Unknown controller")
+    if asr_context_from_env and asr is None:
+        raise ValueError("ASR environment context requires live ASR")
     if fewshot_bank is not None and controller != "native":
         raise ValueError("Few-shot demonstrations support native only")
     if ask_policy_fix and controller != "native":
@@ -79,10 +82,28 @@ def run_sample(
     deadline = soft_deadline if soft_deadline is not None else started + timeout
     asr_start = started
     mapping, segments = None, []
+    asr_context_tokens = 0
     fewshot_backend = None
     try:
         if asr is not None:
-            mapping, segments = transcribe_row(row, root, split, asr, deadline=deadline)
+            context = ""
+            if asr_context_from_env:
+                from .environment_context import asr_environment_context
+
+                context = asr_environment_context(
+                    env.get_state(), row["context"]["installed_apps"], asr.tokenizer
+                )
+                asr_context_tokens = len(
+                    asr.tokenizer.encode(context, add_special_tokens=False)
+                )
+            mapping, segments = transcribe_row(
+                row,
+                root,
+                split,
+                asr,
+                deadline=deadline,
+                **({"context": context} if asr_context_from_env else {}),
+            )
         asr_seconds = time.monotonic() - asr_start if asr is not None else 0.0
         item = make_input(row, split, mapping if asr is not None else transcripts)
         if soft_deadline is not None and time.monotonic() >= soft_deadline:
@@ -167,6 +188,12 @@ def run_sample(
     )
     trace["asr_seconds"] = round(asr_seconds, 4)
     trace["asr_segments"] = segments
+    if asr_context_from_env:
+        trace["asr_environment_context"] = {
+            "enabled": True,
+            "token_budget": 200,
+            "tokens": asr_context_tokens,
+        }
     trace["elapsed_seconds"] = round(total, 4)
     trace["timed_out"] = trace["timed_out"] or total >= timeout
     if soft_deadline is not None:
