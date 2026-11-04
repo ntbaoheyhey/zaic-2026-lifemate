@@ -36,7 +36,7 @@ Nguồn kiểm trực tiếp: [PyPI vLLM 0.25.0](https://pypi.org/pypi/vllm/0.25
 [GDN source 0.25.0](https://github.com/vllm-project/vllm/blob/v0.25.0/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py),
 [Dockerfile 0.25.0](https://github.com/vllm-project/vllm/blob/v0.25.0/docker/Dockerfile).
 
-Probe tái lập ở `scripts/prepare_engine_probe.py` và `scripts/cuda_engine_probe.py`: chỉ Kaggle, wheel-only, pin Python/runtime/model theo control, xác minh SHA256 và tensor, FP16/2T4, prefix cache và CUDA graph. Ngắt cả process group sau90giây; model chỉ ở thư mục tạm Kaggle. Hai test gồm kill cả tiến trình con và chặn model trên Mac; full610unittest có data BTC và Ruff422file PASS. Chưa có kết quả GPU cho probe.
+Probe tái lập ở `scripts/prepare_engine_probe.py` và `scripts/cuda_engine_probe.py`: chỉ Kaggle, wheel-only, pin Python/runtime/model theo control, xác minh SHA256 và tensor, FP16/2T4, prefix cache và CUDA graph. Ngắt cả process group sau90giây; model chỉ ở thư mục tạm Kaggle. Hai test gồm kill cả tiến trình con và chặn model trên Mac; full615unittest có data BTC và Ruff422file PASS. Kết quả GPU02 ở dưới chỉ quyết định giới hạn khởi động, chưa đo chất lượng.
 
 Probe01 lỗi metadata trước khi chạy model, không chứng minh khả năng engine. Probe02 sửa kernelspec Python3 bằng snapshot mới; full615unittest có data BTC và Ruff422file PASS trước commit880b579. Không sửa notebook01 hoặc hai job hạn mềm đang chạy.
 

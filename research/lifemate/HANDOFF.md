@@ -4,7 +4,7 @@ Chỉ thị mới: ưu tiên FLA conv + soft27,5 dự báo trên152; không ch�
 Người dùng yêu cầu đồng bộ code để teammate cùng phát triển; phạm vi là nhánh chung + hướng dẫn, không chuyển giao phiên chạy. Tài liệu: docs/COLLABORATION.md.
 P tiếp quản A/C theo codex-v8-P.md; user_paused=false. Lịch A mỗi giờ ACTIVE theo v8; lịch C đã được xóa sau khi gộp vào P, đối chiếu16:13.
 Đã chuyển claim A/C→P, B→R giữ status/kernel; không poll hoặc chạm job R. Không có model process Mac đang chạy.
-P1 soft24-smoke20 COMPLETE/PASS vận hành:0/20 timeout,0lỗi,1zero-call,P95 24,0536giây; cùng20 control22,5→17,5điểm,timeout2→0. Chưa giữ vì cần152; journal đúng1row.
+P1 soft24 full152 COMPLETE và loại:22,730263→21,181078, delta−1,549185 CI95[−4,786263;+1,579456], timeout10→0, P95 30,267403→24,059263giây;0lỗi,13zero-call. Không đánh đổi điểm lấy latency; journal đúng1row, claim acc3 done.
 P2 FLA full152 COMPLETE:22,072368 so control22,730263, delta−0,657895 CI95[−1,973684;0],12timeout so10, P95 30,28238 so30,26740;0lỗi,11zero-call. Loại vì không tăng tốc; BEST giữ nguyên.
 ## BEST
 C1+L3+E5+L5+ASR2 FP16 + LLM gốc giữ nguyên. Control Kaggle22,730263/152,10timeout,11zero-call,P95 30,267403giây; chưa qua cổng timeout≤3.
@@ -23,15 +23,15 @@ Reporter local đã nhận soft24 chỉ từ expected-package.json đúng hash t
 Kiểm cộng tác:605unittest với data BTC, Ruff418file, liên kết tài liệu và quét11file thay đổi PASS; đường dẫn lịch sử cũ giữ nguyên theo phạm vi code đã được người dùng làm rõ.
 ## Kế tiếp
 Ưu tiên FLA conv + soft27,5 dự báo full152: private acc2 version1 đã gửi16:55:58, quota21,74h/ước tính3h, preflight4 PASS. Source49e89c3 và snapshot control đóng băng; không sửa job soft24.
-Soft24 full152 đã gửi private acc3 version1 lúc16:17:23, quota21,76h/ước tính3h; preflight4 và source/model/runtime PASS. So cặp theo latency CI95lower>−1 và timeout giảm≥3 hoặc P95 giảm≥2giây, giữ guard empty/timeout.
+Tổ hợp27,5 phải có mean delta≥0, CI95lower>−1, timeout giảm≥3 hoặc P95 giảm≥2giây và giữ guard empty/timeout; kết quả24 không làm thay đổi snapshot27,5 đang chạy.
 Đọc candidates.json của R theo thứ tự, tối đa2run/ứng viên; file đã có, chưa ứng viên. Main acc7 thuộc R; onboarding acc8 đã PASS theo HANDOFF R.
 P2 vLLM02 COMPLETE nhưng loại: cài wheel/runtime, hash checkpoint và tensor PASS trênT4×2 FP16; engine quá90giây nên dừng cả process group, chưa sinh kết quả. Journal1row, claim acc8 done; không kéo dài giới hạn hoặc thử lại khi chưa có bằng chứng mới.
 ## Kaggle
-Snapshot17:18: soft24 full152 acc3 RUNNING17:15:05; tổ hợp soft27,5 acc2 RUNNING17:17:21. VLLM02 COMPLETE17:17:23 đã chốt; FLA152 và probe01 đã chốt; không poll/chạm R.
+Snapshot17:26: soft24 full152 acc3 COMPLETE17:25:26 đã chấm/chốt; tổ hợp soft27,5 acc2 RUNNING17:17:21. VLLM02, FLA152 và probe01 đã chốt; không poll/chạm R.
 Mỗi account một GPU job, mỗi phiên≤3claim, status cách≥10phút; mkdir lock và atomic claim trước push.
 ## Ngân sách
 Quota lúc claim: acc5 còn26,60h cho FLA152/ước tính3h; acc3 còn22,03h cho soft20/ước tính1h, kiểm lại15:51 vẫn22,03h. Soft smoke đã dùng0,27h theo quota trước/sau, acc3 còn21,76h; FLA152 đã dùng1,12h theo quota trước/sau, acc5 còn25,48h; tổ hợp soft27,5 acc2 còn21,74h lúc claim.
-Probe02 acc8 dùng0,12h theo quota trước/sau, còn29,60h. Reset07/11 07:00VN; chưa dùng thêm dev-B/validation.
+Soft24 full152 acc3 dùng0,99h, còn20,77h; probe02 acc8 dùng0,12h, còn29,60h theo quota trước/sau. Reset07/11 07:00VN; chưa dùng thêm dev-B/validation.
 ## Reservation của phiên submission
 PIPELINE-01 đã hoàn tất; không chạy lại634. BEST đổi mới làm PIPELINE-0N, tối đa2bản/ngày; Docker khi tăng≥2 hoặc final_candidate.
 ## Đã bỏ qua vì bị cấm
