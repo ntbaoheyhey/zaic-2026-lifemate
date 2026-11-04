@@ -1,13 +1,22 @@
 import hashlib
+import io
 import json
 import struct
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from cuda_lora_audio import contained, verify_adapter
+from cuda_lora_audio import (
+    LoraCudaAudioSample,
+    configure_fp16_dispatch,
+    contained,
+    verify_adapter,
+)
 from kaggle_preflight import preflight
 
 
@@ -95,6 +104,123 @@ class AdapterProvenanceTests(unittest.TestCase):
     def test_path_traversal_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "escapes"):
             contained(self.root, "../another-run.json")
+
+
+class PlainLinearDispatchTests(unittest.TestCase):
+    def setUp(self):
+        class Parameter:
+            dtype = "float16"
+            device = SimpleNamespace(type="cuda")
+
+        class Linear:
+            def __init__(self):
+                self.weight = Parameter()
+
+        self.torch = SimpleNamespace(
+            nn=SimpleNamespace(Linear=Linear, Parameter=Parameter), float16="float16"
+        )
+        self.layers = {"projection": Linear()}
+        self.model = SimpleNamespace(get_submodule=self.layers.__getitem__)
+        self.registered = {}
+        self.config = SimpleNamespace(
+            target_modules={"projection"},
+            fan_in_fan_out=False,
+            _register_custom_module=self.registered.update,
+        )
+        self.standard_peft_linear = object()
+
+    def configure(self):
+        configure_fp16_dispatch(
+            self.config, self.model, self.torch, self.standard_peft_linear, 1
+        )
+
+    def test_ordinary_fp16_targets_use_exact_standard_peft_layer(self):
+        self.configure()
+        self.assertEqual(
+            self.registered, {self.torch.nn.Linear: self.standard_peft_linear}
+        )
+
+    def test_rejects_layer_and_tensor_subclasses(self):
+        for key in ("layer", "weight"):
+            with self.subTest(key=key):
+                self.setUp()
+                if key == "layer":
+
+                    class QuantizedLinear(self.torch.nn.Linear):
+                        pass
+
+                    self.layers["projection"] = QuantizedLinear()
+                else:
+
+                    class QuantizedWeight(self.torch.nn.Parameter):
+                        pass
+
+                    self.layers["projection"].weight = QuantizedWeight()
+                with self.assertRaises(ValueError):
+                    self.configure()
+                self.assertEqual(self.registered, {})
+
+    def test_rejects_wrong_dtype_or_device(self):
+        for field, value in (
+            ("dtype", "float32"),
+            ("device", SimpleNamespace(type="cpu")),
+        ):
+            with self.subTest(field=field):
+                self.setUp()
+                setattr(self.layers["projection"].weight, field, value)
+                with self.assertRaises(ValueError):
+                    self.configure()
+                self.assertEqual(self.registered, {})
+
+    def test_rejects_changed_target_inventory_or_fan_in_fan_out(self):
+        for field, value in (
+            ("target_modules", "projection"),
+            ("target_modules", {"a", "b"}),
+            ("fan_in_fan_out", True),
+        ):
+            with self.subTest(field=field, value=value):
+                self.setUp()
+                setattr(self.config, field, value)
+                with self.assertRaises(ValueError):
+                    self.configure()
+                self.assertEqual(self.registered, {})
+
+
+class AdapterStartupTests(unittest.TestCase):
+    def test_worker_failure_records_stage_without_private_exception_text(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "startup.jsonl"
+
+            def fail(instance, settings):
+                instance._startup_event("load-peft")
+                raise ValueError("private input and credential must not be logged")
+
+            output = io.StringIO()
+            with (
+                patch("cuda_lora_audio.platform.system", return_value="Linux"),
+                patch("cuda_lora_audio.Path.is_dir", return_value=True),
+                patch.dict("os.environ", {"LIFEMATE_LORA_STARTUP": str(target)}),
+                patch.object(LoraCudaAudioSample, "_initialize", fail),
+                redirect_stdout(output),
+                self.assertRaises(ValueError),
+            ):
+                LoraCudaAudioSample({})
+            records = [json.loads(line) for line in target.read_text().splitlines()]
+            self.assertEqual(records[-1]["stage"], "load-peft")
+            self.assertEqual(records[-1]["error_type"], "ValueError")
+            self.assertEqual(records[-1]["frames"][-1]["function"], "fail")
+            for text in [target.read_text(), output.getvalue()]:
+                self.assertNotIn("private input", text)
+                self.assertNotIn(folder, text)
+
+    def test_startup_guard_still_rejects_model_execution_on_mac(self):
+        with (
+            patch("cuda_lora_audio.platform.system", return_value="Darwin"),
+            patch.object(LoraCudaAudioSample, "_initialize") as initialize,
+            self.assertRaisesRegex(RuntimeError, "only on Kaggle"),
+        ):
+            LoraCudaAudioSample({})
+        initialize.assert_not_called()
 
 
 class AdditionalDatasetPreflightTests(unittest.TestCase):

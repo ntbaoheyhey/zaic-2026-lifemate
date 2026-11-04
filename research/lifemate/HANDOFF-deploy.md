@@ -1,46 +1,44 @@
-# HANDOFF v7.2 Phiên C — 2026-11-04T11:52:12+07:00 — ACTIVE
+# HANDOFF v7.2 Phiên C — 2026-11-04T12:34:52+07:00 — ACTIVE
 ## Đang làm
 Người dùng đã cho tiếp tục; user_paused=false, đúng lịch C ACTIVE. C làm một mình trong worktree deploy.
-Convolution s20-01 acc5: artifact báo lỗi khởi động trước mẫu đầu, 0 prediction. CLI RUNNING lúc 11:47:02; giữ claim đến lần kiểm từ 11:57:02.
-Chỉ đổi convolution Torch sang Triton của fla-core 0.6.0; giữ BEST ASR2, few-shot 2048, exact-cache, model, prompt, FP16 và watchdog 30 giây.
-Tensor CUDA PASS, sai số tối đa 0,00390625, cache khớp; agent worker đóng trước mẫu đầu, chỉ còn EOFError. Gói 152 bị chặn.
+Convolution chẩn đoán s20-02 acc5 RUNNING, push 12:32:47; chỉ kiểm status từ 12:42:48, cách nhau ít nhất 10 phút.
+S20-01 ERROR trước mẫu đầu, 0 prediction; synthetic CUDA PASS chưa chứng minh chất lượng. Đã ghi đúng một journal và summary.
+S20-02 chỉ thêm báo loại lỗi/vị trí khởi động qua pipe; giữ model, prompt, few-shot 2048, exact-cache, FP16 và watchdog 30 giây.
 ## Giữ chỗ / Bảng tài khoản
-Dùng chung acc1–acc7, tối đa 3 tài khoản mỗi phiên. Mọi push cần mkdir lock, đọc claim/inventory/quota, ghi atomic rồi unlock; không đọc accounts.json.
-C đã chọn acc5 còn 27,23 giờ, cao nhất trong các tài khoản rảnh đủ điều kiện tại 11:30; acc7 có claim B. Đây là quota lúc claim, cần kiểm lại trước job tiếp.
-| Tài khoản | Token | CLI | GPU | Giờ còn ở snapshot | Trạng thái đã biết |
+Pool acc1–acc7, tối đa 3 tài khoản/phiên; mọi push cần mkdir lock, inventory/quota và claims atomic. Không đọc accounts.json.
+Claim cũ của C chưa push do dataset chưa tạo; 403 được đối chiếu inventory. Đã tạo private 68 MB và gửi đúng một notebook, không upload weights.
+Acc5 còn 27,05 giờ, cao nhất đủ điều kiện lúc 12:31; source ASR2 đọc được. Không giải phóng hoặc sửa claim A/B.
+| Tài khoản | Token | CLI | GPU | Giờ snapshot | Trạng thái |
 |---|---|---|---|---:|---|
-| acc1 | OK | OK | T4×2 | 22,61 | Control A COMPLETE; A tự quản claim |
-| acc2 | OK | OK | T4×2 | 22,85 | Nguồn ASR2 private từng trả 403 |
-| acc3 | OK | OK | T4×2 | 25,64 | Trial public của A đang chạy |
-| acc4 | OK | OK | T4×2 | 20,06 | Main epoch của B đang chạy |
-| acc5 | OK | OK | T4×2 | 27,23 | Convolution smoke của C đang chạy |
-| acc6 | OK | OK | Chưa đạt | 30,00 | CPU PASS, GPU ERROR; unavailable |
-| acc7 | OK | OK | T4×2 + Internet | ≈30,00 | B đã onboarding; đang giữ claim fast48 |
-B hoàn tất onboarding; C không chạy trùng. Acc6 thiếu nvidia-smi dù yêu cầu GPU, cần người dùng kiểm quyền/phone rồi recheck.
-Inventory cả 7 lúc 10:04 đối chiếu 29 kernel gần đây, không có job chạy thiếu claim; chọn acc5 đã refresh inventory/quota lúc 11:30. Không khóa kẹt.
+| acc1 | OK | OK | T4×2 | 21,79 | Rảnh, kiểm 12:31 |
+| acc2 | OK | OK | T4×2 | 22,60 | A fast-a152-03 đang chạy; quota trước push |
+| acc3 | OK | OK | T4×2 | 25,30 | Trial A đang chạy; quota 10:25 |
+| acc4 | OK | OK | T4×2 | 18,58 | Rảnh, kiểm 12:31 |
+| acc5 | OK | OK | T4×2 | 27,05 | C s20-02 đang chạy; quota trước push |
+| acc6 | OK | OK | Chưa đạt | 30,00 | unavailable; CPU PASS, GPU thiếu nvidia-smi |
+| acc7 | OK | OK | T4×2 + Internet | 29,84 | B main-resume đang chạy; quota trước push |
+B đã onboarding acc6/acc7; C không chạy trùng. Claim lại kiểm 11 kernel gần đây, không thấy active thiếu claim; không khóa kẹt.
 ## BEST / Cổng CUDA
-BEST C1+L3+E5+L5+ASR2 giữ nguyên. Control A152 đã kiểm provenance: 22,730263 điểm, 10 timeout, 0 lỗi, P95 30,267 giây; gate FAIL.
-Gate chỉ so Kaggle cùng 152 ID/input, T4, dtype và pip: timeout ≤3, không lỗi, điểm ≥ control−1. Số Mac chỉ là lịch sử.
-Giữ biến thể latency cần cận dưới CI95 >−1 và giảm ≥3 timeout hoặc ≥2 giây P95, đồng thời giữ guard empty/timeout và cùng model.
+BEST C1+L3+E5+L5+ASR2 giữ nguyên. Control A152: 22,730263 điểm, 10 timeout, 0 lỗi, P95 30,267 giây; gate FAIL.
+Gate dùng cùng 152 ID/input, T4×2, dtype và pip: timeout ≤3, không lỗi, điểm ≥ control−1. Số Mac chỉ là lịch sử.
+Giữ latency cần CI95 lower >−1 và giảm ≥3 timeout hoặc ≥2 giây P95, giữ guard empty/timeout và cùng model.
 ## Đã xong
-Merge A 83d78b5; preflight hỗ trợ đồng thời kernel_sources và dataset bổ sung. Code convolution 5549b02: 571 unittest và Ruff lint/format 385 file PASS.
-Smoke ASR2 gốc: 17,5 điểm, 3/20 timeout, 0 lỗi; provenance được kiểm lại bằng reporter hiện hành. Một journal/summary đã có.
-Fs1024-s20-02 COMPLETE: 16,166667 điểm, 3/20 timeout, 0 lỗi, 1 mẫu không call, P50 20,482/P95 30,276 giây; loại, không mở rộng 152.
-ASR2 lấy từ kernel output của B, kiểm SHA256 đúng weight và metadata đã đóng băng; không tải/upload lại weights. Giữ bản s20-01 bị 403 làm lịch sử.
-Bộ đóng gói public/Docker nhận entrypoint convolution đã đo; 572 unittest và Ruff PASS, smoke/gate FAIL vẫn bị chặn. Snapshot job đang chạy giữ nguyên.
+Reporter Kaggle và kiểm so cặp đã có. Fs1024-s20-02: 16,166667 điểm, 3/20 timeout; loại, không mở rộng 152.
+S20-01 convolution: sai số synthetic tối đa 0,00390625, cache khớp, nhưng worker đóng trước mẫu đầu. Tiêu thụ 0,18 giờ theo quota delta.
+S20-02 preflight 4 bố cục PASS, snapshot code 35046f6; notebook remote đã xác nhận private, không sửa snapshot đang chạy.
+Merge A 5ba2a9f; giải xung đột bảng tài khoản theo bằng chứng mới. Full 579 unittest, Ruff lint/format 385 file PASS.
 ## Kế tiếp
-Đã sửa báo lỗi khởi động qua pipe, chỉ gửi loại lỗi và vị trí code; 573 unittest và Ruff PASS. Chuẩn bị run mới để lấy nguyên nhân; không ghi đè output cũ.
-Gói flaconv-a152-01 đã preflight cả 4 bố cục, chưa push; chỉ dùng sau smoke PASS và claim mới. So cặp với control A152, không đổi BEST.
-Bộ chấm local: outputs/kaggle/v7-c-v72-inventory/score_fla_conv.py; không tải model, không đọc public prediction.
-## Kaggle / Submission
-Trial v7-a-pub-asr2-trial-01 thuộc A trên acc3; request do A xử lý, C không tạo trùng. Chưa có yêu cầu public khác đủ gate.
-## Docker
-Runtime linux/amd64 Python 3.13.16/Torch 2.11.0+cu130 và CPU structure2 đã PASS; image cuối chờ BEST qua gate152.
+Sau status terminal: tải artifact nhỏ về thư mục riêng, chẩn đoán hoặc chấm; mỗi model run đúng một journal, không đọc public prediction.
+Gói flaconv-a152-01 chưa push; chỉ chuẩn bị lại nếu smoke PASS và claim mới. So cặp control A152; A quyết định BEST.
+C3: request public hiện tại do A xử lý trên acc3, không tạo trùng. C4: image cuối chờ BEST qua gate152 hoặc final_candidate.
+## Kaggle / Docker
+Runtime linux/amd64 Python 3.13.16/Torch 2.11.0+cu130 và CPU structure2 PASS; chưa tuyên bố chất lượng A30 hoặc image cuối.
+Không có PID model/launcher C còn chạy trên Mac; đã kiểm command, start time và claim trước phục hồi.
 ## Ngân sách / Reservation
-Quota 30 giờ/tuần, reset 07/11 07:00 VN. C giữ một acc5; trước mỗi job cần quota ≥ ước tính +3 giờ dự phòng.
-Không giải phóng claim phiên khác trừ khi đúng kernel terminal và quá expected_end 30 phút; mọi cập nhật claim đều lấy khóa.
+Quota 30 giờ/tuần, reset 07/11 07:00 VN. C giữ một acc5; trước job cần quota ≥ ước tính +3 giờ.
+Chỉ giải phóng claim phiên khác khi đúng kernel terminal và quá expected_end 30 phút; mọi cập nhật claim lấy khóa.
 ## Đã bỏ qua vì bị cấm
 Không model Mac, dọn disk, helper/browser, sửa BEST/state A/B, tuning public, portal hoặc Drive; không nâng watchdog.
 ## Việc người dùng làm
-Acc5: mở Share notebook flaconv-s20-01 và dataset cùng tên, thêm group Zalo AI Challenge 2026 quyền xem; giữ private. Link nằm trong metadata local của job.
-Share tương tự notebook fs1024-s20-02 và dataset lifemate-v7-c-asr2-remote-input-01. Acc6 cần kiểm quyền GPU/phone trước recheck.
+Acc5: Share notebook flaconv-s20-02 và dataset cùng tên cho group Zalo AI Challenge 2026 quyền xem; giữ private. Link trong metadata local.
+Giữ các mục Share fs1024-s20-02, flaconv-s20-01 và nguồn ASR2; acc6 cần kiểm quyền GPU/phone trước recheck.

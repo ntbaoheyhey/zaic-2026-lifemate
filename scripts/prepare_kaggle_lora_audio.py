@@ -149,6 +149,7 @@ sys.path.insert(0, str(PACKAGE / "scripts"))
 exec(compile(ADAPTER_SOURCE, str(script_path), "exec"), adapter_scope)
 adapter_scope["verify_adapter"](adapter_root, ADAPTER_SPEC)
 env["LIFEMATE_LORA_INPUT"] = str(adapter_root)
+env["LIFEMATE_LORA_STARTUP"] = str(WORK / "llm-adapter-startup.jsonl")
 ENTRYPOINT = "cuda_lora_audio.py"
 """
     setup = "".join(notebook["cells"][0]["source"])

@@ -1,3 +1,9 @@
+## Tiếp tục A và có mốc Kaggle — 04/11/2026 11:52 VN
+
+Control BEST ASR2 FP16 + LLM gốc đạt22,730263 điểm trên152 dev-A audio Kaggle T4×2,10 timeout,0 lỗi, P9530,267403giây. Provenance đã kiểm; đây là mốc so cặp, chưa qua gate public. Một journal và summary đã lưu, C nhận control qua cuda.json; BEST/ngân sách không đổi.
+
+LLM fast PEFT checkpoint131 đã push private trên acc2 lúc11:49:23 sau claim atomic, quota22,85h và preflight4 PASS; nguồn control private đọc được trực tiếp, chỉ upload adapter nhỏ. RUNNING11:49:25, cap3h. Trial public acc3 còn RUNNING11:46:21. Lịch A cũ mỗi giờ ACTIVE; phiên A tiếp tục theo lệnh mới. Mọi model chạy Kaggle; chưa có điểm A2 hoặc submission trial hoàn tất.
+
 ## Tạm dừng theo người dùng — 2026-11-04T10:42:54+07:00
 
 Phiên A và lịch A đã tạm dừng; các job Kaggle tiếp tục, claim đang chạy giữ nguyên. Control acc1 và trial acc3 lần cuối RUNNING lúc10:32; chưa có kết quả mới. Helper A2 hỗ trợ chọn acc1–acc7 (commit a07dbb8), 549 unittest và Ruff PASS. Chưa push A2, BEST/ngân sách giữ nguyên.

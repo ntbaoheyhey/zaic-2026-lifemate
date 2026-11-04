@@ -1,24 +1,20 @@
-# Kaggle — v7.2, dùng chung acc1–acc7
+# Kaggle — v7.2, đối chiếu 04/11/2026 12:32 VN
 
-Kiểm CLI/quota lúc10:04:44–10:04:46 ngày04/11/2026 VN. `kernels list --mine` và
-`datasets list --mine` trên cả7 tài khoản trả exit0; acc6/acc7 chưa có nội dung.
-Onboarding B: acc7 đã T4×2+Internet PASS; acc6 GPU ERROR và unavailable.
-Quota là snapshot10:04; acc5 refresh27,23giờ sau smoke lúc11:23; phải kiểm mới trước claim.
+Pool acc1–acc7 dùng chung qua mkdir lock và claims atomic, tối đa 3 tài khoản/phiên. Chọn quota cao nhất đủ ước tính +3 giờ. Quota bên dưới là snapshot, cần kiểm lại trước claim.
 
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
-| acc1 | Có | Có | T4×2, run đã xác minh | 22.61 | A control152; claim running |
-| acc2 | Có | Có | T4×2, run đã xác minh | 22.85 | Rảnh; nguồn ASR2 private còn403 |
-| acc3 | Có | Có | T4×2, run đã xác minh | 25.64 | A trial634; claim running |
-| acc4 | Có | Có | T4×2, run đã xác minh | 20.06 | B main epoch; claim running |
-| acc5 | Có | Có | T4×2, run đã xác minh | 27.23 | C smoke COMPLETE; claim done |
-| acc6 | Có | Có | ERROR; unavailable | 30.00 | CPU PASS; GPU thiếu nvidia-smi, cần kiểm quyền |
-| acc7 | Có | Có | T4×2 + Internet PASS | 30.00 | CPU/GPU smoke B COMPLETE; đủ điều kiện chọn |
+| acc1 | OK | OK | T4×2 | 21,79 | Kiểm lúc 12:31; control A COMPLETE, rảnh |
+| acc2 | OK | OK | T4×2 | 22,60 | Trước job A2-03 lúc 12:29; claim A running |
+| acc3 | OK | OK | T4×2 | 25,30 | Snapshot 10:25; trial A còn chạy |
+| acc4 | OK | OK | T4×2 | 18,58 | Kiểm lúc 12:31; main cũ B terminal, rảnh |
+| acc5 | OK | OK | T4×2 | 27,05 | Kiểm lúc 12:31; claim C flaconv-s20-02 |
+| acc6 | OK | OK | ERROR | 30,00 | Lịch sử; unavailable, chờ kiểm quyền GPU/phone |
+| acc7 | OK | OK | T4×2 + Internet | 29,84 | Trước main-resume của B; claim running |
 
-Token nằm trong thư mục local theo `kaggle/accounts.local.json`; acc6/acc7 đã chuẩn
-hoá thành `~/.kaggle-acc6` và `~/.kaggle-acc7`. Không commit file này hoặc token.
-Chỉ gọi `~/.kaggle-venv/bin/kaggle`, truyền `KAGGLE_API_TOKEN` từ `access_token`;
-không in token, tên tài khoản, email hoặc URL chứa danh tính.
+B đã onboarding acc7; C không chạy trùng. Acc6 thiếu nvidia-smi; giữ unavailable tới recheck PASS.
+Token nằm trong thư mục local theo `kaggle/accounts.local.json`; acc6/acc7 đã chuẩn hóa thành `~/.kaggle-acc6` và `~/.kaggle-acc7`. Không commit file hoặc token.
+Chỉ gọi `~/.kaggle-venv/bin/kaggle`, truyền `KAGGLE_API_TOKEN` từ `access_token`; không in token, tên tài khoản, email hoặc URL chứa danh tính.
 
 `research/lifemate/codex-v7.2-accounts.md` là quy tắc hiện hành. Mọi push phải lấy
 khóa mkdir `outputs/handoff/kaggle-claims.lockdir`, kiểm inventory/quota và ghi

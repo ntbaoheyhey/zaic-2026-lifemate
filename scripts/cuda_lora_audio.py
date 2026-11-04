@@ -5,6 +5,7 @@ import json
 import math
 import os
 import platform
+import traceback
 from pathlib import Path
 
 import submission_entrypoint
@@ -78,26 +79,97 @@ def verify_adapter(root, spec):
     return adapter, {"adapter_parameters": elements, "adapter_layers": len(pairs)}
 
 
+def configure_fp16_dispatch(config, model, torch, lora_linear, expected_layers):
+    """Use PEFT's ordinary Linear implementation for verified plain FP16 targets.
+
+    PEFT 0.21.2 probes optional TorchAO before its default Linear dispatcher and
+    rejects Kaggle's installed TorchAO 0.10. Keep the control's packages intact:
+    select the same standard PEFT Linear through its explicit module mapping.
+    Reject subclasses and tensor subclasses so quantized layers cannot enter.
+    """
+    targets = config.target_modules
+    if (
+        not isinstance(targets, (list, set))
+        or len(targets) != expected_layers
+        or len(set(targets)) != expected_layers
+        or config.fan_in_fan_out
+    ):
+        raise ValueError("Expected the audited explicit ordinary Linear targets")
+    for name in targets:
+        layer = model.get_submodule(name)
+        if (
+            type(layer) is not torch.nn.Linear
+            or type(layer.weight) is not torch.nn.Parameter
+            or layer.weight.dtype != torch.float16
+            or layer.weight.device.type != "cuda"
+        ):
+            raise ValueError("Explicit LoRA dispatch requires plain CUDA FP16 Linear")
+    config._register_custom_module({torch.nn.Linear: lora_linear})
+
+
 class LoraCudaAudioSample(CudaAudioSample):
     def __init__(self, settings):
         if platform.system() != "Linux" or not Path("/kaggle").is_dir():
             raise RuntimeError("Adapter model execution is authorized only on Kaggle")
+        self.startup_stage = "verify-adapter"
+        try:
+            self._initialize(settings)
+        except Exception as error:
+            # Startup has no sample. Still omit exception text and source lines,
+            # which can contain private paths or input values.
+            self._startup_event(
+                "failed",
+                error_type=type(error).__name__,
+                frames=[
+                    {
+                        "file": Path(frame.filename).name,
+                        "line": frame.lineno,
+                        "function": frame.name,
+                    }
+                    for frame in traceback.extract_tb(error.__traceback__)[-12:]
+                ],
+            )
+            raise
+
+    def _startup_event(self, stage, **details):
+        if stage != "failed":
+            self.startup_stage = stage
+        record = {"stage": self.startup_stage, "event": stage, **details}
+        encoded = json.dumps(record, sort_keys=True)
+        print("LIFEMATE_LORA_STARTUP " + encoded, flush=True)
+        target = os.environ.get("LIFEMATE_LORA_STARTUP")
+        if target:
+            with Path(target).open("a") as stream:
+                stream.write(encoded + "\n")
+
+    def _initialize(self, settings):
+        self._startup_event("verify-adapter")
         spec_path = Path(__file__).resolve().parent.parent / "llm-adapter.json"
         spec = json.loads(spec_path.read_text())
         adapter, audit = verify_adapter(os.environ["LIFEMATE_LORA_INPUT"], spec)
         if importlib.metadata.version("peft") != spec["peft_version"]:
             raise ValueError("PEFT version differs from the frozen control runtime")
+        self._startup_event("load-base-and-asr")
         super().__init__(settings)
-        from peft import PeftModel
+        import torch
+        from peft import LoraConfig, PeftModel
+        from peft.tuners.lora.layer import Linear
 
+        self._startup_event("load-peft")
         base_count = self.tensor_count
+        config = LoraConfig.from_pretrained(str(adapter), local_files_only=True)
+        configure_fp16_dispatch(
+            config, self.backend.model, torch, Linear, audit["adapter_layers"]
+        )
         self.backend.model = PeftModel.from_pretrained(
             self.backend.model,
             str(adapter),
+            config=config,
             is_trainable=False,
             autocast_adapter_dtype=False,
             local_files_only=True,
         ).eval()
+        self._startup_event("audit-loaded-tensors")
         self.tensor_count = sum(p.numel() for p in self.backend.model.parameters())
         if self.tensor_count != base_count + audit["adapter_parameters"]:
             raise ValueError("Loaded adapter tensor count differs from its headers")
@@ -115,11 +187,14 @@ class LoraCudaAudioSample(CudaAudioSample):
             "adapter_checkpoint": spec["checkpoint"],
             "adapter_peft_version": spec["peft_version"],
             "adapter_load_method": "PEFT-direct-no-merge",
+            "adapter_dispatch": "PEFT-standard-Linear-explicit-CUDA-FP16",
             "base_llm_parameters": base_count,
         }
         self.backend.prefix_cache = CudaPrefixCache(exact_boundary=True)
+        self._startup_event("synthetic-warmup")
         self.warmup_seconds = synthetic_warmup(self.backend, self.asr)
         self.reset_memory_peak()
+        self._startup_event("ready")
 
     def __call__(self, row, publish):
         result = super().__call__(row, publish)

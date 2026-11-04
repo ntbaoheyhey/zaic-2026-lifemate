@@ -1,39 +1,41 @@
-# HANDOFF v7.2 Phiên A — 2026-11-04T10:42:54+07:00 — PAUSED
+# HANDOFF v7.2 Phiên A — 2026-11-04T12:29:30+07:00 — ACTIVE
 ## Đang làm
-Người dùng yêu cầu dừng phiên A để Kaggle tiếp tục. user_paused=true; đúng lịch A PAUSED, đã tắt hai log follower local. Không hủy job Kaggle, không giải phóng claim running và không đổi lịch/state B/C.
-A0: v7-a-pub-asr2-trial-01 trên acc3, private version1, RUNNING lúc10:32:29. Giữ ngoại lệ bỏ gate đúng một trial634, model/source/runtime và watchdog30; chưa có submission hoàn tất.
-A1: v7-c-asr2-a152-01 trên acc1, private version1, push09:49:10, RUNNING10:32:33. Control mới là BEST ASR2 FP16 checkpoint792 + LLM gốc, đủ152 dev-A audio, T4×2, hard watchdog30.
+Người dùng đã cho tiếp tục; user_paused=false. Đúng lịch A mỗi giờ ACTIVE đã xác minh; không tạo lịch mới. Mac chỉ làm CPU nhẹ và Kaggle CLI.
+A2: v71-a-llm-fast-a152-03 trên acc2, push 12:29:12, RUNNING 12:29:14, private đã xác minh; kiểm tiếp từ 12:39:14. Chỉ đổi LLM sang fast PEFT checkpoint131, cùng control152, ASR2 FP16 và watchdog30.
+A0: v7-a-pub-asr2-trial-01 trên acc3, private version1, RUNNING 12:27:29; kiểm tiếp từ 12:37:29. Ngoại lệ bỏ gate đúng một trial634; chưa có submission hoàn tất.
 ## BEST
-C1+L3+E5+L5+ASR2 giữ nguyên. Audio Mac18,283873, gold32,425856, timeout2/152, P9527,3591giây chỉ là lịch sử; chưa có mốc Kaggle hợp lệ cho BEST.
-Hai BEST chưa đổi; trial quality_gate_passed=false và không phải final_candidate.
+C1+L3+E5+L5+ASR2 giữ nguyên. Control Kaggle A1: 22,730263 điểm/152, 10 timeout, 0 lỗi, 11 mẫu không call; P50 19,351575/P95 30,267403 giây. Gate public FAIL vì timeout >3.
+Mac audio18,283873/gold32,425856 chỉ là lịch sử. Hai BEST chưa đổi; chưa final_candidate.
 ## Đã xong
-Đã lưu nguyên prompt v7.1, thêm dòng ưu tiên vào AGENTS.md, state cập nhật atomic và giữ reservation/ngân sách.
-Control giữ notebook SHA256 b9242b716b8a50fcd05c2270924e469c6c1169c8b592cc0f8ea1653dcf10e566; preflight chạy lại cả4 bố cục PASS, không load model trên Mac. Dataset acc1 READY; job trước exactcache-a152 COMPLETE.
-Quota acc1 kiểm thật09:31:26 còn22,87/30giờ; cap control10800giây. Trial cap25200giây; không push lại trial hoặc tạo bản trùng.
-B đã giao kaggle_source PEFT llm-ft-fast-01 checkpoint000131 kèm hash, xác minh smoke trên Kaggle; acc1 đọc output nhận403; người dùng cho dùng key acc2 đọc trực tiếp, đã tải adapter61,96MiB và3hồ sơ, không tải model9GB; gói A2 preflight4 PASS, 16.232.448 tham số/124 lớp LoRA, không model Mac.
-Đã push de668c6/a07dbb8 và cập nhật draft PR#7. Script chấm A2 CPU ở outputs/kaggle/v71-a-llm-fast-a152-01/score_returned.py; compile/hash PASS, chưa có kết quả model. Code PEFT mới có549 unittest PASS với PYTHONPATH=scripts:src và LIFEMATE_DATA_ROOT; Ruff lint/format370 file PASS. Gói control đang chạy giữ nguyên byte.
+A1 v7-c-asr2-a152-01 COMPLETE; provenance/input/runtime đạt. Summary v71-a1-kaggle-control-summary.json và đúng một row journal; cuda.json đã có control để C dùng, không chạy trùng. GPU thực khoảng1,08h theo quota22,87→21,79; claim acc1 done.
+A2 run01 ERROR trước mẫu đầu, worker EOFError; dùng0,13h. Run02 ERROR trước mẫu đầu, dùng0,12h; startup frames xác định PEFT0.21.2 dispatch_torchao đòi TorchAO>=0.16 trong khi control có0.10.0. Mỗi run đúng một journal/summary; output giữ nguyên, claim failed.
+Retry03 chọn trực tiếp PEFT Linear chuẩn sau kiểm124 target đúng kiểu Linear/Parameter, CUDA FP16, không subclass/quantized. Không đổi pip hoặc sửa source control. Full555 unittest với PYTHONPATH=scripts/LIFEMATE_DATA_ROOT và Ruff370 file PASS; dispatcher từ wheel PEFT0.21.2 kiểm bằng stub đạt, không nạp model/tensor Mac.
+Retry03 giữ chỗ acc2 dưới mkdir lock sau inventory/quota:22,60h cao nhất trong account rảnh đủ3h+3h. Preflight4 PASS; notebook SHA256 0e9f1dac4f60d518618c09c6d13b7dbac2fd3f9dea67ab1bb5689694f473e65a; code commit4c32fc5. Dùng lại dataset adapter private của run02, bytes/hash giống hệt; không upload thêm weights.
+Adapter61,96MiB và3 hồ sơ tải bằng key owner được người dùng cho phép; hash/license/base/checkpoint đạt,16.232.448 tham số/124 layer. Không tải base9GB. Control và A2 đều chủ động dùng CUDA_VISIBLE_DEVICES=0 trên cấu hình T4; so cùng GPU/dtype/pip.
+CPU A4: control có83/143 call đọc chưa khớp (44 thiếu tên/số lượng,39 sai argument), chỉ2 mẫu zero-call với gold chỉ đọc. read-call-gap-v72-kaggle.json; ưu tiên model train, không lặp current-read.
+E5a CPU:530 ví dụ train,895 user-turn đổi sang T009 ASR; call/result/ranking giữ nguyên, hash nguồn đạt. Chờ A2 trước thí nghiệm mới; không có model run mới cho E5a.
 ## Kế tiếp
-Chờ người dùng cho tiếp tục; không tự poll hoặc push. Khi tiếp tục, kiểm status thật với khoảng cách≥10phút; lần cuối control10:32:33 và trial10:32:29 ngày04/11 đều RUNNING.
-Khi A1 xong: tải vào outputs/kaggle/v7-c-asr2-a152-01/results, kiểm provenance/runtime, chấm152 local, ghi đúng một journal/summary và cập nhật kết quả vào cuda.json atomic để C không chạy trùng.
-A2 sau A1: gói v71-a-llm-fast-a152-01 đã kiểm hash/preflight; helper đã hỗ trợ owner/account và nguồn private được chọn theo pool, cần preflight4 lại gói cuối; chỉ đổi LLM sang fast PEFT. Chọn acc1–acc7 theo quota/claim v7.2, kiểm nguồn private và metadata trước push; cùng GPU/dtype/pip và152ID.
-Khi A0 xong: tải outputs/kaggle/v7-a-pub-asr2-trial-01/results, make_submission và validate đủ634ID; ghi rõ trial chưa qua gate, báo timeout/0call so với5/149, cập nhật public-submissions.md và giải phóng claim acc3 theo v7.2. Không đọc public prediction để tuning.
+Poll A0/A2 cách ít nhất10 phút theo next_status_after bằng outputs/kaggle/v72-a-inventory-01/status.py; không tạo job trùng hoặc sửa snapshot đang chạy.
+A2 xong: dùng download_outputs.py lấy output nhẹ; score_returned.py trong thư mục run03 kiểm152 ID, hash/tensor/explicit dispatcher, pip và source/input rồi paired bootstrap, guard empty/timeout. Scorer dùng snapshot113 file đã kiểm hash từ run01. Chưa quyết giữ/bỏ trước khi đủ provenance.
+Nếu A2 lỗi: tải llm-adapter-startup.jsonl và log nhẹ, không tải weights; xác định nguyên nhân trước retry. Hai lần startup lỗi đã có bằng chứng; không lặp mù khi chạm quy tắc3 lỗi.
+A0 xong: finalize_returned.py kiểm đủ634 ID, make_submission/validate PASS, rồi ghi trial chưa qua gate và timeout/0call so với5/149; cập nhật public-submissions.md và claim. Không đọc public prediction để tuning.
+A3: B main đang resume trên acc7, chưa có model mới. Dev-B chỉ sau gain>=3; validation khi B hết train và A3 đã đo hết. Khi BEST đổi: đồng bộ hai BEST, yêu cầu public cho C, merge B/C, full unittest/Ruff và draft PR#7.
 ## Kaggle
-Mỗi account một job: acc1 control A1, acc3 trial A0. Chỉ A tiếp quản trial này; C không tạo trùng. Mac không chạy model.
-So sánh mới chỉ Kaggle T4×2 FP16 cùng pip; không dùng số Mac quyết gate. Notebook/dataset private; source chạy đã đóng băng.
+Notebook/dataset private, một GPU job/account. A giữ acc2/acc3, tối đa3 account/phiên; mọi push phải claim atomic. Control notebook b9242b716b8a50fcd05c2270924e469c6c1169c8b592cc0f8ea1653dcf10e566 không đổi.
 ## Ngân sách
-Dev-B2/6, validation0/2; chưa charge mới. Dev-B chỉ sau gain audio≥3 trên cùng nền; validation khi B hết train và A3 đo hết.
+Dev-B2/6, validation0/2 giữ nguyên. Quota30h/tuần, reset07/11 07:00 VN. A2 cap10800s, trial cap25200s; không dùng budget làm giờ thực.
 ## Reservation của phiên submission
-Pool v7.2 acc1–acc7, tối đa3 account/phiên; không đọc accounts.json. A giữ acc1/acc3; B giữ acc4; CPU smoke acc6/acc7 PASS; acc7 GPU T4×2/Internet PASS theo output B, acc6 chưa được A xác minh cuối, không tạo smoke trùng. Kiểm inventory kernels/datasets/quota cả7 lúc10:11; đối chiếu job gần đây với state terminal/claim, không phát hiện job chạy thiếu claim.
-| Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
+Pool acc1–acc7 v7.2; không đọc accounts.json, không giải phóng claim B/C. Acc6 unavailable theo smoke B.
+| Tài khoản | Token | CLI | GPU | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
-| acc1 | OK | OK | T4×2 đã đo | 22.50h | A control đang chạy |
-| acc2 | OK | OK | T4×2 đã đo | 22.85h | Job gần nhất COMPLETE |
-| acc3 | OK | OK | T4×2 đã đo | 25.53h | A trial đang chạy |
-| acc4 | OK | OK | T4×2 đã đo | 19.96h | B train đang chạy |
-| acc5 | OK | OK | T4×2 đã đo | 27.55h | B smoke COMPLETE |
-| acc6 | OK | OK | Chờ smoke B | 30.00h | B đã claim kiểm CPU/GPU; không chạy trùng |
-| acc7 | OK | OK | T4×2 PASS | ≈30h | B xác minh GPU/Internet; cần refresh quota khi claim |
+| acc1 | OK | OK | T4 |21,79h| Control COMPLETE; quota lúc claim retry03 |
+| acc2 | OK | OK | T4 |22,60h| Trước retry03 đang RUNNING |
+| acc3 | OK | OK | T4 |25,30h lịch sử| Trial A còn chạy; chưa chốt giờ thực |
+| acc4 | OK | OK | T4×2 |18,58h| B main cũ terminal; quota lúc claim retry03 |
+| acc5 | OK | OK | T4 |27,05h trước claim| Claim C convolution; không chạm |
+| acc6 | OK | OK | ERROR |30h lịch sử| B đánh unavailable; cần kiểm quyền GPU/phone |
+| acc7 | OK | OK | T4×2+Internet |29,84h trước run| B main-resume; không chạm |
 ## Đã bỏ qua vì bị cấm
-Không model Mac, không dọn disk, không resume public Mac117/634, không tuning public, không giả gate PASS, không portal/Drive hoặc lịch mới.
+Không model Mac/dọn disk/helper/browser, không resume public Mac117/634, không tuning public, không giả gate PASS, không portal/Drive hoặc lịch mới.
 ## Việc người dùng làm
-Share notebook control mới và dataset private cho group Zalo AI Challenge 2026 quyền xem; tương tự trial. Khi submission PASS, người dùng tự nộp portal.
+Share notebook v71-a-llm-fast-a152-03 và dataset adapter run02 trên acc2 cho group Zalo AI Challenge 2026 quyền xem; tương tự control/trial. Acc6 cần kiểm quyền GPU/phone, chưa dùng tới khi smoke đạt.
