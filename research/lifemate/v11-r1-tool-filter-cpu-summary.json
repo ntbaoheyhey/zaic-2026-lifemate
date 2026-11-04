@@ -1,0 +1,80 @@
+{
+  "run": "v11-r1-tool-filter-cpu-01",
+  "started_at": "2026-11-04T23:53:37+00:00",
+  "fit_samples": 911,
+  "heldout_samples": 150,
+  "catalog_size": 147,
+  "features": 12000,
+  "converged": 147,
+  "heldout_selected": {
+    "method": "clf",
+    "k": 1,
+    "m": 24,
+    "samples": 150,
+    "gold_tool_instances": 421,
+    "recall": 0.9738717339667459,
+    "macro_recall_nonempty": 0.9708904109589042,
+    "all_tools_covered_nonempty": 0.9383561643835616,
+    "mean_size": 24.35333333333333,
+    "mean_catalog_fraction": 0.16566893424036255,
+    "mean_available_fraction": 0.605363365106633
+  },
+  "heldout_per_method": {
+    "knn": null,
+    "clf": {
+      "method": "clf",
+      "k": 1,
+      "m": 24,
+      "samples": 150,
+      "gold_tool_instances": 421,
+      "recall": 0.9738717339667459,
+      "macro_recall_nonempty": 0.9708904109589042,
+      "all_tools_covered_nonempty": 0.9383561643835616,
+      "mean_size": 24.35333333333333,
+      "mean_catalog_fraction": 0.16566893424036255,
+      "mean_available_fraction": 0.605363365106633
+    },
+    "union": null
+  },
+  "dev_a": {
+    "gold": {
+      "clf": {
+        "method": "clf",
+        "k": 1,
+        "m": 24,
+        "samples": 152,
+        "gold_tool_instances": 318,
+        "recall": 0.9716981132075472,
+        "macro_recall_nonempty": 0.9735224586288415,
+        "all_tools_covered_nonempty": 0.9361702127659575,
+        "mean_size": 23.486842105263158,
+        "mean_catalog_fraction": 0.1597744360902253,
+        "mean_available_fraction": 0.7602612806117888
+      }
+    },
+    "asr": {
+      "clf": {
+        "method": "clf",
+        "k": 1,
+        "m": 24,
+        "samples": 152,
+        "gold_tool_instances": 318,
+        "recall": 0.9748427672955975,
+        "macro_recall_nonempty": 0.9749408983451536,
+        "all_tools_covered_nonempty": 0.9432624113475178,
+        "mean_size": 23.49342105263158,
+        "mean_catalog_fraction": 0.1598191908342282,
+        "mean_available_fraction": 0.7604606426532561
+      }
+    }
+  },
+  "asr_source_sha256": {
+    "outputs/v10-d/main-audio-part1-01.asr.json": "a2b836c56acbcdf62769f3ebf15a232e08c23dcbb94a44888b51640d0593f9d0",
+    "outputs/v10-d/main-audio-part2-01.asr.json": "98f1d31284fa397ee200e98a6b69045a2edf5247c7a85b513a3740e50903ec89",
+    "outputs/v10-d/main-audio-part3-01.asr.json": "90bab332a37ced8eda6f36fe356c057102f182bc1a495562831960d1b8a9f00a",
+    "outputs/v10-d/main-audio-part4-01.asr.json": "acc4f0888f6e71f2782476fb3ba2ed338b963a439f68d4e24b919f87d37deef5"
+  },
+  "elapsed_seconds": 20.56731695799681,
+  "decision": "pass CPU gate; run paired Mac screen",
+  "limits": "Tool-set recall is not agent score; no tuning on dev-A; global catalog and per-input available fraction both reported"
+}

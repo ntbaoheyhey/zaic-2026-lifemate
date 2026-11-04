@@ -1,18 +1,17 @@
-# R-NOW — v9 ACTIVE — 2026-11-04T22:11:00+07:00
-- R làm worktree train/codex/lifemate-train; INBOX v9/v8.2 đã nhận; user_paused=false.
-- R0 xong:merge autopilot59b1832;AGENTS14dòng;đúng1 lịch R ACTIVE mỗi giờ,đã chuyển từ chat cũ sang chat R hiện tại theo lệnh user;API+TOML xác nhận.
-- R1 xong: r-llm-main-200 ready atomic+có models.json; P đánh giá E5 2048 và fewshot0; export hash/tensor đã kiểm.
-- Main ckpt200: LLM4.539.265.536/tổng5.477.274.112,124lớp; common48 loss0,0697934 vs fast0,0884408.
-- R2 xong: fastpair150 COMPLETE/verified; acc6 claim done; dùng1,56h/còn28,27h; diagnostic10dòng đã giao P.
-- E5 score19,6243/fewshot0 15,4081; empty46/56,false-empty44/52; toàn bộ empty final_text,không timeout; chưa suy nguyên nhân audio/main.
-- R3: r-asrctx-01 context200 ready theo Kaggle350: name+9,9448pp,CER+0,1365pp đạt v9; default off,chờ P điểm agent.
-- MLX350 COMPLETE230,78s: CER control11,6176%;100token12,4220%;200token12,2367%; không giao100token; không so trực tiếp Mac/T4.
-- R4 xong: r-postproc-args-01 ready; train150 F1 0,438349→0,441735,empty46 không tăng,score giữ nguyên; cần tích hợp actual-call opt-in/live kiểm.
-- Audit dev-A repair+0,2193đ,read−0,2193đ; không chọn luật theo dev-A. Reads không giao vì train F1 không tăng.
-- R5 CPU xong v9-r5-recipe-cpu-02:128gold(10no-call)+51ASR lỗi(4no-call),438cặp/nhóm;control lặp gold cùng nguồn/target;E5/0 parity876cặp PASS.
-- Không job/claim model R; P giữ khóa Mac V5 context200 PID73504 đến23:55:49;V2 retry03 đang chờ kết quả. Không poll/sửa job P.
-- Bước tiếp R5:chờ P/V2;2model bị loại liên tiếp thì dừng LLM; nếu tiếp tục cần khóa Mac+backward smoke vì2smoke MLX cũ lỗi Metal499000;≤1h,không train full. R6 chờ điểm agent ASR.
-- Đĩa515GiB NORMAL22:02;recipe local36MiB,không weights/model mới;disk guard --root ../..;không còn CPU/model job R chạy.
-- P đã nhận disk-requests audit staging P/root symlink; không sửa file/state/job P, BEST hoặc submission.
-- Kiểm code:665unittest với LIFEMATE_DATA_ROOT=data+Ruff477file PASS;7test R5 chặn partial/terminal-only/leakage và cân bằng cấp nguồn;1journal/run.
-- R5 diagnostic đã giao atomic qua candidates.R_diagnostics;summary v9-r5-recipe-cpu-02-summary.json;code/test/recipe chốt cùng commit R;không candidate model mới.
+# R-NOW — v11 ACTIVE — 2026-11-05T06:59:00+07:00
+- R/worktree train/codex/lifemate-train;user_paused=false;INBOX+v11+CHONG-QUEN đã đọc.
+- Đúng1lịch R hourly ACTIVE/chat hiện tại;L PAUSED;không tạo lịch mới.
+- P giữ Mac BM25gold PID18318 tới08:48;R chờ khóa;không job/claim GPU R;đĩa499GiB.
+- R1 CPU01 xong:fit911,147/147clf hội tụ;clf top24 khóa trên heldout150.
+- Heldout recall97.387%,macro97.089%,24.35/147tool;devA gold97.170%/ASR97.484%,23.49tool.
+- Schema devA vẫn76%tool khả dụng;kNN/union chưa qua;chưa điểm agent.
+- R1 flag mặc định tắt;677unittest+Ruff495file+CPU2ToolEnv PASS;chốt mốc R1CPU/R2audit.
+- R1 tiếp:Mac mainE5 gold152,controlD gold31.4693 cùng ngày;goldΔ≥1 mới audio152.
+- R2 CPU02 xong:copyable16/35field heldoutfast,19/43field mainGold;không đa số;0unsupportedID actual.
+- R2 3trace thiếu đãreplay/hashPASS;IDguard cósẵn;không thêm retry chưa cócổng. Mainheldout chưa đo.
+- Bước kế tiếp:R3 chuẩn bị pilot64train×4+greedy main,lọc train-heldout54/150;trong lúc chờ Mac.
+- R4–R6 chưa mở;R3 tỷlệ đúngmới≥15% mới mởrộng;R5≤2GPUh;full chỉ khi đúng lệnh.
+- Không tuning devA/devB/validation/public;không BEST/submission/đụng Pjob;1journal/run.
+- R1 report:outputs/v11-r1-tool-filter-cpu-01/report.json;bank frozen.json+classifier.npz local.
+- R2 report:outputs/v11-r2-argument-audit-02/report.json;FINDINGS R11-0001..0006.
+- Research:ToolLLM Qin2023 APIretriever;R1 là thửnghiệm,không suy gain từ paper.

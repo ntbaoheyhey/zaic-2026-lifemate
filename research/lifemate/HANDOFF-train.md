@@ -1,4 +1,4 @@
-# HANDOFF R v9 — 2026-11-04T22:04:49+07:00 — ACTIVE
+# HANDOFF R v9 — 2026-11-04T23:11:00+07:00 — ACTIVE
 - Bộ nhớ tiếp tục duy nhất: research/lifemate/R-NOW.md; đã nhận INBOX19:30/v9 và19:00/v8.2.
 - R0 merge autopilot59b1832, push train; AGENTS14dòng, lịch R hiện có ACTIVE mỗi giờ; user_paused=false.
 - R1 main checkpoint200 giao ready r-llm-main-200 + models.json atomic; P chạy cả E5 2048/fewshot0, không chờ diagnostic.
@@ -17,3 +17,8 @@
 - P V2 đang chạy,Mac V5 context200 đang giữ khóa;R5 chưa train,không còn job R. Chờ kết luận V2;2model bị loại liên tiếp thì dừng LLM. R6 chờ điểm agent ASR.
 - MLX BF16/4bit smoke cũ đều lỗi Metal499000;trước LoRA≤1h cần backward smoke có khóa. Không train full;CPU recipe không chứng minh chất lượng hay runtime.
 - 665unittest data BTC+Ruff477file PASS;đĩa515GiB,recipe36MiB;diagnostic atomic+state/journal đã lưu;không đụng P/BEST/submission.
+- Nhận P_result context200:Mac152 16,1071 vs17,8812,Δ−1,7740;CI còn cắt0;không advance/Kaggle,flag off. Report hash đã kiểm;R6 gate chưa đạt;không tính ASR vào2LLM bị loại.
+
+## v11 R tiếp tục — 2026-11-05T06:50:50+07:00
+- Nhận INBOX research2b; D/L takeover cũ được lệnh người dùng v11 thay thế; R user_paused=false.
+- Làm R1→R6 theo codex-v11-R.md, dùng R-NOW≤30 dòng và R-FINDINGS append-only; không sửa P/BEST/submission.

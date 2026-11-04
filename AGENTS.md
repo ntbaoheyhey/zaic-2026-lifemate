@@ -1,7 +1,7 @@
-# LifeMate — Phiên R v9
-- R làm worktree train, nhánh `codex/lifemate-train`; chỉ thị hiện hành `research/lifemate/codex-v9-R.md`.
+# LifeMate — Phiên R v11
+- R làm worktree train, nhánh `codex/lifemate-train`; chỉ thị hiện hành `research/lifemate/codex-v11-R.md`.
 - Đầu lượt: INBOX-R (nhận mục mới), R-NOW, claim mở, df; bộ nhớ R-NOW ≤30 dòng, ghi sau mỗi kết quả.
-- Theo disk-policy.md; lịch sử ở AGENTS-history-R.md. R0→R6; user_paused=false khi được tiếp tục.
+- Theo disk-policy.md; lịch sử ở AGENTS-history-R.md. R1→R6; user_paused=false khi được tiếp tục.
 - Giao candidate atomic qua outputs/handoff/candidates.json và models.json; không ghi BEST/submission hoặc chọn theo dev-A.
 - Train/few-shot/checkpoint chỉ train và heldout train; chỉ train full khi người dùng nói đúng “train full”.
 - Mac MLX thử ≤1h với control cùng nền; khóa mac-model chung tối đa2h. Kaggle xác nhận/job dài/export.

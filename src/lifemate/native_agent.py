@@ -364,6 +364,7 @@ def run_agent(
     asr_aware_prompt=False,
     current_read_prompt=False,
     batch_grounded_reads=False,
+    tool_filter_names=None,
 ):
     if (
         not isinstance(soft_stop_seconds, (int, float))
@@ -417,6 +418,11 @@ def run_agent(
         }
         for name in sorted(allowed)
         if name in catalog
+        and (
+            tool_filter_names is None
+            or name in tool_filter_names
+            or name == "sys.ask_missing_info"
+        )
     ]
     if compact_tool_spec:
         tools = [

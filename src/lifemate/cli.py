@@ -147,6 +147,13 @@ def main():
                 help="Verified original-train native demonstration bank",
             )
             p.add_argument("--fewshot-token-budget", type=int, default=2048)
+            p.add_argument(
+                "--tool-filter", choices=["knn", "clf", "union"], default=None
+            )
+            p.add_argument(
+                "--tool-filter-bank",
+                help="Train-only tool predictor with frozen heldout selection; off by default",
+            )
             p.add_argument("--min-generation-seconds", type=float, default=0.0)
             p.add_argument("--soft-deadline-seconds", type=float, default=0.0)
             p.add_argument("--asr-aware-prompt", action="store_true")
@@ -344,9 +351,26 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
         "output",
         "transcripts",
         "fewshot_bank",
+        "tool_filter_bank",
     ):
         if config.get(key):
             config[key] = os.path.relpath(Path(config[key]).expanduser())
+    tool_filter = None
+    filter_mode = getattr(args, "tool_filter", None)
+    filter_bank = getattr(args, "tool_filter_bank", None)
+    if bool(filter_mode) != bool(filter_bank):
+        raise ValueError(
+            "--tool-filter and --tool-filter-bank must be supplied together"
+        )
+    if filter_mode:
+        from .tool_filter import ToolSetPredictor
+
+        if args.controller != "native":
+            raise ValueError("--tool-filter supports native only")
+        tool_filter = ToolSetPredictor.load(filter_bank, catalog)
+        if tool_filter.config["per_method"].get(filter_mode) is None:
+            raise ValueError("Requested tool filter did not pass heldout recall gate")
+        config["tool_filter_provenance"] = digest(Path(filter_bank) / "frozen.json")
     fewshot_bank = None
     if getattr(args, "fewshot_bank", None):
         from .fewshot import FewShotBank
@@ -433,6 +457,8 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 max_tokens=args.max_tokens,
                 asr=asr,
                 transcripts=transcripts,
+                tool_filter=tool_filter,
+                tool_filter_mode=filter_mode,
                 controller=args.controller,
                 ask_continues=getattr(args, "ask_continues", False),
                 recheck_empty_done=getattr(args, "recheck_empty_done", False),
