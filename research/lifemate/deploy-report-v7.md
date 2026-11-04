@@ -1,5 +1,7 @@
 # Báo cáo Phiên C v7.2 — 04/11/2026
 
+Tạm dừng theo người dùng lúc 2026-11-04T10:45:03+07:00: phiên C và lịch C PAUSED. Giữ nguyên job fs1024 acc5 cùng claim đang chạy; không gửi job mới hoặc tự kiểm tiếp cho tới khi được cho tiếp tục.
+
 Đã áp dụng acc1–acc7, giữ chỗ dùng chung và gửi fs1024 smoke20 trên acc5 theo claim.
 
 | Hạng mục | Kết quả |

@@ -1,5 +1,6 @@
 # LifeMate v7.2 — Phiên C, worktree deploy
 
+- Lệnh dừng mới nhất 2026-11-04T10:45:03+07:00: phiên C user_paused=true, lịch C PAUSED; chờ người dùng cho tiếp tục. Không hủy job Kaggle, không giải phóng claim running, không poll hoặc push job mới.
 - Chỉ thị hiện hành của worktree này: Phiên C theo `research/lifemate/codex-v7.1-C.md`; làm một mình, chỉ commit/push `codex/lifemate-deploy`, quản lý HANDOFF-deploy/deploy-state/cuda. Các mục riêng Phiên A được merge bên dưới chỉ là bối cảnh, không chuyển vai trò C.
 - Tài khoản v7.2 mới nhất: đọc `research/lifemate/codex-v7.2-accounts.md`; dùng chung acc1–acc7, tối đa3 account/phiên, mkdir lock + atomic claims trước mọi push, loại trừ unavailable và chọn quota cao nhất đủ ước tính+3giờ. Không đọc accounts.json nữa; claim phiên khác chỉ được giải phóng khi terminal và quá expected_end30phút.
 - Acc6/acc7 chỉ dùng sau onboarding CPU rồi GPU≤5phút xác nhận T4×2; kiểm claim trước để không chạy trùng. Mọi notebook/dataset private, nhắc Share group Zalo AI Challenge 2026.

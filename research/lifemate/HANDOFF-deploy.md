@@ -1,9 +1,9 @@
-# HANDOFF v7.2 Phiên C — 2026-11-04T10:10:19+07:00
+# HANDOFF v7.2 Phiên C — 2026-11-04T10:45:03+07:00 — PAUSED
 ## Đang làm
-C làm một mình trong .worktrees/deploy, nhánh codex/lifemate-deploy; lịch C ACTIVE, không lịch mới.
+Người dùng yêu cầu dừng phiên C; user_paused=true, lịch C PAUSED. Job Kaggle tiếp tục; không poll hoặc push tới khi được cho tiếp tục.
 Đã lưu nguyên prompt acc1–acc7; tối đa3 account/phiên. Bỏ cơ chế nhường cũ, không đọc accounts.json.
 ## Giữ chỗ / Bảng tài khoản
-Đã lấy mkdir lock kiểm file chung; C không có job đang chạy. Giữ nguyên claim A/B; không push trùng.
+C giữ claim running acc5 cho v7-c-asr2-fs1024-s20-02; không giải phóng khi dừng. Giữ nguyên claim A/B.
 CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job chạy thiếu claim. Không khóa kẹt.
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
@@ -25,6 +25,7 @@ Bootstrap ngoài package đã562 unittest và Ruff PASS; hash toàn bộ package
 ASR2 smoke20 COMPLETE: 3timeout,0lỗi,P9530,298935giây; đã có một journal/summary, không ghi trùng.
 B đã giao kaggle_source cho ASR2 và LLM fast; dùng đúng hash nếu A chọn model, không tải/upload lại weights.
 ## Kế tiếp
+Chờ người dùng cho tiếp tục. Sau đó kiểm trạng thái thật fs1024 acc5, tải/chấm khi terminal và cập nhật claim bằng khóa theo v7.2.
 FS1024-s20-02 dùng ASR2 kernel output acc5, giữ đúng hash weights và metadata/source/input đã đóng băng; preflight4 PASS.
 Gói mới68MB không weights; fs1024-s20-02 private RUNNING acc5 lúc10:36:39; status tiếp theo≥10:46:39.
 Giữ bản s20-01 bị403 làm lịch sử; không sửa snapshot cũ. Chọn account nguồn đọc được, đủ estimate+3giờ trước push.
