@@ -1,4 +1,4 @@
-# HANDOFF v7.1 Phiên C — 2026-11-04T09:45:04+07:00
+# HANDOFF v7.1 Phiên C — 2026-11-04T10:00:52+07:00
 ## Đang làm
 Đã tiếp tục theo codex-v7.1-C.md; làm một mình trong .worktrees/deploy, nhánh codex/lifemate-deploy.
 Lịch lifemate-v7-c-ti-p-t-c-m-i-gi ACTIVE, đã đổi prompt sang v7.1-C; chỉ dùng lịch này.
@@ -8,8 +8,8 @@ BEST vẫn C1+L3+E5+L5+ASR2; C không sửa BEST. Chưa có gate152 Kaggle hiệ
 Reporter chỉ so Kaggle: cùng input/152 ID, Tesla T4, dtype, runtime và pip freeze; mỗi run tự kiểm source/model đóng băng.
 Cho phép control A khác model/controller; ghi rõ trường thay đổi. Gate: timeout ≤3, không lỗi, điểm ≥ control−1.
 ## Đã xong
-Đã git fetch và merge origin/codex/lifemate-autopilot: đã đồng bộ, nền c788539.
-Full557 unittest với LIFEMATE_DATA_ROOT PASS; Ruff lint/format373 file PASS. Reporter latency có CI95 và guard.
+Đã git fetch và merge origin/codex/lifemate-autopilot a9fbb89; nhận handoff A v7.1.
+Full557 unittest với LIFEMATE_DATA_ROOT PASS; Ruff lint/format377 file PASS. Reporter latency có CI95 và guard.
 Smoke ASR2 v7-c-asr2-s20-01 COMPLETE: 3/20 timeout, 0 lỗi, P95 30,298935 giây; fingerprint khớp.
 Đã có một journal row ở experiments.jsonl của A và một summary; không tạo journal/summary thứ hai.
 B đã ghi kaggle_source cho cả ASR2 và LLM fast. Nguồn ASR2 vẫn chưa Share cho acc2; không tải/upload lại weights.
@@ -17,7 +17,7 @@ Reporter latency: cùng model và152ID; lower CI95>−1, giảm≥3timeout hoặ
 ## Kế tiếp
 Hai notebook fs1024 chỉ đổi few-shot2048→1024; preflight4 PASS trên hash cuối, dùng lại dataset acc3.
 Acc2 rảnh, quota22,85/30 giờ đã query; ba nguồn acc3/acc1/acc5 đều403. Chờ quyền xem, chưa push.
-Chờ control/ASR2 audio152 của A trên acc1 để so cặp CI95 và quyết định latency; không chạy trùng baseline.
+Control ASR2 audio152 của A trên acc1 RUNNING lúc09:50:01; chờ kết quả để so cặp CI95, không chạy trùng.
 Chưa có wheel causal-conv1d cp313/Torch2.11/CUDA13 trong5release đã kiểm; không build lâu. Exact-cache đã có trong nền.
 Người dùng xác nhận chưa Share; chỉ retry nguồn đúng1lần sau khi quyền đổi, hoặc chờ A trả acc3.
 ## Kaggle / Submission
