@@ -12,6 +12,7 @@ Control SHA256 b9242b716b8a50fcd05c2270924e469c6c1169c8b592cc0f8ea1653dcf10e566 
 A2 tải bằng key chủ sở hữu được người dùng cho phép: adapter61,96MiB và3 hồ sơ, không tải9GB base. Hash/license/base/checkpoint đạt,16.232.448 tham số/124 lớp LoRA; model được nạp trên Kaggle.
 Giữ chỗ acc2 dưới mkdir lock sau kiểm inventory/quota:22,85h cao nhất trong các account rảnh đủ3h+3h dự phòng. Acc2 đọc được dataset control private acc1; chỉ upload adapter nhỏ, dataset READY.
 Preflight cuối cả4 bố cục PASS, không load model Mac. Notebook A2 SHA256094178cbfb846f6ce1411a09662274ae9129d5738d0f20894a394ab60da82df5. Code chuẩn bị đã có549 unittest/Ruff370file PASS ở commit de668c6/a07dbb8; lượt này chỉ metadata/báo cáo.
+CPU A4: control Kaggle có83/143 call đọc chưa khớp (44 thiếu tên/số lượng,39 sai argument), chỉ2 mẫu zero-call với gold chỉ đọc. Báo cáo read-call-gap-v72-kaggle.json; ưu tiên LLM train, không lặp current-read đã loại.
 ## Kế tiếp
 Poll riêng A0/A2 cách ít nhất10phút theo next_status_after; helper outputs/kaggle/v72-a-inventory-01/status.py bỏ qua job terminal. Không tạo job trùng hoặc sửa snapshot đang chạy.
 A2 xong: tải output nhẹ vào results; chạy outputs/kaggle/v71-a-llm-fast-a152-01/score_returned.py với control152, kiểm toàn bộ pip/source/input/hash/tensor rồi paired bootstrap và guard empty/timeout. Chưa quyết giữ/bỏ trước khi đủ provenance.
