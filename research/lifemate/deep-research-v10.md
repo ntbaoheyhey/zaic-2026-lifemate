@@ -1,6 +1,6 @@
 # LifeMate v10 — Chẩn đoán D và hướng kỹ thuật L
 
-**BẢN LÀM VIỆC — chưa xong D6.** Cập nhật05/11/2026; chờ oracle chuỗi và main audio cùng nền. H2 và phần L đã hoàn tất. Phạm vi train/dev-A, không prediction public; chưa đổi BEST. Nguồn kết luận: `D-FINDINGS.jsonl` và `.worktrees/train/research/lifemate/L-FINDINGS.jsonl`. Số liệu là proxy D1, không tuyên bố scorer BTC hoàn toàn tương đương.
+**BẢN LÀM VIỆC — chưa xong D6.** Cập nhật05/11/2026; chỉ còn chờ main audio cùng nền. Oracle chuỗi, H2 và phần L đã hoàn tất. Phạm vi train/dev-A, không prediction public; chưa đổi BEST. Nguồn kết luận: `D-FINDINGS.jsonl` và `.worktrees/train/research/lifemate/L-FINDINGS.jsonl`. Số liệu là proxy D1, không tuyên bố scorer BTC hoàn toàn tương đương.
 
 ## 1. Hệ thống thật và mười kết luận
 
@@ -22,7 +22,7 @@ flowchart LR
 4. BEST cùng Mac: audio17,88→gold32,25, +14,37đ, CI95[8,12;20,70]; đường audio quan trọng nhưng ASR hoàn hảo chưa đủ (D-012).
 5. Main gold31,47 soBEST32,25, delta−0,78 CI95[−7,53;5,55]: chưa có bằng chứng FT cải thiện trên gold (D-017).
 6. Main gold có42sai-tool,32sai-argument,18thừa-call; chỉ7false-empty. Giảm empty không đồng nghĩa tăng điểm (D-018).
-7. Sửa argument giữ trajectory cho BEST54,73/main48,78; chọn prefix cho41,42/37,60. Các mức tăng không cộng (D-004/017).
+7. Biết tập tool đúng trước khi sinh cho main50,54 (+19,07); chỉ sửa argument trên trajectory gốc cho48,78. Đây là các can thiệp khác nhau, không cộng delta (D-017/024).
 8. Heldout150 với44false-empty thuộc **fast FT**, không phải main; mọi mẫu nằm ngoài803nguồntrain FT (D-005/013).
 9. 142/924ví dụFT bước0 không-call đều là gold-empty; giả thuyết nhãn dừng đầu lượt sai bị bác bỏ trong artifact này (D-013/015).
 10. BM25 tăng gold+8,50 vàaudio+7,65đ vớiCI95 dương, nhưng false-empty audio17→32 nên chưa qua cổngKaggle. Baseline khôngLLM23,18 (D-008/016/021).
@@ -36,11 +36,11 @@ Chi tiết và lệnh tái tạo: `d0-system-walkthrough.md`, `d1-measurement.md
 | T4 audio, BEST→mainE5 | 22,73→27,40 | +4,67 CI95[−0,27;10,18]; không kết luận từ hiệu số đơn thuần |
 | Mac BEST, audio→gold | 17,88→32,25 | Tổng ảnh hưởng transcript và bỏ thời gian ASR |
 | Mac main, audio→gold | Chờ →31,47 | Không lấy27,40T4 để trừ31,47Mac |
-| Main gold, oracle tập tên / oracle chuỗi | 50,54 / chờ | Chỉ cung cấp tên; LLM sinh argument, không upload nhãn |
+| Main gold, oracle tập tên / oracle chuỗi | 50,54 /47,87 | LLM sinh argument; chuỗi còn8timeout, chỉ104/152thực thi đủ |
 | BEST gold→oracle argument / prefix | 32,25→54,73 /41,42 | Hai can thiệp độc lập trên cùng control |
 | Main gold→oracle argument / prefix | 31,47→48,78 /37,60 | Hai can thiệp độc lập trên cùng control |
 
-Oracle tập tên tăng +19,07đ, CI95[13,16;25,17]; gồm +3,29đ từ biết đúng mẫu gold-empty và +15,78đ ở nhóm cần hành động. Tập tên đúng cũng làm schema ngắn hơn. Replay thêm argument gold trên trajectory này đạt70,51 (D-024). Không có phép cộng hợp lệ biến các nhánh thành90. Oracle chuỗi đã biết số call nên bao gồm thông tin điểm dừng; prefix chỉ xóa phần thừa, không cứu thiếu call. Gold replay100 chỉ chứng minh quỹ đạo gold hợp lệ. Chi tiết định nghĩa và provenance: `d2-oracle-ladder.md`.
+Oracle tập tên tăng +19,07đ, CI95[13,16;25,17]; gồm +3,29đ từ biết đúng mẫu gold-empty và +15,78đ ở nhóm cần hành động. Replay thêm argument gold trên trajectory này đạt70,51 (D-024). Oracle chuỗi tăng +16,40đ, CI95[9,20;23,44], nhưng controller/budget vẫn có thể ngăn thực thi đủ chuỗi (D-025). Names lọc schema, sequence giữ catalog đầy đủ; không dùng chênh lệch hai arm để kết luận tác dụng riêng của thứ tự. Biết số call bao gồm thông tin điểm dừng; prefix chỉ xóa phần thừa. Các phép này không phải trần chuỗi hoàn hảo và không được cộng thành90. Gold replay100 chỉ chứng minh quỹ đạo gold hợp lệ. Định nghĩa và provenance: `d2-oracle-ladder.md`.
 
 Năm nhóm lớn nhất của **main gold**, denominator152; trần cuối là thay cả trajectory của nhóm bằng gold, không phải gain dự báo của một module:
 
