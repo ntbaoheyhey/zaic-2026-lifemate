@@ -1,9 +1,9 @@
 # HANDOFF v7.2 Phiên C — 2026-11-04T10:45:03+07:00 — PAUSED
 ## Đang làm
-Người dùng yêu cầu dừng phiên C; user_paused=true, lịch C PAUSED. Job Kaggle tiếp tục; không poll hoặc push tới khi được cho tiếp tục.
+Người dùng yêu cầu tiếp tục; user_paused=false, lịch C ACTIVE. Fs1024 acc5 COMPLETE lúc11:21; đã kiểm hash/runtime và chấm20, 3 timeout nên không mở rộng152.
 Đã lưu nguyên prompt acc1–acc7; tối đa3 account/phiên. Bỏ cơ chế nhường cũ, không đọc accounts.json.
 ## Giữ chỗ / Bảng tài khoản
-C giữ claim running acc5 cho v7-c-asr2-fs1024-s20-02; không giải phóng khi dừng. Giữ nguyên claim A/B.
+Claim C acc5 đã done sau CLI COMPLETE; quota đã dùng 0,32 giờ (độ chính xác CLI0,01 giờ). Giữ nguyên claim A/B.
 CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job chạy thiếu claim. Không khóa kẹt.
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
@@ -11,7 +11,7 @@ CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job
 | acc2 | Có | Có | T4×2, run đã xác minh | 22.85 | Rảnh; nguồn ASR2 private còn403 |
 | acc3 | Có | Có | T4×2, run đã xác minh | 25.64 | A trial634; claim running |
 | acc4 | Có | Có | T4×2, run đã xác minh | 20.06 | B main epoch; claim running |
-| acc5 | Có | Có | T4×2, run đã xác minh | 27.55 | C fs1024-s20-02 RUNNING; claim từ10:33 |
+| acc5 | Có | Có | T4×2, run đã xác minh | 27.23 | C smoke COMPLETE; claim done |
 | acc6 | Có | Có | ERROR; unavailable | 30.00 | CPU PASS; GPU thiếu nvidia-smi, cần kiểm quyền |
 | acc7 | Có | Có | T4×2 + Internet PASS | 30.00 | CPU/GPU smoke B COMPLETE; đủ điều kiện chọn |
 B đã hoàn tất onboarding: acc7 GPU T4×2+Internet PASS; acc6 GPU ERROR, claim unavailable. C không chạy trùng.
@@ -25,11 +25,11 @@ Bootstrap ngoài package đã562 unittest và Ruff PASS; hash toàn bộ package
 ASR2 smoke20 COMPLETE: 3timeout,0lỗi,P9530,298935giây; đã có một journal/summary, không ghi trùng.
 B đã giao kaggle_source cho ASR2 và LLM fast; dùng đúng hash nếu A chọn model, không tải/upload lại weights.
 ## Kế tiếp
-Chờ người dùng cho tiếp tục. Sau đó kiểm trạng thái thật fs1024 acc5, tải/chấm khi terminal và cập nhật claim bằng khóa theo v7.2.
+Smoke ASR2 fs1024: điểm16,166667;3timeout;0lỗi;1không call;P5020,482/P9530,276giây. Không đạt.
 FS1024-s20-02 dùng ASR2 kernel output acc5, giữ đúng hash weights và metadata/source/input đã đóng băng; preflight4 PASS.
-Gói mới68MB không weights; fs1024-s20-02 private RUNNING acc5 lúc10:36:39; status tiếp theo≥10:46:39.
+Đã tải/chấm smoke20; provenance/source/runtime PASS, journal đúng một dòng, summary đã lưu.
 Giữ bản s20-01 bị403 làm lịch sử; không sửa snapshot cũ. Chọn account nguồn đọc được, đủ estimate+3giờ trước push.
-Full152-02 đã preflight4 PASS, chưa push; chờ smoke20 đạt và control A để so cặp. Không chạy trùng control.
+Full152-02 BLOCKED vì smoke3/20 timeout; không push. Kiểm nút thắt runtime rồi chọn đúng một thay đổi.
 ## Kaggle / Submission
 Trial v7-a-pub-asr2-trial-01 thuộc A trên acc3; request do A xử lý, C không tạo trùng.
 ## Docker
