@@ -35,3 +35,5 @@ Nguồn kiểm trực tiếp: [PyPI vLLM 0.25.0](https://pypi.org/pypi/vllm/0.25
 [Qwen3.5 source 0.25.0](https://github.com/vllm-project/vllm/blob/v0.25.0/vllm/model_executor/models/qwen3_5.py),
 [GDN source 0.25.0](https://github.com/vllm-project/vllm/blob/v0.25.0/vllm/model_executor/layers/mamba/gdn/qwen_gdn_linear_attn.py),
 [Dockerfile 0.25.0](https://github.com/vllm-project/vllm/blob/v0.25.0/docker/Dockerfile).
+
+Probe tái lập ở `scripts/prepare_engine_probe.py` và `scripts/cuda_engine_probe.py`: chỉ Kaggle, wheel-only, pin Python/runtime/model theo control, xác minh SHA256 và tensor, FP16/2T4, prefix cache và CUDA graph. Ngắt cả process group sau90giây; model chỉ ở thư mục tạm Kaggle. Hai test gồm kill cả tiến trình con và chặn model trên Mac; full610unittest có data BTC và Ruff422file PASS. Chưa có kết quả GPU cho probe.
