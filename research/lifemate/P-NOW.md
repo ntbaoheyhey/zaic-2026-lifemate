@@ -1,6 +1,6 @@
 # P-NOW — v11 ACTIVE
 ## Việc đang làm
-P1 promotion DONE: hai BEST = C1+L3+E5+L5+ASR2+MAIN200; merge train/test/push tiếp.
+P1 promotion DONE; merge train đang staged, giữ AGENTSP/reportD, inboxRtheirs; chờ fulltests.
 user_paused=false theo lệnh v11; nhận inbox research2b. Lệnh dừng D/L cũ đã được v11 thay.
 Lịch A mỗi giờ ACTIVE đã chuyển chat v11; lịch D PAUSED; không tạo lịch mới.
 Đĩa 499GiB NORMAL; không có claim Kaggle mở; D đã nhả khóa Mac.
@@ -14,7 +14,7 @@ S đã tạo mainE5 public634; request done-by-S; public26,44 chỉ là đối c
 ## Job đang chạy
 P không có job model đang chạy. Repair v9 dở giữ nguyên, không resume ngoài thứ tự v11.
 ## Bước kế tiếp
-Merge origin/codex/lifemate-train; giữ AGENTS vaiP và deep-researchD; full unittest+Ruff rồi push.
+Commit merge khi tests PASS, rồi chạy BM25thuần maingold152 với khóaMac; controlD cùng ngày.
 ## Hàng đợi
 P1 merge origin/codex/lifemate-train; full unittest có DATA_ROOT+Ruff; commit/push đúng fileP.
 P2 BM25 main: thuần; quota call với ngưỡng train-heldout; BM25+1E5. Gold trước audio, Mac lock≤2h.

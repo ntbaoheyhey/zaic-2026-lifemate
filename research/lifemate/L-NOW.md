@@ -1,0 +1,16 @@
+# L-NOW — v10 DONE — 2026-11-05T02:30:28+07:00
+- L_done=true; L1–L5 hoàn tất. Dừng nghiên cứu, chờ người dùng chọn hướng.
+- Bước kế tiếp: chỉ chờ lựa chọn mới; heartbeat thấy L_done=true thì không mở job hay nghiên cứu tiếp.
+- Worktree train/codex/lifemate-train; R PAUSED; không job Mac/Kaggle của L.
+- Báo cáo phần L: research/lifemate/deep-research-v10.md; D ghép phần chẩn đoán riêng.
+- Chi tiết: l1-task-map.md, l2-literature.md, l3-pipeline.md; nguồn l-sources.jsonl.
+- Gold BM25:40.753636 vs32.250418,+8.503218 CI95[1.931227,14.855014];falseempty22vs15.
+- Audio BM25:25.534670 vs17.881161,+7.653509 CI95[2.188244,13.491659];falseempty32vs17.
+- Audio18coreSHA/534transcriptASR khớpcontrol;state64vs58/152,trueempty7vs4/11;0timeoutvs1.
+- BoN12×5:41.666667→45.833333oracle;fullsuccess5/12khôngđổi,ask0/3;chưa mở rộngRFT/GRPO.
+- Grammar6decode:baseline3/3 vàmask3/3 đúng,outputgiốngnhau;feasibilityMLX,khônggainLifeMate.
+- Giữretrieval đểxácnhậnT4;ưu tiên grounding/ask/stop và dữliệuquỹđạo;chưa cóbằngchứng90.
+- Mac đãnhả02:27:31 choD; D tiếp tục oracle/recheck/mainAudio độc lập.
+- Handoff và L_done: outputs/handoff/research-v10.json; findingsL-0001..L-0029;experiments7run.
+- Codegrammarfix05b7404 đãpush; full666unittest+Ruff489PASS; docs kiểmJSON/ref/diffPASS.
+- Đĩa499GiB;khôngtảiweights/đổiBEST/trainfull; khôngsuyT4/A30 từMac60s diagnostic.

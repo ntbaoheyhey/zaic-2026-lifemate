@@ -84,9 +84,7 @@ def prepare(
     )
     # Python puts setup/ before PYTHONPATH for the materializer. Refresh the
     # sibling verifier too: a frozen ASR-only copy would shadow the new one.
-    shutil.copy2(
-        "scripts/cuda_asr_handoff.py", payload / "setup/cuda_asr_handoff.py"
-    )
+    shutil.copy2("scripts/cuda_asr_handoff.py", payload / "setup/cuda_asr_handoff.py")
     atomic_json(package / "package.json", meta)
     expected = staged_manifest(meta)
     atomic_json(output / "expected-package.json", expected)
