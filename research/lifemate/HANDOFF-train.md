@@ -1,11 +1,11 @@
-# HANDOFF v8 Phiên R — 04/11/2026 16:45 VN — ACTIVE
+# HANDOFF v8 Phiên R — 04/11/2026 16:58 VN — ACTIVE
 ## Đang làm
 - Người dùng yêu cầu dùng model main fine-tuned để sinh submission634 trên Kaggle, giữ ASR2. Request user-main-ft-submission-01 đã ghi atomic vào candidates.json: chờ main hoàn tất, R giao model đã kiểm và needs; P đánh giá/chạy pipeline submission theo các cổng hiện có.
 - Người dùng gửi codex-v8-R.md, cho tiếp tục; user_paused=false, đúng lịch B mỗi giờ ACTIVE theo v8 R đã xác minh. Làm một mình trong worktree train, nhánh codex/lifemate-train.
 - Các claim được chuyển A/C→P, B→R theo v8, giữ job/status. R theo dõi job R ở acc6/acc7/acc8; không chạm job P hoặc tạo trùng.
 ## Job Kaggle
 - acc6: v8-r-acc6-gpu-recheck-01 COMPLETE/PASS15:28, T4×2/CUDA/Internet, smoke6,71s/cap300; quota29,99h; claim done, đã gỡ unavailable bằng khóa chung.
-- acc7 v7-b-main-resume-01 RUNNING16:32; log16:35 đạt299/307 update, không skip, budget đến18:47. Status tiếp từ16:47:42, log từ16:50:17; giữ snapshot và provenance.
+- acc7 v7-b-main-resume-01 RUNNING16:48; log16:51 đạt302/307 update, không skip, budget đến18:47. Status tiếp từ17:03:45, log từ17:06:05; giữ snapshot và provenance.
 - acc6 v8-r-asrctx-s2-01 COMPLETE/PASS; paired2, T4×2/FP16, context≤200, inference9,66s, hash đầy đủ; quota29,94h, dùng0,05h. Chỉ chứng minh đường chạy.
 - acc8 v8-r-asrctx-h350-01 COMPLETE, paired350 provenance PASS. Tên64,09→74,03% (+9,94đpt), CER11,92→12,06%: không đạt cổng vì CER tăng; chưa giao ready. Dùng0,28h, còn29,72h; claim done.
 - acc8 v72-b-acc8-gpu-smoke-01 COMPLETE; artifact PASS: đúng2 T4, Internet, elapsed≤300s, không model. Claim done và journal đúng1 row. Quota CLI30,00h sau smoke, độ phân giải0,01h nên không suy ra runtime bằng0.
@@ -19,16 +19,17 @@
 - R5 hoàn tất research-v8.md; chọn context ASR và constrained decoding sau audit lỗi parser. Không có audio-LLM mới được xác nhận đủ language/license/tensor/latency để chạy.
 ## Kế tiếp
 - R0 main terminal: thu metadata nhẹ rồi selected/boundary bằng collector đã có; chọn minimum heldout, kiểm4hash/tensor/CRC, smoke gộp rồi full trên Kaggle. Không tải/gửi lại9GB base.
-- R1 heldout-agent150 hash7230e71d…fb1876 độc lập train/E5/request-text. s2-02 ERROR trước chạy vì thiếu kernelspec; sửa834d76d đã push. s2-03 acc6 RUNNING16:33, cap900s; đủ15phút mới poll. Full150 đã chuẩn bị, chỉ push sau smoke PASS.
+- R1 s2-03 acc6 COMPLETE/PASS16:49:2mẫu/arm,0timeout/0lỗi, tensor4.555.497.984; PEFT0.21.2/FP16/T4×2. Dùng0,11h, còn29,83h. Full150 đã push private đúng1lần trên acc6 lúc16:58, sau dataset READY; budget4h, preflight4 PASS, state/claim running. Status từ17:13.
 - Preflight đã bắt thiếu kernelspec ngay local;522tests/Ruff PASS. Tracked notebook đã format, AST không đổi; snapshot smoke đang chạy giữ nguyên. Smoke đạt mới full150; launcher local giữ cổng smoke/4h+dự phòng3h/atomic claim; gold không chứng minh nguyên nhân audio.
 - R3/R4 đã chuẩn bị postproc mặc định tắt và scorer replay1yếu tố; rule chỉ931train ngoàiheldout150. Tên1association, đọc3association không cần argument; không fuzzy ID. Chờ paired150 để đo F1/state/empty, không dùng calibration làm số chất lượng.
 - R2 đã chấm và journal đúng1row, summary v8-r-asrctx-h350-01-summary.json. Context giảm lỗi84 mẫu/tăng85/giữ181, tăng28 lỗi ký tự tổng; không chọn luật theo nhóm heldout. Nhánh chưa tạo ứng viên ready.
 - R3/R4 hậu xử lý argument/call đọc mặc định tắt, ngưỡng chỉ train, đo heldout trước giao; R5 nguồn sơ cấp≤2h, tối đa2 hướng mới; R6 theo kết luận R1 và giới hạn2 lần P loại.
 ## Model và ngân sách
+- GitHub push lỗi máy chủ3lần cho commit02a005f; remote0ce8e66. Request submission đã có trong file chung. Blocker ghi state; tiếp tục Kaggle, thử lại đúng1lần sau17:05, không force-push.
 - BEST P quản lý: C1+L3+E5+L5+ASR2, Kaggle dev-A22,73/public22,59; chưa qua cổng timeout. R không đổi BEST/submission hoặc dùng dev-A152 để chọn.
 - Fast llm-ft-fast-01 bị loại một lần vì chất lượng18,0519/delta−4,6784. ASR2 đã giao. Main48 vẫn chờ selected; common token hash phải khớp fast48.
 - Pool acc1–acc8, R tối đa4 claim, mkdir/atomic trước mọi cập nhật/push; quota cao nhất đủ estimate+3h, không đọc accounts.json. Mỗi account1 GPU job; mọi model run/merge chỉ Kaggle.
 - Ba lỗi escape newline của lệnh resume inline đã xử lý bằng file riêng, không mutation trước lỗi. Không model Mac/dọn disk/helper/browser, không ghi BEST, main/force-push/portal/Drive.
 ## Việc người dùng làm
 - Share notebook smoke CPU/GPU acc8 và notebook/dataset main-resume/fast48 acc7 cho group Zalo AI Challenge 2026 quyền xem, giữ private. Link trong train-state local.
-- Share notebook/dataset fastpair-s2-03 acc6, heldout350 ASR context acc8, smoke ASR context acc6 và GPU recheck cho group Zalo AI Challenge 2026 quyền xem, giữ private; link trong train-state local. acc6 đã dùng được trong pool P/R.
+- Share notebook/dataset fastpair-h150-01 và fastpair-s2-03 acc6, heldout350 ASR context acc8, smoke ASR context acc6 và GPU recheck cho group Zalo AI Challenge 2026 quyền xem, giữ private; link trong train-state local. acc6 đã dùng được trong pool P/R.
