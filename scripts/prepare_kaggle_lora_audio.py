@@ -16,8 +16,30 @@ def write(path, value):
     Path(path).write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n")
 
 
-def prepare(control, source, handoff, model_id, job_id, output):
+def prepare(
+    control,
+    source,
+    handoff,
+    model_id,
+    job_id,
+    output,
+    *,
+    account=None,
+    owner=None,
+    control_dataset_source=None,
+):
     control, source, output = map(Path, (control, source, output))
+    if (account is None) != (owner is None):
+        raise ValueError("Account and owner must be selected together after claiming")
+    if account is not None and account not in {f"acc{i}" for i in range(1, 8)}:
+        raise ValueError("Select an account from the shared v7.2 pool")
+    if owner is not None and (not owner or "/" in owner):
+        raise ValueError("Expected the selected account's owner name only")
+    if control_dataset_source is not None and (
+        control_dataset_source.count("/") != 1
+        or not all(control_dataset_source.split("/"))
+    ):
+        raise ValueError("Control dataset source must be owner/slug")
     if output.exists():
         raise ValueError("Use a fresh output; never replace a previous run")
     model = next(m for m in handoff["models"] if m["id"] == model_id)
@@ -47,7 +69,11 @@ def prepare(control, source, handoff, model_id, job_id, output):
         raise ValueError("Control notebook changed since its recorded preflight")
     notebook = json.loads(notebook_path.read_text())
     metadata = json.loads((control / "kernel/kernel-metadata.json").read_text())
-    owner = metadata["id"].split("/")[0]
+    owner = owner or metadata["id"].split("/")[0]
+    if control_dataset_source is not None:
+        if len(metadata["dataset_sources"]) != 1:
+            raise ValueError("Rebinding requires exactly one frozen control input")
+        metadata["dataset_sources"] = [control_dataset_source]
     dataset_slug = "zaic26-" + job_id + "-adapter"
     payload = output / "adapter-payload"
     payload.mkdir(parents=True)
@@ -145,7 +171,7 @@ ENTRYPOINT = "cuda_lora_audio.py"
     record = {
         "id": job_id,
         "status": "prepared-not-submitted",
-        "account": "acc1",
+        "account": account or previous["account"],
         "platform": "kaggle",
         "gpu": "Tesla T4 x2",
         "dtype": "float16",
@@ -174,6 +200,9 @@ if __name__ == "__main__":
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--model-id", required=True)
     parser.add_argument("--job-id", required=True)
+    parser.add_argument("--account", choices=[f"acc{i}" for i in range(1, 8)])
+    parser.add_argument("--owner")
+    parser.add_argument("--control-dataset-source")
     args = parser.parse_args()
     result = prepare(
         args.control,
@@ -182,5 +211,8 @@ if __name__ == "__main__":
         args.model_id,
         args.job_id,
         args.output,
+        account=args.account,
+        owner=args.owner,
+        control_dataset_source=args.control_dataset_source,
     )
     print(json.dumps({k: result[k] for k in ("id", "status", "preflight_layouts")}))
