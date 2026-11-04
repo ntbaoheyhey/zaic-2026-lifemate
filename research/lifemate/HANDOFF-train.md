@@ -14,12 +14,12 @@
 - B0: ghi atomic outputs/handoff/accounts.json nhường acc2 cho C sau khi smoke B COMPLETE. Muốn dùng lại phải yêu cầu trả và chờ C ghi trả.
 - B1: nguồn LLM fast/ASR2 đã sẵn sàng trong registry, giữ nguyên đánh giá A và metadata cũ. Mỗi run đúng một journal row.
 - git fetch origin; A chưa có quyết định mới cho LLM fast, chưa có dấu overfit để thử LR5e-5.
-- Code không đổi trong lượt này; kiểm trước đó 496 unittest và Ruff PASS. Không chạy model trên Mac.
+- Chuẩn bị notebook fast48 mới: 496 unittest, Ruff lint/format336 file và preflight4 PASS; hash3b5516024e39…; chưa push, chờ smoke s2 đạt.
 ## Kế tiếp
 - B2: theo dõi main mỗi 15 phút; khi terminal tải metadata trước, lấy checkpoint mới nhất và best có hash, resume bằng prepare_p2_llm_continuation.py nếu chưa đủ epoch.
 - Giữ cùng GPU, dtype, version, source, data, optimizer/RNG. Không sửa source job đang chạy hoặc push trùng.
 - Main xong: chọn heldout tốt nhất, gộp trên Kaggle, giao llm-ft-main-01 bằng kaggle_source.
-- B3 smoke s2 đã qua preflight4 hash158441073f42… và push; tải metadata khi terminal. Chỉ so đủ48 mẫu fast/main sau khi main hoàn tất.
+- B3 smoke s2 đã qua preflight4 hash158441073f42… và push; tải metadata khi terminal. Fast48 chạy sau smoke khi acc5 rảnh; main48 chạy sau B2, chỉ so khi token hash/runtime/GPU/dtype trùng.
 - B4: ASR-mix4 đã render, 178 ASR riêng, cap8072, heldout91 giữ nguyên. BEST training_render_needed=false; cờ true ưu tiên render prompt mới.
 - Dừng nhánh khi A bỏ hai model liên tiếp; không dùng dev/public chọn checkpoint.
 ## Giờ GPU
