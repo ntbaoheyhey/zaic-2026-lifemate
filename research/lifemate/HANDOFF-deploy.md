@@ -1,9 +1,9 @@
-# HANDOFF v7.2 Phiên C — 2026-11-04T10:45:03+07:00 — PAUSED
+# HANDOFF v7.2 Phiên C — 2026-11-04T11:37:15+07:00 — ACTIVE
 ## Đang làm
 Người dùng yêu cầu tiếp tục; user_paused=false, lịch C ACTIVE. Fs1024 acc5 COMPLETE lúc11:21; đã kiểm hash/runtime và chấm20, 3 timeout nên không mở rộng152.
 Đã lưu nguyên prompt acc1–acc7; tối đa3 account/phiên. Bỏ cơ chế nhường cũ, không đọc accounts.json.
 ## Giữ chỗ / Bảng tài khoản
-C giữ claim acc5 cho flaconv-s20-01; chọn27,23giờ cao nhất trong acc1/2/5 đủ điều kiện. Claims fs1024 đã done.
+C giữ claim running acc5 cho flaconv-s20-01, push11:36:43, private đã kiểm; status kế tiếp từ11:46:44. Chọn27,23giờ cao nhất đủ điều kiện; fs1024 đã done.
 CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job chạy thiếu claim. Không khóa kẹt.
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
@@ -11,7 +11,7 @@ CLI/quota cả7 lúc10:04; đối chiếu29 mục gần đây, không thấy job
 | acc2 | Có | Có | T4×2, run đã xác minh | 22.85 | Rảnh; nguồn ASR2 private còn403 |
 | acc3 | Có | Có | T4×2, run đã xác minh | 25.64 | A trial634; claim running |
 | acc4 | Có | Có | T4×2, run đã xác minh | 20.06 | B main epoch; claim running |
-| acc5 | Có | Có | T4×2, run đã xác minh | 27.23 | C flaconv-s20-01 đã claim; đang upload |
+| acc5 | Có | Có | T4×2, run đã xác minh | 27.23 | C flaconv-s20-01 RUNNING; quota lúc claim |
 | acc6 | Có | Có | ERROR; unavailable | 30.00 | CPU PASS; GPU thiếu nvidia-smi, cần kiểm quyền |
 | acc7 | Có | Có | T4×2 + Internet PASS | 30.00 | CPU/GPU smoke B COMPLETE; đủ điều kiện chọn |
 B đã hoàn tất onboarding: acc7 GPU T4×2+Internet PASS; acc6 GPU ERROR, claim unavailable. C không chạy trùng.
@@ -41,5 +41,5 @@ Không giải phóng claim phiên khác trừ terminal và quá expected_end30ph
 ## Đã bỏ qua vì bị cấm
 Không model Mac, dọn disk, helper/browser, chạy trùng hoặc sửa state/reservation A/B; không public/portal/Drive.
 ## Việc người dùng làm
-Giữ notebook/dataset private và Share group Zalo AI Challenge 2026 quyền xem, gồm smoke mới do B gửi.
+Giữ notebook/dataset private; Share group Zalo AI Challenge 2026 quyền xem cho flaconv-s20-01 mới trên acc5 và smoke của B.
 Share notebook fs1024-s20-02 và dataset lifemate-v7-c-asr2-remote-input-01 cho group; giữ private. Acc6 cần kiểm quyền GPU.
