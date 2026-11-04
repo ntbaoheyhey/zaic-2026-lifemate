@@ -5,7 +5,7 @@
 - L4 BM25gold152 RUNNING PID93626, started23:26:42, deadline00:26:42; control32.2504177.
 - KhóaMac L/BM25; sauBM25 nhả choD mainMLXgold152 (D tốiđa2h), rồiL BoN+grammar.
 - BoN train12(3empty/3ask/6action)×(greedy+4sample) ready; cap45phút, timeout30/sample.
-- Grammar CPU7casePASS; scripts/l10_grammar_generate.py paired model6decode ready, cap5phút.
+- Grammar CPU9caseunionPASS; scripts/l10_grammar_generate.py paired model6decode ready, cap5phút.
 - Dependency jsonschema4.25.1/LMFE0.11.3 ởoutputs/l10-grammar-deps; preflight selection/schemaPASS.
 - Full666unittest+Ruff487PASS; coreSHAkhớpcontrol; code milestone4cf26ab đãpush.
 - Đĩa501GiB; không tải thêmmodel; D đang tải selectedmain.

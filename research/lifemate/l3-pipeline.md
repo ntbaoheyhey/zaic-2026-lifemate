@@ -30,6 +30,8 @@ flowchart TD
 
 Inference chỉ một ToolEnv cho một mẫu. Không đọc/clone state; không lấy scorer chọn trajectory tại inference; không xoá call đã gọi khỏi submission. Gold/reward chỉ ở evaluator train. `done:true` của một tool không tự chứng minh toàn bộ yêu cầu xong. `finish` cần đối chiếu các phần yêu cầu cuối, không dùng hidden final_state. Không hardcode thêm read cho mọi write: read thừa cũng mất F1.
 
+Đối chiếu thí nghiệm đã có của R (`R-NOW.md`): hậu xử lý argument trên train150 tăng call F1 từ0,438349 lên0,441735 nhưng **score giữ nguyên**; audit dev-A repair chỉ+0,2193đ. Vì vậy “normalization” thuần định dạng không được coi là cách lấy lại22,48đ oracle. Phương ánA cần sửa chọn giá trị/ID và chuỗi hành động, không chỉ cast kiểu. FallbackB là phương án ít thay đổi nếu A chưa qua gate, không phải đường90.
+
 ## So sánh ba phương án
 
 | Phương án | Khối và tổng tham số | Lỗi nhắm tới / quy mô theo D | Rủi ro và quyết định |
