@@ -1,3 +1,24 @@
+# Kaggle — kiểm tài khoản v7.2 ngày 04/11/2026
+
+Dùng chung acc1–acc7 qua claims và mkdir lock; mỗi phiên tối đa 3 tài khoản.
+Bảng quota là snapshot 10:04–10:20 VN, phải kiểm lại trước mỗi claim.
+CLI OK gồm kernels list --mine và datasets list --mine; không chứa danh tính.
+
+| Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
+|---|---|---|---|---:|---|
+| acc1 | OK | OK | Đã có run T4×2 | 22.70 | A control đang chạy |
+| acc2 | OK | OK | Đã có run T4×2 | 22.85 | Rảnh ở lần kiểm inventory |
+| acc3 | OK | OK | Đã có run T4×2 | 25.72 | A trial đang chạy |
+| acc4 | OK | OK | Đã có run T4×2 | 20.15 | B train chính đang chạy |
+| acc5 | OK | OK | Đã có run T4×2 | 27.55 | Common smoke đã xong |
+| acc6 | OK | OK | Chờ smoke | 30.00 | B đã push CPU smoke; chờ xác minh GPU/Internet |
+| acc7 | OK | OK | Chờ smoke | 30.00 | B đã push CPU smoke; chờ xác minh GPU/Internet |
+
+acc6/acc7 còn chờ kết quả CPU rồi GPU smoke private ≤5 phút. Chưa kết luận xác minh điện thoại.
+Notebook/dataset mới cần Share group Zalo AI Challenge 2026 quyền xem.
+
+## Lịch sử trước v7.2
+
 # Kaggle — Phiên 1 v5.1, kiểm ngày 03/11/2026
 
 CLI 2.2.5 chạy từ venv Kaggle riêng bằng Python 3.12. Cả năm tài khoản đã qua
@@ -14,7 +35,7 @@ credential mặc định, không ghi token hoặc danh tính vào git. Cấu hì
 | acc5 | 0,18/30 giờ | K5 ASR rồi K6/K8 |
 
 Đây là số `kaggle quota --csv` thực tế; acc1 cập nhật sau smoke02, acc2/acc3/acc5 trước các job mới, reset 07/11/2026 07:00 VN.
-Không có acc6. `outputs/cuda-state.json` lưu quota, job và thời điểm cập nhật.
+acc6 và acc7 đã được thêm theo v7.2; xem bảng hiện hành phía trên. `outputs/cuda-state.json` lưu quota, job và thời điểm cập nhật.
 
 [Tài liệu Kaggle](https://www.kaggle.com/docs/notebooks) nêu phiên CPU/GPU tối đa
 12 giờ; [quota](https://www.kaggle.com/docs/efficient-gpu-usage) thay đổi theo tuần.

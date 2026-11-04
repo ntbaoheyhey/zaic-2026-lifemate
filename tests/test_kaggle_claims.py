@@ -15,16 +15,14 @@ class KaggleClaimTests(unittest.TestCase):
             original = {"schema_version": 1, "claims": [{"session": "A"}]}
             path.write_text(json.dumps(original))
             with edit_claims(path) as document:
-                with self.assertRaises(TimeoutError):
-                    with edit_claims(path, timeout=0):
-                        self.fail("Concurrent mutation entered the lock")
+                with self.assertRaises(TimeoutError), edit_claims(path, timeout=0):
+                    self.fail("Concurrent mutation entered the lock")
                 document["claims"].append({"session": "B"})
             saved = json.loads(path.read_text())
             self.assertEqual(saved["claims"], [{"session": "A"}, {"session": "B"}])
-            with self.assertRaises(ValueError):
-                with edit_claims(path) as document:
-                    document["claims"].clear()
-                    raise ValueError("abort")
+            with self.assertRaises(ValueError), edit_claims(path) as document:
+                document["claims"].clear()
+                raise ValueError("abort")
             self.assertEqual(json.loads(path.read_text()), saved)
             self.assertFalse(path.with_name("kaggle-claims.lockdir").exists())
 
@@ -42,15 +40,33 @@ class KaggleClaimTests(unittest.TestCase):
 
     def test_quota_order_reserve_unavailable_and_session_limit(self):
         observations = {
-            "acc1": {"inventory_idle": True, "gpu_verified": True, "gpu_hours_remaining": 20},
-            "acc6": {"inventory_idle": True, "gpu_verified": True, "gpu_hours_remaining": 30},
-            "acc7": {"inventory_idle": True, "gpu_verified": True, "gpu_hours_remaining": 29},
+            "acc1": {
+                "inventory_idle": True,
+                "gpu_verified": True,
+                "gpu_hours_remaining": 20,
+            },
+            "acc6": {
+                "inventory_idle": True,
+                "gpu_verified": True,
+                "gpu_hours_remaining": 30,
+            },
+            "acc7": {
+                "inventory_idle": True,
+                "gpu_verified": True,
+                "gpu_hours_remaining": 29,
+            },
         }
         estimates = {account: 2 for account in observations}
-        document = {"claims": [{"account": "acc6", "session": "C", "status": "unavailable"}]}
-        self.assertEqual(eligible_accounts(document, "B", estimates, observations), ["acc7", "acc1"])
+        document = {
+            "claims": [{"account": "acc6", "session": "C", "status": "unavailable"}]
+        }
+        self.assertEqual(
+            eligible_accounts(document, "B", estimates, observations), ["acc7", "acc1"]
+        )
         observations["acc1"]["gpu_hours_remaining"] = 4.99
-        self.assertEqual(eligible_accounts(document, "B", estimates, observations), ["acc7"])
+        self.assertEqual(
+            eligible_accounts(document, "B", estimates, observations), ["acc7"]
+        )
         document["claims"] += [
             {"account": a, "session": "B", "status": "running"}
             for a in ["acc2", "acc3", "acc4"]
