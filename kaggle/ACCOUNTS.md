@@ -11,12 +11,12 @@ CLI OK gồm kernels list --mine và datasets list --mine; không chứa danh t�
 | acc3 | OK | OK | Đã có run T4×2 | 25.3 | A trial đang chạy |
 | acc4 | OK | OK | Đã có run T4×2 | 19.73 | B train chính đang chạy |
 | acc5 | OK | OK | Đã có run T4×2 | 27.55 | Common smoke đã xong |
-| acc6 | OK | OK | ERROR / unavailable | 30.00 | Thiếu nvidia-smi dù yêu cầu T4×2; kiểm phone/GPU, chưa dùng |
+| acc6 | OK | OK | PASS T4×2 + CUDA + Internet | 29.99 | Kiểm lại04/11 15:28 PASS, đã gỡ unavailable |
 | acc7 | OK | OK | PASS T4×2 + Internet | 30.00 | CPU và GPU smoke private đều PASS |
 
 | acc8 | OK | OK | PASS T4×2 + Internet | 30.00 | GPU smoke COMPLETE/PASS04/11 15:09, quota thực15:06 |
 
-acc7 đã xác minh GPU T4×2 và Internet bằng smoke private. acc6 CPU PASS nhưng GPU ERROR do thiếu nvidia-smi; metadata remote vẫn T4×2/private. Chưa xác định nguyên nhân; giữ unavailable tới khi kiểm lại đạt.
+acc6, acc7 và acc8 đã xác minh GPU T4×2 và Internet bằng smoke private. acc6 kiểm lại v8-r-acc6-gpu-recheck-01 PASS lúc04/11 15:28: CUDA thấy2 GPU, smoke6,71s, quota29,99h. Đã gỡ unavailable; nguyên nhân lỗi runtime trước chưa xác định.
 Notebook/dataset mới cần Share group Zalo AI Challenge 2026 quyền xem.
 
 ## Lịch sử trước v7.2

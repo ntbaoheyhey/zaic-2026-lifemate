@@ -1,14 +1,16 @@
-# HANDOFF v8 Phiên R — 04/11/2026 15:09 VN — ACTIVE
+# HANDOFF v8 Phiên R — 04/11/2026 15:30 VN — ACTIVE
 ## Đang làm
 - Người dùng gửi codex-v8-R.md, cho tiếp tục; user_paused=false, đúng lịch B mỗi giờ ACTIVE theo v8 R đã xác minh. Làm một mình trong worktree train, nhánh codex/lifemate-train.
 - Các claim được chuyển A/C→P, B→R theo v8, giữ job/status. Chỉ R theo dõi acc7/acc8; không chạm job P hoặc tạo trùng.
 ## Job Kaggle
+- acc6: v8-r-acc6-gpu-recheck-01 COMPLETE/PASS15:28, T4×2/CUDA/Internet, smoke6,71s/cap300; quota29,99h; claim done, đã gỡ unavailable bằng khóa chung.
 - acc7 v7-b-main-resume-01 RUNNING lần kiểm15:04; log15:08 đạt269/307 update, không skip, budget đến18:47. Status tiếp từ15:19:43, log từ15:23:04; giữ snapshot và provenance.
 - acc8 v72-b-acc8-gpu-smoke-01 COMPLETE; artifact PASS: đúng2 T4, Internet, elapsed≤300s, không model. Claim done và journal đúng1 row. Quota CLI30,00h sau smoke, độ phân giải0,01h nên không suy ra runtime bằng0.
 ## Đã xong
+- Kiểm acc6 mới PASS đã ghi state/claims/journal/bảng tài khoản; unittest508 PASS, Ruff lint/format PASS trước lưu thay đổi.
 - Lưu prompt v8 nguyên văn, cập nhật AGENTS/state/lịch. candidates.json đã có, chưa ứng viên ready.
 - Quota thực15:06: acc1=21,49h; acc2=21,75h; acc3=22,03h; acc4=18,58h; acc5=26,60h; acc6=30h; acc7=26,52h; acc8=30h. Tổng196,97h, không tính acc6 unavailable còn166,97h. Reset07/11 07:00VN.
-- acc6 CPU PASS nhưng GPU ERROR do thiếu nvidia-smi dù yêu cầu T4×2; chưa xác định phone/GPU permission hay lỗi cấp runtime, không tự coi là dùng được.
+- acc6 lỗi GPU cũ đã được kiểm lại theo yêu cầu người dùng: artifact mới PASS; chưa xác định nguyên nhân lỗi runtime cũ, không kết luận do phone verification.
 - R1 ban đầu: E5 training renderer dùng native C1, FewShotBackend2048, context16384 như inference; chưa có bằng chứng thiếu few-shot là nguyên nhân. Main/fast cùng nguồn nhưng cap8072/6144 khác, không so native loss trực tiếp.
 - R2: upstream Qwen3-ASR nhận context ở system message. Backend CUDA hiện để system rỗng; chuẩn bị flag mặc định tắt, chỉ chữ tên từ initial environment theo v8, budget≤200 token, đo paired heldout350.
 ## Kế tiếp
@@ -23,4 +25,4 @@
 - Ba lỗi escape newline của lệnh resume inline đã xử lý bằng file riêng, không mutation trước lỗi. Không model Mac/dọn disk/helper/browser, không ghi BEST, main/force-push/portal/Drive.
 ## Việc người dùng làm
 - Share notebook smoke CPU/GPU acc8 và notebook/dataset main-resume/fast48 acc7 cho group Zalo AI Challenge 2026 quyền xem, giữ private. Link trong train-state local.
-- acc6 cần kiểm phone verification/quyền GPU trước một smoke mới. Các phiên P/R không tự giả định đã mở GPU.
+- Share notebook smoke mới acc6 cho group Zalo AI Challenge 2026 quyền xem, giữ private. acc6 đã dùng được trong pool P/R.
