@@ -1,3 +1,7 @@
+## Tạm dừng theo người dùng — 2026-11-04T10:42:54+07:00
+
+Phiên A và lịch A đã tạm dừng; các job Kaggle tiếp tục, claim đang chạy giữ nguyên. Control acc1 và trial acc3 lần cuối RUNNING lúc10:32; chưa có kết quả mới. Helper A2 hỗ trợ chọn acc1–acc7 (commit a07dbb8), 549 unittest và Ruff PASS. Chưa push A2, BEST/ngân sách giữ nguyên.
+
 ## Cập nhật v7.2 — 04/11/2026 10:16 VN
 
 Pool acc1–acc7 dùng chung bằng claim atomic, tối đa3 tài khoản/phiên; không đọc accounts.json cũ. A đã kiểm token/CLI/quota cả7; B giữ claim kiểm CPU/GPU acc6–acc7 nên A không tạo smoke trùng. Control ASR2 acc1 và trial acc3 RUNNING lúc10:11; BEST chưa đổi, dev-B2/6 và validation0/2.

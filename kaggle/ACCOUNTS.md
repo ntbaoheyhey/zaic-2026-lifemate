@@ -10,9 +10,9 @@ Pool dùng chung acc1–acc7, tối đa ba tài khoản mỗi phiên. Mỗi lầ
 | acc4 | OK | OK | T4×2 đã đo | 19.96h | B train đang chạy |
 | acc5 | OK | OK | T4×2 đã đo | 27.55h | B smoke COMPLETE |
 | acc6 | OK | OK | Chờ smoke B | 30.00h | B đã claim kiểm CPU/GPU; không chạy trùng |
-| acc7 | OK | OK | Chờ smoke B | 30.00h | B đã claim kiểm CPU/GPU; không chạy trùng |
+| acc7 | OK | OK | T4×2 PASS | ≈30h | B xác minh GPU/Internet; cần refresh quota khi claim |
 
-Cả bảy token và lệnh CLI kernels/datasets đã kiểm; acc6–acc7 đã chuẩn hóa đường dẫn local `~/.kaggle-accN`. CPU/GPU smoke hai tài khoản mới do B giữ chỗ kiểm một lần; chưa suy xác minh điện thoại từ token hoặc quota. Tất cả notebook/dataset private; thêm group "Zalo AI Challenge 2026" quyền xem. Reset quota 07/11 lúc 07:00 VN.
+Cả bảy token và lệnh CLI kernels/datasets đã kiểm; acc6–acc7 đã chuẩn hóa đường dẫn local `~/.kaggle-accN`. CPU/GPU smoke hai tài khoản mới do B giữ chỗ kiểm một lần; CPU cả hai đã PASS, GPU acc7 T4×2/Internet PASS theo output B. A tạm dừng theo người dùng trước khi xác minh kết quả GPU cuối của acc6. Tất cả notebook/dataset private; thêm group "Zalo AI Challenge 2026" quyền xem. Reset quota 07/11 lúc 07:00 VN.
 
 ## Lịch sử và hướng dẫn CLI
 
