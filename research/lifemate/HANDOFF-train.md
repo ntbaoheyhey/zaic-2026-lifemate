@@ -12,6 +12,7 @@
 - Main cũ ghi đúng1 journal row và1 summary; GPU thực chưa xác định vì thiếu quota ngay trước run, không dùng wall time thay. Quota sau còn18,58h.
 - Resume preflight4 PASS trên notebook hashc2d3d2ee…;499 unittest và Ruff lint/format344 file PASS, log outputs/logs/v7-b-resume-tests-27.log. Dataset READY trước push; chọn acc7 có quota29,84h cao nhất đủ điều kiện.
 - B hiện chỉ giữ1 claim bận trên acc7; không đụng claim/state/lịch A/C. acc6 vẫn unavailable vì GPU smoke thiếu nvidia-smi; acc7 smoke T4×2/Internet PASS.
+- Bước gộp hỗ trợ --portable-source: chỉ checkpoint được chọn và metadata boundary cuối, không phụ thuộc quyền kernel chéo account; preflight4 checkpoint thật PASS,501 unittest/Ruff344 file PASS. Dùng tùy chọn này khi B2 xong.
 ## Kế tiếp
 - B2: kiểm resume cách≥15phút; nếu terminal lấy metadata trước, kiểm provenance/checkpoint. Epoch xong chọn minimum heldout train, smoke/gộp FP16 trên Kaggle và giao llm-ft-main-01 bằng nguồn private+hash/tensor/lớp.
 - B3: main48 sau B2, cùng token hash391164502c13…/runtime/GPU/dtype với fast48; A quyết agent audio. Fast48 đã xong, không chạy lại.

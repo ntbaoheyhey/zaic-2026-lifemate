@@ -13,10 +13,14 @@ from prepare_p2_llm_continuation import digest
 from lifemate.run_io import atomic_json
 
 
-def locate_result(root, expected_hash):
+def locate_result(root, expected_hash, extra_root=None):
+    roots = [Path(root)]
+    if extra_root is not None:
+        roots.append(Path(extra_root))
     candidates = {
         path.parent.resolve()
-        for path in Path(root).rglob("run.json")
+        for directory in roots
+        for path in directory.rglob("run.json")
         if path.parent.name == "lora-epoch" and digest(path) == expected_hash
     }
     if len(candidates) != 1:
@@ -24,8 +28,8 @@ def locate_result(root, expected_hash):
     return candidates.pop()
 
 
-def verify_source(root, bundle, spec):
-    result = locate_result(root, spec["training_run_sha256"])
+def verify_source(root, bundle, spec, extra_root=None):
+    result = locate_result(root, spec["training_run_sha256"], extra_root)
     record, checkpoint, hashes = selected_checkpoint(result, bundle)
     if record.get("status") != "complete" or not record["progress"]["finished"]:
         raise ValueError("Training epoch must be complete before final export")
@@ -36,7 +40,9 @@ def verify_source(root, bundle, spec):
 
 def main(args):
     spec = json.loads(args.spec.read_text())
-    result, record, checkpoint = verify_source(args.input_root, args.bundle, spec)
+    result, record, checkpoint = verify_source(
+        args.input_root, args.bundle, spec, getattr(args, "extra_input_root", None)
+    )
     registry = args.bundle / "models.json"
     verify_base(args.base, record, json.loads(registry.read_text())["qwen3.5-4b"])
     if platform.system() != "Linux" or not Path("/kaggle").is_dir():
@@ -104,5 +110,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("spec", "input-root", "bundle", "base", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--extra-input-root", type=Path)
     parser.add_argument("--smoke", action="store_true")
     main(parser.parse_args())

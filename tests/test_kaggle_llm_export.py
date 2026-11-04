@@ -1,9 +1,13 @@
 import json
 import shutil
+import tarfile
 import unittest
+from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import test_export_selected_llm_lora as fixtures
 from kaggle_llm_export import locate_result, verify_source
+from prepare_kaggle_llm_export import copy_selected_source
 from prepare_p2_llm_continuation import checkpoint_files, digest
 
 
@@ -64,3 +68,45 @@ class KernelExportInputTests(unittest.TestCase):
         (self.bundle / "train.jsonl").write_text("changed")
         with self.assertRaisesRegex(ValueError, "bytes differ"):
             verify_source(self.root, self.bundle, self.spec)
+
+    def test_portable_selected_source_resolves_all_four_mount_layouts(self):
+        portable = self.root / "portable"
+        selected = self.result / self.spec["checkpoint"]
+        copied = copy_selected_source(self.result, selected, portable)
+        self.assertEqual(digest(copied / "run.json"), self.spec["training_run_sha256"])
+        latest = self.run["checkpoint"]
+        self.assertEqual(
+            {p.name for p in (copied / latest).iterdir()}, {"progress.json"}
+        )
+        for compressed in (False, True):
+            for nested in (False, True):
+                with (
+                    self.subTest(compressed=compressed, nested=nested),
+                    TemporaryDirectory() as directory,
+                ):
+                    root = Path(directory)
+                    mount, temp = root / "input", root / "temp"
+                    if nested:
+                        mount /= "datasets/synthetic-owner/extra-level"
+                    mount.mkdir(parents=True)
+                    if compressed:
+                        archive = mount / "training.tar.gz"
+                        with tarfile.open(archive, "w:gz") as handle:
+                            handle.add(portable / "source", arcname="source")
+                        with tarfile.open(archive) as handle:
+                            handle.extractall(temp, filter="data")
+                    else:
+                        shutil.copytree(portable / "source", mount / "source")
+                    _, _, checkpoint = verify_source(
+                        root / "input", self.bundle, self.spec, extra_root=temp
+                    )
+                    self.assertEqual(checkpoint.name, self.spec["checkpoint"])
+                    self.assertEqual(
+                        checkpoint_files(checkpoint), self.spec["checkpoint_sha256"]
+                    )
+
+    def test_conflicting_portable_and_kernel_sources_are_rejected(self):
+        temp = self.root / "temp"
+        copy_selected_source(self.result, self.result / self.spec["checkpoint"], temp)
+        with self.assertRaisesRegex(ValueError, "exactly one"):
+            verify_source(self.result.parent, self.bundle, self.spec, extra_root=temp)
