@@ -21,3 +21,7 @@ Chỉ hai giả thuyết mới được chọn, không mở thêm vòng tuning. 
 D-020/L-0024: train12×(greedy+4sample) có oracle41,666667→45,833333, chỉ1mẫu từ0 lên0,5; fullsuccess5/12 không đổi, nhóm cần hỏi0/3. **Chưa đủ bằng chứng** để mở rộng sinh quỹ đạo từ model chưa sửa; không phải bằng chứng rằng SFT từ trajectory nói chung không hiệu quả. L-0026: grammar3cặp, cảbaseline vàconstraint đều3/3đúng schema/semantic và output giống nhau. **Chưa đủ bằng chứng** về gainLifeMate; chỉ giữ bằng chứng tích hợp được, không đưa vào BEST. Không suy latencyT4/A30 từ overheadMac.
 
 Attempt H2-02 lỗi unpack trước khi có treatment, không được chấm như kết quả âm. Đã sửa và kiểm687tests+Ruff (D-022); attempt03 ghi output mới.
+
+## H2 kết quả hoàn tất — loại biến thể
+
+Main gold31,469298→31,469298, delta0, pairedCI95[0;0],0win/0loss/152tie. 13/13control được rerun và khớp trước can thiệp,139mẫu không đến nhánh tái sử dụng;19coreSHA khớp. Chỉ `train_1128` đổi prediction: từrỗng thành2call nhưng saiargument, điểm vẫn0. False-empty7→6, true-empty đúng6/11 giữ nguyên, không timeout. Nhắc lại có thể thay quyết định dừng ở một mẫu, nhưng không thu được điểm. **Loại** biến thể này; không chạy audio vì goldgain0<1 theo v8.2. Không suy rằng mọi cách sửa prompt vô ích, cũng không coi đây là bằng chứng causal của dữ liệuFT/EOS. D-023, `outputs/v10-d/main-empty-paired-03.json`.

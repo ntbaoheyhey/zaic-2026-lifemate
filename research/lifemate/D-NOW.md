@@ -1,27 +1,24 @@
-# D-NOW — v10 ACTIVE 2026-11-05T02:34:02+07:00
-- Chỉ thị: codex-v10-D.md; CHONG-QUEN-CONTEXT.md; nhánh codex/lifemate-autopilot.
-- Đã xong D0/D1/D4; D3 BESTgold và fast-heldout150 có nhãn, manual30 và phản chứng nhóm.
-- D2 main gold152 COMPLETE31.469298;0timeout;D-017. L được nhả Mac01:25 cho BoN/grammar/audio.
-- Bước kế tiếp: theo dõi main-empty-recheck-03; chấm H2 khi xong, supervisor tiếp names4chunk/sequence4chunk; mainaudio sau.
-- D Mac RUNNING d10-main-oracle-chunks-03; session2005/PID6842; deadline04:28:07; chunk38≤45m.
-- L H1audio25.534670 vs17.881161,+7.653509 CI>0; falseempty32vs17 => khôngquaKagglegate. L nhảMac02:27.
-- Conversion verified:4205751296text params,5138201600total; main MLX giống control affine4bit; D-014.
-- Oracle/recheck scripts đã685unittest+Ruff PASS; supervisor run_plan_02.local.py; oracle/audio plan02/01 chunk38 đã sẵn.
-- Đĩa499GiB NORMAL; không tải thêm weights; không train full/đổiBEST.
-- V2 acc2 COMPLETE: E5 27.404971 FS0 23.503028 BEST22.730263; outputs/v10-d/v2-score.json.
-- acc5/7/8 terminal; không job Kaggle đang chạy thuộc D; không huỷ job nào.
-- Lịch D lifemate-v10-d-ch-n-o-n-m-i-gi ACTIVE mỗi giờ; P/R PAUSED; INBOX takeover đã ghi.
-- Gold replay train1081+devA152=100%; BESTgold32.250418, argument oracle54.734469, prefix41.419363.
-- Nhóm BESTgold wrongtool33,wrongarg33,extra29; sửa riêng nhóm +2.127193/+13.223684/+9.035610.
-- Manual30 đồng ý25/30 (83.33%);5 lệch trong manual30-review.json; không coi nhãn là causal truth.
-- Heldout150 E5 44falseempty thuộc FAST FT, không phải main (D-005).
-- BM25 noLLM23.179825;92/152 template cấu trúc trongtrain; không suy semantic overlap.
-- Báo cáo d0-system-walkthrough.md,d1-measurement.md,d4-data.md; trace/diagnostics outputs/v10-d/.
-- D3 đủ364nhãn lỗi/3arms; main wrongtool42/argument32/extra18; oracle nhóm+2.73/+11.16/+5.78; D-018.
-- D5 H1gold+8.50/audio+7.65 CI>0, audiofalseempty+15=>khôngquaKagglegate; D-021. H2-03đangchạy.
-- Mốc mainGold eb52c5b đãpush;687unittest+Ruff PASS(runners03); D2/D5/D6 còn làm.
-- Handoff outputs/handoff/research-v10.json; L_done=true; không chạy lại job đã có kết quả.
-- Nhãn local d3-labels.jsonl đủ364lỗi BESTgold/mainGold/fastHeldout; giữ manual override30.
-- D-019: FT falseempty đều decodedrỗng (mainGold7/mainAudio8/fast44), không phải câu xác nhận; H2 giữEOS/template.
-- D6 draft≤5trang; D-030: BoNfullsuccess5/12 khôngtăng, grammar3pairsidentical; chờ D2/H2/H1audio/L_done.
-- Attempt02 FAILED trước canthiệp: run_sample trả3giátrị, scriptsunpack2; đãfix, thêm2integrationtests; output02giữnguyên.
+# D-NOW — v10 ACTIVE 2026-11-05T02:39:48+07:00
+- Chỉ thị codex-v10-D.md + CHONG-QUEN-CONTEXT.md; codex/lifemate-autopilot; D6 chưa xong.
+- D0/D1/D3/D4 hoàn tất; D2 thiếu names/sequence/mainMacAudio; D5 đã chốt H1/H2 + Lpilots.
+- Bước kế tiếp: theo dõi names4chunk38, ghép152 và chấm; supervisor tiếp sequence; mainaudio plan01 sau nhả lock.
+- Mac D d10-main-oracle-chunks-03 RUNNING PID6842/session2005, deadline04:28:07; auto nhả≤115min.
+- Plan outputs/v10-d/main-oracle-plan-03.json; status d10-main-oracle-chunks-03.status.json; stage main-oracle-names-part1-03.
+- Mỗi chunk38≤45min; nếu budget_finished, tạo plan mới chỉ những stage chưa chạy; không rerun outputcomplete.
+- H2 COMPLETE31.469298 giữnguyên,delta0 CI[0,0];13controlparity/139reuse, falseempty7→6 nhưngargwrong; D-023, loại/khôngaudio.
+- H1 L audio25.534670 vs17.881161,+7.653509 CI>0; falseempty32vs17 => chưaquaKagglegate; D-021.
+- L_done=true, L khôngmodeljob; phầnL .worktrees/train/research/lifemate/deep-research-v10.md, commit6da25e2.
+- MainGold31.469298 vsBEST32.250418,delta-0.781119 CI[-7.52510,5.55246],0timeout; D-017.
+- Main wrongtool42/argument32/extra18; oracle nhóm+2.73/+11.16/+5.78; D-018.364labels local d3-labels.jsonl.
+- BESTMac audio17.881161→gold32.250418,+14.369256 CI>0; không so chéo T4; D-012.
+- Main arguments48.775063/prefix37.603383; BEST54.734469/41.419363; probesđộc lập, khôngcộng.
+- Goldreplay train1081+devA152=100%; manual30agreement25/30; noLLM BM25gold23.179825.
+- FT falseempty đều decodedrỗng1token; train142step0empty đều goldempty,khôngnhãnfirststop sai; D-013/015/019.
+- D-020: BoNfullsuccess5/12khôngtăng; grammar3pairsidentical; khôngscaleRFT/khôngclaimsemanticgain.
+- Code8194013 đãpush;687unittest+Ruff PASS; attempt02unpackfailed,giữartifact;03đãfix3giátrị.
+- Maintext4.205751296B; totalbound5.138201600B; khôngtảiweights/khôngtrainfull/khôngđổiBEST.
+- Đĩa499GiB NORMAL; Kaggle D khôngjobrunning, acc2/5/7/8terminal; V2mainE5audio27.404971.
+- D6 draft deep-research-v10.md≤5trang; chờ oracle/mainMacAudio, ghép finalL rồi pause lịchD và chờngườidùng.
+- LịchD lifemate-v10-d-ch-n-o-n-m-i-gi ACTIVE; P/R PAUSED; đãviewD, chưapausekhiD6cònviệc.
+- Handoff outputs/handoff/research-v10.json; findingsD-000..023; outputv10-d local, khôngcommitaudio/labels/predictions.
+- Job D supervisor: d10-main-oracle-chunks-03; xong main-oracle-names-part1-03=complete; status outputs/v10-d/d10-main-oracle-chunks-03.status.json

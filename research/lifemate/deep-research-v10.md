@@ -50,7 +50,7 @@ Năm nhóm lớn nhất của **main gold**, denominator152; trần cuối là t
 | Sai argument | 32 /21,05% | Argument cùng tên/occurrence:+11,16 | +18,40 |
 | Thừa call | 18 /11,84% | Xóa surplus occurrence tốt nhất:+5,78 | +9,07 |
 | Ý định/chưa hoàn tất | 10 /6,58% | Chưa tách một module | +6,58 |
-| Empty sai | 7 /4,61% | H2 đang đo | +4,61 |
+| Empty sai | 7 /4,61% | Reminder:+0,00 | +4,61 |
 
 D-018; ba phản chứng lớn nhất có CI95 lần lượt[0,88;4,92], [6,62;16,27], [2,70;9,10]. Không cộng chúng với argument/prefix toàn tập. BESTgold/mainGold không timeout60s; main T4audio có3timeout30s, chưa đo gain bỏ timeout trên T4.
 
@@ -61,7 +61,7 @@ Không có bằng chứng scorer/runtime tự làm gold sai; không có nhãn fi
 | Phép thử đã đăng ký | Kết quả / quyết định |
 |---|---|
 | H1: BM25 few-shot, cùngmodel/bank/controller | Gold+8,50; audio+7,65 CI95[2,19;13,49], nhưng false-empty+15. Giữ tín hiệu nghiên cứu, chưa gửi Kaggle do không đạt cổng empty≤+2. |
-| H2: nhắc lại đúng nhánh dừng rỗng ban đầu | Chờ Mac; control rerun phải khớp output đầu tiên trước can thiệp. Bao gồm cả gold-empty hợp lệ; gold tăng≥1 mới chạy audio. |
+| H2: nhắc lại đúng nhánh dừng rỗng ban đầu | Delta0,CI95[0;0];13controlkhớp,139mẫu ngoài nhánh giữ nguyên. False-empty7→6 nhưng chuyển sangsaiargument; true-empty6/11khôngđổi. Loại biến thể, không audio (D-023). |
 | L: BoN train12×5 và grammar generation | BoN41,67→45,83, chỉ1mẫu được thêm0,5; số mẫu đúng hoàn toàn5/12 không đổi. Chưa đủ bằng chứng để scale model chưa sửa. Grammar cả3cặp output giống nhau và đúng schema/semantic; chưa có gain. D-020/L-0024/0026. |
 
 D5 chọn hai giả thuyết; không mở vòng tuning mới trên dev-A. D5 ghi rõ giữ/loại/chưa đủ bằng chứng sau kết quả cuối.
