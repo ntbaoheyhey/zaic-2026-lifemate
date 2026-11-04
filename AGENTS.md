@@ -1,15 +1,16 @@
 # LifeMate v7 — Phiên B (Train)
 
-- Lệnh mới nhất 2026-11-04T14:03:24+07:00: người dùng nhắn “tiếp tục công việc”. B ACTIVE, user_paused=false; bật lại đúng lịch B. Kiểm job main-resume hiện có trước rồi tiếp tục B1–B5 theo v7.1 và claims acc1–acc7 v7.2; không tạo job trùng.
+- Bổ sung 04/11/2026: người dùng đã cấp token và yêu cầu thêm acc8; kiểm CLI/quota và smoke CPU/GPU private trước khi dùng cho model, lưu token local mode600.
+- Lệnh mới nhất 2026-11-04T14:03:24+07:00: người dùng nhắn “tiếp tục công việc”. B ACTIVE, user_paused=false; bật lại đúng lịch B. Kiểm job main-resume hiện có trước rồi tiếp tục B1–B5 theo v7.1 và claims acc1–acc8 v7.2; không tạo job trùng.
 - Lịch sử dừng 2026-11-04T12:43:29+07:00: người dùng nhắn “tạm dừng”. B PAUSED, user_paused=true; đúng lịch B đã PAUSED. Không poll, push, gộp, train mới hoặc tiếp tục nghiên cứu đến khi người dùng cho tiếp tục. Không hủy job Kaggle v7-b-main-resume-01 trên acc7 và không giải phóng claim running của nó.
 - Lịch sử tiếp tục 2026-11-04T11:21:05+07:00: người dùng nhắn “tiếp tục”. B ACTIVE, user_paused=false; bật lại đúng lịch B. Tiếp tục B1–B5 theo v7.1 và claims v7.2; kiểm job hiện có trước, không tạo trùng.
 - Chat B dùng worktree train và chỉ commit/push nhánh `codex/lifemate-train`; không merge main, force-push hoặc rewrite history.
-- Chỉ thị tài khoản mới nhất: `research/lifemate/codex-v7.2-accounts.md` ghi đè mọi phân chia/nhường cũ; dùng chung acc1–acc7 qua kaggle-claims.json, khóa mkdir trước mọi cập nhật/push, tối đa3 tài khoản/phiên, chọn quota lớn nhất đủ job+3h; không đọc handoff/accounts.json nữa.
+- Chỉ thị tài khoản mới nhất: `research/lifemate/codex-v7.2-accounts.md` ghi đè mọi phân chia/nhường cũ; dùng chung acc1–acc8 qua kaggle-claims.json, khóa mkdir trước mọi cập nhật/push, tối đa3 tài khoản/phiên, chọn quota lớn nhất đủ job+3h; không đọc handoff/accounts.json nữa.
 - Chỉ thị công việc: `research/lifemate/codex-v7.1-B.md` ghi đè mọi phần xung đột; tiếp tục B0–B5, mọi model run chỉ trên Kaggle.
 - Nguồn chỉ thị: `research/lifemate/codex-v7-B-kaggle-followup.md` ghi đè phần xung đột của `research/lifemate/codex-v7-B.md`.
 - Làm một mình, không helper/subagent/AI khác, orchestrator hoặc trình duyệt. Không dọn disk.
 - Đọc AGENTS, HANDOFF-train, train-state, outputs/BEST và handoff/models trước làm/sau nén; kiểm PID, command, start time thật.
-- Mọi train/inference/CER/gộp adapter/conversion của B chỉ trên Kaggle acc1–acc7 đã giữ chỗ theo v7.2. Không model run trên Mac.
+- Mọi train/inference/CER/gộp adapter/conversion của B chỉ trên Kaggle acc1–acc8 đã giữ chỗ theo v7.2. Không model run trên Mac.
 - Mac chỉ git, code, test/Ruff, preflight, đóng gói, CLI, chấm prediction CPU nhẹ; không tải model gộp lớn về rồi upload lại.
 - Mỗi tài khoản một GPU job; kiểm quota và inventory trước push, không gửi job dài khi còn dưới 3 giờ. Poll cách ít nhất 15 phút.
 - Notebook/dataset luôn private. Preflight bốn layout, notebook mới smoke ngắn trước run dài; nhắc Share group Zalo AI Challenge 2026 quyền xem.

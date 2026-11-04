@@ -9,6 +9,8 @@
 - llm-ft-fast-01: kaggle_source PEFT checkpoint131 đã kiểm; common heldout CUDA48 COMPLETE,1262 completion token, loss0,088440794, T4×2/FP16/pip khớp train. Registry thêm common_heldout_cuda, giữ nguyên đánh giá A.
 - asr-ft-epoch2-01: nguồn merged FP16 checkpoint792 cùng hash đã giao. Số Mac chỉ lịch sử; không đổi BEST hay suy ra chất lượng agent từ loss.
 ## Đã xong
+- Người dùng thêm acc8; token local mode600, CLI/kernels/datasets/quota PASS30h. CPU smoke private đã push sau claim; GPU smoke đã preflight4, chờ CPU đạt. Pool acc1–acc8, giới hạn3 acc/phiên giữ nguyên.
+- Hỗ trợ acc8:501 unittest, Ruff lint/format344 file PASS; không commit credential hoặc danh tính.
 - Fast48 acc7 private COMPLETE11:38; runtime/input/checkpoint/hash và đủ48 mẫu PASS. Claim done, dùng0,16h theo quota30→29,84; đúng1 journal row và1 summary.
 - Main cũ ghi đúng1 journal row và1 summary; GPU thực chưa xác định vì thiếu quota ngay trước run, không dùng wall time thay. Quota sau còn18,58h.
 - Resume preflight4 PASS trên notebook hashc2d3d2ee…;499 unittest và Ruff lint/format344 file PASS, log outputs/logs/v7-b-resume-tests-27.log. Dataset READY trước push; chọn acc7 có quota29,84h cao nhất đủ điều kiện.

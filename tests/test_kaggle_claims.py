@@ -50,7 +50,7 @@ class KaggleClaimTests(unittest.TestCase):
                 "gpu_verified": True,
                 "gpu_hours_remaining": 30,
             },
-            "acc7": {
+            "acc8": {
                 "inventory_idle": True,
                 "gpu_verified": True,
                 "gpu_hours_remaining": 29,
@@ -61,11 +61,11 @@ class KaggleClaimTests(unittest.TestCase):
             "claims": [{"account": "acc6", "session": "C", "status": "unavailable"}]
         }
         self.assertEqual(
-            eligible_accounts(document, "B", estimates, observations), ["acc7", "acc1"]
+            eligible_accounts(document, "B", estimates, observations), ["acc8", "acc1"]
         )
         observations["acc1"]["gpu_hours_remaining"] = 4.99
         self.assertEqual(
-            eligible_accounts(document, "B", estimates, observations), ["acc7"]
+            eligible_accounts(document, "B", estimates, observations), ["acc8"]
         )
         document["claims"] += [
             {"account": a, "session": "B", "status": "running"}

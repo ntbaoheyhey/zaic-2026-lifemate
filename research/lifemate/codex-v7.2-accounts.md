@@ -69,3 +69,7 @@ Sau đó kiểm `kernels list --mine` trên cả 7 tài khoản. Kernel nào đa
 
 - Quota mỗi tài khoản 30 giờ GPU mỗi tuần, reset 07/11 lúc 07:00 VN. Ước tính giờ trước khi claim.
 - Không cần hỏi người dùng khi chọn tài khoản. Nếu cả 7 tài khoản đều bận hoặc hết giờ, ghi vào HANDOFF và chờ.
+
+## Bổ sung acc8 theo lệnh người dùng 04/11/2026
+
+Người dùng đã cấp token và yêu cầu thêm tài khoản thứ 8. Pool mở rộng thành acc1–acc8; giới hạn 3 tài khoản/phiên, thứ tự ưu tiên, khóa mkdir, dự phòng 3 giờ và mọi quy tắc còn lại giữ nguyên. acc8 dùng `~/.kaggle-acc8` trong cấu hình local, không commit token. Kiểm CLI/dataset, quota, smoke CPU private rồi GPU tối đa 5 phút/T4×2 trước khi cho job model dùng tài khoản.

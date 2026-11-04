@@ -1,6 +1,6 @@
 # Kaggle — kiểm tài khoản v7.2 ngày 04/11/2026
 
-Dùng chung acc1–acc7 qua claims và mkdir lock; mỗi phiên tối đa 3 tài khoản.
+Dùng chung acc1–acc8 qua claims và mkdir lock; mỗi phiên tối đa 3 tài khoản.
 Bảng quota là snapshot 10:04–10:20 VN, phải kiểm lại trước mỗi claim.
 CLI OK gồm kernels list --mine và datasets list --mine; không chứa danh tính.
 
@@ -13,6 +13,8 @@ CLI OK gồm kernels list --mine và datasets list --mine; không chứa danh t�
 | acc5 | OK | OK | Đã có run T4×2 | 27.55 | Common smoke đã xong |
 | acc6 | OK | OK | ERROR / unavailable | 30.00 | Thiếu nvidia-smi dù yêu cầu T4×2; kiểm phone/GPU, chưa dùng |
 | acc7 | OK | OK | PASS T4×2 + Internet | 30.00 | CPU và GPU smoke private đều PASS |
+
+| acc8 | OK | OK | Chờ smoke GPU | 30.00 | CLI/quota đạt; CPU smoke private đã push |
 
 acc7 đã xác minh GPU T4×2 và Internet bằng smoke private. acc6 CPU PASS nhưng GPU ERROR do thiếu nvidia-smi; metadata remote vẫn T4×2/private. Chưa xác định nguyên nhân; giữ unavailable tới khi kiểm lại đạt.
 Notebook/dataset mới cần Share group Zalo AI Challenge 2026 quyền xem.
