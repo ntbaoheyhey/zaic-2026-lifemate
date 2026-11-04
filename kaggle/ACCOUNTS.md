@@ -1,3 +1,21 @@
+# Kaggle — v7.2, kiểm ngày 04/11/2026 lúc 10:11 VN
+
+Pool dùng chung acc1–acc7, tối đa ba tài khoản mỗi phiên. Mỗi lần push phải giữ chỗ qua `outputs/handoff/kaggle-claims.json` dưới khóa mkdir; chọn tài khoản rảnh, đã kiểm GPU và có quota cao nhất đủ ước tính + 3 giờ dự phòng. Không đọc `accounts.json` cũ.
+
+| Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
+|---|---|---|---|---:|---|
+| acc1 | OK | OK | T4×2 đã đo | 22.50h | A control đang chạy |
+| acc2 | OK | OK | T4×2 đã đo | 22.85h | Job gần nhất COMPLETE |
+| acc3 | OK | OK | T4×2 đã đo | 25.53h | A trial đang chạy |
+| acc4 | OK | OK | T4×2 đã đo | 19.96h | B train đang chạy |
+| acc5 | OK | OK | T4×2 đã đo | 27.55h | B smoke COMPLETE |
+| acc6 | OK | OK | Chờ smoke B | 30.00h | B đã claim kiểm CPU/GPU; không chạy trùng |
+| acc7 | OK | OK | Chờ smoke B | 30.00h | B đã claim kiểm CPU/GPU; không chạy trùng |
+
+Cả bảy token và lệnh CLI kernels/datasets đã kiểm; acc6–acc7 đã chuẩn hóa đường dẫn local `~/.kaggle-accN`. CPU/GPU smoke hai tài khoản mới do B giữ chỗ kiểm một lần; chưa suy xác minh điện thoại từ token hoặc quota. Tất cả notebook/dataset private; thêm group "Zalo AI Challenge 2026" quyền xem. Reset quota 07/11 lúc 07:00 VN.
+
+## Lịch sử và hướng dẫn CLI
+
 # Kaggle — Phiên 1 v5.1, kiểm ngày 03/11/2026
 
 CLI 2.2.5 chạy từ venv Kaggle riêng bằng Python 3.12. Cả năm tài khoản đã qua
@@ -14,7 +32,7 @@ credential mặc định, không ghi token hoặc danh tính vào git. Cấu hì
 | acc5 | 0,18/30 giờ | K5 ASR rồi K6/K8 |
 
 Đây là số `kaggle quota --csv` thực tế; acc1 cập nhật sau smoke02, acc2/acc3/acc5 trước các job mới, reset 07/11/2026 07:00 VN.
-Không có acc6. `outputs/cuda-state.json` lưu quota, job và thời điểm cập nhật.
+Lịch sử trước khi thêm acc6–acc7: `outputs/cuda-state.json` lưu quota, job và thời điểm cập nhật.
 
 [Tài liệu Kaggle](https://www.kaggle.com/docs/notebooks) nêu phiên CPU/GPU tối đa
 12 giờ; [quota](https://www.kaggle.com/docs/efficient-gpu-usage) thay đổi theo tuần.
