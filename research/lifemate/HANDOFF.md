@@ -29,7 +29,7 @@ P2 probe vLLM acc2 ERROR trước model: notebook thiếu kernelspec.name; journ
 Snapshot16:56: FLA152 COMPLETE đã chốt claim acc5; soft24 full152 acc3 RUNNING lúc16:54; tổ hợp soft27,5 acc2 SUBMITTED16:55:58. Probe vLLM ERROR trước model đã chốt; không poll/chạm R.
 Mỗi account một GPU job, mỗi phiên≤3claim, status cách≥10phút; mkdir lock và atomic claim trước push.
 ## Ngân sách
-Quota lúc claim: acc5 còn26,60h cho FLA152/ước tính3h; acc3 còn22,03h cho soft20/ước tính1h, kiểm lại15:51 vẫn22,03h. Soft smoke đã dùng0,27h theo quota trước/sau, acc3 còn21,76h; FLA152 chưa terminal.
+Quota lúc claim: acc5 còn26,60h cho FLA152/ước tính3h; acc3 còn22,03h cho soft20/ước tính1h, kiểm lại15:51 vẫn22,03h. Soft smoke đã dùng0,27h theo quota trước/sau, acc3 còn21,76h; FLA152 đã dùng1,12h theo quota trước/sau, acc5 còn25,48h; tổ hợp soft27,5 acc2 còn21,74h lúc claim.
 Reset07/11 07:00VN; chưa dùng thêm dev-B/validation.
 ## Reservation của phiên submission
 PIPELINE-01 đã hoàn tất; không chạy lại634. BEST đổi mới làm PIPELINE-0N, tối đa2bản/ngày; Docker khi tăng≥2 hoặc final_candidate.
