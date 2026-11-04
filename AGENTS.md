@@ -1,5 +1,6 @@
 # LifeMate v8 — Phiên R (Research & Cải tiến)
 
+- Lệnh mới nhất04/11/2026 16:45: người dùng yêu cầu dùng model main fine-tuned để sinh submission trên Kaggle. R ưu tiên hoàn tất main, chọn/gộp/kiểm checkpoint rồi giao P với yêu cầu tạo public634; request user-main-ft-submission-01 trong candidates.json. P vẫn phụ trách đánh giá/submission và các kiểm tra pipeline.
 - Chỉ thị mới nhất 2026-11-04T15:06:19+07:00: `research/lifemate/codex-v8-R.md` ghi đè xung đột bên dưới; người dùng cho tiếp tục, user_paused=false. Làm một mình tại worktree train, nhánh codex/lifemate-train.
 - R lọc trên heldout train; không chấm dev-A152 để chọn, không đổi BEST/submission. Giao ứng viên atomic qua outputs/handoff/candidates.json.
 - Đúng lịch B mỗi giờ ACTIVE theo v8 R. Pool acc1–acc8, tối đa4 account R; giữ khóa v7.2. Không model Mac/helper/subagent/browser hoặc push trùng.

@@ -1,5 +1,6 @@
-# HANDOFF v8 Phiên R — 04/11/2026 16:40 VN — ACTIVE
+# HANDOFF v8 Phiên R — 04/11/2026 16:45 VN — ACTIVE
 ## Đang làm
+- Người dùng yêu cầu dùng model main fine-tuned để sinh submission634 trên Kaggle, giữ ASR2. Request user-main-ft-submission-01 đã ghi atomic vào candidates.json: chờ main hoàn tất, R giao model đã kiểm và needs; P đánh giá/chạy pipeline submission theo các cổng hiện có.
 - Người dùng gửi codex-v8-R.md, cho tiếp tục; user_paused=false, đúng lịch B mỗi giờ ACTIVE theo v8 R đã xác minh. Làm một mình trong worktree train, nhánh codex/lifemate-train.
 - Các claim được chuyển A/C→P, B→R theo v8, giữ job/status. R theo dõi job R ở acc6/acc7/acc8; không chạm job P hoặc tạo trùng.
 ## Job Kaggle
