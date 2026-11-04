@@ -3,7 +3,7 @@
 Kiểm CLI/quota lúc10:04:44–10:04:46 ngày04/11/2026 VN. `kernels list --mine` và
 `datasets list --mine` trên cả7 tài khoản trả exit0; acc6/acc7 chưa có nội dung.
 Onboarding B: acc7 đã T4×2+Internet PASS; acc6 GPU ERROR và unavailable.
-Quota là snapshot10:04; acc5 refresh27,55giờ lúc10:33 trước claim; không suy ra quota còn nguyên khi chạy.
+Quota là snapshot10:04; acc5 refresh27,23giờ sau smoke lúc11:23; phải kiểm mới trước claim.
 
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
@@ -11,7 +11,7 @@ Quota là snapshot10:04; acc5 refresh27,55giờ lúc10:33 trước claim; không
 | acc2 | Có | Có | T4×2, run đã xác minh | 22.85 | Rảnh; nguồn ASR2 private còn403 |
 | acc3 | Có | Có | T4×2, run đã xác minh | 25.64 | A trial634; claim running |
 | acc4 | Có | Có | T4×2, run đã xác minh | 20.06 | B main epoch; claim running |
-| acc5 | Có | Có | T4×2, run đã xác minh | 27.55 | C fs1024-s20-02 RUNNING; claim từ10:33 |
+| acc5 | Có | Có | T4×2, run đã xác minh | 27.23 | C smoke COMPLETE; claim done |
 | acc6 | Có | Có | ERROR; unavailable | 30.00 | CPU PASS; GPU thiếu nvidia-smi, cần kiểm quyền |
 | acc7 | Có | Có | T4×2 + Internet PASS | 30.00 | CPU/GPU smoke B COMPLETE; đủ điều kiện chọn |
 

@@ -40,7 +40,7 @@ config = prepared["config"]
     }
 
 
-def preflight(notebook, dataset, external_inputs=()):
+def preflight(notebook, dataset, external_inputs=(), *, extra_datasets=()):
     notebook, dataset = Path(notebook), Path(dataset)
     metadata_path = notebook.parent / "kernel-metadata.json"
     if metadata_path.is_file():
@@ -101,6 +101,33 @@ def preflight(notebook, dataset, external_inputs=()):
                         mount / "payload",
                         ignore=shutil.ignore_patterns("dataset-metadata.json"),
                     )
+                for index, extra in enumerate(extra_datasets):
+                    extra_mount = root / f"input/datasets/synthetic-owner/extra-{index}"
+                    if nested:
+                        extra_mount /= "extra-level"
+                    extra_mount.mkdir(parents=True)
+                    extra = Path(extra)
+                    extra_archives = list(extra.glob("*.tar.gz"))
+                    if len(extra_archives) > 1:
+                        raise ValueError("Ambiguous additional input archives")
+                    if extra_archives and compressed:
+                        shutil.copy2(
+                            extra_archives[0], extra_mount / extra_archives[0].name
+                        )
+                    elif extra_archives:
+                        with tarfile.open(extra_archives[0]) as tar:
+                            tar.extractall(extra_mount, filter="data")
+                    elif compressed:
+                        with tarfile.open(extra_mount / "extra.tar.gz", "w:gz") as tar:
+                            for item in extra.iterdir():
+                                if item.name != "dataset-metadata.json":
+                                    tar.add(item, arcname="payload/" + item.name)
+                    else:
+                        shutil.copytree(
+                            extra,
+                            extra_mount / "payload",
+                            ignore=shutil.ignore_patterns("dataset-metadata.json"),
+                        )
                 scope = {"__name__": "lifemate_cpu_preflight"}
                 old_path = sys.path[:]
                 try:
@@ -131,8 +158,18 @@ def main():
     parser.add_argument("--notebook", type=Path, required=True)
     parser.add_argument("--dataset", type=Path, required=True)
     parser.add_argument("--external-input", type=Path, action="append", default=[])
+    parser.add_argument("--extra-dataset", type=Path, action="append", default=[])
     args = parser.parse_args()
-    print(json.dumps(preflight(args.notebook, args.dataset, args.external_input)))
+    print(
+        json.dumps(
+            preflight(
+                args.notebook,
+                args.dataset,
+                args.external_input,
+                extra_datasets=args.extra_dataset,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":
