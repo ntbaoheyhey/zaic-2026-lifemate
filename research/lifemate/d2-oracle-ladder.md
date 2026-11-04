@@ -1,6 +1,6 @@
 # D2 — Thang oracle và phần điểm còn mất
 
-Bản đang hoàn thiện: đã có bậc1–4,7–8; oracle tên và chuỗi call chờ Mac sau L. Tập dev-A152, cùng proxy scorer D1. Chỉ dùng số có trong `D-FINDINGS.jsonl` (D-002/004/012/017/018); không dùng prediction public. Các oracle dùng nhãn chỉ ở chẩn đoán local.
+Bản đang hoàn thiện: đã có bậc1–5,7–8; oracle chuỗi đang chạy, main audio Mac kế tiếp. Tập dev-A152, cùng proxy scorer D1. Chỉ dùng số có trong `D-FINDINGS.jsonl` (D-002/004/012/017/018/024); không dùng prediction public. Các oracle dùng nhãn chỉ ở chẩn đoán local.
 
 | Bậc | Cấu hình | Điểm | Giới hạn diễn giải |
 |---|---|---:|---|
@@ -8,7 +8,7 @@ Bản đang hoàn thiện: đã có bậc1–4,7–8; oracle tên và chuỗi ca
 | 2 | BEST, gold, Mac MLX4bit | 32,250418 | Control Mac audio riêng là17,881161; không lấy32,25−22,73 làm ASR gap |
 | 3 | Main FT E5, audio V2, T4×2 FP16 | 27,404971 | So BEST cùng T4:+4,674708, CI95[−0,274671;10,176261] |
 | 4 | Main FT E5, gold, Mac MLX4bit | 31,469298 | So BEST cùng Mac:−0,781119, CI95[−7,525102;5,552462] |
-| 5 | Main gold + chỉ biết tập tên tool đúng | Chờ | Chỉ đưa tập tên và lọc schema tương ứng, không số lần/thứ tự/argument; model tự quyết định chuỗi |
+| 5 | Main gold + chỉ biết tập tên tool đúng | 50,540414 | Chỉ đưa tập tên và lọc schema tương ứng, không số lần/thứ tự/argument; model tự quyết định chuỗi |
 | 6 | Main gold + tên/thứ tự/số call đúng | Chờ | LLM tự điền argument; schema/grounding có thể từ chối call; biết số call cũng cung cấp điểm dừng |
 | 7 | Thay argument bằng gold trên call cùng tên/occurrence | BEST54,734469; main48,775063 | Giữ tên/thứ tự/số call gốc; không phải sửa bậc6 rồi cộng tiếp |
 | 8 | Chọn prefix có điểm tốt nhất của trajectory gốc | BEST41,419363; main37,603383 | Chỉ xóa suffix; không sinh call thiếu hay cứu dừng sớm |
@@ -24,3 +24,5 @@ Bản đang hoàn thiện: đã có bậc1–4,7–8; oracle tên và chuỗi ca
 Tái tạo các replay: `.venv-full/bin/python scripts/diagnose_v10.py arm --root "$LIFEMATE_DATA_ROOT" --predictions outputs/v10-d/main-gold152-01.jsonl --output outputs/v10-d/main-gold-RECHECK.json`. Tái tạo bậc5/6: `scripts/diagnostic_oracles_v10.py --mode names` hoặc `--mode sequence`, cùng main MLX4bit/bank/budget, có khóa Mac; bốn chunk38 mẫu để mỗi bước≤45phút, hợp nhất đúng152ID trước chấm. Chi tiết oracle được ghi ở `oracle_interventions`; không upload bất kỳ nhãn nào.
 
 Oracle tên đồng thời làm schema ngắn hơn, nên đây là can thiệp cung cấp tập tool đúng, không phải phép tách riêng hiệu ứng kiến thức khỏi độ dài prompt. Bậc6 ép tên của proposal nhưng không tạo argument khi model không đề xuất được; báo tỷ lệ thực thi đủ chuỗi để không gọi một oracle bị controller chặn là hoàn hảo.
+
+**Oracle tập tên đã đủ 152 (D-024):** main gold31,469298→50,540414, +19,071115đ, CI95[13,155127;25,172332], 41 thắng/4 thua/107 hòa; không timeout, lỗi schema hoặc hash. 83/152 chuỗi tên thực thi đúng hoàn toàn, còn10 false-empty. Trong gain, +3,289474đ đến từ biết đúng11 gold-empty, +15,781642đ từ141 mẫu cần hành động. Có102 lượt model bị oracle từ chối proposal; controller tiếp tục sửa theo luật cũ. Thêm oracle argument vào trajectory mới này đạt70,505430: đây là phép sửa kết hợp có nhãn, khác oracle argument trên control48,775063. Không cộng hai delta.

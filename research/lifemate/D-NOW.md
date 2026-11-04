@@ -1,10 +1,11 @@
-# D-NOW — v10 ACTIVE 2026-11-05T02:39:48+07:00
+# D-NOW — v10 ACTIVE 2026-11-05T02:59:53+07:00
 - Chỉ thị codex-v10-D.md + CHONG-QUEN-CONTEXT.md; codex/lifemate-autopilot; D6 chưa xong.
-- D0/D1/D3/D4 hoàn tất; D2 thiếu names/sequence/mainMacAudio; D5 đã chốt H1/H2 + Lpilots.
-- Bước kế tiếp: theo dõi names4chunk38, ghép152 và chấm; supervisor tiếp sequence; mainaudio plan01 sau nhả lock.
+- D0/D1/D3/D4/D5 hoàn tất; D2 thiếu sequence/mainMacAudio; D6 chờ hai phép đo này.
+- Bước kế tiếp: theo dõi sequence4×38 và chấm; oracle supervisor xong thì claim main-audio-plan-01.json.
 - Mac D d10-main-oracle-chunks-03 RUNNING PID6842/session2005, deadline04:28:07; auto nhả≤115min.
-- Plan outputs/v10-d/main-oracle-plan-03.json; status d10-main-oracle-chunks-03.status.json; stage main-oracle-names-part1-03.
+- Plan outputs/v10-d/main-oracle-plan-03.json; status d10-main-oracle-chunks-03.status.json; stage sequence-part1-03.
 - Mỗi chunk38≤45min; nếu budget_finished, tạo plan mới chỉ những stage chưa chạy; không rerun outputcomplete.
+- Names COMPLETE50.540414,+19.071115 CI[13.155127,25.172332];exactseq83/152; names+args70.505430; D-024.
 - H2 COMPLETE31.469298 giữnguyên,delta0 CI[0,0];13controlparity/139reuse, falseempty7→6 nhưngargwrong; D-023, loại/khôngaudio.
 - H1 L audio25.534670 vs17.881161,+7.653509 CI>0; falseempty32vs17 => chưaquaKagglegate; D-021.
 - L_done=true, L khôngmodeljob; phầnL .worktrees/train/research/lifemate/deep-research-v10.md, commit6da25e2.
@@ -20,5 +21,5 @@
 - Đĩa499GiB NORMAL; Kaggle D khôngjobrunning, acc2/5/7/8terminal; V2mainE5audio27.404971.
 - D6 draft deep-research-v10.md≤5trang; chờ oracle/mainMacAudio, ghép finalL rồi pause lịchD và chờngườidùng.
 - LịchD lifemate-v10-d-ch-n-o-n-m-i-gi ACTIVE; P/R PAUSED; đãviewD, chưapausekhiD6cònviệc.
-- Handoff outputs/handoff/research-v10.json; findingsD-000..023; outputv10-d local, khôngcommitaudio/labels/predictions.
-- Job D supervisor: d10-main-oracle-chunks-03; xong main-oracle-names-part1-03=complete; status outputs/v10-d/d10-main-oracle-chunks-03.status.json
+- Handoff outputs/handoff/research-v10.json; findingsD-000..024; output local, không commit labels/predictions.
+- Job D supervisor: d10-main-oracle-chunks-03; xong main-oracle-names-score-03=complete; status outputs/v10-d/d10-main-oracle-chunks-03.status.json

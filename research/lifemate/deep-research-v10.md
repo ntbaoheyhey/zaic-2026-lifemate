@@ -1,6 +1,6 @@
 # LifeMate v10 — Chẩn đoán D và hướng kỹ thuật L
 
-**BẢN LÀM VIỆC — chưa xong D6.** Cập nhật05/11/2026; chờ oracle tên/chuỗi, main audio cùng nền, empty ablation và bàn giao cuối của L. Phạm vi train/dev-A, không prediction public; chưa đổi BEST. Nguồn kết luận: `D-FINDINGS.jsonl` và `.worktrees/train/research/lifemate/L-FINDINGS.jsonl`. Số liệu là proxy D1, không tuyên bố scorer BTC hoàn toàn tương đương.
+**BẢN LÀM VIỆC — chưa xong D6.** Cập nhật05/11/2026; chờ oracle chuỗi và main audio cùng nền. H2 và phần L đã hoàn tất. Phạm vi train/dev-A, không prediction public; chưa đổi BEST. Nguồn kết luận: `D-FINDINGS.jsonl` và `.worktrees/train/research/lifemate/L-FINDINGS.jsonl`. Số liệu là proxy D1, không tuyên bố scorer BTC hoàn toàn tương đương.
 
 ## 1. Hệ thống thật và mười kết luận
 
@@ -36,11 +36,11 @@ Chi tiết và lệnh tái tạo: `d0-system-walkthrough.md`, `d1-measurement.md
 | T4 audio, BEST→mainE5 | 22,73→27,40 | +4,67 CI95[−0,27;10,18]; không kết luận từ hiệu số đơn thuần |
 | Mac BEST, audio→gold | 17,88→32,25 | Tổng ảnh hưởng transcript và bỏ thời gian ASR |
 | Mac main, audio→gold | Chờ →31,47 | Không lấy27,40T4 để trừ31,47Mac |
-| Main gold, oracle tập tên / oracle chuỗi | Chờ / chờ | Chỉ cung cấp tên; LLM sinh argument, không upload nhãn |
+| Main gold, oracle tập tên / oracle chuỗi | 50,54 / chờ | Chỉ cung cấp tên; LLM sinh argument, không upload nhãn |
 | BEST gold→oracle argument / prefix | 32,25→54,73 /41,42 | Hai can thiệp độc lập trên cùng control |
 | Main gold→oracle argument / prefix | 31,47→48,78 /37,60 | Hai can thiệp độc lập trên cùng control |
 
-Không có phép cộng hợp lệ biến các nhánh thành90. Oracle chuỗi đã biết số call nên bao gồm thông tin điểm dừng; prefix chỉ xóa phần thừa, không cứu thiếu call. Gold replay100 chỉ chứng minh quỹ đạo gold hợp lệ. Chi tiết định nghĩa và provenance: `d2-oracle-ladder.md`.
+Oracle tập tên tăng +19,07đ, CI95[13,16;25,17]; gồm +3,29đ từ biết đúng mẫu gold-empty và +15,78đ ở nhóm cần hành động. Tập tên đúng cũng làm schema ngắn hơn. Replay thêm argument gold trên trajectory này đạt70,51 (D-024). Không có phép cộng hợp lệ biến các nhánh thành90. Oracle chuỗi đã biết số call nên bao gồm thông tin điểm dừng; prefix chỉ xóa phần thừa, không cứu thiếu call. Gold replay100 chỉ chứng minh quỹ đạo gold hợp lệ. Chi tiết định nghĩa và provenance: `d2-oracle-ladder.md`.
 
 Năm nhóm lớn nhất của **main gold**, denominator152; trần cuối là thay cả trajectory của nhóm bằng gold, không phải gain dự báo của một module:
 
@@ -64,7 +64,7 @@ Không có bằng chứng scorer/runtime tự làm gold sai; không có nhãn fi
 | H2: nhắc lại đúng nhánh dừng rỗng ban đầu | Delta0,CI95[0;0];13controlkhớp,139mẫu ngoài nhánh giữ nguyên. False-empty7→6 nhưng chuyển sangsaiargument; true-empty6/11khôngđổi. Loại biến thể, không audio (D-023). |
 | L: BoN train12×5 và grammar generation | BoN41,67→45,83, chỉ1mẫu được thêm0,5; số mẫu đúng hoàn toàn5/12 không đổi. Chưa đủ bằng chứng để scale model chưa sửa. Grammar cả3cặp output giống nhau và đúng schema/semantic; chưa có gain. D-020/L-0024/0026. |
 
-D5 chọn hai giả thuyết; không mở vòng tuning mới trên dev-A. D5 ghi rõ giữ/loại/chưa đủ bằng chứng sau kết quả cuối.
+D5 đã kết thúc với hai giả thuyết và hai pilot của L; quyết định giữ/loại/chưa đủ bằng chứng ở bảng trên. Không mở thêm vòng tuning trên dev-A.
 
 ## 4. Pipeline đề xuất từ L
 
@@ -87,12 +87,12 @@ L-0009/0014; tài liệu nguồn và trích dẫn trong L2. Dự phòng: giữ c
 
 | Ưu tiên / ngày | Thí nghiệm và tiêu chí giữ | GPU-device-hours dự kiến |
 |---|---|---:|
-| 1 —06–07/11 | RetrievalT4 cùngcontrol nếu Macaudio qua gate; giữ theoCI95 dưới>0, không thêm schema/replay lỗi, báo empty/timeout riêng | ≤4, mộtjob2T4≤2h |
+| 1 —06–07/11 | Sửa retrieval/stop trên train trước; chỉ xác nhận T4 cùng control khi Mac audio đạt cổng empty≤+2. Giữ nếu cận dưới CI95>0, không thêm lỗi schema/replay; báo empty/timeout riêng | ≤4, mộtjob2T4≤2h |
 | 2 —07–09/11 | Grounding hoặc stop/ask riêng trêntrain-heldout; giữ khi state vàscore tăng, không chỉ giảmempty | ≤2 mỗi pilot |
-| 3 —09–11/11 | Sau sửa grounding, chỉ khi pilot mới có thêm quỹ đạo đúng:256train×4rollout, replay/audit, SFTngắn, heldout paired; không có quỹ đạo đúng thì sửa dữ liệu trước | Sinh4,27–8,53 theo giả định15–30s/rollout; SFT≤2/pilot |
+| 3 —09–11/11 | Sau sửa grounding, kiểm 64 train×4 rollout trước. Chỉ tăng lên 256 khi có quỹ đạo đúng mới; replay/audit, SFT ngắn, heldout paired. Không có quỹ đạo đúng thì sửa dữ liệu trước | Sinh4,27–8,53 theo giả định15–30s/rollout; SFT≤2/pilot |
 | 4 —11–13/11 | ASRcontext/n-best cócăn cứ từgap cùngnền; grammar chỉ khipaired không giảmsemantic | ≤2 mỗi ablation |
 | 5 —14–16/11 | Regression/replay, latencyA30 nếu có quyền truy cập, đóng gói/provenance | Theo quota/thiết bị thật; không thuêGPU |
 
 Không train full trước đúng lệnh “train full”. Không đổiBEST trong đợt nghiên cứu. Inference cần watchdog30s; mọi latencyMac không phảiA30. Notebook/dataset private; người dùng chia sẻ group **“Zalo AI Challenge 2026”** khi có artifact mới cần BTC truy cập.
 
-**Mục tiêu90 chưa được dữ liệu hiện có hỗ trợ.** Gold chỉ31–32 cho cấu hình hiện tại, retrievalgold40,75, sửa toàn argument cùng cấu trúc còn dưới55. Muốn90 cần sửa đồng thời ý định, grounding, quỹ đạo, dừng và audio; chưa có thí nghiệm đo mức tăng tổng đó. L đã hoàn tất và nhả Mac; D còn các phép đo đang chạy. Chốt báo cáo xong sẽ tạm dừng lịchD và chờ lựa chọn hướng, không tự mở train full.
+**Mục tiêu90 chưa được dữ liệu hiện có hỗ trợ.** Gold chỉ31–32 cho cấu hình hiện tại, retrievalgold40,75; oracle tập tên50,54 và thêm argument gold lên70,51. Các số có nhãn đúng không phải điểm triển khai. Muốn90 cần sửa đồng thời ý định, grounding, quỹ đạo, dừng và audio; chưa có thí nghiệm đo mức tăng tổng đó. L đã hoàn tất phần kỹ thuật và nhả Mac; D còn các phép đo oracle và main audio đang chạy. Chốt báo cáo xong sẽ tạm dừng lịchD và chờ lựa chọn hướng, không tự mở train full.
