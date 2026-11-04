@@ -1,0 +1,42 @@
+{
+  "id": "v71-a-llm-fast-a152-01",
+  "partition": "dev-A-audio",
+  "kind": "kaggle-lora-audio",
+  "platform": "kaggle",
+  "account": "acc2",
+  "gpu": "Tesla T4 x2",
+  "dtype": "float16",
+  "status": "failed-before-first-sample",
+  "samples_completed": 0,
+  "samples_requested": 152,
+  "quality_claim": false,
+  "retention_decision": null,
+  "control": "v7-c-asr2-a152-01",
+  "adapter": "llm-ft-fast-01",
+  "notebook_sha256": "094178cbfb846f6ce1411a09662274ae9129d5738d0f20894a394ab60da82df5",
+  "runtime": {
+    "gpu_name": "Tesla T4",
+    "torch_version": "2.11.0+cu130",
+    "cuda_version": "13.0",
+    "dtype": "float16",
+    "python_version": "3.13.16",
+    "packages": {
+      "transformers": "5.13.0",
+      "tokenizers": "0.22.2",
+      "accelerate": "1.12.0",
+      "numpy": "2.1.3"
+    },
+    "seed": 2026,
+    "attention_backend": "memory-efficient"
+  },
+  "failure": {
+    "observed": "EOFError while parent awaited spawned worker initialization",
+    "cause": "not yet identified; worker exception absent from returned log",
+    "stage": "after base/ASR weight load, before readiness handshake"
+  },
+  "gpu_hours_actual": 0.13,
+  "gpu_hours_precision": 0.01,
+  "quota_remaining_after": 22.72,
+  "retry": "new job with bounded startup stage/error-frame diagnostics; preserve this output",
+  "recorded_at": "2026-11-04T12:06:45+07:00"
+}

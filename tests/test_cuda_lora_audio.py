@@ -1,13 +1,16 @@
 import hashlib
+import io
 import json
 import struct
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from cuda_lora_audio import contained, verify_adapter
+from cuda_lora_audio import LoraCudaAudioSample, contained, verify_adapter
 from kaggle_preflight import preflight
 
 
@@ -95,6 +98,43 @@ class AdapterProvenanceTests(unittest.TestCase):
     def test_path_traversal_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "escapes"):
             contained(self.root, "../another-run.json")
+
+
+class AdapterStartupTests(unittest.TestCase):
+    def test_worker_failure_records_stage_without_private_exception_text(self):
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "startup.jsonl"
+
+            def fail(instance, settings):
+                instance._startup_event("load-peft")
+                raise ValueError("private input and credential must not be logged")
+
+            output = io.StringIO()
+            with (
+                patch("cuda_lora_audio.platform.system", return_value="Linux"),
+                patch("cuda_lora_audio.Path.is_dir", return_value=True),
+                patch.dict("os.environ", {"LIFEMATE_LORA_STARTUP": str(target)}),
+                patch.object(LoraCudaAudioSample, "_initialize", fail),
+                redirect_stdout(output),
+                self.assertRaises(ValueError),
+            ):
+                LoraCudaAudioSample({})
+            records = [json.loads(line) for line in target.read_text().splitlines()]
+            self.assertEqual(records[-1]["stage"], "load-peft")
+            self.assertEqual(records[-1]["error_type"], "ValueError")
+            self.assertEqual(records[-1]["frames"][-1]["function"], "fail")
+            for text in [target.read_text(), output.getvalue()]:
+                self.assertNotIn("private input", text)
+                self.assertNotIn(folder, text)
+
+    def test_startup_guard_still_rejects_model_execution_on_mac(self):
+        with (
+            patch("cuda_lora_audio.platform.system", return_value="Darwin"),
+            patch.object(LoraCudaAudioSample, "_initialize") as initialize,
+            self.assertRaisesRegex(RuntimeError, "only on Kaggle"),
+        ):
+            LoraCudaAudioSample({})
+        initialize.assert_not_called()
 
 
 class AdditionalDatasetPreflightTests(unittest.TestCase):

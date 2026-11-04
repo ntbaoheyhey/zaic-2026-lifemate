@@ -5,6 +5,7 @@ import json
 import math
 import os
 import platform
+import traceback
 from pathlib import Path
 
 import submission_entrypoint
@@ -82,14 +83,49 @@ class LoraCudaAudioSample(CudaAudioSample):
     def __init__(self, settings):
         if platform.system() != "Linux" or not Path("/kaggle").is_dir():
             raise RuntimeError("Adapter model execution is authorized only on Kaggle")
+        self.startup_stage = "verify-adapter"
+        try:
+            self._initialize(settings)
+        except Exception as error:
+            # Startup has no sample. Still omit exception text and source lines,
+            # which can contain private paths or input values.
+            self._startup_event(
+                "failed",
+                error_type=type(error).__name__,
+                frames=[
+                    {
+                        "file": Path(frame.filename).name,
+                        "line": frame.lineno,
+                        "function": frame.name,
+                    }
+                    for frame in traceback.extract_tb(error.__traceback__)[-12:]
+                ],
+            )
+            raise
+
+    def _startup_event(self, stage, **details):
+        if stage != "failed":
+            self.startup_stage = stage
+        record = {"stage": self.startup_stage, "event": stage, **details}
+        encoded = json.dumps(record, sort_keys=True)
+        print("LIFEMATE_LORA_STARTUP " + encoded, flush=True)
+        target = os.environ.get("LIFEMATE_LORA_STARTUP")
+        if target:
+            with Path(target).open("a") as stream:
+                stream.write(encoded + "\n")
+
+    def _initialize(self, settings):
+        self._startup_event("verify-adapter")
         spec_path = Path(__file__).resolve().parent.parent / "llm-adapter.json"
         spec = json.loads(spec_path.read_text())
         adapter, audit = verify_adapter(os.environ["LIFEMATE_LORA_INPUT"], spec)
         if importlib.metadata.version("peft") != spec["peft_version"]:
             raise ValueError("PEFT version differs from the frozen control runtime")
+        self._startup_event("load-base-and-asr")
         super().__init__(settings)
         from peft import PeftModel
 
+        self._startup_event("load-peft")
         base_count = self.tensor_count
         self.backend.model = PeftModel.from_pretrained(
             self.backend.model,
@@ -98,6 +134,7 @@ class LoraCudaAudioSample(CudaAudioSample):
             autocast_adapter_dtype=False,
             local_files_only=True,
         ).eval()
+        self._startup_event("audit-loaded-tensors")
         self.tensor_count = sum(p.numel() for p in self.backend.model.parameters())
         if self.tensor_count != base_count + audit["adapter_parameters"]:
             raise ValueError("Loaded adapter tensor count differs from its headers")
@@ -118,8 +155,10 @@ class LoraCudaAudioSample(CudaAudioSample):
             "base_llm_parameters": base_count,
         }
         self.backend.prefix_cache = CudaPrefixCache(exact_boundary=True)
+        self._startup_event("synthetic-warmup")
         self.warmup_seconds = synthetic_warmup(self.backend, self.asr)
         self.reset_memory_peak()
+        self._startup_event("ready")
 
     def __call__(self, row, publish):
         result = super().__call__(row, publish)
