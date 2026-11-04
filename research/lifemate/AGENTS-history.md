@@ -48,3 +48,21 @@
 - Không commit data/audio/weights/adapter/raw/prediction/secret; aggregate journal được phép; đường dẫn repo tương đối. Diagnostic≤40 dòng, log chỉ tail5; không raw transcript/trace trừ một mẫu train/dev-A đang soi.
 - Lỗi lặp3 lần: ghi blocker, chuyển task, quay lại đúng một lần; việc cấm ghi một dòng. Mỗi BEST đổi/khi dừng cập nhật báo cáo Việt, draft PR#7; chat≤15 dòng; không tự đặt mốc BTC chưa xác minh.
 - HANDOFF: Đang làm; BEST; Đã xong; Kế tiếp; Kaggle; Ngân sách; Reservation của phiên submission; Đã bỏ qua vì bị cấm; Việc người dùng làm.
+
+## Trước chuyển v9 — 04/11/2026
+
+# LifeMate — Phiên P
+- P làm ở repo chính, nhánh `codex/lifemate-autopilot`: đánh giá Kaggle, BEST, submission, notebook và Docker.
+- Đầu mỗi lượt đọc `research/lifemate/INBOX-P.md`; làm mục `[mới]`, ghi nhận vào `research/lifemate/P-NOW.md` rồi đánh dấu đã nhận.
+- Chỉ thị hiện hành: `research/lifemate/codex-v9-P.md`; bộ nhớ làm việc duy nhất: `research/lifemate/P-NOW.md` (≤30 dòng).
+- Đọc P-NOW, các trường state cần và `outputs/handoff/kaggle-claims.json`; viết lại P-NOW sau mỗi bước có kết quả.
+- Luật đầy đủ: `research/lifemate/codex-v8-P.md`, `research/lifemate/codex-v7.2-accounts.md`; lịch sử: `research/lifemate/AGENTS-history.md`.
+- R làm riêng ở `.worktrees/train`, giao ứng viên qua `outputs/handoff/candidates.json`; không sửa worktree, state hoặc job R.
+- Mọi model chạy trên Kaggle; so cùng T4×2/FP16/pip. Mac chỉ code, test, CLI, chấm nhẹ, đóng gói và Docker/CPU structural.
+- Claim mkdir/atomic trước push; mỗi account một GPU job, P tối đa3 account; kiểm quota và quyền truy cập thật, status cách≥10phút, không push trùng.
+- Notebook/dataset private; không upload nhãn/final_state, không tuning public; một ToolEnv/mẫu, giữ actual calls, watchdog30, LLM<5B/tổng<6B.
+- Không model Mac, dọn disk, helper/subagent, browser, merge main, force-push, chi tiền, portal/Drive hoặc tạo lịch mới.
+- Giữ đúng một lịch A mỗi giờ theo v8.1/P-NOW; khi chờ job tiếp tục theo dõi, không kết thúc lượt. Lệnh dừng: dừng lịch, không huỷ job Kaggle.
+- Không sửa snapshot/output cũ; state atomic, một journal/run; không commit dữ liệu/audio/weights/prediction/secret hoặc đường dẫn tuyệt đối.
+- Commit/push đúng file của P lên nhánh autopilot; code phải qua full unittest có LIFEMATE_DATA_ROOT và Ruff; cập nhật draft PR#7 khi cần.
+- Hạn mềm chỉ là lưới an toàn cho A30, không giữ nếu điểm giảm; không suy số A30 từ T4. Chỉ train full khi người dùng nhắn đúng “train full”.
