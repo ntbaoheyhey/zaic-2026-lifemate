@@ -12,6 +12,7 @@
 - Không còn job/claim R Kaggle hoặc Mac chạy; mac-model.lockdir đã nhả.
 - Chờ P: PAUSED19:38, V2 chưa push; nguồn main403 vớiacc1–4,ASR403 vớiacc8; cần share group private đúng chỉ thị P.
 - Bước kế tiếp R5: chỉ thử recipe LoRA MLX≤1h sau kết quả P/V2; R6 chờ bằng chứng tên riêng qua điểm agent; không train full.
-- Đĩa518,5GiB NORMAL; dùng disk_guard --root ../.. khi ở worktree. Staging R guard2h,chi tiết outputs/v9-r-cleanup-deferred.local.json.
+- Đĩa518,6GiB NORMAL; dọn smoke lỗi s2-02 (0.117GiB file),tombstone+ledger;gói còn lại guard2h. Disk guard dùng `--root ../..`.
 - P đã nhận disk-requests audit staging P/root symlink; không sửa file/state/job P, BEST hoặc submission.
 - Kiểm code:658unittest có data BTC +Ruff475file PASS trước chốt; journal một dòng/run,không raw data trong Git.
+- Code/kết quả f9fa9a3 đã push train; hash ASR BEST FP16/MLX kiểm sau cleanup PASS; không còn khóa model/cleanup R.

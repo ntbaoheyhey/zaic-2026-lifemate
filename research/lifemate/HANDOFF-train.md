@@ -13,5 +13,5 @@
 - Dev-A chỉ audit luật đã khóa:repair score+0,2193/read−0,2193;không tuning hoặc chọn luật bằng dev-A.
 - Không còn job R chạy; khóa Mac đã nhả; P PAUSED19:38,V2 chưa push. R5 chờ V2,R6 chờ điểm agent ASR;không train full.
 - Notebook/dataset giữ private; người dùng cần Share group Zalo AI Challenge 2026 quyền xem theo yêu cầu source-access của P.
-- Đĩa518,5GiB NORMAL; disk_guard root thật báo staging;R bảo vệ thư mục có file sửa<2h,ghi cleanup-deferred;P nhận disk-requests,không xoá đồ P.
+- Đĩa518,6GiB NORMAL;dọn2file smoke lỗi R s2-02,0,117GiB file,có tombstone/ledger/private source;gói mới guard2h;P nhận disk-requests,không xoá đồ P.
 - Code có658unittest data BTC và Ruff475file PASS; source Mac run đã lưu hash/snapshot local;không weights/data/prediction/secret trong Git.
