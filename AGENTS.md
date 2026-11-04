@@ -1,6 +1,7 @@
-# LifeMate v7 — Phiên A; trial Kaggle đã chạy, đang tạm dừng
+# LifeMate v7 — Phiên A; tiếp tục xử lý trial Kaggle hiện tại
 
-- Chỉ thị mới nhất: người dùng xác nhận “Tạo bản submission thử trên Kaggle, cho phép bỏ gate hiện tại” và “tiếp tục đẩy lên”. A đã khởi tạo đúng một bản private634 ASR2 trên acc3: v7-a-pub-asr2-trial-01, version1, RUNNING lúc08:51:28 ngày04/11. Giữ model/source/runtime/watchdog30; không đổi BEST. A đã lưu HANDOFF rồi dừng, user_paused=true, lịch A PAUSED; job remote tiếp tục, không mở việc khác.
+- Chỉ thị mới nhất v7.1: `research/lifemate/codex-v7.1-A.md` ghi đè mọi phần xung đột bên dưới; A tiếp tục đầy đủ A0–A6, user_paused=false, bật lại đúng lịch A mỗi giờ; control mới là BEST ASR2 FP16 + LLM gốc trên acc1, theo dõi trial acc3 hiện có; A được cập nhật kết quả vào cuda.json và bảng public-submissions.md theo v7.1. Không dọn disk, không tạo job trùng.
+- Chỉ thị mới nhất: người dùng nhắn “tiếp tục việc của bạn, không cần dọn disk”. A tiếp tục xử lý đúng trial v7-a-pub-asr2-trial-01 trên acc3, version1 private, RUNNING lúc09:01:42 ngày04/11; user_paused=false, lịch A vẫn PAUSED. Giữ ngoại lệ bỏ gate chỉ trial này, model/source/runtime/watchdog30 và BEST. Không dọn disk, không mở lại nghiên cứu khác hoặc tạo job trùng.
 - Nguồn: `research/lifemate/codex-v7-kaggle-follow-up.md` ghi đè phần xung đột của `research/lifemate/codex-v7-A.md`; các luật còn lại giữ nguyên. Lệnh dừng mới nhất ưu tiên hơn yêu cầu chạy liên tục trong prompt cũ.
 - A làm một mình ở repo chính, chỉ commit/push `codex/lifemate-autopilot`, cập nhật draft PR #7; không helper/subagent/AI khác, orchestrator, trình duyệt hoặc lịch mới.
 - Mọi model run trên Kaggle. Mac chỉ git, code, test/Ruff, preflight, đóng gói, Kaggle CLI, chấm prediction CPU nhẹ, Docker build và CPU2 kiểm cấu trúc.
