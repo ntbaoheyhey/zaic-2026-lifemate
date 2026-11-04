@@ -95,6 +95,7 @@ def runtime_config(config):
         "context_limit",
         "soft_stop_seconds",
         "min_generation_seconds",
+        "soft_deadline_seconds",
         "fewshot_token_budget",
         *BOOLEAN_FLAGS,
     }
@@ -157,6 +158,14 @@ def runtime_config(config):
         )
     ):
         raise ValueError("Native-only options cannot be attached to baseline")
+    soft = result.get("soft_deadline_seconds", 0)
+    if (
+        not isinstance(soft, (int, float))
+        or not math.isfinite(soft)
+        or not 0 <= soft < result["timeout"]
+        or (soft and result["controller"] != "native")
+    ):
+        raise ValueError("Invalid native soft deadline; must be below the hard timeout")
     return result
 
 

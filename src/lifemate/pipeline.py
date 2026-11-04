@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import math
 import time
 
 from .agent import run_agent
@@ -30,6 +31,7 @@ def run_sample(
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
     min_generation_seconds=0.0,
+    soft_deadline_seconds=0.0,
     asr_aware_prompt=False,
     current_read_prompt=False,
     batch_grounded_reads=False,
@@ -50,7 +52,10 @@ def run_sample(
     if batch_grounded_reads and controller != "native":
         raise ValueError("batch-grounded-reads supports native only")
     if (
-        block_repeated_calls or soft_stop_seconds or min_generation_seconds
+        block_repeated_calls
+        or soft_stop_seconds
+        or min_generation_seconds
+        or soft_deadline_seconds
     ) and controller != "native":
         raise ValueError("latency controls support native only")
     if normalize_arguments and controller != "native":
@@ -63,17 +68,25 @@ def run_sample(
         raise ValueError(
             "recheck-empty-done supports baseline and native controllers only"
         )
+    if (
+        not isinstance(soft_deadline_seconds, (int, float))
+        or not math.isfinite(soft_deadline_seconds)
+        or not 0 <= soft_deadline_seconds < timeout
+    ):
+        raise ValueError("soft-deadline-seconds must be zero or below the hard timeout")
     started = time.monotonic()
+    soft_deadline = started + soft_deadline_seconds if soft_deadline_seconds else None
+    deadline = soft_deadline if soft_deadline is not None else started + timeout
     asr_start = started
     mapping, segments = None, []
     fewshot_backend = None
     try:
         if asr is not None:
-            mapping, segments = transcribe_row(
-                row, root, split, asr, deadline=started + timeout
-            )
+            mapping, segments = transcribe_row(row, root, split, asr, deadline=deadline)
         asr_seconds = time.monotonic() - asr_start if asr is not None else 0.0
         item = make_input(row, split, mapping if asr is not None else transcripts)
+        if soft_deadline is not None and time.monotonic() >= soft_deadline:
+            raise TimeoutError("Soft sample budget exhausted before agent")
         if fewshot_bank is not None:
             from .fewshot import FewShotBackend
 
@@ -114,6 +127,8 @@ def run_sample(
             options["soft_stop_seconds"] = soft_stop_seconds
         if min_generation_seconds:
             options["min_generation_seconds"] = min_generation_seconds
+        if soft_deadline is not None:
+            options["soft_deadline"] = soft_deadline
         if asr_aware_prompt:
             options["asr_aware_prompt"] = True
         if current_read_prompt:
@@ -139,6 +154,13 @@ def run_sample(
             "error": f"{type(error).__name__}: {error}",
         }
         asr_seconds = elapsed if asr is not None else 0.0
+        if (
+            isinstance(error, TimeoutError)
+            and soft_deadline is not None
+            and time.monotonic() >= soft_deadline
+            and elapsed < timeout
+        ):
+            trace.update(stop_reason="soft_deadline", timed_out=False)
     total = time.monotonic() - started
     trace["agent_elapsed_seconds"] = (
         trace["elapsed_seconds"] if not trace.get("error") else 0.0
@@ -147,6 +169,9 @@ def run_sample(
     trace["asr_segments"] = segments
     trace["elapsed_seconds"] = round(total, 4)
     trace["timed_out"] = trace["timed_out"] or total >= timeout
+    if soft_deadline is not None:
+        trace["soft_deadline_seconds"] = soft_deadline_seconds
+        trace["soft_deadline_reached"] = trace["stop_reason"] == "soft_deadline"
     trace["controller"] = controller
     trace["execution_error"] = trace["stop_reason"] in {
         "input_error",

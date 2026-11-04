@@ -360,6 +360,7 @@ def run_agent(
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
     min_generation_seconds=0.0,
+    soft_deadline=None,
     asr_aware_prompt=False,
     current_read_prompt=False,
     batch_grounded_reads=False,
@@ -377,6 +378,15 @@ def run_agent(
     ):
         raise ValueError("min-generation-seconds must be finite and nonnegative")
     started = time.monotonic()
+    if soft_deadline is not None and (
+        not isinstance(soft_deadline, (int, float)) or not math.isfinite(soft_deadline)
+    ):
+        raise ValueError("soft deadline must be a finite monotonic timestamp")
+    deadline = (
+        min(started + timeout, soft_deadline)
+        if soft_deadline is not None
+        else started + timeout
+    )
     protocol = "xml"
     if hasattr(backend, "tokenizer"):
         protocol = native_protocol(getattr(backend.tokenizer, "chat_template", None))
@@ -428,8 +438,11 @@ def run_agent(
         if time.monotonic() - started >= timeout:
             reason = "timeout"
             break
+        if soft_deadline is not None and time.monotonic() >= deadline:
+            reason = "soft_deadline"
+            break
         if min_generation_seconds:
-            remaining = timeout - (time.monotonic() - started)
+            remaining = deadline - time.monotonic()
             if remaining < min_generation_seconds:
                 reason = "generation_budget_stop"
                 trace.append(
@@ -455,11 +468,24 @@ def run_agent(
             )
             soft_stop_requested = True
         try:
+            step_tokens = max_tokens
+            if soft_deadline is not None:
+                remaining = deadline - time.monotonic()
+                if remaining <= 0:
+                    reason = "soft_deadline"
+                    break
+                # Conservative token ceiling; the backend's stopping criterion
+                # also checks the same absolute deadline during generation.
+                step_tokens = min(max_tokens, max(1, int(32 * remaining)))
             reply = backend.complete(
-                messages, tools=tools, max_tokens=max_tokens, deadline=started + timeout
+                messages, tools=tools, max_tokens=step_tokens, deadline=deadline
             )
         except TimeoutError:
-            reason = "timeout"
+            reason = (
+                "soft_deadline"
+                if soft_deadline is not None and time.monotonic() < started + timeout
+                else "timeout"
+            )
             break
         except Exception as error:  # noqa: BLE001 - keep actual calls on backend failure
             reason = "backend_error"
@@ -474,6 +500,9 @@ def run_agent(
             break
         if time.monotonic() - started >= timeout:
             reason = "timeout"
+            break
+        if soft_deadline is not None and time.monotonic() >= deadline:
+            reason = "soft_deadline"
             break
         base_event = {
             "step": step,
@@ -542,6 +571,10 @@ def run_agent(
             if time.monotonic() - started >= timeout:
                 reason, finish = "timeout", True
                 trace.append({**event, "not_executed": "deadline"})
+                break
+            if soft_deadline is not None and time.monotonic() >= deadline:
+                reason, finish = "soft_deadline", True
+                trace.append({**event, "not_executed": "soft_deadline"})
                 break
             if len(env.get_tool_calls()) >= max_calls:
                 reason, finish = "max_calls", True

@@ -1,0 +1,129 @@
+import unittest
+from unittest.mock import patch
+
+import test_audio_pipeline
+from prepare_submission_package import best_config
+from submission_entrypoint import runtime_config
+from test_baseline import CATALOG, FakeEnv, item
+from test_native_agent import NativeBackend, xml
+
+from lifemate.native_agent import run_agent
+from lifemate.pipeline import run_sample
+
+
+class SoftDeadlineTests(unittest.TestCase):
+    def test_expiry_during_generation_keeps_completed_calls(self):
+        clock = [0.0]
+        budgets = []
+
+        class Backend(NativeBackend):
+            def complete(self, *args, **kwargs):
+                budgets.append((kwargs["max_tokens"], kwargs["deadline"]))
+                if len(budgets) == 2:
+                    clock[0] = 24.0
+                    raise TimeoutError("generation deadline")
+                clock[0] = 20.0
+                return super().complete(*args, **kwargs)
+
+        env = FakeEnv()
+        with patch("time.monotonic", side_effect=lambda: clock[0]):
+            prediction, trace = run_agent(
+                item(), CATALOG, env, Backend([xml("light.list")]), soft_deadline=24
+            )
+        self.assertEqual(budgets, [(256, 24), (128, 24)])
+        self.assertEqual(prediction["tool_calls"], env.get_tool_calls())
+        self.assertEqual(len(prediction["tool_calls"]), 1)
+        self.assertEqual(prediction["state_hash"], env.get_state_hash())
+        self.assertEqual(trace["stop_reason"], "soft_deadline")
+        self.assertFalse(trace["timed_out"])
+
+    def test_asr_exhausts_budget_before_first_agent_step(self):
+        clock = [100.0]
+        backend = NativeBackend([])
+
+        def transcribe(*args, deadline):
+            self.assertEqual(deadline, 124)
+            clock[0] = deadline
+            raise TimeoutError("ASR deadline")
+
+        with (
+            patch("time.monotonic", side_effect=lambda: clock[0]),
+            patch("lifemate.pipeline.transcribe_row", side_effect=transcribe),
+        ):
+            pred, trace, _ = run_sample(
+                test_audio_pipeline.AudioTests().row(),
+                "train",
+                ".",
+                CATALOG,
+                FakeEnv(),
+                backend,
+                asr=object(),
+                controller="native",
+                soft_deadline_seconds=24,
+            )
+        self.assertEqual(backend.messages, [])
+        self.assertEqual(pred["tool_calls"], [])
+        self.assertEqual(trace["stop_reason"], "soft_deadline")
+        self.assertFalse(trace["timed_out"])
+        self.assertEqual(trace["elapsed_seconds"], 24)
+
+    def test_no_expiry_and_disabled_flag_preserve_control_exactly(self):
+        results = []
+        for options in ({}, {"soft_deadline": None}, {"soft_deadline": 24}):
+            backend = NativeBackend([xml("light.list"), "Done"])
+            with patch("time.monotonic", return_value=0):
+                pred, trace = run_agent(item(), CATALOG, FakeEnv(), backend, **options)
+            results.append((pred, trace, backend.messages, backend.tools))
+        self.assertEqual(results[0], results[1])
+        self.assertEqual(results[0], results[2])
+
+    def test_no_next_call_in_a_batch_after_deadline(self):
+        clock = [0.0]
+
+        class Env(FakeEnv):
+            def call(self, *args, **kwargs):
+                result = super().call(*args, **kwargs)
+                clock[0] = 24
+                return result
+
+        backend = NativeBackend(
+            [xml("light.list") + xml("light.set", id="l1", power="on")]
+        )
+        env = Env()
+        with patch("time.monotonic", side_effect=lambda: clock[0]):
+            prediction, trace = run_agent(
+                item(), CATALOG, env, backend, soft_deadline=24
+            )
+        self.assertEqual(len(prediction["tool_calls"]), 1)
+        self.assertEqual(trace["stop_reason"], "soft_deadline")
+        self.assertFalse(trace["timed_out"])
+
+    def test_hard_overrun_stays_timeout_and_expired_start_never_generates(self):
+        class Backend(NativeBackend):
+            def complete(self, *args, **kwargs):
+                clock[0] = 31
+                raise TimeoutError("hard overrun")
+
+        clock = [0.0]
+        with patch("time.monotonic", side_effect=lambda: clock[0]):
+            _, trace = run_agent(
+                item(), CATALOG, FakeEnv(), Backend([]), soft_deadline=24
+            )
+        self.assertTrue(trace["timed_out"])
+        backend = NativeBackend([])
+        with patch("time.monotonic", return_value=25):
+            _, trace = run_agent(item(), CATALOG, FakeEnv(), backend, soft_deadline=24)
+        self.assertEqual(backend.messages, [])
+        self.assertEqual(trace["stop_reason"], "soft_deadline")
+
+    def test_portable_config_validates_deadline_without_changing_old_packages(self):
+        self.assertNotIn("soft_deadline_seconds", runtime_config({}))
+        config, _ = best_config(
+            {"controller": "native", "flags": ["--soft-deadline-seconds", "24"]}
+        )
+        self.assertEqual(config["soft_deadline_seconds"], 24)
+        for value in (-1, 30, 31, float("nan"), float("inf")):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                runtime_config({"soft_deadline_seconds": value})
+        with self.assertRaises(ValueError):
+            runtime_config({"controller": "baseline", "soft_deadline_seconds": 24})
