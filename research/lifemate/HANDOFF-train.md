@@ -10,7 +10,7 @@
 - acc8 v8-r-asrctx-h350-01 COMPLETE, paired350 provenance PASS. Tên64,09→74,03% (+9,94đpt), CER11,92→12,06%: không đạt cổng vì CER tăng; chưa giao ready. Dùng0,28h, còn29,72h; claim done.
 - acc8 v72-b-acc8-gpu-smoke-01 COMPLETE; artifact PASS: đúng2 T4, Internet, elapsed≤300s, không model. Claim done và journal đúng1 row. Quota CLI30,00h sau smoke, độ phân giải0,01h nên không suy ra runtime bằng0.
 ## Đã xong
-- Sửa metadata export theo phát hiện tích hợp của P: run.json và conversion manifest nhận cùng runtime Kaggle; 526unittest/Ruff PASS, chưa model Mac. Sửa chỉ snapshot mới fp16-02; đã báo qua candidates.json, chờ artifact full để xác minh.
+- Sửa metadata export theo phát hiện tích hợp của P: run.json và conversion manifest nhận cùng runtime Kaggle; 526unittest/Ruff PASS, chưa model Mac. Sửa chỉ snapshot mới fp16-02; đã báo qua candidates.json, artifact full đã xác minh PASS, finding của P resolved; chờ R1 trước giao ready.
 - Kiểm acc6 và paired smoke2 PASS đã ghi state/claims/journal; unittest513 PASS, Ruff lint/format PASS. Notebook/template lưu riêng, snapshot đã push giữ nguyên.
 - Lưu prompt v8 nguyên văn, cập nhật AGENTS/state/lịch. candidates.json đã có, chưa ứng viên ready.
 - Quota CLI15:47: acc1=21,49h; acc2=21,75h; acc3=22,03h; acc4=18,58h; acc5=26,54h; acc6=29,94h; acc7=25,83h; acc8=30h. Tổng196,16h, đã tính acc6 dùng được; job đang chạy tiếp tục trừ giờ. Reset07/11 07:00VN theo chỉ thị.
@@ -19,7 +19,7 @@
 - R2 code đã push9e09fe7; scorer paired350 kiểm hash/T4×2/FP16/context≤200, CER và recall tên environment/số. Recall tên này khác heuristic label-slot cũ, chỉ so hai arm cùng định nghĩa.
 - R5 hoàn tất research-v8.md; chọn context ASR và constrained decoding sau audit lỗi parser. Không có audio-LLM mới được xác nhận đủ language/license/tensor/latency để chạy.
 ## Kế tiếp
-- R0 smoke gộp acc8 và common2 acc5 COMPLETE/PASS; selected200/hash/T4×2/FP16/PEFT0.18.1 khớp. Full v8-r-main-merge-fp16-02 acc8 và common48-01 acc5 RUNNING18:20/18:21 sau claim quota cao nhất và preflight4 PASS; status tiếp18:35/18:36; mỗi job cap3600s. fp16-01 chưa push, giữ nguyên snapshot cũ.
+- R0 full v8-r-main-merge-fp16-02 acc8 COMPLETE/verified18:35:124 lớp merge/hash PASS, LLM4.539.265.536, tổng cùngASR khai báo5.477.274.112; metadata đồng nhất. Dùng0,09h/còn29,46h, claim done. Common48 acc5 COMPLETE18:37, loss0,06979343 vs fast0,08844079 trên cùng1262token/48mẫu/runtime; dùng0,16h/còn25,24h; không suy ra điểm audio. Không tải weights9GB về Mac.
 - R1 s2-03 acc6 COMPLETE/PASS16:49:2mẫu/arm,0timeout/0lỗi, tensor4.555.497.984; PEFT0.21.2/FP16/T4×2. Dùng0,11h, còn29,83h. Full150 đã push private đúng1lần trên acc6 lúc16:58, sau dataset READY; budget4h, preflight4 PASS, state/claim running. RUNNING18:12, status tiếp từ18:27:08.
 - Preflight đã bắt thiếu kernelspec ngay local;522tests/Ruff PASS. Tracked notebook đã format, AST không đổi; snapshot smoke đang chạy giữ nguyên. Smoke đạt mới full150; launcher local giữ cổng smoke/4h+dự phòng3h/atomic claim; gold không chứng minh nguyên nhân audio.
 - R3/R4 đã chuẩn bị postproc mặc định tắt và scorer replay1yếu tố; rule chỉ931train ngoàiheldout150. Tên1association, đọc3association không cần argument; không fuzzy ID. Chờ paired150 để đo F1/state/empty, không dùng calibration làm số chất lượng.
@@ -28,7 +28,7 @@
 ## Model và ngân sách
 - GitHub Git Operations phục hồi18:31; recovery push PASS, origin/codex/lifemate-train=0915b3f. Đã báo commit sửa metadata cho P qua candidates.json; blocker push resolved. Không merge repo chính hoặc sửa worktree P.
 - BEST P quản lý: C1+L3+E5+L5+ASR2, Kaggle dev-A22,73/public22,59; chưa qua cổng timeout. R không đổi BEST/submission hoặc dùng dev-A152 để chọn.
-- Fast llm-ft-fast-01 bị loại một lần vì chất lượng18,0519/delta−4,6784. ASR2 đã giao. Main48 selected200 đã đóng gói và claim; common token hash phải khớp fast48.
+- Fast llm-ft-fast-01 bị loại một lần vì chất lượng18,0519/delta−4,6784. ASR2 đã giao. Main48 selected200 đã đo khớp token hash fast48; chờ R1 để ghi needs và giao ready.
 - Pool acc1–acc8, R tối đa4 claim, mkdir/atomic trước mọi cập nhật/push; quota cao nhất đủ estimate+3h, không đọc accounts.json. Mỗi account1 GPU job; mọi model run/merge chỉ Kaggle.
 - Ba lỗi escape newline của lệnh resume inline đã xử lý bằng file riêng, không mutation trước lỗi. Không model Mac/dọn disk/helper/browser, không ghi BEST, main/force-push/portal/Drive.
 ## Việc người dùng làm
