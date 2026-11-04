@@ -1,18 +1,17 @@
-# Kaggle — v7.2, kiểm ngày 04/11/2026 lúc 10:11 VN
+# Kaggle — v7.2, đối chiếu 04/11/2026 11:52 VN
 
-Pool dùng chung acc1–acc7, tối đa ba tài khoản mỗi phiên. Mỗi lần push phải giữ chỗ qua `outputs/handoff/kaggle-claims.json` dưới khóa mkdir; chọn tài khoản rảnh, đã kiểm GPU và có quota cao nhất đủ ước tính + 3 giờ dự phòng. Không đọc `accounts.json` cũ.
+Pool acc1–acc7 dùng chung qua mkdir lock và claims atomic, tối đa3 account/phiên; chọn quota cao nhất đủ estimate+3h. Không đọc accounts.json. Quota trong bảng có thời điểm riêng, cần refresh trước claim.
 
 | Tài khoản | Token OK | CLI OK | GPU OK | Giờ còn | Ghi chú |
 |---|---|---|---|---:|---|
-| acc1 | OK | OK | T4×2 đã đo | 22.50h | A control đang chạy |
-| acc2 | OK | OK | T4×2 đã đo | 22.85h | Job gần nhất COMPLETE |
-| acc3 | OK | OK | T4×2 đã đo | 25.53h | A trial đang chạy |
-| acc4 | OK | OK | T4×2 đã đo | 19.96h | B train đang chạy |
-| acc5 | OK | OK | T4×2 đã đo | 27.55h | B smoke COMPLETE |
-| acc6 | OK | OK | Chờ smoke B | 30.00h | B đã claim kiểm CPU/GPU; không chạy trùng |
-| acc7 | OK | OK | T4×2 PASS | ≈30h | B xác minh GPU/Internet; cần refresh quota khi claim |
-
-Cả bảy token và lệnh CLI kernels/datasets đã kiểm; acc6–acc7 đã chuẩn hóa đường dẫn local `~/.kaggle-accN`. CPU/GPU smoke hai tài khoản mới do B giữ chỗ kiểm một lần; CPU cả hai đã PASS, GPU acc7 T4×2/Internet PASS theo output B. A tạm dừng theo người dùng trước khi xác minh kết quả GPU cuối của acc6. Tất cả notebook/dataset private; thêm group "Zalo AI Challenge 2026" quyền xem. Reset quota 07/11 lúc 07:00 VN.
+| acc1 | OK | OK | T4×2 | 21,79h | A control COMPLETE; quota trước claim A2 |
+| acc2 | OK | OK | T4×2 | 22,85h | A2 đã claim/push; quota trước chạy |
+| acc3 | OK | OK | T4×2 | 25,30h lúc10:25 | Trial A còn chạy; quota cần refresh |
+| acc4 | OK | OK | T4×2 | 18,58h | Main cũ B đã terminal; quota trước claim A2 |
+| acc5 | OK | OK | T4×2 | 27,23h lúc11:30 | Claim C convolution; không chạm |
+| acc6 | OK | OK | ERROR | 30h lịch sử | B đánh unavailable, chờ quyền GPU/phone |
+| acc7 | OK | OK | T4×2+Internet | Cần refresh | Claim B main-resume; không chạm |
+B onboarding acc7 CPU/GPU T4×2+Internet PASS; acc6 GPU ERROR thiếu nvidia-smi, giữ unavailable tới khi kiểm lại đạt. Notebook/dataset private; thêm group Zalo AI Challenge 2026 quyền xem.
 
 ## Lịch sử và hướng dẫn CLI
 
