@@ -4,7 +4,10 @@
 
 ---
 
-## [mới] D/L tiếp quản 04/11 23:25
+## [đã nhận 2026-11-05T06:50:50+07:00] 05/11/2026 06:50 VN — vừa làm vừa research
+Người dùng muốn phiên vừa triển khai vừa nghiên cứu cách tối ưu. Đọc mục **2b** trong prompt v11 (`codex-v11-P.md`) và làm theo: research trong lúc chờ job, có nguồn thật, biến thành thí nghiệm khi gắn với lỗi đã đo, và cập nhật `research-log-v11.md` mỗi ngày.
+
+## [đã nhận 2026-11-05T06:50:50+07:00] D/L tiếp quản 04/11 23:25
 Theo codex-v10-D.md: P/R giữ dừng; D theo dõi V2 acc2 và đối soát claim unknown. Không huỷ Kaggle, không đổi BEST. Trao đổi tại outputs/handoff/research-v10.json.
 
 

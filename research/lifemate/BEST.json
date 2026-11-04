@@ -1,6 +1,6 @@
 {
-  "id": "C1+L3+E5+L5+ASR2",
-  "commit": "3a107c8a5bc1b45767d2c45edb9483a9917d6fa5",
+  "id": "C1+L3+E5+L5+ASR2+MAIN200",
+  "commit": "d32ba5cf369fee9cd3c8d8fcf68627426ef1a18e",
   "controller": "native",
   "flags": [
     "--block-repeated-calls",
@@ -30,7 +30,42 @@
   "llm": {
     "model_key": "qwen3.5-4b",
     "precision": "4bit-mlx",
-    "adapter": null
+    "adapter": null,
+    "fine_tuned": true,
+    "base_model": "Qwen/Qwen3.5-4B",
+    "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "training_run": "v7-b-main-resume-01",
+    "training_run_sha256": "835f6d09084e8f769a20299c0829f98d631f2bff6b2dc9b541c9b8b33cffaec5",
+    "selected_checkpoint": "checkpoint-000200",
+    "handoff_id": "r-llm-main-200",
+    "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
+    "model_path": "models/v10-d-main-4bit",
+    "model_sha256": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+    "kaggle_source": {
+      "account": "acc8",
+      "ref": "gianghuongtruong/notebook-zaic26-v8-r-main-merge-fp16-02",
+      "version": 1,
+      "path": "merged-llm-fp16",
+      "private": true,
+      "kind": "kernel-output",
+      "artifact": "merged-fp16",
+      "files_sha256": {
+        "merges.txt": "a9d356d7bdf1ef4949e3e748e95b8e10ad9d4e2e838eddc38a0a7b6b94d1db8d",
+        "chat_template.jinja": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "model.safetensors": "904b82477d29fac91c9f8314ad4196b3e855f353f276238a21e075ba8f0dfddc",
+        "LICENSE": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+        "config.json": "c94cd026137f58191c3d2248ab3c862f4079e299c88f65f429710d9ae794274d",
+        "vocab.json": "ce99b4cb2983d118806ce0a8b777a35b093e2000a503ebde25853284c9dfa003",
+        "tokenizer.json": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+        "README.md": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb",
+        "video_preprocessor_config.json": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13",
+        "generation_config.json": "8e29eeb222454c2a417b17547a84aee206c110a033418b7c0342cd75e75d92a0",
+        "tokenizer_config.json": "316230d6a809701f4db5ea8f8fc862bc3a6f3229c937c174e674ff3ca0a64ac8",
+        "preprocessor_config.json": "27225450ac9c6529872ee1924fcb0962ff5634834f817040f444118116f4e516"
+      },
+      "run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c"
+    },
+    "tensor_elements": 4539265536
   },
   "inference": {
     "timeout": 30,
@@ -39,36 +74,76 @@
     "context_limit": 16384
   },
   "scores_mac": {
-    "dev_a_gold": 32.42585630743525,
-    "dev_a_audio": 18.283872560188353,
-    "timeouts_audio": 2,
-    "p95_audio_seconds": 27.3591
+    "dev_a_gold": 31.469298245614027,
+    "note": "Mac MLX4bit diagnostic60s; not Kaggle/A30 latency.",
+    "dev_a_audio": 23.863304093567248,
+    "timeouts_audio": 0
   },
   "evidence": {
-    "gold_run": "outputs/m4-l5-gold-v5-01.run.json",
-    "audio_run": "outputs/v7-a1-asr2-agent-audio-152-01.run.json",
-    "gold_summary": "research/lifemate/m4-l5-gold-v5-summary.json",
-    "audio_summary": "research/lifemate/v7-a1-asr2-agent-audio-summary.json",
-    "asr_summary": "outputs/v7-a1-asr2-mlx-152-01/summary.json",
-    "gold_note": "ASR-only change; unchanged LLM, prompt and few-shot bank keep the existing gold evidence."
+    "gold_run": "outputs/v10-d/main-gold152-01.run.json",
+    "kaggle_summary": "outputs/v10-d/v2-score.json",
+    "promotion_audit": "research/lifemate/v11-p1-promotion.json",
+    "public_reported_score": 26.44,
+    "public_use": "Consistency check only; not used to select or tune.",
+    "audio_run": "outputs/v10-d/main-audio152-01.run.json"
   },
   "training_render_needed": false,
   "training_bundle": "outputs/e5-training-bundle-v4-01",
-  "updated": "2026-11-04T05:48:29+07:00",
+  "updated": "2026-11-05T06:51:24+07:00",
   "retention": {
-    "rule": "v7-A section 2.1",
-    "delta_points": 3.465576820839978,
+    "rule": "v11-P P1 / v7 gain and empty guard; timeout nonincrease verified",
+    "delta_points": 4.674707602339181,
     "ci95": [
-      -1.7323398458266879,
-      8.95889344573555
+      -0.27467105263157915,
+      10.176260964912279
     ],
     "checks": {
       "gain": true,
       "empty_regression_at_most_two": true,
-      "timeouts_increase_at_most_three": true
+      "timeouts_increase_at_most_three": true,
+      "no_execution_errors": true,
+      "timeout_nonincrease": true
     },
-    "control_best_id": "C1+L3+E5+L5",
+    "control_best_id": "C1+L3+E5+L5+ASR2",
+    "empty_counts": {
+      "control": {
+        "samples": 152,
+        "gold_empty": 11,
+        "correct_empty": 3,
+        "score": 22.73026315789474
+      },
+      "candidate": {
+        "samples": 152,
+        "gold_empty": 11,
+        "correct_empty": 6,
+        "score": 27.404970760233912
+      },
+      "candidate_path": "outputs/v10-d/v2-results/paired-main/audio152-main-e5.jsonl",
+      "control_job": "outputs/kaggle/v7-c-asr2-a152-01",
+      "passed": true
+    },
     "dev_b_confirmation": "eligible-pending",
-    "final_candidate": false
+    "final_candidate": false,
+    "caveat": "CI95 lower bound is below zero; promotion uses delta>=2 rule, not statistically certain gain."
+  },
+  "scores_kaggle": {
+    "samples": 152,
+    "fewshot_token_budget": 2048,
+    "score": 27.404970760233912,
+    "timeouts": 3,
+    "execution_errors": 0,
+    "zero_call_samples": 14,
+    "p50_seconds": 15.122110320499814,
+    "p95_seconds": 28.516208132999964,
+    "empty_full_score": 6,
+    "artifacts_sha256": {
+      "audio152-main-e5.jsonl": "fe417536b88603dcf7f290cc234502fb0d816970e33d1c31c50ce81f1620ef9c",
+      "audio152-main-e5.traces.jsonl": "b22c5206bbbc7a5e0e0d46ea64fbe810c0c3731bd2b90fe1da88a82a06b69385",
+      "audio152-main-e5.run.json": "d0aac0f5890fb045255571935c22f12a6a94fae7c9bd5d8c91ec23ee4cec80ea",
+      "audio152-main-e5.summary.json": "bf3b031af58f0a0c12c93d7bd51aa575d6d22e595fba3b630445b4f413509319"
+    },
+    "provenance_verified": true,
+    "runtime": "T4x2/FP16/pip verified",
+    "summary": "outputs/v10-d/v2-score.json"
   }
 }

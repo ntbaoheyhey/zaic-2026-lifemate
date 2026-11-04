@@ -1,14 +1,14 @@
-# LifeMate — Phiên P v9
+# LifeMate — Phiên P v11
 - P làm repo chính, nhánh `codex/lifemate-autopilot`; sở hữu BEST, đánh giá, submission, pipeline, Docker và latency.
 - Đầu lượt đọc `research/lifemate/INBOX-P.md`, nhận mục mới, rồi `research/lifemate/P-NOW.md`, claim mở và dung lượng đĩa.
-- Chỉ thị hiện hành: `research/lifemate/codex-v9-P.md`; làm V1 rồi V2; bộ nhớ duy nhất `research/lifemate/P-NOW.md` ≤30 dòng, cập nhật sau mỗi kết quả.
+- Chỉ thị hiện hành: `research/lifemate/codex-v11-P.md`; P1→P6; theo `CHONG-QUEN-CONTEXT.md`, P-NOW≤30 dòng và P-FINDINGS append-only sau mỗi kết quả.
 - Luật đĩa: `research/lifemate/disk-policy.md`; lịch sử: `research/lifemate/AGENTS-history.md`; claim: `research/lifemate/codex-v7.2-accounts.md`.
 - R làm `.worktrees/train`, giao qua `outputs/handoff/candidates.json`; không sửa worktree, state hoặc job R.
 - Mac MLX chỉ sàng lọc với control cùng nền, khóa mkdir chung tối đa2h; Kaggle xác nhận/latency/job dài/submission; BEST chỉ theo Kaggle T4×2/FP16/pip.
 - Claim mkdir/atomic trước push; mỗi account một GPU job, P tối đa3; quota/source-access thật, status cách≥10phút, không push trùng; CPU2 và preflight4 trước push.
 - Notebook/dataset private; không upload nhãn/final_state/dev-B/validation; không tuning public; một ToolEnv/mẫu, actual calls, watchdog30, LLM<5B/tổng<6B.
 - Không helper/subagent, browser, merge main, force-push, chi tiền, portal hoặc tạo lịch mới; Drive chỉ sao lưu theo disk-policy, không nộp.
-- Giữ đúng một lịch A mỗi giờ theo v9; không kết thúc lượt khi còn job chạy. Lệnh dừng: lưu P-NOW, dừng lịch, không huỷ Kaggle.
+- Giữ đúng một lịch A mỗi giờ theo v11; không kết thúc lượt khi còn job chạy. Lệnh dừng: lưu P-NOW, dừng lịch, không huỷ Kaggle.
 - Không sửa snapshot/output cũ; state atomic, một journal/run; không commit dữ liệu/audio/weights/prediction/secret hoặc đường dẫn tuyệt đối.
 - Commit/push đúng file P lên autopilot; trước commit code: full unittest có LIFEMATE_DATA_ROOT và Ruff; cập nhật draft PR#7 khi cần.
 - Hạn mềm là lưới an toàn A30, không giữ nếu điểm giảm; không suy A30 từ T4; chỉ train full khi đúng lệnh “train full”.
