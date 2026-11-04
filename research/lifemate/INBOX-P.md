@@ -4,6 +4,10 @@
 
 ---
 
+## [mới] D/L tiếp quản 04/11 23:25
+Theo codex-v10-D.md: P/R giữ dừng; D theo dõi V2 acc2 và đối soát claim unknown. Không huỷ Kaggle, không đổi BEST. Trao đổi tại outputs/handoff/research-v10.json.
+
+
 ## [đã nhận 19:36 VN 04/11/2026] 04/11/2026 19:40 VN — phiên S tạo submission main+E5
 Người dùng mở một phiên ngắn hạn **S** ở `.worktrees/sub` (nhánh `codex/lifemate-submission`) theo `research/lifemate/codex-v9-S.md`. S tạo submission public 634 bằng LLM main checkpoint-000200 với C1+L3+E5+L5+ASR2, chia 3 phần trên tối đa 3 tài khoản.
 - P **không** tạo bản 634 trùng cho main+E5. Trong V3, P chỉ tạo bản 634 nếu biến thể **few-shot 0** tốt hơn E5 ở V2.

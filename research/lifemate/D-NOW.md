@@ -1,0 +1,12 @@
+# D-NOW — v10 ACTIVE 2026-11-04T23:22:05+07:00
+- Chỉ thị: codex-v10-D.md; chống quên: CHONG-QUEN-CONTEXT.md; nhánh codex/lifemate-autopilot.
+- Đang làm: mục 1 tiếp quản; D0 đọc luồng thực và D1 kiểm phép đo.
+- Đĩa: 510 GiB trống, NORMAL; không tải weights chưa cần.
+- Lịch D lifemate-v10-d-ch-n-o-n-m-i-gi ACTIVE mỗi giờ; P/R đã PAUSED; đã gửi INBOX-P và INBOX-R. Không sửa state/job R; không huỷ Kaggle.
+- V2 acc2 COMPLETE 23:22; tải nhẹ xong outputs/v10-d/v2-results; đang chấm bằng score_paired_main_audio.py.
+- Claim unknown acc5/7 COMPLETE→done; acc8 RUNNING 23:22, kiểm sau 23:32; không huỷ.
+- Mac không có lockdir lúc tiếp quản; repair P dở giữ nguyên.
+- Bước kế tiếp: replay gold train partition+dev-A và phân loại control gold; chuẩn bị main MLX cho bậc4.
+- Đầu ra: D-NOW.md, D-FINDINGS.jsonl; chưa có kết luận chuyên môn.
+- Chờ L trao đổi qua outputs/handoff/research-v10.json; không chờ để làm D0–D4.
+- Phạm vi: train/dev-A; không đọc dev-B, validation, prediction public; không train full/đổi BEST.
