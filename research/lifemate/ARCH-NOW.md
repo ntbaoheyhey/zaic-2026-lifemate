@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T05:54:04+07:00; disk 420 GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T06:00:50+07:00; disk 420 GiB.
 - Follow v13 section 5b and CHONG-QUEN-CONTEXT; no helpers/browser or edits to ENG worktree/claims.
 - Current: T030 REJECT fullreadiness; T033 CPU cause-only preparation approved. T014/T027 local assembly unchanged.
-- Next: review T032 exact CPU launch preparation and T033 source diagnosis when handed off; no duplicate polling.
+- Next: review T033 source freeze against T-033-REVIEW.md; await T032 terminal, no partial scores.
 - T030:6finiteupdates/9stages pass; exact continuation trainable/optimizer mismatch. Cause unresolved; T033 unchanged-recipe controls.
 - No active GPU/Mac model job at last claim audit; T030acc6failed/reconciled. Disk floor60GiB applies.
 - Waiting on user: TRAIN-target route clarification asked asynchronously earlier; no answer/transfer authority inferred.
@@ -19,9 +19,9 @@
 - T005 REJECT teacher pilot:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale or student use.
 - T024 KEEP sixliteraltemplate verifier50tasks; T026 baseline50/50success,100calls,0errors/timeouts,P9515.475386s; deprioritize expansion.
 - T004/T016 B3 archival gates failed; no runtime mask. T001 train10050.2381; below80 is not proof of recipe bug.
-- Phase0/1 complete:14-step candidate pipeline,50sources,4dossiers. No v13gain or Phase3/4 completion.
-- Team docs DRAFT pushed0524db3; accepted assembly plus execution/evaluation checklists onbus; no Phase4 claim.
-- T031 KEEP50/50valid,20/20semantic; all original histories empty. T032CPUprep approved for single-antecedent baseline; no model yet.
+- Phase0/1 complete:14-step candidate pipeline,52source records,4dossiers. No v13gain or Phase3/4 completion.
+- Team docs DRAFT pushed9517e4e; accepted assembly plus execution/evaluation checklists onbus; no Phase4 claim.
+- T031 KEEP50/50valid,20/20semantic; all original histories empty. T032exactplan63ed9941 Maclaunch approved; waitENGlaunch/terminal.
 - BEST main200+MMR30.557644 Kaggleaudio; A30unverified. T020 export is historical; final evidence refresh pending.
 - Schedules audited04:38: oneARCHhourly+oneENGhourly ACTIVE,6legacyPAUSED. ENGheartbeat current; no takeover.
-- last_seen: T001..013 decided; T014 running(CPUonly); T015..026 decided; T027 running(CPUonly); T028 designed; T029 decided; T030 decided; T031 decided; T032 running(CPUonly); T033 approved(CPUonly).
+- last_seen: T001..013 decided; T014 running(CPUonly); T015..026 decided; T027 running(CPUonly); T028 designed; T029 decided; T030 decided; T031 decided; T032 running(exactlaunchapproved); T033 approved(CPUonly).
