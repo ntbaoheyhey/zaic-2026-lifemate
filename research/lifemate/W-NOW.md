@@ -1,14 +1,14 @@
-# W-NOW — v12 nghiên cứu tài liệu
-- Cập nhật: 2026-11-05T21:53:28+07:00; W, worktree train, nhánh codex/lifemate-train.
-- Đã đọc codex-v12.md, CHONG-QUEN-CONTEXT.md, AGENTS.md và disk-policy.md.
-- Chỉ nguồn/web/code/log có sẵn; không model/train/dataset/job/Docker/helper.
-- Đĩa đầu lượt: 428 GiB trống (df -h .), bình thường.
-- Đã gửi tiếp quản vào INBOX-P (repo chính) và INBOX-R (worktree).
-- Job W khởi động: không; R-NOW ghi jobs terminal, chưa xác minh remote mới.
-- Lịch P đã PAUSED khi đọc lại config; R không tồn tại; D/L PAUSED. Không tạo lịch theo dõi nhiệm vụ này.
-- Đang làm: lập sổ nguồn, xác minh recipe và luật thi từ nguồn sơ cấp.
-- Kết quả: W12-002..011; trả lời Q-W1 sơ bộ bằng APIGen assistant-only loss và ToolACE recipe.
-- Bước kế: chốt luật thi, recipe còn thiếu, bootstrap/multiplicity; viết báo cáo6trang và đóng góp pipeline.
-- Đầu ra: W-NOW.md, W-FINDINGS.jsonl, w-sources.jsonl; báo cáo chưa có.
-- Phối hợp Q: outputs/handoff/research-v12.json; đã nhận Q-W1..4 và số liệu Q; Q sở hữu pipeline repo chính.
-- Xong nghiên cứu thì chờ duyệt thí nghiệm.
+# W-NOW — v12 nghiên cứu hoàn tất
+- Cập nhật 2026-11-05T22:19:50+07:00; worktree train, nhánh codex/lifemate-train.
+- Đã đọc codex-v12, CHONG-QUEN, W-NOW, findings và handoff sau compact.
+- Chỉ nghiên cứu; không chạy model/train/sinh data/tải weights hoặc dataset/build/push job.
+- Đĩa đầu lượt: 428 GiB trống; file báo cáo khoảng21KB/19KB.
+- Tiếp quản đã ghi INBOX-P/R; P hourly PAUSED, R absent theo checkpoint.
+- Không automation theo dõi nhiệm vụ W, không khởi động/hủy job Kaggle.
+- Đã hoàn tất W12-001..037; w-sources.jsonl và nguồn sơ cấp được dẫn trong báo cáo.
+- Đầu ra: w-literature-v12.md (6 phần trang), pipeline-v12-design.md (6 phần trang, đóng góp W).
+- Đã soát JSONL/citation ID/số Q/cost; chưa render phân trang PDF.
+- Hướng chốt: giữ ASR2+Qwen3.5+MMR; phép đo trước, grounding/finish rồi SFT đại diện.
+- Q sở hữu pipeline repo chính; nhận đường dẫn/hash và Q-W1..4 qua handoff atomic.
+- Bước kế: dừng; chỉ tiếp tục thí nghiệm khi người dùng duyệt, không tự chạy.
+- Chờ: Q tích hợp báo cáo; người dùng duyệt thí nghiệm.
