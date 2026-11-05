@@ -1,27 +1,26 @@
-# P-NOW — v11 ACTIVE
-## Việc đang làm
-P1 DONE: main E5 là BEST; merge 5c8081b, pipeline commit 60d1e5c đã push; PR7 draft.
-user_paused=false; inbox research2b đã nhận; v11 thay lệnh dừng D/L cũ.
-Đúng 1 lịch A hourly ACTIVE trong chat v11; lịch D PAUSED; không tạo lịch mới.
-Đĩa 457 GiB NORMAL; không có claim Kaggle mở; không sửa R.
-## Bằng chứng
-V2 outputs/v10-d/v2-score.json: mainE5 27,404971 vs22,730263; delta4,674708; CI95[-0,274671;10,176261].
-Empty đúng3→6/11; timeout10→3; retention PASS. FS0 không đạt gain, không tạo634FS0.
-Control Mac cùng ngày: outputs/v10-d/main-{gold,audio}152-01.jsonl; model models/v10-d-main-4bit.
-Main gold31,469298/falseempty7; audio23,863304/falseempty8. Chỉ Kaggle được đổi BEST.
-P2 khóa theo research/lifemate/v11-p2-plan.json; bank530, quota trainheldout150 không có ngưỡng hỗ trợ→tắt exception.
-## Job đang chạy
-P BM25audio152-01 RUNNING từ08:04:45,deadline09:59:45VN;pid43159/43160;supervisor outputs/v11-p/v11-p-main-bm25-audio152-01-supervisor.
-P3 CPU2-03 frozenDocker PASS:2input×4arms/8actualcalls/8ToolEnv;stubLLM/ASR,khôngquality/latency.
+# P-NOW — v11 PAUSED by user
+## Trạng thái
+user_paused=true; người dùng mang Mac ra ngoài; không tự tiếp tục đến khi có lệnh.
+P supervisor43159/worker43160/queue39883 đã dừng08:34:24VN; khóa Mac đã nhả.
+Lịch A id cũ không còn tồn tại; mọi lịch LifeMate local đang PAUSED; không tạo lịch mới.
+Không có claim Kaggle mở; không huỷ Kaggle; không sửa worktree/state/job R.
+Đĩa456GiB NORMAL; nhánh codex/lifemate-autopilot.
+## Điểm dừng
+P2 BM25audio152-01 dừng118/152; prediction và trace118 khớp; còn34; CHƯA chấm/cổng.
+Stop/hash authority: outputs/v11-p/pause-20261105-0834.json; worker.run.json cũ còn running,không sửa snapshot.
+GoldBM25+5,980576,CI[0,054785;11,987821],falseempty10vs7→đủ thử audio.
 ## Bước kế tiếp
-Theo dõi BM25audio worker.log; xong chạy outputs/v11-p/score-mac-retrieval.local.py <prediction> audio; trả lượtMac choR.
-## Hàng đợi
-P2 BM25audio→quota/anchor gold; supervisor plans sẵn; goldΔ≥1 mới audio; khôngđổi ngưỡng.
-P3 sẵn:724tests/Ruff,CPU2PASS; p3-best-fp16-01.json;8acc đọcnguồnOK,acc8quota27,14h/4metadataSHA PASS.
-P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
-P4 R1gold+0,292<1→dừng;repair gold plan/CLIpreflightPASS,chờsauP2/P3;trảMacchoR sauBM25audio.
-P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
-Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; thiếu DriveDesktop mount nên giữlocal; A30/GPUcontainer chưađo.
-Research9/11CPU REJECT empty tăng;Research10selection ceiling lưu. P4repair plan sẵn;khôngthêmmodel trướcP2/P3.
+Chờ người dùng resume. Cùng ngày:kiểm hash/control rồi chạy34còn lại ở output mới,aggregate mới;không ghiđè.
+Khác ngày:renew control/screen cùng ngày;không qualify mixed-day partial. Trả lượt Mac choR theo handoff khiresume.
+## Việc đã xong
+P1 BEST mainE5 Kaggle27,404971 vs22,730263;Δ4,674708;CI[-0,274671;10,176261];timeout10→3;empty3→6/11.
+P5 pipeline02/634 từS kiểmSHA PASS;DockerCPU/build/tar PASS; chưaA30/GPUcontainer; docs/handover/RESOURCES.md.
+Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưaDriveDesktop nên giữlocal.
+## Hàng đợi đã khóa
+P2 quota/anchor gold plans sẵn;goldΔ≥1 mới audio;audioΔ>0/CIlo>−0,5/falseempty≤+2 mớiKaggle.
+P3 FP16snapshot,runner/scorer,724tests/Ruff,CPU2PASS;finalpreflight4/quota/sourceaccess/claim phải kiểm lại.
+P4 R1gold+0,292<1→dừng audio;repair gold plan/CLIpreflightPASS,chờsauP2/P3.
+Research9 request-only và11 MMR CPUREJECT vìempty tăng;10coverageceiling lưu;không đổiP2.
+Commit research gần nhất ddd39b0; P-FINDINGS append-only; HANDOFF.md cập nhật điểm dừng.
 ## Giới hạn
-Dev-B2/6; validation0/2; P6 ngày13–15/11; không trainfull; watchdog30; tensor5.321.691.648PASS; khôngupload nhãn/publictuning.
+Dev-B2/6;validation0/2;P6 khoảng13–15/11;khôngtrainfull;watchdog30;tensor5.321.691.648PASS.
