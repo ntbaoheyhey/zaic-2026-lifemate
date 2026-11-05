@@ -294,7 +294,12 @@ def run(args):
                 )
     result = summarize(records, ids)
     result.update(
-        kept_unique_trajectories=len(kept), elapsed_seconds=time.monotonic() - started
+        kept_unique_trajectories=len(kept),
+        elapsed_seconds=time.monotonic() - started,
+        files_sha256={
+            str(args.output / name): digest(args.output / name)
+            for name in ("rollouts.jsonl", "stripped-trajectories.jsonl")
+        },
     )
     atomic_json(args.output / "report.json", result)
     meta.update(status="complete", completed_at=timestamp())
