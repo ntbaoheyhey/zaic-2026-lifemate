@@ -19,4 +19,4 @@ PYTHONPATH=src:scripts .venv-full/bin/python scripts/collect_retrieval_public.py
 
 Collector kiểm terminalreceipt, nguyênvẹn634ID, đúng thứtự, model/source/runtime/policy, actualcalls và hash; không điền thiếu/chạy lại/chọn lại public. Chỉ tạo file khi make_submission/validatePASS.
 
-Người dùng tự nộp và thêm group **Zalo AI Challenge 2026** vào notebook/dataset. Docker còn chuẩn bị; packageđãđo dùng auto dtype (FP16 trênT4), chưa đủ bằngchứngA30.
+Người dùng tự nộp và thêm group **Zalo AI Challenge 2026** vào notebook/dataset. Docker03 đã build/CPU2structuralPASS,772postcleanupunittestPASS;gói khớp68file đã đo. Chưa xuất tar03,đang sao lưu tar02 theo giới hạnđĩa. Package dùng auto dtype(FP16 trênT4);chưaGPUcontainer/A30.
