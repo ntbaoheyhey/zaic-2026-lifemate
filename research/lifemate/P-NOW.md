@@ -16,12 +16,12 @@ P3 CPU2 frozen Docker PASS: 2 input/8dispatch/4arms; không model/ToolEnv.
 ## Bước kế tiếp
 Sau R nhảMac, dùng scripts/p11_mac_job.py chạy BM25main audio152; plan outputs/v11-p/bm25-audio-supervised-plan-02.json.
 ## Hàng đợi
-P2 BM25 audio→quota gold→anchor gold; goldΔ≥1 mới audio; khôngđổi ngưỡng/plan.
+P2 BM25audio→quota/anchor gold; supervisor plans sẵn; goldΔ≥1 mới audio; khôngđổi ngưỡng.
 P3 runner/preparer/scorer + portable policy sẵn;724fulltests+Ruff,CPU2PASS;Psupervisor6900sPASS;chưaKaggle.
 P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
 P4 theo candidates.json; P_v11 báo R1 nhậnMac; chờ R giao candidate và trảkhóa.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; thiếu DriveDesktop mount nên giữlocal; A30/GPUcontainer chưađo.
-Research5 DONE P11-021:demo exactoverlap chỉ2/35wrongargBM25(3/46leaf);chưaủnghộcopy rộng;giữplan.
+Research6 DONE P11-024:ASR đổiBM25sets86/152,coverage216→205/318;anchor220→214;CPUkhôngđiểmagent.
 ## Giới hạn
 Dev-B2/6; validation0/2; P6 ngày13–15/11; không trainfull; watchdog30; tensor5.321.691.648PASS; khôngupload nhãn/publictuning.

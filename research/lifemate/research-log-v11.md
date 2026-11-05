@@ -14,5 +14,7 @@ BM25main hậu kiểm: wrongtoolgroup+3,78đ,arg+2,41đ,nhómcorrect−2,89đ;9/
 
 Exactdemoargumentaudit:BM25chỉ2/35wrongarg(3/46leaf)trùngdemo,E5 1/32(1/47);IDs/enum cóthểtrùngngẫunhiên, chưabằngchứngcopy rộng;khôngthêmarm.
 
+CPU ASR-stability táihiện456trace;BM25 đổi sets86/152,toolcoverage216→205/318;anchor220→214/318. Rubin2022 hỗtrợ nhạycảm với demo, không chứngminh ASRcausality; không thêmarm, giữP2 đãkhóa.
+
 ## R
 Chờ R cập nhật mục riêng.
