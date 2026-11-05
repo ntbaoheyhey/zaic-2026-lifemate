@@ -25,3 +25,4 @@
 - Journals one/run,outputs immutable,stateatomic;docs5c514c3 pushed;code692b26e(full790/dataCPU+Ruff558PASS);pendingdocs/journal only. No code changes after plan02 freeze.
 - R38CPUdone:realToolEnv/MMR/hard30s CPU2x2PASS4calls;7new/full797tests/RuffPASS;R6phase2 plan01 pins196inputs/20Psources. Only afterR5 and phase1recovery>0.
 - R39CPU inventory:45argument scalars,5currentreference literals/4of16sources;overlap has limitedcoverage,not a gate. SourcesSemDist/HyPoradise verified;findings0180.
+- R40CPU:2step4callchanges onlyprefixlength atgenerationtimeguard;allcommon text same;bothwrongstate/score0. Onehashdiff,0statecorrectflips;not learnedcorrection;findings0182.
