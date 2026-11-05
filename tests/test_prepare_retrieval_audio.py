@@ -66,6 +66,33 @@ class RetrievalPreparationTests(unittest.TestCase):
             "false_empty_control": 8,
         }
         qualify(["main-quota"], {"main-quota": good})
+        mechanism = {
+            "control_id": "main-bm25",
+            "samples": 152,
+            "source_verified": True,
+            "delta_points": 0.1,
+        }
+        qualify(
+            ["main-bm25-reverse"],
+            {"main-bm25-reverse": {**good, "mechanism_control": mechanism}},
+        )
+        for invalid in [
+            {},
+            {**mechanism, "delta_points": 0},
+            {**mechanism, "delta_points": -1},
+            {**mechanism, "delta_points": float("nan")},
+            {**mechanism, "control_id": "main-e5"},
+            {**mechanism, "samples": 151},
+            {**mechanism, "source_verified": False},
+        ]:
+            with (
+                self.subTest(mechanism=invalid),
+                self.assertRaisesRegex(ValueError, "matched BM25 audio"),
+            ):
+                qualify(
+                    ["main-bm25-reverse"],
+                    {"main-bm25-reverse": {**good, "mechanism_control": invalid}},
+                )
         for key, value in [
             ("input_mode", "gold"),
             ("control_id", "base-e5"),

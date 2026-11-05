@@ -4,10 +4,50 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from score_mac_retrieval import identify_arm, metadata, verify_rows, verify_supervisor
+from score_mac_retrieval import (
+    identify_arm,
+    metadata,
+    qualification_gates,
+    verify_rows,
+    verify_supervisor,
+)
 
 
 class MacScoreTests(unittest.TestCase):
+    def test_reverse_cannot_inherit_bm25_gain_without_improving_bm25(self):
+        pair = {"delta_points": 5, "ci95": [0, 10]}
+        qualification = {"false_empty_candidate": 8, "false_empty_control": 8}
+        with self.assertRaisesRegex(ValueError, "BM25 mechanism control"):
+            qualification_gates("main-bm25-reverse", pair, qualification)
+        for delta, expected in [
+            (-1, (False, False)),
+            (0, (False, False)),
+            (0.5, (False, True)),
+            (1, (True, True)),
+        ]:
+            with self.subTest(delta=delta):
+                self.assertEqual(
+                    qualification_gates(
+                        "main-bm25-reverse",
+                        pair,
+                        qualification,
+                        {"delta_points": delta},
+                    ),
+                    expected,
+                )
+        self.assertEqual(
+            qualification_gates(
+                "main-bm25-reverse",
+                {**pair, "delta_points": 0},
+                qualification,
+                {"delta_points": 2},
+            ),
+            (False, False),
+        )
+        self.assertEqual(
+            qualification_gates("main-mmr-quota", pair, qualification), (True, True)
+        )
+
     def pin(self, policy=None):
         pin = {"retrieval": "bm25_request_history_v1"}
         if policy is not None:

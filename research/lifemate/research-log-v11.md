@@ -7,15 +7,15 @@ BM25 audio29,199 vs23,863 nhưng false-empty8→12: loại. Quota audio28,870, �
 
 [Rubin2022](https://aclanthology.org/2022.naacl-main.191/) gợi ý kiểm lựa chọn ví dụ. Audit quota:131audio prompt không đổi cho output giống;21prompt đổi giải thích delta soBM25. [Gupta2023](https://aclanthology.org/2023.findings-emnlp.930/) gợi ý coverage: clf-rerank giảm tool ngoài mục tiêu nhưng mất gold coverage nên loạiCPU. Oracle heldout trong pool có trần389/421gold,375/416ASR khi bỏtokenbudget; đây không phải gainagent.
 
-[MMR1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf)+quota đạt coverage311/285heldout nhưng thêm34/35tool ngoài mục tiêu. [Lu2022](https://aclanthology.org/2022.acl-long.556/) gợi ý thử thứ tự demo; wrapper đảo giữ nguyên selection/token. Cả hai chờ sauP2/P3/P4, chưa có điểm agent.
+[MMR1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf)+quota đạt coverage311/285heldout nhưng thêm34/35tool ngoài mục tiêu. [Lu2022](https://aclanthology.org/2022.acl-long.556/) gợi ý thử thứ tự demo; wrapper đảo giữ nguyên selection/token. MMR gold bắt đầu13:56 sau P4/R; reverse tiếp theo, chưa có điểm agent.
 
 Anchor gold: nhóm sai tool đóng góp+3,272đ, sai argument+2,961đ;7mẫu từng đúng giảm−3,553đ. Coverage tên tool tăng128→220/318 nhưng còn31mẫu wrong-tool:40tên cần màkhôngsinh,17đãcótrongdemo;12/40tên sinh sai trùngdemo. [Li2024](https://aclanthology.org/2024.findings-acl.430/) gợi ý kiểm nhậpnhằng nhưng audit argument không đủ bằng chứng sửa lỗi chép demo. Đây là liên hệ mô tả, không suy nguyên nhân; không mở arm mới.
 
-Kiểm train/deploy:2450completion khớp offset/count;803prompt khớp byte/token;598case quota/anchor khớp tokenID/messages/selection/count xuyên host và pinned runtime. Submission dispatcher dùng chung worker P3, public/Docker khóa arm;758tests/RuffPASS;CPU2thêmMMR/reverse12callsPASS. Frozen repair chỉ chạm1gold/2audio; P4live đang chạy. Không suy chất lượng từ CPU hoặc trần sửa lỗi.
+Kiểm train/deploy:2450completion khớp offset/count;803prompt khớp byte/token;598case quota/anchor khớp tokenID/messages/selection/count xuyên host và pinned runtime. Submission dispatcher dùng chung worker P3, public/Docker khóa arm;758tests/RuffPASS;CPU2thêmMMR/reverse12callsPASS. Frozen repair live gold chỉ tăng+0,5263 ở1/152mẫu, dưới cổng+1 nên loại; không audio. Không suy chất lượng từ CPU hoặc trần sửa lỗi.
 
 Falseempty: cả3arm audio cùng cứu2/8mẫu E5 sang đúnghoàntoàn,6mẫu cònrỗng; lại sinh6/4/3lỗirỗngmới. Đây là mô tả, không hướng dẫn train trên dev-A.
 
-Bước tiếp: P2 cả3arm đãloại; P4repair gold152 đang chạy; saujob trảR. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Bằng chứng: P-FINDINGS tớiP11-120.
+Bước tiếp: P2/P4 đãloại; chấm MMR terminal152, trảR rồi audio nếu gold>=1. Reverse chỉ được giữ khi thắng thêmBM25 theo kế hoạch; scorer/staging đã siết,759testsPASS. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Bằng chứng: P-FINDINGS tớiP11-126.
 
 ## R
 Chờ R cập nhật mục riêng.

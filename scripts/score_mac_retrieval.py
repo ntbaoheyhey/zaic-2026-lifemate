@@ -172,17 +172,44 @@ def aggregate(score, traces):
     }
 
 
-def score(candidate, control, root, manifest, mode, supervisor):
+def qualification_gates(arm, pair, qualification, mechanism_pair=None):
+    gold_pass = pair["delta_points"] >= 1
+    audio_pass = (
+        pair["delta_points"] > 0
+        and pair["ci95"][0] > -0.5
+        and qualification["false_empty_candidate"]
+        <= qualification["false_empty_control"] + 2
+    )
+    if arm == "main-bm25-reverse":
+        if mechanism_pair is None:
+            raise ValueError("Reverse requires the frozen BM25 mechanism control")
+        gold_pass = pair["delta_points"] > 0 and mechanism_pair["delta_points"] >= 1
+        audio_pass = audio_pass and mechanism_pair["delta_points"] > 0
+    elif mechanism_pair is not None:
+        raise ValueError("Only reverse uses a second mechanism control")
+    return gold_pass, audio_pass
+
+
+def score(candidate, control, root, manifest, mode, supervisor, mechanism_control=None):
     verify_supervisor(supervisor, candidate)
     a, b, dates, arm = verify_pair(control, candidate, mode)
+    if (arm == "main-bm25-reverse") != (mechanism_control is not None):
+        raise ValueError("Only reverse requires a BM25 mechanism control")
+    runs = [
+        ("control", control, a, "main-e5"),
+        ("candidate", candidate, b, arm),
+    ]
+    if mechanism_control is not None:
+        _, mechanism_run, _, identity = verify_pair(control, mechanism_control, mode)
+        verify_pair(mechanism_control, candidate, mode)
+        if identity != "main-bm25":
+            raise ValueError("Mechanism control must be the original BM25 policy")
+        runs.append(("mechanism_control", mechanism_control, mechanism_run, identity))
     rows = select_rows(root, "train", manifest, "dev-A")
     ids = [r["id"] for r in rows]
     catalog, runtime = tools_from_catalog(root, "train"), load_runtime(root, "train")
     scores, totals = {}, {}
-    for label, path, run, identity in (
-        ("control", control, a, "main-e5"),
-        ("candidate", candidate, b, arm),
-    ):
+    for label, path, run, identity in runs:
         predictions = read_jsonl(path)
         traces = read_jsonl(path.with_suffix(".traces.jsonl"))
         verify_rows(
@@ -207,12 +234,22 @@ def score(candidate, control, root, manifest, mode, supervisor):
         "false_empty_candidate": totals["candidate"]["false_empty"],
         "false_empty_control": totals["control"]["false_empty"],
     }
-    gold_pass = pair["delta_points"] >= 1
-    audio_pass = (
-        pair["delta_points"] > 0
-        and pair["ci95"][0] > -0.5
-        and qualification["false_empty_candidate"]
-        <= qualification["false_empty_control"] + 2
+    mechanism_pair = None
+    if mechanism_control is not None:
+        mechanism_pair = paired_bootstrap(
+            scores["mechanism_control"], scores["candidate"], repeats=10000, seed=2026
+        )
+        qualification["mechanism_control"] = {
+            "control_id": "main-bm25",
+            "samples": 152,
+            "source_verified": True,
+            "delta_points": mechanism_pair["delta_points"],
+            "ci95": mechanism_pair["ci95"],
+            "run_sha256": digest(mechanism_control.with_suffix(".run.json")),
+            "prediction_sha256": digest(mechanism_control),
+        }
+    gold_pass, audio_pass = qualification_gates(
+        arm, pair, qualification, mechanism_pair
     )
     result = {
         "arm": arm,
@@ -242,6 +279,9 @@ def score(candidate, control, root, manifest, mode, supervisor):
         ),
         "limitation": "MacMLX4bit/diagnostic60s only; no BEST promotion or CUDA latency inference.",
     }
+    if mechanism_control is not None:
+        result["mechanism_control"] = str(mechanism_control)
+        result["paired_vs_bm25"] = mechanism_pair
     return result, scores
 
 
@@ -250,6 +290,7 @@ def main():
     for name in ("candidate", "control", "root", "manifest", "supervisor", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--mode", choices=("gold", "audio"), required=True)
+    parser.add_argument("--mechanism-control", type=Path)
     args = parser.parse_args()
     outputs = [
         args.output,
@@ -265,6 +306,7 @@ def main():
         args.manifest,
         args.mode,
         args.supervisor,
+        args.mechanism_control,
     )
     atomic_json(outputs[0], result)
     atomic_json(outputs[1], details)

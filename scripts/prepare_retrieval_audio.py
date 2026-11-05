@@ -70,6 +70,18 @@ def qualify(arms, evidence):
             > result.get("false_empty_control", 0) + 2
         ):
             raise ValueError(f"Mac qualification failed: {arm}")
+        if arm == "main-bm25-reverse":
+            mechanism = result.get("mechanism_control", {})
+            delta = mechanism.get("delta_points")
+            if (
+                mechanism.get("control_id") != "main-bm25"
+                or mechanism.get("samples") != 152
+                or mechanism.get("source_verified") is not True
+                or type(delta) not in {int, float}
+                or not math.isfinite(delta)
+                or delta <= 0
+            ):
+                raise ValueError("Reverse must also improve on matched BM25 audio")
 
 
 def rewrite_notebook(notebook, old_hash, new_hash, arms, calibration_args):
