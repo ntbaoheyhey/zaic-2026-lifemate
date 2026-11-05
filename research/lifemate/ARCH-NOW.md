@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T03:50:41+07:00; disk422GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T04:14:52+07:00; disk420GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
 - Phase 0/1 COMPLETE: 14-step pipeline, 47 source records, four dossiers; no v13 candidate gain.
-- Current: T020 corrected handoff KEEP; T022 CPU reduction infra running; B2trajectory-first research.
-- Next: document primary trajectory-first evidence and design train-only opportunity audit. T014 label route pending.
+- Current: T022 CPU reduction KEEP8oracles/40updates/18resume; T023 structural KEEP925/297/33,5/20noop risks.
+- Next: design B2 executable template/effect verifier pilot; assess compliant local Mac B1 numerical readiness.
 - T005 REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous; no scale/student use.
 - T005 contracts: v13/T-005-EXECUTION.md and T-005-AUDIT.md; fixed audit20, all extra multi-record cases, strict raw JSON.
 - Terminal audit: outputs/v13-arch/t005-terminal-audit-01/;5done=false acceptedtasks;0strictJSONaffectedaccepted.
@@ -24,4 +24,4 @@
 - Outputs: shared v13 ticketsT001..019, dossiers, SOURCES, PIPELINE-SPEC(CANDIDATE), DECISIONS; docs/team/WORKSTREAMS draft.
 - ARCH draft uses TORCH_PYTHON, exact core API and sparse-checkpoint limitation; Phase4 portable text export required.
 - Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat active03:46; no ARCH model/GPU job.
-- last_seen: T022 running; T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 decided.
+- last_seen: T022 decided; T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 decided. T023 decided.
