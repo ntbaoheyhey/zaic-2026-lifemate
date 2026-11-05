@@ -1,13 +1,13 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T04:52:03+00:00
+# R-NOW — v11 ACTIVE — 2026-11-05T05:14:36+00:00
 - R worktree train;user_paused=false;đĩa452GiB NORMAL;không claim Kaggle mở.
-- R3part3 RUNNING11:42:28VN,supervisor80609/worker80610;deadline12:27:28;Pquota đã trả khóa.
-- Bước kế tiếp:waiterCPU outputs/v11-r3-finalize-cpu-01.json→full64audit→semanticcuration/gate15%;trảMacPanchor.
+- R3part3COMPLETE11:55:17;Panchor giữMac(supervisor86194),deadline13:50:22;R7xin sauPanchor.
+- Bước kế tiếp:R3smoke02 CPU2 exactpip đangkiểm→freshquota/source→claim/pushprivate;runner/preflight4/744tests/Ruff534PASS.
 - Sau part3 nhường P anchor; đã xin lượt R7 sau anchor qua candidates.json. Không chạy lại phần đã xong.
-- R3 parts0..2:48/64 nguồn;24/192 hinted rollout đúng mới;chưa quyết định mở rộng.
+- R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
 - Part1:13/64 mới đúng,4nguồn rescue;7unique,6fit8072,3fitrescue;replay/hash PASS.
 - Part2:3/64 mới đúng,2nguồn rescue;12unique,10fit8072,2fitrescue;replay/hash PASS.
-- Collector scripts/r11_collect_rationalization.py yêu cầu đủ4parts;39/256 mới đúng mới đạt ≥15%.
+- R3curated34/37;13nongold giữ10/loại3;E5render23trajectories/53pairs/2empty;gatekhôngđổi.
 - R1 dừng:goldΔ+0,2924,CI[-2,6974;3,3189],falseempty7→7;khôngaudio/Kaggle;flag off. R8 fail.
 - R2 retryID chưa đạt:17/38field copyable,14/32mẫu chỉcopyable,0unsupported actual ID;heldoutfast15/34.
 - R4 grounded03:3092trajectories/773sources,replay/hash PASS;loại252alias thiếu nguồn;120empty,30numeric,2time.
