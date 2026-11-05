@@ -1,7 +1,7 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T04:30:32+07:00; disk420GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T04:34:37+07:00; disk420GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
-- Phase0/1 COMPLETE:14-step pipeline/49source records/4dossiers; B4priorE6rejection verified; no v13gain.
+- Phase0/1 COMPLETE:14-step pipeline/50source records/4dossiers; B4priorE6rejection verified; no v13gain.
 - Current: T024 KEEP50/50effects,20/20semantic audit,48novelbindings; T025NF4+FP16compute frozen/CPUprep/launchclosed.
 - Next: review T025exact NF4CUDAmanifest, then T026baseline task manifest. T014target-route asyncquestion pending.
 - T005 REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous; no scale/student use.
@@ -20,8 +20,8 @@
 - T004 REJECT:982/984supported gold retained,2false exclusions;0wrong fields excluded/3already admissible. No runtime mask.
 - T002 render KEEP55prefixes/17sources; T003 evaluator KEEP/archive score parity.
 - Eligible train911; heldout union170; main803. Original2272gold pairs cover803sources but only733terminal rows.
-- Main BEST remains main200+MMR30.557644; A30 unverified; no v13 promotion or full training approved.
-- Outputs: shared v13 ticketsT001..019, dossiers, SOURCES, PIPELINE-SPEC(CANDIDATE), DECISIONS; docs/team/WORKSTREAMS draft.
+- Outputs: shared v13 ticketsT001..027,50sources,dossiers,PIPELINE(CANDIDATE),DECISIONS; docs/team drafts updated.
+- Draftdocs now include T022loss_reduction/oldidentity rejection and T020historicalexport; ENG rereviewpending.
 - ARCH draft uses TORCH_PYTHON, exact core API and sparse-checkpoint limitation; Phase4 portable text export required.
 - Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat active03:46; no ARCH model/GPU job.
-- last_seen: T022 decided; T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 decided. T023 decided. T024 decided. T025 approved-prep. T026 approved-prep.
+- last_seen: T022 decided; T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 decided. T023 decided. T024 decided. T025 approved-prep. T026 approved-prep. T027 designed.
