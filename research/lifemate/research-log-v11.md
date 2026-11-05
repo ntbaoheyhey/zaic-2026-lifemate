@@ -10,4 +10,6 @@
 - **R5 đangchấm:** controlheldout150=24,6141 Macgold,0timeout/error. Resume32đầunạpnhầmmaineditableđãloại;32mới+118cũ khớp19sourcehash/cấu hình/actualcalls/hash. Step4đangchấm,step8kếtiếp;giữE5/watchdog30;pairedCIlo>0mớigiaoP. Khôngchọnloss/khôngtrainfull/BEST/submission.
 - **R6/ASR:** R30gold/audiogap7,606đ khôngphảingưỡngcóthểthu hồi;25mẫutăng nhưng10mẫugiảm. Context200đãthuaMacagentΔ-1,774. R34installedMLXAPI khôngcónbest/count,kwargsbịbỏ;[Qwenofficial](https://github.com/QwenLM/Qwen3-ASR/blob/main/qwen_asr/inference/qwen3_asr.py) cũngchỉlấyoutputđầu. Đềxuất sampled-alternative riêngsauR5,phảikiểmCPUvà live30s trênTRAIN,trướcKaggle.
 
-R-FINDINGS đếnR11-0166;R-NOW giữjob/PID/deadline/lệnhtiếp. Bước kếtiếp: hoàn tất hai checkpoint trên150mẫucốđịnh,khôngđổirecipe/seed/ngânsách.
+- **R35/R36:** pilot chỉ phơi nhiễm108/443heldoutgoldcalls;48/121mẫuaction chưađạt có0tooltargettrongpilot,khôngsuycausal. Theo [HyPoradise,Chen et al.,2023](https://arxiv.org/abs/2309.15701), chuẩn bị sampledASRpair TRAIN16 (0/0,7;seed2026),táchsource/audio,khôngmodelngoài. Bộtest790/Ruff558đạt;chờR5 rồi đo diversity/oracleWER trướcagent,khôngdùngoraclechọntext khiinference.
+
+R-FINDINGS đếnR11-0170;R-NOW giữjob/PID/deadline/lệnhtiếp. Bước kếtiếp: hoàn tất hai checkpoint trên150mẫucốđịnh,khôngđổirecipe/seed/ngânsách.
