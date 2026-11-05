@@ -1,8 +1,17 @@
 import copy
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from r11_augment_entities import build_mapping, time_shift_allowed, transformer
-from r11_rationalize import TrainingToolHint, choose_rows, summarize
+from r11_rationalize import (
+    TrainingToolHint,
+    choose_rows,
+    digest,
+    summarize,
+    verify_model,
+)
 
 
 class EntityAugmentationTests(unittest.TestCase):
@@ -75,6 +84,26 @@ class EntityAugmentationTests(unittest.TestCase):
 
 
 class RationalizationTests(unittest.TestCase):
+    def test_model_verifier_rejects_changed_checkpoint_bytes(self):
+        with tempfile.TemporaryDirectory() as directory:
+            model = Path(directory)
+            names = [
+                "model.safetensors",
+                "config.json",
+                "tokenizer.json",
+                "tokenizer_config.json",
+            ]
+            for name in names:
+                (model / name).write_text(name)
+            manifest = {
+                "conversion": {"output_sha256": {n: digest(model / n) for n in names}}
+            }
+            (model / "download-manifest.json").write_text(json.dumps(manifest))
+            self.assertEqual(len(verify_model(model)["files_sha256"]), 4)
+            (model / "model.safetensors").write_text("changed")
+            with self.assertRaisesRegex(ValueError, "fingerprint changed"):
+                verify_model(model)
+
     def test_sample_selection_is_deterministic_and_stratified(self):
         rows = [
             {"id": str(i), "label": {"tool_calls": [] if i < 20 else [{"name": "act"}]}}

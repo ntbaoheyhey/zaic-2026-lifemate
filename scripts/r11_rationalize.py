@@ -20,7 +20,30 @@ from lifemate.run_io import atomic_json, timestamp
 
 
 def digest(path):
-    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+    value = hashlib.sha256()
+    with Path(path).open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            value.update(block)
+    return value.hexdigest()
+
+
+def verify_model(model):
+    """Pin converted checkpoint bytes, not just a mutable directory name."""
+    manifest = model / "download-manifest.json"
+    metadata = json.loads(manifest.read_text())
+    expected = metadata.get("conversion", {}).get("output_sha256", {})
+    required = {
+        "model.safetensors",
+        "config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+    }
+    if not required <= expected.keys():
+        raise ValueError("R3 requires the verified converted main checkpoint")
+    for name, sha in expected.items():
+        if Path(name).name != name or digest(model / name) != sha:
+            raise ValueError("R3 model or tokenizer fingerprint changed")
+    return {"manifest_sha256": digest(manifest), "files_sha256": expected}
 
 
 def choose_rows(rows, limit=64):
@@ -152,6 +175,7 @@ def run(args):
         raise ValueError("R does not own the shared Mac lock")
     if args.output.exists() or args.output.is_absolute() or not 0 <= args.part < 4:
         raise ValueError("Use a fresh relative output and part0..3")
+    model_identity = verify_model(args.model)
     args.output.mkdir(parents=True)
     ids = plan["ids"][args.part * 16 : (args.part + 1) * 16]
     rows = {
@@ -180,6 +204,7 @@ def run(args):
         "part": args.part,
         "plan_sha256": digest(args.plan),
         "model": str(args.model),
+        "model_identity": model_identity,
         "fewshot": bank.pin,
         "ids": ids,
         "timeout": 60,

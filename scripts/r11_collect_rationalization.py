@@ -31,7 +31,16 @@ def collect(plan_path, parts, output):
             raise ValueError("Incomplete, duplicate, or changed pilot part")
         part_ids.add(index)
         identities.append(
-            {k: run[k] for k in ("model", "fewshot", "source_sha256", "timeout")}
+            {
+                k: run[k]
+                for k in (
+                    "model",
+                    "model_identity",
+                    "fewshot",
+                    "source_sha256",
+                    "timeout",
+                )
+            }
         )
         for name in ("rollouts.jsonl", "stripped-trajectories.jsonl"):
             path = part / name

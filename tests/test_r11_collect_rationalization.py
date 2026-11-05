@@ -66,6 +66,10 @@ class CollectRationalizationTests(unittest.TestCase):
                 "plan_sha256": digest(self.plan),
                 "ids": ids,
                 "model": "same",
+                "model_identity": {
+                    "manifest_sha256": "same",
+                    "files_sha256": {"weights": "same"},
+                },
                 "fewshot": {"sha": "same"},
                 "source_sha256": {"agent": "same"},
                 "timeout": 60,
@@ -99,6 +103,14 @@ class CollectRationalizationTests(unittest.TestCase):
         path = self.parts[2] / "run.json"
         run = json.loads(path.read_text())
         run["source_sha256"]["agent"] = "other"
+        path.write_text(json.dumps(run))
+        with self.assertRaisesRegex(ValueError, "differs across"):
+            collect(self.plan, self.parts, Path("out"))
+
+    def test_same_model_path_with_changed_weights_is_rejected(self):
+        path = self.parts[2] / "run.json"
+        run = json.loads(path.read_text())
+        run["model_identity"]["files_sha256"]["weights"] = "other"
         path.write_text(json.dumps(run))
         with self.assertRaisesRegex(ValueError, "differs across"):
             collect(self.plan, self.parts, Path("out"))

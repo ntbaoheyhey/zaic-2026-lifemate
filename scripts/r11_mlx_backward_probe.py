@@ -32,6 +32,31 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def audit_update(before, after, trainable_names):
+    """MLX arrays are immutable under optimizer.update; frozen objects must stay."""
+    import numpy as np
+
+    if before.keys() != after.keys() or not set(trainable_names) <= before.keys():
+        raise ValueError("Optimizer changed the parameter inventory")
+    frozen_changed = [
+        name
+        for name in before
+        if name not in trainable_names and before[name] is not after[name]
+    ]
+    changed = [
+        name
+        for name in trainable_names
+        if not np.array_equal(np.array(before[name]), np.array(after[name]))
+    ]
+    finite = all(np.isfinite(np.array(after[name])).all() for name in trainable_names)
+    return {
+        "changed_adapter_tensors": len(changed),
+        "changed_frozen_tensors": frozen_changed,
+        "finite_updated_adapters": finite,
+        "adapter_only_update": bool(changed) and not frozen_changed and finite,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job", required=True)
@@ -63,7 +88,7 @@ def main():
     try:
         import mlx.core as mx
         import numpy as np
-        from mlx import nn
+        from mlx import nn, optimizers
         from mlx.utils import tree_flatten
         from mlx_lm import load
         from mlx_lm.tuner.utils import linear_to_lora_layers
@@ -153,6 +178,13 @@ def main():
         )
         np.savez(args.output / "gradients.npz", **values)
         relative = abs(loss.item() - reference) / max(abs(reference), 1e-12)
+        before = dict(tree_flatten(model.parameters()))
+        optimizer = optimizers.SGD(learning_rate=1e-4)
+        optimizer.update(model, gradients)
+        mx.eval(model.trainable_parameters(), optimizer.state)
+        update_audit = audit_update(
+            before, dict(tree_flatten(model.parameters())), dict(params)
+        )
         record.update(
             status="complete",
             loss=loss.item(),
@@ -160,7 +192,12 @@ def main():
             finite_gradients=finite,
             gradient_l2=norm,
             backward_seconds=time.monotonic() - begin,
-            gate_pass=finite and norm > 0 and relative <= 1e-3,
+            gate_pass=finite
+            and norm > 0
+            and relative <= 1e-3
+            and update_audit["adapter_only_update"],
+            updates=1,
+            update_audit=update_audit,
             gradients_sha256=digest(args.output / "gradients.npz"),
         )
     except BaseException as error:

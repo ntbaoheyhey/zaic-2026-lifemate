@@ -1,14 +1,14 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T07:33:42+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T07:46:48+07:00
 - R/worktree train/codex/lifemate-train;user_paused=false;INBOX+v11+CHONG-QUEN đã đọc.
 - Đúng1lịch R hourly ACTIVE/chat hiện tại;L PAUSED;không tạo lịch mới.
-- R1clf gold152-02 RUNNING supervisorPID33551/worker33562;hạn08:31:49VN;session29712;đĩa457GiB;khôngclaimKaggle.
+- R1clf gold152-02 RUNNING supervisor33551/worker33562;hạn08:31:49VN;đĩa457GiB;claimKaggle mở=0.
 - R1 CPU01 xong:fit911,147/147clf hội tụ;clf top24 khóa trên heldout150.
 - Heldout recall97.387%,macro97.089%,24.35/147tool;devA gold97.170%/ASR97.484%,23.49tool.
 - Schema devA vẫn76%tool khả dụng;kNN/union chưa qua;chưa điểm agent.
 - R1 flag mặc định tắt;677unittest+Ruff495file+CPU2ToolEnv PASS;chốt mốc R1CPU/R2audit.
 - R1 tiếp:Mac mainE5 gold152,controlD gold31.4693 cùng ngày;goldΔ≥1 mới audio152.
 - R2 CPU03 corrected:copyable15/34heldoutfast,17/38mainGold;loại6fuzzyđãđạt;khôngđa số;0unsupportedID.
-- R2 3trace thiếu đãreplay/hashPASS;IDguard cósẵn;không thêm retry chưa cócổng. Mainheldout chưa đo.
+- Bước kế tiếp:chấm R1 khi đủ152;đang chờ thì kiểm provenance R3 và one-update R7;Pslot BM25audio kế tiếp.
 - Bước kế tiếp:đọc outputs/v11-r1-clf-gold152-02-supervisor/worker.log;đủ152 thì chấmsoD;goldΔ≥1 mới audio.
 - R4CPU32run02:104accepted/128,8empty,0replayreject;R5–R6 chưa mở;R3 tỷlệ đúngmới≥15% mới mởrộng;R5≤2GPUh;full chỉ khi đúng lệnh.
 - Không tuning devA/devB/validation/public;không BEST/submission/đụng Pjob;1journal/run.
@@ -23,3 +23,5 @@
 - R18:model8files/hash+manifest đúngD;R5 shortestwhole3505token nên tinysmoke không chứngminhfullprompt.
 - R19:run01 entrypoint lỗi trướcmodel;retry02 lifemate.cli,không đổi config;R7probe699fulltests+RuffPASS,chưa model.
 - R22:R2correction701unittest+RuffPASS;P nhận Rdiagatomic;Pslot BM25audio sauR1gold,thenR1audio/R3.
+- Recovered:INBOXtrain khôngmới;đúng1R ACTIVE/L PAUSED;train-state user_paused=false;R2CPU03/701tests đãcommit465fd98.
+- R23:R3model8hashverified/collector pin;R7one-SGD adapter-onlyaudit;705fullunittest+Ruff508PASS;chưa modelprobe.

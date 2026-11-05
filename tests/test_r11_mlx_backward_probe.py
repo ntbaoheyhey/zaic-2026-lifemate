@@ -1,6 +1,7 @@
 import unittest
 
-from r11_mlx_backward_probe import configure_training_mode
+import numpy as np
+from r11_mlx_backward_probe import audit_update, configure_training_mode
 
 
 class Layer:
@@ -36,6 +37,25 @@ class FrozenPrefixTests(unittest.TestCase):
         model = Model()
         self.assertEqual(configure_training_mode(model, False), 0)
         self.assertTrue(all(layer.training for layer in model.layers))
+
+    def test_update_must_change_adapter_and_preserve_frozen_parameters(self):
+        before = {"weight": np.array([1.0]), "lora_b": np.array([0.0])}
+        after = {**before, "lora_b": np.array([0.01])}
+        result = audit_update(before, after, {"lora_b"})
+        self.assertTrue(result["adapter_only_update"])
+        self.assertEqual(result["changed_adapter_tensors"], 1)
+        self.assertFalse(
+            audit_update(before, before, {"lora_b"})["adapter_only_update"]
+        )
+        after["weight"] = np.array([2.0])
+        self.assertFalse(audit_update(before, after, {"lora_b"})["adapter_only_update"])
+
+    def test_nonfinite_update_or_inventory_change_fails(self):
+        before = {"lora_b": np.array([0.0])}
+        after = {"lora_b": np.array([float("nan")])}
+        self.assertFalse(audit_update(before, after, {"lora_b"})["adapter_only_update"])
+        with self.assertRaisesRegex(ValueError, "inventory"):
+            audit_update(before, {}, {"lora_b"})
 
 
 if __name__ == "__main__":
