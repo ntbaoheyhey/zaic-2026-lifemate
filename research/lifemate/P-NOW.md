@@ -11,10 +11,10 @@ Control Mac cùng ngày: outputs/v10-d/main-{gold,audio}152-01.jsonl; model mode
 Main gold31,469298/falseempty7; audio23,863304/falseempty8. Chỉ Kaggle được đổi BEST.
 P2 khóa theo research/lifemate/v11-p2-plan.json; bank530, quota trainheldout150 không có ngưỡng hỗ trợ→tắt exception.
 ## Job đang chạy
-R1clf gold152-02 giữMac đến08:31:49VN; Pkhôngjob. BM25gold37,449875,Δ5,980576,CIlo0,054785,falseempty7→10.
+R1clf gold152-02 giữMac đến08:31:49VN; PqueueBM25audio đangchờkhóa,tựclaim; state outputs/v11-p/bm25-audio-queue-01.json.
 P3 CPU2-03 frozenDocker PASS:2input×4arms/8actualcalls/8ToolEnv;stubLLM/ASR,khôngquality/latency.
 ## Bước kế tiếp
-Sau R nhảMac, dùng scripts/p11_mac_job.py chạy BM25main audio152; plan outputs/v11-p/bm25-audio-supervised-plan-02.json.
+Theo dõi bm25-audio-queue-01.json; launcher chờ≤45phút rồi chạy supervisor6900s; xong chấm score-mac-retrieval.local.py audio.
 ## Hàng đợi
 P2 BM25audio→quota/anchor gold; supervisor plans sẵn; goldΔ≥1 mới audio; khôngđổi ngưỡng.
 P3 runner/preparer/scorer + portable policy sẵn;724fulltests+Ruff,CPU2PASS;Psupervisor6900sPASS;chưaKaggle.
