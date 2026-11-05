@@ -1,12 +1,12 @@
 # ARCH-NOW — v13 Phase2
-- Role ARCH; .worktrees/train; codex/lifemate-train; updated 2026-11-06T00:52:47+07:00; disk428GiB.
+- Role ARCH; .worktrees/train; codex/lifemate-train; updated 2026-11-06T01:21:18+07:00; disk425GiB.
 - Follow v13latest5b: caps removed; model/account locks,60GiB floor,legality/privacy remain.
 - Phase0/1 COMPLETE:14step pipeline,44sources,four dossiers; no v13candidate gain.
 - Current: T-006decided partial exposure1600pairs/751sources/239completegold; T-001decided50.2381train score,CI40.8914..59.5848,43/100success,0timeouts.
 - T008decided6semanticerrors/4plausibleequivalent plans among10failures; scores unchanged, no bug proof.
 - T-004decided REJECT:982/984supported gold retained;2false exclusions;0wrong excluded/3alreadyadmissible.
 - T004code/policy frozen before outcomes;803full tests7skips,RuffPASS; no runtime mask.
-- Next: review ENG T007frozen package/CPU2/preflight for approval; teacher terminal audit when available.
+- Next: inspect existing B1 coverage/render artifacts and design only missing CPU feasibility work; await terminal T005/T007.
 - T-005ENG launched pinned14B100slot pilot00:49; selection and frozen solver isolation PASS; manualaudit frozen.
 - Teacher contract outputs/handoff/v13/T-005-EXECUTION.md;100slots/50env; independent solvers; no scale-up.
 - T-002render KEEP55prefix/17sources/913tests; T-003evaluator KEEP918tests/archive score parity.
@@ -15,7 +15,7 @@
 - Main BEST main200+MMR30.557644; A30unverified; no v13promotion/fulltrain.
 - Outputs: v13bus ticketsT001..008,dossiers,SOURCES,PIPELINE-SPEC(CANDIDATE),DECISIONS.
 - Audit artifacts: outputs/v13-arch/t004-audit-01/; D-FIT outputs/v13-eng/t001-score-01/report.json.
-- Code audit committed/pushedf125d9e; later docs/workstreams ready for checkpoint commit; unrelated INBOX-R/output preserved.
+- ARCH docs/findings/workstreams pushed0e814af; parser/package/scorer reviews and audit-prep02 complete; unrelated INBOX-R/output preserved.
 - Schedule lifemate-v13-arch-hourly ACTIVE;legacy paused; ENG active00:49.
-- last_seen: T001decided;T002decided;T003decided;T004decided;T005running;T006decided;T007reviewed;T008decided.
-- Waiting ENG terminal teacher andT007package; independent CPUreview/design continues; no takeover.
+- last_seen: T001decided;T002decided;T003decided;T004decided;T005running;T006decided;T007running;T008decided.
+- Waiting ENG terminal teacher andT007run; acc8private version1 submitted01:18;ENG owns checks; no takeover.
