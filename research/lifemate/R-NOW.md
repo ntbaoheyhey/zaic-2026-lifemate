@@ -1,11 +1,11 @@
-# R-NOW — v11 USER PAUSED — 2026-11-05T01:34:52+00:00
-- R/worktree train/codex/lifemate-train;user_paused=true;INBOX không mới;v11+CHONG-QUEN đã đọc.
+# R-NOW — v11 ACTIVE — 2026-11-05T09:42:07+07:00
+- R/worktree train/codex/lifemate-train;user_paused=false;INBOX không mới;v11+CHONG-QUEN đã đọc.
 - API xácnhận lịchR khôngtồntại,khôngthểpause;L PAUSED;khôngtạolịchmới;đĩa457GiB;claimKaggle0.
 - R1gold152-02 COMPLETE:31.761696 vsD31.469298;Δ+0.292398;CI95[-2.697368,3.318896];falseempty7→7.
 - R1 gategoldΔ≥1 FAIL:không audio/Kaggle,flag off;summary outputs/v11-r1-clf-gold152-02-summary.json.
 - R1 CPUclf24fit911/heldoutrecall97.387%,24.35/147tools;devschema còn76%;R8threshold cũngFAIL.
-- User tạm dừng mang máy ra ngoài;đãTERM waiter47402;R3part0 CHƯA chạy;không cònjob R local.
-- Bước kế tiếp:CHỜ user tiếp tục;đọc inbox/lock rồi queueR3part0 bằngrecordmới;khôngtựlaunch.
+- R3part0 RUNNING supervisor56587/worker56589 từ09:42VN;deadline10:27;sharedlockR.
+- Bước kế tiếp:đợi R3part0 đủ80,kiểm report/audit;chỉsauđó launchpart1;không đổi runtime frozen.
 - R3plan64train51action/8ask/5empty×4+greedy=320rollout;4part16sources;CPU2realToolEnvstrip/renderPASS.
 - R3 collector đòi đủ4part,same8modelhash/source/E5bank;newcorrect/256≥15% mới mởrộng Kaggle.
 - R3sanitizedCPU2:inputidentical+copiedToolEnvhashPASS;payload khônglabel/finalstate;chưaKagglepreflight/modelyield.
@@ -23,5 +23,5 @@
 - R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
 - DefaultR↔D152 parity456turn prompt/call/hash PASS;R1model8files/manifest khớpD.
 - R3audit CPU2PASS;711fullunittest códata+Ruff515PASS;generator frozen khôngđổi;chưa modelyield.
-- R45:16goldref quádài;8firstprompt>8072;khôngthểfit cap hiện tại dùcallsngắn;gate15% giữ.
-- Pause record outputs/v11-r-pause-20261105-0834.json;P BM25audio vẫnchạy,khôngcanthiệp;khônghủyKaggle.
+- Researchđangchờ:R3 rescue tập trung48seen hay16unseen/8promptquádài?audit subgroup khi đủpart.
+- P đãpause vànhảMac;BM25audio118/152 chưa gate;chờP promptfreeze;khôngtựresumeP.
