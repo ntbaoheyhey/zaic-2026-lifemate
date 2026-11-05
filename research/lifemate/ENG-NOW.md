@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T03:16:30+07:00; main codex/lifemate-autopilot; disk424GiB.
+- Updated: 2026-11-06T03:23:24+07:00; main codex/lifemate-autopilot; disk424GiB.
 - Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
 - BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
 - T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
@@ -13,11 +13,11 @@
 - Unrelated untracked files preserved; no ARCH state/worktree/job edits.
 - T-005 ready: frozen plan497491ed; CPU2PASS2;927tests7skips/RuffPASS; weights verified; launch authorized.
 - T-005 run: outputs/v13-eng/t005-pilot-01; one journal/100fixed slots; ARCH audit required after completion.
-- Next: acc8 status after2026-11-06T03:23:39+07:00; monitor T005 until100terminal, then frozenmetrics and ARCHaudit.
+- Next: watcher89080 (monitor-01/session.json); acc8 after03:33:41; T005100terminal -> frozenmetrics -> ARCHaudit.
 - T-005 active PID86955/session99277; start00:49; warmuppeak7.834GiB; fresh927tests7skips/RuffPASS before commit.
 - T005 metrics frozen: outputs/v13-eng/t005-metrics-01;11testsPASS; generation boundaries preserved, no partial outcome read.
 - T007 finalfreeze: outputs/v13-eng/t007-readiness-01/freeze.json;manifest32452620;CPU2/preflight4PASS;932tests7skips/RuffPASS.
-- T007 acc8 private notebookv1 RUNNING; nextstatus2026-11-06T03:23:39+07:00; exactmanifest32452620 unchanged.
+- T007 acc8 private notebookv1 RUNNING; nextstatus2026-11-06T03:33:41+07:00; exactmanifest32452620 unchanged.
 - T007 scorer935full-data tests7skips/RuffPASS; reports train100/heldout150 separately only after bothcomplete.
 - ARCH terminalaudit v2ready; owns invocation after100+metrics. T007scorer reviewPASS. Duplicateuploadtarremoved withtombstone; activepayload neededforscore.
 - T009 ARCH feasibilityKEEP:911sources/2891goldpairs fit16384+256bothE5/MMR,maxprompt11577/11444,target127; no training authorized.
@@ -27,3 +27,4 @@
 - T009 coverage addendum: original70sources lack164suffixsteps;108new add455; potential3069pairs includes unchanged178ASR; no data/train approval.
 - T012 KEEP/pushedfbc8a72: ARCH6configs38resumeboundariesPASS;948fulltests7skips+30torchCPU/RuffPASS; noCUDA/modelauthority.
 - T015 KEEP:3069pairs/911sources,exact2450prefix+619gold,84915targets; ARCH53pins/619retokenPASS;955fulltests7skips/RuffPASS; pushedea19f7c; PR7updated.
+- T017 corrected drafts accepted: review02PASS; freshsetup/GPU/Phase4 still open; no install/test/model.
