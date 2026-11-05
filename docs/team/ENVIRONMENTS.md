@@ -1,10 +1,10 @@
 # LifeMate v13 development environments — DRAFT
 
-Run from the integrated `codex/lifemate-autopilot` checkout. The observed Mac environments use Python 3.11.17 on Apple Silicon. The recipes below describe their pinned dependencies; a fresh-machine installation has **not** been verified. Do not recreate an environment that a running job uses.
+Run from the integrated `codex/lifemate-autopilot` checkout. The observed Mac environments use Python 3.11.17 on Apple Silicon. T018 recreated the pinned dependencies in three fresh isolated environments on this same Mac. A fresh-machine OS installation, Linux setup and CUDA runtime have **not** been verified. Do not recreate an environment that a running job uses.
 
 ## Main CPU contracts
 
-The accepted T015 receipt reports 955 tests, with 7 torch checks skipped. `requirements/mac-audio-tested.txt` matches the observed MLX, Transformers, NumPy and SciPy versions. It contains Apple-specific packages; it is not a Linux or CUDA requirements file.
+The accepted T018 fresh-environment receipt reports 955 tests, with 7 torch checks skipped. `requirements/mac-audio-tested.txt` matches the observed MLX, Transformers, NumPy and SciPy versions. It contains Apple-specific packages; it is not a Linux or CUDA requirements file.
 
 For a fresh Apple Silicon checkout:
 
@@ -20,7 +20,7 @@ Use the actual local dataset location. It must contain the official train catalo
 
 ## Separate CPU torch contracts
 
-The accepted T012 environment passed 30 CPU torch checks. It adds these observed versions to the same Mac dependencies: torch 2.9.0, peft 0.18.1, accelerate 1.15.0, mpmath 1.3.0, networkx 3.6.1, psutil 7.2.2 and sympy 1.14.0. The shared base includes transformers 5.22.1, numpy 2.4.6, scipy 1.17.1 and safetensors 0.8.0.
+T018 reproduced all 30 accepted CPU torch checks in a fresh isolated environment. It adds these observed versions to the same Mac dependencies: torch 2.9.0, peft 0.18.1, accelerate 1.15.0, mpmath 1.3.0, networkx 3.6.1, psutil 7.2.2 and sympy 1.14.0. The shared base includes transformers 5.22.1, numpy 2.4.6, scipy 1.17.1 and safetensors 0.8.0.
 
 For a separate fresh environment:
 
@@ -41,4 +41,6 @@ Ruff 0.17.3 was observed in the separate lint environment; `.venv-full` does not
 
 Kaggle uses the exact notebook, wheels, source, model and configuration hashes approved in its own ticket. The broad `.[cuda]` dependency ranges are not a substitute. T007 is an inference comparison; the T012 CPU core does not validate a CUDA training recipe. The release stream must deliver a portable package manifest and setup instructions for the final GPU runtime.
 
-Before Phase4 completion, verify fresh setup, document a Linux CPU route if needed by the team, export the ignored research manifests as committed text, and update the old README/COLLABORATION entry points. Their v8 configuration and routing statements are historical; current decisions come from the v13 specification and tickets. This document does not approve model execution or transfer of training targets.
+Before Phase4 completion, verify final GPU setup and private artifact access, document a Linux CPU route if needed by the team, export the ignored research manifests as committed text, and update the old README/COLLABORATION entry points. Their v8 configuration and routing statements are historical; current decisions come from the v13 specification and tickets. This document does not approve model execution or transfer of training targets.
+
+T018 evidence: `outputs/v13-eng/t018-setup-01/report.json` and independent `outputs/v13-arch/t018-review-02/report.json`. All three `pip check` runs pass. The initial snapshot under shared `outputs/` broke a path-confinement test assumption; use the conventional checkout root in the commands above. Two observer-wrapper invocation errors were preserved and corrected. The final check binds 419 source/test files and 370 imported modules; source and dependency versions are unchanged. Editable installation regenerated three declared egg-info metadata files.

@@ -22,7 +22,7 @@ Owner: __________
 
 Scope: targets, sampler, optimizer, duration, adapter placement and exports. Interfaces: prompt/completion JSONL, `src/lifemate/prompt_render.py`, `scripts/train_lora_cuda.py`, `scripts/multi_epoch_plan.py` and `scripts/multi_epoch_cuda.py`.
 
-Status: T007 compares historical checkpoints 200/307. T010/T012 CPU planning and continuation are accepted; CUDA readiness is open. T011 preserves 2,450 original pairs. T015 adds complete gold coverage: 3,069 pairs from 911 sources, including 178 unchanged ASR pairs, with 84,915 target tokens. Next three tickets: T007; T014 matched-render training, designed but unapproved; proposed coverage intervention.
+Status: T007 rejected historical checkpoint307: heldout delta −7.42 points,95% CI[−11.87,−3.29], with more false empty outputs. T010/T012 CPU planning and continuation are accepted; CUDA readiness is open. T011 preserves 2,450 original pairs. T015 adds complete gold coverage: 3,069 pairs from 911 sources, including 178 unchanged ASR pairs, with 84,915 target tokens. Next three tickets: proposed train-only stopping diagnosis; T014 matched-render training, designed but unapproved; proposed coverage intervention.
 
 Acceptance: exact render/target boundaries, documented exposure, finite gradients, correct resume and immutable tensor hashes; LLM <5B and total inference <6B. Tests: `test_completion_*.py`, `test_prompt_render.py`; torch: `test_multi_epoch_cuda.py`. The opt-in API is `train_epochs(model, examples, plan, *, output, checkpoint_attempts, provenance, device, dtype, scaler, resume, stop_after)`; defaults follow code. Predetermine checkpoints: a journal ahead of its checkpoint fails closed. Deliver weights/adapter hashes and exact runtime flags to evaluation. Token loss alone cannot select a release.
 
@@ -52,7 +52,7 @@ Owner: __________
 
 Scope: panels, official proxy, paired bootstrap, error groups and decisions. Interfaces: `scripts/v13_evaluate.py`, frozen manifests, prediction/trace/run triples and ticket look counts. Keep train-100 diagnostics, heldout-150 gold and dev-A-152 audio separate.
 
-Status: T003 reproduces archived scores. Next three tickets: T007 paired review; T005 semantic/yield review; proposed full development/Kaggle audio confirmation. Record each development look before reading outcomes.
+Status: T003 reproduces archived scores. Next three tickets: T005 semantic/yield review; proposed corrected-SFT paired review; proposed full development/Kaggle audio confirmation. Record each development look before reading outcomes.
 
 Acceptance: complete unique cohorts, failed sources scored zero, 10,000 source-paired bootstrap draws with seed 13001, and error/empty/timeout/P95 reports. A kept big bet needs ≥5 points with a positive lower 95% CI and its registered follow-up; teacher yield or train fit cannot promote BEST. Test: `test_v13_evaluate.py`. Record exact CLI arguments from `scripts/v13_evaluate.py --help` in the ticket. Deliver a decided ticket and artifact hashes to release.
 
