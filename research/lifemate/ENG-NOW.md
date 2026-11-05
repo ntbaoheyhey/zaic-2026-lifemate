@@ -1,30 +1,25 @@
-# ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T03:32:33+07:00; main codex/lifemate-autopilot; disk424GiB.
-- Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
-- BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
-- T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
-- T-003 accepted: frozen dev-A152/heldout150; archived E5/MMR scores exactly reproduced; 918tests7skips/Ruff PASS.
-- T-001 COMPLETE100:50.238095,CI[40.8914,59.5848],43success,0timeouts/errors,p9519.304s; Mac lock released00:29.
-- T018 finalreportPASS: fresh3env40/47/1pins,955tests7skips+30torch/Ruff;370importsbound; preserved3harnessfailures;ARCHpending.
-- Outputs: outputs/v13-eng/phase0-01,t001-dfit-01,t002-render-01,t003-eval-01,t001-score-01,t005-readiness-01.
-- last_seen: T001-004decided,T005running,T006decided,T007measured,T008-013decided,T014designed-only,T015-017decided,T018measured.
-- Schedule lifemate-v13-eng-hourly-work ACTIVE; all legacy schedules PAUSED.
-- Section5b caps removed; retain one Mac model lock,oneGPU/account claims,disk60GiB,protected paths,legality,ticket gates.
-- Unrelated untracked files preserved; no ARCH state/worktree/job edits.
-- T-005 ready: frozen plan497491ed; CPU2PASS2;927tests7skips/RuffPASS; weights verified; launch authorized.
-- T-005 run: outputs/v13-eng/t005-pilot-01; one journal/100fixed slots; ARCH audit required after completion.
-- Next: watcher93022/monitor-02; T00592/100 -> frozenmetrics at100; ARCH T007/T018reviews pending.
-- T-005 active PID86955/session99277; start00:49; warmuppeak7.834GiB; fresh927tests7skips/RuffPASS before commit.
-- T005 metrics frozen: outputs/v13-eng/t005-metrics-01;11testsPASS; generation boundaries preserved, no partial outcome read.
-- T007 finalfreeze: outputs/v13-eng/t007-readiness-01/freeze.json;manifest32452620;CPU2/preflight4PASS;932tests7skips/RuffPASS.
-- T007 measuredFAIL:heldout33.728->26.306,delta-7.422CI[-11.867,-3.289];train57.55->49.55;ARCHreviewpending;2.225846GPUh.
-- T007 scorer935full-data tests7skips/RuffPASS; reports train100/heldout150 separately only after bothcomplete.
-- ARCH terminalaudit v2ready; owns invocation after100+metrics. T007scorer reviewPASS. Duplicateuploadtarremoved withtombstone; activepayload neededforscore.
-- T009 ARCH feasibilityKEEP:911sources/2891goldpairs fit16384+256bothE5/MMR,maxprompt11577/11444,target127; no training authorized.
-- T010 decided KEEP CPU-only plan/cursor; no trainerintegration; ARCH60configs1417boundaries502skipsPASS.
-- T010 audit2450/803PASS groups307/614/921,tail2; finalreport02; explicitCUDA/MLXLRunits preserve exactrounding;final942tests7skips/Ruff/formatPASS; pushed c9129d4.
-- T011 KEEP exact2450/803 E5/MMR; E5fileSHAoriginal;65981targets both; maxprompt8066/8715;948tests7skips/RuffPASS; pushed93e618d; ARCHindependent47pins/178ASRretokenPASS; terminal model reports pending.
-- T009 coverage addendum: original70sources lack164suffixsteps;108new add455; potential3069pairs includes unchanged178ASR; no data/train approval.
-- T012 KEEP/pushedfbc8a72: ARCH6configs38resumeboundariesPASS;948fulltests7skips+30torchCPU/RuffPASS; noCUDA/modelauthority.
-- T015 KEEP:3069pairs/911sources,exact2450prefix+619gold,84915targets; ARCH53pins/619retokenPASS;955fulltests7skips/RuffPASS; pushedea19f7c; PR7updated.
-- T017 ARCH KEEP corrected drafts: review02PASS; freshsetup/GPU/Phase4 still open; no install/test/model.
+# ENG-NOW — v13 Phase 2
+- Updated: 2026-11-06T03:50:34+07:00; main codex/lifemate-autopilot; disk422GiB; latest pushed6716ca0.
+- BEST unchanged: main200+MMR+ASR2; Kaggle30.557644;5,321,691,648params; no new submission.
+- T005 COMPLETE100/100 at03:47:55; Mac lock released; frozen report: outputs/v13-eng/t005-metrics-01/report.json.
+- T00530automaticaccepted/22env/19noveluniques/0multi-record candidates; gates40/30/20/10FAIL; semantic/duplicate-key audit pending ARCH.
+- Next: receive ARCH T005 terminal audit/decision, record and commit findings; no replacements, scale-up or training.
+- Use existing .venv-full, PYTHONPATH=src:scripts and official LIFEMATE_DATA_ROOT; preserve100slots, no replacements/scale-up/train.
+- No running ENG model/Kaggle job; all claims terminal; ARCH active and notified with deterministic20audit IDs.
+- T007 ARCH REJECT: heldout20033.728042->30726.305820,delta-7.422222 CI[-11.866667,-3.288889];train57.55->49.55.
+- T007 falseempty1->27heldout/3->20train;timeouts3/3heldout,0/0train;errors0; acc8COMPLETE/claimdone,2.225846GPUh.
+- T007 outputs: t007-score-01/report.json; outputs/kaggle/v13-eng-t007-pair-01/terminal-results-01;16files/2MB; no dev/audio follow-up.
+- T018 ARCH KEEP: fresh same-Mac3env,40/47/1pins,3pipcheckPASS,955main7skips+30torch/Ruff;370importsbound.
+- T018 outputs: outputs/v13-eng/t018-setup-01/report.json; initial nested-layout/observer failures preserved; no source/dependency patches; no CUDA/fresh-machine claim.
+- T017 docs reviewed/accepted; ARCH docs pushed1309516; Phase4 remains draft until locked pipeline/portable exports/setup.
+- T019 ARCH decided:20train falseempty are initial1token stop;17new/6previous successes; no parser/EOS patch/model authority.
+- T014 designed only; user clarification on TRAIN-target Kaggle upload pending in ARCH chat; no training/model-probe/upload approval.
+- T015 KEEP/pushea19f7c:3069pairs/911sources,exact2450prefix+619gold,178ASRunchanged,84915targets; ARCH53pins/619retokenPASS.
+- T011 KEEP: historical2450/803 pairedE5/MMR;65981targets; E5originalfileSHA exact; no training authority.
+- T010/T012 KEEP: exact multi-epoch plan/core,ordered optimizer name binding,CPUresume parity; sparse journals fail closed; real CUDA unverified.
+- T001 D-FIT10050.238095 CI[40.8914,59.5848],43success,0timeouts/errors; Mac diagnostic only. T002/T003 sharedrender/eval accepted.
+- Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact. T009911gold fits16384+256; T004/T016B3 probes rejected.
+- last_seen:T001-004decided,T005measured,T006-013decided,T014designed,T015-019decided.
+- Exactly1ENGhourly schedule ACTIVE; legacy schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
+- Preserve snapshots, outputs, claims, model lock, protected paths and disk60GiB floor; bus changes under mkdir lock; no labels to Kaggle.
+- All code commits require full-data unittest/Ruff; only ENG files on autopilot; PR7draft updated T007 rejection/T018 acceptance.
