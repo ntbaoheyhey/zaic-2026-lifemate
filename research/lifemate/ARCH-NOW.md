@@ -2,12 +2,13 @@
 - Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T03:50:41+07:00; disk422GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
 - Phase 0/1 COMPLETE: 14-step pipeline, 47 source records, four dossiers; no v13 candidate gain.
-- Current: T007 historical307 REJECT; T018 same-Mac fresh CPU setup KEEP; T014 designed only.
-- Next: design archival B1supervision-weighting audit; review T020portable handoff; train-label route pending.
+- Current: T021 objective audit confirmed; T020 ENG handoff in progress; normalization test design next.
+- Next: approve CPU normalization infra with exact reduction contracts; review T020. T014 label route pending.
 - T005 REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous; no scale/student use.
 - T005 contracts: v13/T-005-EXECUTION.md and T-005-AUDIT.md; fixed audit20, all extra multi-record cases, strict raw JSON.
 - Terminal audit: outputs/v13-arch/t005-terminal-audit-01/;5done=false acceptedtasks;0strictJSONaffectedaccepted.
 - T007: terminal reviewed; heldout33.7280→26.3058,delta−7.4222 CI[−11.8667,−3.2889]; train57.55→49.55.
+- T021: terminal2.583%tokens/34.813%loss coefficient; stablebefore/after200;0/20initialstoplabels. No causal proof.
 - T019:20/20train falseempties are first empty1-stop-token outputs;17new,6previous fullsuccess; no decoder patch.
 - T010: 942 tests/7 skips/Ruff; independent60configs/1417resume boundaries/502skips; no optimizer/RNG integration yet.
 - T011: 948 tests/7 skips/Ruff; 47pins,2450ordered pairs/803sources; E5 exact original;178ASR token boundaries verified.
@@ -23,4 +24,4 @@
 - Outputs: shared v13 ticketsT001..019, dossiers, SOURCES, PIPELINE-SPEC(CANDIDATE), DECISIONS; docs/team/WORKSTREAMS draft.
 - ARCH draft uses TORCH_PYTHON, exact core API and sparse-checkpoint limitation; Phase4 portable text export required.
 - Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat active03:46; no ARCH model/GPU job.
-- last_seen: T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 approved.
+- last_seen: T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 running.
