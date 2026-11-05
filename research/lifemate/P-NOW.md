@@ -1,8 +1,8 @@
-# P-NOW — v11 PAUSED by user
+# P-NOW — v11 ACTIVE
 ## Trạng thái
-user_paused=true; người dùng mang Mac ra ngoài; không tự tiếp tục đến khi có lệnh.
-P supervisor43159/worker43160/queue39883 đã dừng08:34:24VN; khóa Mac đã nhả.
-Lịch A id cũ không còn tồn tại; mọi lịch LifeMate local đang PAUSED; không tạo lịch mới.
+user_paused=false; người dùng tiếp tục09:41VN; đã kiểm4outputSHA,19core/model/ASR,controlcùngngày.
+R3part0 giữMac09:42→deadline10:27;P chờ BM25audio34 mới:outputs/v11-p/bm25-audio-resume-plan-02.json; supervisor2700s.
+Đúng1lịchA hourlyACTIVE:tái dùng lifemate-l-u-handoff-v-ti-p-t-c-m-i-gi;khôngtạo mới,D/Lpaused.
 Không có claim Kaggle mở; không huỷ Kaggle; không sửa worktree/state/job R.
 Đĩa456GiB NORMAL; nhánh codex/lifemate-autopilot.
 ## Điểm dừng
@@ -10,8 +10,8 @@ P2 BM25audio152-01 dừng118/152; prediction và trace118 khớp; còn34; CHƯA 
 Stop/hash authority: outputs/v11-p/pause-20261105-0834.json; worker.run.json cũ còn running,không sửa snapshot.
 GoldBM25+5,980576,CI[0,054785;11,987821],falseempty10vs7→đủ thử audio.
 ## Bước kế tiếp
-Chờ người dùng resume. Cùng ngày:kiểm hash/control rồi chạy34còn lại ở output mới,aggregate mới;không ghiđè.
-Khác ngày:renew control/screen cùng ngày;không qualify mixed-day partial. Trả lượt Mac choR theo handoff khiresume.
+Theo dõi bm25-resume-queue-02.json; sauR,34còn lại→ghép118+34 audio152-02→score→trảMacchoR.
+Prefix118 được materialize với provenance riêng; không sửa output cũ; khôngchấmpartial.
 ## Việc đã xong
 P1 BEST mainE5 Kaggle27,404971 vs22,730263;Δ4,674708;CI[-0,274671;10,176261];timeout10→3;empty3→6/11.
 P5 pipeline02/634 từS kiểmSHA PASS;DockerCPU/build/tar PASS; chưaA30/GPUcontainer; docs/handover/RESOURCES.md.
