@@ -132,9 +132,8 @@ def build_mapping(row, initial, variant):
     return entities, numbers, shift
 
 
-def transformer(entities, numbers, shift_minutes):
-    # A single regex substitution prevents replacement chains/collisions.
-    entity_pattern = (
+def entity_regex(entities):
+    return (
         re.compile(
             r"(?<!\w)(?:"
             + "|".join(
@@ -146,6 +145,52 @@ def transformer(entities, numbers, shift_minutes):
         if entities
         else None
     )
+
+
+def grounded_entities(entities, baseline):
+    """Do not invent an alias in a call before the model can observe it.
+
+    A replayable title can be inferred/paraphrased from the request rather than
+    quoted there. Renaming that label alone would give an unchanged prompt a
+    fabricated target. Read results can supply grounding, but only to later
+    calls. Recheck after removing a longer alias that shadowed a shorter one.
+    """
+    kept = dict(entities)
+    while kept:
+        pattern = entity_regex(kept)
+        change = transformer(kept, {}, 0)
+        item = copy.deepcopy(baseline["item"])
+        apps = item.get("context", {}).get("installed_apps")
+        if apps is not None:
+            item["context"]["installed_apps"] = list(apps)
+        evidence = [v for _, v in scalar_fields(change(item)) if isinstance(v, str)]
+        unsupported = set()
+        for step in baseline["steps"]:
+            for key, value in scalar_fields(step["action"].get("arguments", {})):
+                if not isinstance(value, str) or key == "id" or key.endswith("_id"):
+                    continue
+                for match in pattern.finditer(value):
+                    source = match.group().casefold()
+                    alias = re.compile(
+                        r"(?<!\w)" + re.escape(kept[source]) + r"(?!\w)",
+                        re.IGNORECASE,
+                    )
+                    if not any(alias.search(text) for text in evidence):
+                        unsupported.add(source)
+            evidence.extend(
+                v
+                for _, v in scalar_fields(change(step["result"]))
+                if isinstance(v, str)
+            )
+        if not unsupported:
+            break
+        kept = {k: v for k, v in kept.items() if k not in unsupported}
+    return kept, sorted(entities.keys() - kept.keys())
+
+
+def transformer(entities, numbers, shift_minutes):
+    # A single regex substitution prevents replacement chains/collisions.
+    entity_pattern = entity_regex(entities)
 
     def text(value):
         if entity_pattern:
@@ -285,6 +330,9 @@ def main():
                 continue
             for variant in range(4):
                 entities, numbers, shift = build_mapping(row, initial, variant)
+                entities, removed = grounded_entities(entities, baseline)
+                counts["unsupported_aliases_removed"] += len(removed)
+                counts["variants_with_unsupported_aliases"] += bool(removed)
                 transform = transformer(entities, numbers, shift)
                 changed, changed_initial = transform(row), transform(initial)
                 changed["id"] = f"{sid}_r4_{variant + 1}"
@@ -324,6 +372,7 @@ def main():
                             "source_id": sid,
                             "variant": variant + 1,
                             "entities": entities,
+                            "unsupported_aliases_removed": removed,
                             "numbers": numbers,
                             "shift_minutes": shift,
                             "signature": signature,
@@ -350,7 +399,9 @@ def main():
         "new_per_source": counts["accepted"] / len(rows),
         "total_with_original_multiplier": 1 + counts["accepted"] / len(rows),
         "source_coverage": dict(collections.Counter(source_counts.values())),
-        "input_sha256": {str(p): digest(p) for p in paths},
+        "input_sha256": {
+            str(p): digest(p) for p in [*paths, Path("scripts/r11_augment_entities.py")]
+        },
         "files_sha256": {
             str(p): digest(p)
             for p in [
@@ -360,6 +411,7 @@ def main():
             ]
         },
         "limits": "Text-only; no TTS, no new audio. Actual ToolEnv replay/hash match is necessary, not a proof of linguistic naturalness. Whole-value entity aliases are deterministic; number changes require visible digits; clock shifts refuse absolute anchors/day crossing. Balance empty-source ratio during SFT; do not upload labels/final_state.",
+        "alias_grounding": "Changed call aliases must be visible in the transformed input or earlier observations; never use the current/future result or hidden environment as evidence.",
     }
     atomic_json(args.output / "report.json", report)
     print(json.dumps(report, ensure_ascii=False))

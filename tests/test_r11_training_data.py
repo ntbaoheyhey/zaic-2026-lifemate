@@ -4,7 +4,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from r11_augment_entities import build_mapping, time_shift_allowed, transformer
+from r11_augment_entities import (
+    build_mapping,
+    grounded_entities,
+    time_shift_allowed,
+    transformer,
+)
 from r11_rationalize import (
     TrainingToolHint,
     choose_rows,
@@ -81,6 +86,65 @@ class EntityAugmentationTests(unittest.TestCase):
     def test_overlapping_entity_aliases_are_simultaneous(self):
         change = transformer({"an": "An Bình", "an bình": "An Bình Chi"}, {}, 0)
         self.assertEqual(change("An Bình gặp An"), "An Bình Chi gặp An Bình")
+
+    def test_inferred_title_cannot_be_renamed_from_its_own_result(self):
+        baseline = {
+            "item": {"request": "Tạo cuộc họp cho nhóm thiết kế", "history": []},
+            "steps": [
+                {
+                    "action": {
+                        "name": "video_meeting.create",
+                        "arguments": {"title": "Họp nhóm Thiết kế"},
+                    },
+                    "result": {"title": "Họp nhóm Thiết kế"},
+                }
+            ],
+        }
+        mapping = {"họp nhóm thiết kế": "Họp nhóm Thiết kế An"}
+        self.assertEqual(grounded_entities(mapping, baseline), ({}, list(mapping)))
+        baseline["item"]["request"] = "Tạo Họp nhóm Thiết kế"
+        self.assertEqual(grounded_entities(mapping, baseline), (mapping, []))
+
+    def test_read_observation_grounds_only_later_aliases(self):
+        baseline = {
+            "item": {"request": "Thêm món đã mua lần trước", "history": []},
+            "steps": [
+                {
+                    "action": {"name": "history.read", "arguments": {}},
+                    "result": {"name": "Táo"},
+                },
+                {
+                    "action": {"name": "shopping.add", "arguments": {"name": "Táo"}},
+                    "result": {},
+                },
+            ],
+        }
+        mapping = {"táo": "Táo An"}
+        self.assertEqual(grounded_entities(mapping, baseline), (mapping, []))
+        baseline["steps"].reverse()
+        self.assertEqual(grounded_entities(mapping, baseline), ({}, ["táo"]))
+
+    def test_alias_shadowing_checks_transformed_input_and_rechecks_shorter_match(self):
+        baseline = {
+            "item": {"request": "Họp cho Thiết kế", "history": []},
+            "steps": [
+                {"action": {"arguments": {"title": "Họp nhóm Thiết kế"}}, "result": {}}
+            ],
+        }
+        mapping = {
+            "họp nhóm thiết kế": "Họp nhóm Thiết kế An",
+            "thiết kế": "Thiết kế Bình",
+        }
+        self.assertEqual(
+            grounded_entities(mapping, baseline),
+            ({"thiết kế": "Thiết kế Bình"}, ["họp nhóm thiết kế"]),
+        )
+        baseline["item"]["request"] = "Gặp An Bình"
+        baseline["steps"][0]["action"]["arguments"] = {"name": "An"}
+        mapping = {"an": "An Dũng", "an bình": "An Bình Chi"}
+        self.assertEqual(
+            grounded_entities(mapping, baseline), ({"an bình": "An Bình Chi"}, ["an"])
+        )
 
 
 class RationalizationTests(unittest.TestCase):
