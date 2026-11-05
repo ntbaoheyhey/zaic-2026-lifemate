@@ -1,0 +1,17 @@
+{
+  "id": "P11-Research31",
+  "created_at": "2026-11-05T14:03:25+07:00",
+  "question": "Among heldout gold-versus-cachedASR retrieval-query token mismatches, how many are accent-only after NFD mark removal and d-stroke folding? Does this materially explain exact lexical mismatch, before proposing any retrieval policy?",
+  "measured_trigger": "Complete P2 anchor advantage declines gold+5.864 toaudio+3.362;88changed selections account for-2.179points association only. Char4 prior CPU screen failed goldcoverage gate.",
+  "data": "train-heldout150;149complete cachedASR from research7, disjoint530bank",
+  "method": "CPU descriptive token multiset mismatch only; use original terms NFC lower, compare NFD drop combining marks and map đ to d. Count recoverable deficits and bank collision buckets; no change to text/model or running experiment.",
+  "source": {
+    "status": "being-verified",
+    "urls": [
+      "https://www.unicode.org/reports/tr15/",
+      "https://aclanthology.org/2022.naacl-main.191/"
+    ]
+  },
+  "timebox_minutes": 30,
+  "decision": "Only propose a fixed train-heldout selector if substantive mismatch support; no model launch in this audit; no dev-A tuning."
+}

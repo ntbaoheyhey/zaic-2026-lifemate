@@ -15,7 +15,7 @@ Kiểm train/deploy:2450completion khớp offset/count;803prompt khớp byte/tok
 
 Falseempty: cả3arm audio cùng cứu2/8mẫu E5 sang đúnghoàntoàn,6mẫu cònrỗng; lại sinh6/4/3lỗirỗngmới. Đây là mô tả, không hướng dẫn train trên dev-A.
 
-Bước tiếp: P2/P4 đãloại; chấm MMR terminal152, trảR rồi audio nếu gold>=1. Reverse chỉ được giữ khi thắng thêmBM25 theo kế hoạch; scorer/staging đã siết,759testsPASS. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Bằng chứng: P-FINDINGS tớiP11-126.
+Bước tiếp: P2/P4 đãloại; chấm MMR terminal152, trảR rồi audio nếu gold>=1. Reverse chỉ được giữ khi thắng thêmBM25 theo kế hoạch; scorer/staging đã siết,759testsPASS. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Research31: bỏdấu chỉ ghép được434/3018token thiếu trong149heldout cachedASR và tạo266nhóm từ nhậpnhằng; không mởarm mới. [Unicode2026](https://www.unicode.org/reports/tr15/tr15-58.html) chỉ xác nhận phép phân rã, không chứng minh lợi ích bỏdấu. Bằng chứng: P-FINDINGS tớiP11-128.
 
 ## R
 Chờ R cập nhật mục riêng.
