@@ -224,6 +224,11 @@ class HardWatchdog:
                     "trace": [],
                 },
             }
+        if result.pop("reload_worker", False):
+            # Preserve the completed sample and actual calls. Reload outside the
+            # next sample's clock if an isolated model process became unusable.
+            self.close()
+            result["trace"]["worker_reload_requested"] = True
         elapsed = time.monotonic() - started
         result["prediction"]["id"] = row["id"]
         result["trace"].update(

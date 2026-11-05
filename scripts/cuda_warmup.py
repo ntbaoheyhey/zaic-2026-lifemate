@@ -24,7 +24,11 @@ def synthetic_warmup(backend, asr):
             handle.setsampwidth(2)
             handle.setframerate(16000)
             handle.writeframes(b"\0\0" * 16000)
-        asr.transcribe(path, deadline=time.monotonic() + 120)
+        warmup = getattr(type(asr), "warmup", None)
+        if warmup is None:
+            asr.transcribe(path, deadline=time.monotonic() + 120)
+        else:
+            warmup(asr, path, deadline=time.monotonic() + 120)
     backend.start_sample()
     return time.monotonic() - started
 

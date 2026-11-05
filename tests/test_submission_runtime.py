@@ -76,7 +76,32 @@ class StartupFailureSample:
         raise ValueError("synthetic private startup content must not be logged")
 
 
+class ReloadSample(SyntheticSample):
+    def __call__(self, row, publish):
+        result = super().__call__(row, publish)
+        result["reload_worker"] = True
+        return result
+
+
 class SubmissionWatchdogTests(unittest.TestCase):
+    def test_model_worker_reload_preserves_calls_and_continues_next_sample(self):
+        with tempfile.TemporaryDirectory() as directory:
+            watchdog = HardWatchdog(ReloadSample, {}, seconds=2)
+            try:
+                first = watchdog.run({"id": "first"}, Path(directory) / "first")
+                second = watchdog.run({"id": "second"}, Path(directory) / "second")
+                self.assertEqual(
+                    first["prediction"]["tool_calls"],
+                    second["prediction"]["tool_calls"],
+                )
+                self.assertEqual(len(first["prediction"]["tool_calls"]), 1)
+                self.assertTrue(first["trace"]["worker_reload_requested"])
+                self.assertEqual(second["trace"]["worker_samples"], 1)
+                self.assertEqual(len(watchdog.load_seconds), 2)
+                self.assertFalse(second["trace"]["execution_error"])
+            finally:
+                watchdog.close()
+
     def test_startup_failure_reports_type_and_location_without_private_message(self):
         watchdog = HardWatchdog(StartupFailureSample, {}, startup=10)
         with self.assertRaisesRegex(RuntimeError, "did not initialize") as caught:

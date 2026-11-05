@@ -1,0 +1,75 @@
+# Review triển khai pipeline — 05/11/2026
+
+## Quyết định
+
+Đủ cơ sở **bắt đầu thử nghiệm từng bước**, chưa đủ cơ sở thay toàn bộ BEST hoặc hứa đạt 9x. Người dùng đã yêu cầu review và bắt đầu thực hiện. Nhánh độc lập `codex/pipeline-gipformer` tích hợp code P đến `2fdfe19`; không thay job, lịch, BEST hoặc worktree P/R.
+
+Thứ tự: **G0 kiểm runtime → G1 đổi ASR trên agent cố định → G2 tiếp nhận retrieval đã được P xác nhận → G3 grounding/stopping tách arm → G5 coverage/curriculum do R phối hợp → đánh giá tương tác → artifact triển khai**. Các giai đoạn sau phụ thuộc kết quả giai đoạn trước.
+
+## Những điều chỉnh sau review
+
+1. **Gipformer là ứng viên, chưa là ASR thắng của pipeline.** WER 11,6721% tốt hơn ASR2 19,5275% trên cùng 350 audio, nhưng tập này đã dùng chọn epoch. G0 chỉ kiểm bảo toàn runtime; G1 mới kiểm điểm hành động. Không dùng G0 để tuyên bố tổng quát hóa.
+2. **MMR đã có thêm kết quả:** P ghi gold +9,248; audio +5,860 trên Mac, CI audio [-0,061; 12,076], false-empty 10 so với 8. P đang xác nhận E5/MMR trên Kaggle. Không chạy trùng hoặc tự promote; ASR đầu tiên giữ E5/Main200 để tách yếu tố. Nếu MMR được giữ, tiếp theo đo đủ E5+ASR2, E5+Gipformer, MMR+ASR2, MMR+Gipformer cùng runtime.
+3. **Không bật ledger, sửa argument, n-best và ASR mới đồng thời.** Chúng có thể thêm latency hoặc thay phân phối hành động. Giữ native protocol làm control; ledger chỉ là giả thuyết, không tự bảo đảm ngừng đúng.
+4. **Sửa coverage trước tăng epoch.** Theo nguồn và quỹ đạo đầy đủ, kiểm các ví dụ quá context và ASR noise lệch no-call. R đang chuẩn bị recipe và pilot nên không tạo một job SFT cạnh tranh. Chọn checkpoint bằng agent score, không mặc định chọn checkpoint cuối.
+5. **Giữ frozen split trong giai đoạn phát triển.** Pool 1.313 hoặc refit 1.545 vẫn là phương án giai đoạn cuối sau khi khóa recipe, không phải việc trộn dữ liệu ngay. Không dùng dev-B/validation để lựa chọn liên tục. Luật repo vẫn dành full training cho lệnh riêng “train full”; triển khai code và kiểm inference hiện tại không cần bước đó.
+
+## G0 đã triển khai trong code
+
+- `src/lifemate/gipformer_runtime.py`: nạp offline export v3, kiểm manifest được ghim từ bên ngoài và SHA từng file, strict state-dict, đếm đủ **69.651.511** tham số gồm CTC được giữ lại. Giữ fbank và greedy decoder của lúc chọn epoch; không cache feature giữa các mẫu.
+- `src/lifemate/gipformer_asr.py` / `gipformer_worker.py`: IPC chỉ chứa đường dẫn audio, deadline và request ID. Torch2.8/cu128/k2 nằm trong Python riêng, không sửa Torch/Transformers của LLM. Linux parent-death signal đóng ASR khi watchdog giết worker chính. Mẫu rỗng không dùng gold thay thế; lỗi IPC không được trở thành transcript của mẫu sau.
+- `scripts/cuda_audio.py`: chọn backend bằng settings, Qwen vẫn là mặc định. Một ToolEnv/mẫu và actual calls giữ nguyên. Gipformer không hỗ trợ contextual hints ở arm này; truyền hint sẽ bị từ chối rõ ràng.
+- `scripts/submission_runtime.py`: khi ASR process hỏng, giữ kết quả/actual calls của mẫu đã xử lý và nạp lại worker trước mẫu tiếp theo. Không retry mẫu cũ. Chi phí nạp lại được báo riêng như control hiện hành.
+- `scripts/cuda_warmup.py`: hỗ trợ silence warmup trả rỗng hợp lệ mà không cho phép real request dùng transcript rỗng.
+- Bộ đếm VRAM tách process LLM/ASR và ghi rõ **không phải tổng VRAM**. Cổng triển khai cuối vẫn cần đo tổng thiết bị và A30 thật.
+
+LLM Main thực tế + Gipformer = **4.608.917.047** tham số. Chưa thêm model phụ. Số này không thay cho audit artifact cuối.
+
+## Notebook G0
+
+Tên notebook: `[Notebook]ZAIC26_Gipformer_Runtime_G0`.
+
+Tên dataset: `[Dataset]ZAIC26_Gipformer_Runtime_G0`.
+
+Cả hai private và chia sẻ vào group **Zalo AI Challenge 2026**, ID 5572999 khi tạo. Dataset chỉ chứa code, cấu hình và source dependency; không chứa audio, nhãn, prediction hoặc weights mới. Dùng lại hai source đã được quyền truy cập: dataset ASR2 đã khóa và output Gipformer **version3**.
+
+Một notebook, `MODE = "preflight"` chạy 4 audio gồm biên thời lượng; `MODE = "full"` chạy chính preflight đó rồi toàn bộ 350 audio. Đây là **kiểm inference, không phải fine-tune**. Decode mới phải khớp chính xác decode v3 đã lưu ở cả 350 audio; mismatch hoặc timeout chặn G1. Không sửa normalization để làm đẹp kết quả.
+
+Pin manifest v3: `78f15a97203d06db55839497a0f3d8f38ffadad70976eade601e44b494106f02`.
+
+Pin weights: `0e7c599ea34ae65095cc14c8e9dd494f216b9b529579ba62d24517dc714bd4cc`.
+
+## Audit leakage cho G1
+
+Đã kiểm metadata và byte audio local; không chấm prediction trên protected holdout:
+
+| Phép kiểm | Kết quả |
+|---|---:|
+| ASR optimization train | 972 nguồn |
+| ASR epoch-selection heldout | 108 nguồn |
+| Original dev, chứa dev-A/dev-B | 232 nguồn |
+| Train ASR ∩ dev theo source ID | 0 |
+| Train ASR ∩ dev theo SHA audio yêu cầu/history | 0 |
+| Train ASR ∩ dev theo normalized transcript yêu cầu cuối | 0 |
+| ASR selection heldout ∩ dev theo SHA audio | 0 |
+| Train ASR ∩ ASR selection heldout theo SHA audio | 0 |
+
+Đây chưa phải audit semantic near-duplicate, speaker/session overlap hoặc mọi biến thể source-family. Không đổi split từ kết quả này. Bằng chứng private: `submission-work/gipformer-pipeline-20261105/leakage-audit.json`.
+
+## Điều kiện G1 và bước sau
+
+- Main200, E5 2048, tool catalog, controller, sample order, precision LLM, pip runtime và watchdog30 giữ cố định. Chạy cả control và candidate trong cùng notebook/môi trường đã ghim. Không dùng cached transcript thay cho live ASR khi báo latency.
+- CPU2 với ToolEnv thật và preflight4 chạy trước full agent152. Nạp model và ABI được kiểm ngay startup; lỗi kỹ thuật chặn full.
+- Chấm đủ ID, gồm timeout; score/state/call F1/false-empty/true-empty, nhóm history/ask/multi-intent/rare tool/số-giờ và latency. Một nhóm tốt không che regression nhóm khác. Cần evidence khi nhóm nhỏ, không tự đổi ngưỡng sau khi xem điểm.
+- Bootstrap cặp theo nguồn; CI chứa0 là chưa đủ bằng chứng. Dev-A đã dùng nhiều nên ứng viên tốt cần xác nhận độc lập theo ngân sách P.
+- Nếu G1 đạt mới xét nhận MMR và đo tương tác. Không tự động promote BEST hay tạo public submission từ một kết quả WER.
+
+## Kiểm chứng triển khai
+
+Các test mới kiểm checksum/export, IPC giữ đúng request, timeout và stale reply, silence/real-empty, parent-death cleanup Linux, reload worker giữ actual calls và tiếp tục mẫu kế tiếp. Cổng CUDA và điểm agent sẽ được ghi sau khi notebook thực sự hoàn tất; unit test CPU không thay thế các cổng này.
+
+- Full suite với data BTC: **775 tests PASS**, không skip; log `submission-work/gipformer-integration-tests-v2.log`. Sau hai guard cuối (từ chối contextual hints ngay startup, đếm lỗi ASR khi worker hỏng), **28 focused tests PASS**, gồm hai test mới. Không cộng các lượt test trùng thành số case độc lập.
+- Ruff check và format cho **11 file Python thay đổi: PASS**; `git diff --check`: PASS.
+- Ruff rộng trên src/scripts/tests còn **6 lỗi có sẵn** trong 5 file không sửa: diagnostic_retrieval_v10.py, test_detach_job.py, test_paired_retrieval_audio.py, test_retrieval_submission_entrypoint.py, test_v7_audio_pair.py. Không tuyên bố lint toàn repo sạch.
+- Lượt full đầu thất bại do đường dẫn gitdir của Windows không dùng được từ WSL, checkout CRLF làm đổi SHA fixture v8-r34, và một test spawn timeout. Đã sửa metadata worktree local, kiểm fixture đúng Git bytes, chạy lại các test liên quan rồi full suite. Không đổi rule/threshold để vượt test.
+- Dataset code 344.218 bytes, ID **13107389**, private; IAM group Editor đã đọc lại xác nhận. Source-access của account chạy kiểm được chính manifest v3 và dataset train-ASR đã khóa trước launch.
