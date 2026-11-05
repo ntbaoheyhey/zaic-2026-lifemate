@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T04:33:47+00:00
-- R ở worktree train; user_paused=false; đĩa451GiB NORMAL; không claim Kaggle mở.
-- P quota-audio giữ Mac (supervisor73891), deadline12:59:46VN; waiter Rpart3 PID74379 còn chờ.
-- Bước kế tiếp: sau P audio, waiter chạy part3 → collect đủ64 → CPU replay/render/semantic audit → xét cổng15%.
+# R-NOW — v11 ACTIVE — 2026-11-05T04:48:28+00:00
+- R worktree train;user_paused=false;đĩa452GiB NORMAL;không claim Kaggle mở.
+- R3part3 RUNNING11:42:28VN,supervisor80609/worker80610;deadline12:27:28;Pquota đã trả khóa.
+- Bước kế tiếp:part3 xong→collect đủ64→CPU replay/render/semantic audit→cổng15%;trả Mac cho Panchor.
 - Sau part3 nhường P anchor; đã xin lượt R7 sau anchor qua candidates.json. Không chạy lại phần đã xong.
 - R3 parts0..2:48/64 nguồn;24/192 hinted rollout đúng mới;chưa quyết định mở rộng.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -22,7 +22,7 @@
 - Heldout control outputs/v11-r5-main-h150-launch-plan-02.json đã kiểm disjoint;chưa modelrun.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
 - R17/18:70lượt thiếu call;69 dừng1token khi còn budget;không chứng minh nguyên nhân hay cách sửa.
-- R20:9/26accepted R3 rawstates khác chỉtextfield bịhash bỏqua;review nonexact trước SFT;gate15%giữ nguyên.
+- R20 semantic review10nongold/48nguồn:giữ7,loại3SFT;curation740tests/Ruff531PASS;khôngđổi gate15%.
 - R3 expansion protocol CPU2/8tasks/911pool PASS;không emit fullplan/upload trước full64 gate.
 - R5 exporter CPU roundtrip stockloader PASS;735fullunittest với LIFEMATE_DATA_ROOT=data và Ruff529PASS.
 - R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.
