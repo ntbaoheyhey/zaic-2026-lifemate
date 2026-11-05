@@ -8,6 +8,7 @@ P2 BM25main gold37,45 vs31,47(+5,98;CI[0,05;11,99]),falseempty7→10; chờ audi
 ASR demo audit táihiện456trace:BM25 đổi sets86/152,coverage216→205/318;anchor220→214. Chỉ mô tả, không suy điểm agent.
 [McNamee/Mayfield2004](https://doi.org/10.1023/B:INRT.0000009441.78971.be) gợi ý char4; CPUheldout đã khóa:gold299<302/421 nên REJECT dùcachedASR284>272/416;khôngtune/model. Nguồn là truyhồi tiếngÂu, không ViệtASR.
 [JSON Schema2022](https://json-schema.org/draft/2020-12/json-schema-validation) chỉ ràng buộc cấu trúc. Repair frozen chạm1/32wrongargE5gold,0/35BM25gold; goldΔ0, audio replay+0,219, chưa live. R1clf24 gold+0,292<1 nên dừng audio.
+[Mo2024](https://aclanthology.org/2024.findings-acl.792/) gợi ý lịch sử có thể gây nhiễu truy hồi; CPU request-only giữ gold302/421, tăng cachedASR272→286/416 nhưng empty94→96 nên REJECT theo cổng khóa. Không suy điểm agent, không đổi P2.
 Bước tiếp: BM25audio→quota/anchor gold/audio→Kaggle nếu đúng cổng. CPU2 Docker mởrộngPASS:2input×4arm/8ToolEnv/8actualcalls; LLM/ASRstub, khôngquality/latency.
 
 ## R
