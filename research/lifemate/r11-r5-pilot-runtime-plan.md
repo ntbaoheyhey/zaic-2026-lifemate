@@ -14,3 +14,5 @@ Before a pilot:
 - Use current retained E5 unless P has retained BM25 by then. If the retained prompt changes, rerender and use a matching control before drawing conclusions.
 
 No BEST, submission, or shared P state writes. No main trainer or model edits while R3 generation is running.
+
+Implementation milestone: scripts/r11_pilot_trainer.py is a library only. It implements fixed updates/checkpoint boundaries, frozen-prefix mode, a pinned warmup/cosine schedule with a10%floor, finite adapter-only updates, and optimizer/RNG/cursor resume. CPU synthetic LoRA tests establish exact resume and unchanged frozen parameters;717fulltests/Ruff pass. This does not establish main-model runtime feasibility. A launch wrapper must verify all R3/R7/model/data/prompt gates, count parameters, account total supervisor time including failed segments, and export adapters for a matching heldout150 agent evaluation. No job is launched by importing the library.

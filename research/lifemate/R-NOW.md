@@ -6,7 +6,7 @@
 - R1 CPUclf24fit911/heldoutrecall97.387%,24.35/147tools;devschema còn76%;R8threshold cũngFAIL.
 - R3 part0 COMPLETE:80rollouts/16sources;newcorrect8/64=12.5%,rescued2;chưa xét gate64.
 - CPU part0 replay/hash PASS;7unique,6fit8072,1fitrescued(empty duplicate);audit outputs/v11-r3-part0-cpu-audit-01/report.json.
-- Bước kế tiếp: P34audio nhả khóa → chạy R3part1 theo launch-plan01;không chạy lại part0.
+- Bước kế tiếp: R3part1 xong → nhường Pquota gold152 → CPUaudit03;part2 sau P nhả khóa.
 - R3plan64train51action/8ask/5empty×4+greedy=320rollout;4part16sources;CPU2realToolEnvstrip/renderPASS.
 - R3 collector đòi đủ4part,same8modelhash/source/E5bank;newcorrect/256≥15% mới mởrộng Kaggle.
 - R3sanitizedCPU2:inputidentical+copiedToolEnvhashPASS;payload khônglabel/finalstate;chưaKagglepreflight/modelyield.
@@ -24,5 +24,6 @@
 - R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
 - R5mainheldout150 launchplan01 prepared/disjoint main+R4+bank;chỉchạy sauR7wholePASS/promptretained.
 - R3audit sửa reader:rollouts trùngsource kháctrial hợp lệ;712fulltests+RuffPASS;generator khôngđổi.
-- P giữ Mac từ09:56:57;R không model/claimKaggle;đĩa453GiB;chờ Ppromptfreeze trướcR5.
-- R5 overlap:main/R4 khôngtrùng whole;median~6.3k,max8068;R12 đủ64 mớiaggregate;chờP nhảMac.
+- R3part1 RUNNING supervisor61575 từ10:06VN;P34audio exit0 đãnhả;đĩa453GiB;claimKaggle0.
+- P plainBM25audio reject falseempty12vs8;giữE5. PxinMac saupart1 choquota gold152;R đãack.
+- R5 fixed-update library CPU resume/budget/nonfinite PASS;717tests/Ruff519. Chưa CLI/realtrain;gates R3/R7 giữ.
