@@ -17,12 +17,12 @@
 - R9audit:global chelệchASR30/78empty38.46%,gold31/6934.47%;hypothesis shortcut,chưa nhânquả.
 - R9alternative771/2234 giữ710nonempty;gold57/7197.93%,ASR4/527.69%;0overlong;chưa train/gain.
 - R9 output outputs/v11-r9-render-main-e5-02/report.json;plan research/lifemate/r11-mode-balance-plan.md.
-- R7launchplan01 sẵn6arm cócổng;32→128→whole3505;frozenprefix vsblanket;chưa modelprobe.
-- R7 source r11-training-feasibility.md;whole3505token;R5legacytrainer chưa phùhợp(mode+losspatience).
+- R7launchplan02:32→128→whole3505→max8068;cổng từngarm;frozenprefix vsblanket;chưa modelprobe.
+- R7 CPU2 source/length/mask PASS3505+8068;713fulltests/Ruff517PASS;R5legacytrainer chưa phùhợp.
 - R10cap mất2tool,8variants đềuquádài;R11audit1041/1181đổi request/history/calls,140context/obs;khôngloại.
 - R5≤2GPUh pilot;chờR3yield/R7/Ppromptfreeze;chọncheckpointheldout150agentCIlo>0;full chỉ đúng “train full”.
 - R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
 - R5mainheldout150 launchplan01 prepared/disjoint main+R4+bank;chỉchạy sauR7wholePASS/promptretained.
 - R3audit sửa reader:rollouts trùngsource kháctrial hợp lệ;712fulltests+RuffPASS;generator khôngđổi.
 - P giữ Mac từ09:56:57;R không model/claimKaggle;đĩa453GiB;chờ Ppromptfreeze trướcR5.
-- Research: R3 rescue có thêm action target vừa8072 hay chỉ reweight gold?Đợi đủ64,không đổi gate.
+- R5 overlap:main/R4 khôngtrùng whole;median~6.3k,max8068;R12 đủ64 mớiaggregate;chờP nhảMac.

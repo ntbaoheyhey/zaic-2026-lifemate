@@ -1,7 +1,15 @@
+import json
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 import numpy as np
-from r11_mlx_backward_probe import audit_update, configure_training_mode
+from r11_mlx_backward_probe import (
+    audit_update,
+    configure_training_mode,
+    read_training_pair,
+)
 
 
 class Layer:
@@ -56,6 +64,56 @@ class FrozenPrefixTests(unittest.TestCase):
         self.assertFalse(audit_update(before, after, {"lora_b"})["adapter_only_update"])
         with self.assertRaisesRegex(ValueError, "inventory"):
             audit_update(before, {}, {"lora_b"})
+
+
+class TrainingPairTests(unittest.TestCase):
+    def test_stress_selection_rejects_source_length_and_fingerprint_changes(self):
+        selection = {
+            "dataset": "train.jsonl",
+            "report": "report.json",
+            "id": "example",
+            "source_id": "source",
+            "total_tokens": 8068,
+        }
+        row = {
+            "id": "example",
+            "source_id": "source",
+            "total_tokens": 8068,
+            "completion_tokens": 30,
+        }
+        report = {"files_sha256": {"train.jsonl": "pinned"}}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "selection.json"
+            path.write_text(json.dumps(selection))
+            for change, message in [
+                ({"source_id": "heldout"}, "identity"),
+                ({"total_tokens": 8067}, "length"),
+                ({"completion_tokens": 0}, "length"),
+            ]:
+                with (
+                    patch.object(
+                        Path,
+                        "read_text",
+                        side_effect=[json.dumps(selection), json.dumps(report)],
+                    ),
+                    patch("r11_mlx_backward_probe.digest", return_value="pinned"),
+                    patch(
+                        "r11_mlx_backward_probe.read_jsonl",
+                        return_value=[{**row, **change}],
+                    ),
+                    self.assertRaisesRegex(ValueError, message),
+                ):
+                    read_training_pair(path)
+            with (
+                patch.object(
+                    Path,
+                    "read_text",
+                    side_effect=[json.dumps(selection), json.dumps(report)],
+                ),
+                patch("r11_mlx_backward_probe.digest", return_value="changed"),
+                self.assertRaisesRegex(ValueError, "fingerprint"),
+            ):
+                read_training_pair(path)
 
 
 if __name__ == "__main__":

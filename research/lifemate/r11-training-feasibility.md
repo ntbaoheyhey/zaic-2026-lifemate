@@ -11,3 +11,5 @@ Question: does enabling training-mode sequential GDN in frozen layers create unn
 - Pilot still requires R3 yield decision and frozen R1/P prompt; select by heldout150 agent CI95 lower bound>0. No full training without exact user command.
 
 Sources: Apple/ml-explore (2025 source, accessed2026), [qwen3_next.py](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/qwen3_next.py), [gated_delta.py](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/gated_delta.py), [lazy evaluation](https://github.com/ml-explore/mlx/blob/main/docs/src/usage/lazy_evaluation.rst). Snapshots and SHA256: `outputs/v11-r5-mlx-research-01/manifest.json`.
+
+CPU length audit: current main/R4 pair medians are6325.5/6389tokens and maxima8068/8067. The3505-token selection is only the easiest complete nonterminal pair. Launch-plan02 requires an additional complete8068-token pair after the feasible capacity passes3505; otherwise do not launch the current mixed pilot. Selection/report/data/source hashes and complete token masks are checked. Refresh the stress selection if the retained inference prompt or data changes.

@@ -16,4 +16,5 @@
 - R10:cap8072 làm mất email.send/pay_qr trong cảmain+R4;8variants đều vượtcap,khôngthayrecipe. DSIR (Xie etal.,NeurIPS2023),https://arxiv.org/abs/2302.03169 gợiýkiểmphânbốđãchọn;khôngsuygainSFT. EvidenceR33–R35.
 - R11:1041/1181R4 đổi request/history/calls;140context/observation-only. CheckList(Ribeiro etal.,ACL2020),https://aclanthology.org/2020.acl-main.442/ phânbiệtinvariance;khôngcoi140mẫu vôích/chưagaygain.
 - R3audit:phânbiệt rescue model với target mới;CPU2 goldfixture replay/hash/input/obs PASS,2/2trùng nhưdựkiến. STaR học rationale tựsinh;R3 họccalls. Chờ modelyield,khôngđổi gate15%;R40–R41.
-- R43–R47:48/64pilot cómainGold;16nguồnthiếu đều goldref>8072,8firstprompt cũngvượtcap. UserPAUSED,waiterR đãdừng;khôngcóR modelyield;chờlệnh tiếp tục.
+- R43–R56:48/64pilot cómainGold;16nguồnthiếu đều goldref>8072,8firstprompt vượtcap. Đãresume;part0 8/64lượt mớiđúng(12,5%),2nguồnrescue;7unique replayPASS,6fit,1fitrescue làempty duplicate;chưa đủ64 đểxétcổng.
+- R12 part0:hint64 còn toolmultiset24/argument17/falseempty5;18đúng. CPUaudit cùngquy tắc đủ64 rồi quyếtđịnh,khôngthêm modelarm. PgiữMac34audio;Rpart1 tiếpsauP.

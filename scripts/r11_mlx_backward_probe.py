@@ -32,6 +32,35 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def read_training_pair(selection_path):
+    """Pin a complete training pair for either the easiest or stress probe."""
+    selection = json.loads(selection_path.read_text())
+    data = Path(selection["dataset"])
+    report_path = Path(
+        selection.get("report", "outputs/v11-r5-render-r4-e5-01/report.json")
+    )
+    if data.is_absolute() or report_path.is_absolute():
+        raise ValueError("Training probe paths must be relative")
+    report = json.loads(report_path.read_text())
+    if report["files_sha256"].get(str(data)) != digest(data):
+        raise ValueError("Training pair fingerprint changed")
+    selected = [r for r in read_jsonl(data) if r["id"] == selection["id"]]
+    if len(selected) != 1:
+        raise ValueError("Training pair selection must identify exactly one row")
+    row = selected[0]
+    if (
+        row["source_id"] != selection["source_id"]
+        or row["total_tokens"] != selection["total_tokens"]
+        or not 0 < row["completion_tokens"] < row["total_tokens"] <= 8072
+    ):
+        raise ValueError("Training pair identity or full length changed")
+    return (
+        selection,
+        row,
+        {str(p): digest(p) for p in (selection_path, data, report_path)},
+    )
+
+
 def audit_update(before, after, trainable_names):
     """MLX arrays are immutable under optimizer.update; frozen objects must stay."""
     import numpy as np
@@ -66,6 +95,11 @@ def main():
     parser.add_argument("--mode", choices=["blanket", "frozen-prefix"], required=True)
     parser.add_argument("--tokens", type=int, default=128)
     parser.add_argument("--whole-training-pair", action="store_true")
+    parser.add_argument(
+        "--training-pair-selection",
+        type=Path,
+        default=Path("outputs/v11-r5-feasibility-input-01.json"),
+    )
     args = parser.parse_args()
     owner = json.loads(Path("outputs/handoff/mac-model.lockdir/owner.json").read_text())
     if owner.get("session") != "R" or owner.get("job") != args.job:
@@ -124,21 +158,15 @@ def main():
             raise ValueError("Only adapters may be trainable")
         mx.eval(model.parameters())
         if args.whole_training_pair:
-            selection = json.loads(
-                Path("outputs/v11-r5-feasibility-input-01.json").read_text()
+            selection, row, input_hashes = read_training_pair(
+                args.training_pair_selection
             )
-            report = json.loads(
-                Path("outputs/v11-r5-render-r4-e5-01/report.json").read_text()
-            )
-            data = Path(selection["dataset"])
-            if report["files_sha256"][str(data)] != digest(data):
-                raise ValueError("Training pair fingerprint changed")
-            row = next(r for r in read_jsonl(data) if r["id"] == selection["id"])
             dataset = RawCompletionDataset(
                 [row], tokenizer, [selection["source_id"]], 8072
             )
             tokens, offset = dataset.process(row)
             record["input"] = selection
+            record["input_sha256"] = input_hashes
         else:
             base = tokenizer.encode(
                 "Hãy bật đèn phòng khách và báo lại kết quả. ", add_special_tokens=False
