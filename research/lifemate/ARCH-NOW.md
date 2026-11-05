@@ -1,27 +1,27 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T05:08:18+07:00; disk420GiB.
-- Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
-- Phase0/1 COMPLETE:14-step pipeline/50source records/4dossiers; B4priorE6rejection verified; no v13gain.
-- Current: T029cause17vs9specials verified; JSON14/config21/roles17; all6frozenarrays exclude21. T030canonical21newarraysCPUprepapproved; exactlaunchreview pending.
-- Next: review T029exactcause/repair; T014/T027localCPUpreparation approved with sharedE5control. Targetroute asyncquestion pending.
-- T005 REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous; no scale/student use.
-- T005 contracts: v13/T-005-EXECUTION.md and T-005-AUDIT.md; fixed audit20, all extra multi-record cases, strict raw JSON.
-- Terminal audit: outputs/v13-arch/t005-terminal-audit-01/;5done=false acceptedtasks;0strictJSONaffectedaccepted.
-- T007: terminal reviewed; heldout33.7280→26.3058,delta−7.4222 CI[−11.8667,−3.2889]; train57.55→49.55.
-- T021: terminal2.583%tokens/34.813%loss coefficient; stablebefore/after200;0/20initialstoplabels. No causal proof.
-- T019:20/20train falseempties are first empty1-stop-token outputs;17new,6previous fullsuccess; no decoder patch.
-- T010: 942 tests/7 skips/Ruff; independent60configs/1417resume boundaries/502skips; no optimizer/RNG integration yet.
-- T011: 948 tests/7 skips/Ruff; 47pins,2450ordered pairs/803sources; E5 exact original;178ASR token boundaries verified.
-- T011 artifacts: outputs/v13-eng/t011-pairs-01/; both65981target tokens; MMRmax8715; original partial rows retained.
-- T009: full911gold2891 fits16384; missing164suffix steps in70old sources +455steps in108new; retain178ASR if coverage-only.
-- T001 train100 score50.2381,43successes,0timeouts; diagnostic80 fails, not proof of recipe bug.
-- T006 selected200 consumed1600/2450pairs,751/803sources,239complete gold; historical307 consumed all2450.
-- T008: 6semantic errors/4plausible equivalent plans in10complete-exposure failures; official scores unchanged.
-- T004 REJECT:982/984supported gold retained,2false exclusions;0wrong fields excluded/3already admissible. No runtime mask.
-- T002 render KEEP55prefixes/17sources; T003 evaluator KEEP/archive score parity.
-- Eligible train911; heldout union170; main803. Original2272gold pairs cover803sources but only733terminal rows.
-- Outputs: shared v13 ticketsT001..028,50sources,dossiers,PIPELINE(CANDIDATE),DECISIONS; docs/team drafts updated.
-- Draftdocs9058846 accepted by ENG; T025/T026diagnostics,T028matched384updates,T020historicalexport; still DRAFT/Phase4open.
-- BEST remains main200+MMR30.557644; A30unverified; no v13promotion or fulltrainingapproved.
-- Schedule audit04:38: exactlyoneARCHhourly+oneENGhourlyACTIVE,6legacyPAUSED; ENGactive04:32; no ARCH model/GPU job.
-- last_seen: T022 decided; T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 approved(localCPU); T015..016 decided; T017 decided; T018 decided; T019 decided; T020 decided. T023 decided. T024 decided. T025 decided. T026 decided. T027 approved(localCPU). T028 designed. T029 running. T030 approved(localCPU).
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T05:22:00+07:00; disk 420 GiB.
+- Follow v13 section 5b and CHONG-QUEN-CONTEXT; no helpers/browser or edits to ENG worktree/claims.
+- Current: T014/T027 local full tokenizer parity and three frozen plans accepted; strict observer source pending.
+- Next: independently review ENG strict observer source, then T030 terminal handoff after scheduled GPU status.
+- Running: T030 acc6/thvy2507/notebook-zaic26-v13-eng-t030-readiness-01 v1; submitted05:16:30; next status>=05:26:30 VN, ENG owns polling.
+- ARCH has no GPU/Mac model job. Shared claims currently contain only T030 running; disk floor60GiB applies.
+- Waiting on user: TRAIN-target route clarification asked asynchronously earlier; no answer/transfer authority inferred.
+- T030 exact manifest e301bdd0/notebook652f0e3d launch approved; complete21special pool, all6arrays/26448tokenIDs unchanged. ActualCUDA pending.
+- T029 KEEP corrected tokenizer contract;17local/9pinnedruntime specials versus21artifactdeclared; T025 failed before model load,0numericstages.
+- T014/T027 CPU review:74pins+9receipts,4900rows independently retokenized, journals identical;803sources/65981targets perarm.
+- Three plans: E5sequence7fa9dc53, MMRsequencef53c0851, E5token28120347;307groups/final2rows/LR0; sharedE5configb40b64a4.
+- Observer scope: unchanged core/arithmetic, first nonfinite/AMPskip abort, durable failure audit; checkpoints0/307, no arbitrary crash recovery.
+- T028 designed only: complete3069slots versus619oldgoldrepeats,384groups both; requires separately approved12000readiness and target route.
+- T007 REJECT307: heldout33.7280→26.3058,delta−7.4222 CI[−11.8667,−3.2889]; train57.55→49.55. BEST200 retained.
+- T019/T021:20train falseempties are initial1-stop outputs; terminal2.583%tokens get34.813%sequence-mean coefficient. No causal proof.
+- T011 original2450E5/MMR pairs/803sources; T015 complete3069pairs/911sources,619addedgold,178ASR unchanged,84915targets.
+- T012/T022 CPU trainer/reduction accepted; exact optimizer/scaler/RNG continuation and ordered tensor identities. Actual CUDA still open.
+- T005 REJECT teacher pilot:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale or student use.
+- T024 KEEP sixliteraltemplate verifier50tasks; T026 baseline50/50success,100calls,0errors/timeouts,P9515.475386s; deprioritize expansion.
+- T004/T016 B3 archival gates failed; no runtime mask. T001 train10050.2381; below80 is not proof of recipe bug.
+- Phase0/1 complete:14-step candidate pipeline,50sources,4dossiers. No v13gain or Phase3/4 completion.
+- Team docs remain DRAFT; ENG accepted9058846 and87cd7dd, latest local update includes T030running/unchangedarrays and fullparity.
+- Outputs: outputs/v13-arch/t014-t027-review-01/; shared v13 tickets/SOURCES/DECISIONS/PIPELINE; docs/team/.
+- BEST main200+MMR30.557644 Kaggleaudio; A30unverified. T020 export is historical; final evidence refresh pending.
+- Schedules audited04:38: oneARCHhourly+oneENGhourly ACTIVE,6legacyPAUSED. ENGheartbeat current; no takeover.
+- last_seen: T001..013 decided; T014 running(CPUonly); T015..026 decided; T027 running(CPUonly); T028 designed; T029 decided; T030 running.
