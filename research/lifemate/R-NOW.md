@@ -1,23 +1,23 @@
-# R-NOW — v11 ACTIVE
-- R/worktree train;user_paused=false;disk428GiB NORMAL;all Rremotejobs COMPLETE/claims terminal;no poll/repush.
-- R5 step4+step8 COMPLETE150each:both24.6141414=control,delta0 CI[0,0],0timeout/error;no checkpointselected/export/candidate.
-- R6phase2 actualagent RUNNING PID34668/worker34669,deadline13:56:01UTC;sharedRlock verified. Next: finish32evaluations andread outputs/v11-r6-agent-train16-01/report.json;then givePsemantic49 slot.
-- R5decision outputs/v11-r5-pilot-agent-decision-01.json;source19/config/model/actualcalls/hash verified. Full150 selection only;no training/loss gate.
-- R6phase1 COMPLETE16:13distinct,3better10worse,oracle4worderrorsrecovered;primaryWER15.512%,oracle14.404%. Nooracle textselection. R39literal5:0new/2primaryonly.
-- Ifphase1positive: outputs/v11-r6-launch-agent-01.py;plan outputs/v11-r6-agent-train16-plan-01.json;hard30s/allhistoryASR+extra decode,actualcalls,main/MMR retained.
-- Phase2positiveagentdelta and no extra timeout/error/falseempty required;otherwise stop fixedarm,no prompt/seed/parameter sweep.
-- R6conditionalheldoutplan01:150ids,1245SHA,4chunks38/38/37/37;0source/audiooverlap with530bank. No modelrun;phase2pass required;runner/CPU2 stillconditional.
-- Psemantic49 requested<=15min afterP5andRstep8;nextownerR lastcheck. Recheck candidates.P_v11 andsharedlocks beforeeverynewjob;never alterPstate/jobs.
-- R6phase1/2code7a88a96:7new/full797testsPASS7torchskips,RuffPASS;realToolEnv/MMR/HardWatchdogCPU2x2 PASS,fakeLLM/ASRonly.
-- R39CPUinventory:45argscalars,5currentreference literals/4of16sources;descriptive overlap haslimitedcoverage,not a gate. SourcesSemDist/HyPoradise.
-- R40step4:2changedcallsequences onlyprefixlength atgenerationtimeguard;allcommon generatedtextsame;bothwrongstate/score0. Onehashdiff,0statecorrectflips.
-- R5CUDA8updates/32micro/1148targettokens;7module239616parameteradapters;frozenhashunchanged. Totalprobe0.253GPUh+pilot0.403GPUh;no budget/recipe extension.
-- Pilot has0novelR3calltarget;nullresult doesnotrefutefullSFT/STaR. R31nextconditionalCPUsourcebalancedproposal nowallowed;no newGPUrun orfulltraining.
-- R3expanded909sources3636tasks,562unique/549curated;E5render427trajectories1188pairs34empty;exactruntimeSHAverified;separatepoolNOTtrained.
-- R33expandednovelty:964prior+90alternativecall+26newcallprompt+108newterminal;116nonduplicatecallpairs60sources31tools,0EOSconflicts.
-- R4grounded03:3092trajectories773sources,replay/hashPASS;252ungroundedaliasesremoved;use groundedE5render02 only.
-- R1failedgoldgate,noaudio/Kaggle;R2unsupportedID0,retrygatefails;R8fails;R7/16/26/27MLXbackwardfailed,no repeat.
-- R32emptyread16includes15valid;differentialgold flags1/13reject,0/549valid;manualreviewonly.
-- LịchRabsent(local/APIverified);Lpaused;never create replacement. Nohelpers/browser/Pedits;fulltrain needs exact user command train full.
-- R-NOW<=30,findingsappendonly,journalone/run,stateatomic,outputsimmutable. Latestfindings0186;docscommit e87ee7f;pendingdocs only.
-- ResearchR41/R31 CPU: exactsource/paircount/targettoken matched R3 feasibility;E5historical only,retainedMMR rerender required;no newtraining.
+# R-NOW — v11 ACTIVE, model stages terminal
+- R/worktree train; user_paused=false; disk429GiB NORMAL; all R model jobs and remote claims terminal.
+- Next conditional action: review R31 proposal before a new pilot; no automatic GPU, fulltrain, ASR150, or retry.
+- R31 plan research/lifemate/r11-r31-coverage-proposal.md; CPU block ready, full common/no-call dataset and sampler NOT prepared.
+- R41 MMR:13/15sourcepairs fit8072;48pairs/1502targettokens eacharm;initialprompt and sources matched;no heldout/selfdemo.
+- R41 structured12/13changed sequences,4reorderonly;positionwise17same/9argument/9tool. No measured modelgain.
+- R41 report outputs/v11-r41-mmr-render-cpu-01.json;action audit outputs/v11-r41-structured-action-audit-01.json.
+- R41 prompttokens319630vs319973 not equalcompute;26historicalE5novelcalls does not prove fullMMR novelty.
+- R6 actualTRAIN16 COMPLETE:29.166667 control vs27.916667 sampledASR;delta-1.25 CI[-3.75,0];gateFAIL.
+- R6 0timeout/error/falseempty;32validstatehashes/60actualcalls,74primaryASRsegments identical. No heldout150/sweep/candidate.
+- R6 report outputs/v11-r6-agent-train16-01/report.json;audit outputs/v11-r6-completion-audit-01.json.
+- Rlock released13:34:12UTC;P ownjob nowholdsMac. Do not alterP state/jobs/lock;no R Mac work queued.
+- R5 step4/8 COMPLETE150each:24.6141414=control,delta0 CI[0,0],0timeout/error;no selectedcheckpoint/export/candidate.
+- R5 decision outputs/v11-r5-pilot-agent-decision-01.json;exactsource/config/model/actualcalls/hash verified.
+- R5 8updates/32micro/1148targettokens;7module239616params;frozenhash unchanged;0novelR3calls;no recipe extension.
+- R3 expanded909sources3636tasks;549curated,E5render427trajectories1188pairs34empty. Separate expandedpool NOTtrained.
+- R33 116nonduplicateE5callpairs/60sources/31tools,0EOSconflicts;novelty is textbased,not learned capability.
+- R4grounded03:3092trajectories773sources,replay/hashPASS;252ungroundedaliases removed. No rejected Rmodel in models/.
+- R1goldgateFAIL,noaudio/Kaggle;R2unsupportedID0,retrygateFAIL;R8FAIL;R7/16/26/27MLXbackwardFAIL,no repeat.
+- R6phase1 oracle4worderrors recovered;phase2 failed agentgate. Prepared150manifest remains unlaunched.
+- ASRcode7a88a96:797testsPASS7torchskips,RuffPASS;this checkpoint changes docs/journal only.
+- LịchRabsent(local/APIverified),Lpaused;never create replacement. Nohelpers/browser/Pedits;trainfull requires exact train full.
+- Findings0190,appendonly;onejournal/run;stateatomic;outputsimmutable;R1–R6 done at gates;no positivecandidate toP.
