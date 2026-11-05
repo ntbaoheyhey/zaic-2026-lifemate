@@ -8,5 +8,7 @@ CPU trace audit:24/32falseemptyBM25audio xuất hiện với≤1demoempty (10kh�
 
 Min et al.2022 (https://aclanthology.org/2022.emnlp-main.759/) tách label-space/input-distribution/format trong classification; chưa chứng minh EOS/tool-use. P2anchor là phép thử đã khóa; bổ sung CPU train-heldout coverage để giải thích, không chọn ngưỡng dev. Notebook02 tái dùng S634: kiểm lại PASS cùngSHA,705tests+Ruff; Docker build+structural/tarSHA PASS, giữ1tar local vì chưa có DriveDesktop mount. CPU trainheldout150: demo/tool recall E5 38,0%,BM25 71,7%,quota72,4%,anchor72,9%; chỉ mô tả coverage, không phải điểm agent.
 
+ToolLLM (Qin et al.,2023, https://arxiv.org/abs/2307.16789) dùng retriever chọn API: hỗ trợ hướng R1 cho42lỗi wrongtool, không chứng minh classifier24. R1 heldout phủ410/421tool, đủtoànbộtool ở93,84%mẫucócall; cần agentgain và audit tool bịbỏ, không suy từ recall ra điểm.
+
 ## R
 Chờ R cập nhật mục riêng.
