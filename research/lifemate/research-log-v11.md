@@ -23,6 +23,8 @@ Audit20 phục hồi đúng hash source watchdog T4:3timeout giữ actualcalls/h
 
 P3 portable:598case quota/anchor khớp demo, prompt và tokenID giữa hai tokenizer gốc trong hostCPU. Pinned Docker598case cũng PASS prompt/selection/count; tokenID giữa hai artifact khớp trong từng runtime, chưa lưu vector xuyên runtime. Không suy chất lượng CUDA.
 
+Audit21 audio: ASR giống,131prompt giống cho output giống;21prompt đổi giải thích −0,329đ so BM25. Sửa2false-empty nhưng2mẫu khác mất điểm nhiều hơn. Giữ nguyên cổng.
+
 Bước tiếp: anchor gold→audio nếu đạt→Kaggle theo guard. CPU2 runtime PASS2input×4arm/8ToolEnv/8actualcalls nhưng dùng stub; phải preflight4/CPU2 lại trên payload cuối. Giữ BEST theo số Kaggle.
 
 ## R
