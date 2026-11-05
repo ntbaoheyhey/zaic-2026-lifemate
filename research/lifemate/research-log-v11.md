@@ -21,6 +21,8 @@ Anchor CPU heldout: coverage307/286, empty63/73, nhưng thêm176/160 tên tool n
 
 Audit20 phục hồi đúng hash source watchdog T4:3timeout giữ actualcalls/hash nhưng không có thời gian từng khâu. Chỉ cứu3mẫu thì trần tăng1,974đ/152; chưa biết gain thực. [PyTorch](https://docs.pytorch.org/docs/2.15/notes/cuda.html) nhắc CUDA bất đồng bộ cần đồng bộ khi đo; không suy timing từ Mac.
 
+P3 portable:598case quota/anchor khớp demo, prompt và tokenID giữa hai tokenizer gốc trong hostCPU. Kiểm hash byte đầu thất bại do artifact khác; không suy CUDA/cross-library.
+
 Bước tiếp: quota audio→anchor→Kaggle theo guard. CPU2 runtime PASS2input×4arm/8ToolEnv/8actualcalls nhưng dùng stub; phải preflight4/CPU2 lại trên payload cuối. Giữ BEST theo số Kaggle.
 
 ## R

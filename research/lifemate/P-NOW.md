@@ -11,7 +11,7 @@ Plan: outputs/v11-p/quota-audio-supervised-plan-01.json; max6900s, đĩa≥120Gi
 P2 BM25 gold+5,981; audio29,199 vs23,863, Δ5,336, CI[-0,493;11,179] nhưng false-empty12vs8 → REJECT.
 Report: outputs/v11-p/v11-p-main-bm25-audio152-02.score.json; P11-054; không đưa BM25 thuần lên Kaggle.
 Quota gold 38.634 vs 31.469; false-empty 9vs7; P11-065; .score.json đã có.
-Anchor gold chạy sau Rpart3; kế hoạch trong outputs/v11-p/anchor-gold-supervised-plan-01.json.
+Anchor gold sau Rpart3; queue script check-only PASS, chưa chạy; P11-077.
 P1 BEST mainE5: Kaggle27,405vs22,730; Δ4,675; CI[-0,275;10,176]; timeout10→3; empty đúng3→6/11.
 P5 pipeline02/634 của S kiểmSHA PASS; Docker CPU/build/tar PASS; chưa A30/GPUcontainer.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưa DriveDesktop nên giữ local.
@@ -23,6 +23,6 @@ MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứn
 Reverse sauMMR; scorer hỗ trợ nhãn riêng+terminalguard; goldregression/741tests/Ruff PASS; P11-071.
 Audit19 anchor coverage307/286; empty63/73; thêm176/160offtarget soBM25; chỉCPU; P11-073.
 Audit20:3timeout T4 giữ actualcalls/hash, thiếu stage timing; trần cứu3mẫu=1,974đ; P11-076.
-Đã push829820a; PR#7 scorer/741tests; status P/R đã báo người dùng11:25; P11-074.
+P3 portableprompt598casePASS:tokens/messages/selection khớp; hostCPU,chưaCUDA; P11-078.
 ## Giới hạn
 Dev-B2/6, validation0/2; P6 khoảng13–15/11; không trainfull; watchdog30; tensor5.321.691.648 PASS.
