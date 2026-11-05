@@ -9,6 +9,8 @@ import time
 from collections.abc import Mapping
 from pathlib import Path
 
+from .prompt_render import render_chat
+
 
 def digest(path):
     with Path(path).open("rb") as handle:
@@ -143,12 +145,12 @@ class FewShotBackend:
         return getattr(self.backend, name)
 
     def token_count(self, messages, tools):
-        tokens = self.backend.tokenizer.apply_chat_template(
+        tokens = render_chat(
+            self.backend.tokenizer,
             messages,
             tools=tools,
             tokenize=True,
             add_generation_prompt=True,
-            enable_thinking=False,
             return_dict=False,
         )
         if isinstance(tokens, Mapping):

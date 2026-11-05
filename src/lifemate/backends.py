@@ -4,6 +4,7 @@ import copy
 import time
 
 from .numerics import FiniteLogits, cuda_dtype
+from .prompt_render import render_chat
 from .telemetry import reset_metrics
 
 
@@ -59,11 +60,11 @@ class MLXBackend:
         from mlx_lm.models.cache import make_prompt_cache
 
         template_options = {} if tools is None else {"tools": tools}
-        prompt = self.tokenizer.apply_chat_template(
+        prompt = render_chat(
+            self.tokenizer,
             messages,
             tokenize=True,
             add_generation_prompt=True,
-            enable_thinking=False,
             **template_options,
         )
         if len(prompt) + max_tokens > self.context_limit:
@@ -75,11 +76,11 @@ class MLXBackend:
         if not prefix:
             self.prompt_cache = make_prompt_cache(self.model)
         self.last_prompt_tokens, self.last_cached_tokens = len(prompt), prefix
-        stable = self.tokenizer.apply_chat_template(
+        stable = render_chat(
+            self.tokenizer,
             messages,
             tokenize=True,
             add_generation_prompt=False,
-            enable_thinking=False,
             **template_options,
         )
         stable_length = self.stable_cache_boundary(prompt, stable)
@@ -208,13 +209,13 @@ class TransformersBackend:
                 return time.monotonic() >= deadline
 
         template_options = {} if tools is None else {"tools": tools}
-        tokens = self.tokenizer.apply_chat_template(
+        tokens = render_chat(
+            self.tokenizer,
             messages,
             tokenize=True,
             add_generation_prompt=True,
             return_tensors="pt",
             return_dict=False,
-            enable_thinking=False,
             **template_options,
         ).to(self.model.device)
         size = tokens.shape[-1]
@@ -228,12 +229,12 @@ class TransformersBackend:
         with torch.inference_mode():
             cache_options = {}
             if getattr(self, "prefix_cache", None) is not None:
-                stable = self.tokenizer.apply_chat_template(
+                stable = render_chat(
+                    self.tokenizer,
                     messages,
                     tokenize=True,
                     add_generation_prompt=False,
                     return_dict=False,
-                    enable_thinking=False,
                     **template_options,
                 )
                 cache, reused = self.prefix_cache.prepare(

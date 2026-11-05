@@ -1,13 +1,13 @@
 # ENG-NOW — v13 Phase 1
-- Updated: 2026-11-06T00:00:58+07:00; ENG/main codex/lifemate-autopilot; disk437 GiB NORMAL.
+- Updated: 2026-11-06T00:14:55+07:00; ENG/main codex/lifemate-autopilot; disk437 GiB NORMAL.
 - Phase0 PASS: train source f8a097d merged;907 full-data tests PASS(7 skips), Ruff PASS.
 - BEST results4/4 hashes and release package68/68 hashes PASS;5,321,691,648 parameters; BEST unchanged.
-- Current: Phase0 committed/pushed b849e62; PR7 draft updated; T-001 frozen100/803 + originalE5/mainMLX identity + CPU2 PASS; full code tests then model.
-- ENG jobs: none; no Mac lock. Acc5 external unknown job RUNNING23:57; next status00:12 VN.
+- Current: Phase0 committed/pushed b849e62; PR7 draft updated; T-001 frozen100/803 + originalE5/mainMLX identity + CPU2 PASS; model running; renderer parity audit in progress.
+- ENG job: T-001 Mac launch from frozen code, journal outputs/v13-eng/t001-dfit-01; running since00:07:29; PID78650; process-watchdog30; no partial-score inspection. Acc5 COMPLETE00:16; overdue unknown claim released.
 - ARCH active heartbeat23:58; awaiting T-001 D-FIT and T-002/T-003 approval; never self-approve.
-- Next: finish full tests, launch frozen T-001 under Mac lock, build T-002 while it runs.
+- Next: finish T-002 full tests and commit; implement T-003 frozen scorer.
 - Outputs: outputs/v13-eng/phase0-01/ (tests, BEST/package hashes, acc5 receipt).
-- last_seen: T-001 running(preparation), T-002 approved, T-003 approved; all ARCH approved.
+- last_seen: T-001 running(preparation), T-002 running, T-003 approved; all ARCH approved.
 - Schedule: lifemate-v13-eng-hourly-work ACTIVE hourly; older LifeMate schedules PAUSED.
 - Existing untracked user files preserved; no ARCH worktree/state/job edits.
 - Section5b updated: resource caps removed; retain locks, disk floor60GiB, protected paths, legality and ticket review.
