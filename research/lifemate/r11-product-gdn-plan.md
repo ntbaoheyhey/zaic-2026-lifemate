@@ -17,3 +17,5 @@ Conditional model experiment, appended after R3 and original R7:
 6. R5 remains a separate≤1h Mac/≤2GPUh pilot; select by train-heldout150 agent CI95 lower bound>0. R16 cannot authorize full training, change BEST or create a submission.
 
 Evidence: `outputs/v11-r16-cpu-parity-01.json`, `outputs/v11-r16-param-parity-01.json`, and `tests/test_r11_chunked_gdn.py`. No model probe has run.
+
+CPU applicability follow-up (R11-0075): all6FP32 but only4/6FP16 cases pass at the same1e-3 tolerance. Actual128-dimensional heads at32/96tokens have k-gradient relativeL2 0.00353666/0.00340073. Keep R16 disabled and block its model probe until this discrepancy is understood and required parity gates are satisfied. Earlier smallFP32 evidence does not establish FP16/model equivalence. Original R7 remains unchanged. Evidence: outputs/v11-r16-dtype-headshape-cpu-01.json.

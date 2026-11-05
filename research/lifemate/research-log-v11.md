@@ -26,3 +26,5 @@
 - R70–R71:R15 upstream PR1870/2021 (adityak74/kru2710shna,2026) cóchunkedGDN;CPUleaf/actualparametergradient failstrong/extreme,khôngadopt. GiữR7plan02;chi tiết r11-chunked-gdn-audit.md.
 
 - R72–R74:R16 dùng tích suygiảm qua inverse bidiagonal thay logratio;CPU14/14 gradientPASS,max9.03e-7;defaultoff,724tests/RuffPASS. Chưa modelprobe;R3/R7 trước,kiểm FP16/shape thật trong lúc chờP.
+
+- R75–R76:R16actualheads FP16 kgradient lệch0.00354/0.00340>1e-3;widenedsequential khônggiảiquyết,giữoff/chặnmodelprobe. FP32pass khôngsuyFP16. R3 vẫn32/64,chờPquota;R7gốcgiữ.

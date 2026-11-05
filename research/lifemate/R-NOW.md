@@ -1,13 +1,13 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T03:50:02+00:00
+# R-NOW — v11 ACTIVE — 2026-11-05T04:07:50+00:00
 - Vai trò R tại worktree train;user_paused=false;INBOX khôngmục mới;claim Kaggle0;đĩa451GiB.
-- Pquota giữMac;R waiter65589/session11483 chờ part2;chưa modelR. Queue outputs/v11-r3-part2-queue-01.json.
-- Bước kế tiếp:part2 hoàn tất→CPUaudit/R12/R14;kiểm Pqueue trướcpart3;khôngchạy lại part0/1.
-- R3 launch-plan01:64 train×(greedy+4 hints),4 phần; không thay nguồn/model/E5/seed; không chạy lại phần xong.
+- Pquotaaudio giữMac73891 đến12:59:46VN;Rpart3 waiter74379/session76260 chờ;khôngmodelR.
+- Bước kế tiếp:part3 sauPquotaaudio→collect đủ64 vàCPUaudit;khôngchạy lại phầnxong/khôngxétcổngpartial.
+- R3part2:newcorrect3/64,rescue2;12unique;fit10/rescue2;CPUreplayPASS. Tổng48/64,24new/192hint;chưaquyếtcổng.
 - Part0 hoàn tất80/80:8/64 lượt đúng mới(12,5%),2nguồn được sửa đúng; chưa xét cổng toàn64.
 - Part0 CPU:replay/hash/input/observation PASS;7quỹ đạo riêng,6vừa8072;1nguồn sửa đúng còn dùng được làempty trùng.
 - Part1 COMPLETE80/80:newcorrect13/64=20,3125%,rescued4;CPU7unique/6fit8072/3fitrescued/4prior duplicates.
 - Collector scripts/r11_collect_rationalization.py chỉ chạy đủ4phần; mới đúng/256≥15% mới mở rộng Kaggle.
-- R16 CPU14/14PASS,max9,03e-7;defaultoffmodule;plan r11-product-gdn-plan.md sauR3/R7;chưa model/SFT.
+- R16 FP32 PASS;CPUdtype/shape10/12:FP16realheads kgradient lệch0,00354/0,00340>1e-3;chặn modelprobe,giữoff.
 - P plainBM25audio bị loại:falseempty12vs8;giữE5. Pquota đang chạy;R đã xin lượt part2 sau P.
 - R1 dừng:goldΔ+0,2924,CI[-2,6974;3,3189],falseempty7→7;không audio/Kaggle;flag off;R8 cũng fail.
 - R2 retryID không đạt:copyable17/38field mainGold,14/32mẫu chỉcopyable,0unsupportedID;heldoutfast15/34.
@@ -19,11 +19,11 @@
 - R7 dùng outputs/v11-r7-launch-plan-02.json:32→128→whole3505→max8068;kiểm từng cổng;chưa model probe.
 - R7 CPU2 source/length/mask PASS3505+8068;max-pair bắt buộc trước pilot;refresh nếu đổi prompt/data.
 - R5 library scripts/r11_pilot_trainer.py:fixed updates,không chọn bằngloss;CPU resume/budget/frozen-base PASS;chưaCLI/realtrain.
-- Code724full unittest(LIFEMATE_DATA_ROOT=data)+Ruff525PASS;R7parity/R16math ready;chưa modelprobe.
+- Code729full unittest(LIFEMATE_DATA_ROOT=data)+Ruff527PASS;R7parity/R16math ready;chưa modelprobe.
 - R5 phải chờ R3/R7,khóa prompt và budget theo runtime;≤1h Mac/≤2GPUh;checkpoint theo heldout150 agent CIlo>0.
 - Heldout150 control plan outputs/v11-r5-main-h150-launch-plan-01.json đã kiểm disjoint;chưa modelrun.
-- R10 mất2tool do cap,8variants đều quá dài;R11 1041/1181đổi request/history/calls,140context/obs;không đổi recipe.
-- Research chờP:R16 fp32 PASS có giữ gradient ở dtypeFP16/shapeGDN thật? CPU≤45phút;không model/đổi gate.
+- ResearchR17 CPU≤45phút:oracletoolset vẫn sai multiset;phân biệt thiếuaction/thừa read/lặp call trên48mẫu;khôngđổi gate.
+- R3expansionprotocol CPU2(2env/8tasks/911pool)PASS;chặnpartial/tamper/gate38vs39;chưaKaggle/khônglaunch.
 - R6 chưa mở;đánh giá agent,không chỉCER;main Mac audio23,8633/gold31,4693;không suy T4/A30.
 - Không claim Kaggle mở;đĩa451GiB NORMAL. Theo kiểm API trước:không còn lịchR,Lpaused;không tạo lịch mới.
 - Không sửa P/BEST/submission;train full chỉ khi người dùng nhắn đúng “train full”.
