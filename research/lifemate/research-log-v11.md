@@ -17,6 +17,8 @@ Audit17 trên quota gold: frozenrepair không chạm35wrongarg hoặc9false-empt
 
 Audit18: 133/152 prompt quota/BM25 giống hệt tái hiện toàn bộ output; 19 prompt đổi demo giải thích trọn +1,184 điểm quota so BM25. False-empty còn8 trên nhóm không đổi; chưa suy ra audio.
 
+Anchor CPU heldout: coverage307/286, empty63/73, nhưng thêm176/160 tên tool ngoài mục tiêu so BM25; 299query giữ anchor đúng. Chưa biết điểm agent; không đổi kế hoạch.
+
 Bước tiếp: quota audio→anchor→Kaggle theo guard. CPU2 runtime PASS2input×4arm/8ToolEnv/8actualcalls nhưng dùng stub; phải preflight4/CPU2 lại trên payload cuối. Giữ BEST theo số Kaggle.
 
 ## R
