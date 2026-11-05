@@ -196,7 +196,17 @@ def verify_package(directory):
     registry = json.loads((directory / "configs/models.json").read_text())
     if package["model_key"] not in {"qwen3-4b", "qwen3.5-4b"}:
         raise ValueError("LLM is outside the supported allowlist")
-    for name, key in (("model", package["model_key"]), ("asr", "qwen3-asr")):
+    backend = package.get("asr_backend", "qwen")
+    if backend not in {"qwen", "gipformer"}:
+        raise ValueError("Unsupported packaged ASR backend")
+    roles = [("model", package["model_key"])]
+    if backend == "qwen":
+        roles.append(("asr", "qwen3-asr"))
+    else:
+        from gipformer_package import verify_spec
+
+        verify_spec(package)
+    for name, key in roles:
         entry = registry[key]
         if (
             package[name]["repo_id"] != entry["base_model"]
@@ -297,6 +307,9 @@ def main():
     p.add_argument(
         "--cuda-dtype", choices=("auto", "float16", "bfloat16"), default="auto"
     )
+    p.add_argument("--dev-a-indices", type=int, nargs="+")
+    p.add_argument("--gipformer-python", type=Path)
+    p.add_argument("--gipformer-icefall", type=Path)
     args = p.parse_args()
     if args.input is None:
         p.error("Set LIFEMATE_DATA_ROOT or --input")
@@ -315,6 +328,18 @@ def main():
         if layout["folder"] != (args.dev_a_bundle / "data/train").resolve():
             raise ValueError("Dev-A bundle must be the actual input folder")
     rows = read_jsonl(layout["input"])
+    if args.dev_a_indices is not None:
+        indices = args.dev_a_indices
+        if (
+            dev_bundle is None
+            or args.dev_a_limit is not None
+            or indices != sorted(set(indices))
+            or not indices
+            or indices[0] < 0
+            or indices[-1] >= len(rows)
+        ):
+            raise ValueError("Preflight indices require an ordered unique dev-A subset")
+        rows = [rows[index] for index in indices]
     if args.dev_a_limit is not None:
         if dev_bundle is None or not 1 <= args.dev_a_limit <= len(rows):
             raise ValueError("A bounded prefix requires the audited dev-A bundle")
@@ -349,7 +374,18 @@ def main():
     ):
         raise ValueError("Model directories must be inside the verified package")
     llm = verify_checkpoint(model_dir, package["model"])
-    asr = verify_checkpoint(asr_dir, package["asr"], converted=True)
+    native_settings = {}
+    if package.get("asr_backend", "qwen") == "gipformer":
+        from gipformer_package import checkpoint_provenance, worker_settings
+
+        asr = checkpoint_provenance(asr_dir, package)
+        native_settings = worker_settings(
+            package, args.gipformer_python, args.gipformer_icefall
+        )
+    else:
+        if args.gipformer_python is not None or args.gipformer_icefall is not None:
+            raise ValueError("Native runtime options cannot be attached to ASR2")
+        asr = verify_checkpoint(asr_dir, package["asr"], converted=True)
     total = llm["tensor_elements_conservative"] + asr["tensor_elements_conservative"]
     if llm["tensor_elements_conservative"] >= 5_000_000_000 or total >= 6_000_000_000:
         raise ValueError("Actual conservative tensor budget exceeded")
@@ -422,6 +458,7 @@ def main():
             "split": layout["split"],
             "model": str(model_dir),
             "asr_model": str(asr_dir),
+            **native_settings,
             "cuda_attention": args.cuda_attention,
             "cuda_dtype": device["dtype"],
             "config": config,

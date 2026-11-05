@@ -8,33 +8,10 @@ import tarfile
 from pathlib import Path
 
 
-def launch(bundle, mode):
-    if mode not in {"preflight", "full"}:
-        raise ValueError("MODE must be preflight or full")
+def provision(bundle, temporary):
+    """Use the G0-validated ABI without importing it into the LLM interpreter."""
     bundle = Path(bundle).resolve()
-    sys.path.insert(0, str(bundle / "src"))
-    from lifemate.gipformer_runtime import digest
-
-    pins = json.loads((bundle / "probe-pins.json").read_text())
-    for name, expected in json.loads((bundle / "probe-package.json").read_text())[
-        "files_sha256"
-    ].items():
-        target = (bundle / name).resolve()
-        if not target.is_relative_to(bundle) or digest(target) != expected:
-            raise ValueError("Runtime probe package changed")
-    runtime = [
-        p
-        for p in Path("/kaggle/input").rglob("ASR_RUNTIME.json")
-        if digest(p) == pins["runtime_manifest_sha256"]
-    ]
-    data = [
-        p
-        for p in Path("/kaggle/input").rglob("manifest.json")
-        if digest(p) == pins["data_manifest_sha256"]
-    ]
-    if len(runtime) != 1 or len(data) != 1:
-        raise ValueError("Attach exactly the frozen v3 model and ASR training bundle")
-    temporary = Path("/kaggle/temp/gipformer-runtime")
+    temporary = Path(temporary)
     temporary.mkdir(parents=True, exist_ok=False)
 
     def run(args, **kwargs):
@@ -90,6 +67,41 @@ def launch(bundle, mode):
             ):
                 raise ValueError("Unsafe icefall source archive")
         archive.extractall(temporary, filter="data")
+    return {"python": python, "icefall": str(temporary / "icefall")}
+
+
+def launch(bundle, mode):
+    if mode not in {"preflight", "full"}:
+        raise ValueError("MODE must be preflight or full")
+    bundle = Path(bundle).resolve()
+    sys.path.insert(0, str(bundle / "src"))
+    from lifemate.gipformer_runtime import digest
+
+    pins = json.loads((bundle / "probe-pins.json").read_text())
+    for name, expected in json.loads((bundle / "probe-package.json").read_text())[
+        "files_sha256"
+    ].items():
+        target = (bundle / name).resolve()
+        if not target.is_relative_to(bundle) or digest(target) != expected:
+            raise ValueError("Runtime probe package changed")
+    runtime = [
+        p
+        for p in Path("/kaggle/input").rglob("ASR_RUNTIME.json")
+        if digest(p) == pins["runtime_manifest_sha256"]
+    ]
+    data = [
+        p
+        for p in Path("/kaggle/input").rglob("manifest.json")
+        if digest(p) == pins["data_manifest_sha256"]
+    ]
+    if len(runtime) != 1 or len(data) != 1:
+        raise ValueError("Attach exactly the frozen v3 model and ASR training bundle")
+    native = provision(bundle, "/kaggle/temp/gipformer-runtime")
+    python = native["python"]
+
+    def run(args, **kwargs):
+        subprocess.run(args, check=True, timeout=900, **kwargs)
+
     output = Path("/kaggle/working/gipformer-runtime-probe")
     environment = {
         **os.environ,
@@ -112,7 +124,7 @@ def launch(bundle, mode):
             "--python",
             python,
             "--icefall",
-            str(temporary / "icefall"),
+            native["icefall"],
             "--pins",
             str(bundle / "probe-pins.json"),
             "--output",

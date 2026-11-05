@@ -83,3 +83,13 @@ Các test mới kiểm checksum/export, IPC giữ đúng request, timeout và st
 - ASR qua IPC: mean **0,5522 giây/audio**, P95 **1,2656**, max **1,3588**; model load riêng **13,9177 giây**. Worker ASR peak allocated **0,4123 GiB**. Các số này chỉ thuộc ASR độc lập trong G0, không phải latency/VRAM của pipeline có LLM và không suy sang A30.
 - Bằng chứng private và SHA các output: `submission-work/gipformer-pipeline-20261105/G0_RESULT.json`. Claim của job đã chuyển `done`.
 - **G0 đạt; G1 chưa chạy.** Đủ điều kiện chuẩn bị paired agent evaluation với Main200/E5 cố định. Không promote BEST hoặc suy điểm hành động từ decode parity.
+
+## G1 đã triển khai — chuẩn bị chạy ngày 05/11/2026
+
+- Kế hoạch được khóa trước prediction trong [G1_ASR_EVALUATION_PLAN_2026-11-05.md](G1_ASR_EVALUATION_PLAN_2026-11-05.md). P đã giữ MMR tại `490bd06`; G1 vẫn dùng E5 lịch sử để tách yếu tố ASR. Không thay BEST/job của P.
+- Đã lấy gói Main/E5 version1, đúng152 ID, bank E5 và measured runtime. Giữ byte agent/pipeline/prompt cũ; backend chỉ nhận backport dtype, không nhận thay đổi timeout của code mới hơn.
+- `gipformer_package.py` và entrypoint xác minh native export, ghi đúng model/checkpoint và đủ69.651.511 tham số. Candidate không còn khai báo checkpoint Qwen ASR2. Hai arm có cùng code và LLM; ASR khác nhau, mỗi stage nạp worker riêng.
+- `paired_asr_audio.py`: preflight4 cho cả hai trước full152; giữ thứ tự, watchdog30 và live current/history audio. `MODE` là lựa chọn duy nhất giữa preflight/full. Runtime, số tham số hoặc số ID sai chặn stage; không retry timeout.
+- Gói mới chỉ chứa code/dependency source; dùng lại data và model private đã có. Tên `[Notebook]ZAIC26_ASR_Pair_G1` và `[Dataset]ZAIC26_ASR_Pair_G1`, chia sẻ group5572999.
+- Full suite với BTC data: **784 tests PASS**, không skip,310,216giây. Changed-file Ruff check/format: **8 Python files PASS**. CPU2 trên gói đóng băng đã PASS: một mẫu1audio, một mẫu2audio/history; mỗi mẫu1actual call và state hash hợp lệ. ASR/LLM CPU là stub, không phải đo chất lượng hay xác nhận CUDA.
+- CPU2 đầu đã chặn vì stub thiếu khai báo native chat template; đã sửa stub và chạy lại. Chưa tốn GPU cho lỗi này. Chứng cứ riêng tư nằm trong `submission-work/gipformer-pipeline-20261105/`, không commit data/prediction/weights.
