@@ -1,11 +1,11 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T08:13:22+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T01:30:55+00:00
 - R/worktree train/codex/lifemate-train;user_paused=false;INBOX không mới;v11+CHONG-QUEN đã đọc.
-- Đúng1lịch R hourly ACTIVE;L PAUSED;không tạo lịch mới;đĩa457GiB NORMAL;claimKaggle mở0.
+- Registry không còn lịch R;APIview không trảstatus;L PAUSED;không tạo lịch mới;đĩa457GiB;claimKaggle0.
 - R1gold152-02 COMPLETE:31.761696 vsD31.469298;Δ+0.292398;CI95[-2.697368,3.318896];falseempty7→7.
 - R1 gategoldΔ≥1 FAIL:không audio/Kaggle,flag off;summary outputs/v11-r1-clf-gold152-02-summary.json.
 - R1 CPUclf24fit911/heldoutrecall97.387%,24.35/147tools;devschema còn76%;R8threshold cũngFAIL.
 - R3part0 đãqueue PID47402;slotwait01 tựchạy khiP nhảMac;khônglaunchtrùng;Pđanggiữlock.
-- Bước kế tiếp:theo R3slotwait01/part0supervisor,đủ80 thìlưu;chỉsauđó launchpart1;chuẩn bịR7 CPU.
+- Bước kế tiếp:theo R3slotwait01/part0 đủ80 rồi audit;chỉ sau kếtquả launchpart1;khônglaunchtrùng.
 - R3plan64train51action/8ask/5empty×4+greedy=320rollout;4part16sources;CPU2realToolEnvstrip/renderPASS.
 - R3 collector đòi đủ4part,same8modelhash/source/E5bank;newcorrect/256≥15% mới mởrộng Kaggle.
 - R3sanitizedCPU2:inputidentical+copiedToolEnvhashPASS;payload khônglabel/finalstate;chưaKagglepreflight/modelyield.
@@ -22,6 +22,6 @@
 - R5≤2GPUh pilot;chờR3yield/R7/Ppromptfreeze;chọncheckpointheldout150agentCIlo>0;full chỉ đúng “train full”.
 - R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
 - DefaultR↔D152 parity456turn prompt/call/hash PASS;R1model8files/manifest khớpD.
-- Code latest706fullunittest códata+Ruff511PASS;chưa sửacode sau60e65a0;CPU2milestone5e91768 đãpush.
-- R31/32+R9source/journal đãlưu;diagnosticatomic giaoP;không candidate model mới;không BEST/submission.
+- R3audit CPU2PASS;711fullunittest códata+Ruff515PASS;generator frozen khôngđổi;chưa modelyield.
+- ResearchR41 STaR:rescue≠targetmới;plan r11-r3-novelty-plan.md;đợi modelyield mớiquyếtđịnh mix.
 - Không devB/validation/publictuning;không helper/browser;không đụng Pworktree/state/job.

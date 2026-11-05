@@ -15,3 +15,4 @@
 - Evidence:R-FINDINGS R11-0001..0032;outputs/v11-r1-tool-filter-cpu-01/report.json;outputs/v11-r9-mode-balance-cpu-01/report.json.
 - R10:cap8072 làm mất email.send/pay_qr trong cảmain+R4;8variants đều vượtcap,khôngthayrecipe. DSIR (Xie etal.,NeurIPS2023),https://arxiv.org/abs/2302.03169 gợiýkiểmphânbốđãchọn;khôngsuygainSFT. EvidenceR33–R35.
 - R11:1041/1181R4 đổi request/history/calls;140context/observation-only. CheckList(Ribeiro etal.,ACL2020),https://aclanthology.org/2020.acl-main.442/ phânbiệtinvariance;khôngcoi140mẫu vôích/chưagaygain.
+- R3audit:phânbiệt rescue model với target mới;CPU2 goldfixture replay/hash/input/obs PASS,2/2trùng nhưdựkiến. STaR học rationale tựsinh;R3 họccalls. Chờ modelyield,khôngđổi gate15%;R40–R41.
