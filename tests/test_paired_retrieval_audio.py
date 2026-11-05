@@ -23,7 +23,7 @@ class RetrievalPairTests(unittest.TestCase):
         sample = paired.RetrievalSample.__new__(paired.RetrievalSample)
         sample.banks = {
             arm: SimpleNamespace(pin={"arm": arm})
-            for arm in ["main-e5", "main-bm25", "main-quota", "main-anchor"]
+            for arm in ["main-e5", *paired.POLICIES]
         }
         sample.config = {
             "fewshot_bank": sample.banks["main-e5"],
@@ -46,7 +46,15 @@ class RetrievalPairTests(unittest.TestCase):
             return {"trace": {}}
 
         with patch.object(paired.ExactPrefixCudaAudioSample, "__call__", call):
-            for arm in ("main-e5", "main-anchor", "main-quota", "main-bm25", "main-e5"):
+            for arm in (
+                "main-e5",
+                "main-anchor",
+                "main-quota",
+                "main-bm25",
+                "main-mmr-quota",
+                "main-bm25-reverse",
+                "main-e5",
+            ):
                 result = sample({"id": arm, "_retrieval_arm": arm}, lambda _: None)
                 self.assertEqual(result["trace"]["retrieval_arm"], arm)
                 self.assertIs(sample.config["fewshot_bank"], sample.banks["main-e5"])
@@ -55,11 +63,44 @@ class RetrievalPairTests(unittest.TestCase):
                 sample({"id": "raise", "_retrieval_arm": "main-anchor"}, lambda _: None)
             self.assertIs(sample.config["fewshot_bank"], sample.banks["main-e5"])
             self.assertIs(paired.fewshot.FewShotBackend, original)
+            with self.assertRaises(RuntimeError):
+                sample(
+                    {"id": "raise", "_retrieval_arm": "main-bm25-reverse"},
+                    lambda _: None,
+                )
+            self.assertIs(paired.fewshot.FewShotBackend, original)
         self.assertTrue(all("_retrieval_arm" not in r for r, _, _ in seen))
         self.assertIs(seen[1][2], paired.PolicyBackend)
         self.assertIs(seen[3][2], original)
+        self.assertIs(seen[4][2], original)
+        self.assertIs(seen[5][2], paired.ReverseBackend)
+        self.assertIs(seen[6][2], original)
         self.assertEqual(sample.config["timeout"], 30)
         self.assertEqual(sample.config["fewshot_token_budget"], 2048)
+
+    def test_new_arms_instantiate_exact_frozen_mac_banks(self):
+        control = object()
+
+        def initialize(sample, settings):
+            sample.config = {"fewshot_token_budget": 2048, "fewshot_bank": control}
+
+        settings = {
+            "fewshot": {"directory": "bank", "original_manifest": "membership"},
+            "retrieval_arms": ["main-mmr-quota", "main-bm25-reverse"],
+        }
+        with (
+            patch.object(paired.ExactPrefixCudaAudioSample, "__init__", initialize),
+            patch.object(paired, "MMRQuotaBank") as mmr,
+            patch.object(paired, "ReverseBank") as reverse,
+            patch.object(paired, "PolicyBank") as policy,
+        ):
+            sample = paired.RetrievalSample(settings)
+        mmr.assert_called_once_with("bank", "membership")
+        reverse.assert_called_once_with("bank", "membership")
+        policy.assert_not_called()
+        self.assertIs(sample.banks["main-e5"], control)
+        self.assertIs(sample.banks["main-mmr-quota"], mmr.return_value)
+        self.assertIs(sample.banks["main-bm25-reverse"], reverse.return_value)
 
     def test_shared_worker_preserves_actual_calls_on_timeout(self):
         factory = lambda handler, settings: HardWatchdog(

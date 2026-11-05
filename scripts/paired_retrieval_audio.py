@@ -10,6 +10,8 @@ import submission_entrypoint as entry
 from cuda_exact_cache import ExactPrefixCudaAudioSample
 from l10_dynamic_fewshot import DynamicBank
 from p11_fewshot_policy import PolicyBackend, PolicyBank
+from p11_mmr_quota import MMRQuotaBank
+from p11_reverse_fewshot import ReverseBackend, ReverseBank
 from paired_main_audio import check_summary
 from submission_runtime import HardWatchdog
 
@@ -17,7 +19,13 @@ from lifemate import fewshot
 from lifemate.run_io import atomic_json
 
 CONTROL = "main-e5"
-POLICIES = {"main-bm25": "bm25", "main-quota": "quota", "main-anchor": "anchor"}
+POLICIES = {
+    "main-bm25": "bm25",
+    "main-quota": "quota",
+    "main-anchor": "anchor",
+    "main-mmr-quota": "mmr_quota",
+    "main-bm25-reverse": "bm25_reverse",
+}
 
 
 def validate_arms(arms):
@@ -38,6 +46,10 @@ class RetrievalSample(ExactPrefixCudaAudioSample):
         for arm in validate_arms(settings["retrieval_arms"])[1:]:
             if arm == "main-bm25":
                 bank = DynamicBank(spec["directory"], spec["original_manifest"])
+            elif arm == "main-mmr-quota":
+                bank = MMRQuotaBank(spec["directory"], spec["original_manifest"])
+            elif arm == "main-bm25-reverse":
+                bank = ReverseBank(spec["directory"], spec["original_manifest"])
             else:
                 bank = PolicyBank(
                     spec["directory"],
@@ -56,9 +68,12 @@ class RetrievalSample(ExactPrefixCudaAudioSample):
         old_backend = fewshot.FewShotBackend
         try:
             self.config["fewshot_bank"] = self.banks[arm]
-            fewshot.FewShotBackend = (
-                PolicyBackend if arm in {"main-quota", "main-anchor"} else old_backend
-            )
+            if arm in {"main-quota", "main-anchor"}:
+                fewshot.FewShotBackend = PolicyBackend
+            elif arm == "main-bm25-reverse":
+                fewshot.FewShotBackend = ReverseBackend
+            else:
+                fewshot.FewShotBackend = old_backend
             result = super().__call__(row, publish)
             result["trace"]["retrieval_arm"] = arm
             result["trace"]["retrieval_pin"] = self.banks[arm].pin

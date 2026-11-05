@@ -116,6 +116,8 @@ def add_retrieval(output, runtime, arms, evidence, calibration=None):
         "retrieval_submission_entrypoint.py",
         "l10_dynamic_fewshot.py",
         "p11_fewshot_policy.py",
+        "p11_mmr_quota.py",
+        "p11_reverse_fewshot.py",
     ):
         target = package / "scripts" / name
         shutil.copy2(Path("scripts") / name, target)

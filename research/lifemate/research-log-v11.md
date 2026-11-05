@@ -11,9 +11,9 @@ BM25 audio29,199 vs23,863 nhưng false-empty8→12: loại. Quota audio28,870, �
 
 Anchor gold: nhóm sai tool đóng góp+3,272đ, sai argument+2,961đ;7mẫu từng đúng giảm−3,553đ. Coverage tên tool tăng128→220/318 nhưng còn31mẫu wrong-tool:40tên cần màkhôngsinh,17đãcótrongdemo;12/40tên sinh sai trùngdemo. [Li2024](https://aclanthology.org/2024.findings-acl.430/) gợi ý kiểm nhậpnhằng nhưng audit argument không đủ bằng chứng sửa lỗi chép demo. Đây là liên hệ mô tả, không suy nguyên nhân; không mở arm mới.
 
-Kiểm train/deploy:2450completion khớp offset/count;803prompt khớp byte/token;598case quota/anchor khớp tokenID/messages/selection/count xuyên host và pinned runtime. Submission dispatcher dùng chung worker P3, public/Docker khóa arm;752tests/RuffPASS. Frozen repair chỉ chạm1gold/2audio; P4live vẫn chờ. Không suy chất lượng từ CPU hoặc trần sửa lỗi.
+Kiểm train/deploy:2450completion khớp offset/count;803prompt khớp byte/token;598case quota/anchor khớp tokenID/messages/selection/count xuyên host và pinned runtime. Submission dispatcher dùng chung worker P3, public/Docker khóa arm;758tests/RuffPASS;CPU2thêmMMR/reverse12callsPASS. Frozen repair chỉ chạm1gold/2audio; P4live đang chạy. Không suy chất lượng từ CPU hoặc trần sửa lỗi.
 
-Bước tiếp: P2 cả3arm đãloại; Mac trảR7second, sauđó P4repair gold152. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Bằng chứng: P-FINDINGS tớiP11-112.
+Bước tiếp: P2 cả3arm đãloại; P4repair gold152 đang chạy; saujob trảR. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Bằng chứng: P-FINDINGS tớiP11-118.
 
 ## R
 Chờ R cập nhật mục riêng.

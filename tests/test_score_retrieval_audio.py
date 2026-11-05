@@ -48,16 +48,36 @@ class RetrievalEvidenceTests(unittest.TestCase):
             {
                 "scripts/l10_dynamic_fewshot.py": "bm25-bytes",
                 "scripts/p11_fewshot_policy.py": "policy-bytes",
+                "scripts/p11_mmr_quota.py": "mmr-bytes",
+                "scripts/p11_reverse_fewshot.py": "reverse-bytes",
                 "configs/retrieval-policy.json": "calibration-bytes",
             }
         )
         data[3]["source_sha256"] = copy.deepcopy(package["files_sha256"])
         for trace in data[1]:
             trace.update(retrieval_arm=arm, retrieval_pin=expected_pin(package, arm))
+            if arm == "main-bm25-reverse":
+                trace["fewshot"] = {
+                    "turns": [
+                        {
+                            "source_ids": ["nearest", "second"],
+                            "rendered_source_ids": ["second", "nearest"],
+                            "prompt_tokens": 100,
+                            "rendered_prompt_tokens": 100,
+                        }
+                    ]
+                }
         return data
 
     def test_each_arm_requires_its_exact_policy_without_mutating_evidence(self):
-        for arm in ("main-e5", "main-bm25", "main-quota", "main-anchor"):
+        for arm in (
+            "main-e5",
+            "main-bm25",
+            "main-quota",
+            "main-anchor",
+            "main-mmr-quota",
+            "main-bm25-reverse",
+        ):
             data = self.fixture(arm)
             before = copy.deepcopy(data)
             self.assertEqual(verify_arm(*data, arm)["samples"], 20)
@@ -65,6 +85,38 @@ class RetrievalEvidenceTests(unittest.TestCase):
             data[1][0]["retrieval_arm"] = "other"
             with self.assertRaisesRegex(ValueError, "retrieval arm"):
                 verify_arm(*data, arm)
+
+    def test_mmr_parameter_or_source_changes_are_rejected(self):
+        for key, value in (
+            ("mmr_lambda", 0.5),
+            ("quota_max_empty", 2),
+            ("policy_source_sha256", "other"),
+        ):
+            data = self.fixture("main-mmr-quota")
+            data[1][0]["retrieval_pin"][key] = value
+            with (
+                self.subTest(key=key),
+                self.assertRaisesRegex(ValueError, "policy differs"),
+            ):
+                verify_arm(*data, "main-mmr-quota")
+
+    def test_reverse_requires_actual_rendered_order_and_token_evidence(self):
+        for change in (
+            {"rendered_source_ids": ["nearest", "second"]},
+            {"rendered_prompt_tokens": 101},
+            {"rendered_source_ids": None},
+        ):
+            data = self.fixture("main-bm25-reverse")
+            data[1][0]["fewshot"]["turns"][0].update(change)
+            with (
+                self.subTest(change=change),
+                self.assertRaisesRegex(ValueError, "rendered evidence"),
+            ):
+                verify_arm(*data, "main-bm25-reverse")
+        data = self.fixture("main-bm25-reverse")
+        data[1][0].pop("fewshot")
+        with self.assertRaisesRegex(ValueError, "fewshot evidence"):
+            verify_arm(*data, "main-bm25-reverse")
 
     def test_policy_calibration_and_source_tampering_rejected(self):
         data = self.fixture("main-quota")

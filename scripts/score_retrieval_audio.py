@@ -51,13 +51,26 @@ def expected_pin(package, arm):
         request_weight=2,
         history_user_turns=2,
     )
-    if arm != "main-bm25":
+    if arm in {"main-quota", "main-anchor"}:
         pin.update(
             v11_policy=POLICIES[arm],
             policy_source_sha256=files["scripts/p11_fewshot_policy.py"],
         )
     if arm == "main-quota":
         pin["calibration_sha256"] = files["configs/retrieval-policy.json"]
+    if arm == "main-mmr-quota":
+        pin.update(
+            v11_policy="mmr_quota",
+            mmr_lambda=0.7,
+            quota_max_empty=1,
+            policy_source_sha256=files["scripts/p11_mmr_quota.py"],
+        )
+    if arm == "main-bm25-reverse":
+        pin.update(
+            v11_policy="bm25_reverse",
+            render_order="reverse_after_original_priority_truncation",
+            policy_source_sha256=files["scripts/p11_reverse_fewshot.py"],
+        )
     return pin
 
 
@@ -70,6 +83,24 @@ def verify_arm(predictions, traces, summary, run, package, best, ids, bank, arm)
             trace.get("retrieval_arm") != arm or trace.get("retrieval_pin") != pin
         ):
             raise ValueError("Worker retrieval arm or policy differs from upload")
+        if arm == "main-bm25-reverse":
+            recorded = trace.get("fewshot")
+            if not recorded and not interrupted:
+                raise ValueError("Reverse trace lacks fewshot evidence")
+            for turn in (recorded or {}).get("turns", []):
+                if (
+                    not {
+                        "source_ids",
+                        "prompt_tokens",
+                        "rendered_source_ids",
+                        "rendered_prompt_tokens",
+                    }
+                    <= turn.keys()
+                    or turn.get("rendered_source_ids")
+                    != turn.get("source_ids", [])[::-1]
+                    or turn.get("rendered_prompt_tokens") != turn.get("prompt_tokens")
+                ):
+                    raise ValueError("Reverse trace lacks matching rendered evidence")
     return verify_evidence(predictions, traces, summary, run, package, best, ids, bank)
 
 
