@@ -1,12 +1,12 @@
 # P-NOW — v11 ACTIVE
-- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa449GiB NORMAL.
+- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa448GiB NORMAL.
 - User cho tiếp tục18:13 ngày05/11; đúng một lịch P hourlyACTIVE; D/L PAUSED.
 ## Việc đang chạy
 - P5 public634 MMR: part0 acc6 và part1 acc8,317/job,privatev1,4hbudget/job; RUNNING.
 - P5monitor PID5435 là chủpoll duy nhất; cách>=10phút,giờkiểm trongrun.json; outputs/v11-p/p5-monitor-01.json.
-- Rstep4 COMPLETE150:24,6141414=control,delta0 CI[0,0],gateFAIL; Rđược nhả Mac để chấm fixedstep8.
+- Rstep4 COMPLETE150:24,6141414=control,delta0 CI[0,0],gateFAIL; R đang chấm fixedstep8 PID23247,deadline20:30:59VN.
 ## Một bước kế tiếp
-- Sao lưu tar02 theo27phần<=500MiB vàoDriveprivate,streamSHA từngphần trướcxóa bảnđệm; giữ tar02 tới khi đủbảnbackup kiểmđược. P5terminal ưu tiêncollect634/validate.
+- Sao lưu tar02: part000 đang upload,27phần<=500MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. P5terminal ưu tiêncollect634/validate.
 - Drivefolder1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv;parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_;connectorfilelimit512MiB; khôngDriveDesktop.
 ## Kết quả đã xác nhận
 - BEST MMR Kaggle30,557644 vsE527,404971;delta+3,152673;CI[-1,205253;7,747598]cắt0;timeout2/3;emptyđúng8/6;falseempty8/8;chưa publicmới.
@@ -16,7 +16,7 @@
 - P1mainE5+4,675 vs22,730;publicpipeline02=26,44. MMRMacgold40,717/audio29,723 chỉsànglọc,khôngsuyT4/A30.
 - Pipeline03CPU2 từngshard/preflight4/privacy/sourceaccessPASS;772unittest/RuffPASS trướcpush;draftPR7 theoMMR,cònnháp.
 ## Research/hàng đợi
-- Semantic49 giữnguyêncandidate33,đối chứngquota+MMR,phảiqua cảhai;envCPUtorch2.9/BertimportPASS;chưa tải/nạp. SauP5/Docker vàRheldoutstep8,khóa<=15phút.
+- Semantic49 giữnguyêncandidate33,đối chứngquota+MMR,phảiqua cảhai;envCPUtorch2.9/BertimportPASS;chưa tải/nạp; runner49 syntaxPASS. SauP5/Docker vàRheldoutstep8,khóa<=15phút.
 - R CUDApilot8updates xong;step4khônggain,step8chưa chốt. GiữE5frozenprotocol;khôngtrainfull.
 - P2BM25/quota/anchor,P4repair/R1 khôngqua;Set-BM25Research48 loạiCPU;không chạy lại/sweep. ReversekhôngmởvìMMRđãgiữ.
 - Research44Kaggle:38wrongtool/36argument. Research45/46:23toolthiếu đãcódemo,28vắng=3bank/7eligibility/18selection;heldoutmất78gold/90audioởselection.
