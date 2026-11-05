@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from r11_evaluate_adapter import verify_export
 from r11_pilot_export import export_checkpoint
 from r11_pilot_trainer import train_pilot
 from r11_rationalize import digest, verify_model
@@ -139,6 +140,17 @@ class PilotExportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "integrity"):
             export_checkpoint(self.checkpoint, self.root / "state-bad", self.provenance)
         self.assertFalse((self.root / "state-bad").exists())
+
+    def test_evaluation_verifies_export_and_rejects_changed_adapter(self):
+        output = self.root / "evaluation"
+        export_checkpoint(self.checkpoint, output, self.provenance)
+        identity = verify_export(output)
+        self.assertEqual(identity["report"]["optimizer_steps"], 3)
+        self.assertEqual(identity["directory"], str(output))
+        weights = output / "adapters.safetensors"
+        weights.write_bytes(weights.read_bytes() + b"tampered")
+        with self.assertRaises(ValueError):
+            verify_export(output)
 
     def test_nonfinite_rank_and_unplanned_boundary_fail_closed(self):
         import mlx.core as mx
