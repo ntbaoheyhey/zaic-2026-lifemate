@@ -22,6 +22,6 @@ P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+p
 P4 R1gold +0,292<1→dừng audio; repair opt-in đã có, chờ lượt sauP2; trảMac choR sauBM25audio.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; thiếu DriveDesktop mount nên giữlocal; A30/GPUcontainer chưađo.
-Research8DONE:repair touches0/35BM25gold,1/32E5gold;goldΔ0;audio replay+0,219;P4live vẫnchờ,khôngtune.
+CPU overlap:quota133/152gold trùngdemo đầu;khôngđủ chứngminhallturn→giữ full152;Research8đãghiP11-032.
 ## Giới hạn
 Dev-B2/6; validation0/2; P6 ngày13–15/11; không trainfull; watchdog30; tensor5.321.691.648PASS; khôngupload nhãn/publictuning.
