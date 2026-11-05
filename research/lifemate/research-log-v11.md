@@ -13,9 +13,11 @@ Kiểm cấu trúc train/deploy:2450 completion khớp offset/count,803prompt kh
 
 Frozen repair chỉ chạm1gold/2audio trong615parsed proposals; trần có điều kiện0,658/0,877đ nếu cácmẫu khácgiữnguyên. Một lỗi parser audio được retry đúng cấu trúc; chưa đảm bảo ngữ nghĩa. P4 live vẫn giữ lịch. MainT4 có3timeout nhưng thiếu timing từng khâu; trần cứu riêng3mẫu1,974đ, không phải gain thực.
 
-Bước tiếp: chấm anchor sau COMPLETE152, nhường R7; giữ E5 cho R5 tới khi Kaggle giữ prompt khác. R3 đạt41/256=16,02% là cổng mở rộng dữ liệu, chưa phải gain model; pilot chọn bằng heldout150 CIlo>0, trainfull cần đúng lệnh người dùng. Bằng chứng chi tiết: P-FINDINGS tớiP11-094.
+Bước tiếp: chấm anchor sau COMPLETE152, nhường R7; giữ E5 cho R5 tới khi Kaggle giữ prompt khác. R3 đạt41/256=16,02% là cổng mở rộng dữ liệu, chưa phải gain model; pilot chọn bằng heldout150 CIlo>0, trainfull cần đúng lệnh người dùng. Bằng chứng chi tiết: P-FINDINGS tớiP11-097.
 
 [Gupta2023](https://aclanthology.org/2023.findings-emnlp.930/) gợi ý kiểm coverage. Biến thể riêng clf24 xếp demo, giữschema, giảmofftarget14/20 nhưnggoldcoverage305→304:loạiCPU theo cổng đãkhóa; không thêm jobmodel.
+
+OracleCPU chỉheldout:top32quota cótrần389/421gold,375/416cachedASR với≤3demo nếu bỏtokenbudget; actual305/276. Pool thiếu32/41toolinstances. Đây là trầncoverage lỏng, không phải gainagent hay demo khảthi; không sinharmmới.
 
 ## R
 Chờ R cập nhật mục riêng.
