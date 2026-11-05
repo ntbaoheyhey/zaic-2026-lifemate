@@ -192,6 +192,39 @@ class RetrievalSubmissionTests(unittest.TestCase):
                 [],
             )
 
+    def test_mmr_and_reverse_pass_through_public_and_release_dispatch(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            package = Path(tmp)
+            for arm in ("main-mmr-quota", "main-bm25-reverse"):
+                meta = {"retrieval_arms": ["main-e5", arm]}
+                (package / "package.json").write_text(json.dumps(meta))
+                backend = {
+                    "entrypoint": "scripts/retrieval_submission_entrypoint.py",
+                    "cuda_attention": "memory-efficient",
+                    "cuda_dtype": "float16",
+                    "retrieval_arm": arm,
+                }
+                with (
+                    self.subTest(arm=arm),
+                    patch.object(deploy.entry, "verify_package", return_value=meta),
+                ):
+                    self.assertIsNone(deploy.selected_policy(package, arm))
+                    expected = ["--retrieval-arm", arm]
+                    self.assertEqual(retrieval_arguments(backend, package), expected)
+                    self.assertEqual(inference_command(package, backend)[-2:], expected)
+                    missing = {
+                        **backend,
+                        "retrieval_arm": (
+                            "main-bm25-reverse"
+                            if arm == "main-mmr-quota"
+                            else "main-mmr-quota"
+                        ),
+                    }
+                    with self.assertRaises(ValueError):
+                        retrieval_arguments(missing, package)
+                    with self.assertRaises(ValueError):
+                        inference_command(package, missing)
+
 
 if __name__ == "__main__":
     unittest.main()

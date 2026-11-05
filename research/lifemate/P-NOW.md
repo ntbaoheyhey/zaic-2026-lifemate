@@ -15,14 +15,14 @@
 - P5 pipeline-02: submission 634 validate/SHA PASS, public 26,44; Docker build/CPU/tar PASS; GPU container/A30 chưa đo.
 - Chỉ giữ một tar outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưa có DriveDesktop để sao lưu.
 - APFS clone cho đóng gói đã PASS 755 tests/Ruff/native clone; commit 5221bf0 (P11-117).
-- P3 worker/scorer hỗ trợ MMR/reverse: 758 tests/Ruff, pinned CPU2 12 ToolEnv/12 actual calls PASS; commit fe279eb; PR7 vẫn draft (P11-118).
+- P3worker/scorer+Dockerdispatch MMR/reverse:760tests/Ruff/pinnedPASS;CPU2trước12ToolEnv/12calls;PR7draft(P11-139).
 ## Hàng đợi và nghiên cứu
 - MMR audio scorer waiter đã khởiđộng: mmr-audio-terminal-score-waiter-01.json; gold score đã ghi journal.
 - Reverse sauMMR: launcher/scorer sẵn,cần soBM25+E5,đợiR;759tests/RuffPASS. Semantic heldout saureverse,chưa nạp(P11-132).
 - P3 audio gate: delta>0, CIlo>-0,5, false-empty tăng<=2; CPU2/preflight4/source/quota/claim trước push; tối đa 2 run/biến thể.
 - Kaggle giữ BEST khi gain>=2, timeout không tăng, empty đúng giảm<=2; một control + tối đa 3 arm.
-- Research32 header:retriever117,65M;gói giảđịnh5,439B<6B;chưa nạp/đo model. Chuẩn bị heldout sauMMR/reverse(P11-131).
-- Rchat gatewayERROR14:29,đã báo user retry;không Rworker local.3shard acc8/6/7 RUNNING kiểmtrực tiếp14:31;poll>=14:41(P11-134).
+- Research34 xong:wrongtool+5,092;vsquota83sameprompt0drift,69changed+2,083. Semantic117,65M sauMMR/reverse;chưa nạp(P11-138).
+- R chatmớiACTIVE01a1aaa0-d11b-7543-afe6-4e8c8b4ba01b;lastlayer32sauaudioP.3shardRUNNING14:35;Rpoll>=14:50(P11-140).
 - 5 archive P cũ 0,294 GiB chờ lúc Mac rảnh và có recovery đã kiểm; không xóa khi đang giữ khóa (P11-121).
 ## Giới hạn
 - Dev-B 2/6, validation 0/2; P6 khoảng 13–15/11. Chỉ train full khi đúng lệnh; watchdog30; tensor 5.321.691.648 PASS.

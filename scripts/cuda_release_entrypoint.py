@@ -74,11 +74,11 @@ def retrieval_arguments(backend, package):
         if "retrieval_arm" in backend:
             raise ValueError("Retrieval policy requires its measured entrypoint")
         return []
+    from paired_retrieval_audio import POLICIES
+
     arm = backend.get("retrieval_arm")
     meta = json.loads((Path(package) / "package.json").read_text())
-    if arm not in {"main-bm25", "main-quota", "main-anchor"} or arm not in meta.get(
-        "retrieval_arms", []
-    ):
+    if arm not in POLICIES or arm not in meta.get("retrieval_arms", []):
         raise ValueError("Release retrieval policy is absent from the package")
     return ["--retrieval-arm", arm]
 
