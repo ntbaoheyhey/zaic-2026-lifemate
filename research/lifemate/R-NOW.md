@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T18:21:48+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T18:31:47+07:00
 - USER RESUMED;disk447GiB;R3part0/1/2 + CUDApilot01 COMPLETE;downloaded lightoutputs;no remote job running or repush.
 - R7 materialized32PASS0.00024204;128FAIL0.0018844>0.001;matchedsuffixgradient0. No wholeprompt/pilot.
-- Next: finish/join/replay150main control; then fixedstep4/8 adapter eval; whilewaiting render549curated R3 with unchangedE5 for future proposal only.
+- Next: exactruntime remaining32 control02,join150;then step4/8 eval using PYTHONPATH=outputs/v11-r5-runtime-pinned-01:scripts;compare actualsourcehash before accept.
 - R24CPU:seed2026first64pairs1newR3terminal/0newcall;128pairs3novelR3. Keepseed/recipe,budgetfromR7only;no isolatedR3claim.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -14,12 +14,12 @@
 - R4 E5 render02:1177trajectories/3648pairs/93empty;loại328whole quá8072;source-family exclusion.
 - Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.
 - Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.
-- Mac R main remaining32 RUNNING; lock held by own supervisor; outputs/v11-r5-main-h150-remaining32-e5-30s-01-supervisor; cap1300s; preserve118old.
+- Resumecontrol01 DISQUALIFIED: imported main editable package; stopped/released;118original intact. Control02 must use19file hash-exact snapshot.
 - R26firstdrift frozenattention3;cachedprefix plainbitexactstock,suffixgradfinite;rawfullgradient differs0.00465,oldgateFAIL unchanged.
 - R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
 - CUDAprobe02 4stagesPASS,lossrelative0,unchangedfrozenhash;455.387s/0.253GPUh actual,0.5reserved;pilotremaining1.5GPUh. Gate v11-r28-cuda-probe-gate-01.json.
 - R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.
-- Main control resume plan01 matches plan04;118old+32new must join/replay before scoring150; fresh output only.
+- Control02 RUNNING; actual19source+modelmetadata exact118. R3render02=01SHA;427trajectories/1188pairs/34empty,not used in fixedpilot.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
 - R3expanded909sources/3636tasks:1518fullsuccess/562unique;120nongold reviewed,13excluded,549curated; outputs/v11-r3-expanded-curated-01;render next.
 - R31coverage32:25call/7terminal,21/143tools,29/205fields,1148/167069targettokens;0novelR3call. No recipechange/isolatedSTaRclaim.
@@ -27,3 +27,4 @@
 - R5 evaluation wrappers verified;239616LoRAparams;MacLLM4.337B/total5.138B;fixedstep4/8 await32control completion;do not change sampler from heldout.
 - R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.
 - Lịch R không tồn tại (inventory+API xác nhận khi pause); L paused; không tạo lịch mới, không sửa P/BEST/submission; train full cần đúng lệnh.
+- R32DONE: differentialempty flags1/13reject,0/549valid;blanketempty woulddrop15valid. Manualreviewtriageonly,not inference. Nextresearch awaits R5scores.
