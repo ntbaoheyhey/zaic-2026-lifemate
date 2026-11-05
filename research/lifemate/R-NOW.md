@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T06:59:00+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T07:13:30+07:00
 - R/worktree train/codex/lifemate-train;user_paused=false;INBOX+v11+CHONG-QUEN đã đọc.
 - Đúng1lịch R hourly ACTIVE/chat hiện tại;L PAUSED;không tạo lịch mới.
-- P giữ Mac BM25gold PID18318 tới08:48;R chờ khóa;không job/claim GPU R;đĩa499GiB.
+- P giữ Mac BM25gold PID18318 tới08:48;R chờ khóa;không job/claim GPU R;đĩa447GiB.
 - R1 CPU01 xong:fit911,147/147clf hội tụ;clf top24 khóa trên heldout150.
 - Heldout recall97.387%,macro97.089%,24.35/147tool;devA gold97.170%/ASR97.484%,23.49tool.
 - Schema devA vẫn76%tool khả dụng;kNN/union chưa qua;chưa điểm agent.
@@ -9,9 +9,11 @@
 - R1 tiếp:Mac mainE5 gold152,controlD gold31.4693 cùng ngày;goldΔ≥1 mới audio152.
 - R2 CPU02 xong:copyable16/35field heldoutfast,19/43field mainGold;không đa số;0unsupportedID actual.
 - R2 3trace thiếu đãreplay/hashPASS;IDguard cósẵn;không thêm retry chưa cócổng. Mainheldout chưa đo.
-- Bước kế tiếp:R3 chuẩn bị pilot64train×4+greedy main,lọc train-heldout54/150;trong lúc chờ Mac.
-- R4–R6 chưa mở;R3 tỷlệ đúngmới≥15% mới mởrộng;R5≤2GPUh;full chỉ khi đúng lệnh.
+- Bước kế tiếp:R5 CPU renderer chuẩn bị E5/BM25 và loại fewshot cùngsource;R1/R3 chờ Mac P.
+- R4CPU32run02:104accepted/128,8empty,0replayreject;R5–R6 chưa mở;R3 tỷlệ đúngmới≥15% mới mởrộng;R5≤2GPUh;full chỉ khi đúng lệnh.
 - Không tuning devA/devB/validation/public;không BEST/submission/đụng Pjob;1journal/run.
 - R1 report:outputs/v11-r1-tool-filter-cpu-01/report.json;bank frozen.json+classifier.npz local.
-- R2 report:outputs/v11-r2-argument-audit-02/report.json;FINDINGS R11-0001..0006.
-- Research:ToolLLM Qin2023 APIretriever;R1 là thửnghiệm,không suy gain từ paper.
+- R2 report:outputs/v11-r2-argument-audit-02/report.json;FINDINGS R11-0001..0009.
+- Research đang làm:R3 STaR toolhint→bỏhint có cứu được mẫu greedy sai sau BoN12 không thêm fullsuccess?
+- R4 giữ:outputs/v11-r4-entities-cpu911-02/report.json;3128verified,30numeric/2time,120empty;FINDINGS0011.
+- R3/R4 code685unittest+Ruff499PASS;R3plan:outputs/v11-r3-pilot-plan-01.json;chưa model run.
