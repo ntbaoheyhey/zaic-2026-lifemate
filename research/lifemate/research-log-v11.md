@@ -2,7 +2,7 @@
 
 ## P
 MainE5 thành BEST: Kaggle27,405 vs22,730; CI95[-0,27;10,18], timeout10→3,empty đúng3→6/11. Pipeline02/634 kiểmhashPASS; DockerCPU/tarPASS, chưaA30.
-P2 BM25main gold37,45 vs31,47(+5,98;CI[0,05;11,99]),falseempty7→10; chờ audio sauR1. Quota/anchor khóa trước; heldout150 không ngưỡng ngoại lệ đạt support5/precision.9→tắt ngoại lệ.
+P2 BM25main gold37,45 vs31,47(+5,98;CI[0,05;11,99]),falseempty7→10; audio29,199vs23,863(+5,336;CI[-0,493;11,179])nhưngfalseempty8→12 nên REJECT. Quota/anchor khóa trước; heldout150 không ngưỡng ngoại lệ đạt support5/precision.9→tắt ngoại lệ.
 [Zhao2021](https://proceedings.mlr.press/v139/zhao21c.html), [Rubin2022](https://aclanthology.org/2022.naacl-main.191/), [Min2022](https://aclanthology.org/2022.emnlp-main.759/) hỗ trợ điều tra demo/bias/format, không chứng minh EOS/tool-use. CPU:24/32falseemptyBM25base có≤1demoempty; main9/10. Exact demoargument overlap chỉ2/35wrongargmain: chưa bằng chứng copy rộng. Heldout toolcoverage E5 38,0%,BM25 71,7%,quota72,4%,anchor72,9%.
 [ToolLLM,Qin2023](https://arxiv.org/abs/2307.16789) hỗ trợ hướng schema retrieval R1; CPU táihiện410/421tool, mất11tool ở9mẫu(8write/3read); cần agentgain.
 ASR demo audit táihiện456trace:BM25 đổi sets86/152,coverage216→205/318;anchor220→214. Chỉ mô tả, không suy điểm agent.
@@ -14,7 +14,7 @@ CPU bank/top32 audit:87/119gold và105/144cachedASR tên tool thiếu đã có t
 MMR+max1empty (chỉ thêm quota đã khóa) qua 4 cổng CPU: gold311/421, cachedASR285/416, empty69/76 vsBM25 81/94; đã kiểm150baseline choices/token và hash. Xếp thử agent sauP2/P3/P4; chưa suy điểm agent/ASR2 từ cache cũ.
 Audit trainheldout: MMRquota soquota +6gold/+9cachedASR tên đúng nhưng thêm34/35 tênngoài mục tiêu vào demo; gold10tăng/3giảm, audio7tăng/0giảm. Đây là tiếp xúc trongdemo, không phải call sai; giữ cổng live.
 [Lu2022](https://aclanthology.org/2022.acl-long.556/) chỉ ra nhạy thứtựdemo trênclassification; không chứngminh reverse tốt. Đảo thứtựblockBM25 giữ tokencount/nộidung/IDhợp lệ trên299caseCPU; thửagent xếpcuối sauP2/P3/P4/MMR, chưa đổi inference.
-Bước tiếp: BM25audio→quota/anchor gold/audio→Kaggle nếu đúng cổng. CPU2 Docker mởrộngPASS:2input×4arm/8ToolEnv/8actualcalls; LLM/ASRstub, khôngquality/latency.
+Bước tiếp: sauRpart1 chạyquota/anchor gold/audio→Kaggle nếu đúng cổng. CPU2 Docker mởrộngPASS:2input×4arm/8ToolEnv/8actualcalls; LLM/ASRstub, khôngquality/latency.
 
 ## R
 Chờ R cập nhật mục riêng.
