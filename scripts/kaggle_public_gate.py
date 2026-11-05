@@ -116,13 +116,34 @@ def frozen_backend_plan(
     dtype_policy = gate_run["config"]["device"].get("dtype_policy")
     if dtype_policy not in {None, "auto", "float16", "bfloat16"}:
         raise ValueError("Unsupported measured CUDA dtype policy")
-    return {
+    result = {
         "entrypoint": "scripts/" + settings["ENTRYPOINT"],
         "cuda_attention": settings["CUDA_ATTENTION"],
         "cuda_dtype": dtype_policy,
         "requirements": settings["FAST_REQUIREMENTS"],
         "gate_run_fingerprint": gate_report["gate_run_fingerprint"],
     }
+    if gate_report["gate"].get("policy") == "kaggle-retrieval-v11":
+        from score_retrieval_audio import expected_pin
+
+        arm = gate_report["retrieval"]["arm"]
+        stages = deployment.get("stages", [])
+        if (
+            len(stages) != 1
+            or stages[0].get("phase") != "audio152"
+            or stages[0].get("samples") != 152
+            or stages[0].get("arms") != meta.get("retrieval_arms")
+            or arm not in meta.get("retrieval_arms", [])
+            or gate_report["retrieval"]["pin"] != expected_pin(meta, arm)
+            or "scripts/retrieval_submission_entrypoint.py" not in meta["files_sha256"]
+        ):
+            raise ValueError(
+                "Public retrieval policy differs from the measured package"
+            )
+        result.update(
+            entrypoint="scripts/retrieval_submission_entrypoint.py", retrieval_arm=arm
+        )
+    return result
 
 
 def validate_public_smoke(

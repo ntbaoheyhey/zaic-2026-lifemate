@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 import test_cuda_llm_handoff
 import test_kaggle_public_gate as fixtures
+import test_retrieval_public_gate as retrieval_fixtures
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import prepare_kaggle_submission
@@ -53,13 +54,18 @@ class GatedPublicPreparationTests(unittest.TestCase):
     def test_authorized_trial_packages_full634_without_rewriting_failed_gate(self):
         self.prepare_case(trial=True)
 
-    def prepare_case(self, trial, main=False):
+    def test_retained_retrieval_packages_exact_arm_and_passes_four_layouts(self):
+        self.prepare_case(trial=False, retrieval=True)
+
+    def prepare_case(self, trial, main=False, retrieval=False):
         repo = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             gate = root / "gate"
             gate.mkdir()
-            if trial:
+            if retrieval:
+                args = retrieval_fixtures.fixture(gate)
+            elif trial:
                 args, auth = fixtures.PublicGateTests().trial_fixture(gate)
             else:
                 args = fixtures.PublicGateTests().fixture(gate)
@@ -140,6 +146,19 @@ class GatedPublicPreparationTests(unittest.TestCase):
             )
             (root / "outputs").mkdir()
             actual_best = {"id": "original-best"} if main else best
+            if retrieval:
+                actual_best = {
+                    **best,
+                    "id": "synthetic-retained",
+                    "retrieval": {
+                        "arm": retrieval_fixtures.ARM,
+                        "reference_job": deployment["id"],
+                        "gate_run_fingerprint": report["gate_run_fingerprint"],
+                    },
+                }
+                retrieval_score = retrieval_fixtures.write_results(
+                    gate, deployment, run, report
+                )
             (root / "outputs/BEST.json").write_text(json.dumps(actual_best))
             handoff = root / "cuda.json"
             handoff.write_text(json.dumps({"runs": [report]}))
@@ -148,6 +167,7 @@ class GatedPublicPreparationTests(unittest.TestCase):
                 "kaggle_submission_job.py",
                 "kaggle_public_gate.py",
                 "kaggle_public_shards.py",
+                "retrieval_public_gate.py",
             ):
                 shutil.copy2(repo / "scripts" / name, root / "scripts" / name)
             data = root / "data/public_test"
@@ -196,6 +216,13 @@ class GatedPublicPreparationTests(unittest.TestCase):
                 argv += ["--candidate-snapshot", str(candidate)]
                 for external in external_inputs:
                     argv += ["--external-input", str(external)]
+            if retrieval:
+                argv += [
+                    "--retrieval-score",
+                    str(retrieval_score),
+                    "--retrieval-arm",
+                    retrieval_fixtures.ARM,
+                ]
             original_path = sys.path[:]
             try:
                 with (
@@ -251,4 +278,16 @@ class GatedPublicPreparationTests(unittest.TestCase):
                 (output / "payload/package/package.json").read_bytes(),
                 (package / "package.json").read_bytes(),
             )
-            self.assertEqual(plan["backend"]["entrypoint"], "scripts/cuda_cached.py")
+            self.assertEqual(
+                plan["backend"]["entrypoint"],
+                "scripts/retrieval_submission_entrypoint.py"
+                if retrieval
+                else "scripts/cuda_cached.py",
+            )
+            if retrieval:
+                self.assertEqual(
+                    plan["backend"]["retrieval_arm"], retrieval_fixtures.ARM
+                )
+                self.assertTrue(
+                    (output / "payload/setup/retrieval_public_gate.py").is_file()
+                )

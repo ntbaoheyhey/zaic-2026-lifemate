@@ -78,17 +78,40 @@ ENTRYPOINT ["python", "/opt/lifemate/cuda_release_entrypoint.py", "--release", "
 """
 
 
-def prepare(gate_job, handoff, sealed_package, base_image, output, python_image=None):
+def prepare(
+    gate_job,
+    handoff,
+    sealed_package,
+    base_image,
+    output,
+    python_image=None,
+    *,
+    retrieval_score=None,
+    retrieval_arm=None,
+):
     gate_job, sealed_package, output = map(Path, (gate_job, sealed_package, output))
     deployment = json.loads((gate_job / "run.json").read_text())
     best = json.loads(Path("outputs/BEST.json").read_text())
-    if deployment["best_snapshot"] != best:
-        raise ValueError("BEST changed since the CUDA gate")
-    reports = [r for r in handoff["runs"] if r["id"] == deployment["id"]]
-    if len(reports) != 1:
-        raise ValueError("Require one verified gate report")
-    report = reports[0]
-    run = json.loads((gate_job / "results/b1-fla.run.json").read_text())
+    if bool(retrieval_score) != bool(retrieval_arm):
+        raise ValueError("Retrieval release needs both score and selected arm")
+    if retrieval_score:
+        from retrieval_public_gate import (
+            load_retrieval_reference,
+            select_retrieval_snapshot,
+        )
+
+        run, report = load_retrieval_reference(gate_job, retrieval_score, retrieval_arm)
+        best = select_retrieval_snapshot(deployment, best, report)
+        freeze = gate_job / "results/paired-retrieval-requirements.txt"
+    else:
+        if deployment["best_snapshot"] != best:
+            raise ValueError("BEST changed since the CUDA gate")
+        reports = [r for r in handoff["runs"] if r["id"] == deployment["id"]]
+        if len(reports) != 1:
+            raise ValueError("Require one verified gate report")
+        report = reports[0]
+        run = json.loads((gate_job / "results/b1-fla.run.json").read_text())
+        freeze = gate_job / "results/b1-fla-requirements.txt"
     if (
         run["config"]["device"].get("dtype_policy") != "float16"
         or run["config"]["device"].get("dtype") != "float16"
@@ -108,10 +131,7 @@ def prepare(gate_job, handoff, sealed_package, base_image, output, python_image=
         or package["files_sha256"] != run["source_sha256"]
     ):
         raise ValueError("Offline model/source bytes must match the measured package")
-    constraints = runtime_constraints(
-        (gate_job / "results/b1-fla-requirements.txt").read_text(),
-        run["config"]["device"],
-    )
+    constraints = runtime_constraints(freeze.read_text(), run["config"]["device"])
     docker = dockerfile(base_image, run["config"]["device"], python_image)
     if output.exists() or not output.resolve().is_relative_to(
         Path("outputs/release").resolve()
@@ -167,6 +187,8 @@ def main():
     parser.add_argument("--sealed-package", type=Path, required=True)
     parser.add_argument("--base-image", required=True)
     parser.add_argument("--python-image")
+    parser.add_argument("--retrieval-score", type=Path)
+    parser.add_argument("--retrieval-arm")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument(
         "--handoff", type=Path, default=Path("outputs/handoff/cuda.json")
@@ -174,11 +196,13 @@ def main():
     args = parser.parse_args()
     release = prepare(
         args.gate_job,
-        json.loads(args.handoff.read_text()),
+        None if args.retrieval_score else json.loads(args.handoff.read_text()),
         args.sealed_package,
         args.base_image,
         args.output,
         args.python_image,
+        retrieval_score=args.retrieval_score,
+        retrieval_arm=args.retrieval_arm,
     )
     print(json.dumps({"output": str(args.output), "status": release["status"]}))
 

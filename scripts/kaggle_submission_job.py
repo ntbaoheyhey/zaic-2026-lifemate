@@ -102,6 +102,16 @@ def main():
     if authorization is not None and authorization.get("job_id") != plan.get("job_id"):
         raise ValueError("Trial authorization belongs to a different job")
     require_public_reference(gate_run, gate_report, authorization)
+    retrieval = gate_report["gate"].get("policy") == "kaggle-retrieval-v11"
+    if retrieval:
+        from retrieval_public_gate import (
+            require_retrieval_backend,
+            require_retrieval_traces,
+        )
+
+        from lifemate.data import read_jsonl
+
+        require_retrieval_backend(plan["backend"], gate_report)
     if plan["backend"]["gate_run_fingerprint"] != gate_report["gate_run_fingerprint"]:
         raise ValueError("Public backend differs from the passed gate")
     root = payload / "public-input"
@@ -196,6 +206,10 @@ def main():
     outcome = validate_public_smoke(
         summary, run, gate_run, gate_report, trial_authorization=authorization
     )
+    if retrieval:
+        require_retrieval_traces(
+            read_jsonl(work / "smoke.traces.jsonl"), gate_report, 5
+        )
     print(json.dumps({"smoke": outcome, "timeouts": summary["timeouts"]}), flush=True)
     if plan["smoke_only"]:
         return
@@ -207,6 +221,12 @@ def main():
         env,
     )
     public_summary = json.loads(output.with_suffix(".summary.json").read_text())
+    if retrieval:
+        require_retrieval_traces(
+            read_jsonl(output.with_suffix(".traces.jsonl")),
+            gate_report,
+            plan["selection"]["samples"],
+        )
     if (
         public_summary["samples"] != plan["selection"]["samples"]
         or public_summary["execution_errors"]

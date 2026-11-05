@@ -1,29 +1,30 @@
 # P-NOW — v11 ACTIVE
-- Repo zaic, nhánh codex/lifemate-autopilot; user_paused=false; đĩa 450 GiB, NORMAL.
-- Chỉ một lịch A mỗi giờ ACTIVE, nối chat P hiện tại; D/L PAUSED (P11-061).
+- Repo zaic, nhánh codex/lifemate-autopilot; user_paused=false; đĩa439GiB, NORMAL.
+- Một lịch P mỗi giờ ACTIVE; D/L và các lịch P cũ PAUSED.
 ## Việc đang chạy
-- MMR gold152 COMPLETE 14:33: delta+9.2481; advance-audio; falseempty7vs7 (P11-135).
-- MMR audio152 RUNNING14:33;supervisor18109/worker18110;deadline16:28;R nhận lượt kế khi hoạtđộng(P11-136).
-- P4repair COMPLETE13:49: gold+0,5263<1 nên loại; không audio (P11-123).
-- Tokenizer MMR/reverse: 598 case host/pinned khớp token ID/message/selection/order/count; extra-arms-token-parity-comparison-01.json (P11-122).
+- P3 v11-p-retrieval-a152-01 acc5: E5+MMR152/arm;RUNNING 16:50:08;poll>=17:00:08;budget4h.
+- Monitor session81123/PID37624; scripts outputs/v11-p/p3-monitor-01.local.py; Dataset private65MB ready; CPU2 đúng pip:4ToolEnv/4calls PASS; preflight4/privacy PASS(P11-149).
+- Mac R đang chạy controlE5 heldout150 từ16:32;deadline17:30;P không tranh khóa. CUDAprobeR đãPASS, pilotđangchuẩn bị.
 ## Một bước kế tiếp
-- Chấm MMR audio terminal152; đạt delta>0/CIlo>-0,5/falseempty<=+2 mới P3Kaggle; không chấm partial.
+- Monitor37624 tự poll>=10phút; terminalreview rồi p3-promote-01.local.py chỉ khi đạt; publicCPU2 thực2input/4calls PASS(P11-170);chưa đổiBEST.
 ## Kết quả đã xác nhận
-- P1 BEST main E5: Kaggle 27,405 vs 22,730 (+4,675), CI95 [-0,275;10,176], timeout 10→3, empty đúng 3→6/11.
-- P2 cả 3 arm audio bị loại: BM25 +5,336 nhưng false-empty 12 vs 8; quota +5,007/CIlo -0,808; anchor +3,362/CIlo -2,489 (P11-112).
-- Không có retrieval Kaggle hoặc submission mới; giữ E5 cho R5. R1 cũng đã dừng vì gold không qua cổng.
-- P5 pipeline-02: submission 634 validate/SHA PASS, public 26,44; Docker build/CPU/tar PASS; GPU container/A30 chưa đo.
-- Chỉ giữ một tar outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưa có DriveDesktop để sao lưu.
-- APFS clone cho đóng gói đã PASS 755 tests/Ruff/native clone; commit 5221bf0 (P11-117).
-- P3worker/scorer+Dockerdispatch MMR/reverse:760tests/Ruff/pinnedPASS;CPU2trước12ToolEnv/12calls;PR7draft(P11-139).
+- MMR gold152:40,717 vs31,469; delta+9,248; CI[3,399;15,438]; falseempty7/7(P11-135).
+- MMR audio152:29,723 vs23,863; delta+5,860; CI[-0,061;12,076]; falseempty10/8; đủ cổng P3(P11-147).
+- Audio đã terminal/chấm/ghi1journal; outputs/v11-p/v11-p-main-mmrquota-audio152-01.score.json.
+- P1 BEST E5 Kaggle27,405 vs22,730; delta+4,675,CI[-0,275;10,176],timeout10→3,emptyđúng3→6/11.
+- P2 BM25/quota/anchor bịloại audio; P4repair gold+0,526<1 dừng. R1 không qua gold.
+- Pipeline02:submission634 validate/SHA PASS,public26,44;Docker build/CPU/tar PASS,còn GPUcontainer/A30.
+- P5:2shard317;fallback acc5tuần tự sauP3. acc1–4reserved0 nhưng unknown chưa rõ;không claim(P11-171). Tar pipeline02 giữ,chưaDriveDesktop.
+- Không có Kagglegain/submission mới sauP1. Giữ E5 choR5 tới khi Kaggle giữ MMR.
 ## Hàng đợi và nghiên cứu
-- MMR audio scorer waiter đã khởiđộng: mmr-audio-terminal-score-waiter-01.json; gold score đã ghi journal.
-- Reverse sauMMR: launcher/scorer sẵn,cần soBM25+E5,đợiR;759tests/RuffPASS. Semantic heldout saureverse,chưa nạp(P11-132).
-- P3 audio gate: delta>0, CIlo>-0,5, false-empty tăng<=2; CPU2/preflight4/source/quota/claim trước push; tối đa 2 run/biến thể.
-- Kaggle giữ BEST khi gain>=2, timeout không tăng, empty đúng giảm<=2; một control + tối đa 3 arm.
-- Research35 xong: MMRcandidate p95 13,90ms hostCPU,không suyCUDA; Research34 xong:wrongtool+5,092;vsquota83sameprompt0drift,69changed+2,083. Semantic117,65M sauMMR/reverse;chưa nạp(P11-138).
-- R chatmớiACTIVE01a1aaa0-d11b-7543-afe6-4e8c8b4ba01b;lastlayer32sauaudioP.3shardRUNNING14:35;Rpoll>=14:50(P11-140).
-- P3 acc5:quota23,53h/48terminal/sourcehashPASS,chưa claim (P11-144); 5 archive P cũ 0,294 GiB chờ lúc Mac rảnh và có recovery đã kiểm; không xóa khi đang giữ khóa (P11-121).
+- Research43 xong:pilot32có6temporalpair/4fieldtypes,khôngsuygain/đổirecipe(P11-174). Research41:3/6nguồn bịđổi cueASR(3field),3giữcue(6field);clock6/6;1lỗilantruyền(P11-164). Research42:train221time, mix173;48thiếu,43cóR4overlong(P11-166);Research40:9ISO sai thờiđiểm.
+- P3 giữ khi gain>=2,timeout không tăng,emptyđúng giảm<=2; tối đa2run/arm; chỉ chấm terminal.
+- Research37:audio wrongtool góp+4,950đ;5đúng→sai mất3,289đ;residual40tool/36argument(P11-152). Research36:gold→audio giảm3,388đ;41selectionkhôngđổi góp-2,116;111đổi góp-1,272;không suy nguyênnhân(P11-148).
+- Research38:3/41string trùngdemo đều có ngữcảnhthật;chưa cóbằngchứng copying(P11-155). Research35:MMRranking p95 13,90ms hostCPU; không suyCUDA. Research34 gold wrongtool góp+5,092đ.
+- Reverse chỉ sauMMR bịloại và lượtR; phải thắngBM25+E5. Semantic117,65M heldout sauMMR/reverse, chưa nạp.
+- 760tests/Ruff/pinnedPASS cho dispatchMMR/reverse;598case tokenparityPASS;19Maccores không đổi.
+- Ractive:3shard RUNNING16:25;CUDAprobe02verified;Rchuẩnbịheldout150E5/controlvàCUDApilot;MacRnext reaffirmed.
+- V2stateP cũ đãđốisoát COMPLETE(P11-172); giữrunhash/chấmD.5archiveP0,294GiB chờRnhảkhóa vàkiểmphụchồi;chưaxoá.
 ## Giới hạn
-- Dev-B 2/6, validation 0/2; P6 khoảng 13–15/11. Chỉ train full khi đúng lệnh; watchdog30; tensor 5.321.691.648 PASS.
-- Theo codex-v11-P.md, CHONG-QUEN-CONTEXT.md, disk-policy.md; không sửa R, output cũ, nộp portal hoặc kết thúc khi job còn chạy.
+- Dev-B2/6,validation0/2;P6 khoảng13–15/11;trainfull chỉ khi đúnglệnh;watchdog30;tensor5.321.691.648 PASS.
+- Theo codex-v11-P.md,CHONG-QUEN-CONTEXT.md,disk-policy.md; không sửa R/outputcũ/nộpportal/kếtthúc khi job chạy.

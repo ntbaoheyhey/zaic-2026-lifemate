@@ -104,6 +104,10 @@ def _prepare_public(root, output, index):
 
 def require_passed_gate(gate_run, gate_report):
     """A completed measurement alone does not authorize public inference."""
+    if gate_report.get("gate", {}).get("policy") == "kaggle-retrieval-v11":
+        from retrieval_public_gate import require_retrieval_reference
+
+        return require_retrieval_reference(gate_run, gate_report)
     fingerprint = hashlib.sha256(
         json.dumps(gate_run, sort_keys=True).encode()
     ).hexdigest()
@@ -193,6 +197,10 @@ def merge_actual_shards(shards, ids, gate_run, gate_report):
             if run["config"].get(key) != gate_run["config"].get(key):
                 raise ValueError("Public shard differs from the gated runtime")
         validation = validate_predictions(prediction_rows, trace_rows, expected)
+        if gate_report["gate"].get("policy") == "kaggle-retrieval-v11":
+            from retrieval_public_gate import require_retrieval_traces
+
+            require_retrieval_traces(trace_rows, gate_report, len(expected))
         if validation["unknown_state_hashes"] or any(
             t.get("execution_error")
             or t.get("pending_tool_call") is not None

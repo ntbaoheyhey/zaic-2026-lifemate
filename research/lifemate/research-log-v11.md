@@ -1,17 +1,19 @@
 # Research v11 — 05/11/2026
 
 ## P
-Main E5 là BEST: Kaggle 27,405 so với 22,730, tăng 4,675; CI95 [−0,275; 10,176], timeout 10→3, empty đúng 3→6/11. Submission pipeline-02 đủ 634 mẫu, validate PASS, public 26,44; Docker build/CPU/tar PASS, còn GPU container/A30.
+Main E5 là BEST: Kaggle 27,405 so với 22,730 (+4,675; CI95 [−0,275;10,176]); timeout 10→3, empty đúng 3→6/11. Pipeline-02 đủ634, validate PASS, public26,44; Docker build/CPU/tar PASS, còn GPUcontainer/A30. Chưa có gain Kaggle mới sau P1.
 
-Ba hướng P2 audio đều bị loại: BM25 tăng 5,336 nhưng false-empty 8→12; quota tăng 5,007 nhưng CIlo −0,808; anchor tăng 3,362 nhưng CIlo −2,489. Repair P4 gold tăng 0,526, dưới cổng +1 nên dừng. Không điều chỉnh ngưỡng theo dev-A.
+P2 audio: BM25 +5,336 nhưng false-empty8→12; quota +5,007 nhưng CIlo−0,808; anchor +3,362 nhưng CIlo−2,489: đều bị loại. Repair P4 gold+0,526 dưới cổng+1. Không đổi ngưỡng theo dev-A.
 
-[Carbonell và Goldstein, 1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf) gợi ý xếp hạng vừa liên quan vừa đa dạng. MMR cố định + quota gold đạt 40,717 so với 31,469: tăng 9,248, CI95 [3,399; 15,438], false-empty 7/7. Nhóm sai tool đóng góp 5,092 điểm; so quota, 83 prompt giống nhau cho prediction giống, phần gain 2,083 nằm ở 69 prompt đổi. Đây là mô tả, không suy nhân quả. Audio đang chạy từ 14:33; chỉ chấm đủ 152.
+[Carbonell & Goldstein1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf): MMR gợi ý chọn demo vừa liên quan vừa đa dạng. MMR gold40,717 vs31,469 (+9,248;CI[3,399;15,438];false-empty7/7); audio29,723 vs23,863 (+5,860;CI[−0,061;12,076];false-empty10/8), đủ P3. CPU ranking p95 13,90ms,598case tokenparity PASS; không suy CUDA/A30.
 
-Research35 đo 299 truy vấn heldout, 3 lượt, 2.691 lần gọi selector: MMR p95 13,90 ms và max 29,09 ms trên CPU Mac; danh sách chọn lặp lại chính xác. Không đổi thuật toán từ phép đo này, không suy latency CUDA/A30. Token parity MMR/reverse đạt 598 case qua hai phiên bản tokenizer; Docker dispatcher đã hỗ trợ cả hai, 760 unittest và Ruff PASS.
+P3 E5/MMR152 đã push private15:19acc5 sau CPU2/preflight4/privacy/source/quota PASS; đang chạy. Giữ khi gain≥2,timeout không tăng,empty đúng giảm≤2. Public/Docker đã nối exact retained reference;767unittest/Ruff và pinnedCPU PASS. PublicCPU2 dùng2inputthật×2arm,4ToolEnv/4actualcalls PASS với ASR/LLM giả lập, không phải đo chất lượng. P5 chuẩn bị2shard317; chưa push trước cổng.
 
-[Lu et al., 2022](https://aclanthology.org/2022.acl-long.556/) dẫn đến arm đảo thứ tự demo, chỉ chạy nếu MMR bị loại và sau lượt R; phải thắng thêm control BM25. [Wang et al., 2024](https://arxiv.org/abs/2402.05672) dẫn đến thử retriever ngữ nghĩa 117,65M: đã khóa thiết kế heldout sau MMR/reverse, chưa nạp model. Tổng tensor dự kiến 5,439B chỉ là kiểm tính khả thi.
+Research36–39: audio còn40lỗi tool/36argument/10false-empty;5mẫu trước đúng nay sai làm mất3,289đ.26/60tên tool bị bỏ sót đã có trong demo; không thấy literal demo-only trong41string mismatch. Những thống kê này không chứng minh nguyên nhân hay dùng để chỉnh dev-A.
 
-Bước tiếp: chấm MMR audio terminal; đạt cổng mới P3 Kaggle. Acc5 đã kiểm 23,53h quota, 48 notebook terminal và hash hai nguồn model; vẫn cần CPU2/preflight4 của gói cuối, kiểm lại tài khoản và claim. R đã hoạt động lại trong chat mới, nhận lượt Mac kế; giữ E5 cho pilot R5 tới khi có bằng chứng Kaggle. Nguồn và kết quả chi tiết: P-FINDINGS tới P11-144. Không có gain Kaggle mới sau P1.
+[Chang & Manning2012](https://aclanthology.org/L12-1122/) và [Stanford SUTime](https://stanfordnlp.github.io/CoreNLP/sutime.html) gợi ý tách biểu thức thời gian, mốc tham chiếu và chuẩn hóa. Research40–42:9timestamp đều sai thời điểm;3nguồn/3field đổi cue quaASR,3nguồn/6field giữcue,clock giữ6/6. Trainmix phủ173/221nguồn temporal;43/48nguồn thiếu có trajectoryR4 quá dài. Research43: prefix32 của pilot cố định chứa6temporalpair/4loại argument, so full515/5935pairs; chỉ là exposure,không suy learning/gain. Giữ nguyên recipe/seed; đã giao R.
+
+Bước tiếp: terminal P3→chấm→giữ/loại→public nếu đạt. R giữ Mac/controlE5h150 và pilotCUDA32 đã qua số học/preflight, chưa có điểm model mới. [Lu2022](https://aclanthology.org/2022.acl-long.556/) sinh arm đảo thứ tự, chỉ thử sau MMR bị loại và lượt R; phải thắng BM25. [Wang2024](https://arxiv.org/abs/2402.05672) sinh kế hoạch semantic117,65M sau đó, chưa nạp. Không train full.
 
 ## R
 Chờ R cập nhật mục riêng.
