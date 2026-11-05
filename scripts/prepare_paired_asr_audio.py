@@ -20,6 +20,7 @@ OVERLAY = (
     "scripts/cuda_audio.py",
     "scripts/cuda_warmup.py",
     "scripts/gipformer_package.py",
+    "scripts/gipformer_abi_check.py",
     "scripts/paired_asr_audio.py",
     "scripts/gipformer_probe_bootstrap.py",
     "scripts/gipformer_cpu_preflight.py",

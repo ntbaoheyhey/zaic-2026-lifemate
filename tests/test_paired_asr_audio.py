@@ -1,7 +1,10 @@
 import copy
 import json
+import os
+import subprocess
 import tempfile
 import unittest
+import venv
 from pathlib import Path
 from unittest.mock import patch
 
@@ -43,6 +46,52 @@ def packages():
 
 
 class PairedASRTests(unittest.TestCase):
+    def test_native_interpreter_retains_real_venv_site_packages(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            native = root / "native"
+            venv.EnvBuilder(with_pip=False, symlinks=True).create(native)
+            python = native / "bin/python"
+            self.assertTrue(python.is_symlink())
+            environment = {
+                k: v
+                for k, v in os.environ.items()
+                if k not in {"PYTHONHOME", "PYTHONPATH"}
+            }
+            purelib = Path(
+                subprocess.check_output(
+                    [
+                        str(python),
+                        "-c",
+                        "import sysconfig; print(sysconfig.get_path('purelib'))",
+                    ],
+                    env=environment,
+                    text=True,
+                    timeout=30,
+                ).strip()
+            )
+            (purelib / "g1_venv_sentinel.py").write_text("VALUE = 'venv-only'\n")
+            icefall = root / "icefall"
+            recipe = icefall / "egs/librispeech/ASR/zipformer/train.py"
+            recipe.parent.mkdir(parents=True)
+            recipe.touch()
+            _, candidate = packages()
+            settings = worker_settings(candidate, python, icefall)
+            result = subprocess.run(
+                [
+                    settings["gipformer_python"],
+                    "-c",
+                    "import g1_venv_sentinel, json, sys; "
+                    "print(json.dumps([sys.prefix, g1_venv_sentinel.VALUE]))",
+                ],
+                env=environment,
+                text=True,
+                capture_output=True,
+                timeout=30,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertEqual(json.loads(result.stdout), [str(native), "venv-only"])
+
     def test_native_installer_cannot_change_parent_inference_dependencies(self):
         reference = "torch==2.11.0+cu130\nnumpy==2.1.3\n"
         verify_parent_requirements(reference, reference + "uv==0.9.7\n")
@@ -101,12 +150,19 @@ class PairedASRTests(unittest.TestCase):
                 pair.check_pair(control, {**candidate, key: value})
 
     def test_both_preflights_must_pass_before_any_full_stage(self):
-        for fail_at in (None, 0, 1):
+        for fail_at in (None, -1, 0, 1):
             with self.subTest(fail_at=fail_at), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 calls = []
+                events = []
+
+                def abi(*args, **kwargs):
+                    events.append("abi")
+                    if fail_at == -1:
+                        raise RuntimeError("native ABI failure")
 
                 def run(command, **kwargs):
+                    self.assertEqual(events[0], "abi")
                     calls.append(command)
                     if fail_at == len(calls) - 1:
                         raise RuntimeError("preflight failure")
@@ -123,6 +179,7 @@ class PairedASRTests(unittest.TestCase):
                         return_value=[{"id": str(i)} for i in range(152)],
                     ),
                     patch.object(pair, "check_stage", return_value={"passed": True}),
+                    patch.object(pair, "check_native_abi", side_effect=abi),
                 ):
                     kwargs = (
                         {"asr2": root / "asr2", "gipformer": root / "candidate"},
@@ -147,6 +204,46 @@ class PairedASRTests(unittest.TestCase):
                 if len(calls) > 1:
                     self.assertNotIn("--gipformer-python", calls[0])
                     self.assertIn("--gipformer-python", calls[1])
+
+    def test_abi_check_uses_effective_worker_settings_and_requires_success(self):
+        for passed in (True, False):
+            with self.subTest(passed=passed), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                settings = {
+                    "gipformer_python": "/native/bin/python",
+                    "gipformer_icefall": "/native/icefall",
+                }
+
+                def run(command, **kwargs):
+                    self.assertEqual(command[0], settings["gipformer_python"])
+                    self.assertEqual(
+                        command[command.index("--expected-python") + 1], command[0]
+                    )
+                    self.assertEqual(kwargs["env"]["PYTHONPATH"], str(root / "src"))
+                    self.assertEqual(kwargs["env"]["CUDA_VISIBLE_DEVICES"], "0")
+                    (root / "native-abi.json").write_text(
+                        json.dumps({"passed": passed, "model_weights_loaded": False})
+                    )
+
+                _, candidate = packages()
+                native = {"python": "supplied-python", "icefall": "supplied-icefall"}
+                with patch.object(
+                    pair, "worker_settings", return_value=settings
+                ) as effective:
+                    if passed:
+                        self.assertTrue(
+                            pair.check_native_abi(
+                                root, candidate, native, root, run=run
+                            )["passed"]
+                        )
+                    else:
+                        with self.assertRaises(RuntimeError):
+                            pair.check_native_abi(
+                                root, candidate, native, root, run=run
+                            )
+                    effective.assert_called_once_with(
+                        candidate, native["python"], native["icefall"]
+                    )
 
     def test_precision_backport_preserves_historical_timeout_branch(self):
         frozen = (

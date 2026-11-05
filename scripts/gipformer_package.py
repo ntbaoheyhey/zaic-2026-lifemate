@@ -49,7 +49,9 @@ def worker_settings(package, python, icefall):
     verify_spec(package)
     if not python or not icefall:
         raise ValueError("Gipformer requires its isolated Python and icefall source")
-    python, icefall = Path(python).resolve(), Path(icefall).resolve()
+    # Python locates pyvenv.cfg relative to its invoked executable. Dereferencing
+    # bin/python would bypass the isolated environment and its native libraries.
+    python, icefall = Path(python).absolute(), Path(icefall).resolve()
     if (
         not python.is_file()
         or not (icefall / "egs/librispeech/ASR/zipformer/train.py").is_file()

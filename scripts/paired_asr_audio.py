@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 
 from cuda_latency import digest, verify_bundle
+from gipformer_package import worker_settings
 from paired_main_audio import check_summary
 from submission_entrypoint import verify_package
 
@@ -22,6 +23,45 @@ CONTROL_BUNDLE_SHA256 = (
 CONTROL_SELECTION_SHA256 = (
     "0ae3196e44b5b933ec24f8228ecdcd0f227947bda2d9ea615906a308c97a387c"
 )
+
+
+def check_native_abi(package, spec, native, output, *, run=subprocess.run):
+    settings = worker_settings(spec, native["python"], native["icefall"])
+    python = settings["gipformer_python"]
+    report = output / "native-abi.json"
+    with (output / "native-abi.log").open("x") as log:
+        run(
+            [
+                python,
+                "-u",
+                str(package / "scripts/gipformer_abi_check.py"),
+                "--expected-python",
+                python,
+                "--icefall",
+                settings["gipformer_icefall"],
+                "--output",
+                str(report),
+            ],
+            env={
+                **os.environ,
+                "PYTHONPATH": str(package / "src"),
+                "CUDA_VISIBLE_DEVICES": "0",
+                "OMP_NUM_THREADS": "2",
+                "HF_HUB_OFFLINE": "1",
+                "TRANSFORMERS_OFFLINE": "1",
+            },
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=True,
+            timeout=120,
+        )
+    result = json.loads(report.read_text())
+    if (
+        result.get("passed") is not True
+        or result.get("model_weights_loaded") is not False
+    ):
+        raise RuntimeError("Native ABI preflight did not pass")
+    return result
 
 
 def check_pair(control, candidate):
@@ -103,12 +143,16 @@ def run_pair(
         or not 0 <= indices[0] <= indices[-1] < 152
     ):
         raise ValueError("Require exactly four preregistered preflight indices")
-    check_pair(*(verify_package(packages[arm]) for arm in ARMS))
+    specs = {arm: verify_package(packages[arm]) for arm in ARMS}
+    check_pair(*(specs[arm] for arm in ARMS))
     verify_bundle(bundle, audio=True)
     if digest(bundle / "bundle.json") != CONTROL_BUNDLE_SHA256:
         raise ValueError("Frozen dev-A bundle changed")
     rows = read_jsonl(bundle / "data/train/train.jsonl")
     output.mkdir(parents=True, exist_ok=False)
+    # Use the same effective interpreter as submission_entrypoint, before either
+    # model stage spends time loading the LLM or ASR weights.
+    check_native_abi(packages["gipformer"], specs["gipformer"], native, output, run=run)
     stages = []
     for phase in ("preflight4",) if mode == "preflight" else ("preflight4", "audio152"):
         ids = (

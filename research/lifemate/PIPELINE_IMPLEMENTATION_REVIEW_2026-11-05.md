@@ -95,3 +95,15 @@ Các test mới kiểm checksum/export, IPC giữ đúng request, timeout và st
 - CPU2 đầu đã chặn vì stub thiếu khai báo native chat template; đã sửa stub và chạy lại. Chưa tốn GPU cho lỗi này. Chứng cứ riêng tư nằm trong `submission-work/gipformer-pipeline-20261105/`, không commit data/prediction/weights.
 
 G1 đã gửi lúc **18:37 VN**, code `4b60c13`: [notebook](https://www.kaggle.com/code/thanhthanh0217/notebook-zaic26-asr-pair-g1) **version1 RUNNING** tại kiểm sau launch. Mode full, tự chặn full nếu một preflight thất bại; timeout job4giờ. Dataset ID13108813,380.197bytes code; notebook/dataset private và group Editor đã đọc lại xác nhận. Còn21,9092giờ GPU trước launch. Đây là trạng thái gửi/chạy, **chưa phải GPU preflight PASS hoặc điểm agent**. Không theo dõi tự động; lấy kết quả khi người dùng yêu cầu check.
+
+## G1 v1 thất bại và sửa môi trường native — 05/11/2026
+
+Kiểm tra terminal xác nhận **v1 ERROR**. ASR2 preflight4 đã qua4/4, không timeout hoặc execution error, P95=22,278959giây. Gipformer lỗi khởi động trước mẫu đầu với `ModuleNotFoundError: No module named 'torch'`. Cả hai full152 chưa chạy; không có điểm G1 hoặc kết luận chất lượng Gipformer. Đã lưu exact-version24artifact, giữ nguyên receipt v1 và cập nhật riêng claim của G1 sang failed.
+
+`worker_settings` gọi `Path(python).resolve()` khiến symlink `native/bin/python` trỏ ra interpreter gốc, mất site-packages của virtualenv. Regression tạo virtualenv thật với Python symlink và module sentinel riêng: code cũ thất bại đúng lỗi mất module; bản sửa `Path(python).absolute()` chạy thành công. Không nạp model trong test.
+
+Thêm kiểm tra native ABI qua **chính interpreter do worker_settings trả về**, trước khi bất kỳ arm nào nạp LLM/ASR. Kiểm tra Python3.11.14, virtualenv, Torch/torchaudio2.8.0+cu128, k2/kaldifeat đã ghim, CUDA cùng một GPU và import recipe; chỉ dùng một phép toán CUDA nhỏ, không nạp weights. Lưu JSON chẩn đoán và log kể cả khi thất bại. Test orchestration xác nhận lỗi ABI chặn cả hai model stage, hai preflight vẫn phải hoàn thành trước full152.
+
+Kiểm tra gói mới xác nhận chỉ thay3file runtime: `gipformer_package.py`, `gipformer_abi_check.py`, `paired_asr_audio.py`. Model, data, thứ tự152ID,4preflight indices, E5/Main200, runtime và tiêu chí đánh giá giữ nguyên; các model source vẫn ghim version như v1. Archive code381.509bytes, SHA `7a50dce31fc364e0b29bf689061210b128bcd86dc5c08a2d0ef72c18a90e0c6f`.
+
+Validation:9test tập trung PASS; packagedCPU2 PASS bằng ToolEnv thật và ASR/LLM stub;5file Python thay đổi PASS Ruff check/format. Full suite đầu786test có2lỗi startup timeout ở worker giả lập của test có sẵn. Cả2test chạy riêng lại PASS4,509giây, không sửa code/nới timeout. Full suite chạy lại **786test PASS, không skip,370,845giây**. Giữ cả log thất bại và log đạt; lỗi timing cục bộ không được bỏ qua. Native GPU ABI, preflight và điểm agent vẫn cần xác nhận trên phiên Kaggle mới.
