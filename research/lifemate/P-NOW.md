@@ -1,12 +1,12 @@
 # P-NOW — v11 ACTIVE
-- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa448GiB NORMAL.
+- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa428GiB NORMAL.
 - User cho tiếp tục18:13 ngày05/11; đúng một lịch P hourlyACTIVE; D/L PAUSED.
 ## Việc đang chạy
-- P5 public634 MMR: part0 acc6 và part1 acc8,317/job,privatev1,4hbudget/job; RUNNING.
-- P5monitor PID5435 là chủpoll duy nhất; cách>=10phút,giờkiểm trongrun.json; outputs/v11-p/p5-monitor-01.json.
+- P5 public634 MMR COMPLETE; make_submission/validate PASS634,4timeouts,83empty; chưa nộp/publicscore.
+- P5monitor terminal20:14:46; acc6/8claims done. File outputs/submissions/pipeline-03-mmr-01/submission.jsonl; review P11-213.
 - Rstep4 COMPLETE150:24,6141414=control,delta0 CI[0,0],gateFAIL; R đang chấm fixedstep8 PID23247,deadline20:30:59VN.
 ## Một bước kế tiếp
-- Sao lưu tar02: part000 đã streamSHA PASS; cell224 tiếp tục1..136,<=96MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. P5terminal ưu tiêncollect634/validate.
+- Sao lưu tar02: part000 đã streamSHA PASS; cell224 tiếp tục1..136,<=96MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. Sau đủbackup xuất tar03; semantic49 chờ Rstep8.
 - Drivefolder1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv;parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_;transportlimit100MiB(500MiB bị413); khôngDriveDesktop.
 ## Kết quả đã xác nhận
 - BEST MMR Kaggle30,557644 vsE527,404971;delta+3,152673;CI[-1,205253;7,747598]cắt0;timeout2/3;emptyđúng8/6;falseempty8/8;chưa publicmới.

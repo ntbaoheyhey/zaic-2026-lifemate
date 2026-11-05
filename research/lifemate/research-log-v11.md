@@ -1,7 +1,7 @@
 # Research v11 — 05/11/2026
 
 ## P
-BEST đã đổi sang MMR trên Kaggle T4: **30,558 vs27,405**, tăng3,153; CI95[-1,205;7,748] vẫn cắt0. Timeout3→2, empty đúng6→8/11, false-empty8/8. Hai bản BEST đồng bộ. Pipeline02 có public26,44 và634 dòng hợp lệ; Docker build/CPU/tar PASS, chưa GPUcontainer/A30. Pipeline03 MMR đã gửi hai job private317 mẫu trên acc6/8; chờ terminal để ghép, chưa có điểm public mới.
+BEST đã đổi sang MMR trên Kaggle T4: **30,558 vs27,405**, tăng3,153; CI95[-1,205;7,748] vẫn cắt0. Timeout3→2, empty đúng6→8/11, false-empty8/8. Hai bản BEST đồng bộ. Pipeline02 có public26,44 và634 dòng hợp lệ; Docker build/CPU/tar PASS, chưa GPUcontainer/A30. Pipeline03 MMR đã chạy xong317+317; submission634 make_submission/validate PASS,4timeout,83empty. Chưa nộp, chưa có điểm public mới.
 
 [Carbonell & Goldstein1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf) gợi ý chọn ví dụ liên quan và đa dạng. MMR qua gold/audio Mac rồi Kaggle; các biến thể BM25/quota/anchor không qua cổng audio, repair không qua gold. Không đổi ngưỡng theo dev-A. Public CPU2/preflight4 và772 unittest/Ruff PASS; giả lập CPU chỉ kiểm tích hợp.
 
@@ -13,7 +13,7 @@ Research44–46 trên Kaggle: còn38 lỗi tool và36 argument. Trong37 mẫu sa
 
 [Lu etal2025/ToolSandbox](https://aclanthology.org/2025.findings-naacl.65/) gợi ý phân biệt phụ thuộc trạng thái và chuẩn hóa. Research50 trên36mẫu sai argument Kaggle ghi52trường khác nhau/34nguồn:30text,16ISO,3số và3loại khác;3ghép call mơ hồ bị loại. Trong8timestamp đủ offset đều khác thời điểm;7trường thiếu/khôngparse,1date-only.3số gold đã có trong kết quả tool trước đó. Research52 xác nhận52trường=4fuzzykhớp/12fuzzysai/24exactsai/12thiếukhóa theo proxy nội bộ; proxycall tương đương không bảo đảm finalstate hoặc điểm BTC. Research54 tái dựng4ca có gold trong readresult:19/19 lượt khớp số token Kaggle, cả4 giữ gold trong prompt, dư≥7598token. Loại khả năng cắt mất giá trị do giới hạn context cho4ca này; chưa xác định nguyên nhân chú ý/liên kết. Không tự sửa theo dev-A. Research51:trainmix có23cặp liên kết loại hóa đơn→số tiền từ5nguồn, pilot32 chưa gặp cặp nào; chưa chứng minh cải thiện khi train.
 
-Bước tiếp: theo dõi634, make_submission/validate; Docker03 build/CPU2PASS, sao lưu tar02 theo137phần≤96MiB qua Driveprivate với đọc lại SHA. Rstep4 bằng control150 train-heldout24,614,delta0; step8 đang chạy, chưa gain model mới. Semantic49 chờP5/Rstep8,đối chứngquota+MMR. Không train full; dev-B2/6,validation0/2 không đổi. Docker/A30 phải kiểm riêng.
+Bước tiếp:634 đã validated; Docker03 build/CPU2PASS, sao lưu tar02 theo137phần≤96MiB qua Driveprivate với đọc lại SHA. Rstep4 bằng control150 train-heldout24,614,delta0; step8 đang chạy, chưa gain model mới. Semantic49 chờP5/Rstep8,đối chứngquota+MMR. Không train full; dev-B2/6,validation0/2 không đổi. Docker/A30 phải kiểm riêng.
 
 ## R
 Chờ R cập nhật mục riêng.

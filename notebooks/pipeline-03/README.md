@@ -2,9 +2,9 @@
 
 MMR là BEST sau so cặp Kaggle dev-A152:30,557644 vs E527,404971, tăng3,152673; CI95[-1,205253;7,747598]. Timeout3→2;emptyđúng6→8/11;falseempty8/8. CI vẫn cắt0. Không suy điểm public hoặc latencyA30.
 
-Hai notebook private part0/part1 chạy317+317mẫu, giữ nguyên checkpoint200/ASR2, demoMMRquota lambda0.7 và watchdog30. Cả hai CPU2/preflight4/sourceaccess/private check PASS trước push. Đang chờ kết quả; chưa có submission mới.
+Hai notebook private part0/part1 chạy317+317mẫu, giữ nguyên checkpoint200/ASR2, demoMMRquota lambda0.7 và watchdog30. Cả hai CPU2/preflight4/sourceaccess/private check PASS trước push. Cả hai COMPLETE; submission634 đã ghép và make_submission/validate PASS,4timeout,83empty. File `outputs/submissions/pipeline-03-mmr-01/submission.jsonl`, SHA256 `3e0196b655efa45d90429da359eba252761b72ea3af37d46e85a040932527646`. Chưa nộp, chưa có điểm public mới.
 
-Khi cả hai COMPLETE, ghép output thực bằng:
+Lệnh đã dùng để ghép output thực (không chạy lại trên đầu ra hiện có):
 
 ```sh
 PYTHONPATH=src:scripts .venv-full/bin/python scripts/collect_retrieval_public.py \
