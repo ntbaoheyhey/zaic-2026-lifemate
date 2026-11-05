@@ -25,6 +25,8 @@ P3 portable:598case quota/anchor khớp demo, prompt và tokenID giữa hai toke
 
 Audit21 audio: ASR giống,131prompt giống cho output giống;21prompt đổi giải thích −0,329đ so BM25. Sửa2false-empty nhưng2mẫu khác mất điểm nhiều hơn. Giữ nguyên cổng.
 
+Audit22 mọi615parsed proposals:repair chỉchạm1gold/2audio, đềucontacts.search đổihoa/thường. Trần cải thiện có điều kiện0,658/0,877đ nếu cácmẫu khácgiữnguyên;khôngphải livegain, P4vẫnchờ.
+
 Bước tiếp: anchor gold→audio nếu đạt→Kaggle theo guard. CPU2 runtime PASS2input×4arm/8ToolEnv/8actualcalls nhưng dùng stub; phải preflight4/CPU2 lại trên payload cuối. Giữ BEST theo số Kaggle.
 
 ## R
