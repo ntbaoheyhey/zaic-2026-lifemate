@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T07:49:32+00:00
-- R user_paused=false;disk450GiB;R3part0acc8/part1acc6/part2acc7 RUNNING verified14:35VN;nextstatus>=14:50:27VN.
+# R-NOW — v11 ACTIVE — 2026-11-05T07:51:20+00:00
+- R user_paused=false;disk450GiB;R3part0acc8/part1acc6/part2acc7 RUNNING verified14:50VN;nextstatus>=15:05:44VN.
 - R7 corrected32PASS lossrel0.00034359,prefix16;oldblanket32FAIL0.00100347;matched128/whole/pilot blocked.
-- Next:queueR7lastlayer tiny32 afterP releasesMac;inspect before128/whole2743/8068. R3nextstatus>=14:50:27VN.
+- Next:R7lastlayer tiny32 waitsP Macrelease;inspect before128/whole2743/8068. R3nextstatus>=15:05:44VN.
 - R23CPU:13shortstops/64greedy;8exactgoldprefix,6covered by plannedSFTmix,2over8072cap;0terminal conflicts. Not proof of main exposure/cause.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
