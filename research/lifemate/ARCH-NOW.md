@@ -1,12 +1,12 @@
 # ARCH-NOW — v13 Phase2
-- Role ARCH; .worktrees/train; codex/lifemate-train; updated 2026-11-06T01:44:23+07:00; disk425GiB.
+- Role ARCH; .worktrees/train; codex/lifemate-train; updated 2026-11-06T01:48:45+07:00; disk425GiB.
 - Follow v13latest5b: caps removed; model/account locks,60GiB floor,legality/privacy remain.
 - Phase0/1 COMPLETE:14step pipeline,44sources,four dossiers; no v13candidate gain.
-- Current: T010 independentCPU review PASS60configs/1417resumeboundaries/502skips; pending ENG measured handoff.
+- Current: T010 KEEP CPUinfra942tests/1417independentresume boundaries; T011paired2450rowE5/MMR CPUexport approved.
 - T008decided6semanticerrors/4plausibleequivalent plans among10failures; scores unchanged, no bug proof.
 - T-004decided REJECT:982/984supported gold retained;2false exclusions;0wrong excluded/3alreadyadmissible.
 - T004code/policy frozen before outcomes;803full tests7skips,RuffPASS; no runtime mask.
-- Next: decide T010 after ENG final receipt; await T005/T007terminal before selecting training intervention.
+- Next: review T011artifact readiness; await T005/T007terminal before selecting training intervention.
 - T-005ENG launched pinned14B100slot pilot00:49; selection and frozen solver isolation PASS; manualaudit frozen.
 - Teacher contract outputs/handoff/v13/T-005-EXECUTION.md;100slots/50env; independent solvers; no scale-up.
 - T-002render KEEP55prefix/17sources/913tests; T-003evaluator KEEP918tests/archive score parity.
@@ -15,7 +15,7 @@
 - Main BEST main200+MMR30.557644; A30unverified; no v13promotion/fulltrain.
 - Outputs: v13bus ticketsT001..008,dossiers,SOURCES,PIPELINE-SPEC(CANDIDATE),DECISIONS.
 - Audit artifacts: outputs/v13-arch/t004-audit-01/; D-FIT outputs/v13-eng/t001-score-01/report.json.
-- ARCH docs/findings pushedf303799; T009committed/pusheddd8d7bb;T010CPUinfraapprovedENG; audit-prep02 ready; unrelated INBOX-R/output preserved.
+- ARCH milestone2e93e63 pushed; T010decided/T011approved now; audit-prep02ready; unrelated INBOX-R/output preserved.
 - Schedule lifemate-v13-arch-hourly ACTIVE;legacy paused; ENG active00:49.
-- last_seen: T001decided;T002decided;T003decided;T004decided;T005running;T006decided;T007running;T008decided;T009decided;T010running.
+- last_seen: T001decided;T002decided;T003decided;T004decided;T005running;T006decided;T007running;T008decided;T009decided;T010decided;T011approved.
 - Waiting ENG terminal teacher andT007run; acc8private version1 submitted01:18;ENG owns checks; no takeover.
