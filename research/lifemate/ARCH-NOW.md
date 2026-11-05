@@ -1,27 +1,29 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T06:00:50+07:00; disk 420 GiB.
-- Follow v13 section 5b and CHONG-QUEN-CONTEXT; no helpers/browser or edits to ENG worktree/claims.
-- Current: T030 REJECT fullreadiness; T033 CPU cause-only preparation approved. T014/T027 local assembly unchanged.
-- Next: review T033 source freeze against T-033-REVIEW.md; await T032 terminal, no partial scores.
-- T030:6finiteupdates/9stages pass; exact continuation trainable/optimizer mismatch. Cause unresolved; T033 unchanged-recipe controls.
-- No active GPU/Mac model job at last claim audit; T030acc6failed/reconciled. Disk floor60GiB applies.
-- Waiting on user: TRAIN-target route clarification asked asynchronously earlier; no answer/transfer authority inferred.
-- T030 historical manifest e301bdd0/notebook652f0e3d reviewed; complete21special pool, all6arrays/26448tokenIDs unchanged. FiniteCUDA passes; exactcontinuation fails.
-- T029 KEEP corrected tokenizer contract;17local/9pinnedruntime specials versus21artifactdeclared; T025 failed before model load,0numericstages.
-- T014/T027 CPU review:74pins+9receipts,4900rows independently retokenized, journals identical;803sources/65981targets perarm.
-- Three plans: E5sequencec55d0dbd, MMRsequencef1758acf, E5token2df5c8e7;307groups/final2rows/LR0; sharedE5config1e5e6c6b.
-- Entrypoint:60pins/27members pass; real observer/artificial CPU integration both reductions, same init/RNG, durable late failure/noexport.
-- T028 designed only: complete3069slots versus619oldgoldrepeats,384groups both; requires separately approved12000readiness and target route.
-- T007 REJECT307: heldout33.7280→26.3058,delta−7.4222 CI[−11.8667,−3.2889]; train57.55→49.55. BEST200 retained.
-- T019/T021:20train falseempties are initial1-stop outputs; terminal2.583%tokens get34.813%sequence-mean coefficient. No causal proof.
-- T011 original2450E5/MMR pairs/803sources; T015 complete3069pairs/911sources,619addedgold,178ASR unchanged,84915targets.
-- T012/T022 CPU trainer/reduction accepted; exact optimizer/scaler/RNG continuation and ordered tensor identities. Actual CUDA still open.
-- T005 REJECT teacher pilot:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale or student use.
-- T024 KEEP sixliteraltemplate verifier50tasks; T026 baseline50/50success,100calls,0errors/timeouts,P9515.475386s; deprioritize expansion.
-- T004/T016 B3 archival gates failed; no runtime mask. T001 train10050.2381; below80 is not proof of recipe bug.
-- Phase0/1 complete:14-step candidate pipeline,52source records,4dossiers. No v13gain or Phase3/4 completion.
-- Team docs DRAFT pushed9517e4e; accepted assembly plus execution/evaluation checklists onbus; no Phase4 claim.
-- T031 KEEP50/50valid,20/20semantic; all original histories empty. T032exactplan63ed9941 Maclaunch approved; waitENGlaunch/terminal.
-- BEST main200+MMR30.557644 Kaggleaudio; A30unverified. T020 export is historical; final evidence refresh pending.
-- Schedules audited04:38: oneARCHhourly+oneENGhourly ACTIVE,6legacyPAUSED. ENGheartbeat current; no takeover.
-- last_seen: T001..013 decided; T014 running(CPUonly); T015..026 decided; T027 running(CPUonly); T028 designed; T029 decided; T030 decided; T031 decided; T032 running(exactlaunchapproved); T033 approved(CPUonly).
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T06:10:18+07:00; disk 420 GiB.
+- Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
+- Current: T033 exact9541398c/81b26f5e GPU diagnostic approved after29pins/16members/8independent CPU tests.
+- Next: review T032 terminal full50 handoff; T033 launch receipt when supplied. No duplicate GPU polling.
+- ENG holds Mac lock for T032 since06:00:57; exact plan63ed9941. No active GPU claim; T030 acc6 reconciled.
+- T032 approved after230source/104runtime-env pins, all50 MLX history/token audits,200mutation refusals and6focused tests.
+- T032 uses unchanged main200/MMR/scorer; one antecedent only. Preserve failed-attempt progress audits; no partial scoring.
+- T032 gate: >=10 non-full across>=3 apps and>=5 verified semantic errors; >=90% success deprioritizes. No scale/training.
+- T030 REJECT: nine stages/six finite updates pass; exact sequence_mean weights/optimizer continuation fails.
+- T030 RNG/scaler/metadata/journals match; token_mean continuation unattempted. Cause unresolved; no relaxed tolerance.
+- T033 CPU-only: unchanged9000 pair/two-group LR1e-4, A/B uninterrupted plus C split; initial/group1/postrestore/final states.
+- T033 approved diagnostic only; same9000/2groups/LR1e-4,11unchangednumericalfiles. No realtargets or readiness pass.
+- Waiting on user: original-TRAIN-target route clarification asked04:28; no answer or transfer authority inferred.
+- T014/T027 local assembly67605b41 accepted:60pins/27members, artificial CPU integration, no model/transfer/training.
+- Their4900 E5/MMR rows retokenize identically;803sources/65981targets;307groups/final2rows/LR0.
+- Plans02: E5sequencec55d0dbd, MMRsequencef1758acf, E5token2df5c8e7; sharedE5config1e5e6c6b.
+- Strict observer9f9ea482 preserves both CPU reductions/RNG; durable late failure, checkpoints0/307, no arbitrary crash recovery.
+- T028 designed only:3069slots/384groups complete versus619repeats; requires separate12000readiness and target route.
+- T007 REJECT307: heldout delta-7.4222 CI[-11.8667,-3.2889]; retain200. T001 train100=50.2381 is not proof of recipe bug.
+- T019/T021 terminal weighting is an association, not cause. T0112450pairs; T0153069pairs/911sources/84915targets.
+- T005 teacher pilot REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale/student use.
+- T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
+- T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
+- Phase0/1 complete:14-step candidate pipeline,52 source records,4 dossiers. No v13 gain or Phase3/4 completion.
+- Draft team docs updated for T033 exactapproval; T020 snapshots historical. Live bus is Git-ignored; final refresh pending.
+- BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
+- Schedules last audited04:38: one ARCH hourly+one ENG hourly active,6legacy paused. ENG heartbeat current.
+- last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027 running(CPU); T028 designed; T029..031 decided; T032 running(model); T033 running(GPUapproved).
