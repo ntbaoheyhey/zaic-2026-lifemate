@@ -3,7 +3,7 @@
 ## P
 Main E5 đã thành BEST: Kaggle 27,405 so với 22,730; CI95 [−0,27;10,18], timeout 10→3, empty đúng 3→6/11. Pipeline-02/634 và Docker CPU/tar PASS; chưa đo A30/GPU container.
 
-P2 BM25 trên main tăng gold +5,981 và audio +5,336 điểm, nhưng audio false-empty 8→12 nên bị loại. Quota và anchor đã khóa; train-heldout150 không đủ bằng chứng cho ngoại lệ confident-empty nên tắt. Quota gold đang chạy; đủ152 mới chấm, trả lượt Rpart2 rồi audio nếu gold≥+1.
+P2 BM25 trên main tăng gold +5,981 và audio +5,336 điểm, nhưng audio false-empty 8→12 nên bị loại. Quota và anchor đã khóa; train-heldout150 không đủ bằng chứng cho ngoại lệ confident-empty nên tắt. Quota gold38,634vs31,469, Δ+7,165; CI[1,184;13,311], false-empty9vs7: qua gold. Quota audio chờ Rpart2, sau đó trả lượt Rpart3.
 
 Nguồn [Rubin2022](https://aclanthology.org/2022.naacl-main.191/), [Min2022](https://aclanthology.org/2022.emnlp-main.759/) và [Zhao2021](https://proceedings.mlr.press/v139/zhao21c.html) gợi ý kiểm demo/bias, chưa chứng minh nguyên nhân EOS. Audit main BM25 audio:11/12 false-empty dừng ngay;1 lỗi enum rồi dừng. Frozen repair sửa0; copy argument chỉ2/35wrongarg gold. R1 lọc schema gold+0,292<1 nên không audio.
 
@@ -13,7 +13,9 @@ CPU heldout: char4, request-only và MMR thuần bị loại theo cổng khóa. 
 
 [Hugging Face, truy cập2026](https://huggingface.co/docs/transformers/main/chat_templating) nêu rủi ro token đặc biệt bị lặp. Audit16 không thấy lỗi:2450 completion khớp offset/count của loader train đã đóng băng;803 prompt gold bước0 khớp byte và token với deploy. Điều này loại hướng lỗi cấu trúc đã kiểm, chưa loại learned stopping hay sai số recurrent.
 
-Bước tiếp: chấm quota gold→audio nếu qua cổng→anchor→Kaggle theo guard. CPU2 runtime PASS2input×4arm/8ToolEnv/8actualcalls nhưng dùng stub; phải preflight4/CPU2 lại trên payload cuối. Giữ BEST theo số Kaggle.
+Audit17 trên quota gold: frozenrepair không chạm35wrongarg hoặc9false-empty (8EOS ngay,1enum rồiEOS). Không đổi rules; replay không thay liveP4.
+
+Bước tiếp: quota audio→anchor→Kaggle theo guard. CPU2 runtime PASS2input×4arm/8ToolEnv/8actualcalls nhưng dùng stub; phải preflight4/CPU2 lại trên payload cuối. Giữ BEST theo số Kaggle.
 
 ## R
 Chờ R cập nhật mục riêng.
