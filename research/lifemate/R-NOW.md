@@ -1,28 +1,26 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T08:00:21+07:00
-- R/worktree train/codex/lifemate-train;user_paused=false;INBOX+v11+CHONG-QUEN đã đọc.
-- Đúng1lịch R hourly ACTIVE/chat hiện tại;L PAUSED;không tạo lịch mới.
-- R1clf gold152-02 RUNNING supervisor33551/worker33562;hạn08:31:49VN;đĩa457GiB;claimKaggle mở=0.
-- R1 CPU01 xong:fit911,147/147clf hội tụ;clf top24 khóa trên heldout150.
-- Heldout recall97.387%,macro97.089%,24.35/147tool;devA gold97.170%/ASR97.484%,23.49tool.
-- Schema devA vẫn76%tool khả dụng;kNN/union chưa qua;chưa điểm agent.
-- R1 flag mặc định tắt;677unittest+Ruff495file+CPU2ToolEnv PASS;chốt mốc R1CPU/R2audit.
-- R1 tiếp:Mac mainE5 gold152,controlD gold31.4693 cùng ngày;goldΔ≥1 mới audio152.
-- R2 CPU03 corrected:copyable15/34heldoutfast,17/38mainGold;loại6fuzzyđãđạt;khôngđa số;0unsupportedID.
-- Bước kế tiếp:đọc outputs/v11-r1-clf-gold152-02-supervisor/worker.log;đủ152 thì chấmsoD;goldΔ≥1 mới audio.
-- R4CPU32run02:104accepted/128,8empty,0replayreject;R5–R6 chưa mở;R3 tỷlệ đúngmới≥15% mới mởrộng;R5≤2GPUh;full chỉ khi đúng lệnh.
-- Không tuning devA/devB/validation/public;không BEST/submission/đụng Pjob;1journal/run.
-- R1 report:outputs/v11-r1-tool-filter-cpu-01/report.json;bank frozen.json+classifier.npz local.
-- R25–26:R8thresholdCPU gateFAIL:recall96.65%/23.47tool,available56.74%;dừng;không đổi R1clf24.
-- ResearchR2 hoàn tất:R21 correction6benignfields,không đổi gate. TiếpR3/R7 khi Macrảnh.
-- R4 giữ:outputs/v11-r4-entities-cpu911-02/report.json;3128verified,30numeric/2time,120empty;FINDINGS0011.
-- R3/R4 code685unittest+Ruff499PASS;R3plan:outputs/v11-r3-pilot-plan-01.json;chưa model run.
-- R5renderE5 xong1181trajectory/565sources,3658pairs,93empty;324overlong whole dropped;source-family excluded;chưa train.
-- CPUdefault parity D↔R152 prompt/call/hash/fewshot/stop exact;outputs/v11-r1-default-parity-01.json;tests688PASS.
-- R17:collectorR3 ready;697unittest+Ruff506PASS;R7backward probe queued tại r11-training-feasibility.md.
-- R18:model8files/hash+manifest đúngD;R5 shortestwhole3505token nên tinysmoke không chứngminhfullprompt.
-- R19:run01 entrypoint lỗi trướcmodel;retry02 lifemate.cli,không đổi config;R7probe699fulltests+RuffPASS,chưa model.
-- R22:R2correction701unittest+RuffPASS;P nhận Rdiagatomic;Pslot BM25audio sauR1gold,thenR1audio/R3.
-- Recovered:INBOXtrain khôngmới;đúng1R ACTIVE/L PAUSED;train-state user_paused=false;R2CPU03/701tests đãcommit465fd98.
-- R23:R3model8hashverified/collector pin;R7one-SGD adapter-onlyaudit;705fullunittest+Ruff508PASS;chưa modelprobe.
-- R24/27:main771traj/2234pairs/61empty7.91% CPUrenderPASS;realASR;706fulltests+Ruff511;R3+promptfreeze cònchờ.
-- R28:CPU2 R3roundtrip03 PASS action+empty,realToolEnv/hash/maxscore/fullschemaSFT;goldreplay only,chưa modelyield.
+# R-NOW — v11 ACTIVE — 2026-11-05T08:07:35+07:00
+- R/worktree train/codex/lifemate-train;user_paused=false;INBOX không mới;v11+CHONG-QUEN đã đọc.
+- Đúng1lịch R hourly ACTIVE;L PAUSED;không tạo lịch mới;đĩa457GiB NORMAL;claimKaggle mở0.
+- R1gold152-02 COMPLETE:31.761696 vsD31.469298;Δ+0.292398;CI95[-2.697368,3.318896];falseempty7→7.
+- R1 gategoldΔ≥1 FAIL:không audio/Kaggle,flag off;summary outputs/v11-r1-clf-gold152-02-summary.json.
+- R1 CPUclf24fit911/heldoutrecall97.387%,24.35/147tools;devschema còn76%;R8threshold cũngFAIL.
+- Không job model R;P BM25audio giữMac từ08:04:45;hạn09:59:45;không poll/sửa job P;theo shared lock.
+- Bước kế tiếp:MacP nhả thì chạy R3part0 theo outputs/v11-r3-launch-plan-01.json dưới r11_mac_job.py2700s.
+- R3plan64train51action/8ask/5empty×4+greedy=320rollout;4part16sources;CPU2realToolEnvstrip/renderPASS.
+- R3 collector đòi đủ4part,same8modelhash/source/E5bank;newcorrect/256≥15% mới mởrộng Kaggle.
+- R3 hint toolnames only;keep maxscore/replay/hash;render fullschema khônghint trướcSFT;chưa modelyield.
+- R2CPU03:copyable15/34heldoutfast,17/38mainGold;14/32main samples chỉcopyable,0unsupportedID;retry gateFAIL.
+- R4CPU911-02 giữ3128traj/782sources,120empty,30numeric,2time;12hashmismatch loại;textonly chưaTTS.
+- R5R4E5render1181wholetraj/3658pairs/93empty7.87%;loại324overlong;sourcefamilyexcluded.
+- R5mainraw852traj733gold+119realASR,replay/hashPASS;globalrender771/2234/61empty7.91%.
+- R9audit:global chelệchASR30/78empty38.46%,gold31/6934.47%;hypothesis shortcut,chưa nhânquả.
+- R9alternative771/2234 giữ710nonempty;gold57/7197.93%,ASR4/527.69%;0overlong;chưa train/gain.
+- R9 output outputs/v11-r9-render-main-e5-02/report.json;plan research/lifemate/r11-mode-balance-plan.md.
+- R7backward queued sauR3;frozenprefixeval vsblanket;finitegrad+adapter-onlySGD+wholeprompt gate;chưa modelprobe.
+- R7 source research/lifemate/r11-training-feasibility.md;shortestwhole3505token,tinysmoke chưa chứngminhfull.
+- R5≤2GPUh pilot;chờR3yield/R7/Ppromptfreeze;chọncheckpointheldout150agentCIlo>0;full chỉ đúng “train full”.
+- R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
+- DefaultR↔D152 parity456turn prompt/call/hash PASS;R1model8files/manifest khớpD.
+- Code latest706fullunittest códata+Ruff511PASS;chưa sửacode sau60e65a0;CPU2milestone5e91768 đãpush.
+- R31/32+R9source/journal đãlưu;diagnosticatomic giaoP;không candidate model mới;không BEST/submission.
+- Không devB/validation/publictuning;không helper/browser;không đụng Pworktree/state/job.

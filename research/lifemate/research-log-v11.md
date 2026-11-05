@@ -1,7 +1,7 @@
 # Research v11 — 05/11/2026
 
 ## R
-- R1: logistic train911→heldout150 recall97.39%,top24;devA gold97.17%/ASR97.48%. Schema thực tế còn76%;chờ Mac để đo agent,không suy gain từ recall.
+- R1: logistic train911→heldout150 recall97.39%,top24;devA gold97.17%/ASR97.48%. Schema thực tế còn76%;Macgold31.7617 vs31.4693,Δ0.2924<1;dừng khôngaudio.
 - Nguồn: Qin et al.(2023),[ToolLLM](https://arxiv.org/abs/2307.16789),API retriever hỗ trợ chọn tool;R1 kiểm hướng này với control mainE5.
 - R2: main32mẫu sai argument,17/38field cógiátrịđúng trong nguồn;14/32 chỉcopyable,0unsupportedID actual. Chưađủcổng cho retryID;guard hiệncó đãchặn2ID.
 - Heldout R2 hiện là fastE5:15/34field copyable;không gọiđây là mainheldout.
@@ -9,6 +9,7 @@
 - R4:3128quỹđạo/782nguồn qua replay/hash,4.43x gồm gốc;30numeric/2timeshift,120empty. Loại12hashsai;alias cóthể thiếutựnhiên;text-only,chưaTTS/chưagain.
 - R5 CPU render:1181quỹđạo/3658cặp,93empty=7,87%;train7,90%;loại324quỹđạoquádài,không cắt target,không tự-minh-họa;chưa train.
 - MLX:Apple gated_delta/qwen3_next dùng vònglặp token khi train;frozenprefix cũng bịmodel.train bật. Đây là giảthuyết lỗi499000,cần smoke parity/finitegrad;nguồn vàcổng ở r11-training-feasibility.md.
-- Tiếp:R1 main gold/audio khi PnhảMac rồi R3;collector kiểm đủ4part64×4+greedy trước cổng15%.
+- Tiếp:R3 sauP BM25audio;R1flag off;collector kiểm đủ4part64×4+greedy trước cổng15%.
 - R5 main:852replayverified→771balanced wholetrajectories/2234pairs/61empty;realASR. R8 threshold(CRC,Angelopoulos etal.ICLR2024) audit75 recall96.65%,23.47tool,available56.74%;fail gate≤1/3,dừng.
-- Evidence:R-FINDINGS R11-0001..0027;outputs/v11-r1-tool-filter-cpu-01/report.json;outputs/v11-r2-argument-audit-03/report.json.
+- R9:mainASR30/78empty38.46% dù global7.91%;cân bằng từng mode giữ710nonempty,61/771empty;gold7.93%/ASR7.69%. Geirhos etal.(2020),https://arxiv.org/abs/2004.07780:giảthuyếtshortcut,chưa nhânquả/chưa train.
+- Evidence:R-FINDINGS R11-0001..0032;outputs/v11-r1-tool-filter-cpu-01/report.json;outputs/v11-r9-mode-balance-cpu-01/report.json.
