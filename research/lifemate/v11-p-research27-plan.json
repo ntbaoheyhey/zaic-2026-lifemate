@@ -1,0 +1,22 @@
+{
+  "id": "P11-Research27",
+  "created_at": "2026-11-05T12:46:32+07:00",
+  "question": "Do completed anchor gold wrong-argument values coincide with newly selected demonstrations or current request context?",
+  "trigger": "Research26 found two time errors among seven formerly perfect regressions; wrong-argument remains28cases.",
+  "source": {
+    "url": "https://aclanthology.org/2024.findings-acl.430/",
+    "authors": "Lvxue Li et al.",
+    "year": 2024,
+    "quote": "semantic ambiguity induced by demonstrations",
+    "scope": "Supports a demonstration-ambiguity hypothesis on other tasks; does not establish LifeMate value copying."
+  },
+  "method": [
+    "Use all152 already-scored gold cases and recorded per-turn selected demo IDs.",
+    "For candidate wrong_argument cases, pair same-tool gold calls only if unique closest candidate; report ties without attributing.",
+    "Compare differing scalar string arguments with text of rendered selected demo messages and current request/history/context.",
+    "Full-value and HH:MM coincidences reported separately; partial times are weak overlap and not proof of copying.",
+    "Inspect formerly perfect time regressions and existing prompt boundaries. No replay, model, repair, threshold or new arm."
+  ],
+  "budget_minutes": 45,
+  "keep": "Descriptive only. Require actual evidence before proposing demo-content intervention; P2/P3/P4 retain priority."
+}

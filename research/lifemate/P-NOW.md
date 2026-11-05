@@ -1,7 +1,7 @@
 # P-NOW — v11 ACTIVE
 ## Trạng thái
 user_paused=false; repo zaic, nhánh codex/lifemate-autopilot; đĩa452GiB NORMAL.
-Anchor audio152 RUNNING12:33; supervisor93511/worker93512; max6900s.
+Anchor audio 107/152 RUNNING13:00; supervisor93511/worker93512; max6900s.
 R7first gateFAIL; R nhận Mac sauaudio; R3smoke xong, sửa coldstart104s; P khôngclaimKaggle.
 Đúng1 lịch A mỗi giờ ACTIVE đã nối chat này10:37; D/L PAUSED; P11-061.
 ## Một bước kế tiếp
@@ -13,7 +13,7 @@ Report: outputs/v11-p/v11-p-main-bm25-audio152-02.score.json; P11-054; không đ
 Quota gold 38.634 vs 31.469; false-empty 9vs7; P11-065; .score.json đã có.
 Anchor gold 37.333vs31.469; falseempty9vs7; P11-100.
 P1 BEST mainE5: Kaggle27,405vs22,730; Δ4,675; CI[-0,275;10,176]; timeout10→3; empty đúng3→6/11.
-P5 pipeline02/634 của S kiểmSHA PASS; Docker CPU/build/tar PASS; chưa A30/GPUcontainer.
+P5 pipeline02/634 SHA PASS; Docker CPU/build/tar PASS. Retrieval/public dispatcher752tests/RuffPASS; P11-109.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưa DriveDesktop nên giữ local.
 ## Hàng đợi và research
 Audit21 audio:131prompt giống→output giống;21đổi→Δ−0,329vsBM25;falseempty3→1; P11-083.
@@ -22,7 +22,7 @@ P3 giữ BEST khi Kaggle gain≥2, timeout không tăng, empty đúng giảm≤2
 P4 R1 đã dừng; repair gold plan/scorer sẵn sauP2/P3;746tests+Ruff/regressionPASS; P11-084.
 MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứng minh gain.
 Reverse sauMMR; scorer hỗ trợ nhãn riêng+terminalguard; goldregression/741tests/Ruff PASS; P11-071.
-Research26 gold: tool +3,272; argument +2,961; 7mẫu từng đúng giảm −3,553; P11-104.
+Research27: chỉ1/31field trùngdemo, cũngcó trongtoolresult thật; khôngthêm repair; P11-106.
 Audit22:repair1gold/2audio;1parseerror audio đãretry;P4livegiữlịch;P11-090.
 P3 research23:598tokenID/message/selection/count khớp host/pinned; khôngmodel; P11-092.
 ## Giới hạn

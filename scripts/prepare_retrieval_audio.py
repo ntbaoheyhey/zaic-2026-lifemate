@@ -110,8 +110,10 @@ def add_retrieval(output, runtime, arms, evidence, calibration=None):
     package = output / "payload/package"
     old_hash = digest(output / "expected-package.json")
     meta = json.loads((package / "package.json").read_text())
+    meta["retrieval_arms"] = validate_arms(arms)
     for name in (
         "paired_retrieval_audio.py",
+        "retrieval_submission_entrypoint.py",
         "l10_dynamic_fewshot.py",
         "p11_fewshot_policy.py",
     ):

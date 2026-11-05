@@ -68,6 +68,21 @@ def structural_smoke(package, directory, split=None):
     }
 
 
+def retrieval_arguments(backend, package):
+    """Forward only the selected, frozen retrieval policy; no free-form flags."""
+    if backend["entrypoint"] != "scripts/retrieval_submission_entrypoint.py":
+        if "retrieval_arm" in backend:
+            raise ValueError("Retrieval policy requires its measured entrypoint")
+        return []
+    arm = backend.get("retrieval_arm")
+    meta = json.loads((Path(package) / "package.json").read_text())
+    if arm not in {"main-bm25", "main-quota", "main-anchor"} or arm not in meta.get(
+        "retrieval_arms", []
+    ):
+        raise ValueError("Release retrieval policy is absent from the package")
+    return ["--retrieval-arm", arm]
+
+
 def main():
     import argparse
 
@@ -119,6 +134,7 @@ def main():
         "--output",
         args.output,
         *(["--split", args.split] if args.split else []),
+        *retrieval_arguments(release["backend"], package),
         *extra,
     ]
     runpy.run_path(str(entrypoint), run_name="__main__")

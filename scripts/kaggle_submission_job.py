@@ -46,6 +46,14 @@ def inference_command(package, backend):
         if precision not in {"auto", "float16", "bfloat16"}:
             raise ValueError("Unsupported frozen CUDA dtype")
         command += ["--cuda-dtype", precision]
+    if backend["entrypoint"] == "scripts/retrieval_submission_entrypoint.py":
+        from retrieval_submission_entrypoint import selected_policy
+
+        arm = backend.get("retrieval_arm")
+        selected_policy(package, arm)
+        command += ["--retrieval-arm", arm]
+    elif "retrieval_arm" in backend:
+        raise ValueError("Retrieval policy requires its measured entrypoint")
     return command
 
 
