@@ -1,15 +1,21 @@
-# Q-NOW — v12 RESEARCH ONLY
-- Cập nhật 2026-11-05T21:43:27.011253+07:00; repo zaic; đĩa428GiB NORMAL.
-- Đã đọc codex-v12.md, CHONG-QUEN-CONTEXT.md; chỉ nghiên cứu, không model.
-- P hourly PAUSED; R absent; Q hourly ACTIVE (lifemate-v12-q-nghi-n-c-u-m-i-gi).
-- Đã ghi v12 research tiếp quản vào INBOX-P/R cả repo chính và train.
-- P/R ghi model jobs terminal; không poll/sửa/hủy job. Backup tar02 để P hoàn tất, không khởi động thêm.
-- Q1 xong: D3 BEST MMR Kaggle30.5576, goldMac40.7174; không dùng32.25 như trần hiện tại.
-- Q2 xong: recall309/318,39/41oracle-rescued đủtool,0exactsets; kết luận(c).
-- Q3 xong: main307/select200,fast131,R5step8; completion-only; cap fast bỏ57.4%; pilot không novelR3calls.
-- Q4 xong: pairedSD0.28117,ướcN1552 cho+2/80%;302mẫu gold-agent hợp lệ nhưng adaptive,không đủpower;136/150heldout đãtrainASR nên không302audio độc lập.
-- Q5 xong: R3 549/501nguồn/130tools;R4 3092/773/145;R31text/order,fullMMRchưa sẵn.
-- Kết quả: outputs/v12-q/analysis.json; research/lifemate/q-internal-metrics-v12.json; Q-FINDINGS Q12-001..010.
-- Script phân tích local: outputs/v12-q/analyze.py; không commit code/model/data/prediction.
-- Bước kế tiếp: viết q-internal-v12.md ≤4trang và phần nội bộ của pipeline-v12-design.md; cập nhật handoff.
-- Chờ W: Q-W1..4 trong outputs/handoff/research-v12.json; chưa có W report ở train.
+# Q-NOW — v12 hoàn tất, chờ người dùng duyệt
+- Cập nhật 2026-11-05T22:32:54+07:00; repo zaic; đĩa427GiB NORMAL.
+- Đã đọc codex-v12, CHONG-QUEN và hồ sơ Q sau compact.
+- Chỉ đọc/phân tích CPU; không model/train/sinh dữ liệu/tải model/build/push job.
+- Q1–Q5 xong; W đã trả lời Q-W1..4; bản thiết kế chung đã hợp nhất.
+- Giữ ASR2+Qwen3.5+MMR; phép đo→grounding/ask/finish→SFT đại diện.
+- MMR audio30.5576, Macgold40.7174; không quy chênh khác runtime cho ASR.
+- Filter kết luận(c); pilot8update chưa bác bỏ SFT; R3/R4 chưa đủ để train full.
+- 302gold-only;136/150agent-heldout đã trainASR; n≈1552 là ước tính power.
+- Đã thêm P research60:1243pair/333source exposure proxy, không suy nhân quả.
+- Q-NOW≤30 dòng; Q-FINDINGS Q12-001..017 và Q12-W12-001..037 append-only.
+- Báo cáo: research/lifemate/q-internal-v12.md (4 phần trang).
+- Thiết kế: research/lifemate/pipeline-v12-design.md (6 phần trang).
+- Nguồn W: research/lifemate/w-literature-v12.md (6 phần trang); ledger gốc ở train.
+- Số liệu: research/lifemate/q-internal-metrics-v12.json; QA: outputs/v12-q/final-document-qa.json.
+- Đã kiểm JSONL/citation/hash/diff; không khẳng định phân trang PDF.
+- P hourly PAUSED; R absent theo checkpoint; Q hourly PAUSED đã xác nhận.
+- Backup tar02 P sở hữu: 124/137 receipt khớp SHA/bytes; chưa xác nhận hoàn tất; không khởi động thêm.
+- Sáu thí nghiệm có điều kiện; chỉ đề xuất duyệt E1 kiểm độ lặp trước.
+- Bước kế tiếp: DỪNG; chờ người dùng duyệt theo codex-v12 mục4.
+- Không mở dev-B/validation, đổi BEST, submission hoặc tự chạy thí nghiệm.

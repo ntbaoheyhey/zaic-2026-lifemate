@@ -1,6 +1,6 @@
 # Q — Nghiên cứu nội bộ v12
 
-Ngày 05/11/2026. Chỉ đọc artifact và phân tích CPU; không nạp model, train, sinh dữ liệu, tải, build hay push job. Bằng chứng Q12-001–013 nằm trong `Q-FINDINGS.jsonl`; số liệu đầy đủ và SHA nằm trong `q-internal-metrics-v12.json`.
+Ngày 05/11/2026. Chỉ đọc artifact và phân tích CPU; không nạp model, train, sinh dữ liệu, tải, build hay push job. Bằng chứng Q12-001–015 nằm trong `Q-FINDINGS.jsonl`; số liệu đầy đủ và SHA nằm trong `q-internal-metrics-v12.json`.
 
 <!-- Trang 1/4 -->
 ## 1. Bản đồ điểm: không còn trần gold 31–32
@@ -77,6 +77,8 @@ R3 thiếu10 tên trong108 tool dev; R4 phủ đủ nhưng mỗi nguồn có4 bi
 
 R3 render E5 còn427 trajectory/1.188 pair/34no-call. Pool “novel”90 trajectory chỉ giữ nguyên multiset tool90/90:83 đổi text,6 reorder,1 giống;96 trường thay đổi, **0 numeric/date/ID**. Block MMR R31 còn13 nguồn/48pair/1.502 target token mỗi nhánh, không phải bộ SFT hoàn chỉnh. Prompt-token hai nhánh319.630/319.973 nên chưa equal-compute tuyệt đối. Phần common/no-call và sampler đầy đủ chưa chuẩn bị. [Q12-007]
 
+Review P research60 bổ sung: hỗn hợp E5 cố định5.935 pair có1.243 pair/333 nguồn khớp ID/số đích trong nhiều record đã thấy; pilot32 gặp3 pair,4 ID và0 số. Đây chỉ là proxy tiếp xúc, không chứng minh chọn đúng ngữ nghĩa, học được hay sampler bất thường. Nguồn: `outputs/v11-p/research60-{record-exposure,review}-01.json`; đọc bằng `python3 -m json.tool`. [Q12-015]
+
 Kết luận: có đủ nguyên liệu cho một đối chứng nhỏ, sau audit nguồn/render/MMR/exposure; **chưa có chứng cứ để train full hay hứa sửa lỗi binding**. Giữ no-call theo nguồn train, khống chế trọng số mỗi family và báo cáo phần rơi do cap. Không ngoại suy R31 sang toàn R3/R4. ASR phụ16 chỉ thua1/hòa15, delta−1,25; không đủ bác bỏ mọi hướng speech. [Q12-006/007/009]
 
 ## Tái tạo và việc còn mở
@@ -90,4 +92,4 @@ python3 outputs/v12-q/measurement.py
 
 Hai script local đọc prediction/metrics/data; không inference, tokenizer, ToolEnv replay hay network. Kết quả ở `outputs/v12-q/`; bản aggregate đã lưu là `q-internal-metrics-v12.json`. Config/log SFT: `outputs/kaggle/{v7-b-main-resume-01,v6-ft-fast-epoch-01}/results/lora-epoch/{run,summary}.json`; R5: `outputs/kaggle/v11-r5-cuda-pilot-01/results/pilot/run.json`. Kiểm metadata bằng `python3 -m json.tool <file>`; loss-mask bằng `sed -n '137,157p' scripts/train_lora_cuda.py`.
 
-W đang trả lời Q-W1..4 qua `outputs/handoff/research-v12.json`: recipe còn thiếu, bằng chứng tách retrieval/hint/state-binding, synthetic diversity và multiple-testing. Chưa có variance full-run hoặc bằng chứng đủ để dự báo điểm trước16/11. Thiết kế chung nằm ở `pipeline-v12-design.md`; mọi thí nghiệm phải chờ người dùng duyệt. Q không đổi BEST/submission và không chạy model.
+W đã trả lời Q-W1..4 qua `outputs/handoff/research-v12.json`; phần chưa có bằng chứng được ghi rõ trong `w-literature-v12.md`. Chưa có variance full-run hoặc bằng chứng đủ để dự báo điểm trước16/11. Thiết kế chung đã hợp nhất ở `pipeline-v12-design.md`; mọi thí nghiệm phải chờ người dùng duyệt theo mục4 của `codex-v12.md`. Q không đổi BEST/submission và không chạy model.
