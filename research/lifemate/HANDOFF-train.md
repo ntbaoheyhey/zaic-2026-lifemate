@@ -34,3 +34,12 @@
 ## R tiếp tục v11 — 2026-11-05T04:16:27+00:00
 - User cho tiếp tục;user_paused=false. R-NOW là trạng thái hiện hành;48/64 nguồn R3 đã xong,giữ waiter74379 cho part3 sau P quota audio. Không chạy lại output cũ.
 - R17 CPU đã lưu R11-0081;R18 chỉ audit trace trong lúc chờ. Không có claim Kaggle mở;đĩa451GiB. Lịch R không còn trong inventory;không tạo lịch mới.
+
+## R v11 tiếp tục — 2026-11-05T05:19:49+00:00
+- R3full64PASS41/256;curatedrender23/53;fullmix1971/5935 đãhashPASS. R7waiter87450/plan04 cósẵn,không chạytrùng.
+- Kaggleacc8 smoke02privateversion1 đãpush12:18;poll>=12:33VN,khônghủy. CPU2exactpip/preflight4/744tests/Ruff534PASS;commitbad2794pushed.
+- Dataset/payload staging đãdọn;manifest/tasks/tombstone và nguồn Kaggle còn. Chưa fullshard,khôngSFT/trainfull.
+
+## R tiếp tục runtime — 2026-11-05T05:58:05+00:00
+- Smoke04 warmup/FLA/exactcache đã có;749tests/Ruff536/CPU2exactpip05/preflight4PASS;chưa push. Acc8rảnh27h. Không chạy lại smoke02 hay R3pilot64.
+- R7counterpart waiter94237 còn chờ Panchor audio;không tạo jobMac trùng. Lịch R vẫn vắng,không tạo lịch mới.

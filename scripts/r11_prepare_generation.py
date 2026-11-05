@@ -11,7 +11,7 @@ from pathlib import Path
 
 from kaggle_preflight import preflight
 from r11_expansion_protocol import require_pilot_gate
-from r11_generate_cuda import verify_bundle
+from r11_generate_cuda import RUNTIME_PROFILE, verify_bundle
 from r11_rationalize import digest
 
 from lifemate.data import read_jsonl
@@ -105,6 +105,7 @@ def prepare(plan_path, part, job, root=Path("data")):
         "model": model,
         "requirements": REQUIREMENTS,
         "sampling": {"do_sample": True, "temperature": 0.7, "top_p": 0.9, "top_k": 0},
+        "runtime_profile": RUNTIME_PROFILE,
         "timeout": 30,
         "wall_seconds": 600 if part == "smoke" else 37800,
         "plan_sha256": digest(plan_path),

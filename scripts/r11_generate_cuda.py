@@ -18,6 +18,29 @@ from lifemate.fewshot import FewShotBank
 from lifemate.pipeline import run_sample
 from lifemate.run_io import atomic_json, timestamp
 
+RUNTIME_PROFILE = {
+    "convolution": "fla",
+    "prefix_cache": "exact-boundary",
+    "prefill_chunk_size": 512,
+    "synthetic_warmup_tokens": [64, 1024, 4096],
+}
+
+
+def warmup_generation(backend):
+    """Compile on synthetic text before task RNG and the 30s sample budget."""
+    started = time.monotonic()
+    try:
+        for count in RUNTIME_PROFILE["synthetic_warmup_tokens"]:
+            backend.start_sample()
+            backend.complete(
+                [{"role": "user", "content": "0 " * count}],
+                max_tokens=2,
+                deadline=time.monotonic() + 240,
+            )
+    finally:
+        backend.start_sample()
+    return time.monotonic() - started
+
 
 class SamplingModel:
     """Only this training-data worker overrides the backend's greedy generate."""
@@ -27,6 +50,9 @@ class SamplingModel:
 
     def __getattr__(self, name):
         return getattr(self._model, name)
+
+    def __call__(self, *args, **kwargs):
+        return self._model(*args, **kwargs)
 
     def generate(self, *args, **kwargs):
         kwargs.update(do_sample=True, temperature=0.7, top_p=0.9, top_k=0)
@@ -72,6 +98,7 @@ def verify_bundle(bundle):
         manifest["sampling"]
         != {"do_sample": True, "temperature": 0.7, "top_p": 0.9, "top_k": 0}
         or manifest["timeout"] != 30
+        or manifest.get("runtime_profile") != RUNTIME_PROFILE
     ):
         raise ValueError("Frozen sampling or watchdog changed")
     return manifest, tasks, catalog
@@ -155,20 +182,25 @@ def main():
         raise ValueError("Preserve existing generation outputs")
     import numpy as np
     import torch
+    from fla_conv_runtime import install_fla_convolution
 
     from lifemate.backends import TransformersBackend
+    from lifemate.cuda_cache import CudaPrefixCache
 
     if torch.cuda.device_count() != 2 or any(
         "T4" not in torch.cuda.get_device_name(i) for i in range(2)
     ):
         raise ValueError("Require Kaggle T4 x2")
     model = locate_model(args.input_root, manifest["model"])
+    convolution = install_fla_convolution()
     backend = TransformersBackend(
         str(model),
         context_limit=16384,
         cuda_attention="memory-efficient",
         precision="float16",
     )
+    backend.prefix_cache = CudaPrefixCache(exact_boundary=True)
+    warmup_seconds = warmup_generation(backend)
     backend.model = SamplingModel(backend.model)
     root = args.bundle / "data"
     runtime = load_runtime(root, "train")
@@ -182,6 +214,9 @@ def main():
         "bundle_sha256": digest(args.bundle / "generation.json"),
         "model": manifest["model"],
         "sampling": manifest["sampling"],
+        "runtime_profile": RUNTIME_PROFILE,
+        "convolution_audit": convolution,
+        "synthetic_warmup_seconds": warmup_seconds,
         "timeout": 30,
         "tasks": len(tasks),
         "completed_tasks": 0,
@@ -192,6 +227,7 @@ def main():
                 "transformers",
                 "accelerate",
                 "safetensors",
+                "huggingface-hub",
                 "flash-linear-attention",
                 "fla-core",
             )

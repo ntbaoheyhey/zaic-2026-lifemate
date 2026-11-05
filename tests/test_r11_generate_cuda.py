@@ -7,7 +7,13 @@ from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
 from r11_expansion_protocol import task_records
-from r11_generate_cuda import SamplingModel, generate_task, verify_bundle
+from r11_generate_cuda import (
+    RUNTIME_PROFILE,
+    SamplingModel,
+    generate_task,
+    verify_bundle,
+    warmup_generation,
+)
 from r11_rationalize import digest
 
 
@@ -48,6 +54,25 @@ class CudaGenerationTests(unittest.TestCase):
         self.assertIs(kwargs["stopping_criteria"], stops)
         self.assertEqual(kwargs["max_new_tokens"], 256)
         self.assertEqual(kwargs["eos_token_id"], [2, 3])
+        wrapped("prefix", use_cache=True)
+        model.assert_called_once_with("prefix", use_cache=True)
+
+    def test_synthetic_warmup_clears_cache_even_when_it_fails(self):
+        backend = Mock()
+        warmup_generation(backend)
+        self.assertEqual(backend.start_sample.call_count, 4)
+        self.assertEqual(backend.complete.call_count, 3)
+        for call, count in zip(
+            backend.complete.call_args_list, [64, 1024, 4096], strict=True
+        ):
+            self.assertEqual(call.args, ([{"role": "user", "content": "0 " * count}],))
+            self.assertEqual(call.kwargs["max_tokens"], 2)
+            self.assertNotIn("tools", call.kwargs)
+        backend.reset_mock()
+        backend.complete.side_effect = RuntimeError("failed compilation")
+        with self.assertRaisesRegex(RuntimeError, "failed compilation"):
+            warmup_generation(backend)
+        self.assertEqual(backend.start_sample.call_count, 2)
 
     def test_one_environment_per_rollout_and_actual_calls(self):
         env = Mock()
@@ -94,6 +119,7 @@ class CudaGenerationTests(unittest.TestCase):
         (root / "tasks.jsonl").write_text("".join(json.dumps(t) + "\n" for t in tasks))
         manifest = {
             "ids": ["train_0001"],
+            "runtime_profile": RUNTIME_PROFILE,
             "timeout": 30,
             "sampling": {
                 "do_sample": True,
