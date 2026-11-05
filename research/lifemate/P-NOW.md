@@ -2,8 +2,8 @@
 ## Trạng thái
 user_paused=false; BM25audio34 hoàn tất10:05:33VN; ghép118+34 vàchấm đủ152 cùng ngày/source/model.
 P quota gold152 chạy 10:16:34; supervisor63330; hạn12:11:34; trả lượt Rpart2 sau gold.
-Đúng1lịchA hourlyACTIVE:lifemate-l-u-handoff-v-ti-p-t-c-m-i-gi;D/Lpaused;khôngtạo mới.
-Không có claimKaggle mở;đĩa453GiB NORMAL;nhánh codex/lifemate-autopilot.
+Đúng1lịchA hourlyACTIVE đãnối chatmới10:37;D/Lpaused;khôngtạo mới;P11-061.
+Không có claimKaggle mở;đĩa452GiB NORMAL;nhánh codex/lifemate-autopilot.
 ## Kết quả vừa xong
 P2BM25audio29,199229vs23,863304;Δ5,335925;CI[-0,493421;11,179251];falseempty12vs8→REJECT.
 Report:outputs/v11-p/v11-p-main-bm25-audio152-02.score.json;diagnosis:bm25-main-audio-diagnosis-02.json.
@@ -20,9 +20,9 @@ Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar;chưaDriveDes
 P3 retention v11: gain≥2/timeout không tăng; 730tests/RuffPASS; còn finalpreflight4/source/quota/claim.
 P4R1gold+0,292<1→dừng audio;repairgold plan/CLIpreflightPASS,chờsauP2/P3.
 ## Research trong lúc chờ
-Audit15 xong: BM25audio 11/12 false-empty EOS ngay; 1 sau lỗi enum; frozenP4 sửa 0. P11-059.
+Reverse14wrapper PASS299replays/734tests/Ruff;CLI152/source19PASS;plan sauP2/P3/P4/MMR.
 MMR+quotaCPU coverage311/285,empty69/76;CLI PASS299queryreplay/727tests/Ruff;goldplan sauP2/P3/P4.
 MMRquota vsquota thêm6/9covered nhưng34/35extra demo toolnames;chưa agentgain;P11-051.
-Reverse-render299CPUinvariancePASS;optionalcuối hàngđợi sauMMR;chưađổi inference;P11-053.
+Reverse source riêng, giữ truncationpriority;chưa agentgain,scorer cần nhãn riêng;P11-062.
 ## Giới hạn
 Dev-B2/6;validation0/2;P6khoảng13–15/11;khôngtrainfull;watchdog30;tensor5.321.691.648PASS.
