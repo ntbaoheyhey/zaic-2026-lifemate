@@ -20,3 +20,5 @@
 - R12 part0:hint64 còn toolmultiset24/argument17/falseempty5;18đúng. CPUaudit cùngquy tắc đủ64 rồi quyếtđịnh,khôngthêm modelarm. PgiữMac34audio;Rpart1 tiếpsauP.
 
 - R57–R63:main/R4 khôngtrùng whole supervision;72pairs trùng,1952traj/5892pairs. Empty7.89%traj/2.61%pairs làkhác đơnvị,khôngsuy lỗi. Lee etal.(ACL2022),https://aclanthology.org/2022.acl-long.577/ chỉgợiýaudit,khôngchứngminhđổi sampler. R7 thêm max8068gate;R5fixedtrainerCPU717testsPASS,chưa realtrain.
+
+- R64–R67:part1 newcorrect13/64,6fit/3fitrescued. R14 cả32mẫu:14unique,9gold exact,5fuzzyarg-only;thiếu từ ở3field(kể cảkhông đường). Proxy success/hashkhông chứngminh semantic novelty;giữ gate/data,aggregate64 trướcquyếtđịnh. Nguồn STaR nhưtrên.
