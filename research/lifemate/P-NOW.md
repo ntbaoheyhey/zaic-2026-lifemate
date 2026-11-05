@@ -15,7 +15,7 @@
 - MMR Mac gold40,717 vs31,469; audio29,723 vs23,863; chỉ sàng lọc, không suy T4/A30.
 - P1 main E5 tăng+4,675 so22,730; timeout10→3. Pipeline02 public26,44; Docker/CPU/tar PASS.
 - Pipeline03 CPU2 từng shard, preflight4, privacy/source-access PASS;772unittest/Ruff PASS(P11-179,184).
-- Research51:23bindingpairs/5sources,0trongpilot32;chỉ exposure,không train/sửa(P11-196). Research50 xong:52rawfield lệch/34nguồn;30text/16ISOtime;8saiinstant,7thiếu/khôngparse,1naive;không sửa(P11-193). Research44 Kaggle: gain+3,153 gồm wrongtool+1,206;argument+1,112;extra+0,988;correct−1,118.
+- Research52 xong:52rawfield=4fuzzypass/12fuzzyfail/24exactfail/12keypresence;proxy≠official/finalstate(P11-200). Research51:23bindingpairs/5sources,0trongpilot32;chỉ exposure,không train/sửa(P11-196). Research50 xong:52rawfield lệch/34nguồn;30text/16ISOtime;8saiinstant,7thiếu/khôngparse,1naive;không sửa(P11-193). Research44 Kaggle: gain+3,153 gồm wrongtool+1,206;argument+1,112;extra+0,988;correct−1,118.
 - Research45:37/38wrongtool có trace;23/51tool thiếu đã có trong demo,28vắng;1timeoutunknown;không shrink(P11-183).
 - Research46 xong:28tool vắng=3bank/7eligibility/18finalselection;heldout78gold/90audio ở bước cuối(P11-187). Research40–43:9timestamp sai thời điểm;3nguồn đổi cueASR; trainmix phủ173/221temporal;pilot32 có6temporalpair. Chỉ mô tả.
 ## Hàng đợi
