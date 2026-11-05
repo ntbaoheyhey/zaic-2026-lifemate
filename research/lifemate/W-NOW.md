@@ -7,7 +7,8 @@
 - Job W khởi động: không; R-NOW ghi jobs terminal, chưa xác minh remote mới.
 - Lịch P đã PAUSED khi đọc lại config; R không tồn tại; D/L PAUSED. Không tạo lịch theo dõi nhiệm vụ này.
 - Đang làm: lập sổ nguồn, xác minh recipe và luật thi từ nguồn sơ cấp.
-- Bước kế: đọc xLAM-2/Hammer/ToolACE; ghi data-render-mask-LR-epoch-BFCL.
+- Kết quả: W12-002..005; trả lời Q-W1 sơ bộ bằng APIGen assistant-only loss và ToolACE recipe.
+- Bước kế: retrieval/TinyAgent/COLT, recipe Granite/Qwen, rồi speech và thống kê.
 - Đầu ra: W-NOW.md, W-FINDINGS.jsonl, w-sources.jsonl; báo cáo chưa có.
 - Phối hợp Q: outputs/handoff/research-v12.json; chưa có câu hỏi Q.
 - Xong nghiên cứu thì chờ duyệt thí nghiệm.
