@@ -1,5 +1,5 @@
 # P-NOW — v11 ACTIVE
-- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa450GiB NORMAL.
+- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa442GiB NORMAL.
 - User cho tiếp tục18:13 ngày05/11; đúng một lịch P mỗi giờ ACTIVE; D/L PAUSED.
 ## Việc đang chạy
 - P5 public634 MMR: part0 acc6 và part1 acc8,317 mẫu/job, private v1; mỗi job4h budget.
@@ -8,7 +8,7 @@
 - R control150 COMPLETE:24,614 train-heldout; step4 đang chạy tới19:34; P xin cửa sổ dọn/build≤15phút sau đó.
 ## Một bước kế tiếp
 - Chờ R nhả Mac, lấy khóa dọn/build≤15phút để bỏ bản sao pipeline01; dựng/kiểm Docker03. P5 terminal thì ưu tiên collect634/validate ngay.
-- Supervisor chuẩn bị: outputs/v11-p/pipeline03-release-window-01.local.py; chờ khóa R trước dọn/build.
+- Supervisor16062 đang chờ R: outputs/v11-p/pipeline03-release-window-01.local.py; chờ khóa R trước dọn/build.
 ## Kết quả đã xác nhận
 - BEST hiện MMR Kaggle30,557644 vs E5 27,404971; delta+3,152673; CI[-1,205253;7,747598].
 - Timeout2/3; empty đúng8/6; false-empty8/8; đã cập nhật hai BEST(P11-178); chưa điểm public mới.
