@@ -1,9 +1,9 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T06:28:58+07:00; main codex/lifemate-autopilot; disk420GiB; pushed2ce67ad; local009150c pushblocked(commit_refs_rules).
+- Updated: 2026-11-06T06:28:58+07:00; main codex/lifemate-autopilot; disk420GiB; pushed2ce67ad; localb9e0818/009150c pushblocked(commit_refs_rules).
 - BEST unchanged: main200+MMR+ASR2; Kaggle30.557644;5,321,691,648params; no new submission.
 - T005 COMPLETE100/100 at03:47:55; Mac lock released; frozen report: outputs/v13-eng/t005-metrics-01/report.json.
 - T005 ARCH REJECT:30automatic/22env/19novel;original20audit11pass8fail1ambiguous;5done=false;strictJSON0affected;proxy0 undercounts real bindings.
-- Next: commit T028 CPU result; T033acc6 status>=06:31:26; await ARCH T014/T027 andT028 reviews; normalpush pending.
+- Next: T028 CPU local commitb9e0818; T033acc6 status>=06:31:26; await ARCH T028review; normalpush pending.
 - Running: T033acc6privatev1 RUNNING06:21:26; slug notebook-zaic26-v13-eng-t033-diagnostic-01. No Macmodel.
 - T032 ARCH DEPRIORITIZE:94/47of50,97calls,0errors/timeouts,P9515.719s;147renders/200attemptpins/21semanticcases;3choresreadthen1tokenstop.
 - T007 ARCH REJECT: heldout20033.728042->30726.305820,delta-7.422222 CI[-11.866667,-3.288889];train57.55->49.55.
@@ -13,7 +13,7 @@
 - T018 ARCH KEEP: fresh same-Mac3env,40/47/1pins,3pipcheckPASS,955main7skips+30torch/Ruff;370importsbound.
 - T018 outputs: outputs/v13-eng/t018-setup-01/report.json; initial nested-layout/observer failures preserved; no source/dependency patches; no CUDA/fresh-machine claim.
 - T017 docs reviewed/accepted; ARCH docs pushed1309516; Phase4 remains draft until locked pipeline/portable exports/setup.
-- T014/T027notebook352cc835 reviewpending; T0289107fa98:6138byte refs/384groups,83274vs84915targets;5focused/1018full-data7skips/RuffPASS.
+- T014/T027notebook352cc835 ARCHacceptedCPU; T0289107fa98:6138byte refs/384groups,83274vs84915targets;5focused/1018full-data7skips/RuffPASS.
 - T014/T027 CPU: 4900rows/3plans and strictobserver independently accepted; complete local27file bundle independently accepted; no launch.
 - T015 KEEP/pushea19f7c:3069pairs/911sources,exact2450prefix+619gold,178ASRunchanged,84915targets; ARCH53pins/619retokenPASS.
 - T011 KEEP: historical2450/803 pairedE5/MMR;65981targets; E5originalfileSHA exact; no training authority.
@@ -25,4 +25,4 @@
 - last_seen:T001-004decided,T005decided,T006-013decided,T014runningCPU,T015-019decided,T020decided,T021ARCHdecided,T022decided,T023ARCHdecided(structuralonly),T024decided,T025decided(premodelfailure),T026decided(deprioritize),T027runningCPU,T028runningCPUreview,T029decidedKEEP,T030decidedREJECT,T033runningGPUacc6,T031decidedKEEP,T032decidedDEPRIORITIZE.
 - Exactly1ENGhourly schedule ACTIVE; legacy schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots, outputs, claims, model lock, protected paths and disk60GiB floor; bus changes under mkdir lock; no labels to Kaggle.
-- All codecommits require full-data unittest/Ruff; onlyENGfiles autopilot; draftPR7 updated1e425de/T032RUNNING/T030REJECT; CUDA/targetrouteclosed.
+- All codecommits require full-data unittest/Ruff; onlyENGfiles autopilot; draftPR7 verified b9e0818localpending/T032DEPRIORITIZE/T030REJECT; CUDA/targetrouteclosed.
