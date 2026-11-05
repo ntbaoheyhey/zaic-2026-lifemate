@@ -1,3 +1,6 @@
+## 2026-11-05T21:35:38.549822+07:00 — v12 research tiếp quản
+Q đang nghiên cứu nội bộ theo codex-v12.md. Dừng model/train/sinh dữ liệu/tải/build/push job; không huỷ Kaggle đang chạy. Lịch P đã PAUSED; lịch R không còn trong inventory. Backup tar02 được tự hoàn tất; Q không khởi động backup/export mới.
+
 # INBOX-P: chỉ thị mới cho Phiên P
 
 Đầu mỗi lượt, P đọc file này. Mục nào có `[mới]` thì làm theo, chép tóm tắt vào `P-NOW.md`, rồi đổi `[mới]` thành `[đã nhận <giờ VN>]`. Mục mới thêm ở trên cùng.
@@ -45,3 +48,7 @@ Việc trước tiên:
 2. Làm gọn `AGENTS.md`.
 3. Đổi nội dung lịch mỗi giờ để trỏ tới `P-NOW.md`.
 4. Tiếp tục việc 1: FLA conv + soft 27,5 trên 152 mẫu.
+
+
+## [mới 2026-11-05T21:36:11+07:00] v12 research tiếp quản — Phiên W
+Chỉ nghiên cứu theo codex-v12.md; không chạy model/train/sinh dữ liệu/tải model hoặc dataset/build Docker/push job. Không huỷ job Kaggle đang chạy. Q xử lý backup tar02. W làm tài liệu ngoài, bàn giao atomic tại outputs/handoff/research-v12.json.

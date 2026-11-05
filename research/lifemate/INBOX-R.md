@@ -1,3 +1,6 @@
+## 2026-11-05T21:35:38.549822+07:00 — v12 research tiếp quản
+Q đang nghiên cứu nội bộ theo codex-v12.md. Dừng model/train/sinh dữ liệu/tải/build/push job; không huỷ Kaggle đang chạy. Lịch P đã PAUSED; lịch R không còn trong inventory. Backup tar02 được tự hoàn tất; Q không khởi động backup/export mới.
+
 # INBOX-R: chỉ thị mới cho Phiên R
 
 Đầu mỗi lượt, R đọc file này. Mục nào có `[mới]` thì làm theo, tóm tắt vào HANDOFF-train, rồi đổi `[mới]` thành `[đã nhận <giờ VN>]`. Mục mới thêm ở trên cùng. Chỉ thị ở đây ghi đè prompt cũ nếu khác.
