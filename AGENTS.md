@@ -1,4 +1,11 @@
 # LifeMate — ENG v13
+## Independent plan-execute branch: user-required stage gates
+- On `codex/pipeline-plan-execute`, work is the user's independent architecture experiment, not the ENG owner session. Preserve all owner jobs, schedules and worktrees; use the teammate workflow in `docs/COLLABORATION.md`.
+- User instruction, 06 November 2026: after EACH stage, seriously evaluate whether it is sound and needs improvement before advancing. Completion or a green notebook is not acceptance.
+- Follow `research/lifemate/PLAN_EXECUTE_STAGE_GATES.md`. Record evidence, failures, regressions, limitations and an explicit proceed/revise/stop decision for every stage. Fix and re-evaluate failures before advancing.
+- The first Kaggle launch is preflight only. Full152 requires a separate evidence-bound review after collecting the preflight outputs. No automatic preflight-to-full escalation or quality/BEST promotion.
+
+## Main-repository owner role (do not assume ownership from a teammate branch)
 - ENG owns the main repo on `codex/lifemate-autopilot`: implementation, experiments, Kaggle, BEST, submission, Docker and latency.
 - Current instruction: `research/lifemate/codex-v13.md`; follow `research/lifemate/CHONG-QUEN-CONTEXT.md`.
 - Start every turn with ENG-NOW, shared INBOX-ENG, changed/owned tickets, open claims and disk space. Keep ENG-NOW <=30 lines and ENG-FINDINGS append-only after each result.

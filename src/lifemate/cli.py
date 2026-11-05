@@ -76,7 +76,13 @@ def main():
             p.add_argument("--no-prefix-cache", action="store_true")
             p.add_argument(
                 "--controller",
-                choices=["baseline", "batch-reference", "batch-turns", "native"],
+                choices=[
+                    "baseline",
+                    "batch-reference",
+                    "batch-turns",
+                    "native",
+                    "plan-execute",
+                ],
                 default="native",
                 help="native C1 is the v4 score-selected default; baseline remains available",
             )
