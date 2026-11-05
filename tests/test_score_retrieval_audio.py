@@ -102,3 +102,15 @@ class RetrievalEvidenceTests(unittest.TestCase):
         record["mac_qualification"]["main-bm25"]["false_empty_candidate"] = 11
         with self.assertRaisesRegex(ValueError, "Mac qualification"):
             verify_progress(record, progress)
+
+    def test_arm_order_comes_from_frozen_stage_not_json_object_order(self):
+        record, progress = self.progress_fixture()
+        evidence = copy.deepcopy(record["mac_qualification"]["main-bm25"])
+        record["mac_qualification"] = {
+            "main-quota": evidence,
+            **record["mac_qualification"],
+        }
+        record["stages"][0]["arms"] = ["main-e5", "main-bm25", "main-quota"]
+        progress["arms"] = record["stages"][0]["arms"]
+        progress["stages"].append({"arm": "main-quota", "samples": 152})
+        self.assertEqual(verify_progress(record, progress), progress["arms"])

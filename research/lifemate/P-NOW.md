@@ -17,11 +17,11 @@ P3 CPU2 frozen Docker PASS: 2 input/8dispatch/4arms; không model/ToolEnv.
 Khi BM25 gold xong: chấm so controlD (19core/model/selection khớp), ghi journal, nhả khóa cho R1.
 ## Hàng đợi
 P2 quota rồi anchor gold152 sau R; goldΔ≥1 mới audio. Main BM25 chưa được quyết định giữ.
-P3 runner/preparer/scorer + portable policy sẵn sàng;716fulltests+Ruff,CPU2 PASS; chưa pushKaggle.
+P3 runner/preparer/scorer + portable policy sẵn sàng;717fulltests+Ruff,CPU2 PASS; chưa pushKaggle.
 P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
 P4 theo candidates.json; P_v11 đã ACK R dùng Mac ngay sau run hiện tại.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; thiếu DriveDesktop mount nên giữlocal; A30/GPUcontainer chưađo.
-Research3 nguồnToolLLM đãkiểm P11-015; CPU audit omittedtool trainheldout chờ R1; khôngđổi P2/R1.
+Research3 DONE P11-015/017: R1heldout410/421;9mẫumất11tool(8write/3read); chờagentgain, khôngđổi P2/R1.
 ## Giới hạn
 Dev-B2/6; validation0/2; P6 ngày13–15/11; không trainfull; watchdog30; tensor5.321.691.648PASS; khôngupload nhãn/publictuning.

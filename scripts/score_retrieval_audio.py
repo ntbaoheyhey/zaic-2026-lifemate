@@ -59,7 +59,10 @@ def verify_arm(predictions, traces, summary, run, package, best, ids, bank, arm)
 
 
 def verify_progress(record, progress):
-    arms = validate_arms(list(record["mac_qualification"]))
+    stages = record["stages"]
+    if len(stages) != 1 or not stages[0].get("arms"):
+        raise ValueError("Upload must declare exactly one complete comparison")
+    arms = validate_arms(stages[0]["arms"][1:])
     qualify(arms[1:], record["mac_qualification"])
     if record["stages"] != [{"phase": "audio152", "samples": 152, "arms": arms}]:
         raise ValueError("Upload stages differ from qualified arms")
