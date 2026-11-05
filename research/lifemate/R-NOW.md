@@ -7,14 +7,14 @@
 - Schema devA vẫn76%tool khả dụng;kNN/union chưa qua;chưa điểm agent.
 - R1 flag mặc định tắt;677unittest+Ruff495file+CPU2ToolEnv PASS;chốt mốc R1CPU/R2audit.
 - R1 tiếp:Mac mainE5 gold152,controlD gold31.4693 cùng ngày;goldΔ≥1 mới audio152.
-- R2 CPU02 xong:copyable16/35field heldoutfast,19/43field mainGold;không đa số;0unsupportedID actual.
+- R2 CPU03 corrected:copyable15/34heldoutfast,17/38mainGold;loại6fuzzyđãđạt;khôngđa số;0unsupportedID.
 - R2 3trace thiếu đãreplay/hashPASS;IDguard cósẵn;không thêm retry chưa cócổng. Mainheldout chưa đo.
 - Bước kế tiếp:đọc outputs/v11-r1-clf-gold152-02-supervisor/worker.log;đủ152 thì chấmsoD;goldΔ≥1 mới audio.
 - R4CPU32run02:104accepted/128,8empty,0replayreject;R5–R6 chưa mở;R3 tỷlệ đúngmới≥15% mới mởrộng;R5≤2GPUh;full chỉ khi đúng lệnh.
 - Không tuning devA/devB/validation/public;không BEST/submission/đụng Pjob;1journal/run.
 - R1 report:outputs/v11-r1-tool-filter-cpu-01/report.json;bank frozen.json+classifier.npz local.
-- R2 report:outputs/v11-r2-argument-audit-02/report.json;FINDINGS R11-0001..0009.
-- ResearchR15:hypothesis blanket model.train unrolls frozenGDN;R5 probe frozenprefix-eval/lastattention-only, gate finitegrad/parity≤1e-3 rồi mớipilot.
+- R2 report:outputs/v11-r2-argument-audit-03/report.json;FINDINGS R11-0001..0009.
+- ResearchR2 hoàn tất:R21 correction6benignfields,không đổi gate. TiếpR3/R7 khi Macrảnh.
 - R4 giữ:outputs/v11-r4-entities-cpu911-02/report.json;3128verified,30numeric/2time,120empty;FINDINGS0011.
 - R3/R4 code685unittest+Ruff499PASS;R3plan:outputs/v11-r3-pilot-plan-01.json;chưa model run.
 - R5renderE5 xong1181trajectory/565sources,3658pairs,93empty;324overlong whole dropped;source-family excluded;chưa train.
@@ -22,3 +22,4 @@
 - R17:collectorR3 ready;697unittest+Ruff506PASS;R7backward probe queued tại r11-training-feasibility.md.
 - R18:model8files/hash+manifest đúngD;R5 shortestwhole3505token nên tinysmoke không chứngminhfullprompt.
 - R19:run01 entrypoint lỗi trướcmodel;retry02 lifemate.cli,không đổi config;R7probe699fulltests+RuffPASS,chưa model.
+- R22:R2correction701unittest+RuffPASS;P nhận Rdiagatomic;Pslot BM25audio sauR1gold,thenR1audio/R3.

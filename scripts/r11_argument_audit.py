@@ -10,7 +10,7 @@ import unicodedata
 from pathlib import Path
 
 from lifemate.data import load_runtime, make_input, read_jsonl, tools_from_catalog
-from lifemate.evaluate import call_matches
+from lifemate.evaluate import call_matches, token_f1
 from lifemate.run_io import atomic_json, timestamp
 
 
@@ -92,9 +92,18 @@ def audit_sample(row, label, trace, initial, catalog):
                     catalog[call["name"]].get("parameters", {}).get("properties", {})
                 )
                 for key in sorted(a.keys() | b.keys(), key=str):
-                    if a.get(key) == b.get(key):
-                        continue
                     spec = properties.get(key[0], {})
+                    if key in a and key in b:
+                        exact = json.dumps(a[key], sort_keys=True) == json.dumps(
+                            b[key], sort_keys=True
+                        )
+                        fuzzy_match = (
+                            len(key) == 1
+                            and spec.get("x-match") == "fuzzy"
+                            and token_f1(a[key], b[key]) > 0.6
+                        )
+                        if exact or fuzzy_match:
+                            continue
                     is_id = (
                         bool(spec.get("x-ref"))
                         or str(key[-1]).endswith("_id")
