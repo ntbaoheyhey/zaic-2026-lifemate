@@ -1,12 +1,12 @@
-# P-NOW — v11 PAUSED
-- Repo zaic, nhánh codex/lifemate-autopilot; user_paused=true; đĩa439GiB, NORMAL.
-- Lịch P mỗi giờ PAUSED theo lệnh mang máy ra ngoài; chỉ tiếp tục khi người dùng cho phép.
+# P-NOW — v11 ACTIVE
+- Repo zaic, nhánh codex/lifemate-autopilot; user_paused=false; đĩa447GiB, NORMAL.
+- Người dùng cho tiếp tục 2026-11-05T18:13:30+07:00; đúng một lịch P mỗi giờ ACTIVE.
 ## Việc đang chạy
 - P3 v11-p-retrieval-a152-01 acc5: E5+MMR152/arm;COMPLETE 17:00:11;poll>=17:10:11;budget4h.
 - Monitor37624 đã kết thúc17:01:13; không còn process P3; output tải/chấm xong; Kaggle/claim giữ nguyên.
-- Mac R đang chạy controlE5 heldout150 từ16:32;deadline17:30;P không tranh khóa. CUDAprobeR đãPASS, pilotđangchuẩn bị.
+- R theo handoff còn PAUSED; Mac đã nhả, control118/150 giữ; P không sửa state/job R.
 ## Một bước kế tiếp
-- Chờ người dùng cho tiếp tục; sau đó review promotion MMR đã qua cổng, rồi P5 public/Docker; không chạy lại P3.
+- P5: kiểm idle/quota/source acc6/5; chuẩn bị 2shard317 MMR từ reference đã giữ, CPU2/preflight4 trước claim/push.
 ## Kết quả đã xác nhận
 - MMR gold152:40,717 vs31,469; delta+9,248; CI[3,399;15,438]; falseempty7/7(P11-135).
 - MMR audio152:29,723 vs23,863; delta+5,860; CI[-0,061;12,076]; falseempty10/8; đủ cổng P3(P11-147).
@@ -15,7 +15,7 @@
 - P2 BM25/quota/anchor bịloại audio; P4repair gold+0,526<1 dừng. R1 không qua gold.
 - Pipeline02:submission634 validate/SHA PASS,public26,44;Docker build/CPU/tar PASS,còn GPUcontainer/A30.
 - P5:2shard317;fallback acc5tuần tự sauP3. acc1–4reserved0 nhưng unknown chưa rõ;không claim(P11-171). Tar pipeline02 giữ,chưaDriveDesktop.
-- P3 Kaggle MMR30,557644 vsE5 27,404971; Δ+3,152673;CI[-1,205253;7,747598];timeout2/3;emptyđúng8/6;qua cổng(P11-175). BEST vẫnE5;chưa submission mới.
+- P3 Kaggle MMR30,557644 vsE5 27,404971; Δ+3,152673;CI[-1,205253;7,747598];timeout2/3;emptyđúng8/6;qua cổng(P11-175). BEST=MMR đã cập nhật cả hai bản;chưa submission mới(P11-178).
 ## Hàng đợi và nghiên cứu
 - Research43 xong:pilot32có6temporalpair/4fieldtypes,khôngsuygain/đổirecipe(P11-174). Research41:3/6nguồn bịđổi cueASR(3field),3giữcue(6field);clock6/6;1lỗilantruyền(P11-164). Research42:train221time, mix173;48thiếu,43cóR4overlong(P11-166);Research40:9ISO sai thờiđiểm.
 - P3 giữ khi gain>=2,timeout không tăng,emptyđúng giảm<=2; tối đa2run/arm; chỉ chấm terminal.

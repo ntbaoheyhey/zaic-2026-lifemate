@@ -1,10 +1,10 @@
-# HANDOFF Phiên P — v11 PAUSED, 2026-11-05T17:14:17+07:00
-Lệnh mới nhất: tạm dừng để người dùng mang máy ra ngoài. user_paused=true.
-Trạng thái chính research/lifemate/P-NOW.md; bằng chứng append-only P-FINDINGS.jsonl.
-Lịch lifemate-l-u-handoff-v-ti-p-t-c-m-i-gi PAUSED. Chỉ tiếp tục khi người dùng cho phép.
-P3 v11-p-retrieval-a152-01 COMPLETE; monitor37624 kết thúc17:01:13, không còn process P3.
-Report outputs/kaggle/v11-p-retrieval-a152-01/terminal-review-01.json: MMR30,557644 vs E5 27,404971; delta+3,152673; CI95[-1,205253;7,747598].
-Qua cổng giữ v11: timeout2 vs3; emptyđúng8 vs6; falseempty8/8; không lỗi thực thi. CI còn cắt0.
-BEST chưa đổi, submission mới chưa tạo; giữ E5 cho recipe R đã đóng băng.
-Giữ nguyên job/claim Kaggle và trạng thái R. Không poll/push/research khi đang dừng.
-Bước sau khi được tiếp tục: review promotion MMR từ output đã có, rồi P5 public/Docker; không chạy lại P3.
+# HANDOFF Phiên P — v11 ACTIVE
+Người dùng cho tiếp tục18:13VN05/11; user_paused=false; đúng một lịch P hourlyACTIVE.
+Trạng thái chính P-NOW.md; findings append-only. R được quản lý theo phiên riêng.
+P3 MMR30,557644 vsE527,404971, delta+3,152673, CI95[-1,205253;7,747598];timeout2/3;emptyđúng8/6;falseempty8/8.
+Cả hai BEST đã promote C1+L3+MMR+L5+ASR2+MAIN200 bằng đúng checkpoint/export/source hash; output P3 không thay.
+P5 hai shard317 đã prepare, CPU2 mỗi shard4ToolEnv/4actualcalls PASS, preflight4/privacy PASS; chưa push.
+Acc6/5 idle và sourceaccessPASS; đang làm mới quota vì R vừa nhả thêm account. Không chiếm claim R.
+Collector634 mới có772fullunittest với data và RuffcheckPASS; changedfileformatPASS;2frozenMMRfiles cũ chưa format(P11-107).
+DockerMMR chưa build; legacy measured package auto dtype chỉ quan sátFP16T4, không được suyA30/fixedFP16. Giữ pipeline02tar duy nhất.
+Bước tiếp: freshquota/atomicclaim rồiprivateupload/push; terminal→collect634→make_submission/validate; không nộpportal.
