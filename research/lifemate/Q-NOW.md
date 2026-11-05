@@ -1,21 +1,13 @@
-# Q-NOW — v12 hoàn tất, chờ người dùng duyệt
-- Cập nhật 2026-11-05T22:32:54+07:00; repo zaic; đĩa427GiB NORMAL.
-- Đã đọc codex-v12, CHONG-QUEN và hồ sơ Q sau compact.
-- Chỉ đọc/phân tích CPU; không model/train/sinh dữ liệu/tải model/build/push job.
-- Q1–Q5 xong; W đã trả lời Q-W1..4; bản thiết kế chung đã hợp nhất.
-- Giữ ASR2+Qwen3.5+MMR; phép đo→grounding/ask/finish→SFT đại diện.
-- MMR audio30.5576, Macgold40.7174; không quy chênh khác runtime cho ASR.
-- Filter kết luận(c); pilot8update chưa bác bỏ SFT; R3/R4 chưa đủ để train full.
-- 302gold-only;136/150agent-heldout đã trainASR; n≈1552 là ước tính power.
-- Đã thêm P research60:1243pair/333source exposure proxy, không suy nhân quả.
-- Q-NOW≤30 dòng; Q-FINDINGS Q12-001..017 và Q12-W12-001..037 append-only.
-- Báo cáo: research/lifemate/q-internal-v12.md (4 phần trang).
-- Thiết kế: research/lifemate/pipeline-v12-design.md (6 phần trang).
-- Nguồn W: research/lifemate/w-literature-v12.md (6 phần trang); ledger gốc ở train.
-- Số liệu: research/lifemate/q-internal-metrics-v12.json; QA: outputs/v12-q/final-document-qa.json.
-- Đã kiểm JSONL/citation/hash/diff; không khẳng định phân trang PDF.
-- P hourly PAUSED; R absent theo checkpoint; Q hourly PAUSED đã xác nhận.
-- Backup tar02 P sở hữu: 124/137 receipt khớp SHA/bytes; chưa xác nhận hoàn tất; không khởi động thêm.
-- Sáu thí nghiệm có điều kiện; chỉ đề xuất duyệt E1 kiểm độ lặp trước.
-- Bước kế tiếp: DỪNG; chờ người dùng duyệt theo codex-v12 mục4.
-- Không mở dev-B/validation, đổi BEST, submission hoặc tự chạy thí nghiệm.
+# Q-NOW — v12 đã duyệt, E1 chờ tài khoản hợp lệ
+- Cập nhật 2026-11-05T23:06:10+07:00; đĩa440GiB NORMAL; repo zaic/codex/lifemate-autopilot.
+- User duyệt v12; approval: research/lifemate/v12-approval.json; chỉ E1 trước, bước sau theo gate.
+- Q nhận quyền thực thi duy nhất; W đã nhường job trùng (execution_coordination trong handoff).
+- E1: outputs/kaggle/v12-q-e1-repeat-a152-01/plan.json; 2lượt audio152,3wallh/6deviceGPUh.
+- CPU2,preflight4,774unittest,Ruff PASS; runner/notebook hashes khóa trong local-ready.json.
+- Chưa claim/push/chạy model; không tạo dataset hay đổi quyền nguồn.
+- acc1–4,6–8:403 đọc dataset BEST; acc5 có quyền nhưng thấy job ngoài đang RUNNING22:55.
+- Bước kế tiếp: kiểm trạng thái acc5 sau ≥10phút, chỉ claim khi đủ idle/quota/source access.
+- Không đổi BEST/submission/trainfull; không đọc dev-B/validation; không chi tiền.
+- Lịch Q/P PAUSED; theo dõi tại lượt hiện tại; không tạo lịch mới.
+- P báo backup tar02 đủ137SHA+manifest; không backup thêm.
+- Đầu ra nghiên cứu hoàn tất: q-internal-v12.md, pipeline-v12-design.md, w-literature-v12.md.
