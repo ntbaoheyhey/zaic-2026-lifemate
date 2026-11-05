@@ -1,10 +1,10 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T04:11:47+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushed102067b.
+- Updated: 2026-11-06T04:28:00+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushed8018bbe.
 - BEST unchanged: main200+MMR+ASR2; Kaggle30.557644;5,321,691,648params; no new submission.
 - T005 COMPLETE100/100 at03:47:55; Mac lock released; frozen report: outputs/v13-eng/t005-metrics-01/report.json.
 - T005 ARCH REJECT:30automatic/22env/19novel;original20audit11pass8fail1ambiguous;5done=false;strictJSON0affected;proxy0 undercounts real bindings.
-- Next: commit/push reviewed T022 code/tests and update PR7; await ARCH next approved B2/local-B1 ticket.
-- Use existing .venv-full, PYTHONPATH=src:scripts and official LIFEMATE_DATA_ROOT; preserve100slots, no replacements/scale-up/train.
+- Next: resolve T025 exact NF4/FP16compute recipe with ARCH, then prepare label-free runner; T024 KEEP, exact code milestone next.
+- T024 ARCHKEEP:50/50,4apps,48novelbindings;75pins/100calls/20semanticPASS;972main7skips/10focusedCPU2/RuffPASS.
 - No running ENG model/Kaggle job; all claims terminal; ARCH active; T005 final decision recorded.
 - T007 ARCH REJECT: heldout20033.728042->30726.305820,delta-7.422222 CI[-11.866667,-3.288889];train57.55->49.55.
 - T007 falseempty1->27heldout/3->20train;timeouts3/3heldout,0/0train;errors0; acc8COMPLETE/claimdone,2.225846GPUh.
@@ -21,7 +21,7 @@
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact. T009911gold fits16384+256; T004/T016B3 probes rejected.
 - T022 ARCHKEEP:12ENGobjective/42resume,8ARCHobjective/40updates/18resume;962main7skips+36CPUtorch/RuffPASS; t022-reduction-01/report.json.
 - T020 ARCH KEEP:report outputs/v13-eng/t020-handoff-01/report-02.json;22pins/68package/47sources/21tickets/30links;7focused+962full7skips/RuffPASS.
-- last_seen:T001-004decided,T005decided,T006-013decided,T014designed,T015-019decided,T020decided,T021ARCHdecided,T022decided,T023ARCHdecided(structuralonly).
+- last_seen:T001-004decided,T005decided,T006-013decided,T014designed,T015-019decided,T020decided,T021ARCHdecided,T022decided,T023ARCHdecided(structuralonly),T024decided,T025approvedCPUprep(launchfalse).
 - Exactly1ENGhourly schedule ACTIVE; legacy schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots, outputs, claims, model lock, protected paths and disk60GiB floor; bus changes under mkdir lock; no labels to Kaggle.
-- All code commits require full-data unittest/Ruff; only ENG files on autopilot; PR7draft updated T005 terminal/T007 rejection/T018 acceptance.
+- All code commits require full-data unittest/Ruff; only ENG files on autopilot; PR7draft updated through T022 accepted CPUreduction/T020portablehandoff.
