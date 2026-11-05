@@ -10,5 +10,7 @@ Min et al.2022 (https://aclanthology.org/2022.emnlp-main.759/) tách label-space
 
 ToolLLM (Qin et al.,2023, https://arxiv.org/abs/2307.16789) dùng retriever chọn API: hỗ trợ hướng R1 cho42lỗi wrongtool, không chứng minh classifier24. R1 heldout phủ410/421tool, đủtoànbộtool ở93,84%mẫucócall; auditCPU táihiện:9mẫumất11tool(8write/3read); cần agentgain, không suy từ recall ra điểm.
 
+BM25main hậu kiểm: wrongtoolgroup+3,78đ,arg+2,41đ,nhómcorrect−2,89đ;9/10falseemptycó≤1demoempty. Nhãnheuristic chỉmôtả, khôngkếtluậncausal; giữnguyênquota/anchor và audio gate.
+
 ## R
 Chờ R cập nhật mục riêng.

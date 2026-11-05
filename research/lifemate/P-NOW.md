@@ -11,7 +11,7 @@ Control Mac cùng ngày: outputs/v10-d/main-{gold,audio}152-01.jsonl; model mode
 Main gold31,469298/falseempty7; audio23,863304/falseempty8. Chỉ Kaggle được đổi BEST.
 P2 khóa theo research/lifemate/v11-p2-plan.json; bank530, quota trainheldout150 không có ngưỡng hỗ trợ→tắt exception.
 ## Job đang chạy
-P khôngcójob; BM25 goldDONE37,449875 vs31,469298;Δ5,980576 CI[0,054785;11,987821],falseempty7→10.
+R1clf gold152-02 giữMac đến08:31:49VN; Pkhôngjob. BM25gold37,449875,Δ5,980576,CIlo0,054785,falseempty7→10.
 P3 CPU2 frozen Docker PASS: 2 input/8dispatch/4arms; không model/ToolEnv.
 ## Bước kế tiếp
 Đã nhả khóa cho R1; sau R, claimMac chạy BM25main audio152 so controlD audio cùngngày.
@@ -22,6 +22,6 @@ P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+p
 P4 theo candidates.json; P_v11 báo R1 nhậnMac; chờ R giao candidate và trảkhóa.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; thiếu DriveDesktop mount nên giữlocal; A30/GPUcontainer chưađo.
-Research3 DONE P11-015/017: R1heldout410/421;9mẫumất11tool(8write/3read); chờagentgain, khôngđổi P2/R1.
+Research4 DONE P11-020: wrongtoolgroup+3,78,arg+2,41;correct−2,89;9/10falseempty có≤1demorỗng;giữplan.
 ## Giới hạn
 Dev-B2/6; validation0/2; P6 ngày13–15/11; không trainfull; watchdog30; tensor5.321.691.648PASS; khôngupload nhãn/publictuning.
