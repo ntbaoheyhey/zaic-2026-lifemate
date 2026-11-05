@@ -22,6 +22,12 @@ def signature(item, steps):
     return json.dumps([item, steps], sort_keys=True, ensure_ascii=False)
 
 
+def read_rollouts(path):
+    # Unlike dataset rows, rollout records intentionally repeat each source id.
+    # summarize() validates their unique (source id, trial) identities.
+    return [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+
+
 def audit(accepted, records, raw, prior, runtime, root):
     """Fail closed on modified inputs/observations; count exact, not semantic, novelty."""
     ids = sorted({r["id"] for r in records})
@@ -149,7 +155,7 @@ def main():
     for path, manifest in [*((p, report) for p in paths), (args.prior, prior_report)]:
         if manifest["files_sha256"].get(str(path)) != digest(path):
             raise ValueError("Verified source fingerprint changed")
-    records, accepted = [read_jsonl(p) for p in paths]
+    records, accepted = read_rollouts(paths[0]), read_jsonl(paths[1])
     if len(accepted) != report["kept_unique_trajectories"]:
         raise ValueError("Accepted count differs from verified report")
     if not {r["id"] for r in records} <= set(plan["ids"]):

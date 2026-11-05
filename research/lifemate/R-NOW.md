@@ -5,7 +5,7 @@
 - R1 gategoldΔ≥1 FAIL:không audio/Kaggle,flag off;summary outputs/v11-r1-clf-gold152-02-summary.json.
 - R1 CPUclf24fit911/heldoutrecall97.387%,24.35/147tools;devschema còn76%;R8threshold cũngFAIL.
 - R3part0 RUNNING supervisor56587/worker56589 từ09:42VN;deadline10:27;sharedlockR.
-- Bước kế tiếp:đợi R3part0 đủ80,kiểm report/audit;chỉsauđó launchpart1;không đổi runtime frozen.
+- Bước kế tiếp:part0 đủ80→runner outputs/v11-r3-subgroup-render-audit-03.py audit→part1;hash frozen.
 - R3plan64train51action/8ask/5empty×4+greedy=320rollout;4part16sources;CPU2realToolEnvstrip/renderPASS.
 - R3 collector đòi đủ4part,same8modelhash/source/E5bank;newcorrect/256≥15% mới mởrộng Kaggle.
 - R3sanitizedCPU2:inputidentical+copiedToolEnvhashPASS;payload khônglabel/finalstate;chưaKagglepreflight/modelyield.
@@ -21,7 +21,7 @@
 - R10cap mất2tool,8variants đềuquádài;R11audit1041/1181đổi request/history/calls,140context/obs;khôngloại.
 - R5≤2GPUh pilot;chờR3yield/R7/Ppromptfreeze;chọncheckpointheldout150agentCIlo>0;full chỉ đúng “train full”.
 - R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
-- DefaultR↔D152 parity456turn prompt/call/hash PASS;R1model8files/manifest khớpD.
-- R3audit CPU2PASS;711fullunittest códata+Ruff515PASS;generator frozen khôngđổi;chưa modelyield.
+- R5mainheldout150 launchplan01 prepared/disjoint main+R4+bank;chỉchạy sauR7wholePASS/promptretained.
+- R3audit sửa reader:rollouts trùngsource kháctrial hợp lệ;712fulltests+RuffPASS;generator khôngđổi.
 - Researchđangchờ:R3 rescue tập trung48seen hay16unseen/8promptquádài?audit subgroup khi đủpart.
 - P đãpause vànhảMac;BM25audio118/152 chưa gate;chờP promptfreeze;khôngtựresumeP.

@@ -1,8 +1,10 @@
 import copy
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
-from r11_audit_rationalization import audit
+from r11_audit_rationalization import audit, read_rollouts
 
 from lifemate.data import make_input
 
@@ -86,6 +88,16 @@ class AuditRationalizationTests(unittest.TestCase):
         self.assertEqual(result["exact_gold_call_trajectories"], 1)
         self.assertEqual(result["exact_prior_training_duplicates"], 1)
         self.assertEqual(result["rescue_by_call_novelty"], {"rescued_gold_calls": 1})
+
+    def test_disk_rollouts_preserve_five_trials_for_one_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "rollouts.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in self.records))
+            self.records = read_rollouts(path)
+            self.assertEqual(self.run_audit()["pilot_yield"]["new_correct_rollouts"], 4)
+            self.records.append(copy.deepcopy(self.records[-1]))
+            with self.assertRaisesRegex(ValueError, "duplicate"):
+                self.run_audit()
 
     def test_modified_request_or_observation_is_rejected(self):
         original = copy.deepcopy(self.accepted)
