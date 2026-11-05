@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T01:01:13+07:00; main codex/lifemate-autopilot; disk426GiB NORMAL.
+- Updated: 2026-11-06T01:12:21+07:00; main codex/lifemate-autopilot; disk425GiB NORMAL.
 - Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
 - BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
 - T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
@@ -7,14 +7,15 @@
 - T-001 COMPLETE100:50.238095,CI[40.8914,59.5848],43success,0timeouts/errors,p9519.304s; Mac lock released00:29.
 - External acc5 COMPLETE00:16; overdue unknown claim released under v7.2. No ENG Kaggle job.
 - Outputs: outputs/v13-eng/phase0-01,t001-dfit-01,t002-render-01,t003-eval-01,t001-score-01,t005-readiness-01.
-- last_seen: T-001 decided,T-002 decided,T-003 decided,T-004 decided-reject(ARCH),T-006 decided(ARCH),T-007 designed(ENG),T-005 running preparation(ENG).
+- last_seen: T-001 decided,T-002 decided,T-003 decided,T-004 decided-reject(ARCH),T-006 decided(ARCH),T-007 approved(ENG),T-005 running(ENG).
 - Schedule lifemate-v13-eng-hourly-work ACTIVE; all legacy schedules PAUSED.
 - Section5b caps removed; retain one Mac model lock,oneGPU/account claims,disk60GiB,protected paths,legality,ticket gates.
 - Unrelated untracked files preserved; no ARCH state/worktree/job edits.
 - T-005 ready: frozen plan497491ed; CPU2PASS2;927tests7skips/RuffPASS; weights verified; launch authorized.
 - T-005 run: outputs/v13-eng/t005-pilot-01; one journal/100fixed slots; ARCH audit required after completion.
-- Next: finish T007 CPU2/fulltests, publish final freeze to ARCH, then claim/source-access before authorized push.
+- Next: private upload/push approved T007 on claimed acc8, then monitor T005/T007 to terminal.
 - T-005 active PID86955/session99277; start00:49; warmuppeak7.834GiB; fresh927tests7skips/RuffPASS before commit.
 - T005 metrics frozen: outputs/v13-eng/t005-metrics-01;11testsPASS; generation boundaries preserved, no partial outcome read.
 - T007 finalfreeze: outputs/v13-eng/t007-readiness-01/freeze.json;manifest32452620;CPU2/preflight4PASS;932tests7skips/RuffPASS.
-- Waiting ARCH final approval T007 before model/push; quota/source access readiness next.
+- T007 APPROVED01:09; acc8claimed with22.1443h,all11idle; approved sidecar copied; upload/push next.
+- T007 scorer935full-data tests7skips/RuffPASS; reports train100/heldout150 separately only after bothcomplete.
