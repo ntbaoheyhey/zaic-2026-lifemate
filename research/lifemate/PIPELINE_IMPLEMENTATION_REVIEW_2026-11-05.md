@@ -73,3 +73,13 @@ Các test mới kiểm checksum/export, IPC giữ đúng request, timeout và st
 - Ruff rộng trên src/scripts/tests còn **6 lỗi có sẵn** trong 5 file không sửa: diagnostic_retrieval_v10.py, test_detach_job.py, test_paired_retrieval_audio.py, test_retrieval_submission_entrypoint.py, test_v7_audio_pair.py. Không tuyên bố lint toàn repo sạch.
 - Lượt full đầu thất bại do đường dẫn gitdir của Windows không dùng được từ WSL, checkout CRLF làm đổi SHA fixture v8-r34, và một test spawn timeout. Đã sửa metadata worktree local, kiểm fixture đúng Git bytes, chạy lại các test liên quan rồi full suite. Không đổi rule/threshold để vượt test.
 - Dataset code 344.218 bytes, ID **13107389**, private; IAM group Editor đã đọc lại xác nhận. Source-access của account chạy kiểm được chính manifest v3 và dataset train-ASR đã khóa trước launch.
+
+## G0 hoàn tất — kiểm ngày 05/11/2026 lúc 17:56 VN
+
+[Notebook G0](https://www.kaggle.com/code/nguynlthanhhuy/notebook-zaic26-gipformer-runtime-g0), **version1 COMPLETE**. Đã tải output nhỏ đúng version và tự so lại với bản decode v3 có SHA được ghim, không chỉ tin cờ `passed` trong summary.
+
+- Preflight **4/4 PASS**; full parity **350/350 khớp từng chuỗi**, đủ 350 audio duy nhất, đúng thứ tự, **0 transcript rỗng**. Toàn bộ cờ mismatch khớp phép so độc lập.
+- Manifest/config pin đều khớp gói đã chuẩn bị. Runtime đếm **69.651.511** tham số. Bản decode giữ nguyên nên surface WER của bộ này vẫn là **11,672052%**, không phải một lần đo tổng quát hóa mới.
+- ASR qua IPC: mean **0,5522 giây/audio**, P95 **1,2656**, max **1,3588**; model load riêng **13,9177 giây**. Worker ASR peak allocated **0,4123 GiB**. Các số này chỉ thuộc ASR độc lập trong G0, không phải latency/VRAM của pipeline có LLM và không suy sang A30.
+- Bằng chứng private và SHA các output: `submission-work/gipformer-pipeline-20261105/G0_RESULT.json`. Claim của job đã chuyển `done`.
+- **G0 đạt; G1 chưa chạy.** Đủ điều kiện chuẩn bị paired agent evaluation với Main200/E5 cố định. Không promote BEST hoặc suy điểm hành động từ decode parity.
