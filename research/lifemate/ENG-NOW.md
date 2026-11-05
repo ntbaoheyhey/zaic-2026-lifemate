@@ -1,13 +1,15 @@
-# ENG-NOW — v13 Phase 1
-- Updated: 2026-11-06T00:14:55+07:00; ENG/main codex/lifemate-autopilot; disk437 GiB NORMAL.
-- Phase0 PASS: train source f8a097d merged;907 full-data tests PASS(7 skips), Ruff PASS.
-- BEST results4/4 hashes and release package68/68 hashes PASS;5,321,691,648 parameters; BEST unchanged.
-- Current: Phase0 committed/pushed b849e62; PR7 draft updated; T-001 frozen100/803 + originalE5/mainMLX identity + CPU2 PASS; model running; renderer parity audit in progress.
-- ENG job: T-001 Mac launch from frozen code, journal outputs/v13-eng/t001-dfit-01; running since00:07:29; PID78650; process-watchdog30; no partial-score inspection. Acc5 COMPLETE00:16; overdue unknown claim released.
-- ARCH active heartbeat23:58; awaiting T-001 D-FIT and T-002/T-003 approval; never self-approve.
-- Next: finish T-002 full tests and commit; implement T-003 frozen scorer.
-- Outputs: outputs/v13-eng/phase0-01/ (tests, BEST/package hashes, acc5 receipt).
-- last_seen: T-001 running(preparation), T-002 running, T-003 approved; all ARCH approved.
-- Schedule: lifemate-v13-eng-hourly-work ACTIVE hourly; older LifeMate schedules PAUSED.
-- Existing untracked user files preserved; no ARCH worktree/state/job edits.
-- Section5b updated: resource caps removed; retain locks, disk floor60GiB, protected paths, legality and ticket review.
+# ENG-NOW — v13 Phase 1/2
+- Updated: 2026-11-06T00:22:11+07:00; main codex/lifemate-autopilot; disk436GiB NORMAL.
+- Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
+- BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
+- T-002 measured:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
+- T-003 measured: frozen dev-A152/heldout150; archived E5/MMR scores exactly reproduced; 918tests7skips/Ruff PASS.
+- T-001 Mac running since00:07:29,PID78650,61/100; frozen source/E5/mainMLX,hard30s; no partial scoring.
+- External acc5 COMPLETE00:16; overdue unknown claim released under v7.2. No ENG Kaggle job.
+- Next: prepare T-005 exact4bit teacher provenance without download/model.
+- Await ARCH T-002 decision; ARCH owns T-004 audit and published four dossiers; T-005 designed, not approved.
+- Outputs: outputs/v13-eng/phase0-01,t001-dfit-01,t002-render-01,t003-eval-01.
+- last_seen: T-001 running,T-002 measured,T-003 measured,T-004 approved(ARCH),T-005 designed(ENG).
+- Schedule lifemate-v13-eng-hourly-work ACTIVE; all legacy schedules PAUSED.
+- Section5b caps removed; retain one Mac model lock,oneGPU/account claims,disk60GiB,protected paths,legality,ticket gates.
+- Unrelated untracked files preserved; no ARCH state/worktree/job edits.
