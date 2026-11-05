@@ -1,26 +1,27 @@
 # P-NOW — v11 ACTIVE
 ## Việc đang làm
-P1 DONE: mainE5BEST; merge5c8081b đãpush;705tests+RuffPASS; P2gold đangchạy.
-user_paused=false theo lệnh v11; nhận inbox research2b. Lệnh dừng D/L cũ đã được v11 thay.
-Lịch A mỗi giờ ACTIVE đã chuyển chat v11; lịch D PAUSED; không tạo lịch mới.
-Đĩa 474GiB NORMAL; không có claim Kaggle mở; D đã nhả khóa Mac.
-## Bằng chứng đã có
-V2: outputs/v10-d/v2-score.json; mainE5 27,404971 vs22,730263; delta4,674708 CI95[-0,274671;10,176261]; timeout3vs10.
-Empty audit PASS3→6/11; V2 retention PASS, đã promote. FS0 không đạt gain; không tạo634FS0.
-D hoàn tất; outputs/handoff/research-v10.json. Main gold31,469298; falseempty7.
-Control main MLX: models/v10-d-main-4bit; outputs/v10-d/main-gold152-01.jsonl; audio xem handoffD.
-BM25 trên base audio+7,653509 nhưng falseempty17→32; cần P2 trên main.
-S đã tạo mainE5 public634; request done-by-S; public26,44 chỉ là đối chiếu, không chọn theo public.
+P1 DONE: main E5 là BEST; merge 5c8081b, pipeline commit 60d1e5c đã push; PR7 draft.
+user_paused=false; inbox research2b đã nhận; v11 thay lệnh dừng D/L cũ.
+Đúng 1 lịch A hourly ACTIVE trong chat v11; lịch D PAUSED; không tạo lịch mới.
+Đĩa 457 GiB NORMAL; không có claim Kaggle mở; không sửa R.
+## Bằng chứng
+V2 outputs/v10-d/v2-score.json: mainE5 27,404971 vs22,730263; delta4,674708; CI95[-0,274671;10,176261].
+Empty đúng3→6/11; timeout10→3; retention PASS. FS0 không đạt gain, không tạo634FS0.
+Control Mac cùng ngày: outputs/v10-d/main-{gold,audio}152-01.jsonl; model models/v10-d-main-4bit.
+Main gold31,469298/falseempty7; audio23,863304/falseempty8. Chỉ Kaggle được đổi BEST.
+P2 khóa theo research/lifemate/v11-p2-plan.json; bank530, quota trainheldout150 không có ngưỡng hỗ trợ→tắt exception.
 ## Job đang chạy
-v11-p-main-bm25-gold152-01 RUNNING PID18318,khóaP đến2026-11-05T08:48:29+07:00;152gold main;controlD cùng ngày.
+BM25 main gold152: PID18318; outputs/v11-p/v11-p-main-bm25-gold152-01.log; khóaP hạn08:48:29+07.
+P3 CPU2 frozen Docker PASS: 2 input/8dispatch/4arms; không model/ToolEnv.
 ## Bước kế tiếp
-Chấm BM25main gold152 khi xong, nhả khóa cho R1; trong lúc chờ hoàn thiện Docker/notebook02.
+Khi BM25 gold xong: chấm so controlD (19core/model/selection khớp), ghi journal, nhả khóa cho R1.
 ## Hàng đợi
-P1 merge/push DONE; PR7draft cập nhật. CodeP2 5581e76 push; label-free quota-config tests PASS. R1 xin Mac sau run này, đã ACK handoff.
-P2: BM25thuần đanggold; quota-calibration-01 train-heldout150 khôngđủsupport≥5/precision≥.9→khôngngoạilệempty;1E5đangtest.
-P3 Kaggle control+≤3arm chỉ khi Mac delta>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+claim.
-P4 candidates.json; P5 notebook02+634revalidatePASS cùngSHA; Docker02buildDONE,đangstructural; P6 13–15/11.
-Research1xong:24/32BM25falseempty có≤1demorỗng;quotakhônggiảithíchđa số. P11-004/008; giữP2locked.
+P2 quota rồi anchor gold152 sau R; goldΔ≥1 mới audio. Main BM25 chưa được quyết định giữ.
+P3 runner/preparer + portable policy sẵn sàng; 711 fulltests+Ruff+CPU2 PASS, chưa push Kaggle.
+P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
+P4 theo candidates.json; P_v11 đã ACK R dùng Mac ngay sau run hiện tại.
+P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
+Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; thiếu DriveDesktop mount nên giữlocal; A30/GPUcontainer chưađo.
+Research1/2 DONE P11-008/012:24/32falseempty có≤1demorỗng; heldout demo/tool recall E5 38%,BM25/quota/anchor72%; khôngđổi P2.
 ## Giới hạn
-Dev-B2/6;validation0/2;không trainfull; không sửa R; không upload nhãn; watchdog30; tensor headers5,321,691,648PASS; 62files+fullweightSHAkhớpV2;Docker02build+structuralPASS; tar đangxuất.
-Research2 nguồnMin2022 đãkiểm; P11-011: auditCPU trainheldout demo/tool coverage, khôngđổi P2locked.
+Dev-B2/6; validation0/2; P6 ngày13–15/11; không trainfull; watchdog30; tensor5.321.691.648PASS; khôngupload nhãn/publictuning.
