@@ -1,18 +1,18 @@
-# P-NOW — v12 BACKUP ONLY
-- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa428GiB NORMAL.
-- Đã nhận INBOX v12 lúc2026-11-05T21:44:59+07:00; P hourlyPAUSED,Q/Wresearch. Chỉ hoàn tất backup đang chạy; khôngmodel/train/dataset/build/pushjob/export.
-## Việc đang chạy
+# P-NOW — v12 BACKUP COMPLETE
+- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa440GiB NORMAL.
+- Đã nhận INBOX v12 lúc2026-11-05T21:44:59+07:00; P hourlyPAUSED; Q/W đã được duyệt v12 và chuẩn bị E1. P đã hoàn tất backup, không mở model/build/export/job mới.
+## Trạng thái
 - P5 public634 MMR COMPLETE; make_submission/validate PASS634,4timeouts,83empty; Userđãnộp;ảnhpublic29,68(+3,24vs26,44),P11-225.
 - P5monitor terminal20:14:46; acc6/8claims done. File outputs/submissions/pipeline-03-mmr-01/submission.jsonl; review P11-213.
 - Rstep4/8 COMPLETE150:đều24,6141414=control,delta0 CI[0,0],gateFAIL. RASR16delta−1,25gateFAIL. P49CPU loại;P55 COMPLETE14:4/7exact mỗiarm,gateFAIL;Maclockreleased.
 ## Một bước kế tiếp
-- Tiếp tục cell224 backup02 đã82/137SHA PASS21:43. Đủ137thì kiểm manifest và bảo toàn khả năng khôi phục; KHÔNG chạy pipeline03-export theo v12. Giữtar gốc tới đủbackup.
-- Drivefolder1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv;parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_;transportlimit100MiB(500MiB bị413); khôngDriveDesktop.
+- P không còn job chạy; chờ bàn giao Q/W theo v12. Không tự chạy pipeline03-export hoặc khởi động lại v11. Backup02 COMPLETE137/137+manifest SHA PASS, tar02 đã nghỉ; P11-233.
+- Backup private: parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_; manifest1kIXFWKPXnKdej1qOKAjCIgQOByOeMLO9. Receipt outputs/v11-p/backup02-completion-01.json; thu12,79GiB, trống440GiB.
 ## Kết quả đã xác nhận
 - BEST MMR Kaggle30,557644 vsE527,404971;delta+3,152673;CI[-1,205253;7,747598]cắt0;timeout2/3;emptyđúng8/6;falseempty8/8;ảnhuserpublic29,68,khôngtuningpublic.
 - Docker03build/CPU2 PASS;68fileSHA đúngpackageT4,tensor5.321.691.648;772postcleanupunittestPASS;chưaGPUcontainer/A30;final_candidate=false.
 - Docker03 receipt outputs/release/pipeline-03/verification.json;supervisor02 COMPLETE19:32:19,khóađãnhả; lần01 lỗiDockerđang tắt,trướcxóa(P11-204/205).
-- Dọnpipeline01exactduplicate/image thu10,114GiB;ASR/fallbackimage/gitstategiữ nguyên;chỉcòn2gói/2image và1tar02. Chưa tar03.
+- Pipeline01duplicate/image đãdọn; backup tar02 đủ137part+manifest đãđọc lạiSHA, xóatar local. Image02/03IDgiữ nguyên; khôngcòn tar local/chưaexport03.
 - P1mainE5+4,675 vs22,730;publicpipeline02=26,44. MMRMacgold40,717/audio29,723 chỉsànglọc,khôngsuyT4/A30.
 - Pipeline03CPU2 từngshard/preflight4/privacy/sourceaccessPASS;772unittest/RuffPASS trướcpush;draftPR7 theoMMR,cònnháp.
 ## Research/hàng đợi
