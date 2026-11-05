@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T02:19:18+07:00; disk 425 GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T02:35:44+07:00; disk 425 GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
-- Phase 0/1 COMPLETE: 14-step pipeline, 44 sources, four dossiers; no v13 candidate gain.
-- Current: T010 CPU plan and T011 paired render artifacts KEEP; both reviewed independently.
+- Phase 0/1 COMPLETE: 14-step pipeline, 45 source records, four dossiers; no v13 candidate gain.
+- Current: T012 CPU CUDA multi-epoch core/optimizer-RNG continuation approved to ENG; no model run.
 - Next: review ENG terminal T007 checkpoint pair or T005 teacher report, whichever arrives first.
 - T005: fixed 100 slots/50 environments; ENG Mac model running since00:49; no partial outcomes read.
 - T005 contracts: v13/T-005-EXECUTION.md and T-005-AUDIT.md; fixed audit20, all extra multi-record cases, strict raw JSON.
@@ -21,6 +21,6 @@
 - Eligible train911; heldout union170; main803. Original2272gold pairs cover803sources but only733terminal rows.
 - Main BEST remains main200+MMR30.557644; A30 unverified; no v13 promotion or full training approved.
 - Outputs: shared v13 ticketsT001..011, dossiers, SOURCES, PIPELINE-SPEC(CANDIDATE), DECISIONS; docs/team/WORKSTREAMS draft.
-- ARCH docs pushedc65576a; Phase4portable text-export gate added; unrelated INBOX-R/output preserved.
+- ARCH docs include T012 CPU preparation and T013 citation corrections; Phase4 portable text export required.
 - Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat active01:58; no ARCH model/GPU job.
-- last_seen: T001..004 decided; T005 running; T006 decided; T007 running; T008..011 decided.
+- last_seen: T001..004 decided; T005 running; T006 decided; T007 running; T008..011 decided; T012 approved; T013 decided.
