@@ -1,21 +1,26 @@
-# ARCH-NOW — v13 Phase2
-- Role ARCH; .worktrees/train; codex/lifemate-train; updated 2026-11-06T01:48:45+07:00; disk425GiB.
-- Follow v13latest5b: caps removed; model/account locks,60GiB floor,legality/privacy remain.
-- Phase0/1 COMPLETE:14step pipeline,44sources,four dossiers; no v13candidate gain.
-- Current: T010 KEEP CPUinfra942tests/1417independentresume boundaries; T011paired2450rowE5/MMR CPUexport approved.
-- T008decided6semanticerrors/4plausibleequivalent plans among10failures; scores unchanged, no bug proof.
-- T-004decided REJECT:982/984supported gold retained;2false exclusions;0wrong excluded/3alreadyadmissible.
-- T004code/policy frozen before outcomes;803full tests7skips,RuffPASS; no runtime mask.
-- Next: review T011artifact readiness; await T005/T007terminal before selecting training intervention.
-- T-005ENG launched pinned14B100slot pilot00:49; selection and frozen solver isolation PASS; manualaudit frozen.
-- Teacher contract outputs/handoff/v13/T-005-EXECUTION.md;100slots/50env; independent solvers; no scale-up.
-- T-002render KEEP55prefix/17sources/913tests; T-003evaluator KEEP918tests/archive score parity.
-- Eligibletrain911;heldout union170;main803. Do not use heldout/dev for generation or training.
-- No ARCH model/GPU job; ENG teacher holds Mac from00:49; acc5externalterminal/released.
-- Main BEST main200+MMR30.557644; A30unverified; no v13promotion/fulltrain.
-- Outputs: v13bus ticketsT001..008,dossiers,SOURCES,PIPELINE-SPEC(CANDIDATE),DECISIONS.
-- Audit artifacts: outputs/v13-arch/t004-audit-01/; D-FIT outputs/v13-eng/t001-score-01/report.json.
-- ARCH milestone2e93e63 pushed; T010decided/T011approved now; audit-prep02ready; unrelated INBOX-R/output preserved.
-- Schedule lifemate-v13-arch-hourly ACTIVE;legacy paused; ENG active00:49.
-- last_seen: T001decided;T002decided;T003decided;T004decided;T005running;T006decided;T007running;T008decided;T009decided;T010decided;T011approved.
-- Waiting ENG terminal teacher andT007run; acc8private version1 submitted01:18;ENG owns checks; no takeover.
+# ARCH-NOW — v13 Phase 2
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T02:00:16+07:00; disk 425 GiB.
+- Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
+- Phase 0/1 COMPLETE: 14-step pipeline, 44 sources, four dossiers; no v13 candidate gain.
+- Current: T010 CPU plan and T011 paired render artifacts KEEP; both reviewed independently.
+- Next: review ENG terminal T007 checkpoint pair or T005 teacher report, whichever arrives first.
+- T005: fixed 100 slots/50 environments; ENG Mac model running since00:49; no partial outcomes read.
+- T005 contracts: v13/T-005-EXECUTION.md and T-005-AUDIT.md; fixed audit20, all extra multi-record cases, strict raw JSON.
+- Terminal extractor ready: outputs/v13-arch/t005-audit-prep-02/prepare_audit.py; requires complete100 plus frozen metrics.
+- T007: acc8 private notebook version1 submitted01:18; ENG owns status checks/claim; no ARCH takeover.
+- T007 compares historical200/307 in one T4x2/FP16 runtime; train100 diagnostic, heldout150 primary; delta>=5 and CI lower>0.
+- T010: 942 tests/7 skips/Ruff; independent60configs/1417resume boundaries/502skips; no optimizer/RNG integration yet.
+- T011: 948 tests/7 skips/Ruff; 47pins,2450ordered pairs/803sources; E5 exact original;178ASR token boundaries verified.
+- T011 artifacts: outputs/v13-eng/t011-pairs-01/; both65981target tokens; MMRmax8715; original partial rows retained.
+- T009: all911eligible sources/2891gold pairs fit16384+256reserve E5/MMR; no schema compression needed; RAM unmeasured.
+- T001 train100 score50.2381,43successes,0timeouts; diagnostic80 fails, not proof of recipe bug.
+- T006 selected200 consumed1600/2450pairs,751/803sources,239complete gold; historical307 consumed all2450.
+- T008: 6semantic errors/4plausible equivalent plans in10complete-exposure failures; official scores unchanged.
+- T004 REJECT:982/984supported gold retained,2false exclusions;0wrong fields excluded/3already admissible. No runtime mask.
+- T002 render KEEP55prefixes/17sources; T003 evaluator KEEP/archive score parity.
+- Eligible train911; heldout union170; main803. Original2272gold pairs cover803sources but only733terminal rows.
+- Main BEST remains main200+MMR30.557644; A30 unverified; no v13 promotion or full training approved.
+- Outputs: shared v13 ticketsT001..011, dossiers, SOURCES, PIPELINE-SPEC(CANDIDATE), DECISIONS; docs/team/WORKSTREAMS draft.
+- ARCH docs pushed1af01fe; T011 decision/updated workstreams pending milestone commit; unrelated INBOX-R/output preserved.
+- Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat active01:58; no ARCH model/GPU job.
+- last_seen: T001..004 decided; T005 running; T006 decided; T007 running; T008..011 decided.
