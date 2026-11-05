@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T08:53:18+00:00
-- R user_paused=false;disk450GiB;R3part0acc8/part1acc6/part2acc7 RUNNING verified15:39VN;nextstatus>=15:54:19VN.
+# R-NOW — v11 ACTIVE — 2026-11-05T09:10:46+00:00
+- R active; disk445GiB; R3 part0acc8/part1acc6/part2acc7 RUNNING16:09:59VN; CUDAprobe02 acc4 launched16:10VN; nextstatus all>=16:25:00VN.
 - R7 materialized32PASS0.00024204;128FAIL0.0018844>0.001;matchedsuffixgradient0. No wholeprompt/pilot.
-- Next:freshquota/source-access+atomicclaim CUDAprobe02 afterCPU2/preflight4PASS;900smax,no candidate.R3poll>=15:54:19VN.
+- Next: prepare CUDA pilot/evaluation budget with unchanged recipe while probe runs; at16:25VN poll4 Rjobs, download diagnostic only if terminal. No pilot before ladderPASS.
 - R24CPU:seed2026first64pairs1newR3terminal/0newcall;128pairs3novelR3. Keepseed/recipe,budgetfromR7only;no isolatedR3claim.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -17,7 +17,7 @@
 - Mac released afterR27;no activeRmodel. FP32/fusedsame128 bothFAIL0.0018844;no tolerancechange.
 - R26firstdrift frozenattention3;cachedprefix plainbitexactstock,suffixgradfinite;rawfullgradient differs0.00465,oldgateFAIL unchanged.
 - R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
-- CUDAprobe02 prepared;775tests(2Macskip/2DockerPASS),Ruff549PASS;2GPUh total minusprobe<=0.5GPUh;no pilottrain.
+- CUDAprobe02 acc4 private version1;900s notebook/600sworker,reserve0.5of2GPUh;CPU2/preflight4/775tests/Ruff549PASS;no trained candidate.
 - R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.
 - Heldout control outputs/v11-r5-main-h150-launch-plan-02.json đã kiểm disjoint;chưa modelrun.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
