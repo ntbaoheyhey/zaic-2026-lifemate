@@ -17,7 +17,7 @@ P3 CPU2-03 frozenDocker PASS:2input×4arms/8actualcalls/8ToolEnv;stubLLM/ASR,kh�
 Theo dõi bm25-audio-queue-01.json; launcher chờ≤45phút rồi chạy supervisor6900s; xong chấm score-mac-retrieval.local.py audio.
 ## Hàng đợi
 P2 BM25audio→quota/anchor gold; supervisor plans sẵn; goldΔ≥1 mới audio; khôngđổi ngưỡng.
-P3 runner/preparer/scorer + portable policy sẵn;724fulltests+Ruff,CPU2PASS;Psupervisor6900sPASS;chưaKaggle.
+P3 sẵn:724tests/Ruff,CPU2PASS; đónggói dùng p3-best-fp16-01.json theo V2; p3-source-readiness-01.jsonPASS.
 P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
 P4 theo candidates.json; P_v11 báo R1 nhậnMac; chờ R giao candidate và trảkhóa.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
