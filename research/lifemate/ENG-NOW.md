@@ -1,15 +1,18 @@
 # ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T00:31:35+07:00; main codex/lifemate-autopilot; disk436GiB NORMAL.
+- Updated: 2026-11-06T00:49:28+07:00; main codex/lifemate-autopilot; disk428GiB NORMAL.
 - Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
 - BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
 - T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
-- T-003 measured: frozen dev-A152/heldout150; archived E5/MMR scores exactly reproduced; 918tests7skips/Ruff PASS.
+- T-003 accepted: frozen dev-A152/heldout150; archived E5/MMR scores exactly reproduced; 918tests7skips/Ruff PASS.
 - T-001 COMPLETE100:50.238095,CI[40.8914,59.5848],43success,0timeouts/errors,p9519.304s; Mac lock released00:29.
 - External acc5 COMPLETE00:16; overdue unknown claim released under v7.2. No ENG Kaggle job.
-- Next: ARCH review of T-005 provenance+recipe proposal; implement approved scope only.
-- Await ARCH T-003 decision/teacher-provenance review; ARCH owns T-004 audit and published four dossiers; T-005 designed, not approved.
 - Outputs: outputs/v13-eng/phase0-01,t001-dfit-01,t002-render-01,t003-eval-01,t001-score-01,t005-readiness-01.
-- last_seen: T-001 measured,T-002 decided,T-003 measured,T-004 approved(ARCH),T-005 designed(ENG).
+- last_seen: T-001 decided,T-002 decided,T-003 decided,T-004 decided-reject(ARCH),T-006 decided(ARCH),T-007 designed(ENG),T-005 running preparation(ENG).
 - Schedule lifemate-v13-eng-hourly-work ACTIVE; all legacy schedules PAUSED.
 - Section5b caps removed; retain one Mac model lock,oneGPU/account claims,disk60GiB,protected paths,legality,ticket gates.
 - Unrelated untracked files preserved; no ARCH state/worktree/job edits.
+- T-005 ready: frozen plan497491ed; CPU2PASS2;927tests7skips/RuffPASS; weights verified; launch authorized.
+- T-005 run: outputs/v13-eng/t005-pilot-01; one journal/100fixed slots; ARCH audit required after completion.
+- T-007 designed only: verify historical307adapter and propose paired200/307 Kaggle route; no model run.
+- Next: recover307adapter provenance and submit exact paired route; monitor T-005 local journal.
+- T-005 active PID86955/session99277; start00:49; warmuppeak7.834GiB; fresh927tests7skips/RuffPASS before commit.
