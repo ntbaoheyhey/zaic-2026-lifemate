@@ -18,12 +18,21 @@ from lifemate.data import read_jsonl
 from lifemate.run_io import atomic_json, timestamp
 
 
+def has_parameter_leaves(parameters):
+    """MLX preserves empty nested modules even when all their arrays are frozen."""
+    if isinstance(parameters, dict):
+        return any(has_parameter_leaves(value) for value in parameters.values())
+    if isinstance(parameters, (list, tuple)):
+        return any(has_parameter_leaves(value) for value in parameters)
+    return True
+
+
 def configure_training_mode(model, frozen_prefix):
     model.train()
     evaluated = 0
     if frozen_prefix:
         for layer in model.layers:
-            if layer.trainable_parameters():
+            if has_parameter_leaves(layer.trainable_parameters()):
                 break
             layer.eval()
             evaluated += 1

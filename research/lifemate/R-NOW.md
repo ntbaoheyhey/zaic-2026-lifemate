@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T05:58:05+00:00
-- R user_paused=false;đĩa452GiB;smoke02 COMPLETE/replay8/8,claimdone;runtime04 CPU2exactpip/preflight4 PASS.
-- R7blanket32 gateFAIL lossrel0,00100347>0,001;secondarm waiter94237 chờ Panchor-audio trả Mac.
-- Bước kế tiếp:claimacc8 và push smoke04private8tasks;synthetic warmup+FLA/exactcache;chưa mở fullshard.
+# R-NOW - v11 ACTIVE - 2026-11-05T06:33:43.279292+00:00
+- R user_paused=false;đĩa451GiB;smoke04 chưa push,CPU2 exactpip thật ở generation-cpu2-05/out/cpu2-report.json.
+- R7 nested-empty prefix bug confirmed/fixed;751tests+Ruff536PASS. Plan05 corrective32 only;old32FAIL;128/pilot blocked.
+- Next: acc8 status >=06:41UTC then claim/push smoke04; queued fixedprefix32-plan05 after P releases Mac.
 - R21CPU53R3pairs=37trùng+7alternativecall+9newterminal;không đổi sampler/cổng,không suy heldoutgain.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -14,7 +14,7 @@
 - R4 E5 render02:1177trajectories/3648pairs/93empty;loại328whole quá8072;source-family exclusion.
 - Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.
 - Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.
-- R9 alternative mode-balanced main771/2234 vẫn chưa train;không tự đổi sampler/recipe.
+- R7 CPU leaves[0,2,0] but oldeval0;leaf check corrected,no relaxation of1e-3. P repairgold owns Mac.
 - R7 plan04/finalmix hashPASS;CPU2tiny/whole2743,max8068 đãpin;đợi Panchor rồi firstarm tựchạy.
 - R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
 - R5 library scripts/r11_pilot_trainer.py fixed updates/resume/frozen-base CPU PASS;chưa CLI hay realtrain.
@@ -22,7 +22,7 @@
 - Heldout control outputs/v11-r5-main-h150-launch-plan-02.json đã kiểm disjoint;chưa modelrun.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
 - R17/18:70lượt thiếu call;69 dừng1token khi còn budget;không chứng minh nguyên nhân hay cách sửa.
-- R20 semantic review10nongold/48nguồn:giữ7,loại3SFT;curation740tests/Ruff531PASS;khôngđổi gate15%.
+- CUDA749tests/CPU2exactpip/preflight4PASS;prefixfix751tests/Ruff536PASS;acc8quota27h,no R Kagglejob yet.
 - CUDA warmup+collector:749fullunittest với data/Ruff536PASS;CPU2report05 khớp bundle04;acc8rảnh27h/sourceaccessPASS.
 - R5 exporter CPU roundtrip stockloader PASS;735fullunittest với LIFEMATE_DATA_ROOT=data và Ruff529PASS.
 - R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.

@@ -43,3 +43,7 @@
 ## R tiếp tục runtime — 2026-11-05T05:58:05+00:00
 - Smoke04 warmup/FLA/exactcache đã có;749tests/Ruff536/CPU2exactpip05/preflight4PASS;chưa push. Acc8rảnh27h. Không chạy lại smoke02 hay R3pilot64.
 - R7counterpart waiter94237 còn chờ Panchor audio;không tạo jobMac trùng. Lịch R vẫn vắng,không tạo lịch mới.
+
+## R resumed - 2026-11-05T06:33:43.279292+00:00
+- Smoke04 not pushed;verified CPU2report05 path includes out/cpu2-report.json. Acc8status parser enum failed;no claim;next query >=06:41UTC.
+- R7 nested-empty prefix bug fixed;751fulltests/Ruff536PASS. Plan05 queued for corrective32 only;old gates still block128/whole/pilot.

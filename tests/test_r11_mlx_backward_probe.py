@@ -34,6 +34,42 @@ class Model:
 
 
 class FrozenPrefixTests(unittest.TestCase):
+    def test_nested_empty_parameter_containers_do_not_end_frozen_prefix(self):
+        model = Model()
+        model.layers[0].trainable_parameters = lambda: {
+            "attention": {"q_proj": {}, "k_proj": {}},
+            "blocks": [{}, {"norm": {}}],
+        }
+        model.layers[1].trainable_parameters = lambda: {
+            "attention": {"lora_b": np.zeros((2, 2))}
+        }
+        self.assertEqual(configure_training_mode(model, True), 1)
+        self.assertEqual(
+            [layer.training for layer in model.layers], [False, True, True]
+        )
+
+    def test_real_nested_mlx_frozen_modules_on_cpu(self):
+        try:
+            import mlx.core as mx
+            from mlx import nn
+        except ImportError:
+            self.skipTest("MLX is unavailable")
+
+        class NestedModel(nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.layers = [nn.Sequential(nn.Linear(2, 2)) for _ in range(3)]
+
+        with mx.stream(mx.cpu):
+            model = NestedModel()
+            model.layers[0].freeze()
+            model.layers[2].freeze()
+            self.assertTrue(model.layers[0].trainable_parameters())
+            self.assertEqual(configure_training_mode(model, True), 1)
+            self.assertEqual(
+                [layer.training for layer in model.layers], [False, True, True]
+            )
+
     def test_frozen_layer_after_adapter_stays_differentiable(self):
         model = Model()
         self.assertEqual(configure_training_mode(model, True), 1)
