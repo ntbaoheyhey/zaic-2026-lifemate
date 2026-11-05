@@ -20,7 +20,7 @@ Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar;chưaDriveDes
 P3 retention v11: gain≥2/timeout không tăng; 730tests/RuffPASS; còn finalpreflight4/source/quota/claim.
 P4R1gold+0,292<1→dừng audio;repairgold plan/CLIpreflightPASS,chờsauP2/P3.
 ## Research trong lúc chờ
-Reverse14wrapper PASS299replays/734tests/Ruff;CLI152/source19PASS;plan sauP2/P3/P4/MMR.
+Audit16PASS2450lossboundary/803goldprompt token+bytes;khônglỗitemplate;P11-064;chờquota152.
 MMR+quotaCPU coverage311/285,empty69/76;CLI PASS299queryreplay/727tests/Ruff;goldplan sauP2/P3/P4.
 MMRquota vsquota thêm6/9covered nhưng34/35extra demo toolnames;chưa agentgain;P11-051.
 Reverse source riêng, giữ truncationpriority;chưa agentgain,scorer cần nhãn riêng;P11-062.
