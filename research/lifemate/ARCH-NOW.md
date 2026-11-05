@@ -2,7 +2,7 @@
 - Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T05:38:53+07:00; disk 420 GiB.
 - Follow v13 section 5b and CHONG-QUEN-CONTEXT; no helpers/browser or edits to ENG worktree/claims.
 - Current: T014/T027 complete local assembly67605b41 accepted; plans02/shared E5 configuration unchanged.
-- Next: review T030 terminal handoff, then fixed50 T031 CPU artifacts; no duplicate GPU polling.
+- Next: review T030 terminal handoff, then T032 fixed50 CPU launch preparation; no duplicate GPU polling.
 - Running: T030 acc6/thvy2507/notebook-zaic26-v13-eng-t030-readiness-01 v1; submitted05:16:30; last status05:38:02RUNNING; next status>=05:48:02 VN, ENG owns polling.
 - ARCH has no GPU/Mac model job. Shared claims currently contain only T030 running; disk floor60GiB applies.
 - Waiting on user: TRAIN-target route clarification asked asynchronously earlier; no answer/transfer authority inferred.
@@ -20,8 +20,8 @@
 - T024 KEEP sixliteraltemplate verifier50tasks; T026 baseline50/50success,100calls,0errors/timeouts,P9515.475386s; deprioritize expansion.
 - T004/T016 B3 archival gates failed; no runtime mask. T001 train10050.2381; below80 is not proof of recipe bug.
 - Phase0/1 complete:14-step candidate pipeline,50sources,4dossiers. No v13gain or Phase3/4 completion.
-- Team docs remain DRAFT; latest5518c19 includes acceptedobserver/fullparity; final execution checklist onbus, no Phase4 claim.
-- T031 CPUprep approved with exact6templates: fixed50 history-selector minimalpairs; no model/ToolEnv; B1/GPU first.
+- Team docs DRAFT pushed0524db3; accepted assembly plus execution/evaluation checklists onbus; no Phase4 claim.
+- T031 KEEP50/50valid,20/20semantic; all original histories empty. T032CPUprep approved for single-antecedent baseline; no model yet.
 - BEST main200+MMR30.557644 Kaggleaudio; A30unverified. T020 export is historical; final evidence refresh pending.
 - Schedules audited04:38: oneARCHhourly+oneENGhourly ACTIVE,6legacyPAUSED. ENGheartbeat current; no takeover.
-- last_seen: T001..013 decided; T014 running(CPUonly); T015..026 decided; T027 running(CPUonly); T028 designed; T029 decided; T030 running; T031 approved(CPUonly).
+- last_seen: T001..013 decided; T014 running(CPUonly); T015..026 decided; T027 running(CPUonly); T028 designed; T029 decided; T030 running; T031 decided; T032 approved(CPUonly).
