@@ -186,6 +186,12 @@ class MultiEpochCudaTests(unittest.TestCase):
         self.assertEqual(exposures, [row["pair_ids"] for row in result["journal"]])
 
     def test_every_boundary_one_two_three_epochs_exact_resume_including_skips(self):
+        self.check_every_boundary("sequence_mean")
+
+    def test_token_mean_every_boundary_exact_resume_including_real_amp_skips(self):
+        self.check_every_boundary("token_mean")
+
+    def check_every_boundary(self, reduction):
         for epochs in (1, 2, 3):
             for skips in (False, True):
                 plan = self.plan(epochs)
@@ -202,14 +208,21 @@ class MultiEpochCudaTests(unittest.TestCase):
                 full_name = f"full-{epochs}-{skips}"
                 full = fixture()
                 frozen = full.embedding.weight.detach().clone()
-                result = self.run_core(full, plan, full_name, scaler=scaler())
+                result = self.run_core(
+                    full, plan, full_name, scaler=scaler(), loss_reduction=reduction
+                )
                 expected_draws = (random.random(), torch.rand(5))
                 expected_state = self.state(full_name, plan.total_groups)
                 for boundary in range(plan.total_groups + 1):
                     with self.subTest(epochs=epochs, skips=skips, boundary=boundary):
                         name = f"split-{epochs}-{skips}-{boundary}"
                         self.run_core(
-                            fixture(), plan, name, scaler=scaler(), stop_after=boundary
+                            fixture(),
+                            plan,
+                            name,
+                            scaler=scaler(),
+                            stop_after=boundary,
+                            loss_reduction=reduction,
                         )
                         resumed = fixture()
                         random.seed(999)
@@ -220,6 +233,7 @@ class MultiEpochCudaTests(unittest.TestCase):
                             name,
                             scaler=scaler(),
                             resume=self.root / name / f"attempt-{boundary:06d}",
+                            loss_reduction=reduction,
                         )
                         self.equal(result, final)
                         self.equal(full.state_dict(), resumed.state_dict())
@@ -241,6 +255,237 @@ class MultiEpochCudaTests(unittest.TestCase):
                     result["cursor"]["skipped_updates"],
                     len({1, 3, 6} & set(range(plan.total_groups))) if skips else 0,
                 )
+
+    def close(self, a, b):
+        if isinstance(a, torch.Tensor):
+            torch.testing.assert_close(a, b, rtol=2e-6, atol=2e-8)
+        elif isinstance(a, dict):
+            self.assertEqual(a.keys(), b.keys())
+            for key in a:
+                self.close(a[key], b[key])
+        elif isinstance(a, (list, tuple)):
+            self.assertEqual(len(a), len(b))
+            for x, y in zip(a, b, strict=True):
+                self.close(x, y)
+        else:
+            self.assertEqual(a, b)
+
+    def test_literal_per_token_objectives_and_adamw_updates_both_reductions(self):
+        # Independent per-token oracle, not the core's completion_loss or planner.
+        # Prompt lengths also vary, so total-sequence weighting would fail.
+        self.examples = [
+            ([0, 1, 2, 3], 2),
+            ([1, 2, 3, 4, 5, 6, 0, 1], 3),
+            ([2, 3, 4, 5, 6], 1),
+            ([3, 4, 5, 6, 0, 1], 4),
+            ([4, 5, 6, 0, 1, 2, 3], 1),
+        ]
+        for epochs in (1, 2, 3):
+            for accumulation in (2, 3):
+                for reduction in ("sequence_mean", "token_mean"):
+                    with self.subTest(
+                        epochs=epochs, accumulation=accumulation, reduction=reduction
+                    ):
+                        reference = fixture()
+                        reference.train()
+                        optimizer = torch.optim.AdamW(
+                            [p for p in reference.parameters() if p.requires_grad],
+                            lr=0.01,
+                            weight_decay=0,
+                        )
+                        total = epochs * math.ceil(5 / accumulation)
+                        step, expected, exposures = 0, [], []
+                        for epoch in range(epochs):
+                            order = list(range(5))
+                            random.Random(2026 + epoch).shuffle(order)
+                            for begin in range(0, 5, accumulation):
+                                indices = order[begin : begin + accumulation]
+                                warmup = max(1, math.ceil(total * 0.05))
+                                lr = (
+                                    0.01 * (step + 1) / warmup
+                                    if step < warmup
+                                    else 0.01
+                                    * 0.5
+                                    * (
+                                        1
+                                        + math.cos(
+                                            math.pi
+                                            * (step - warmup)
+                                            / max(1, total - warmup - 1)
+                                        )
+                                    )
+                                )
+                                optimizer.param_groups[0]["lr"] = lr
+                                optimizer.zero_grad(set_to_none=True)
+                                per_row = []
+                                for index in indices:
+                                    ids, offset = self.examples[index]
+                                    tokens = torch.tensor(ids)
+                                    logits = reference(
+                                        input_ids=tokens[:-1].unsqueeze(0),
+                                        use_cache=False,
+                                        logits_to_keep=len(ids) - offset,
+                                    ).logits
+                                    per_row.append(
+                                        F.cross_entropy(
+                                            logits.reshape(-1, 7),
+                                            tokens[offset:],
+                                            reduction="none",
+                                        )
+                                    )
+                                objective = (
+                                    torch.stack([x.mean() for x in per_row]).mean()
+                                    if reduction == "sequence_mean"
+                                    else torch.cat(per_row).mean()
+                                )
+                                objective.backward()
+                                optimizer.step()
+                                expected.append(
+                                    copy.deepcopy(
+                                        {
+                                            "trainable": {
+                                                n: p.detach().clone()
+                                                for n, p in reference.named_parameters()
+                                                if p.requires_grad
+                                            },
+                                            "optimizer": optimizer.state_dict(),
+                                        }
+                                    )
+                                )
+                                exposures.append([f"p{i}" for i in indices])
+                                step += 1
+                        name = f"oracle-{epochs}-{accumulation}-{reduction}"
+                        actual = fixture()
+                        result = self.run_core(
+                            actual,
+                            self.plan(epochs, accumulation=accumulation),
+                            name,
+                            loss_reduction=reduction,
+                        )
+                        for step, expected_state in enumerate(expected, 1):
+                            state = self.state(name, step)
+                            self.close(
+                                expected_state,
+                                {k: state[k] for k in ("trainable", "optimizer")},
+                            )
+                        self.close(reference.state_dict(), actual.state_dict())
+                        self.assertEqual(
+                            exposures, [row["pair_ids"] for row in result["journal"]]
+                        )
+                        self.assertEqual(result["cursor"]["skipped_updates"], 0)
+
+    def test_default_exact_sequence_mean_and_equal_length_token_agreement(self):
+        plan = self.plan(3)
+        for equal_length in (False, True):
+            if equal_length:
+                self.examples = [(tokens, 2) for tokens, _ in self.examples]
+            states = []
+            for reduction in (None, "sequence_mean", "token_mean"):
+                name = f"equal-{equal_length}-{reduction}"
+                model = fixture()
+                self.run_core(
+                    model,
+                    plan,
+                    name,
+                    **({} if reduction is None else {"loss_reduction": reduction}),
+                )
+                states.append(self.state(name, plan.total_groups))
+                recorded = json.loads((self.root / name / "run.json").read_text())
+                checkpoint = json.loads(
+                    (self.root / name / "attempt-000009/checkpoint.json").read_text()
+                )
+                self.assertEqual(
+                    recorded["loss_reduction"], reduction or "sequence_mean"
+                )
+                self.assertEqual(checkpoint["identity"], recorded)
+            self.equal(states[0], states[1])
+            if equal_length:
+                self.close(states[1], states[2])
+            else:
+                self.assertFalse(
+                    torch.equal(
+                        states[1]["trainable"]["head.weight"],
+                        states[2]["trainable"]["head.weight"],
+                    )
+                )
+
+    def test_unknown_reduction_rejects_before_access_or_mutation(self):
+        for mode in (None, "mean", "TOKEN_MEAN", 1, [], {}):
+            model = fixture()
+            before = copy.deepcopy(model.state_dict())
+            rng = (random.getstate(), torch.get_rng_state())
+            with (
+                self.subTest(mode=mode),
+                patch.object(torch, "optim") as optim,
+                self.assertRaisesRegex(ValueError, "Unknown loss reduction"),
+            ):
+                self.run_core(model, self.plan(), "unknown", loss_reduction=mode)
+            optim.AdamW.assert_not_called()
+            self.equal(before, model.state_dict())
+            self.equal(rng, (random.getstate(), torch.get_rng_state()))
+            self.assertFalse((self.root / "unknown").exists())
+
+    def test_changed_or_unspecified_reduction_rejects_before_resume_mutation(self):
+        for variant in ("changed", "run-missing", "checkpoint-missing", "both-missing"):
+            name = f"reduction-{variant}"
+            plan = self.plan(2)
+            self.run_core(fixture(), plan, name, stop_after=1)
+            run = self.root / name / "run.json"
+            checkpoint = self.root / name / "attempt-000001/checkpoint.json"
+            if variant in ("run-missing", "both-missing"):
+                document = json.loads(run.read_text())
+                document.pop("loss_reduction")
+                run.write_text(json.dumps(document))
+            if variant in ("checkpoint-missing", "both-missing"):
+                document = json.loads(checkpoint.read_text())
+                document["identity"].pop("loss_reduction")
+                checkpoint.write_text(json.dumps(document))
+            receipts = {
+                p: p.read_bytes() for p in (self.root / name).rglob("*") if p.is_file()
+            }
+            model = fixture()
+            before = copy.deepcopy(model.state_dict())
+            rng = (random.getstate(), torch.get_rng_state())
+            scaler = torch.amp.GradScaler("cpu", enabled=False)
+            scaler_before = copy.deepcopy(scaler.state_dict())
+            with (
+                self.subTest(variant=variant),
+                self.assertRaisesRegex(ValueError, "identity"),
+            ):
+                self.run_core(
+                    model,
+                    plan,
+                    name,
+                    resume=checkpoint.parent,
+                    loss_reduction="token_mean"
+                    if variant == "changed"
+                    else "sequence_mean",
+                    scaler=scaler,
+                )
+            self.equal(before, model.state_dict())
+            self.equal(rng, (random.getstate(), torch.get_rng_state()))
+            self.equal(scaler_before, scaler.state_dict())
+            self.assertEqual(receipts, {p: p.read_bytes() for p in receipts})
+
+    def test_wrong_completion_count_fails_before_optimizer_step(self):
+        completion_loss = core.completion_loss
+
+        def wrong_count(*args):
+            loss, count = completion_loss(*args)
+            return loss, count + 1
+
+        for reduction in ("sequence_mean", "token_mean"):
+            model = fixture()
+            before = copy.deepcopy(model.state_dict())
+            with (
+                patch.object(core, "completion_loss", side_effect=wrong_count),
+                patch.object(torch.optim.AdamW, "step") as step,
+                self.assertRaisesRegex(ValueError, "target count"),
+            ):
+                self.run_core(model, self.plan(), reduction, loss_reduction=reduction)
+            step.assert_not_called()
+            self.equal(before, model.state_dict())
+            self.assertFalse((self.root / reduction / "journal.jsonl").exists())
 
     def test_changed_plan_data_code_provenance_and_checkpoint_policy_fail_closed(self):
         plan = self.plan()

@@ -265,6 +265,7 @@ def train_epochs(
     output,
     checkpoint_attempts,
     provenance,
+    loss_reduction="sequence_mean",
     device="cpu",
     dtype=None,
     scaler=None,
@@ -278,7 +279,17 @@ def train_epochs(
     output journal; artifacts from legacy one-epoch trainers are not accepted.
     Model construction/initial RNG seeding belong to the caller. Restore resets
     RNG after construction. CUDA numerical and memory parity need later gates.
+
+    sequence_mean preserves the legacy mean of row means. token_mean weights
+    each row by its completion-token count within the accumulation group.
+    Reduction is immutable run/checkpoint identity; older unspecified identities
+    are rejected, including otherwise compatible sequence-mean checkpoints.
     """
+    if type(loss_reduction) is not str or loss_reduction not in (
+        "sequence_mean",
+        "token_mean",
+    ):
+        raise ValueError("Unknown loss reduction")
     import torch
 
     plan = restore_plan(plan.to_dict())
@@ -308,6 +319,7 @@ def train_epochs(
             or not 0 < offset < len(tokens) <= 16384
         ):
             raise ValueError("Invalid complete token example")
+    target_counts = [len(tokens) - offset for tokens, offset in examples]
     device = torch.device(device)
     trained = {n: p for n, p in model.named_parameters() if p.requires_grad}
     if not trained or any(p.dtype != torch.float32 for p in trained.values()):
@@ -324,6 +336,7 @@ def train_epochs(
     identity = {
         "plan": plan.sha256,
         "provenance": provenance,
+        "loss_reduction": loss_reduction,
         "examples": hashlib.sha256(_json(examples).encode()).hexdigest(),
         "code": {
             p.name: _sha(p)
@@ -393,6 +406,7 @@ def train_epochs(
                 for param_group in optimizer.param_groups:
                     param_group["lr"] = group.learning_rate
                 optimizer.zero_grad(set_to_none=True)
+                group_tokens = sum(target_counts[i] for i in group.indices)
                 for index in group.indices:
                     tokens, offset = examples[index]
                     context = (
@@ -401,10 +415,17 @@ def train_epochs(
                         else nullcontext()
                     )
                     with context:
-                        loss, _ = completion_loss(
+                        loss, count = completion_loss(
                             model, torch.tensor(tokens, device=device), offset
                         )
-                    scaler.scale(loss / len(group.indices)).backward()
+                    if type(count) is not int or count != target_counts[index]:
+                        raise ValueError("Completion target count differs from example")
+                    objective = (
+                        loss / len(group.indices)
+                        if loss_reduction == "sequence_mean"
+                        else loss * count / group_tokens
+                    )
+                    scaler.scale(objective).backward()
                 if any(p.grad is None for p in trained.values()):
                     raise ValueError("Missing trainable gradient")
                 before = scaler.get_scale()
