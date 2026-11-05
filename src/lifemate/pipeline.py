@@ -45,7 +45,13 @@ def run_sample(
     tool_filter_mode=None,
 ):
     """One existing environment; includes all history ASR in sample timing."""
-    if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
+    if controller not in {
+        "baseline",
+        "batch-reference",
+        "batch-turns",
+        "native",
+        "plan-execute",
+    }:
         raise ValueError("Unknown controller")
     if asr_context_from_env and asr is None:
         raise ValueError("ASR environment context requires live ASR")
@@ -150,9 +156,13 @@ def run_sample(
             from .native_agent import run_agent as run_native_agent
 
             agent = run_native_agent
+        if controller == "plan-execute":
+            from .plan_execute import run_agent as run_plan_agent
+
+            agent = run_plan_agent
         options = (
             {}
-            if controller in {"baseline", "native"}
+            if controller in {"baseline", "native", "plan-execute"}
             else {"history_format": controller.removeprefix("batch-")}
         )
         if ask_continues:

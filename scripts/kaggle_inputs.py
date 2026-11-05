@@ -46,6 +46,7 @@ def find_bundle(root, kind):
         "research-asr": "research-manifest.json",
         "research-agent": "research-manifest.json",
         "checkpoint-pair": "research-manifest.json",
+        "plan-execute": "research-manifest.json",
     }
     result = []
     for marker in Path(root).rglob(markers[kind]):
@@ -56,7 +57,13 @@ def find_bundle(root, kind):
                 and (candidate / "dev-a-input/bundle.json").is_file()
                 and (candidate / "setup/materialize_cuda_package.py").is_file()
             )
-        elif kind in {"llm-train", "research-asr", "research-agent", "checkpoint-pair"}:
+        elif kind in {
+            "llm-train",
+            "research-asr",
+            "research-agent",
+            "checkpoint-pair",
+            "plan-execute",
+        }:
             candidate = marker.parent
             valid = (candidate / "config.json").is_file()
         else:
@@ -164,13 +171,15 @@ def prepare_input(input_root, temporary, kind, external_weights=None):
             "manifest": manifest,
             "samples": len(ids),
         }
-    if kind in {"research-asr", "research-agent", "checkpoint-pair"}:
+    if kind in {"research-asr", "research-agent", "checkpoint-pair", "plan-execute"}:
         manifest = verify_files(bundle, "research-manifest.json")
         sys.path[:0] = [str(bundle / "scripts"), str(bundle / "src")]
         if kind == "research-asr":
             from research_asr_context import verify_input
         elif kind == "checkpoint-pair":
             from v13_checkpoint_pair import verify_input
+        elif kind == "plan-execute":
+            from plan_execute_experiment import verify_input
         else:
             from research_agent_pair import verify_input
 

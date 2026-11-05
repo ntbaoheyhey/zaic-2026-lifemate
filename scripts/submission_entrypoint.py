@@ -113,9 +113,12 @@ def runtime_config(config):
         **dict.fromkeys(BOOLEAN_FLAGS, False),
         **config,
     }
-    if result["controller"] not in {"native", "baseline"} or result["timeout"] != 30:
+    if (
+        result["controller"] not in {"native", "baseline", "plan-execute"}
+        or result["timeout"] != 30
+    ):
         raise ValueError(
-            "Only native/baseline with a hard 30-second budget is supported"
+            "Only native/baseline/plan-execute with a hard 30-second budget is supported"
         )
     if (
         any(
