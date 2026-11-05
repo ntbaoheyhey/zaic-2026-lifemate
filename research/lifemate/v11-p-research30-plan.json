@@ -1,0 +1,20 @@
+{
+  "id": "P11-Research30",
+  "created_at": "2026-11-05T13:34:26+07:00",
+  "question": "After all three P2 audio rejections, which false-empty cases persist across E5/BM25/quota/anchor and across gold/audio, and do changed demonstrations ever rescue them?",
+  "trigger": "BM25 falseempty12vs8 fails gate;quota10/anchor9 also leave empty actions. Need distinguish shared from policy-specific cases before further work.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "scope": "Motivates overlap comparison only; does not establish why a tool agent stops."
+  },
+  "method": [
+    "Use only complete152 gold/audio scored outputs for E5/BM25/quota/anchor; verify prediction/run/source hashes and identical IDs.",
+    "Count intersections, union and gold/audio transitions of false-empty sets; inspect existing traces for EOS versus rejected calls.",
+    "Report descriptive outcomes only, no new inference policy, thresholds, reruns, sample targeting or training on dev-A.",
+    "Leave activeP4repair untouched and return to it immediately on completion."
+  ],
+  "budget_minutes": 45
+}

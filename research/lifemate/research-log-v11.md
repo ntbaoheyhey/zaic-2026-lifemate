@@ -13,7 +13,9 @@ Anchor gold: nhóm sai tool đóng góp+3,272đ, sai argument+2,961đ;7mẫu t�
 
 Kiểm train/deploy:2450completion khớp offset/count;803prompt khớp byte/token;598case quota/anchor khớp tokenID/messages/selection/count xuyên host và pinned runtime. Submission dispatcher dùng chung worker P3, public/Docker khóa arm;758tests/RuffPASS;CPU2thêmMMR/reverse12callsPASS. Frozen repair chỉ chạm1gold/2audio; P4live đang chạy. Không suy chất lượng từ CPU hoặc trần sửa lỗi.
 
-Bước tiếp: P2 cả3arm đãloại; P4repair gold152 đang chạy; saujob trảR. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Bằng chứng: P-FINDINGS tớiP11-118.
+Falseempty: cả3arm audio cùng cứu2/8mẫu E5 sang đúnghoàntoàn,6mẫu cònrỗng; lại sinh6/4/3lỗirỗngmới. Đây là mô tả, không hướng dẫn train trên dev-A.
+
+Bước tiếp: P2 cả3arm đãloại; P4repair gold152 đang chạy; saujob trảR. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Bằng chứng: P-FINDINGS tớiP11-120.
 
 ## R
 Chờ R cập nhật mục riêng.
