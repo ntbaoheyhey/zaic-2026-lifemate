@@ -29,15 +29,11 @@ from multi_epoch_plan import (
     restore_plan,
 )
 from train_lora_cuda import completion_loss
+from train_lora_cuda import digest as _sha
 
 
 def _json(value):
     return json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False)
-
-
-def _sha(path):
-    with Path(path).open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
 def _tensor_sha(value):
@@ -339,6 +335,9 @@ def train_epochs(
         },
         "checkpoint_attempts": boundaries,
         "model": repr(model),
+        # Optimizer state uses positional integer IDs, not parameter names.
+        # Sorting the tensor-identity dict alone cannot bind moments to names.
+        "optimizer_parameter_names": list(trained),
         "tensors": {
             n: [list(p.shape), str(p.dtype), str(p.device)]
             for n, p in model.named_parameters()

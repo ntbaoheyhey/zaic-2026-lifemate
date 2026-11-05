@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T02:43:46+07:00; main codex/lifemate-autopilot; disk424GiB.
+- Updated: 2026-11-06T02:48:49+07:00; main codex/lifemate-autopilot; disk424GiB.
 - Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
 - BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
 - T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
@@ -7,7 +7,7 @@
 - T-001 COMPLETE100:50.238095,CI[40.8914,59.5848],43success,0timeouts/errors,p9519.304s; Mac lock released00:29.
 - External acc5 COMPLETE00:16; overdue unknown claim released under v7.2. No ENG Kaggle job.
 - Outputs: outputs/v13-eng/phase0-01,t001-dfit-01,t002-render-01,t003-eval-01,t001-score-01,t005-readiness-01.
-- last_seen: T-001 decided,T-002 decided,T-003 decided,T-004 decided-reject(ARCH),T-006 decided(ARCH),T-007 running(ENG),T-005 running(ENG),T-009 decided(ARCH CPU),T010decidedKEEP,T011decidedKEEP.
+- last_seen: T001-004decided,T005running,T006decided,T007running,T008-011decided,T012measured,T013decided-docs,T014designed-only.
 - Schedule lifemate-v13-eng-hourly-work ACTIVE; all legacy schedules PAUSED.
 - Section5b caps removed; retain one Mac model lock,oneGPU/account claims,disk60GiB,protected paths,legality,ticket gates.
 - Unrelated untracked files preserved; no ARCH state/worktree/job edits.
@@ -25,4 +25,4 @@
 - T010 audit2450/803PASS groups307/614/921,tail2; finalreport02; explicitCUDA/MLXLRunits preserve exactrounding;final942tests7skips/Ruff/formatPASS; pushed c9129d4.
 - T011 KEEP exact2450/803 E5/MMR; E5fileSHAoriginal;65981targets both; maxprompt8066/8715;948tests7skips/RuffPASS; pushed93e618d; ARCHindependent47pins/178ASRretokenPASS; terminal model reports pending.
 - T009 coverage addendum: original70sources lack164suffixsteps;108new add455; potential3069pairs includes unchanged178ASR; no data/train approval.
-- T012 measured:9CPUtests/42resume boundaries,948full-data tests7skips/Ruff/formatPASS; ARCHreview pending; no CUDA/model authority.
+- T012 report02:ordered-name/py3.10fix;948fulltests7skips+30torchCPU(10T012,42resume)/RuffPASS; ARCHre-review pending.

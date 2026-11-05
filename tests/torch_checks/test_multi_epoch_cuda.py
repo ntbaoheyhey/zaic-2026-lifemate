@@ -266,6 +266,39 @@ class MultiEpochCudaTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.run_core(fixture(), plan, "changed", resume=resume)
 
+    def test_equal_shaped_parameter_registration_reorder_rejected_before_restore(self):
+        # ARCH independent counterexample: sorted tensor metadata and optimizer
+        # integer IDs are identical although the names' moment mapping differs.
+        class Toy(torch.nn.Module):
+            def __init__(self, reverse=False):
+                super().__init__()
+                for name in ["b", "a"] if reverse else ["a", "b"]:
+                    values = torch.arange(49, dtype=torch.float32).reshape(7, 7)
+                    self.register_parameter(
+                        name,
+                        torch.nn.Parameter(values * (0.003 if name == "a" else -0.005)),
+                    )
+                self.dropout = torch.nn.Dropout(0.2)
+
+            def forward(self, input_ids, use_cache, logits_to_keep):
+                x = self.dropout(F.one_hot(input_ids, 7).float())
+                logits = x @ self.a + torch.roll(x, 1, -1) @ self.b * 0.37
+                return SimpleNamespace(logits=logits[:, -logits_to_keep:])
+
+        plan = self.plan(3)
+        self.run_core(Toy(), plan, "order", stop_after=1)
+        reversed_model = Toy(True)
+        self.assertEqual(repr(Toy()), repr(reversed_model))
+        before = copy.deepcopy(reversed_model.state_dict())
+        python_rng, torch_rng = random.getstate(), torch.get_rng_state()
+        with self.assertRaisesRegex(ValueError, "identity"):
+            self.run_core(
+                reversed_model, plan, "order", resume=self.root / "order/attempt-000001"
+            )
+        self.equal(before, reversed_model.state_dict())
+        self.equal(python_rng, random.getstate())
+        self.equal(torch_rng, torch.get_rng_state())
+
     def test_state_corruption_and_missing_optimizer_scaler_rng_rejected_before_mutation(
         self,
     ):
