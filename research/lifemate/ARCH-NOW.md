@@ -1,5 +1,5 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T02:00:16+07:00; disk 425 GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T02:08:04+07:00; disk 425 GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
 - Phase 0/1 COMPLETE: 14-step pipeline, 44 sources, four dossiers; no v13 candidate gain.
 - Current: T010 CPU plan and T011 paired render artifacts KEEP; both reviewed independently.
@@ -12,7 +12,7 @@
 - T010: 942 tests/7 skips/Ruff; independent60configs/1417resume boundaries/502skips; no optimizer/RNG integration yet.
 - T011: 948 tests/7 skips/Ruff; 47pins,2450ordered pairs/803sources; E5 exact original;178ASR token boundaries verified.
 - T011 artifacts: outputs/v13-eng/t011-pairs-01/; both65981target tokens; MMRmax8715; original partial rows retained.
-- T009: all911eligible sources/2891gold pairs fit16384+256reserve E5/MMR; no schema compression needed; RAM unmeasured.
+- T009: full911gold2891 fits16384; missing164suffix steps in70old sources +455steps in108new; retain178ASR if coverage-only.
 - T001 train100 score50.2381,43successes,0timeouts; diagnostic80 fails, not proof of recipe bug.
 - T006 selected200 consumed1600/2450pairs,751/803sources,239complete gold; historical307 consumed all2450.
 - T008: 6semantic errors/4plausible equivalent plans in10complete-exposure failures; official scores unchanged.
@@ -21,6 +21,6 @@
 - Eligible train911; heldout union170; main803. Original2272gold pairs cover803sources but only733terminal rows.
 - Main BEST remains main200+MMR30.557644; A30 unverified; no v13 promotion or full training approved.
 - Outputs: shared v13 ticketsT001..011, dossiers, SOURCES, PIPELINE-SPEC(CANDIDATE), DECISIONS; docs/team/WORKSTREAMS draft.
-- ARCH docs pushed1af01fe; T011 decision/updated workstreams pending milestone commit; unrelated INBOX-R/output preserved.
+- ARCH docs pushed1b43014; T009coverage addendum pending milestone commit; unrelated INBOX-R/output preserved.
 - Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat active01:58; no ARCH model/GPU job.
 - last_seen: T001..004 decided; T005 running; T006 decided; T007 running; T008..011 decided.
