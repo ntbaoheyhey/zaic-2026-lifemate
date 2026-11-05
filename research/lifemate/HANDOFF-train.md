@@ -30,3 +30,7 @@
 - R3 prior48/64mainGold;16nguồnthiếu đều goldref>8072,8/16firstprompt cũng>8072. Báocáo outputs/v11-r3-prior-coverage-cpu-01.json,outputs/v11-r3-fullschema-gold-length-cpu-01.json,outputs/v11-r3-firstprompt-bound-cpu-01.json. Chưa modelyield,khôngđổi gate15%.
 - Khi tiếp tục:đọc INBOX-R/R-NOW/v11,kiểmđĩa/claims/lock vàpart0output;queue bằngrecord mới nếuchưa chạy;đủ4part mớicollect;post-audit trướcSFT. Khôngtựtrainfull.
 - Pause record outputs/v11-r-pause-20261105-0834.json;R schedule vắngtrongregistry,L PAUSED;khôngtạolịchmới.
+
+## R tiếp tục v11 — 2026-11-05T04:16:27+00:00
+- User cho tiếp tục;user_paused=false. R-NOW là trạng thái hiện hành;48/64 nguồn R3 đã xong,giữ waiter74379 cho part3 sau P quota audio. Không chạy lại output cũ.
+- R17 CPU đã lưu R11-0081;R18 chỉ audit trace trong lúc chờ. Không có claim Kaggle mở;đĩa451GiB. Lịch R không còn trong inventory;không tạo lịch mới.

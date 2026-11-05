@@ -1,4 +1,4 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T04:07:50+00:00
+# R-NOW — v11 ACTIVE — 2026-11-05T04:17:59+00:00
 - Vai trò R tại worktree train;user_paused=false;INBOX khôngmục mới;claim Kaggle0;đĩa451GiB.
 - Pquotaaudio giữMac73891 đến12:59:46VN;Rpart3 waiter74379/session76260 chờ;khôngmodelR.
 - Bước kế tiếp:part3 sauPquotaaudio→collect đủ64 vàCPUaudit;khôngchạy lại phầnxong/khôngxétcổngpartial.
@@ -22,7 +22,7 @@
 - Code729full unittest(LIFEMATE_DATA_ROOT=data)+Ruff527PASS;R7parity/R16math ready;chưa modelprobe.
 - R5 phải chờ R3/R7,khóa prompt và budget theo runtime;≤1h Mac/≤2GPUh;checkpoint theo heldout150 agent CIlo>0.
 - Heldout150 control plan outputs/v11-r5-main-h150-launch-plan-01.json đã kiểm disjoint;chưa modelrun.
-- ResearchR17 CPU≤45phút:oracletoolset vẫn sai multiset;phân biệt thiếuaction/thừa read/lặp call trên48mẫu;khôngđổi gate.
+- R18 CPU:69/70thiếu call dừng1token,không hếtbudget;R19≤45phút kiểm targetEOS/continue trùngprompt main+R4.
 - R3expansionprotocol CPU2(2env/8tasks/911pool)PASS;chặnpartial/tamper/gate38vs39;chưaKaggle/khônglaunch.
 - R6 chưa mở;đánh giá agent,không chỉCER;main Mac audio23,8633/gold31,4693;không suy T4/A30.
 - Không claim Kaggle mở;đĩa451GiB NORMAL. Theo kiểm API trước:không còn lịchR,Lpaused;không tạo lịch mới.

@@ -11,3 +11,10 @@ After each complete part, run `scripts/r11_audit_rationalization.py` with that i
 - Do not automatically discard gold duplicates: repeated difficult examples may alter weighting. A controlled SFT comparison needs actual R3 results and all R5 prerequisites. No extra training arm is authorized by this audit alone.
 
 CPU2 gold fixtures verify the checker; they do not estimate model recovery or novelty. Full-schema rendering is separately checked by the inference renderer and source-family exclusion.
+
+## R19: terminal/continuation consistency (CPU first, after R18)
+
+Recorded48 R3 sources contain70 hinted rollouts missing expected calls;69 stop with an empty one-token response while turn/call/time budgets remain. This is a measured behavior, not its cause. ReAct (Yao et al.,2022), https://arxiv.org/abs/2210.03629, says action-plan tracking can help interleaved action generation; it does not establish that a reminder improves this model.
+
+Before any extra model arm, group the existing rendered main/R4 pairs by exact prompt, without labels in the grouping key. Measure conflicting terminal versus continuation completions and different continuation targets. Verify renderer and dataset hashes and train partitions. Control is the existing frozen recipe; keep criterion for a data correction is an exact conflicting prompt with replay evidence that one target is invalid. No conflicts means close this CPU branch without recipe or sampler changes. A future model arm requires a separately frozen train-heldout control and quality gate after R3/R7; this audit does not authorize a runtime change.
+
