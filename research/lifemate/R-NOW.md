@@ -20,3 +20,4 @@
 - R5renderE5 xong1181trajectory/565sources,3658pairs,93empty;324overlong whole dropped;source-family excluded;chưa train.
 - CPUdefault parity D↔R152 prompt/call/hash/fewshot/stop exact;outputs/v11-r1-default-parity-01.json;tests688PASS.
 - R16:boundedMac supervisor692unittest+Ruff503PASS;R1command ready,chưa load model khi Pgiữkhóa.
+- R17:collectorR3 ready;697unittest+Ruff505PASS;R7backward probe queued tại r11-training-feasibility.md.

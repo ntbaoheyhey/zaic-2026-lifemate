@@ -1,0 +1,13 @@
+# R7 — MLX backward feasibility (queued after R1/R3)
+
+Measured failure: both historical BF16/4-bit LoRA16 smoke jobs failed at gradient materialization with `metal::malloc Resource limit (499000) exceeded` (R11-0015).
+
+Question: does enabling training-mode sequential GDN in frozen layers create unnecessary graph resources? Apple source uses `use_kernel=not self.training`; the ops path loops over every token. MLX docs say extremely large lazy graphs can be costly. This is a hypothesis, not a proven cause.
+
+- Control: main MLX4-bit, rank4/dropout0 LoRA, same input/seed, blanket train mode; begin with a tiny32/128-token synthetic feasibility input, not a quality evaluation.
+- Treatment: only completely frozen prefix layers use eval/kernel mode, trainable suffix stays in train mode. Compare logits/loss at initialization and gradients where both complete; relative tolerance1e-3. Never use a kernel without a derivative on a trainable recurrent layer.
+- If still infeasible at a representative whole training prompt, separately probe LoRA on last full-attention layer only; this changes adapter capacity, so it cannot serve as the matched remedy for LoRA16.
+- Keep only if gradients are finite/nonzero, update changes adapter only, initial parity passes, and a real whole prompt completes under Mac budget. No quality claim from loss. No truncated prompt enters SFT data.
+- Pilot still requires R3 yield decision and frozen R1/P prompt; select by heldout150 agent CI95 lower bound>0. No full training without exact user command.
+
+Sources: Apple/ml-explore (2025 source, accessed2026), [qwen3_next.py](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/qwen3_next.py), [gated_delta.py](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/gated_delta.py), [lazy evaluation](https://github.com/ml-explore/mlx/blob/main/docs/src/usage/lazy_evaluation.rst). Snapshots and SHA256: `outputs/v11-r5-mlx-research-01/manifest.json`.

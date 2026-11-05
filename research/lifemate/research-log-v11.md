@@ -7,5 +7,7 @@
 - Heldout R2 hiện là fastE5:16/35field copyable;không gọiđây là mainheldout.
 - R3:STaR (Zelikman et al.,2022),https://arxiv.org/abs/2203.14465: gợi ýđápán khi sai rồi chỉtrain kếtquảđúng. Pilot64train×4 frozen; bỏhint trướcSFT;gate mớiđúng≥15%.
 - R4:3128quỹđạo/782nguồn qua replay/hash,4.43x gồm gốc;30numeric/2timeshift,120empty. Loại12hashsai;alias cóthể thiếutựnhiên;text-only,chưaTTS/chưagain.
-- Tiếp:R1 main gold/audio khi PnhảMac, rồi R3;CPU rendererR5 cần cân bằngempty72/911,loại demonstration cùngnguồn.
-- Evidence:R-FINDINGS R11-0001..0011;outputs/v11-r1-tool-filter-cpu-01/report.json;outputs/v11-r2-argument-audit-02/report.json.
+- R5 CPU render:1181quỹđạo/3658cặp,93empty=7,87%;train7,90%;loại324quỹđạoquádài,không cắt target,không tự-minh-họa;chưa train.
+- MLX:Apple gated_delta/qwen3_next dùng vònglặp token khi train;frozenprefix cũng bịmodel.train bật. Đây là giảthuyết lỗi499000,cần smoke parity/finitegrad;nguồn vàcổng ở r11-training-feasibility.md.
+- Tiếp:R1 main gold/audio khi PnhảMac rồi R3;collector kiểm đủ4part64×4+greedy trước cổng15%.
+- Evidence:R-FINDINGS R11-0001..0016;outputs/v11-r1-tool-filter-cpu-01/report.json;outputs/v11-r2-argument-audit-02/report.json.
