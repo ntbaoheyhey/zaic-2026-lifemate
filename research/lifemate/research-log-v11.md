@@ -22,3 +22,7 @@
 - R57–R63:main/R4 khôngtrùng whole supervision;72pairs trùng,1952traj/5892pairs. Empty7.89%traj/2.61%pairs làkhác đơnvị,khôngsuy lỗi. Lee etal.(ACL2022),https://aclanthology.org/2022.acl-long.577/ chỉgợiýaudit,khôngchứngminhđổi sampler. R7 thêm max8068gate;R5fixedtrainerCPU717testsPASS,chưa realtrain.
 
 - R64–R67:part1 newcorrect13/64,6fit/3fitrescued. R14 cả32mẫu:14unique,9gold exact,5fuzzyarg-only;thiếu từ ở3field(kể cảkhông đường). Proxy success/hashkhông chứngminh semantic novelty;giữ gate/data,aggregate64 trướcquyếtđịnh. Nguồn STaR nhưtrên.
+
+- R70–R71:R15 upstream PR1870/2021 (adityak74/kru2710shna,2026) cóchunkedGDN;CPUleaf/actualparametergradient failstrong/extreme,khôngadopt. GiữR7plan02;chi tiết r11-chunked-gdn-audit.md.
+
+- R72–R74:R16 dùng tích suygiảm qua inverse bidiagonal thay logratio;CPU14/14 gradientPASS,max9.03e-7;defaultoff,724tests/RuffPASS. Chưa modelprobe;R3/R7 trước,kiểm FP16/shape thật trong lúc chờP.
