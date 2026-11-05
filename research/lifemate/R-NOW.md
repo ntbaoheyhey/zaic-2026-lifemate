@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T18:59:53+07:00
-- R/worktree train;user_paused=false;disk451GiB;all R3expansion/CUDApilot remote jobs COMPLETE,claims terminal. Do not poll/repush.
-- ACTIVE Mac: v11-r5-step4-h150-e5-30s-01,supervisor pid11069,start11:35:59UTC,deadline12:34:19UTC,3500s cap;75/150 verified at 2026-11-05T18:59:53+07:00.
-- Next: finish+score step4;yield Pcleanup5min via handoff;then launch/score fixedstep8 using outputs/v11-r5-{launch-adapter,score-complete}-01.py --step 8.
+# R-NOW — v11 ACTIVE — 2026-11-05T19:31:12+07:00
+- R/worktree train;user_paused=false;disk452GiB;all R3expansion/CUDApilot remote jobs COMPLETE,claims terminal. Do not poll/repush.
+- Macfree: step4 COMPLETE150 at12:24:08UTC;score24.6141414=control,delta0 CI[0,0],all150scoresidentical,gateFAIL;report outputs/v11-r5-step4-h150-comparison-01.json.
+- Next: Pcleanup/build PID21124 owns disklock(deadline20:10VN);wait release then fixedstep8 via outputs/v11-r5-launch-adapter-01.py --step 8,pinnedPYTHONPATH.
 - Commands use PYTHONPATH=outputs/v11-r5-runtime-pinned-01:scripts ../../.venv-full/bin/python;actual19sourceSHA+modelmetadata step4 match control.
 - Fixed evaluation plan: outputs/v11-r5-adapter-evaluation-plan-01.json;each job3500s,shared mkdir Maclock;check P handoff before nextclaim,never end while Rjob running.
 - Control150 COMPLETE24.6141414 Macgold TRAINheldout,0timeouts/errors;outputs/v11-r5-main-h150-complete-01/report.json;118original+32exactruntime/actualcalls/hash verified.
@@ -18,8 +18,8 @@
 - R1stopped:goldDelta+0.2924 CI[-2.6974;3.3189],noaudio/Kaggle. R2unsupportedID0,17/38fieldcopyable;retrygatefails. R8fail.
 - R4grounded03:3092trajectories773sources,replay/hashPASS;252ungroundedaliasesremoved. R4render01 invalid7targetconflicts;usegrounded02 only.
 - R7MLXtrainingparityfailed128tokens;R16/26/27attempts not adopted. CUDAindependent4stageprobe passed,not a quality result;do not rerun failed approaches.
-- R6pending afterR5/Macfree. Existingcontext200MacagentfailedDelta-1.774;do not repeat. R30audio/goldgap7.606 is descriptive,not recoverablegain guarantee.
+- R37CPUdone:148/150predictions identical,2callsequences differ;both7module deltas nonzero,all14tensors changed4to8;not full4Blogittrace. Findings0175;fixedstep8 unchanged.
 - R36prepared scripts/r11_asr_alternatives.py;fixedTRAIN16 plan outputs/v11-r6-asr-pair-train16-plan-02.json;7newtests/full790/Ruff558PASS. AfterR5/Pcleanup only;noASRmodelrun.
-- ResearchR35/R36CPUdone;findings0170. Pilot108/443goldtoolinstancesexposed,descriptive. SampledASRAPI feasible,notrankednbest;no recovery/gain measured.
+- ResearchR35/R36done;findings0173. Finaldecision helper outputs/v11-r5-summarize-agent-01.py requires both complete. ASRsamplerCPUverified;no actualaudio/gain measured.
 - LịchR absent(localinventory+APIverified atpause);Lpaused;never create replacement. Nohelpers/browser/Pstate/job edits;fulltrain needs exact user command train full.
-- Journals one/run,outputs immutable,stateatomic;beforecodecommit fullunittest LIFEMATE_DATA_ROOT=data +Ruff. Lastdocs push3e990ac;pendingdocs only.
+- Journals one/run,outputs immutable,stateatomic;code692b26e pushed(full790/dataCPU+Ruff558PASS);pendingdocs/journal only. No code changes after plan02 freeze.
