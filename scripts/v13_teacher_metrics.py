@@ -2,6 +2,7 @@
 
 import json
 import re
+from itertools import pairwise
 
 
 def normalized(text):
@@ -39,8 +40,14 @@ def semantic_signature(calls, catalog):
     return tuple(actions)
 
 
-def multi_record_bindings(request, observations, catalog):
+def multi_record_bindings(request, observations, catalog, *, generation_indices=None):
     """Count only uniquely request-identified IDs from prior typed read records."""
+    if generation_indices is None:
+        generation_indices = list(range(len(observations)))
+    if len(generation_indices) != len(observations) or any(
+        a > b for a, b in pairwise(generation_indices)
+    ):
+        raise ValueError("Invalid generation boundaries")
     seen, matches = [], []
     request = normalized(request)
     for index, step in enumerate(observations):
@@ -53,7 +60,9 @@ def multi_record_bindings(request, observations, catalog):
             if not isinstance(ref, str) or not isinstance(value, str) or "." not in ref:
                 continue
             namespace, collection = ref.split(".", 1)
-            for previous in seen:
+            for previous_index, previous in seen:
+                if generation_indices[previous_index] >= generation_indices[index]:
+                    continue
                 old = previous["action"]
                 if (
                     old["name"].split(".")[0] != namespace
@@ -97,9 +106,30 @@ def multi_record_bindings(request, observations, catalog):
                             "xref": ref,
                             "value": value,
                             "candidates": len(records),
+                            "observation_step": previous_index,
+                            "observation_generation": generation_indices[
+                                previous_index
+                            ],
+                            "action_generation": generation_indices[index],
                         }
                     )
                     break
         if step["result"].get("ok") is not False:
-            seen.append(step)
+            seen.append((index, step))
     return matches
+
+
+def generation_boundaries(solution):
+    """Recover when observations became visible from the immutable raw completions."""
+    from v13_teacher import parse_calls
+
+    indices, calls = [], []
+    for index, text in enumerate(solution["generations"]):
+        batch = parse_calls(text)
+        calls.extend(batch)
+        indices.extend([index] * len(batch))
+    if calls != solution["actual_calls"] or calls != [
+        step["action"] for step in solution["observations"]
+    ]:
+        raise ValueError("Generated calls do not align with actual observations")
+    return indices

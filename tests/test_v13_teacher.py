@@ -13,7 +13,12 @@ from v13_teacher import (
     solver_messages,
     verify_solutions,
 )
-from v13_teacher_metrics import multi_record_bindings, semantic_signature
+from v13_teacher_metrics import (
+    generation_boundaries,
+    multi_record_bindings,
+    semantic_signature,
+)
+from v13_teacher_report import complete_slots
 
 
 def wrapped(name, **arguments):
@@ -42,6 +47,14 @@ class Backend:
 
 
 class TeacherPilotTests(unittest.TestCase):
+    def test_report_requires_exact_fixed_denominator_without_replacements(self):
+        sources = [{"id": f"s{i}"} for i in range(50)]
+        rows = [{"id": f"s{i}:{variant}"} for i in range(50) for variant in (0, 1)]
+        self.assertEqual(len(complete_slots(rows, sources)), 100)
+        for invalid in (rows[:-1], rows[::-1], rows[:-1] + rows[:1]):
+            with self.assertRaises(ValueError):
+                complete_slots(invalid, sources)
+
     def test_builder_never_sees_post_write_observations(self):
         catalog = {"read": {"kind": "read"}, "write": {"kind": "write"}}
         steps = [
@@ -99,6 +112,38 @@ class TeacherPilotTests(unittest.TestCase):
         self.assertEqual(
             multi_record_bindings("Delete Budget", steps[::-1], catalog), []
         )
+        self.assertEqual(
+            multi_record_bindings(
+                "Delete Budget", steps, catalog, generation_indices=[0, 0]
+            ),
+            [],
+        )
+        self.assertEqual(
+            len(
+                multi_record_bindings(
+                    "Delete Budget", steps, catalog, generation_indices=[0, 1]
+                )
+            ),
+            1,
+        )
+
+    def test_generation_boundaries_preserve_batches_and_reject_misalignment(self):
+        calls = [
+            {"name": "light.list", "arguments": {}},
+            {"name": "light.set", "arguments": {"id": "l1", "power": "on"}},
+        ]
+        solution = {
+            "actual_calls": calls,
+            "observations": [{"action": call} for call in calls],
+            "generations": [
+                wrapped("light.list") + wrapped("light.set", id="l1", power="on"),
+                "Done",
+            ],
+        }
+        self.assertEqual(generation_boundaries(solution), [0, 0])
+        solution["actual_calls"] = calls[:1]
+        with self.assertRaises(ValueError):
+            generation_boundaries(solution)
 
     def test_current_gold_and_builder_context_never_enter_solver(self):
         visible = item()

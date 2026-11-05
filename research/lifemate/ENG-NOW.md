@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T00:49:28+07:00; main codex/lifemate-autopilot; disk428GiB NORMAL.
+- Updated: 2026-11-06T01:01:13+07:00; main codex/lifemate-autopilot; disk426GiB NORMAL.
 - Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
 - BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
 - T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
@@ -13,6 +13,8 @@
 - Unrelated untracked files preserved; no ARCH state/worktree/job edits.
 - T-005 ready: frozen plan497491ed; CPU2PASS2;927tests7skips/RuffPASS; weights verified; launch authorized.
 - T-005 run: outputs/v13-eng/t005-pilot-01; one journal/100fixed slots; ARCH audit required after completion.
-- T-007 designed only: verify historical307adapter and propose paired200/307 Kaggle route; no model run.
-- Next: recover307adapter provenance and submit exact paired route; monitor T-005 local journal.
+- Next: finish T007 CPU2/fulltests, publish final freeze to ARCH, then claim/source-access before authorized push.
 - T-005 active PID86955/session99277; start00:49; warmuppeak7.834GiB; fresh927tests7skips/RuffPASS before commit.
+- T005 metrics frozen: outputs/v13-eng/t005-metrics-01;11testsPASS; generation boundaries preserved, no partial outcome read.
+- T007 finalfreeze: outputs/v13-eng/t007-readiness-01/freeze.json;manifest32452620;CPU2/preflight4PASS;932tests7skips/RuffPASS.
+- Waiting ARCH final approval T007 before model/push; quota/source access readiness next.
