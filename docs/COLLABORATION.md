@@ -1,58 +1,52 @@
-# Cùng phát triển LifeMate
+# Collaborating on LifeMate v13
 
-Nhánh tích hợp là `codex/lifemate-autopilot`. Teammate có thể đọc code, sửa module, chạy test và mở PR trong khi P/R vẫn tiếp tục công việc hiện tại.
+Use `codex/lifemate-autopilot` as the integration branch. The [workstream plan](team/WORKSTREAMS.md) divides data, training, agent, ASR, evaluation and release ownership; owner fields are left blank for the team. The retained baseline is main200 + MMR + ASR2. The v13 candidate is **not locked**, and Phase4 remains open.
 
-## Clone và tạo nhánh riêng
+## Start a branch and environment
 
 ```bash
 git clone --branch codex/lifemate-autopilot https://github.com/ntbaoheyhey/zaic-2026-lifemate.git
 cd zaic-2026-lifemate
-git switch -c codex/lifemate-ten-viec
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -e . ruff
+git switch -c codex/lifemate-name-task
 ```
 
-Thay `ten-viec` bằng tên mình và việc đang làm. Nhận một Issue hoặc thống nhất phạm vi module với nhóm trước khi sửa. Code P/R đã commit và push được tích hợp định kỳ; thay đổi đang làm trong worktree R sẽ lên nhánh chung sau khi R hoàn tất.
+Use the pinned [environment recipes](team/ENVIRONMENTS.md), including a separate CPU torch environment where needed. Set `LIFEMATE_DATA_ROOT` to your copy of the authorized kit. Keep its contents outside Git. No model weights are needed for synthetic unit fixtures. Full-data tests require the kit; report all skips.
 
-## Test trên máy mình
+Read the [README](../README.md), [v13 process](../research/lifemate/codex-v13.md), current ticket and source evidence before changing a component. ARCH reviews mechanisms and acceptance criteria; ENG executes approved work and owns release selection. A teammate should claim a scoped workstream task rather than starting a duplicate coordinator. The old P/R prompts describe earlier phases.
+
+## Run checks and propose changes
 
 ```bash
 export LIFEMATE_DATA_ROOT='../train+public_test'
-PYTHONPATH=src:scripts .venv/bin/python -m unittest discover -s tests
-.venv/bin/ruff check .
-.venv/bin/ruff format --check .
+PYTHONPATH=src:scripts .venv-full/bin/python -m unittest discover -s tests
+.venv-lint/bin/ruff check .
+# Format-check the Python files changed by this PR.
+.venv-lint/bin/ruff format --check path/to/changed_file.py
 ```
 
-Đổi đường dẫn data cho đúng máy mình. Thư mục phải có `train/` và `public_test/`, gồm catalog và runtime BTC. Nếu chưa có kit, không đặt biến này; test cần data sẽ skip và phải ghi rõ khi mở PR. Không cần tải model để sửa code hoặc chạy test tổng hợp.
-
-## Đọc gì trước khi sửa
-
-1. Đọc [README](../README.md) để biết cấu hình và kết quả hiện tại.
-2. Đọc [AGENTS](../AGENTS.md), rồi [HANDOFF P](../research/lifemate/HANDOFF.md) và [HANDOFF R](../research/lifemate/HANDOFF-train.md) để tránh làm trùng. AGENTS ở repo chính mô tả phiên P đang chạy của chủ repo; teammate chọn task riêng theo Issue đã nhận.
-3. ASR bắt đầu ở `src/lifemate/asr.py`; agent ở `src/lifemate/native_agent.py`; runtime/submission ở `scripts/submission_runtime.py` và `notebooks/pipeline-01/`.
-4. Tìm test tương ứng trong `tests/`, đọc provenance/journal trước khi thử lại hướng đã loại. LLM fast đã bị loại; soft deadline và FLA full152 còn chờ đánh giá.
-
-## Chạy model khi cần
-
-Mọi model run, train, merge adapter và conversion đều trên Kaggle T4×2 FP16 với đúng runtime đã ghim. Laptop chỉ dùng code/test/preflight/đóng gói và chấm prediction CPU nhẹ. [Notebook PIPELINE-01](../notebooks/pipeline-01/README.md) là điểm bắt đầu để tái chạy BEST; cần được cấp quyền xem dataset private và có data/model tương ứng trước khi Run all.
-
-Mỗi người dùng tài khoản và token Kaggle của chính mình. Notebook/dataset giữ private, share quyền xem cho teammate hoặc group **Zalo AI Challenge 2026**. Code Git không chứa data, weights, Docker tar, prediction hoặc state trong `outputs/`; hỏi người phụ trách đúng tài nguyên cần dùng, không sao chép token hay claim của máy khác.
-
-Claim theo [v7.2](../research/lifemate/codex-v7.2-accounts.md) chỉ khóa được các phiên trên cùng máy. Khi nhiều người làm cùng lúc, thống nhất account/job với nhóm trước mỗi run; không dùng chung account GPU đang bận. Không cần dừng phiên của người khác để phát triển code trên nhánh riêng.
-
-Giữ nguyên split đã khóa và chỉ train/few-shot từ 1.081 mẫu train gốc. Muốn đo cùng baseline phải lấy manifest đúng hash từ người phụ trách, không tự tạo lại. P quản lý dev-B/validation và thay đổi BEST; teammate giao code, cấu hình, commit và kết quả có provenance qua PR. Không tuning theo public.
-
-## Gửi thay đổi cho nhóm
+Use the exact environment names and torch commands from the setup guide. Full-repository formatting currently has two retained MMR exceptions; do not rewrite source-pinned inference files as incidental cleanup. Before a code commit, run full-data unittest, applicable torch checks and Ruff. Summarize the behavior, validation and limits in the PR.
 
 ```bash
 git fetch origin
 git merge origin/codex/lifemate-autopilot
-# Chạy lại unittest và Ruff sau khi giải xung đột.
-git add <cac-file-da-sua>
-git commit -m "Mo ta thay doi"
+# Resolve conflicts and rerun the applicable checks.
+git add path/to/reviewed_file
+git commit -m 'Describe the change'
 git push -u origin HEAD
 ```
 
-Trên GitHub, mở PR với base **`codex/lifemate-autopilot`**, ghi vấn đề, thay đổi, cách kiểm và hạn chế. Chỉ stage file đã review; không commit data/audio/weights/token, log thô, đường dẫn máy cá nhân hoặc file lớn. Không push trực tiếp lên nhánh tích hợp, force-push hay merge `main`.
+Open a PR with base `codex/lifemate-autopilot`. Stage only reviewed source, tests and small metadata. Do not commit competition data, raw model outputs, weights, credentials, personal paths or mutable claims. Do not force-push or merge `main`.
 
-Khi chỉ sửa code, không cần dán mega prompt P/R để khởi động một phiên điều phối khác. Hai prompt [P](../research/lifemate/codex-v8-P.md) và [R](../research/lifemate/codex-v8-R.md) là tài liệu tham khảo vai trò và kế hoạch hiện tại.
+## Execution and private access
+
+The [baseline runtime guide](team/BASELINE-RUNTIME.md) identifies exact artifacts and remaining portability gaps. The current source tree is newer than the measured snapshot. Rebuilding from current source or installing the newest dependencies is a new runtime requiring its own approved verification.
+
+Every experiment has a ticket with sources, one controlled change, a frozen cohort, cost estimate, acceptance criteria and a terminal review. Only `approved` tickets run. Mac screens require `outputs/handoff/mac-model.lockdir`; a single model job protects RAM. Kaggle confirmation uses T4×2/FP16 and a claim under the [account protocol](../research/lifemate/codex-v7.2-accounts.md). Local locks cannot coordinate different machines: agree on an exclusive account/job assignment before launch. Never cancel or overwrite another person's job.
+
+Use your own credentials. Owners grant private input-package and model-output access; Git does not carry those artifacts. Keep Kaggle notebooks/datasets private and have the user share with **Zalo AI Challenge 2026**. The user handles portal submission. No TRAIN-target upload is approved while T014's policy clarification is pending.
+
+Preserve fixed train/heldout/dev membership and immutable run directories. Do not use public, dev-B or validation for selection. Inference uses one ToolEnv, actual calls, no external model/service, context ≤16,384 and a 30-second watchdog including audio I/O. The exact retained models total 5,321,691,648 parameters; audit every changed artifact again. The [disk policy](../research/lifemate/disk-policy.md) protects models, data and running work.
+
+## Evidence that survives a clean checkout
+
+The [committed snapshot](team/evidence/v13-20261106-01/manifest.json) pins sources, decisions, the candidate specification and a metadata-only ticket index. It is historical as soon as the live bus changes. The [export procedure](team/BASELINE-RUNTIME.md#refreshing-the-evidence-snapshot) describes a new, reviewed snapshot without replacing old evidence. Private receipt bodies and model/data access still require the owner; a text snapshot is not a completed release.

@@ -1,11 +1,11 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T03:50:34+07:00; main codex/lifemate-autopilot; disk422GiB; latest pushed6716ca0.
+- Updated: 2026-11-06T04:05:31+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushedba544fe.
 - BEST unchanged: main200+MMR+ASR2; Kaggle30.557644;5,321,691,648params; no new submission.
 - T005 COMPLETE100/100 at03:47:55; Mac lock released; frozen report: outputs/v13-eng/t005-metrics-01/report.json.
-- T00530automaticaccepted/22env/19noveluniques/0multi-record candidates; gates40/30/20/10FAIL; semantic/duplicate-key audit pending ARCH.
-- Next: receive ARCH T005 terminal audit/decision, record and commit findings; no replacements, scale-up or training.
+- T005 ARCH REJECT:30automatic/22env/19novel;original20audit11pass8fail1ambiguous;5done=false;strictJSON0affected;proxy0 undercounts real bindings.
+- Next: commit/push accepted T020 exact files, update PR7, then implement approved T022 explicit CPU reduction.
 - Use existing .venv-full, PYTHONPATH=src:scripts and official LIFEMATE_DATA_ROOT; preserve100slots, no replacements/scale-up/train.
-- No running ENG model/Kaggle job; all claims terminal; ARCH active and notified with deterministic20audit IDs.
+- No running ENG model/Kaggle job; all claims terminal; ARCH active; T005 final decision recorded.
 - T007 ARCH REJECT: heldout20033.728042->30726.305820,delta-7.422222 CI[-11.866667,-3.288889];train57.55->49.55.
 - T007 falseempty1->27heldout/3->20train;timeouts3/3heldout,0/0train;errors0; acc8COMPLETE/claimdone,2.225846GPUh.
 - T007 outputs: t007-score-01/report.json; outputs/kaggle/v13-eng-t007-pair-01/terminal-results-01;16files/2MB; no dev/audio follow-up.
@@ -19,7 +19,9 @@
 - T010/T012 KEEP: exact multi-epoch plan/core,ordered optimizer name binding,CPUresume parity; sparse journals fail closed; real CUDA unverified.
 - T001 D-FIT10050.238095 CI[40.8914,59.5848],43success,0timeouts/errors; Mac diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact. T009911gold fits16384+256; T004/T016B3 probes rejected.
-- last_seen:T001-004decided,T005measured,T006-013decided,T014designed,T015-019decided.
+- T022 approved CPU reduction; source/testplan frozen outputs/v13-eng/t022-reduction-01/plan.json; begin after T020 review.
+- T020 ARCH KEEP:report outputs/v13-eng/t020-handoff-01/report-02.json;22pins/68package/47sources/21tickets/30links;7focused+962full7skips/RuffPASS.
+- last_seen:T001-004decided,T005decided,T006-013decided,T014designed,T015-019decided,T020decided,T021ARCHdecided,T022approved/prepared.
 - Exactly1ENGhourly schedule ACTIVE; legacy schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots, outputs, claims, model lock, protected paths and disk60GiB floor; bus changes under mkdir lock; no labels to Kaggle.
-- All code commits require full-data unittest/Ruff; only ENG files on autopilot; PR7draft updated T007 rejection/T018 acceptance.
+- All code commits require full-data unittest/Ruff; only ENG files on autopilot; PR7draft updated T005 terminal/T007 rejection/T018 acceptance.
