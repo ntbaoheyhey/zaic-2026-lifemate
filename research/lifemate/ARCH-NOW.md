@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T03:08:30+07:00; disk424GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T03:11:46+07:00; disk424GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
 - Phase 0/1 COMPLETE: 14-step pipeline, 46 source records, four dossiers; no v13 candidate gain.
-- Current: T015 full911gold CPU artifacts running; T016 no-row-tuple gate fails; T014 designed only.
-- Next: review completed T015 CPU artifacts or terminal T005/T007; user train-label route question still pending.
+- Current: T015 completegold KEEP3069pairs/911sources/84915targets; T016 tuple gate fails; T014 designed only.
+- Next: review terminal T005 teacher or T007 checkpoint pair; user train-label route question still pending.
 - T005: fixed 100 slots/50 environments; ENG Mac model running since00:49; no partial outcomes read.
 - T005 contracts: v13/T-005-EXECUTION.md and T-005-AUDIT.md; fixed audit20, all extra multi-record cases, strict raw JSON.
 - Terminal extractor ready: outputs/v13-arch/t005-audit-prep-02/prepare_audit.py; requires complete100 plus frozen metrics.
@@ -23,4 +23,4 @@
 - Outputs: shared v13 ticketsT001..011, dossiers, SOURCES, PIPELINE-SPEC(CANDIDATE), DECISIONS; docs/team/WORKSTREAMS draft.
 - ARCH draft uses TORCH_PYTHON, exact core API and sparse-checkpoint limitation; Phase4 portable text export required.
 - Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat active01:58; no ARCH model/GPU job.
-- last_seen: T001..004 decided; T005 running; T006 decided; T007 running; T008..011 decided; T012..013 decided; T014 designed; T015 running; T016 decided.
+- last_seen: T001..004 decided; T005 running; T006 decided; T007 running; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided.
