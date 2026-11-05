@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T07:51:20+00:00
-- R user_paused=false;disk450GiB;R3part0acc8/part1acc6/part2acc7 RUNNING verified14:50VN;nextstatus>=15:05:44VN.
+# R-NOW — v11 ACTIVE — 2026-11-05T08:10:57+00:00
+- R user_paused=false;disk450GiB;R3part0acc8/part1acc6/part2acc7 RUNNING verified15:06VN;nextstatus>=15:21:19VN.
 - R7 corrected32PASS lossrel0.00034359,prefix16;oldblanket32FAIL0.00100347;matched128/whole/pilot blocked.
-- Next:R7lastlayer tiny32 waitsP Macrelease;inspect before128/whole2743/8068. R3nextstatus>=15:05:44VN.
+- Next:R7lastlayer tiny32 waitsP Macrelease;inspect before128/whole2743/8068. R3nextstatus>=15:21:19VN.
 - R23CPU:13shortstops/64greedy;8exactgoldprefix,6covered by plannedSFTmix,2over8072cap;0terminal conflicts. Not proof of main exposure/cause.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -17,7 +17,7 @@
 - MacP mmrquota-audio152 since14:33VN;R waits without modifying P lock/job. No local R model process.
 - R7fallbackCPU:prefix31,14adaptertensors onlylayer31,no trainableGDN;isolatedsmallblock eval/train output+gradient exact. Planlastlayer01.
 - R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
-- R5 library scripts/r11_pilot_trainer.py fixed updates/resume/frozen-base CPU PASS;chưa CLI hay realtrain.
+- R5runner769tests/Ruff544PASS;R7ladder+source/data/prompt+actualadapter gates,cumulative1h inclfailures;no pilotplan/train.
 - R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.
 - Heldout control outputs/v11-r5-main-h150-launch-plan-02.json đã kiểm disjoint;chưa modelrun.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
