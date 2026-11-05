@@ -14,7 +14,8 @@ CPU bank/top32 audit:87/119gold và105/144cachedASR tên tool thiếu đã có t
 MMR+max1empty (chỉ thêm quota đã khóa) qua 4 cổng CPU: gold311/421, cachedASR285/416, empty69/76 vsBM25 81/94; đã kiểm150baseline choices/token và hash. Xếp thử agent sauP2/P3/P4; chưa suy điểm agent/ASR2 từ cache cũ.
 Audit trainheldout: MMRquota soquota +6gold/+9cachedASR tên đúng nhưng thêm34/35 tênngoài mục tiêu vào demo; gold10tăng/3giảm, audio7tăng/0giảm. Đây là tiếp xúc trongdemo, không phải call sai; giữ cổng live.
 [Lu2022](https://aclanthology.org/2022.acl-long.556/) chỉ ra nhạy thứtựdemo trênclassification; không chứngminh reverse tốt. Đảo thứtựblockBM25 giữ tokencount/nộidung/IDhợp lệ trên299caseCPU; thửagent xếpcuối sauP2/P3/P4/MMR, chưa đổi inference.
-Bước tiếp: sauRpart1 chạyquota/anchor gold/audio→Kaggle nếu đúng cổng. CPU2 Docker mởrộngPASS:2input×4arm/8ToolEnv/8actualcalls; LLM/ASRstub, khôngquality/latency.
+Audit proposal: E5gold7/audio8 falseempty đều EOS ngay; BM25gold9/10,audio11/12 EOS ngay, 1còn lại lỗi enum rồiEOS. FrozenP4repair sửa0; không cắt max-token, không đổi luật từdev-A.
+Bước tiếp: quota gold đang chạy; trả lượtRpart2 rồi audio nếu gold≥1; tiếp anchor→Kaggle khi đủ cổng. CPU2 Docker mởrộngPASS:2input×4arm/8ToolEnv/8actualcalls; LLM/ASRstub, khôngquality/latency.
 
 ## R
 Chờ R cập nhật mục riêng.
