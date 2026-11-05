@@ -9,9 +9,9 @@ Chẩn đoán Kaggle còn38 lỗi tool và36 argument. [ToolSandbox/Lu etal2025]
 
 Research55 thử một lời nhắc chọn đúng bản ghi trên7 prefix train/5nguồn, giữ E5:14 lần sinh hoàn tất, cả hai nhánh4/7exact,0error/timeout. **Loại**, không viết lại lời nhắc/sweep. Research56–58:6/7 output giống;5 trường sai trên2 prefix đối chứng đều có giá trị trong kết quả tool thật, gold cũng hiện trong prompt;0call lặp hoặc khớp bước gold phía sau. Chưa chứng minh nguyên nhân chú ý/copying hay điểm cải thiện.
 
-Rstep4/8 đều bằng đối chứng heldout150:24,614,delta0;ASRtrain16 giảm1,25. P kiểm block R31:13/13 cùng bộ tool;8 nguồn chỉ đổi trường text,4 đổi thứ tự,1 giữ nguyên. Không có thêm bài toán numeric/ID binding; dataset chung/no-call MMR và sampler chưa sẵn. Bằng chứng và giới hạn đã ghi vào candidates.P_v11; không sửa recipe/job R.
+Rstep4/8 đều bằng đối chứng heldout150:24,614,delta0;ASRtrain16 giảm1,25. P kiểm block R31:13/13 cùng bộ tool;8 nguồn chỉ đổi trường text,4 đổi thứ tự,1 giữ nguyên. Research59 mở rộng kiểm90quỹđạo/60nguồn:90/90 cùng bộ tool,83đổi text/6đổi thứ tự/1giống;96trường đổi đều là text,0numeric/date/ID. Không suy ra toàn bộR3/R4 hay lợi ích ngữ nghĩa. Dataset chung/no-call MMR và sampler chưa sẵn. Bằng chứng và giới hạn đã ghi vào candidates.P_v11; không sửa recipe/job R.
 
-Submission634 make_submission/validatePASS,4timeout,83empty. Docker03 build/CPU2 và772unittest/RuffPASS;68file khớp package đã đo, chưa GPUcontainer/A30. Đang sao lưu tar02 riêng tư, đọc lại SHA từng phần trước khi xuất tar03. Không train full; dev-B2/6,validation0/2. Bước kế tiếp:hoàn tất Docker; chỉ mở thử nghiệm mới khi có giả thuyết gắn lỗi đo được và đối chứng rõ. Findings P11-200–225.
+Submission634 make_submission/validatePASS,4timeout,83empty. Docker03 build/CPU2 và772unittest/RuffPASS;68file khớp package đã đo, chưa GPUcontainer/A30. Đang sao lưu tar02 riêng tư, đọc lại SHA từng phần trước khi xuất tar03. Không train full; dev-B2/6,validation0/2. Bước kế tiếp:hoàn tất Docker; chỉ mở thử nghiệm mới khi có giả thuyết gắn lỗi đo được và đối chứng rõ. Findings P11-200–227.
 
 ## R
 Chờ R cập nhật mục riêng.

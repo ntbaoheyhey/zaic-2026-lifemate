@@ -1,12 +1,12 @@
 # P-NOW — v11 ACTIVE
-- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa429GiB NORMAL.
+- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa428GiB NORMAL.
 - User cho tiếp tục18:13 ngày05/11; đúng một lịch P hourlyACTIVE; D/L PAUSED.
 ## Việc đang chạy
 - P5 public634 MMR COMPLETE; make_submission/validate PASS634,4timeouts,83empty; Userđãnộp;ảnhpublic29,68(+3,24vs26,44),P11-225.
 - P5monitor terminal20:14:46; acc6/8claims done. File outputs/submissions/pipeline-03-mmr-01/submission.jsonl; review P11-213.
 - Rstep4/8 COMPLETE150:đều24,6141414=control,delta0 CI[0,0],gateFAIL. RASR16delta−1,25gateFAIL. P49CPU loại;P55 COMPLETE14:4/7exact mỗiarm,gateFAIL;Maclockreleased.
 ## Một bước kế tiếp
-- Sao lưu tar02: part000 đã streamSHA PASS; cell224 tiếp tục1..136,<=96MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. Sau đủbackup dùng pipeline03-export-01.local.py xuất/kiểm tar03; P55 đãloại.
+- Sao lưu tar02: 67/137parts streamSHA PASS21:25; cell224 tiếp tục phần còn lại,<=96MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. Sau đủbackup dùng pipeline03-export-01.local.py xuất/kiểm tar03; P55 đãloại.
 - Drivefolder1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv;parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_;transportlimit100MiB(500MiB bị413); khôngDriveDesktop.
 ## Kết quả đã xác nhận
 - BEST MMR Kaggle30,557644 vsE527,404971;delta+3,152673;CI[-1,205253;7,747598]cắt0;timeout2/3;emptyđúng8/6;falseempty8/8;ảnhuserpublic29,68,khôngtuningpublic.
@@ -17,7 +17,7 @@
 - Pipeline03CPU2 từngshard/preflight4/privacy/sourceaccessPASS;772unittest/RuffPASS trướcpush;draftPR7 theoMMR,cònnháp.
 ## Research/hàng đợi
 - Research57 R31:13/13cùngtoolset;8đổitrườngtext,4reorder,1giống;khôngnumeric/IDbinding. P_v11.r31_review đãgiao,khôngjobR. P55FAIL4/7mỗiarm,0error/timeout;khôngsweep. Semantic49loạiCPU:phủ297/268vsMMR311/285,đổi128vs113;đãxóaweightbịloại,cóHFrestore/tombstone.
-- Research58 COMPLETE:0repeat/latergoldcall;5wrongfields control đều cótrongpriorresults,goldcũngcòn;P_v11.binding_followup58 đãgiao. Khôngmodel/fulltrain.
+- Research59 COMPLETE90trajectory/60nguồn:cùngtoolset90/90,83đổitext/6reorder/1giống;96fieldchanges,0numeric/date/ID. P11-227,P_v11.r31_pool_review;khôngmởpilot/sửarecipeR.
 - P2BM25/quota/anchor,P4repair/R1 khôngqua;Set-BM25Research48 loạiCPU;không chạy lại/sweep. ReversekhôngmởvìMMRđãgiữ.
 - Research44Kaggle:38wrongtool/36argument. Research45/46:23toolthiếu đãcódemo,28vắng=3bank/7eligibility/18selection;heldoutmất78gold/90audioởselection.
 - Research50/52:52rawfield=4fuzzypass/12fuzzyfail/24exactfail/12keypresence;proxycallkhôngphảiofficial/finalstate. Không sửa theodevA(P11-200). Research54:4/4goldvaluecòntrongprompt,19tokencountkhớp,khôngphảicắtcontext;khôngsuycausal.
