@@ -6,6 +6,7 @@ import json
 import shutil
 from pathlib import Path
 
+from artifact_copy import copy_artifact
 from cuda_latency import digest
 from submission_entrypoint import verify_package
 
@@ -86,7 +87,7 @@ def seal(template, measured_package, measured_run, llm, asr, output):
     for relative, source in sources.items():
         target = safe_file(output, relative)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
+        copy_artifact(source, target)
     for relative, raw in manifests.items():
         safe_file(output, relative).write_bytes(raw)
     shutil.copy2(measured_package, output / "package.json")

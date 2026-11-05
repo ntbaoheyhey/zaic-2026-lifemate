@@ -6,6 +6,7 @@ import re
 import shutil
 from pathlib import Path
 
+from artifact_copy import copy_artifact
 from cuda_latency import digest
 from kaggle_public_gate import frozen_backend_plan
 from submission_entrypoint import verify_package
@@ -121,6 +122,7 @@ def prepare(gate_job, handoff, sealed_package, base_image, output, python_image=
         sealed_package,
         output / "package",
         ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".cache"),
+        copy_function=copy_artifact,
     )
     shutil.copy2(
         Path(__file__).with_name("cuda_release_entrypoint.py"),

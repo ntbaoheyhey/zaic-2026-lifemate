@@ -7,6 +7,7 @@ import re
 import shutil
 from pathlib import Path
 
+from artifact_copy import copy_artifact
 from cuda_audio import verify_checkpoint
 from submission_entrypoint import BOOLEAN_FLAGS, digest, runtime_config, verify_package
 
@@ -122,7 +123,7 @@ def copy_checkpoint(source, target):
             or path.suffix == ".safetensors"
             or path.name.startswith("LICENSE")
         ):
-            shutil.copy2(path, target / path.name)
+            copy_artifact(path, target / path.name)
 
 
 def main():

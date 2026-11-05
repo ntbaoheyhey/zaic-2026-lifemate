@@ -6,6 +6,7 @@ import json
 import shutil
 from pathlib import Path
 
+from artifact_copy import copy_artifact
 from cuda_latency import digest
 from seal_cuda_package import safe_file
 from submission_entrypoint import verify_package
@@ -86,7 +87,7 @@ def prepare(request_path, measured_package, measured_run, output):
     for relative, source in sources.items():
         target = safe_file(output / "package", relative)
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(source, target)
+        copy_artifact(source, target)
     for relative, raw in generated.items():
         safe_file(output / "package", relative).write_bytes(raw)
     shutil.copy2(measured_package, output / "package/package.json")
