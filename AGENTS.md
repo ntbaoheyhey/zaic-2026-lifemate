@@ -1,14 +1,16 @@
-# LifeMate — Phiên P v11
-- P làm repo chính, nhánh `codex/lifemate-autopilot`; sở hữu BEST, đánh giá, submission, pipeline, Docker và latency.
-- Đầu lượt đọc `research/lifemate/INBOX-P.md`, nhận mục mới, rồi `research/lifemate/P-NOW.md`, claim mở và dung lượng đĩa.
-- Chỉ thị hiện hành: `research/lifemate/codex-v11-P.md`; P1→P6; theo `CHONG-QUEN-CONTEXT.md`, P-NOW≤30 dòng và P-FINDINGS append-only sau mỗi kết quả.
-- Luật đĩa: `research/lifemate/disk-policy.md`; lịch sử: `research/lifemate/AGENTS-history.md`; claim: `research/lifemate/codex-v7.2-accounts.md`.
-- R làm `.worktrees/train`, giao qua `outputs/handoff/candidates.json`; không sửa worktree, state hoặc job R.
-- Mac MLX chỉ sàng lọc với control cùng nền, khóa mkdir chung tối đa2h; Kaggle xác nhận/latency/job dài/submission; BEST chỉ theo Kaggle T4×2/FP16/pip.
-- Claim mkdir/atomic trước push; mỗi account một GPU job, P tối đa3; quota/source-access thật, status cách≥10phút, không push trùng; CPU2 và preflight4 trước push.
-- Notebook/dataset private; không upload nhãn/final_state/dev-B/validation; không tuning public; một ToolEnv/mẫu, actual calls, watchdog30, LLM<5B/tổng<6B.
-- Không helper/subagent, browser, merge main, force-push, chi tiền, portal hoặc tạo lịch mới; Drive chỉ sao lưu theo disk-policy, không nộp.
-- Giữ đúng một lịch A mỗi giờ theo v11; không kết thúc lượt khi còn job chạy. Lệnh dừng: lưu P-NOW, dừng lịch, không huỷ Kaggle.
-- Không sửa snapshot/output cũ; state atomic, một journal/run; không commit dữ liệu/audio/weights/prediction/secret hoặc đường dẫn tuyệt đối.
-- Commit/push đúng file P lên autopilot; trước commit code: full unittest có LIFEMATE_DATA_ROOT và Ruff; cập nhật draft PR#7 khi cần.
-- Hạn mềm là lưới an toàn A30, không giữ nếu điểm giảm; không suy A30 từ T4; chỉ train full khi đúng lệnh “train full”.
+# LifeMate — ENG v13
+- ENG owns the main repo on `codex/lifemate-autopilot`: implementation, experiments, Kaggle, BEST, submission, Docker and latency.
+- Current instruction: `research/lifemate/codex-v13.md`; follow `research/lifemate/CHONG-QUEN-CONTEXT.md`.
+- Start every turn with ENG-NOW, shared INBOX-ENG, changed/owned tickets, open claims and disk space. Keep ENG-NOW <=30 lines and ENG-FINDINGS append-only after each result.
+- Shared bus: `outputs/handoff/v13/`; atomic writes under `.lockdir`. Run only ARCH-approved tickets; Phase 0 integration is explicitly authorized by v13.
+- ARCH owns `.worktrees/train`; never edit its worktree, NOW, claims or jobs. Send ticket messages through INBOX-ARCH.
+- Mac model screening: shared `mac-model.lockdir`, one model job, maximum 2h hold. Kaggle confirms; BEST uses T4x2/FP16/pip evidence. Never infer A30 from T4.
+- Account pool acc1-acc8; ENG <=4, ARCH <=2; mkdir/atomic claim before push, one GPU job/account, real quota/source access, status >=10min, no duplicate push; CPU2 and preflight4.
+- Notebook/dataset private; no labels/final_state/dev-B/validation upload; no public tuning. One ToolEnv/sample, actual calls, watchdog30, context <=16384, LLM <5B/total <6B.
+- Disk rules: `research/lifemate/disk-policy.md`; claim flow: `research/lifemate/codex-v7.2-accounts.md`, with v13 limits overriding old role limits.
+- Full training only inside an ARCH-approved B1/B2 ticket under v13 budgets. No model run except approved D-FIT during Phase 1.
+- No helpers/subagents, browser control, merge to main, force-push, spending or portal submission. Drive only for policy backups.
+- Exactly one hourly ENG schedule; older schedules remain disabled. Do not end while work or jobs remain. On user stop: save ENG-NOW, pause ENG schedule, never cancel Kaggle.
+- Preserve old outputs/snapshots; atomic state, one journal/run. Never commit data, audio, weights, predictions, secrets or absolute paths.
+- Before every code commit: full unittest with LIFEMATE_DATA_ROOT and Ruff. Commit/push only authorized ENG/integration files to autopilot; maintain draft PR #7.
+- Prose artifacts in English; user messages in Vietnamese. Stop after Phase 4.

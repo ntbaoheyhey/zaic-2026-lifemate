@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import json
 import math
 import time
+from pathlib import Path
 
 from .agent import run_agent
 from .asr import transcribe_row
@@ -39,6 +41,8 @@ def run_sample(
     batch_grounded_reads=False,
     fewshot_bank=None,
     fewshot_token_budget=2048,
+    tool_filter=None,
+    tool_filter_mode=None,
 ):
     """One existing environment; includes all history ASR in sample timing."""
     if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
@@ -47,6 +51,10 @@ def run_sample(
         raise ValueError("ASR environment context requires live ASR")
     if fewshot_bank is not None and controller != "native":
         raise ValueError("Few-shot demonstrations support native only")
+    if tool_filter is not None and controller != "native":
+        raise ValueError("Tool schema filtering supports native only")
+    if (tool_filter is None) != (tool_filter_mode is None):
+        raise ValueError("Tool filtering needs both a predictor and a mode")
     if ask_policy_fix and controller != "native":
         raise ValueError("ask-policy-fix supports native only")
     if asr_aware_prompt and controller != "native":
@@ -87,6 +95,8 @@ def run_sample(
     mapping, segments = None, []
     asr_context_tokens = 0
     fewshot_backend = None
+    filter_names = None
+    filter_seconds = 0.0
     try:
         if asr is not None:
             context = ""
@@ -109,6 +119,16 @@ def run_sample(
             )
         asr_seconds = time.monotonic() - asr_start if asr is not None else 0.0
         item = make_input(row, split, mapping if asr is not None else transcripts)
+        if tool_filter is not None:
+            filter_started = time.monotonic()
+            initial_path = (
+                Path(root) / split / f"{split}_environment" / row["id"] / "state.json"
+            )
+            initial = json.loads(initial_path.read_text())
+            filter_names = tool_filter.predict_names(
+                item, initial, tool_filter_mode, row["id"]
+            )
+            filter_seconds = time.monotonic() - filter_started
         if soft_deadline is not None and time.monotonic() >= soft_deadline:
             raise TimeoutError("Soft sample budget exhausted before agent")
         if fewshot_bank is not None:
@@ -161,6 +181,8 @@ def run_sample(
             options["current_read_prompt"] = True
         if batch_grounded_reads:
             options["batch_grounded_reads"] = True
+        if filter_names is not None:
+            options["tool_filter_names"] = filter_names
         prediction, trace = agent(
             item, catalog, env, backend, max_steps, remaining, max_tokens, **options
         )
@@ -215,6 +237,12 @@ def run_sample(
     )
     if fewshot_backend is not None:
         trace["fewshot"] = fewshot_backend.statistics()
+    if filter_names is not None:
+        trace["tool_filter"] = {
+            "mode": tool_filter_mode,
+            "selected_tools": sorted(filter_names),
+            "seconds": filter_seconds,
+        }
     if hasattr(backend, "memory_stats"):
         trace["memory"] = backend.memory_stats()
     return prediction, trace, mapping

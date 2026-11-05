@@ -1,0 +1,15 @@
+# ENG-NOW — v13 Phase 1
+- Updated: 2026-11-06T00:00:58+07:00; ENG/main codex/lifemate-autopilot; disk437 GiB NORMAL.
+- Phase0 PASS: train source f8a097d merged;907 full-data tests PASS(7 skips), Ruff PASS.
+- BEST results4/4 hashes and release package68/68 hashes PASS;5,321,691,648 parameters; BEST unchanged.
+- Current: finish merge commit/push; prepare INF-1/INF-2 under T-002/T-003.
+- ENG jobs: none; no Mac lock. Acc5 external unknown job RUNNING23:57; next status00:12 VN.
+- ARCH active heartbeat23:58; awaiting T-001 D-FIT and T-002/T-003 approval; never self-approve.
+- Next: commit Phase0 integration and develop infra after approval; no model before approved T-001.
+- Outputs: outputs/v13-eng/phase0-01/ (tests, BEST/package hashes, acc5 receipt).
+- last_seen: T-002 designed; T-003 designed; no other tickets.
+- Schedule: lifemate-v13-eng-hourly-work ACTIVE hourly; older LifeMate schedules PAUSED.
+- Caps: ENG<=100 GPU-h program, <=40GB added, <=4 Kaggle accounts, Mac lock<=2h;0GPU-h used.
+- Retries<=2/design; third pre-sample infra failure stops ticket; total running<=6.
+- Deadlines VN: P1 Nov7 23:00;P2 Nov11 23:00;P3 Nov13 23:00;P4 Nov14 12:00.
+- Existing untracked user files preserved; no ARCH worktree/state/job edits.

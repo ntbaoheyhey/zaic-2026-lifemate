@@ -1,18 +1,23 @@
-# R-NOW — v9 ACTIVE — 2026-11-04T22:11:00+07:00
-- R làm worktree train/codex/lifemate-train; INBOX v9/v8.2 đã nhận; user_paused=false.
-- R0 xong:merge autopilot59b1832;AGENTS14dòng;đúng1 lịch R ACTIVE mỗi giờ,đã chuyển từ chat cũ sang chat R hiện tại theo lệnh user;API+TOML xác nhận.
-- R1 xong: r-llm-main-200 ready atomic+có models.json; P đánh giá E5 2048 và fewshot0; export hash/tensor đã kiểm.
-- Main ckpt200: LLM4.539.265.536/tổng5.477.274.112,124lớp; common48 loss0,0697934 vs fast0,0884408.
-- R2 xong: fastpair150 COMPLETE/verified; acc6 claim done; dùng1,56h/còn28,27h; diagnostic10dòng đã giao P.
-- E5 score19,6243/fewshot0 15,4081; empty46/56,false-empty44/52; toàn bộ empty final_text,không timeout; chưa suy nguyên nhân audio/main.
-- R3: r-asrctx-01 context200 ready theo Kaggle350: name+9,9448pp,CER+0,1365pp đạt v9; default off,chờ P điểm agent.
-- MLX350 COMPLETE230,78s: CER control11,6176%;100token12,4220%;200token12,2367%; không giao100token; không so trực tiếp Mac/T4.
-- R4 xong: r-postproc-args-01 ready; train150 F1 0,438349→0,441735,empty46 không tăng,score giữ nguyên; cần tích hợp actual-call opt-in/live kiểm.
-- Audit dev-A repair+0,2193đ,read−0,2193đ; không chọn luật theo dev-A. Reads không giao vì train F1 không tăng.
-- R5 CPU xong v9-r5-recipe-cpu-02:128gold(10no-call)+51ASR lỗi(4no-call),438cặp/nhóm;control lặp gold cùng nguồn/target;E5/0 parity876cặp PASS.
-- Không job/claim model R; P giữ khóa Mac V5 context200 PID73504 đến23:55:49;V2 retry03 đang chờ kết quả. Không poll/sửa job P.
-- Bước tiếp R5:chờ P/V2;2model bị loại liên tiếp thì dừng LLM; nếu tiếp tục cần khóa Mac+backward smoke vì2smoke MLX cũ lỗi Metal499000;≤1h,không train full. R6 chờ điểm agent ASR.
-- Đĩa515GiB NORMAL22:02;recipe local36MiB,không weights/model mới;disk guard --root ../..;không còn CPU/model job R chạy.
-- P đã nhận disk-requests audit staging P/root symlink; không sửa file/state/job P, BEST hoặc submission.
-- Kiểm code:665unittest với LIFEMATE_DATA_ROOT=data+Ruff477file PASS;7test R5 chặn partial/terminal-only/leakage và cân bằng cấp nguồn;1journal/run.
-- R5 diagnostic đã giao atomic qua candidates.R_diagnostics;summary v9-r5-recipe-cpu-02-summary.json;code/test/recipe chốt cùng commit R;không candidate model mới.
+# R-NOW — v11 ACTIVE, model stages terminal
+- R/worktree train; user_paused=false; disk429GiB NORMAL; all R model jobs and remote claims terminal.
+- Next conditional action: review R31 proposal before a new pilot; no automatic GPU, fulltrain, ASR150, or retry.
+- R31 plan research/lifemate/r11-r31-coverage-proposal.md; CPU block ready, full common/no-call dataset and sampler NOT prepared.
+- R41 MMR:13/15sourcepairs fit8072;48pairs/1502targettokens eacharm;initialprompt and sources matched;no heldout/selfdemo.
+- R41 structured12/13changed sequences,4reorderonly;positionwise17same/9argument/9tool. No measured modelgain.
+- R41 report outputs/v11-r41-mmr-render-cpu-01.json;action audit outputs/v11-r41-structured-action-audit-01.json.
+- R41 prompttokens319630vs319973 not equalcompute;26historicalE5novelcalls does not prove fullMMR novelty.
+- R6 actualTRAIN16 COMPLETE:29.166667 control vs27.916667 sampledASR;delta-1.25 CI[-3.75,0];gateFAIL.
+- R6 0timeout/error/falseempty;32validstatehashes/60actualcalls,74primaryASRsegments identical. No heldout150/sweep/candidate.
+- R6 report outputs/v11-r6-agent-train16-01/report.json;audit outputs/v11-r6-completion-audit-01.json.
+- Rlock released13:34:12UTC;P ownjob nowholdsMac. Do not alterP state/jobs/lock;no R Mac work queued.
+- R5 step4/8 COMPLETE150each:24.6141414=control,delta0 CI[0,0],0timeout/error;no selectedcheckpoint/export/candidate.
+- R5 decision outputs/v11-r5-pilot-agent-decision-01.json;exactsource/config/model/actualcalls/hash verified.
+- R5 8updates/32micro/1148targettokens;7module239616params;frozenhash unchanged;0novelR3calls;no recipe extension.
+- R3 expanded909sources3636tasks;549curated,E5render427trajectories1188pairs34empty. Separate expandedpool NOTtrained.
+- R33 116nonduplicateE5callpairs/60sources/31tools,0EOSconflicts;novelty is textbased,not learned capability.
+- R4grounded03:3092trajectories773sources,replay/hashPASS;252ungroundedaliases removed. No rejected Rmodel in models/.
+- R1goldgateFAIL,noaudio/Kaggle;R2unsupportedID0,retrygateFAIL;R8FAIL;R7/16/26/27MLXbackwardFAIL,no repeat.
+- R6phase1 oracle4worderrors recovered;phase2 failed agentgate. Prepared150manifest remains unlaunched.
+- ASRcode7a88a96:797testsPASS7torchskips,RuffPASS;this checkpoint changes docs/journal only.
+- LịchRabsent(local/APIverified),Lpaused;never create replacement. Nohelpers/browser/Pedits;trainfull requires exact train full.
+- Findings0190,appendonly;onejournal/run;stateatomic;outputsimmutable;R1–R6 done at gates;no positivecandidate toP.
