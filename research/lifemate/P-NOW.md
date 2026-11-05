@@ -23,7 +23,7 @@ P4 R1 đã dừng; repair gold plan/scorer sẵn sauP2/P3;746tests+Ruff/regressi
 MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứng minh gain.
 Reverse sauMMR; scorer hỗ trợ nhãn riêng+terminalguard; goldregression/741tests/Ruff PASS; P11-071.
 Audit19 anchor coverage307/286; empty63/73; thêm176/160offtarget soBM25; chỉCPU; P11-073.
-Audit22:repair chạm1gold/2audio;trầnđiềukiện0,658/0,877đ;P4livegiữlịch;P11-088.
-P3 host598/pinnedDocker04 PASS; chỉCPU/tokenizer, khôngmodel; P11-080.
+Audit22:repair1gold/2audio;1parseerror audio đãretry;P4livegiữlịch;P11-090.
+Research23 đang kiểm598 tokenID xuyên host/pinned; khôngmodel; P11-091.
 ## Giới hạn
 Dev-B2/6, validation0/2; P6 khoảng13–15/11; không trainfull; watchdog30; tensor5.321.691.648 PASS.
