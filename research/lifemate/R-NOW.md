@@ -1,4 +1,4 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T07:52:22+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T08:00:21+07:00
 - R/worktree train/codex/lifemate-train;user_paused=false;INBOX+v11+CHONG-QUEN đã đọc.
 - Đúng1lịch R hourly ACTIVE/chat hiện tại;L PAUSED;không tạo lịch mới.
 - R1clf gold152-02 RUNNING supervisor33551/worker33562;hạn08:31:49VN;đĩa457GiB;claimKaggle mở=0.
@@ -8,7 +8,6 @@
 - R1 flag mặc định tắt;677unittest+Ruff495file+CPU2ToolEnv PASS;chốt mốc R1CPU/R2audit.
 - R1 tiếp:Mac mainE5 gold152,controlD gold31.4693 cùng ngày;goldΔ≥1 mới audio152.
 - R2 CPU03 corrected:copyable15/34heldoutfast,17/38mainGold;loại6fuzzyđãđạt;khôngđa số;0unsupportedID.
-- Bước kế tiếp:chấm R1 khi đủ152;đang chờ thì kiểm provenance R3 và one-update R7;Pslot BM25audio kế tiếp.
 - Bước kế tiếp:đọc outputs/v11-r1-clf-gold152-02-supervisor/worker.log;đủ152 thì chấmsoD;goldΔ≥1 mới audio.
 - R4CPU32run02:104accepted/128,8empty,0replayreject;R5–R6 chưa mở;R3 tỷlệ đúngmới≥15% mới mởrộng;R5≤2GPUh;full chỉ khi đúng lệnh.
 - Không tuning devA/devB/validation/public;không BEST/submission/đụng Pjob;1journal/run.
@@ -26,3 +25,4 @@
 - Recovered:INBOXtrain khôngmới;đúng1R ACTIVE/L PAUSED;train-state user_paused=false;R2CPU03/701tests đãcommit465fd98.
 - R23:R3model8hashverified/collector pin;R7one-SGD adapter-onlyaudit;705fullunittest+Ruff508PASS;chưa modelprobe.
 - R24/27:main771traj/2234pairs/61empty7.91% CPUrenderPASS;realASR;706fulltests+Ruff511;R3+promptfreeze cònchờ.
+- R28:CPU2 R3roundtrip03 PASS action+empty,realToolEnv/hash/maxscore/fullschemaSFT;goldreplay only,chưa modelyield.
