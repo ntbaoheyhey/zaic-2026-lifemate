@@ -1,5 +1,8 @@
+import contextlib
 import copy
+import hashlib
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -7,12 +10,97 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import Mock, patch
 
+import test_retrieval_public_gate as retrieval_fixtures
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cuda_release_entrypoint import structural_smoke, verify_runtime
 from prepare_cuda_release import dockerfile, prepare, runtime_constraints
+from retrieval_public_gate import fingerprint
 
 
 class CudaReleaseTests(unittest.TestCase):
+    def test_retrieval_release_requires_promoted_arm_and_exact_offline_package(self):
+        for change in (None, "unpromoted", "package", "dtype", "runtime"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                gate = root / "gate"
+                gate.mkdir()
+                notebook, record, run, report, package = retrieval_fixtures.fixture(
+                    gate
+                )
+                (gate / "payload").mkdir()
+                package.rename(gate / "payload/package")
+                package = gate / "payload/package"
+                (gate / "kernel").mkdir()
+                notebook.rename(gate / "kernel/notebook.ipynb")
+                sealed = root / "sealed"
+                shutil.copytree(package, sealed)
+                meta = json.loads((sealed / "package.json").read_text())
+                meta["requires_model_download"] = False
+                (sealed / "package.json").write_text(json.dumps(meta))
+                report["package_sha256"] = run["config"]["package_sha256"] = (
+                    hashlib.sha256((sealed / "package.json").read_bytes()).hexdigest()
+                )
+                run["config"]["device"].update(
+                    dtype="float16",
+                    torch_version="2.11.0+cu130",
+                    packages={"numpy": "2.1.3"},
+                )
+                if change == "dtype":
+                    run["config"]["device"]["dtype_policy"] = "auto"
+                report["runtime"] = copy.deepcopy(run["config"]["device"])
+                report["gate_run_fingerprint"] = fingerprint(run)
+                control = copy.deepcopy(run)
+                control["finished_at"] = "control-complete"
+                report["retrieval"]["control_run_fingerprint"] = fingerprint(control)
+                report["gate"]["reference_run_fingerprint"] = fingerprint(control)
+                score = retrieval_fixtures.write_results(gate, record, run, report)
+                (gate / "results/paired-retrieval-requirements.txt").write_text(
+                    "torch==2.11.0+cu130\nnumpy==2.1.3\nhuggingface-hub==1.10.1\n"
+                    "flash-linear-attention==0.6.0\nfla-core==0.6.0\n"
+                    if change != "runtime"
+                    else "numpy==2.4.6\n"
+                )
+                best = {**record["best_snapshot"], "id": "synthetic-retained"}
+                if change != "unpromoted":
+                    best["retrieval"] = {
+                        "arm": retrieval_fixtures.ARM,
+                        "reference_job": record["id"],
+                        "gate_run_fingerprint": report["gate_run_fingerprint"],
+                    }
+                (root / "outputs").mkdir()
+                (root / "outputs/BEST.json").write_text(json.dumps(best))
+                if change == "package":
+                    (sealed / "package.json").write_text("{}")
+                with (
+                    contextlib.chdir(root),
+                    patch("prepare_cuda_release.verify_package", return_value=meta),
+                ):
+                    args = (
+                        gate,
+                        None,
+                        sealed,
+                        "synthetic/runtime@sha256:" + "a" * 64,
+                        Path("outputs/release/synthetic"),
+                    )
+                    kwargs = {
+                        "retrieval_score": score,
+                        "retrieval_arm": retrieval_fixtures.ARM,
+                    }
+                    if change is None:
+                        released = prepare(*args, **kwargs)
+                        self.assertEqual(
+                            released["backend"]["retrieval_arm"], retrieval_fixtures.ARM
+                        )
+                        self.assertFalse(released["gpu_docker_gate_passed"])
+                        self.assertEqual(
+                            released["package_sha256"], report["package_sha256"]
+                        )
+                    else:
+                        with self.assertRaises(ValueError):
+                            prepare(*args, **kwargs)
+                        self.assertFalse(args[-1].exists())
+
     def test_dependency_constraints_use_verified_freeze_without_local_urls(self):
         runtime = {"torch_version": "2.11.0+cu130", "packages": {"numpy": "2.1.3"}}
         freeze = (

@@ -6,7 +6,7 @@
 - Monitor session81123/PID37624; scripts outputs/v11-p/p3-monitor-01.local.py; Dataset private65MB ready; CPU2 đúng pip:4ToolEnv/4calls PASS; preflight4/privacy PASS(P11-149).
 - Mac đã nhả15:12; R nhận lượt, tiny32 chưa qua; đã xong diagnostic R26; còn chờ cổng R7. P không tranh khóa.
 ## Một bước kế tiếp
-- Public handoff PASS(P11-157):766tests/Ruff+44pinnedCPU/preflight4. Monitor37624 tự poll>=10phút/tải+chấm terminal; review score ngay khi xong.
+- Public handoff e04e1c7 pushed/PR7 updated; Docker reference767tests/Ruff+28pinned PASS(P11-158). Monitor37624 tự poll>=10phút; review score terminal ngay.
 ## Kết quả đã xác nhận
 - MMR gold152:40,717 vs31,469; delta+9,248; CI[3,399;15,438]; falseempty7/7(P11-135).
 - MMR audio152:29,723 vs23,863; delta+5,860; CI[-0,061;12,076]; falseempty10/8; đủ cổng P3(P11-147).
