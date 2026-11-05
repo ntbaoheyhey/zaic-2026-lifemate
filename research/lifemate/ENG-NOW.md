@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T02:01:41+07:00; main codex/lifemate-autopilot; disk425GiB NORMAL.
+- Updated: 2026-11-06T02:43:46+07:00; main codex/lifemate-autopilot; disk424GiB.
 - Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
 - BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
 - T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
@@ -13,14 +13,16 @@
 - Unrelated untracked files preserved; no ARCH state/worktree/job edits.
 - T-005 ready: frozen plan497491ed; CPU2PASS2;927tests7skips/RuffPASS; weights verified; launch authorized.
 - T-005 run: outputs/v13-eng/t005-pilot-01; one journal/100fixed slots; ARCH audit required after completion.
-- Next: acc8 status after2026-11-06T02:09:53+07:00; monitor T005 until100terminal, then frozenmetrics and ARCHaudit.
+- Next: acc8 status after2026-11-06T02:50:41+07:00; monitor T005 until100terminal, then frozenmetrics and ARCHaudit.
 - T-005 active PID86955/session99277; start00:49; warmuppeak7.834GiB; fresh927tests7skips/RuffPASS before commit.
 - T005 metrics frozen: outputs/v13-eng/t005-metrics-01;11testsPASS; generation boundaries preserved, no partial outcome read.
 - T007 finalfreeze: outputs/v13-eng/t007-readiness-01/freeze.json;manifest32452620;CPU2/preflight4PASS;932tests7skips/RuffPASS.
-- T007 acc8 private notebookv1 RUNNING; nextstatus2026-11-06T02:09:53+07:00; exactmanifest32452620 unchanged.
+- T007 acc8 private notebookv1 RUNNING; nextstatus2026-11-06T02:50:41+07:00; exactmanifest32452620 unchanged.
 - T007 scorer935full-data tests7skips/RuffPASS; reports train100/heldout150 separately only after bothcomplete.
 - ARCH terminalaudit v2ready; owns invocation after100+metrics. T007scorer reviewPASS. Duplicateuploadtarremoved withtombstone; activepayload neededforscore.
 - T009 ARCH feasibilityKEEP:911sources/2891goldpairs fit16384+256bothE5/MMR,maxprompt11577/11444,target127; no training authorized.
 - T010 decided KEEP CPU-only plan/cursor; no trainerintegration; ARCH60configs1417boundaries502skipsPASS.
 - T010 audit2450/803PASS groups307/614/921,tail2; finalreport02; explicitCUDA/MLXLRunits preserve exactrounding;final942tests7skips/Ruff/formatPASS; pushed c9129d4.
 - T011 KEEP exact2450/803 E5/MMR; E5fileSHAoriginal;65981targets both; maxprompt8066/8715;948tests7skips/RuffPASS; pushed93e618d; ARCHindependent47pins/178ASRretokenPASS; terminal model reports pending.
+- T009 coverage addendum: original70sources lack164suffixsteps;108new add455; potential3069pairs includes unchanged178ASR; no data/train approval.
+- T012 measured:9CPUtests/42resume boundaries,948full-data tests7skips/Ruff/formatPASS; ARCHreview pending; no CUDA/model authority.
