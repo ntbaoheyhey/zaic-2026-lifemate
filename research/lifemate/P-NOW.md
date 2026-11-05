@@ -11,15 +11,15 @@ Control Mac cùng ngày: outputs/v10-d/main-{gold,audio}152-01.jsonl; model mode
 Main gold31,469298/falseempty7; audio23,863304/falseempty8. Chỉ Kaggle được đổi BEST.
 P2 khóa theo research/lifemate/v11-p2-plan.json; bank530, quota trainheldout150 không có ngưỡng hỗ trợ→tắt exception.
 ## Job đang chạy
-R1clf gold152-02 giữMac đến08:31:49VN; PqueueBM25audio đangchờkhóa,tựclaim; state outputs/v11-p/bm25-audio-queue-01.json.
+P BM25audio152-01 RUNNING từ08:04:45,deadline09:59:45VN;pid43159/43160;supervisor outputs/v11-p/v11-p-main-bm25-audio152-01-supervisor.
 P3 CPU2-03 frozenDocker PASS:2input×4arms/8actualcalls/8ToolEnv;stubLLM/ASR,khôngquality/latency.
 ## Bước kế tiếp
-Theo dõi bm25-audio-queue-01.json; launcher chờ≤45phút rồi chạy supervisor6900s; xong chấm score-mac-retrieval.local.py audio.
+Theo dõi BM25audio worker.log; xong chạy outputs/v11-p/score-mac-retrieval.local.py <prediction> audio; trả lượtMac choR.
 ## Hàng đợi
 P2 BM25audio→quota/anchor gold; supervisor plans sẵn; goldΔ≥1 mới audio; khôngđổi ngưỡng.
 P3 sẵn:724tests/Ruff,CPU2PASS; đónggói dùng p3-best-fp16-01.json theo V2; p3-source-readiness-01.jsonPASS.
 P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
-P4 theo candidates.json; P_v11 báo R1 nhậnMac; chờ R giao candidate và trảkhóa.
+P4 theo candidates.json; R1gold DONE, chờ R giao kếtquả; P_v11 nhường lượt kế choR sauBM25audio.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; thiếu DriveDesktop mount nên giữlocal; A30/GPUcontainer chưađo.
 Research7 DONE P11-027:char4CPUrejected;gold299<302/421 dùcachedASR284>272/416;khôngmodel/tune.
