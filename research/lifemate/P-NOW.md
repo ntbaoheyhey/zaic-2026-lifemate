@@ -19,9 +19,9 @@ Theo dõi BM25audio worker.log; xong chạy outputs/v11-p/score-mac-retrieval.lo
 P2 BM25audio→quota/anchor gold; supervisor plans sẵn; goldΔ≥1 mới audio; khôngđổi ngưỡng.
 P3 sẵn:724tests/Ruff,CPU2PASS; p3-best-fp16-01.json;8acc đọcnguồnOK,acc8quota27,14h/4metadataSHA PASS.
 P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
-P4 R1gold +0,292<1→dừng audio; repair opt-in đã có, chờ lượt sauP2; trảMac choR sauBM25audio.
+P4 R1gold+0,292<1→dừng;repair gold plan/CLIpreflightPASS,chờsauP2/P3;trảMacchoR sauBM25audio.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; thiếu DriveDesktop mount nên giữlocal; A30/GPUcontainer chưađo.
-Research9 CPU REJECT: request-only gold302=302/421,audio286>272/416 nhưng empty96>94;khôngtune/model;P2 giữ nguyên.
+Research9/11CPU REJECT empty tăng;Research10selection ceiling lưu. P4repair plan sẵn;khôngthêmmodel trướcP2/P3.
 ## Giới hạn
 Dev-B2/6; validation0/2; P6 ngày13–15/11; không trainfull; watchdog30; tensor5.321.691.648PASS; khôngupload nhãn/publictuning.

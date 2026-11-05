@@ -9,6 +9,8 @@ ASR demo audit táihiện456trace:BM25 đổi sets86/152,coverage216→205/318;a
 [McNamee/Mayfield2004](https://doi.org/10.1023/B:INRT.0000009441.78971.be) gợi ý char4; CPUheldout đã khóa:gold299<302/421 nên REJECT dùcachedASR284>272/416;khôngtune/model. Nguồn là truyhồi tiếngÂu, không ViệtASR.
 [JSON Schema2022](https://json-schema.org/draft/2020-12/json-schema-validation) chỉ ràng buộc cấu trúc. Repair frozen chạm1/32wrongargE5gold,0/35BM25gold; goldΔ0, audio replay+0,219, chưa live. R1clf24 gold+0,292<1 nên dừng audio.
 [Mo2024](https://aclanthology.org/2024.findings-acl.792/) gợi ý lịch sử có thể gây nhiễu truy hồi; CPU request-only giữ gold302/421, tăng cachedASR272→286/416 nhưng empty94→96 nên REJECT theo cổng khóa. Không suy điểm agent, không đổi P2.
+CPU bank/top32 audit:87/119gold và105/144cachedASR tên tool thiếu đã có trong top32, chưa chọn; phần lớn nút thắt nằm ở chọn demo. Đây là trần có nhãn, chưa chứng minh reranker hay điểm agent.
+[Carbonell/Goldstein1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf): fixedMMR0.7 CPU gold309>302/421,audio283>272/416 nhưng empty92>81,98>94→REJECT;khôngtune/model.
 Bước tiếp: BM25audio→quota/anchor gold/audio→Kaggle nếu đúng cổng. CPU2 Docker mởrộngPASS:2input×4arm/8ToolEnv/8actualcalls; LLM/ASRstub, khôngquality/latency.
 
 ## R

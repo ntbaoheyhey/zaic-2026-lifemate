@@ -1,0 +1,18 @@
+{
+  "id": "P11-Research10",
+  "created_at": "2026-11-05T08:29:51.657145+07:00",
+  "question": "Are missing demonstration tool names caused by bank eligibility, top32 ranking, or final selection?",
+  "measured_trigger": "BM25 main gold still26wrongtool;heldout demo coverage302/421 despite530bank. Descriptive ceiling only.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "local": "outputs/v11-p/retrieval-source-rubin-01.html"
+  },
+  "data": "train-heldout150 only; cachedASR149 identities from research9 and its frozen SHA",
+  "control": "Unchanged DynamicBank,530bank,2048tokenbudget; selected choices from research9 BM25",
+  "method": "For each labeled name, separate absent in fullbank, present but ineligible, eligible but absent top32, top32 but absent selected, selected. Gold and cachedASR; no model or ToolEnv. Categories sum to total names.",
+  "interpretation_gate": "If top32/selection explains majority of missing names, retain a hypothesis for future reranking; otherwise investigate bank coverage. No automatic model arm, no parameter changes, no dev/public tuning.",
+  "priority": "CPU while currentP2audio runs; mandatoryP2/P3/P4 first"
+}
