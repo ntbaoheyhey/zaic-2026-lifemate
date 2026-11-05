@@ -1,12 +1,13 @@
-# P-NOW — v12 BACKUP COMPLETE
-- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa440GiB NORMAL.
+# P-NOW — chia sẻ ZAIC COMPLETE
+- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa437GiB NORMAL.
 - Đã nhận INBOX v12 lúc2026-11-05T21:44:59+07:00; P hourlyPAUSED; Q/W đã được duyệt v12 và chuẩn bị E1. P đã hoàn tất backup, không mở model/build/export/job mới.
+- Chia sẻ Kaggle theo sửađổi user: CHỈ ZAIC, Editor cả dataset/notebook. Plan179=75dataset+104notebook; 566ngoàiZAIC loại. GroupZalo5572999 đủ8acc. Đã hoàn tác38 mục ngoàiZAIC; Editor179/179 và đọcchéo1432/1432 PASS. P-SHARE-008; outputs/kaggle/group-sharing-20261105-01/REPORT.md.
 ## Trạng thái
 - P5 public634 MMR COMPLETE; make_submission/validate PASS634,4timeouts,83empty; Userđãnộp;ảnhpublic29,68(+3,24vs26,44),P11-225.
 - P5monitor terminal20:14:46; acc6/8claims done. File outputs/submissions/pipeline-03-mmr-01/submission.jsonl; review P11-213.
 - Rstep4/8 COMPLETE150:đều24,6141414=control,delta0 CI[0,0],gateFAIL. RASR16delta−1,25gateFAIL. P49CPU loại;P55 COMPLETE14:4/7exact mỗiarm,gateFAIL;Maclockreleased.
 ## Một bước kế tiếp
-- P không còn job chạy; chờ bàn giao Q/W theo v12. Không tự chạy pipeline03-export hoặc khởi động lại v11. Backup02 COMPLETE137/137+manifest SHA PASS, tar02 đã nghỉ; P11-233.
+- Chia sẻ đã hoàn tất; P không còn job chạy. Chờ chỉ thị tiếp theo; không tự mở job hoặc bật lịch P. Backup02 COMPLETE(P11-233).
 - Backup private: parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_; manifest1kIXFWKPXnKdej1qOKAjCIgQOByOeMLO9. Receipt outputs/v11-p/backup02-completion-01.json; thu12,79GiB, trống440GiB.
 ## Kết quả đã xác nhận
 - BEST MMR Kaggle30,557644 vsE527,404971;delta+3,152673;CI[-1,205253;7,747598]cắt0;timeout2/3;emptyđúng8/6;falseempty8/8;ảnhuserpublic29,68,khôngtuningpublic.

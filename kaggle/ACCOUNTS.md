@@ -24,6 +24,6 @@ CLI list không trả status kernel; status cùng job cách≥10phút. Không pu
 Dùng CLI trong venv Kaggle riêng, KAGGLE_API_TOKEN đọc từ access_token theo kaggle/accounts.local.json; không in token/danh tính.
 Metadata owner chỉ ở output local ignore; không commit credential. Notebook/dataset private; không dùng --public hoặc xoá version cũ.
 Preflight4 và CPU2 trước push; so T4×2/FP16/pip giống control, không upload nhãn/final_state.
-Share group Zalo AI Challenge 2026 quyền xem do người dùng thực hiện; không dùng browser. CLI không có cờ group/share.
+Theo yêu cầu người dùng 05/11/2026: chỉ chia sẻ dataset/notebook thuộc ZAIC vào group Zalo AI Challenge 2026, quyền Editor cho cả hai loại. Dùng Kaggle SDK IAM (GetIamPolicy/SetIamPolicy) với token riêng từng acc; giữ private, bảo toàn quyền khác và đọc lại để xác minh. Không dùng browser; không đưa tài nguyên ngoài ZAIC vào group.
 
 Nguồn LLMmain/ASR2 đọc được danh sách trên8acc; acc8 tải4metadata nhỏ, hash đúng pins V2. Đây là bằng chứng tại08:18, chưa claim hoặc bảo đảm runtime mount; kiểm lại khi push.
