@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T09:59:17+00:00
-- R active;disk439GiB;R3part0acc8/part1acc6/part2acc7 RUNNING,COMPLETE,RUNNING16:59:16VN,next>=17:14:17VN;pilot01acc4 next>=17:09:19VN.
+# R-NOW — v11 PAUSED — 2026-11-05T10:11:16+00:00
+- USER PAUSED: mang máy đi; user_paused=true; không tự tiếp tục. Kaggle không hủy; lastknown R3 acc8/6/7 RUNNING/COMPLETE/RUNNING16:59VN; pilotacc4 RUNNING16:54VN.
 - R7 materialized32PASS0.00024204;128FAIL0.0018844>0.001;matchedsuffixgradient0. No wholeprompt/pilot.
-- Next: finish mainh150control then score; pollR3>=16:57:38/pilot>=17:09:19,verify pilot checkpoints then pairedMac eval withplan04.
+- Next (chỉ khi user cho tiếp tục): tải/chấm/replay/hash R3part1; kiểm job đúng cadence; hoàn tất32mẫu control còn lại bằng output mới/plan04, rồi so checkpoint4,8.
 - R24CPU:seed2026first64pairs1newR3terminal/0newcall;128pairs3novelR3. Keepseed/recipe,budgetfromR7only;no isolatedR3claim.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -14,16 +14,16 @@
 - R4 E5 render02:1177trajectories/3648pairs/93empty;loại328whole quá8072;source-family exclusion.
 - Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.
 - Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.
-- Mac currently R mainh150control since16:32VN,deadline17:30VN;R27Macbackward remainsfailed/no tolerancechange.
+- Mac R stopped theo user: supervisor51767/worker51768 đã thoát, khóa chung đã nhả; giữ118/150rows hợp lệ, còn32; không ghi đè output dở.
 - R26firstdrift frozenattention3;cachedprefix plainbitexactstock,suffixgradfinite;rawfullgradient differs0.00465,oldgateFAIL unchanged.
 - R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
 - CUDAprobe02 4stagesPASS,lossrelative0,unchangedfrozenhash;455.387s/0.253GPUh actual,0.5reserved;pilotremaining1.5GPUh. Gate v11-r28-cuda-probe-gate-01.json.
 - R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.
-- Mainh150control plan04/watchdog30 running since16:32VN;50+rows;deadline17:30VN. Candidate config must match04,not old60s.
+- Mainh150control plan04/watchdog30 PAUSED118/150; supervisor failed/KeyboardInterrupt do userstop, không phải lỗi model; receipt outputs/v11-r-user-pause-20261105T101116Z.json.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
 - 3shards909sources/3636tasks launched14:06VN;CPU2exactpip6samples/preflight12layoutsPASS;11h/account ceiling.
 - R31coverage32:25call/7terminal,21/143tools,29/205fields,1148/167069targettokens;0novelR3call. No recipechange/isolatedSTaRclaim.
 - CUDApilot01 acc4RUNNING8updates/32micro/checkpoints4,8,45mincap;receipt/payloadtombstones;783tests/Ruff555PASS;commit3a41c54pushed.
 - R5adapter heldout150 wrapper ready;759fulltests(data)/Ruff540PASS;239616LoRAparams;MacLLM4.337B/total5.138B. No actualpilot/evaluation.
 - R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.
-- Lịch R vắng trong inventory,L paused;không tạo lịch mới. Không sửa P/BEST/submission;train full cần đúng lệnh.
+- Lịch R không tồn tại (inventory+API xác nhận khi pause); L paused; không tạo lịch mới, không sửa P/BEST/submission; train full cần đúng lệnh.
