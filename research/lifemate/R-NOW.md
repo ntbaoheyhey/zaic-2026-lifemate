@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T08:42:25+00:00
+# R-NOW — v11 ACTIVE — 2026-11-05T08:53:18+00:00
 - R user_paused=false;disk450GiB;R3part0acc8/part1acc6/part2acc7 RUNNING verified15:39VN;nextstatus>=15:54:19VN.
-- R7 materialized32PASS lossrel0.00024204,matchedgradient0,7adapters changed/frozen0;oldwhole-autodiff failures unchanged.
-- Next:independent materialized128;then inspect whole2743/8068;pilot remainsblocked.R3poll>=15:54:19VN.
+- R7 materialized32PASS0.00024204;128FAIL0.0018844>0.001;matchedsuffixgradient0. No wholeprompt/pilot.
+- Next:freshquota/source-access+atomicclaim CUDAprobe02 afterCPU2/preflight4PASS;900smax,no candidate.R3poll>=15:54:19VN.
 - R24CPU:seed2026first64pairs1newR3terminal/0newcall;128pairs3novelR3. Keepseed/recipe,budgetfromR7only;no isolatedR3claim.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -14,10 +14,10 @@
 - R4 E5 render02:1177trajectories/3648pairs/93empty;loại328whole quá8072;source-family exclusion.
 - Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.
 - Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.
-- Mac released afterRtiny32;no active R modelprocess. Allold32failures immutable;no tolerancechange.
+- Mac released afterR27;no activeRmodel. FP32/fusedsame128 bothFAIL0.0018844;no tolerancechange.
 - R26firstdrift frozenattention3;cachedprefix plainbitexactstock,suffixgradfinite;rawfullgradient differs0.00465,oldgateFAIL unchanged.
 - R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
-- R5runner769tests/Ruff544PASS;R7ladder+source/data/prompt+actualadapter gates,cumulative1h inclfailures;no pilotplan/train.
+- CUDAprobe02 prepared;775tests(2Macskip/2DockerPASS),Ruff549PASS;2GPUh total minusprobe<=0.5GPUh;no pilottrain.
 - R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.
 - Heldout control outputs/v11-r5-main-h150-launch-plan-02.json đã kiểm disjoint;chưa modelrun.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
