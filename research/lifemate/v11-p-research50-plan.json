@@ -1,0 +1,22 @@
+{
+  "id": "P11-Research50",
+  "time": "2026-11-05T18:57:02+07:00",
+  "question": "Among the36 terminal Kaggle MMR primary argument-error cases, which mismatching fields are temporal, reference IDs, numeric, or free text, and was the gold value already exposed before the call?",
+  "trigger": "Research44 residual36wrongargument; subtype19normalization/12time/3number/2entity is too coarse to prioritize future train-only work.",
+  "source": {
+    "url": "https://aclanthology.org/2025.findings-naacl.65/",
+    "authors": "Jiarui Lu and colleagues / Apple",
+    "year": 2025,
+    "quote": "implicit state dependencies between tools",
+    "verification": "ACL primary abstract and bibliography opened 2026-11-05; lines59/68/92",
+    "scope": "Motivates separating state grounding from canonicalization; does not explain LifeMate errors or prove a fix."
+  },
+  "timebox_minutes": 45,
+  "method": "Frozen36cases only; official call_matches then unique nearest same-tool raw-field alignment. Exclude ties/ambiguous trace events. Describe each raw field discrepancy via schema x-ref/ID, ISO temporal, number, enum, text, container. Check exact typed scalar/string membership in request/history/context and earlier recorded tool results; never count current/future result. UTC comparison for two aware ISO timestamps. No rerun or score counterfactual.",
+  "limitations": [
+    "Field overlaps are descriptive, not proof of model access/causality; fuzzy text and default fields may be scoring-equivalent.",
+    "Ambiguous call alignments are excluded and enumerated; no devA-informed repair or data recipe change.",
+    "No model, ToolEnv, new run journal, public/devB/validation input."
+  ],
+  "status": "preregistered-before-result"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "P11-Research51",
+  "time": "2026-11-05T19:02:30+07:00",
+  "question": "Are bill-type to amount bindings present in the frozen train-only5935pair recipe and fixed16/32 CUDApilot prefix?",
+  "trigger": "Research50 all3numeric discrepancies are banking.transfer.amount; each predicted amount matches a phonebill while the aligned gold amount matches internet(2)orTV(1) in an earlier result. This suggests checking binding exposure, not adding more generic copying instructions.",
+  "source": {
+    "url": "https://aclanthology.org/2025.findings-naacl.65/",
+    "authors": "Jiarui Lu and colleagues / Apple",
+    "year": 2025,
+    "quote": "implicit state dependencies between tools",
+    "verification": "ACL primary abstract and bibliography opened 2026-11-05; lines59/68/92",
+    "scope": "Motivates separating state grounding from canonicalization; does not explain LifeMate errors or prove a fix."
+  },
+  "timebox_minutes": 45,
+  "input_sha256": {
+    "outputs/v11-r5-mixed-e5-cpu-01/train-ready.jsonl": "6bf6c2439716ed888bdb59c4b9be55f0af453b23f39b4485c328c40d052fb1cf",
+    "outputs/v11-r5-mixed-e5-cpu-01/report.json": "5a39d12a6ba72c790960d158130f7cd69762da413c5f7d8ba080261369445bff",
+    "outputs/kaggle/v11-r5-cuda-pilot-01/cuda-pilot.json": "b868174d92c0b2eabf91f201f8368de2644d2e88f8fe43707e9a17ffb5b241a4",
+    ".worktrees/train/scripts/r11_cuda_pilot_core.py": "45f4751ee111e59f3669a57fad1ce64ccf6a64666ac69b9c98a006368bcb35ac"
+  },
+  "method": "Parse native target completions in frozenmix; isolate actual suffix after exact existing fewshot boundary, excluding all demos. For banking.transfer targets, decode preceding tool_response JSON and count targets matching unique bill amounts, distinct billtypes and distracting bills, by independent source/trajectory/recipearm. Repeat for unchanged seed2026 prefixes16/32. Also verify the3recorded numeric case associations separately from training audit.",
+  "criteria": "All5935source memberships, exclusions and hashes match existing manifests before/after; no new samples, rules, seed, checkpoint or recipe selection. Report overlaps as exposure only; missing exposure does not prove gain from more training.",
+  "queue_if_supported": "If exposure exists but pilot does not encounter it, propose a separately preregistered train-heldout binding diagnostic after the current R evaluation; control must be current MMR, full training remains unauthorized.",
+  "status": "preregistered-before-result"
+}

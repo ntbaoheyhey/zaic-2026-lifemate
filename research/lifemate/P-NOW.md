@@ -1,21 +1,21 @@
 # P-NOW — v11 ACTIVE
-- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa452GiB NORMAL.
+- Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa450GiB NORMAL.
 - User cho tiếp tục18:13 ngày05/11; đúng một lịch P mỗi giờ ACTIVE; D/L PAUSED.
 ## Việc đang chạy
 - P5 public634 MMR: part0 acc6 và part1 acc8,317 mẫu/job, private v1; mỗi job4h budget.
 - Hai job RUNNING; lịch kiểm tiếp lấy từ run.json; P5monitor5435 là chủ poll duy nhất.
 - P5monitor PID5435 là chủ duy nhất; outputs/v11-p/p5-monitor-01.json; poll cách>=10phút.
-- R control150 COMPLETE:24,614 train-heldout; step4 đang chạy tới19:34; P xin cửa sổ dọn5phút sau đó.
+- R control150 COMPLETE:24,614 train-heldout; step4 đang chạy tới19:34; P xin cửa sổ dọn/build≤15phút sau đó.
 ## Một bước kế tiếp
-- Chờ R nhả Mac, lấy khóa dọn5phút để bỏ bản sao pipeline01; dựng/kiểm Docker03. P5 terminal thì ưu tiên collect634/validate ngay.
-- Script chuẩn bị: outputs/v11-p/prepare-mmr-release-01.local.py; chưa chạy/build.
+- Chờ R nhả Mac, lấy khóa dọn/build≤15phút để bỏ bản sao pipeline01; dựng/kiểm Docker03. P5 terminal thì ưu tiên collect634/validate ngay.
+- Supervisor chuẩn bị: outputs/v11-p/pipeline03-release-window-01.local.py; chờ khóa R trước dọn/build.
 ## Kết quả đã xác nhận
 - BEST hiện MMR Kaggle30,557644 vs E5 27,404971; delta+3,152673; CI[-1,205253;7,747598].
 - Timeout2/3; empty đúng8/6; false-empty8/8; đã cập nhật hai BEST(P11-178); chưa điểm public mới.
 - MMR Mac gold40,717 vs31,469; audio29,723 vs23,863; chỉ sàng lọc, không suy T4/A30.
 - P1 main E5 tăng+4,675 so22,730; timeout10→3. Pipeline02 public26,44; Docker/CPU/tar PASS.
 - Pipeline03 CPU2 từng shard, preflight4, privacy/source-access PASS;772unittest/Ruff PASS(P11-179,184).
-- Research44 Kaggle: gain+3,153 gồm wrongtool+1,206;argument+1,112;extra+0,988;correct−1,118.
+- Research51:23bindingpairs/5sources,0trongpilot32;chỉ exposure,không train/sửa(P11-196). Research50 xong:52rawfield lệch/34nguồn;30text/16ISOtime;8saiinstant,7thiếu/khôngparse,1naive;không sửa(P11-193). Research44 Kaggle: gain+3,153 gồm wrongtool+1,206;argument+1,112;extra+0,988;correct−1,118.
 - Research45:37/38wrongtool có trace;23/51tool thiếu đã có trong demo,28vắng;1timeoutunknown;không shrink(P11-183).
 - Research46 xong:28tool vắng=3bank/7eligibility/18finalselection;heldout78gold/90audio ở bước cuối(P11-187). Research40–43:9timestamp sai thời điểm;3nguồn đổi cueASR; trainmix phủ173/221temporal;pilot32 có6temporalpair. Chỉ mô tả.
 ## Hàng đợi
