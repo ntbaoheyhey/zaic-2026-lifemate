@@ -17,5 +17,7 @@ P3 E5/MMR152 đã push private một lần lúc 15:19 lên acc5: CPU2 đúng pip
 
 Research39: 26/60 tên tool bị bỏ sót đã có trong demo; coverage không đủ giải thích lỗi. Research40/41: 9 timestamp đều sai thời điểm; 3 nguồn/3 field bị đổi cue thời gian qua ASR, 3 nguồn/6 field giữ cue, clock giữ đủ 6/6; có 1 lỗi báo thức lan từ giờ lịch sai. [Chang & Manning, 2012](https://aclanthology.org/L12-1122/) gợi ý kiểm riêng mốc tham chiếu và phép tính. Bước nghiên cứu tiếp: audit coverage thời gian trên train, không đưa dev-A vào train; chưa có gain mới.
 
+Research42 train-only: mix R5 phủ 173/221 nguồn có target thời gian; 48 nguồn thiếu đều vắng từ main input, 43 có ít nhất một trajectory R4 quá dài. Chưa đổi recipe hay suy gain; đã bàn giao số đo cho R. R vừa báo CUDA probe qua cổng số học đủ 8.068 token, chuẩn bị pilot32 microbatch/8update cùng control E5 heldout150; chưa có điểm pilot. P đã chuẩn bị helper đề xuất BEST sau terminal, chưa áp dụng.
+
 ## R
 Chờ R cập nhật mục riêng.
