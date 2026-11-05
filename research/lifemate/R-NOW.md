@@ -16,9 +16,9 @@
 - R9audit:global chelệchASR30/78empty38.46%,gold31/6934.47%;hypothesis shortcut,chưa nhânquả.
 - R9alternative771/2234 giữ710nonempty;gold57/7197.93%,ASR4/527.69%;0overlong;chưa train/gain.
 - R9 output outputs/v11-r9-render-main-e5-02/report.json;plan research/lifemate/r11-mode-balance-plan.md.
-- R7backward queued sauR3;frozenprefixeval vsblanket;finitegrad+adapter-onlySGD+wholeprompt gate;chưa modelprobe.
+- R7launchplan01 sẵn6arm cócổng;32→128→whole3505;frozenprefix vsblanket;chưa modelprobe.
 - R7 source research/lifemate/r11-training-feasibility.md;shortestwhole3505token,tinysmoke chưa chứngminhfull.
-- R10CPU:cap8072 mất email.send/pay_qr;8variants đều8154–8468tokens;replacementFAIL,giữrecipe143tools.
+- R10cap mất2tool,8variants đềuquádài;R11audit1041/1181đổi request/history/calls,140context/obs;khôngloại.
 - R5≤2GPUh pilot;chờR3yield/R7/Ppromptfreeze;chọncheckpointheldout150agentCIlo>0;full chỉ đúng “train full”.
 - R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
 - DefaultR↔D152 parity456turn prompt/call/hash PASS;R1model8files/manifest khớpD.
