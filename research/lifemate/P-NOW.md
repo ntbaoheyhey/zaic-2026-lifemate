@@ -4,7 +4,7 @@
 ## Việc đang chạy
 - P5 public634 MMR COMPLETE; make_submission/validate PASS634,4timeouts,83empty; chưa nộp/publicscore.
 - P5monitor terminal20:14:46; acc6/8claims done. File outputs/submissions/pipeline-03-mmr-01/submission.jsonl; review P11-213.
-- Rstep4 COMPLETE150:24,6141414=control,delta0 CI[0,0],gateFAIL; R đang chấm fixedstep8 PID23247,deadline20:30:59VN.
+- Rstep4/8 COMPLETE150:đều24,6141414=control,delta0 CI[0,0],gateFAIL. P49đãtải7fileSHA PASS;wait02 chờ RASRphase2,run01 không lấy được khóa,chưa inference.
 ## Một bước kế tiếp
 - Sao lưu tar02: part000 đã streamSHA PASS; cell224 tiếp tục1..136,<=96MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. Sau đủbackup xuất tar03; semantic49 chờ Rstep8.
 - Drivefolder1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv;parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_;transportlimit100MiB(500MiB bị413); khôngDriveDesktop.
@@ -16,7 +16,7 @@
 - P1mainE5+4,675 vs22,730;publicpipeline02=26,44. MMRMacgold40,717/audio29,723 chỉsànglọc,khôngsuyT4/A30.
 - Pipeline03CPU2 từngshard/preflight4/privacy/sourceaccessPASS;772unittest/RuffPASS trướcpush;draftPR7 theoMMR,cònnháp.
 ## Research/hàng đợi
-- Semantic49 giữnguyêncandidate33,đối chứngquota+MMR,phảiqua cảhai;envCPUtorch2.9/BertimportPASS;chưa tải/nạp; runner49 syntaxPASS. SauP5/Docker vàRheldoutstep8,khóa<=15phút.
+- Research55 khóa7prefix/5nguồn train,1nhắc binding; CPUpreflightPASS61token rồi chờ RlượtASR,khôngsweep/khôngsuyđiểm. Semantic49 giữnguyêncandidate33,đối chứngquota+MMR,phảiqua cảhai;envCPUtorch2.9/BertimportPASS;7fileđãtảiSHA PASS;wait02 chờ RASRphase2,khóa<=15phút.
 - R CUDApilot8updates xong;step4khônggain,step8chưa chốt. GiữE5frozenprotocol;khôngtrainfull.
 - P2BM25/quota/anchor,P4repair/R1 khôngqua;Set-BM25Research48 loạiCPU;không chạy lại/sweep. ReversekhôngmởvìMMRđãgiữ.
 - Research44Kaggle:38wrongtool/36argument. Research45/46:23toolthiếu đãcódemo,28vắng=3bank/7eligibility/18selection;heldoutmất78gold/90audioởselection.
