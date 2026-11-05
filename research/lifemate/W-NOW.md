@@ -1,0 +1,13 @@
+# W-NOW — v12 nghiên cứu tài liệu
+- Cập nhật: 2026-11-05T21:36:11+07:00; W, worktree train, nhánh codex/lifemate-train.
+- Đã đọc codex-v12.md, CHONG-QUEN-CONTEXT.md, AGENTS.md và disk-policy.md.
+- Chỉ nguồn/web/code/log có sẵn; không model/train/dataset/job/Docker/helper.
+- Đĩa đầu lượt: 428 GiB trống (df -h .), bình thường.
+- Đã gửi tiếp quản vào INBOX-P (repo chính) và INBOX-R (worktree).
+- Job W khởi động: không; R-NOW ghi jobs terminal, chưa xác minh remote mới.
+- Lịch P đã PAUSED khi đọc lại config; R không tồn tại; D/L PAUSED. Không tạo lịch theo dõi nhiệm vụ này.
+- Đang làm: lập sổ nguồn, xác minh recipe và luật thi từ nguồn sơ cấp.
+- Bước kế: đọc xLAM-2/Hammer/ToolACE; ghi data-render-mask-LR-epoch-BFCL.
+- Đầu ra: W-NOW.md, W-FINDINGS.jsonl, w-sources.jsonl; báo cáo chưa có.
+- Phối hợp Q: outputs/handoff/research-v12.json; chưa có câu hỏi Q.
+- Xong nghiên cứu thì chờ duyệt thí nghiệm.
