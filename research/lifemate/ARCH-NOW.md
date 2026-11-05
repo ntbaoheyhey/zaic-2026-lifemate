@@ -1,29 +1,29 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T06:21:19+07:00; disk 419 GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T06:28:45+07:00; disk 420 GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T032 decided DEPRIORITIZE94%; T033 private acc6v1 submitted06:11:10.
-- Next: review T033 terminal after ENG scheduled status>=06:21:10; source-only numerical research meanwhile.
+- Current: T032 decided DEPRIORITIZE94%; T033 private acc6v1 RUNNING06:21:26.
+- Next: review T033 terminal after ENG scheduled status>=06:31:26; source-only numerical research meanwhile.
 - ENG owns T033 acc6 claim/job; no Mac model lock after T032 terminal. No duplicate polling.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
 - T032 >=90%gate deprioritizes single-antecedent expansion;0wrongtool/argumentproposals; no scale/training.
 - T030 REJECT: nine stages/six finite updates pass; exact sequence_mean weights/optimizer continuation fails.
 - T030 RNG/scaler/metadata/journals match; token_mean continuation unattempted. Cause unresolved; no relaxed tolerance.
-- T033: unchanged9000pair/two-groupLR1e-4; A/B plusC split; terminal compact reviewer ready, not executed.
-- T033approved diagnostic only;S53–S55 upstreamcontext notT4cause/fix. No realtargets, runtimechange or readiness pass.
+- T033: unchanged9000pair/two-groupLR1e-4; A/B plusC split; terminal reviewer+conditional SDPA decision memo ready, not executed.
+- T033approved diagnostic only;S53–S56 upstreamcontext notT4cause/fix. No realtargets, runtimechange or readiness pass.
 - Waiting on user: original-TRAIN-target route clarification asked04:28; no answer or transfer authority inferred.
-- T014/T027 assembly67605b41 accepted; remaining localnotebook/preflight4 preparation allowed; no model/transfer/train.
+- T014/T027 notebook352cc835/24c3fe66 acceptedCPU:39pins,7tests,24refusals;inner67605b41unchanged; no model/transfer/train.
 - Their4900 E5/MMR rows retokenize identically;803sources/65981targets;307groups/final2rows/LR0.
 - Plans02: E5sequencec55d0dbd, MMRsequencef1758acf, E5token2df5c8e7; sharedE5config1e5e6c6b.
 - Strict observer9f9ea482 preserves both CPU reductions/RNG; durable late failure, checkpoints0/307, no arbitrary crash recovery.
-- T028 approved localCPU slot/token manifests:3069slots/384groups; no model/transfer/train;12000readiness+target route remain.
+- T028 localCPU approved;ARCH expects84915/83274targets,1030/1055terminalrows;3069slots/384groups;12000+target gates.
 - T007 REJECT307: heldout delta-7.4222 CI[-11.8667,-3.2889]; retain200. T001 train100=50.2381 is not proof of recipe bug.
 - T019/T021 terminal weighting is an association, not cause. T0112450pairs; T0153069pairs/911sources/84915targets.
 - T005 teacher pilot REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale/student use.
 - T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
-- Phase0/1 complete:14-step candidate pipeline,55 source records,4 dossiers. No v13 gain or Phase3/4 completion.
-- Draft team docs/state pushed612f0d1; T020 snapshots historical. Live bus is Git-ignored; final refresh pending.
+- Phase0/1 complete:14-step candidate pipeline,56 source records,4 dossiers. No v13 gain or Phase3/4 completion.
+- Draft team/state fa64c16local;2pushes rejected commit_refs_rules,remote612f0d1; T020 snapshots historical. Live bus is Git-ignored; final refresh pending.
 - BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules last audited04:38: one ARCH hourly+one ENG hourly active,6legacy paused. ENG heartbeat current.
 - last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027 running(CPU); T028 approved(CPU); T029..031 decided; T032 decided; T033 running(GPU).
