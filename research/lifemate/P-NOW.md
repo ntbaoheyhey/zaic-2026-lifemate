@@ -19,7 +19,7 @@ Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưa DriveD
 Audit21 audio:131prompt giống→output giống;21đổi→Δ−0,329vsBM25;falseempty3→1; P11-083.
 P3: audioΔ>0, CIlo>−0,5, false-empty≤+2; gom control+tối đa3arm, cần CPU2/preflight4/source/quota/claim.
 P3 giữ BEST khi Kaggle gain≥2, timeout không tăng, empty đúng giảm≤2; tối đa2run/biến thể.
-P4 R1 gold+0,292<1 đã dừng; frozen repair gold plan/CLI preflight PASS, sauP2/P3.
+P4 R1 đã dừng; repair gold plan/scorer sẵn sauP2/P3;746tests+Ruff/regressionPASS; P11-084.
 MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứng minh gain.
 Reverse sauMMR; scorer hỗ trợ nhãn riêng+terminalguard; goldregression/741tests/Ruff PASS; P11-071.
 Audit19 anchor coverage307/286; empty63/73; thêm176/160offtarget soBM25; chỉCPU; P11-073.
