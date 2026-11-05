@@ -8,7 +8,7 @@
 - Bước kế tiếp:theo R3slotwait01/part0supervisor,đủ80 thìlưu;chỉsauđó launchpart1;chuẩn bịR7 CPU.
 - R3plan64train51action/8ask/5empty×4+greedy=320rollout;4part16sources;CPU2realToolEnvstrip/renderPASS.
 - R3 collector đòi đủ4part,same8modelhash/source/E5bank;newcorrect/256≥15% mới mởrộng Kaggle.
-- R3 hint toolnames only;keep maxscore/replay/hash;render fullschema khônghint trướcSFT;chưa modelyield.
+- R3sanitizedCPU2:inputidentical+copiedToolEnvhashPASS;payload khônglabel/finalstate;chưaKagglepreflight/modelyield.
 - R2CPU03:copyable15/34heldoutfast,17/38mainGold;14/32main samples chỉcopyable,0unsupportedID;retry gateFAIL.
 - R4CPU911-02 giữ3128traj/782sources,120empty,30numeric,2time;12hashmismatch loại;textonly chưaTTS.
 - R5R4E5render1181wholetraj/3658pairs/93empty7.87%;loại324overlong;sourcefamilyexcluded.
