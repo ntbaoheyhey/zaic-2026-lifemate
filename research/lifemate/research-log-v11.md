@@ -1,30 +1,17 @@
 # Research v11 — 05/11/2026
 
 ## R
-- R1: logistic train911→heldout150 recall97.39%,top24;devA gold97.17%/ASR97.48%. Schema thực tế còn76%;Macgold31.7617 vs31.4693,Δ0.2924<1;dừng khôngaudio.
-- Nguồn: Qin et al.(2023),[ToolLLM](https://arxiv.org/abs/2307.16789),API retriever hỗ trợ chọn tool;R1 kiểm hướng này với control mainE5.
-- R2: main32mẫu sai argument,17/38field cógiátrịđúng trong nguồn;14/32 chỉcopyable,0unsupportedID actual. Chưađủcổng cho retryID;guard hiệncó đãchặn2ID.
-- Heldout R2 hiện là fastE5:15/34field copyable;không gọiđây là mainheldout.
-- R3:STaR (Zelikman et al.,2022),https://arxiv.org/abs/2203.14465: gợi ýđápán khi sai rồi chỉtrain kếtquảđúng. Pilot64train×4 frozen; bỏhint trướcSFT;gate mớiđúng≥15%.
-- R4:3128quỹđạo/782nguồn qua replay/hash,4.43x gồm gốc;30numeric/2timeshift,120empty. Loại12hashsai;alias cóthể thiếutựnhiên;text-only,chưaTTS/chưagain.
-- R5 CPU render:1181quỹđạo/3658cặp,93empty=7,87%;train7,90%;loại324quỹđạoquádài,không cắt target,không tự-minh-họa;chưa train.
-- MLX:Apple gated_delta/qwen3_next dùng vònglặp token khi train;frozenprefix cũng bịmodel.train bật. Đây là giảthuyết lỗi499000,cần smoke parity/finitegrad;nguồn vàcổng ở r11-training-feasibility.md.
-- Tiếp:R3 sauP BM25audio;R1flag off;collector kiểm đủ4part64×4+greedy trước cổng15%.
-- R5 main:852replayverified→771balanced wholetrajectories/2234pairs/61empty;realASR. R8 threshold(CRC,Angelopoulos etal.ICLR2024) audit75 recall96.65%,23.47tool,available56.74%;fail gate≤1/3,dừng.
-- R9:mainASR30/78empty38.46% dù global7.91%;cân bằng từng mode giữ710nonempty,61/771empty;gold7.93%/ASR7.69%. Geirhos etal.(2020),https://arxiv.org/abs/2004.07780:giảthuyếtshortcut,chưa nhânquả/chưa train.
-- Evidence:R-FINDINGS R11-0001..0032;outputs/v11-r1-tool-filter-cpu-01/report.json;outputs/v11-r9-mode-balance-cpu-01/report.json.
-- R10:cap8072 làm mất email.send/pay_qr trong cảmain+R4;8variants đều vượtcap,khôngthayrecipe. DSIR (Xie etal.,NeurIPS2023),https://arxiv.org/abs/2302.03169 gợiýkiểmphânbốđãchọn;khôngsuygainSFT. EvidenceR33–R35.
-- R11:1041/1181R4 đổi request/history/calls;140context/observation-only. CheckList(Ribeiro etal.,ACL2020),https://aclanthology.org/2020.acl-main.442/ phânbiệtinvariance;khôngcoi140mẫu vôích/chưagaygain.
-- R3audit:phânbiệt rescue model với target mới;CPU2 goldfixture replay/hash/input/obs PASS,2/2trùng nhưdựkiến. STaR học rationale tựsinh;R3 họccalls. Chờ modelyield,khôngđổi gate15%;R40–R41.
-- R43–R56:48/64pilot cómainGold;16nguồnthiếu đều goldref>8072,8firstprompt vượtcap. Đãresume;part0 8/64lượt mớiđúng(12,5%),2nguồnrescue;7unique replayPASS,6fit,1fitrescue làempty duplicate;chưa đủ64 đểxétcổng.
-- R12 part0:hint64 còn toolmultiset24/argument17/falseempty5;18đúng. CPUaudit cùngquy tắc đủ64 rồi quyếtđịnh,khôngthêm modelarm. PgiữMac34audio;Rpart1 tiếpsauP.
 
-- R57–R63:main/R4 khôngtrùng whole supervision;72pairs trùng,1952traj/5892pairs. Empty7.89%traj/2.61%pairs làkhác đơnvị,khôngsuy lỗi. Lee etal.(ACL2022),https://aclanthology.org/2022.acl-long.577/ chỉgợiýaudit,khôngchứngminhđổi sampler. R7 thêm max8068gate;R5fixedtrainerCPU717testsPASS,chưa realtrain.
-
-- R64–R67:part1 newcorrect13/64,6fit/3fitrescued. R14 cả32mẫu:14unique,9gold exact,5fuzzyarg-only;thiếu từ ở3field(kể cảkhông đường). Proxy success/hashkhông chứngminh semantic novelty;giữ gate/data,aggregate64 trướcquyếtđịnh. Nguồn STaR nhưtrên.
-
-- R70–R71:R15 upstream PR1870/2021 (adityak74/kru2710shna,2026) cóchunkedGDN;CPUleaf/actualparametergradient failstrong/extreme,khôngadopt. GiữR7plan02;chi tiết r11-chunked-gdn-audit.md.
-
-- R72–R74:R16 dùng tích suygiảm qua inverse bidiagonal thay logratio;CPU14/14 gradientPASS,max9.03e-7;defaultoff,724tests/RuffPASS. Chưa modelprobe;R3/R7 trước,kiểm FP16/shape thật trong lúc chờP.
-
-- R75–R76:R16actualheads FP16 kgradient lệch0.00354/0.00340>1e-3;widenedsequential khônggiảiquyết,giữoff/chặnmodelprobe. FP32pass khôngsuyFP16. R3 vẫn32/64,chờPquota;R7gốcgiữ.
+- R1 tool retrieval: train-heldout recall97.39% nhưng schema thực còn76%; Mac goldΔ+0.2924,CI[-2.6974;3.3189]. Dừng,flag off;R8 cũng không đạt. [ToolLLM,Qin et al.,2023](https://arxiv.org/abs/2307.16789).
+- R2 ID grounding:17/38field copyable,14/32mẫu chỉcopyable;0unsupported actual ID. Chưa đủ cổng retry.
+- R3 [STaR,Zelikman et al.,2022](https://arxiv.org/abs/2203.14465): pilot64×4,hiện48nguồn/24trong192lượt đúng mới. Part3 chờ P quota-audio. Cổng frozen≥15% chỉ xét khi đủ64;không mở rộng theo phần.
+- R17/18:70lượt thiếu call,69dừng1token dù còn budget;không có length/timeout. [ReAct,Yao et al.,2022](https://arxiv.org/abs/2210.03629) gợi ý kiểm action tracking,chưa chứng minh reminder giúp.
+- R19 kiểm EOS target:không thấy terminal/continuation conflict,nhưng7nhóm prompt có nhãn R4 thêm tên thiếu nguồn. Sửa grounding chỉ nhận tên từ input/observation đã thấy,không nhận từ kết quả tương lai.
+- R4 mới:loại252alias thiếu nguồn;3092quỹđạo/773nguồn qua replay/hash,120empty,30numeric,2time;text-only,chưaTTS. E5 render02 giữ1177quỹđạo/3648pairs/93empty;main+R4 mới0nhóm target mâu thuẫn. Đây là sửa đúng dữ liệu,chưa có điểm agent.
+- R20:9/26accepted R3 rawstates khác chỉtextfield. ToolEnv canonical hash loại free text;proxy score1 không chứng minh bảo toàn nghĩa (đã thấy bỏ “không đường”). Review nonexact targets trước SFT,giữ nguyên cổng R3.
+- R9 cân bằng main theo mode là phương án chưa train;main hiện771/2234. AuditR13 không chứng minh cần đổi sampler;không tự đổi từ quan sát số cặp.
+- R7 backward:MLX sequential GDN từng lỗi Metal499000. Plan03 mới32→128matched→whole2743→max8068;CPU source/mask PASS,chưa modelprobe. [Apple source](https://github.com/ml-explore/mlx-lm/blob/main/mlx_lm/models/gated_delta.py).
+- R15/16 chunk GDN:FP32 đạt nhưng actualhead FP16 kgradient lệch0.00354/0.00340>1e-3;giữoff,chặn probe. Chi tiết r11-chunked-gdn-audit.md.
+- R5 fixed-update trainer/resume và export checkpoint đã có;CPU stock-loader roundtrip giữ nguyên output;735unittest/Ruff529PASS. Chưa CLI launch hay realtrain. Chọn checkpoint bằng heldout150 agent CIlo>0,không theo loss.
+- Tiếp:hoàn tất R3→aggregate/replay/render/semantic audit;nhường P anchor→R7. Giữ E5 đến khi P giữ prompt mới;không train full nếu thiếu đúng lệnh người dùng.
+- Bằng chứng: R-FINDINGS R11-0081..0090;outputs/v11-r19-target-conflicts-grounded-cpu-02.json;outputs/v11-r20-free-text-state-audit-01.json;outputs/v11-r7-launch-plan-03.json.
