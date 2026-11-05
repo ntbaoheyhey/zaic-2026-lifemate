@@ -1,17 +1,16 @@
-# HANDOFF Phiên P — v11 PAUSED, 05/11/2026 08:34 VN
-Người dùng: “tạm dừng tác vụ. lưu handoff, mình cần đem máy ra ngoài”. Không tự resume.
-Trạng thái chính: research/lifemate/P-NOW.md; bằng chứng append-only: P-FINDINGS.jsonl.
-P Mac supervisor43159,worker43160,queue39883 đã dừng; khóa shared đã nhả; không còn job P chạy.
-BM25 audio có118/152 prediction và118trace, còn34; chưa chấm hoặc quyết định cổng.
-Bản dở giữ nguyên outputs/v11-p/v11-p-main-bm25-audio152-01.*.
-Stop report/hash: outputs/v11-p/pause-20261105-0834.json; metadata run cũ ghi running vì bị dừng, không sửa snapshot.
-Autopilot state và P_v11 shared handoff đã user_paused=true; một journal cho run bị ngắt.
-Lịch A id cũ không tồn tại theo app; mọi lịch LifeMate local đều PAUSED; không tạo lịch thay thế.
-Không có claim Kaggle mở và không huỷ Kaggle. Không can thiệp worktree/state/job R.
-BEST vẫn mainE5 checkpoint200: Kaggle27,404971; pipeline02 và634 kiểmSHA PASS; Docker tar giữlocal vì chưaDriveDesktop.
-P2 goldBM25+5,980576; quota/anchor tiếp theo sau audio hoàn chỉnh và lượt Mac củaR.
-Research CPU request-only và MMR bị loại theo cổng empty; không đổi ngưỡng; kết quả/nguồn đã push ddd39b0.
-Repair P4 plan và CLIpreflight sẵn; sauP2/P3. P3 cần đủ cổng,source/quota thật,CPU2/finalpreflight4 và claim.
-Khi user resume:cùng ngày kiểm toàn bộhash/provenance rồi chạy34 mẫu còn lại với output mới và aggregate mới.
-Nếu khác ngày,renew control/screen cùng ngày; không dùng partial mixed-day cho cổng. Không overwrite outputs cũ.
-Không trainfull, không public tuning; dev-B2/6,validation0/2; P6 khoảng13–15/11.
+# HANDOFF Phiên P — v11 ACTIVE, 05/11/2026 09:52 VN
+Người dùng đã yêu cầu tiếp tục. user_paused=false; trạng thái chính P-NOW.md, bằng chứng P-FINDINGS.jsonl.
+R3part0 đang giữ Mac từ09:42,deadline10:27. Không sửa worktree/state/job R.
+P đã kiểm4SHA của118prediction/trace đã lưu,19core,model/ASR/bank/dataset và control cùng ngày.
+118mẫu được materialize vào v11-p-main-bm25-audio-part1-02 với provenance; không chạy lại/ghi đè output cũ.
+34mẫu còn lại chờ R qua outputs/v11-p/bm25-resume-queue-02.json; user-pause guard mỗi10s;wait2700s,worker2700s.
+Plan: outputs/v11-p/bm25-audio-resume-plan-02.json. Queue launcher: outputs/v11-p/bm25-resume-queue-02.local.py.
+Khi xong: merge-bm25-resume-02.local.py→v11-p-main-bm25-audio152-02→score-mac-retrieval.local.py <prediction> audio.
+Không chấm partial, không đổi BEST nếu chưa đủ152/cổng; sau34trả lượtMac theohandoff vớiR.
+LịchA tái dùng lifemate-l-u-handoff-v-ti-p-t-c-m-i-gi, hourlyACTIVE trongchatv11; đúng1ACTIVE,D/Lpaused;khôngtạo lịch.
+Không có claimKaggle mở. P3 chỉ claim/push sauMacgate vàCPU2/finalpreflight4/source/quota thật.
+BEST mainE5 Kaggle27,404971;pipeline02/634/DockerCPU PASS;tar duy nhất giữlocal vì chưaDriveDesktop.
+P2 quota/anchor giữ ngưỡng khóa;goldΔ≥1→audio;audioΔ>0,CIlo>−0,5,falseempty≤+2→Kaggle.
+P4 R1gold+0,292<1→dừngaudio;repairgold plan vàCLIpreflight sẵn sauP2/P3.
+Research12 CPU PASS: MMR+max1empty gold311/421,cachedASR285/416,empty69/76 vs81/94; hàngđợi model sauP2/P3/P4. Không suy điểm agent.
+Đĩa453GiB;dev-B2/6,validation0/2;khôngtrainfull/publictuning;P6 khoảng13–15/11.

@@ -4,7 +4,7 @@ user_paused=false; người dùng tiếp tục09:41VN; đã kiểm4outputSHA,19c
 R3part0 giữMac09:42→deadline10:27;P chờ BM25audio34 mới:outputs/v11-p/bm25-audio-resume-plan-02.json; supervisor2700s.
 Đúng1lịchA hourlyACTIVE:tái dùng lifemate-l-u-handoff-v-ti-p-t-c-m-i-gi;khôngtạo mới,D/Lpaused.
 Không có claim Kaggle mở; không huỷ Kaggle; không sửa worktree/state/job R.
-Đĩa456GiB NORMAL; nhánh codex/lifemate-autopilot.
+Đĩa453GiB NORMAL; nhánh codex/lifemate-autopilot.
 ## Điểm dừng
 P2 BM25audio152-01 dừng118/152; prediction và trace118 khớp; còn34; CHƯA chấm/cổng.
 Stop/hash authority: outputs/v11-p/pause-20261105-0834.json; worker.run.json cũ còn running,không sửa snapshot.
@@ -20,7 +20,7 @@ Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưaDriveDe
 P2 quota/anchor gold plans sẵn;goldΔ≥1 mới audio;audioΔ>0/CIlo>−0,5/falseempty≤+2 mớiKaggle.
 P3 FP16snapshot,runner/scorer,724tests/Ruff,CPU2PASS;finalpreflight4/quota/sourceaccess/claim phải kiểm lại.
 P4 R1gold+0,292<1→dừng audio;repair gold plan/CLIpreflightPASS,chờsauP2/P3.
-Research9 request-only và11 MMR CPUREJECT vìempty tăng;10coverageceiling lưu;không đổiP2.
-Commit research gần nhất ddd39b0; P-FINDINGS append-only; HANDOFF.md cập nhật điểm dừng.
+Research12 CPU PASS:MMR+max1empty coverage311/285,empty69/76;modelxếpsauP2/P3/P4;khôngđổiP2.
+Research12 đã ghi P11-047; P-FINDINGS append-only; HANDOFF.md cập nhật điểm dừng.
 ## Giới hạn
 Dev-B2/6;validation0/2;P6 khoảng13–15/11;khôngtrainfull;watchdog30;tensor5.321.691.648PASS.
