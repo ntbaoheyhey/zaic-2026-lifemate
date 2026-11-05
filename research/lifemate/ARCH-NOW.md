@@ -1,12 +1,12 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T05:38:53+07:00; disk 420 GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T05:54:04+07:00; disk 420 GiB.
 - Follow v13 section 5b and CHONG-QUEN-CONTEXT; no helpers/browser or edits to ENG worktree/claims.
-- Current: T014/T027 complete local assembly67605b41 accepted; plans02/shared E5 configuration unchanged.
-- Next: review T030 terminal handoff, then T032 fixed50 CPU launch preparation; no duplicate GPU polling.
-- Running: T030 acc6/thvy2507/notebook-zaic26-v13-eng-t030-readiness-01 v1; submitted05:16:30; last status05:38:02RUNNING; next status>=05:48:02 VN, ENG owns polling.
-- ARCH has no GPU/Mac model job. Shared claims currently contain only T030 running; disk floor60GiB applies.
+- Current: T030 REJECT fullreadiness; T033 CPU cause-only preparation approved. T014/T027 local assembly unchanged.
+- Next: review T032 exact CPU launch preparation and T033 source diagnosis when handed off; no duplicate polling.
+- T030:6finiteupdates/9stages pass; exact continuation trainable/optimizer mismatch. Cause unresolved; T033 unchanged-recipe controls.
+- No active GPU/Mac model job at last claim audit; T030acc6failed/reconciled. Disk floor60GiB applies.
 - Waiting on user: TRAIN-target route clarification asked asynchronously earlier; no answer/transfer authority inferred.
-- T030 exact manifest e301bdd0/notebook652f0e3d launch approved; complete21special pool, all6arrays/26448tokenIDs unchanged. ActualCUDA pending.
+- T030 historical manifest e301bdd0/notebook652f0e3d reviewed; complete21special pool, all6arrays/26448tokenIDs unchanged. FiniteCUDA passes; exactcontinuation fails.
 - T029 KEEP corrected tokenizer contract;17local/9pinnedruntime specials versus21artifactdeclared; T025 failed before model load,0numericstages.
 - T014/T027 CPU review:74pins+9receipts,4900rows independently retokenized, journals identical;803sources/65981targets perarm.
 - Three plans: E5sequencec55d0dbd, MMRsequencef1758acf, E5token2df5c8e7;307groups/final2rows/LR0; sharedE5config1e5e6c6b.
@@ -24,4 +24,4 @@
 - T031 KEEP50/50valid,20/20semantic; all original histories empty. T032CPUprep approved for single-antecedent baseline; no model yet.
 - BEST main200+MMR30.557644 Kaggleaudio; A30unverified. T020 export is historical; final evidence refresh pending.
 - Schedules audited04:38: oneARCHhourly+oneENGhourly ACTIVE,6legacyPAUSED. ENGheartbeat current; no takeover.
-- last_seen: T001..013 decided; T014 running(CPUonly); T015..026 decided; T027 running(CPUonly); T028 designed; T029 decided; T030 running; T031 decided; T032 approved(CPUonly).
+- last_seen: T001..013 decided; T014 running(CPUonly); T015..026 decided; T027 running(CPUonly); T028 designed; T029 decided; T030 decided; T031 decided; T032 running(CPUonly); T033 approved(CPUonly).
