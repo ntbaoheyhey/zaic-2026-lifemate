@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T09:23:29+00:00
-- R active; disk445GiB; R3 part0acc8/part1acc6/part2acc7 RUNNING16:09:59VN; CUDAprobe02 acc4 launched16:10VN; nextstatus all>=16:25:00VN.
+# R-NOW — v11 ACTIVE — 2026-11-05T09:50:10+00:00
+- R active;disk440GiB;R3part0acc8/part1acc6/part2acc7 status RUNNING,RUNNING,RUNNING;next>=17:00VN. CUDAprobe02 verifiedPASS.
 - R7 materialized32PASS0.00024204;128FAIL0.0018844>0.001;matchedsuffixgradient0. No wholeprompt/pilot.
-- Next: poll4 Rjobs>=16:25VN; no pilot before CUDA ladderPASS. R29 CPU matrix8casesPASS; R30 shows9/25gold-improved stillwrong; keep tool/argument priority.
+- Next: refresh acc4 GPUidle/quota/source-access then claim/push private CUDApilot01;CPU2/preflight4/783unittest/Ruff555PASS.
 - R24CPU:seed2026first64pairs1newR3terminal/0newcall;128pairs3novelR3. Keepseed/recipe,budgetfromR7only;no isolatedR3claim.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -14,16 +14,16 @@
 - R4 E5 render02:1177trajectories/3648pairs/93empty;loại328whole quá8072;source-family exclusion.
 - Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.
 - Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.
-- Mac released afterR27;no activeRmodel. FP32/fusedsame128 bothFAIL0.0018844;no tolerancechange.
+- Mac currently R mainh150control since16:32VN,deadline17:30VN;R27Macbackward remainsfailed/no tolerancechange.
 - R26firstdrift frozenattention3;cachedprefix plainbitexactstock,suffixgradfinite;rawfullgradient differs0.00465,oldgateFAIL unchanged.
 - R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
-- CUDAprobe02 acc4 private version1;900s notebook/600sworker,reserve0.5of2GPUh;CPU2/preflight4/775tests/Ruff549PASS;no trained candidate.
+- CUDAprobe02 4stagesPASS,lossrelative0,unchangedfrozenhash;455.387s/0.253GPUh actual,0.5reserved;pilotremaining1.5GPUh. Gate v11-r28-cuda-probe-gate-01.json.
 - R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.
-- Heldout control outputs/v11-r5-main-h150-launch-plan-02.json đã kiểm disjoint;chưa modelrun.
+- Mainh150control plan04/watchdog30 running since16:32VN;50+rows;deadline17:30VN. Candidate config must match04,not old60s.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
 - 3shards909sources/3636tasks launched14:06VN;CPU2exactpip6samples/preflight12layoutsPASS;11h/account ceiling.
 - Smoke04runtimegatePASS:8tasks/41calls replay,0timeout,maxprefill3.88s;3correct/1unique;dataonly,notmodelgain.
-- Shardcuration CLI ready;755fullunittest(data)/Ruff538PASS;smoke04 exactgold1roundtripPASS. Explicitsemantic review requiredfor nongold.
+- CUDApilot01 staged8updates/32micro/checkpoints4,8;no uploadyet. Core6CPU/stockMLXmap2CPUtestsPASS;sourceidentitymatched.
 - R5adapter heldout150 wrapper ready;759fulltests(data)/Ruff540PASS;239616LoRAparams;MacLLM4.337B/total5.138B. No actualpilot/evaluation.
 - R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.
 - Lịch R vắng trong inventory,L paused;không tạo lịch mới. Không sửa P/BEST/submission;train full cần đúng lệnh.
