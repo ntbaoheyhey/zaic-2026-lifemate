@@ -17,6 +17,7 @@
 - Một tar outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưa có DriveDesktop để backup.
 - Không có Kagglegain/submission mới sauP1. Giữ E5 choR5 tới khi Kaggle giữ MMR.
 ## Hàng đợi và nghiên cứu
+- Research39 xong:coverage211/318vs128;40lỗi tool thiếu60tên,26đã cótrongdemo. Coverage chưađủ;khôngđổiarm(P11-160).
 - P3 giữ khi gain>=2,timeout không tăng,emptyđúng giảm<=2; tối đa2run/arm; chỉ chấm terminal.
 - Research37:audio wrongtool góp+4,950đ;5đúng→sai mất3,289đ;residual40tool/36argument(P11-152). Research36:gold→audio giảm3,388đ;41selectionkhôngđổi góp-2,116;111đổi góp-1,272;không suy nguyênnhân(P11-148).
 - Research38:3/41string trùngdemo đều có ngữcảnhthật;chưa cóbằngchứng copying(P11-155). Research35:MMRranking p95 13,90ms hostCPU; không suyCUDA. Research34 gold wrongtool góp+5,092đ.
