@@ -1,17 +1,17 @@
 # P-NOW — v11 ACTIVE
 ## Trạng thái
 user_paused=false; repo zaic, nhánh codex/lifemate-autopilot; đĩa452GiB NORMAL.
-Anchor audio 107/152 RUNNING13:00; supervisor93511/worker93512; max6900s.
-R7first gateFAIL; R nhận Mac sauaudio; R3smoke xong, sửa coldstart104s; P khôngclaimKaggle.
+Anchor audio152 COMPLETE13:11, REJECT:Δ+3,362;CIlo−2,489;falseempty9vs8;P11-112.
+P4repairgold RUNNING13:13;supervisor1381/worker1382;6900s;R7second đãtrảMac;R giữlượt sau.
 Đúng1 lịch A mỗi giờ ACTIVE đã nối chat này10:37; D/L PAUSED; P11-061.
 ## Một bước kế tiếp
-Đợi anchor audio COMPLETE152→score_mac_retrieval→1journal→trả R; đủcổng mới Kaggle.
+Đợi P4repair COMPLETE152→score_mac_repair;delta≥1 mớiaudio;saujob trảR;P11-113.
 Quota audio 28.870vs23.863, Δ+5.007, CIlo−0.808<−0.5, falseempty10vs8; reject-audio; P11-079.
 ## Kết quả và đầu ra
 P2 BM25 gold+5,981; audio29,199 vs23,863, Δ5,336, CI[-0,493;11,179] nhưng false-empty12vs8 → REJECT.
 Report: outputs/v11-p/v11-p-main-bm25-audio152-02.score.json; P11-054; không đưa BM25 thuần lên Kaggle.
 Quota gold 38.634 vs 31.469; false-empty 9vs7; P11-065; .score.json đã có.
-Anchor gold 37.333vs31.469; falseempty9vs7; P11-100.
+Anchor gold+5,864 qua; audio27,226vs23,863 FAILCI;khôngKaggle;P2xong3arm.
 P1 BEST mainE5: Kaggle27,405vs22,730; Δ4,675; CI[-0,275;10,176]; timeout10→3; empty đúng3→6/11.
 P5 pipeline02/634 SHA PASS; Docker CPU/build/tar PASS. Retrieval/public dispatcher752tests/RuffPASS; P11-109.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưa DriveDesktop nên giữ local.

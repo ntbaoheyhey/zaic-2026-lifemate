@@ -3,7 +3,7 @@
 ## P
 Main E5 là BEST: Kaggle27,405 vs22,730, Δ+4,675; CI95[−0,275;10,176], timeout10→3, empty đúng3→6/11. Pipeline02/634 validatePASS, public26,44; Docker CPU/build/tarPASS, chưa GPUcontainer/A30.
 
-BM25 audio29,199 vs23,863 nhưng false-empty8→12: loại. Quota audio28,870, Δ+5,007, CIlo−0,808: loại. Anchor gold37,333 vs31,469, Δ+5,864, CI[0,248;11,719], falseempty9vs7: qua; audio đang chạy. BEST chỉ đổi theo Kaggle.
+BM25 audio29,199 vs23,863 nhưng false-empty8→12: loại. Quota audio28,870, Δ+5,007, CIlo−0,808: loại. Anchor gold37,333 vs31,469, Δ+5,864, CI[0,248;11,719], falseempty9vs7: qua; audio27,226vs23,863, Δ+3,362 nhưngCIlo−2,489: loại. BEST chỉ đổi theo Kaggle.
 
 [Rubin2022](https://aclanthology.org/2022.naacl-main.191/) gợi ý kiểm lựa chọn ví dụ. Audit quota:131audio prompt không đổi cho output giống;21prompt đổi giải thích delta soBM25. [Gupta2023](https://aclanthology.org/2023.findings-emnlp.930/) gợi ý coverage: clf-rerank giảm tool ngoài mục tiêu nhưng mất gold coverage nên loạiCPU. Oracle heldout trong pool có trần389/421gold,375/416ASR khi bỏtokenbudget; đây không phải gainagent.
 
@@ -13,7 +13,7 @@ Anchor gold: nhóm sai tool đóng góp+3,272đ, sai argument+2,961đ;7mẫu t�
 
 Kiểm train/deploy:2450completion khớp offset/count;803prompt khớp byte/token;598case quota/anchor khớp tokenID/messages/selection/count xuyên host và pinned runtime. Submission dispatcher dùng chung worker P3, public/Docker khóa arm;752tests/RuffPASS. Frozen repair chỉ chạm1gold/2audio; P4live vẫn chờ. Không suy chất lượng từ CPU hoặc trần sửa lỗi.
 
-Bước tiếp: chấm anchor audio khi COMPLETE152, trả Mac choR; nếuđạt thì CPU2/preflight4 trên payload cuối và Kaggle. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Bằng chứng: P-FINDINGS tớiP11-111.
+Bước tiếp: P2 cả3arm đãloại; Mac trảR7second, sauđó P4repair gold152. Giữ E5 choR5 tới khi Kaggle giữ prompt khác. R3=41/256=16,02% chỉ là cổng mởrộng dữliệu; pilot cần heldout150 CIlo>0, trainfull cần đúng lệnh. Bằng chứng: P-FINDINGS tớiP11-112.
 
 ## R
 Chờ R cập nhật mục riêng.
