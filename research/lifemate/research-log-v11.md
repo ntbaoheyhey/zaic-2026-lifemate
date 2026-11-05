@@ -9,7 +9,7 @@ Nguồn [Rubin2022](https://aclanthology.org/2022.naacl-main.191/), [Min2022](ht
 
 CPU heldout: char4, request-only và MMR thuần bị loại theo cổng khóa. [MMR1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf)+quota tăng coverage gold302→311/421, cachedASR272→285/416, empty81/94→69/76. Tuy nhiên so với quota vẫn thêm34/35 tên tool ngoài mục tiêu; chưa có điểm agent. CLI tái hiện299case, thử sau P2/P3/P4.
 
-[Lu2022](https://aclanthology.org/2022.acl-long.556/) hỗ trợ kiểm thứ tự demo, không kết luận đảo tốt hơn. Wrapper đảo thứ tự giữ nguyên selection/truncation/token trên299case; CLI152/source19 và734tests/Ruff PASS. Thử agent sau MMR, chưa có lợi ích chất lượng.
+[Lu2022](https://aclanthology.org/2022.acl-long.556/) hỗ trợ kiểm thứ tự demo, không kết luận đảo tốt hơn. Wrapper đảo thứ tự giữ nguyên selection/truncation/token trên299case; CLI152/source19 PASS. Scorer nhãn riêng, duplicate/terminal guard: goldregression và741tests/Ruff PASS. Thử agent sau MMR, chưa có lợi ích chất lượng.
 
 [Hugging Face, truy cập2026](https://huggingface.co/docs/transformers/main/chat_templating) nêu rủi ro token đặc biệt bị lặp. Audit16 không thấy lỗi:2450 completion khớp offset/count của loader train đã đóng băng;803 prompt gold bước0 khớp byte và token với deploy. Điều này loại hướng lỗi cấu trúc đã kiểm, chưa loại learned stopping hay sai số recurrent.
 
