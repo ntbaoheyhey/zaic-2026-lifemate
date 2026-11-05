@@ -47,3 +47,8 @@
 ## R resumed - 2026-11-05T06:33:43.279292+00:00
 - Smoke04 not pushed;verified CPU2report05 path includes out/cpu2-report.json. Acc8status parser enum failed;no claim;next query >=06:41UTC.
 - R7 nested-empty prefix bug fixed;751fulltests/Ruff536PASS. Plan05 queued for corrective32 only;old gates still block128/whole/pilot.
+
+## R tiếp tục — 2026-11-05T07:03:00+00:00
+- Smoke04 COMPLETE:8/8replay,41actualcalls,0timeouts,3correct/1unique;frozenruntimegatePASS;acc8claimdone. Three generation shards eligible,not training.
+- R7corrected32 individualPASS,prefix16;historicalcontrolfailed/rawgradientrelative0.00494,so128/whole/pilotremainblocked. Macreleased.
+- R23CPUcomplete:8exactgoldprefixstops;6nextcalltargets already in plannedSFTmix,2over8072cap;0terminalconflicts. No proof originalmain exposure.

@@ -1,8 +1,8 @@
-# R-NOW - v11 ACTIVE - 2026-11-05T06:44:36+00:00
-- R user_paused=false;disk451GiB;acc8 smoke04privateversion1 RUNNING at13:43VN;nextstatus>=13:58:08VN.
-- R7 nested-empty prefix bug confirmed/fixed;751tests+Ruff536PASS. Plan05 corrective32 only;old32FAIL;128/pilot blocked.
-- Next:collect smoke04 at>=06:58:08UTC,localreplay+runtimegate;then freshclaim3shards only ifpass.
-- R22 reviewqueueCPU verified37pilot/1CUDAaccepted;13nongold require explicitreview,12rawstate differ;no autoaccept or scoreclaim.
+# R-NOW - v11 ACTIVE - 2026-11-05T06:56:44+00:00
+- R user_paused=false;disk451GiB;smoke04COMPLETE/replayPASS41calls,0timeouts;acc8claimdone.
+- R7 corrected32PASS lossrel0.00034359,prefix16;oldblanket32FAIL0.00100347;matched128/whole/pilot blocked.
+- Next:freshquota/source+idleinventory,atomicclaim3generation shards;smoke04 frozen gatePASS,readyCPU2/preflight.
+- R23CPU:13shortstops/64greedy;8exactgoldprefix,6covered by plannedSFTmix,2over8072cap;0terminal conflicts. Not proof of main exposure/cause.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
 - Part1:13/64 mới đúng,4nguồn rescue;7unique,6fit8072,3fitrescue;replay/hash PASS.
@@ -14,7 +14,7 @@
 - R4 E5 render02:1177trajectories/3648pairs/93empty;loại328whole quá8072;source-family exclusion.
 - Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.
 - Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.
-- R7 CPU leaves[0,2,0] but oldeval0;leaf check corrected,no relaxation of1e-3. P repairgold owns Mac.
+- R7 corrective32 finished06:49UTC and releasedMac;P now may claim. No RMac job. Frozen1e-3 gate unchanged.
 - R7 plan04/finalmix hashPASS;CPU2tiny/whole2743,max8068 đãpin;đợi Panchor rồi firstarm tựchạy.
 - R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
 - R5 library scripts/r11_pilot_trainer.py fixed updates/resume/frozen-base CPU PASS;chưa CLI hay realtrain.
