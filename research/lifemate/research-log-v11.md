@@ -12,5 +12,7 @@ ToolLLM (Qin et al.,2023, https://arxiv.org/abs/2307.16789) dùng retriever ch�
 
 BM25main hậu kiểm: wrongtoolgroup+3,78đ,arg+2,41đ,nhómcorrect−2,89đ;9/10falseemptycó≤1demoempty. Nhãnheuristic chỉmôtả, khôngkếtluậncausal; giữnguyênquota/anchor và audio gate.
 
+Exactdemoargumentaudit:BM25chỉ2/35wrongarg(3/46leaf)trùngdemo,E5 1/32(1/47);IDs/enum cóthểtrùngngẫunhiên, chưabằngchứngcopy rộng;khôngthêmarm.
+
 ## R
 Chờ R cập nhật mục riêng.
