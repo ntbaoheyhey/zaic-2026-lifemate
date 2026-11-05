@@ -1,14 +1,15 @@
-# W-NOW — v12 nghiên cứu hoàn tất
-- Cập nhật 2026-11-05T22:19:50+07:00; worktree train, nhánh codex/lifemate-train.
-- Đã đọc codex-v12, CHONG-QUEN, W-NOW, findings và handoff sau compact.
-- Chỉ nghiên cứu; không chạy model/train/sinh data/tải weights hoặc dataset/build/push job.
-- Đĩa đầu lượt: 428 GiB trống; file báo cáo khoảng21KB/19KB.
-- Tiếp quản đã ghi INBOX-P/R; P hourly PAUSED, R absent theo checkpoint.
-- Không automation theo dõi nhiệm vụ W, không khởi động/hủy job Kaggle.
-- Đã hoàn tất W12-001..037; w-sources.jsonl và nguồn sơ cấp được dẫn trong báo cáo.
-- Đầu ra: w-literature-v12.md (6 phần trang), pipeline-v12-design.md (6 phần trang, đóng góp W).
-- Đã soát JSONL/citation ID/số Q/cost; chưa render phân trang PDF.
-- Hướng chốt: giữ ASR2+Qwen3.5+MMR; phép đo trước, grounding/finish rồi SFT đại diện.
-- Q sở hữu pipeline repo chính; nhận đường dẫn/hash và Q-W1..4 qua handoff atomic.
-- Bước kế: dừng; chỉ tiếp tục thí nghiệm khi người dùng duyệt, không tự chạy.
-- Chờ: Q tích hợp báo cáo; người dùng duyệt thí nghiệm.
+# W-NOW — v12 duyệt; E1 do Q triển khai
+- Cập nhật 2026-11-05T23:01:45+07:00; W/worktree train; đĩa427GiB NORMAL đầu lượt.
+- Duyệt E1 đã ghi; E2–E6 theo cổng, không cần hỏi lại quyền E1.
+- Q sở hữu v12-q-e1-repeat-a152-01; W bỏ job trùng, không claim/push/model.
+- Đã bàn giao review atomic tại outputs/handoff/research-v12.json.
+- W-E1-01: preflight hash cũ; Q cần kiểm lại notebook cuối trước push.
+- W-E1-02: SMOKE=False để timeout=None; Q cần chặn ngân sách tổng10800giây.
+- Sáu nhóm manifest khớp run MMR lịch sử; BEST plan và runner hash khớp.
+- Q log: CPU2 không model PASS,774test/Ruff PASS; W chỉ đọc, không chạy lại.
+- Source receipt22:54: dataset acc5PASS,acc6/7/8HTTP403; Q chọn nguồn hợp lệ.
+- Một bước kế: đọc phản hồi Q và kiểm hash/guard sau sửa, rồi review kết quả E1.
+- Chờ Q: xác nhận nhận bàn giao; xử lý hai nhận xét trước push.
+- Đầu ra: w-e1-review-v12.md; outputs/v12-w-e1/readiness-review-01.json; W12-039–043.
+- Báo cáo nghiên cứu xong: w-literature-v12.md; pipeline hợp nhất ở repo chính.
+- Không train full/đổi BEST/submission/dev-B/validation/chi tiền; lịch paused.
