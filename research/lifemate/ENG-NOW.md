@@ -1,12 +1,13 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T04:50:47+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushed1afab57.
+- Updated: 2026-11-06T05:03:37+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushedadd67fd.
 - BEST unchanged: main200+MMR+ASR2; Kaggle30.557644;5,321,691,648params; no new submission.
 - T005 COMPLETE100/100 at03:47:55; Mac lock released; frozen report: outputs/v13-eng/t005-metrics-01/report.json.
 - T005 ARCH REJECT:30automatic/22env/19novel;original20audit11pass8fail1ambiguous;5done=false;strictJSON0affected;proxy0 undercounts real bindings.
-- Next: monitor T026 frozenbaseline50 completion; T025 acc6 privatev1 statusdue04:58:39. Both exact ARCHlaunchapprovals.
+- Next: T029 approvedCPU differential of frozenPRNG/tokenizer under3.11/3.13; no model/GPUretry. T026 terminalawaitsARCH.
 - T024 ARCHKEEP:50/50,4apps,48novelbindings;75pins/100calls/20semanticPASS;972main7skips/10focusedCPU2/RuffPASS.
-- Running: T025 acc6 notebook-zaic26-v13-eng-t025-readiness-01(next04:58:39); T026 Mac fixed50 frozen631d9e04,start04:51.
+- No running ENG jobs: T02650/50COMPLETE/Maclockreleased; T025acc6ERROR/claimfailed. Both terminalreports handedARCH.
 - T007 ARCH REJECT: heldout20033.728042->30726.305820,delta-7.422222 CI[-11.866667,-3.288889];train57.55->49.55.
+- T026 outputs: outputs/v13-eng/t026-baseline-01/terminal.json;226source/104runtimepins,50attempts/100calls,0selfdemo leak.
 - T007 falseempty1->27heldout/3->20train;timeouts3/3heldout,0/0train;errors0; acc8COMPLETE/claimdone,2.225846GPUh.
 - T007 outputs: t007-score-01/report.json; outputs/kaggle/v13-eng-t007-pair-01/terminal-results-01;16files/2MB; no dev/audio follow-up.
 - T018 ARCH KEEP: fresh same-Mac3env,40/47/1pins,3pipcheckPASS,955main7skips+30torch/Ruff;370importsbound.
@@ -21,7 +22,7 @@
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact. T009911gold fits16384+256; T004/T016B3 probes rejected.
 - T022 ARCHKEEP:12ENGobjective/42resume,8ARCHobjective/40updates/18resume;962main7skips+36CPUtorch/RuffPASS; t022-reduction-01/report.json.
 - T020 ARCH KEEP:report outputs/v13-eng/t020-handoff-01/report-02.json;22pins/68package/47sources/21tickets/30links;7focused+962full7skips/RuffPASS.
-- last_seen:T001-004decided,T005decided,T006-013decided,T014designed,T015-019decided,T020decided,T021ARCHdecided,T022decided,T023ARCHdecided(structuralonly),T024decided,T025running(launchtrue),T026running(launchtrue),T027designed.
+- last_seen:T001-004decided,T005decided,T006-013decided,T014designed,T015-019decided,T020decided,T021ARCHdecided,T022decided,T023ARCHdecided(structuralonly),T024decided,T025measured(premodelfailure),T026measured(50/50),T027designed,T028designed(noauthority),T029runningCPU.
 - Exactly1ENGhourly schedule ACTIVE; legacy schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots, outputs, claims, model lock, protected paths and disk60GiB floor; bus changes under mkdir lock; no labels to Kaggle.
 - All code commits require full-data unittest/Ruff; only ENG files on autopilot; PR7draft updated through T022 accepted CPUreduction/T020portablehandoff.
