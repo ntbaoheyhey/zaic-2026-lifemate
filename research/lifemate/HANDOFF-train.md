@@ -52,3 +52,8 @@
 - Smoke04 COMPLETE:8/8replay,41actualcalls,0timeouts,3correct/1unique;frozenruntimegatePASS;acc8claimdone. Three generation shards eligible,not training.
 - R7corrected32 individualPASS,prefix16;historicalcontrolfailed/rawgradientrelative0.00494,so128/whole/pilotremainblocked. Macreleased.
 - R23CPUcomplete:8exactgoldprefixstops;6nextcalltargets already in plannedSFTmix,2over8072cap;0terminalconflicts. No proof originalmain exposure.
+
+## R tiếp tục — 2026-11-05T07:39:00+00:00
+- R3part0acc8/part1acc6/part2acc7 RUNNING14:35VN;nextstatus>=14:50:27VN;450GiBfree,user_paused=false. Không push lại.
+- R7separate1blockfallback CPUtopologyPASS;planlastlayer01,waiterqueue01 chờ Pmmrquota audio nhảMac rồi chỉtiny32. FailedLoRA16 gate giữ nguyên;không trainpilot/full.
+- Lịch R vẫn vắng,L PAUSED;không tạo lịch mới.
