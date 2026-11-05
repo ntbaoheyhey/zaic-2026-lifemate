@@ -1,11 +1,11 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T08:07:35+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T08:13:22+07:00
 - R/worktree train/codex/lifemate-train;user_paused=false;INBOX không mới;v11+CHONG-QUEN đã đọc.
 - Đúng1lịch R hourly ACTIVE;L PAUSED;không tạo lịch mới;đĩa457GiB NORMAL;claimKaggle mở0.
 - R1gold152-02 COMPLETE:31.761696 vsD31.469298;Δ+0.292398;CI95[-2.697368,3.318896];falseempty7→7.
 - R1 gategoldΔ≥1 FAIL:không audio/Kaggle,flag off;summary outputs/v11-r1-clf-gold152-02-summary.json.
 - R1 CPUclf24fit911/heldoutrecall97.387%,24.35/147tools;devschema còn76%;R8threshold cũngFAIL.
-- Không job model R;P BM25audio giữMac từ08:04:45;hạn09:59:45;không poll/sửa job P;theo shared lock.
-- Bước kế tiếp:MacP nhả thì chạy R3part0 theo outputs/v11-r3-launch-plan-01.json dưới r11_mac_job.py2700s.
+- R3part0 đãqueue PID47402;slotwait01 tựchạy khiP nhảMac;khônglaunchtrùng;Pđanggiữlock.
+- Bước kế tiếp:theo R3slotwait01/part0supervisor,đủ80 thìlưu;chỉsauđó launchpart1;chuẩn bịR7 CPU.
 - R3plan64train51action/8ask/5empty×4+greedy=320rollout;4part16sources;CPU2realToolEnvstrip/renderPASS.
 - R3 collector đòi đủ4part,same8modelhash/source/E5bank;newcorrect/256≥15% mới mởrộng Kaggle.
 - R3 hint toolnames only;keep maxscore/replay/hash;render fullschema khônghint trướcSFT;chưa modelyield.
@@ -18,6 +18,7 @@
 - R9 output outputs/v11-r9-render-main-e5-02/report.json;plan research/lifemate/r11-mode-balance-plan.md.
 - R7backward queued sauR3;frozenprefixeval vsblanket;finitegrad+adapter-onlySGD+wholeprompt gate;chưa modelprobe.
 - R7 source research/lifemate/r11-training-feasibility.md;shortestwhole3505token,tinysmoke chưa chứngminhfull.
+- R10CPU:cap8072 mất email.send/pay_qr;8variants đều8154–8468tokens;replacementFAIL,giữrecipe143tools.
 - R5≤2GPUh pilot;chờR3yield/R7/Ppromptfreeze;chọncheckpointheldout150agentCIlo>0;full chỉ đúng “train full”.
 - R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
 - DefaultR↔D152 parity456turn prompt/call/hash PASS;R1model8files/manifest khớpD.

@@ -13,3 +13,4 @@
 - R5 main:852replayverified→771balanced wholetrajectories/2234pairs/61empty;realASR. R8 threshold(CRC,Angelopoulos etal.ICLR2024) audit75 recall96.65%,23.47tool,available56.74%;fail gate≤1/3,dừng.
 - R9:mainASR30/78empty38.46% dù global7.91%;cân bằng từng mode giữ710nonempty,61/771empty;gold7.93%/ASR7.69%. Geirhos etal.(2020),https://arxiv.org/abs/2004.07780:giảthuyếtshortcut,chưa nhânquả/chưa train.
 - Evidence:R-FINDINGS R11-0001..0032;outputs/v11-r1-tool-filter-cpu-01/report.json;outputs/v11-r9-mode-balance-cpu-01/report.json.
+- R10:cap8072 làm mất email.send/pay_qr trong cảmain+R4;8variants đều vượtcap,khôngthayrecipe. DSIR (Xie etal.,NeurIPS2023),https://arxiv.org/abs/2302.03169 gợiýkiểmphânbốđãchọn;khôngsuygainSFT. EvidenceR33–R35.
