@@ -7,9 +7,9 @@
 - Q1 xong: D3 BEST MMR Kaggle30.5576, goldMac40.7174; không dùng32.25 như trần hiện tại.
 - Q2 xong: recall309/318,39/41oracle-rescued đủtool,0exactsets; kết luận(c).
 - Q3 xong: main307/select200,fast131,R5step8; completion-only; cap fast bỏ57.4%; pilot không novelR3calls.
-- Q4 xong: pairedSD0.28117,ướcN1552 cho+2/80%;302mẫu hợp lệ nhưng adaptive,không đủpower.
+- Q4 xong: pairedSD0.28117,ướcN1552 cho+2/80%;302mẫu gold-agent hợp lệ nhưng adaptive,không đủpower;136/150heldout đãtrainASR nên không302audio độc lập.
 - Q5 xong: R3 549/501nguồn/130tools;R4 3092/773/145;R31text/order,fullMMRchưa sẵn.
-- Kết quả: outputs/v12-q/analysis.json; research/lifemate/q-internal-metrics-v12.json; Q-FINDINGS Q12-001..009.
+- Kết quả: outputs/v12-q/analysis.json; research/lifemate/q-internal-metrics-v12.json; Q-FINDINGS Q12-001..010.
 - Script phân tích local: outputs/v12-q/analyze.py; không commit code/model/data/prediction.
 - Bước kế tiếp: viết q-internal-v12.md ≤4trang và phần nội bộ của pipeline-v12-design.md; cập nhật handoff.
 - Chờ W: Q-W1..4 trong outputs/handoff/research-v12.json; chưa có W report ở train.
