@@ -2,11 +2,11 @@
 - Repo zaic, nhánh codex/lifemate-autopilot; user_paused=false; đĩa440GiB, NORMAL.
 - Một lịch P mỗi giờ ACTIVE; D/L và các lịch P cũ PAUSED.
 ## Việc đang chạy
-- P3 v11-p-retrieval-a152-01 acc5: E5+MMR152/arm;RUNNING 16:30:04;poll>=16:40:04;budget4h.
+- P3 v11-p-retrieval-a152-01 acc5: E5+MMR152/arm;RUNNING 16:40:07;poll>=16:50:07;budget4h.
 - Monitor session81123/PID37624; scripts outputs/v11-p/p3-monitor-01.local.py; Dataset private65MB ready; CPU2 đúng pip:4ToolEnv/4calls PASS; preflight4/privacy PASS(P11-149).
-- Mac đã nhả15:12; R nhận lượt, tiny32 chưa qua; đã xong diagnostic R26; còn chờ cổng R7. P không tranh khóa.
+- Mac R đang chạy controlE5 heldout150 từ16:32;deadline17:30;P không tranh khóa. CUDAprobeR đãPASS, pilotđangchuẩn bị.
 ## Một bước kế tiếp
-- Monitor37624 tự poll>=10phút; terminalreview rồi p3-promote-01.local.py chỉ khi đạt; public/Dockerhandoff đã kiểm767tests. Không đổiBEST trướcgate.
+- Monitor37624 tự poll>=10phút; terminalreview rồi p3-promote-01.local.py chỉ khi đạt; publicCPU2 thực2input/4calls PASS(P11-170);chưa đổiBEST.
 ## Kết quả đã xác nhận
 - MMR gold152:40,717 vs31,469; delta+9,248; CI[3,399;15,438]; falseempty7/7(P11-135).
 - MMR audio152:29,723 vs23,863; delta+5,860; CI[-0,061;12,076]; falseempty10/8; đủ cổng P3(P11-147).
