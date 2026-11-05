@@ -1,10 +1,10 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T06:06:55+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushed29aee79.
+- Updated: 2026-11-06T06:12:14+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushed1e425de.
 - BEST unchanged: main200+MMR+ASR2; Kaggle30.557644;5,321,691,648params; no new submission.
 - T005 COMPLETE100/100 at03:47:55; Mac lock released; frozen report: outputs/v13-eng/t005-metrics-01/report.json.
 - T005 ARCH REJECT:30automatic/22env/19novel;original20audit11pass8fail1ambiguous;5done=false;strictJSON0affected;proxy0 undercounts real bindings.
-- Next: publish T033 freeze9541398c (1006full-data7skips/59torch/Ruff/preflight4); await exactARCHreview; T032 terminal50scoreonly.
-- Running: T032 Mac PID52696 exactplan63ed9941 immutable snapshot/sharedlock; preserve all per-attempt files; no GPU job.
+- Next: ARCH review T032terminal50; T033acc6statusdue06:21:10, no earlyquery/duplicatepush.
+- Running: no Macmodel;T032complete50score94.0/full47,timeouts0/errors0,lockreleased;T033acc6submitted06:11:10,next06:21:10.
 - Terminal prior jobs: T02650/50COMPLETE/Maclockreleased; T025acc6ERROR/claimfailed. Both terminalreports handedARCH.
 - T007 ARCH REJECT: heldout20033.728042->30726.305820,delta-7.422222 CI[-11.866667,-3.288889];train57.55->49.55.
 - T026 outputs: outputs/v13-eng/t026-baseline-01/terminal.json;226source/104runtimepins,50attempts/100calls,0selfdemo leak.
@@ -25,4 +25,4 @@
 - last_seen:T001-004decided,T005decided,T006-013decided,T014runningCPU,T015-019decided,T020decided,T021ARCHdecided,T022decided,T023ARCHdecided(structuralonly),T024decided,T025decided(premodelfailure),T026decided(deprioritize),T027runningCPU,T028designed(noauthority),T029decidedKEEP,T030decidedREJECT,T033runningCPU,T031decidedKEEP,T032runningCPU.
 - Exactly1ENGhourly schedule ACTIVE; legacy schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots, outputs, claims, model lock, protected paths and disk60GiB floor; bus changes under mkdir lock; no labels to Kaggle.
-- All code commits require full-data unittest/Ruff; only ENG files on autopilot; PR7draft updated through complete local paired entrypoint/T030RUNNING; CUDA and target route closed.
+- All codecommits require full-data unittest/Ruff; onlyENGfiles autopilot; draftPR7 updated1e425de/T032RUNNING/T030REJECT; CUDA/targetrouteclosed.
