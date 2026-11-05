@@ -1,5 +1,7 @@
 # Review triển khai pipeline — 05/11/2026
 
+**Cập nhật kết quả 06/11/2026:** G0 đạt; G1 v2 COMPLETE nhưng phép thay ASR2 bằng Gipformer không đạt cổng chất lượng. Điểm Main200/E5 trên dev-A 152 giảm 27,404971 → 19,323308. Giữ ASR2 cho cấu hình đã đo; xem [báo cáo G1](G1_ASR_RESULT_2026-11-06.md). Các trạng thái RUNNING bên dưới là lịch sử tại thời điểm launch.
+
 ## Quyết định
 
 Đủ cơ sở **bắt đầu thử nghiệm từng bước**, chưa đủ cơ sở thay toàn bộ BEST hoặc hứa đạt 9x. Người dùng đã yêu cầu review và bắt đầu thực hiện. Nhánh độc lập `codex/pipeline-gipformer` tích hợp code P đến `2fdfe19`; không thay job, lịch, BEST hoặc worktree P/R.
@@ -109,3 +111,15 @@ Kiểm tra gói mới xác nhận chỉ thay3file runtime: `gipformer_package.py
 Validation:9test tập trung PASS; packagedCPU2 PASS bằng ToolEnv thật và ASR/LLM stub;5file Python thay đổi PASS Ruff check/format. Full suite đầu786test có2lỗi startup timeout ở worker giả lập của test có sẵn. Cả2test chạy riêng lại PASS4,509giây, không sửa code/nới timeout. Full suite chạy lại **786test PASS, không skip,370,845giây**. Giữ cả log thất bại và log đạt; lỗi timing cục bộ không được bỏ qua. Native GPU ABI, preflight và điểm agent vẫn cần xác nhận trên phiên Kaggle mới.
 
 Đã cập nhật dataset code hiện có, tải lại381.509bytes và đối chiếu đúng SHA trước push. Code `7fc83c4` đã gửi vào **cùng notebook G1, version2**, xác nhận **RUNNING lúc22:22 VN ngày05/11/2026**. Accountacc5 không có saved session hoạt động khác và còn21,5978giờ trước launch; claim mới atomic, claim v1 giữfailed. Notebook/dataset vẫn private, group5572999 Editor được đọc lại xác nhận. `MODE="full"`: native ABI → preflight4ASR2 → preflight4Gipformer → full152ASR2 → full152Gipformer. Đây là trạng thái launch, chưa xác nhận GPU ABI/preflight hoặc điểm agent. Để job chạy ngầm, chỉ kiểm khi người dùng yêu cầu; không thay BEST hoặc job P/R.
+
+## G1 v2 hoàn tất — kết quả ngày 06/11/2026
+
+Kaggle API xác nhận **version 2 COMPLETE**; đã thu và kiểm 37 artifact nhỏ đúng version. Native ABI PASS qua đúng interpreter của worker. Hai preflight 4 mẫu và hai full 152 mẫu đều hoàn tất. Bản sửa môi trường đã hoạt động; kết quả chất lượng dưới đây không phải lỗi khởi động.
+
+- Điểm proxy có giữ timeout: **ASR2 27,404971 → Gipformer 19,323308**, chênh lệch **−8,081662 điểm**, bootstrap ghép cặp theo nguồn CI 95% **[−13,846648; −2,226008]**. Đủ 152 ID; 10 nguồn tăng, 26 giảm, 116 bằng điểm.
+- State đúng **63 → 52/152**; mean call F1 **43,8518% → 39,0387%**; không gọi tool dù gold yêu cầu **8 → 10**. True-empty **6/11 → 6/11**, false-positive trên gold-empty **5 → 5**. Timeout **2 → 0**, execution error và replay/state/call chưa biết đều 0.
+- P95 **27,730 → 22,598 giây**. Tốc độ tốt hơn không bù được phần giảm chất lượng theo cổng đã đăng ký. Task-signature có 152 nhóm đơn, nên CI thứ hai không phải bằng chứng độc lập. Các nhóm history, multi-call và rare-tool đều giảm điểm; nhóm nhỏ và nhiều so sánh còn bất định.
+- WER hậu nghiệm trên **529 đoạn chung / 150 nguồn**: **21,0973% → 13,0400%**. Hai trace timeout thiếu transcript bị loại khỏi WER này nhưng vẫn ở điểm agent 152. Đây không phải bộ 350 audio chọn epoch. Demo lượt đầu giống nhau ở cả 150/150 nguồn có trace chung. Chữ hoa, biểu diễn số và độ tương thích với LLM chỉ là giả thuyết cần đo riêng.
+- Replay CPU độc lập trên Windows/WSL khớp từng mẫu; sai khác tổng floating-point < 1e-12. Ba test bootstrap giải tích PASS. Chỉ bổ sung tài liệu sau các kiểm tra đó; không thay code hoặc lặp lại full suite 786 test.
+
+**Quyết định:** G1 không đạt; không thay ASR2, không tự mở protected confirmation hay job GPU tiếp theo. Claim G1 v2 đã `done`, state và receipt kết quả đã lưu. BEST, công việc P/R và ngân sách protected holdout giữ nguyên. Thí nghiệm chỉ bác bỏ phép thay trực tiếp trong Main200/E5 đã khóa, không kết luận Gipformer kém hơn trong mọi cấu hình hoặc đã đo trên MMR. Chi tiết, subgroup và SHA tại [G1_ASR_RESULT_2026-11-06.md](G1_ASR_RESULT_2026-11-06.md).
