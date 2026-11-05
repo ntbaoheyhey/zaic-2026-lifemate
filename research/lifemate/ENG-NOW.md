@@ -1,11 +1,11 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T05:14:46+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushedfa1a820.
+- Updated: 2026-11-06T05:24:10+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushede2a45fe.
 - BEST unchanged: main200+MMR+ASR2; Kaggle30.557644;5,321,691,648params; no new submission.
 - T005 COMPLETE100/100 at03:47:55; Mac lock released; frozen report: outputs/v13-eng/t005-metrics-01/report.json.
 - T005 ARCH REJECT:30automatic/22env/19novel;original20audit11pass8fail1ambiguous;5done=false;strictJSON0affected;proxy0 undercounts real bindings.
-- Next: finish T014/T027full4900row tokenizerparity; 3plans frozen7fa9dc53/f53c0851/28120347; T030e301bdd0 reviewpending.
-- T024 ARCHKEEP:50/50,4apps,48novelbindings;75pins/100calls/20semanticPASS;972main7skips/10focusedCPU2/RuffPASS.
-- No running ENG jobs: T02650/50COMPLETE/Maclockreleased; T025acc6ERROR/claimfailed. Both terminalreports handedARCH.
+- Next: ARCHreview strictobserver6focused/48torch/988main7skips/Ruff+plans02; T030statusdue05:26:30; targetroutepending.
+- Running: T030acc6 privateversion1; nextstatus>=2026-11-06T05:26:30+07:00; localCPUparity done, noMacmodel.
+- Terminal prior jobs: T02650/50COMPLETE/Maclockreleased; T025acc6ERROR/claimfailed. Both terminalreports handedARCH.
 - T007 ARCH REJECT: heldout20033.728042->30726.305820,delta-7.422222 CI[-11.866667,-3.288889];train57.55->49.55.
 - T026 outputs: outputs/v13-eng/t026-baseline-01/terminal.json;226source/104runtimepins,50attempts/100calls,0selfdemo leak.
 - T007 falseempty1->27heldout/3->20train;timeouts3/3heldout,0/0train;errors0; acc8COMPLETE/claimdone,2.225846GPUh.
@@ -14,7 +14,7 @@
 - T018 outputs: outputs/v13-eng/t018-setup-01/report.json; initial nested-layout/observer failures preserved; no source/dependency patches; no CUDA/fresh-machine claim.
 - T017 docs reviewed/accepted; ARCH docs pushed1309516; Phase4 remains draft until locked pipeline/portable exports/setup.
 - T019 ARCH decided:20train falseempty are initial1token stop;17new/6previous successes; no parser/EOS patch/model authority.
-- T014 designed only; user clarification on TRAIN-target Kaggle upload pending in ARCH chat; no training/model-probe/upload approval.
+- T014/T027 CPUonly:3plans frozen; all4900Macrows byte/tokenPASS; both tokenizers all4900rows independently accepted74+9pins. TRAIN-target route pendingARCHchat.
 - T015 KEEP/pushea19f7c:3069pairs/911sources,exact2450prefix+619gold,178ASRunchanged,84915targets; ARCH53pins/619retokenPASS.
 - T011 KEEP: historical2450/803 pairedE5/MMR;65981targets; E5originalfileSHA exact; no training authority.
 - T010/T012 KEEP: exact multi-epoch plan/core,ordered optimizer name binding,CPUresume parity; sparse journals fail closed; real CUDA unverified.
@@ -22,7 +22,7 @@
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact. T009911gold fits16384+256; T004/T016B3 probes rejected.
 - T022 ARCHKEEP:12ENGobjective/42resume,8ARCHobjective/40updates/18resume;962main7skips+36CPUtorch/RuffPASS; t022-reduction-01/report.json.
 - T020 ARCH KEEP:report outputs/v13-eng/t020-handoff-01/report-02.json;22pins/68package/47sources/21tickets/30links;7focused+962full7skips/RuffPASS.
-- last_seen:T001-004decided,T005decided,T006-013decided,T014approvedCPU,T015-019decided,T020decided,T021ARCHdecided,T022decided,T023ARCHdecided(structuralonly),T024decided,T025decided(premodelfailure),T026decided(deprioritize),T027approvedCPU,T028designed(noauthority),T029runningCPU.
+- last_seen:T001-004decided,T005decided,T006-013decided,T014runningCPU,T015-019decided,T020decided,T021ARCHdecided,T022decided,T023ARCHdecided(structuralonly),T024decided,T025decided(premodelfailure),T026decided(deprioritize),T027runningCPU,T028designed(noauthority),T029decidedKEEP,T030runningGPU.
 - Exactly1ENGhourly schedule ACTIVE; legacy schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots, outputs, claims, model lock, protected paths and disk60GiB floor; bus changes under mkdir lock; no labels to Kaggle.
 - All code commits require full-data unittest/Ruff; only ENG files on autopilot; PR7draft updated through T022 accepted CPUreduction/T020portablehandoff.
