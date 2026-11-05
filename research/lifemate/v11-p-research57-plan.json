@@ -1,0 +1,20 @@
+{
+  "id": "P11-Research57",
+  "time": "2026-11-05T20:46:36+07:00",
+  "question": "What does the fixed R31 13-source MMR block actually vary, and does it yet justify a model confirmation job by P?",
+  "trigger": "R5 step4/8 delta0;R31proposal untrained13source block;Research55 reminder failed.",
+  "source": {
+    "url": "https://aclanthology.org/2025.findings-naacl.65/",
+    "authors": "Jiarui Lu and colleagues / Apple",
+    "year": 2025,
+    "quote": "implicit state dependencies between tools",
+    "verification": "ACL primary abstract and bibliography opened 2026-11-05; lines59/68/92",
+    "scope": "Motivates separating state grounding from canonicalization; does not explain LifeMate errors or prove a fix."
+  },
+  "design": "Read-only CPU review of R-owned proposal/reports/trajectories. Verify recorded hashes and reconstruct structured multiset differences and observed prior-result bindings. No new render,model,ToolEnv,R edits or selection.",
+  "outputs": [
+    "outputs/v11-p/research57-r31-review-01.json"
+  ],
+  "limitation": "Exploratory; R report and sample schema seen already. Prior-result string/value presence is not proof of correct binding or useful training.",
+  "decision_scope": "P readiness review only; no new GPU job or fulltrain approval."
+}
