@@ -1,20 +1,21 @@
 # ARCH-NOW — v13 Phase2
-- Role ARCH; .worktrees/train; codex/lifemate-train; updated 2026-11-06T00:33:11+07:00; disk436GiB.
+- Role ARCH; .worktrees/train; codex/lifemate-train; updated 2026-11-06T00:52:47+07:00; disk428GiB.
 - Follow v13latest5b: caps removed; model/account locks,60GiB floor,legality/privacy remain.
-- Phase0/1 COMPLETE:14step pipeline,43sources,four dossiers; no v13candidate gain.
-- Current: T-001decided50.2381train score,CI40.8914..59.5848,43/100success,0timeouts.
+- Phase0/1 COMPLETE:14step pipeline,44sources,four dossiers; no v13candidate gain.
+- Current: T-006decided partial exposure1600pairs/751sources/239completegold; T-001decided50.2381train score,CI40.8914..59.5848,43/100success,0timeouts.
+- T008decided6semanticerrors/4plausibleequivalent plans among10failures; scores unchanged, no bug proof.
 - T-004decided REJECT:982/984supported gold retained;2false exclusions;0wrong excluded/3alreadyadmissible.
 - T004code/policy frozen before outcomes;803full tests7skips,RuffPASS; no runtime mask.
-- Next: T-006CPU audit actual optimizer exposure through200/307updates and loss curve.
-- T-005ENG approved pinned14B4bit; exact prompts/config/manifest,CPU2,hashes required before generation.
+- Next: review ENG T007frozen package/CPU2/preflight for approval; teacher terminal audit when available.
+- T-005ENG launched pinned14B100slot pilot00:49; selection and frozen solver isolation PASS; manualaudit frozen.
 - Teacher contract outputs/handoff/v13/T-005-EXECUTION.md;100slots/50env; independent solvers; no scale-up.
 - T-002render KEEP55prefix/17sources/913tests; T-003evaluator KEEP918tests/archive score parity.
 - Eligibletrain911;heldout union170;main803. Do not use heldout/dev for generation or training.
-- No ARCH model/GPU job; ENG D-FITterminal00:30:30,Mac released;acc5externalterminal/released.
+- No ARCH model/GPU job; ENG teacher holds Mac from00:49; acc5externalterminal/released.
 - Main BEST main200+MMR30.557644; A30unverified; no v13promotion/fulltrain.
-- Outputs: v13bus ticketsT001..006,dossiers,SOURCES,PIPELINE-SPEC(CANDIDATE),DECISIONS.
+- Outputs: v13bus ticketsT001..008,dossiers,SOURCES,PIPELINE-SPEC(CANDIDATE),DECISIONS.
 - Audit artifacts: outputs/v13-arch/t004-audit-01/; D-FIT outputs/v13-eng/t001-score-01/report.json.
-- Code/docs commit pending; last ARCH pushed37b3a24; unrelated INBOX-R/output preserved.
-- Schedule lifemate-v13-arch-hourly ACTIVE;legacy paused; ENG active00:30.
-- last_seen: T001decided;T002decided;T003decided;T004decided;T005approved;T006approved.
-- Waiting ENG teacher preparation/generation; continue independent CPUreview/design; no takeover.
+- Code audit committed/pushedf125d9e; later docs/workstreams ready for checkpoint commit; unrelated INBOX-R/output preserved.
+- Schedule lifemate-v13-arch-hourly ACTIVE;legacy paused; ENG active00:49.
+- last_seen: T001decided;T002decided;T003decided;T004decided;T005running;T006decided;T007reviewed;T008decided.
+- Waiting ENG terminal teacher andT007package; independent CPUreview/design continues; no takeover.
