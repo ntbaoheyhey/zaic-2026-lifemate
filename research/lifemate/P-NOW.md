@@ -1,17 +1,17 @@
 # P-NOW — v11 ACTIVE
 ## Trạng thái
-user_paused=false; repo zaic, nhánh codex/lifemate-autopilot; đĩa451GiB NORMAL.
-Quota audio152 RUNNING11:04:46; supervisor73891/worker73892; deadline12:59:46; trả Rpart3.
-Rpart2 COMPLETE; queue72818 đã launch, guardPASS. Không claim Kaggle mở.
+user_paused=false; repo zaic, nhánh codex/lifemate-autopilot; đĩa452GiB NORMAL.
+Quota audio152 COMPLETE 11:46:11; reject-audio; Rpart3 nhận lượt Mac.
+Không claim Kaggle mở; anchor gold sau Rpart3, chờ waiter được launch.
 Đúng1 lịch A mỗi giờ ACTIVE đã nối chat này10:37; D/L PAUSED; P11-061.
 ## Một bước kế tiếp
-Đợi audio supervisor COMPLETE→scripts/score_mac_retrieval.py (CLI cần supervisor)→1journal→Rpart3.
-Plan: outputs/v11-p/quota-audio-supervised-plan-01.json; max6900s, đĩa≥120GiB, user_paused=false.
+Sau Rpart3 COMPLETE và nhả khóa: launch anchor gold152 theo queue đã preflight.
+Quota audio 28.870vs23.863, Δ+5.007, falseempty10vs8; reject-audio; P11-079.
 ## Kết quả và đầu ra
 P2 BM25 gold+5,981; audio29,199 vs23,863, Δ5,336, CI[-0,493;11,179] nhưng false-empty12vs8 → REJECT.
 Report: outputs/v11-p/v11-p-main-bm25-audio152-02.score.json; P11-054; không đưa BM25 thuần lên Kaggle.
 Quota gold 38.634 vs 31.469; false-empty 9vs7; P11-065; .score.json đã có.
-Anchor gold sau Rpart3; queue script check-only PASS, chưa chạy; P11-077.
+Anchor waiter80113 đang chờ quota score+Rpart3; khôngmodel; P11-077.
 P1 BEST mainE5: Kaggle27,405vs22,730; Δ4,675; CI[-0,275;10,176]; timeout10→3; empty đúng3→6/11.
 P5 pipeline02/634 của S kiểmSHA PASS; Docker CPU/build/tar PASS; chưa A30/GPUcontainer.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưa DriveDesktop nên giữ local.
@@ -23,6 +23,6 @@ MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứn
 Reverse sauMMR; scorer hỗ trợ nhãn riêng+terminalguard; goldregression/741tests/Ruff PASS; P11-071.
 Audit19 anchor coverage307/286; empty63/73; thêm176/160offtarget soBM25; chỉCPU; P11-073.
 Audit20:3timeout T4 giữ actualcalls/hash, thiếu stage timing; trần cứu3mẫu=1,974đ; P11-076.
-P3 portableprompt598casePASS:tokens/messages/selection khớp; hostCPU,chưaCUDA; P11-078.
+P3 host598PASS; pinnedDocker04 đang chạy sau03 lỗi ghi giờ; khôngmodel; P11-078.
 ## Giới hạn
 Dev-B2/6, validation0/2; P6 khoảng13–15/11; không trainfull; watchdog30; tensor5.321.691.648 PASS.
