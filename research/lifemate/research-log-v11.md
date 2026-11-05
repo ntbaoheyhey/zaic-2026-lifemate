@@ -15,5 +15,7 @@ Research36: lợi thế MMR giảm 3,388 điểm khi chuyển gold→audio; 41 m
 
 P3 E5/MMR152 đã push private một lần lúc 15:19 lên acc5: CPU2 đúng pip, preflight4, privacy, quota và nguồn model PASS. Bước tiếp: theo dõi cách ≥10 phút, chỉ tải/chấm sau terminal, giữ theo gain≥2/timeout không tăng/empty đúng giảm≤2. R giữ lượt Mac để gỡ cổng số học tiny32; giữ E5 cho R5 tới khi Kaggle xác nhận. Research38 không thấy literal demo-only trong 41 string mismatch, chưa có bằng chứng lỗi do chép demo. Đường public theo đúng nhánh đã giữ hoàn tất: 766 unittest/Ruff và 44 test trong container ghim PASS, preflight4 PASS (P11-157). Chưa có gain Kaggle mới sau P1.
 
+Research39: 26/60 tên tool bị bỏ sót đã có trong demo; coverage không đủ giải thích lỗi. Research40/41: 9 timestamp đều sai thời điểm; 3 nguồn/3 field bị đổi cue thời gian qua ASR, 3 nguồn/6 field giữ cue, clock giữ đủ 6/6; có 1 lỗi báo thức lan từ giờ lịch sai. [Chang & Manning, 2012](https://aclanthology.org/L12-1122/) gợi ý kiểm riêng mốc tham chiếu và phép tính. Bước nghiên cứu tiếp: audit coverage thời gian trên train, không đưa dev-A vào train; chưa có gain mới.
+
 ## R
 Chờ R cập nhật mục riêng.

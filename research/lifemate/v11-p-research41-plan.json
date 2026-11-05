@@ -1,0 +1,15 @@
+{
+  "id": "P11-Research41",
+  "created_at": "2026-11-05T16:19:47+07:00",
+  "question": "Among the nine genuine timestamp mismatches in completed MMR audio, do the actual ASR inputs preserve temporal cues and the environment clock, or lose them compared with gold?",
+  "trigger": "P11-162: 9 genuine timestamp mismatches in 6 sources; normalization cannot fix them.",
+  "source_status": "RFC3339 verified previously; temporal grounding source pending",
+  "query": "SUTime temporal expressions document date relative time normalization Chang Manning 2012",
+  "method": [
+    "Use exactly the same nine uniquely aligned fields from Research38/40; keep all exclusions.",
+    "Inspect gold and recorded ASR request/history plus actual environment clock and preceding results, without model calls.",
+    "Classify only cue preservation and explicit-versus-relative temporal requirements; no counterfactual score or causal attribution.",
+    "If a measured pattern suggests training coverage, hand off descriptive evidence only; no dev-A examples added to training."
+  ],
+  "budget_minutes": 35
+}

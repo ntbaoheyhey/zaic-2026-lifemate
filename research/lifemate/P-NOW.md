@@ -1,8 +1,8 @@
 # P-NOW — v11 ACTIVE
-- Repo zaic, nhánh codex/lifemate-autopilot; user_paused=false; đĩa441GiB, NORMAL.
+- Repo zaic, nhánh codex/lifemate-autopilot; user_paused=false; đĩa440GiB, NORMAL.
 - Một lịch P mỗi giờ ACTIVE; D/L và các lịch P cũ PAUSED.
 ## Việc đang chạy
-- P3 v11-p-retrieval-a152-01 acc5: E5+MMR152/arm;RUNNING 16:10:00;poll>=16:20:00;budget4h.
+- P3 v11-p-retrieval-a152-01 acc5: E5+MMR152/arm;RUNNING 16:20:02;poll>=16:30:02;budget4h.
 - Monitor session81123/PID37624; scripts outputs/v11-p/p3-monitor-01.local.py; Dataset private65MB ready; CPU2 đúng pip:4ToolEnv/4calls PASS; preflight4/privacy PASS(P11-149).
 - Mac đã nhả15:12; R nhận lượt, tiny32 chưa qua; đã xong diagnostic R26; còn chờ cổng R7. P không tranh khóa.
 ## Một bước kế tiếp
@@ -17,7 +17,7 @@
 - Một tar outputs/release/pipeline-02/pipeline-02-main-e5.tar; chưa có DriveDesktop để backup.
 - Không có Kagglegain/submission mới sauP1. Giữ E5 choR5 tới khi Kaggle giữ MMR.
 ## Hàng đợi và nghiên cứu
-- Research40:9/9ISO khác thờiđiểm dù cùngoffset,khônglỗiđịnhdạng(P11-162). Research39:26/60toolbỏsót đãcótrongdemo.
+- Research41:3/6nguồn bịđổi cueASR(3field),3giữcue(6field);clock6/6;1lỗilantruyền(P11-164). Kế:CPU traincoverage thời gian;Research40:9ISO sai thờiđiểm.
 - P3 giữ khi gain>=2,timeout không tăng,emptyđúng giảm<=2; tối đa2run/arm; chỉ chấm terminal.
 - Research37:audio wrongtool góp+4,950đ;5đúng→sai mất3,289đ;residual40tool/36argument(P11-152). Research36:gold→audio giảm3,388đ;41selectionkhôngđổi góp-2,116;111đổi góp-1,272;không suy nguyênnhân(P11-148).
 - Research38:3/41string trùngdemo đều có ngữcảnhthật;chưa cóbằngchứng copying(P11-155). Research35:MMRranking p95 13,90ms hostCPU; không suyCUDA. Research34 gold wrongtool góp+5,092đ.
