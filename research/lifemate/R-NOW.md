@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T19:31:12+07:00
-- R/worktree train;user_paused=false;disk452GiB;all R3expansion/CUDApilot remote jobs COMPLETE,claims terminal. Do not poll/repush.
-- Macfree: step4 COMPLETE150 at12:24:08UTC;score24.6141414=control,delta0 CI[0,0],all150scoresidentical,gateFAIL;report outputs/v11-r5-step4-h150-comparison-01.json.
-- Next: Pcleanup/build PID21124 owns disklock(deadline20:10VN);wait release then fixedstep8 via outputs/v11-r5-launch-adapter-01.py --step 8,pinnedPYTHONPATH.
+# R-NOW — v11 ACTIVE — 2026-11-05T19:32:59+07:00
+- R/worktree train;user_paused=false;disk448GiB;all R3expansion/CUDApilot remote jobs COMPLETE,claims terminal. Do not poll/repush.
+- MacR step8 RUNNING PID23247/worker23248,deadline2026-11-05T13:30:59.627720+00:00;sharedlock verified;step4 COMPLETE150 score24.6141414=control,delta0 CI[0,0],gateFAIL.
+- Next: finish step8 then frozen scorer outputs/v11-r5-score-complete-01.py --step 8;final summarize both checkpoints;no partial-score selection.
 - Commands use PYTHONPATH=outputs/v11-r5-runtime-pinned-01:scripts ../../.venv-full/bin/python;actual19sourceSHA+modelmetadata step4 match control.
 - Fixed evaluation plan: outputs/v11-r5-adapter-evaluation-plan-01.json;each job3500s,shared mkdir Maclock;check P handoff before nextclaim,never end while Rjob running.
 - Control150 COMPLETE24.6141414 Macgold TRAINheldout,0timeouts/errors;outputs/v11-r5-main-h150-complete-01/report.json;118original+32exactruntime/actualcalls/hash verified.
@@ -22,4 +22,5 @@
 - R36prepared scripts/r11_asr_alternatives.py;fixedTRAIN16 plan outputs/v11-r6-asr-pair-train16-plan-02.json;7newtests/full790/Ruff558PASS. AfterR5/Pcleanup only;noASRmodelrun.
 - ResearchR35/R36done;findings0173. Finaldecision helper outputs/v11-r5-summarize-agent-01.py requires both complete. ASRsamplerCPUverified;no actualaudio/gain measured.
 - LịchR absent(localinventory+APIverified atpause);Lpaused;never create replacement. Nohelpers/browser/Pstate/job edits;fulltrain needs exact user command train full.
-- Journals one/run,outputs immutable,stateatomic;code692b26e pushed(full790/dataCPU+Ruff558PASS);pendingdocs/journal only. No code changes after plan02 freeze.
+- Journals one/run,outputs immutable,stateatomic;docs5c514c3 pushed;code692b26e(full790/dataCPU+Ruff558PASS);pendingdocs/journal only. No code changes after plan02 freeze.
+- R38CPUdone:realToolEnv/MMR/hard30s CPU2x2PASS4calls;7new/full797tests/RuffPASS;R6phase2 plan01 pins196inputs/20Psources. Only afterR5 and phase1recovery>0.
