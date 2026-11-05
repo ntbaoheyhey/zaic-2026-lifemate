@@ -17,7 +17,7 @@ P3 CPU2-03 frozenDocker PASS:2input×4arms/8actualcalls/8ToolEnv;stubLLM/ASR,kh�
 Theo dõi BM25audio worker.log; xong chạy outputs/v11-p/score-mac-retrieval.local.py <prediction> audio; trả lượtMac choR.
 ## Hàng đợi
 P2 BM25audio→quota/anchor gold; supervisor plans sẵn; goldΔ≥1 mới audio; khôngđổi ngưỡng.
-P3 sẵn:724tests/Ruff,CPU2PASS; đónggói dùng p3-best-fp16-01.json theo V2; p3-source-readiness-01.jsonPASS.
+P3 sẵn:724tests/Ruff,CPU2PASS; p3-best-fp16-01.json;8acc đọcnguồnOK,acc8quota27,14h/4metadataSHA PASS.
 P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
 P4 R1gold +0,292<1→dừng audio; repair opt-in đã có, chờ lượt sauP2; trảMac choR sauBM25audio.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
