@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T04:43:09+07:00; disk420GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T04:50:16+07:00; disk420GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
 - Phase0/1 COMPLETE:14-step pipeline/50source records/4dossiers; B4priorE6rejection verified; no v13gain.
-- Current: T024 KEEP50/50effects,20/20semantic audit,48novelbindings; T025manifest781a7583/notebookef8ec896 launchAPPROVED after independentCPUreview.
-- Next: review T026baseline task manifest; review T025GPU result when ENG hands off. T014target-route asyncquestion pending.
+- Current: T025acc6 submitted04:48:39,nextstatus04:58:39; T026plan631d9e04frozen-source launchAPPROVED; noqualityresult.
+- Next: review T025GPU result/T026all50 using T-026-AUDIT when ENG delivers. T014target-route asyncquestion pending.
 - T005 REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous; no scale/student use.
 - T005 contracts: v13/T-005-EXECUTION.md and T-005-AUDIT.md; fixed audit20, all extra multi-record cases, strict raw JSON.
 - Terminal audit: outputs/v13-arch/t005-terminal-audit-01/;5done=false acceptedtasks;0strictJSONaffectedaccepted.
@@ -24,4 +24,4 @@
 - Draftdocs now include T022loss_reduction/oldidentity rejection and T020historicalexport; ENG rereviewpending.
 - BEST remains main200+MMR30.557644; A30unverified; no v13promotion or fulltrainingapproved.
 - Schedule audit04:38: exactlyoneARCHhourly+oneENGhourlyACTIVE,6legacyPAUSED; ENGactive04:32; no ARCH model/GPU job.
-- last_seen: T022 decided; T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 decided. T023 decided. T024 decided. T025 launch-approved. T026 approved-prep. T027 designed.
+- last_seen: T022 decided; T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 decided. T023 decided. T024 decided. T025 running. T026 launch-approved. T027 designed.
