@@ -1,5 +1,5 @@
 # P-NOW — v11 ACTIVE
-- Repo zaic, nhánh codex/lifemate-autopilot; user_paused=false; đĩa 451 GiB, NORMAL.
+- Repo zaic, nhánh codex/lifemate-autopilot; user_paused=false; đĩa 450 GiB, NORMAL.
 - Chỉ một lịch A mỗi giờ ACTIVE, nối chat P hiện tại; D/L PAUSED (P11-061).
 ## Việc đang chạy
 - MMR gold152 COMPLETE 14:33: delta+9.2481; advance-audio; falseempty7vs7 (P11-135).
@@ -21,9 +21,9 @@
 - Reverse sauMMR: launcher/scorer sẵn,cần soBM25+E5,đợiR;759tests/RuffPASS. Semantic heldout saureverse,chưa nạp(P11-132).
 - P3 audio gate: delta>0, CIlo>-0,5, false-empty tăng<=2; CPU2/preflight4/source/quota/claim trước push; tối đa 2 run/biến thể.
 - Kaggle giữ BEST khi gain>=2, timeout không tăng, empty đúng giảm<=2; một control + tối đa 3 arm.
-- Research34 xong:wrongtool+5,092;vsquota83sameprompt0drift,69changed+2,083. Semantic117,65M sauMMR/reverse;chưa nạp(P11-138).
+- Research35 xong: MMRcandidate p95 13,90ms hostCPU,không suyCUDA; Research34 xong:wrongtool+5,092;vsquota83sameprompt0drift,69changed+2,083. Semantic117,65M sauMMR/reverse;chưa nạp(P11-138).
 - R chatmớiACTIVE01a1aaa0-d11b-7543-afe6-4e8c8b4ba01b;lastlayer32sauaudioP.3shardRUNNING14:35;Rpoll>=14:50(P11-140).
-- 5 archive P cũ 0,294 GiB chờ lúc Mac rảnh và có recovery đã kiểm; không xóa khi đang giữ khóa (P11-121).
+- P3 acc5:quota23,53h/48terminal/sourcehashPASS,chưa claim (P11-144); 5 archive P cũ 0,294 GiB chờ lúc Mac rảnh và có recovery đã kiểm; không xóa khi đang giữ khóa (P11-121).
 ## Giới hạn
 - Dev-B 2/6, validation 0/2; P6 khoảng 13–15/11. Chỉ train full khi đúng lệnh; watchdog30; tensor 5.321.691.648 PASS.
 - Theo codex-v11-P.md, CHONG-QUEN-CONTEXT.md, disk-policy.md; không sửa R, output cũ, nộp portal hoặc kết thúc khi job còn chạy.
