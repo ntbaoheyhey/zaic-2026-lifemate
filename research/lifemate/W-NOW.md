@@ -1,5 +1,5 @@
 # W-NOW — v12 nghiên cứu tài liệu
-- Cập nhật: 2026-11-05T21:36:11+07:00; W, worktree train, nhánh codex/lifemate-train.
+- Cập nhật: 2026-11-05T21:53:28+07:00; W, worktree train, nhánh codex/lifemate-train.
 - Đã đọc codex-v12.md, CHONG-QUEN-CONTEXT.md, AGENTS.md và disk-policy.md.
 - Chỉ nguồn/web/code/log có sẵn; không model/train/dataset/job/Docker/helper.
 - Đĩa đầu lượt: 428 GiB trống (df -h .), bình thường.
@@ -7,8 +7,8 @@
 - Job W khởi động: không; R-NOW ghi jobs terminal, chưa xác minh remote mới.
 - Lịch P đã PAUSED khi đọc lại config; R không tồn tại; D/L PAUSED. Không tạo lịch theo dõi nhiệm vụ này.
 - Đang làm: lập sổ nguồn, xác minh recipe và luật thi từ nguồn sơ cấp.
-- Kết quả: W12-002..005; trả lời Q-W1 sơ bộ bằng APIGen assistant-only loss và ToolACE recipe.
-- Bước kế: retrieval/TinyAgent/COLT, recipe Granite/Qwen, rồi speech và thống kê.
+- Kết quả: W12-002..011; trả lời Q-W1 sơ bộ bằng APIGen assistant-only loss và ToolACE recipe.
+- Bước kế: chốt luật thi, recipe còn thiếu, bootstrap/multiplicity; viết báo cáo6trang và đóng góp pipeline.
 - Đầu ra: W-NOW.md, W-FINDINGS.jsonl, w-sources.jsonl; báo cáo chưa có.
-- Phối hợp Q: outputs/handoff/research-v12.json; chưa có câu hỏi Q.
+- Phối hợp Q: outputs/handoff/research-v12.json; đã nhận Q-W1..4 và số liệu Q; Q sở hữu pipeline repo chính.
 - Xong nghiên cứu thì chờ duyệt thí nghiệm.
