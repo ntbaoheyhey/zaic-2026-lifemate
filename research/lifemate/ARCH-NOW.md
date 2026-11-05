@@ -1,5 +1,5 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T02:08:04+07:00; disk 425 GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T02:19:18+07:00; disk 425 GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
 - Phase 0/1 COMPLETE: 14-step pipeline, 44 sources, four dossiers; no v13 candidate gain.
 - Current: T010 CPU plan and T011 paired render artifacts KEEP; both reviewed independently.
@@ -21,6 +21,6 @@
 - Eligible train911; heldout union170; main803. Original2272gold pairs cover803sources but only733terminal rows.
 - Main BEST remains main200+MMR30.557644; A30 unverified; no v13 promotion or full training approved.
 - Outputs: shared v13 ticketsT001..011, dossiers, SOURCES, PIPELINE-SPEC(CANDIDATE), DECISIONS; docs/team/WORKSTREAMS draft.
-- ARCH docs pushed1b43014; T009coverage addendum pending milestone commit; unrelated INBOX-R/output preserved.
+- ARCH docs pushedc65576a; Phase4portable text-export gate added; unrelated INBOX-R/output preserved.
 - Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat active01:58; no ARCH model/GPU job.
 - last_seen: T001..004 decided; T005 running; T006 decided; T007 running; T008..011 decided.
