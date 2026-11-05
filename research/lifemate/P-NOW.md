@@ -15,13 +15,13 @@
 - MMR Mac gold40,717 vs31,469; audio29,723 vs23,863; chỉ sàng lọc, không suy T4/A30.
 - P1 main E5 tăng+4,675 so22,730; timeout10→3. Pipeline02 public26,44; Docker/CPU/tar PASS.
 - Pipeline03 CPU2 từng shard, preflight4, privacy/source-access PASS;772unittest/Ruff PASS(P11-179,184).
-- Research53:đọc Hammer về phụ thuộc tên tool;chưa có bằng chứng LifeMate. Research52 xong:52rawfield=4fuzzypass/12fuzzyfail/24exactfail/12keypresence;proxy≠official/finalstate(P11-200). Research51:23bindingpairs/5sources,0trongpilot32;chỉ exposure,không train/sửa(P11-196). Research50 xong:52rawfield lệch/34nguồn;30text/16ISOtime;8saiinstant,7thiếu/khôngparse,1naive;không sửa(P11-193). Research44 Kaggle: gain+3,153 gồm wrongtool+1,206;argument+1,112;extra+0,988;correct−1,118.
+- Research53 fullmask chưa đủ điều kiện:79/246arg thiếu mô tả(P11-203). Research52 xong:52rawfield=4fuzzypass/12fuzzyfail/24exactfail/12keypresence;proxy≠official/finalstate(P11-200). Research51:23bindingpairs/5sources,0trongpilot32;chỉ exposure,không train/sửa(P11-196). Research50 xong:52rawfield lệch/34nguồn;30text/16ISOtime;8saiinstant,7thiếu/khôngparse,1naive;không sửa(P11-193). Research44 Kaggle: gain+3,153 gồm wrongtool+1,206;argument+1,112;extra+0,988;correct−1,118.
 - Research45:37/38wrongtool có trace;23/51tool thiếu đã có trong demo,28vắng;1timeoutunknown;không shrink(P11-183).
 - Research46 xong:28tool vắng=3bank/7eligibility/18finalselection;heldout78gold/90audio ở bước cuối(P11-187). Research40–43:9timestamp sai thời điểm;3nguồn đổi cueASR; trainmix phủ173/221temporal;pilot32 có6temporalpair. Chỉ mô tả.
 ## Hàng đợi
 - R CUDApilot8updates: đang chấm step4 rồi step8 cùng E5/control150; chưa có gain model mới.
 - P2 BM25/quota/anchor và P4 repair/R1 không qua cổng; không chạy lại. Reverse chỉ nếu MMR bị loại: nay không mở.
-- Research48 Set-BM25 loạiCPU:coverage+14 nhưngextra+180gold/+100audio,stability113→140(P11-190);không sweep/model. Semantic117,65M: Research49 giữ nguyên candidate33, thêm đối chứng MMR và phải qua cả hai; chưa tải/nạp; sau P5/Docker và R.
+- Research48 Set-BM25 loạiCPU:coverage+14 nhưngextra+180gold/+100audio,stability113→140(P11-190);không sweep/model. Semantic117,65M: Research49 giữ nguyên candidate33, thêm đối chứng MMR và phải qua cả hai; CPUenv PASS(P11-201),chưa tải/nạp; sau P5/Docker và R.
 - Docker03 giữ nguyên auto dtype đã đo FP16/T4; chưa A30/GPUcontainer, final_candidate=false.
 - Chỉ giữ2gói/image và1tar. Pipeline02 tar còn local vì chưa có Drive mount; chưa tạo tar03.
 - D.5 archiveP0 0,294GiB chờ khóa dọn và kiểm phục hồi; chưa xóa. Không sửa output/snapshot cũ.
