@@ -1,14 +1,13 @@
-# LifeMate — Phiên R v11
-- R làm worktree train, nhánh `codex/lifemate-train`; chỉ thị hiện hành `research/lifemate/codex-v11-R.md`.
-- Đầu lượt: INBOX-R (nhận mục mới), R-NOW, claim mở, df; bộ nhớ R-NOW ≤30 dòng, ghi sau mỗi kết quả.
-- Theo disk-policy.md; lịch sử ở AGENTS-history-R.md. R1→R6; user_paused=false khi được tiếp tục.
-- Giao candidate atomic qua outputs/handoff/candidates.json và models.json; không ghi BEST/submission hoặc chọn theo dev-A.
-- Train/few-shot/checkpoint chỉ train và heldout train; chỉ train full khi người dùng nói đúng “train full”.
-- Mac MLX thử ≤1h với control cùng nền; khóa mac-model chung tối đa2h. Kaggle xác nhận/job dài/export.
-- Claim mkdir/atomic, mỗi account một GPU job, R tối đa4, quota đủ job+3h và source-access thật; status cách≥15phút.
-- Trước push: CPU2 đúng requirements và preflight4; notebook/dataset private, share group Zalo AI Challenge 2026.
-- Một ToolEnv/mẫu, actual calls, watchdog30; LLM<5B/tổng<6B; không upload labels/final_state/dev-B/validation.
-- Không helper/subagent/browser, merge main, force-push, chi tiền/portal, sửa worktree/state/job P hoặc tạo lịch mới.
-- Đúng một lịch R mỗi giờ lifemate-v7-b-ti-p-t-c-m-i-gi; không kết thúc lượt khi còn job R chạy.
-- User nói dừng: ghi R-NOW, pause lịch, không hủy Kaggle. State atomic; một journal/run; không sửa output cũ.
-- Trước code commit: full unittest có LIFEMATE_DATA_ROOT, Ruff check/format; chỉ commit/push file R, không dữ liệu/weights/secrets/đường dẫn tuyệt đối.
+# LifeMate — ARCH v13
+- Work in this train worktree on `codex/lifemate-train`; follow `research/lifemate/codex-v13.md`, including latest section5b.
+- At turn start read ARCH-NOW, shared INBOX-ARCH, changed tickets and disk. Follow CHONG-QUEN-CONTEXT.md.
+- ARCH owns research, designs, approvals, reviews, decisions, pipeline spec and team workstreams. ENG owns implementation, runs, BEST and release in main worktree.
+- ARCH-NOW <=30 lines; append ARCH-FINDINGS after every result; reread both after compaction. English artifacts, Vietnamese user messages.
+- Shared bus `outputs/handoff/v13`: acquire `.lockdir`, reread latest state, write tmp+atomic replace. Preserve prior decisions and ticket history.
+- Use sources and measured loss groups; preregister exact tests before approval. No duplicate experiment when prior artifacts already answer it.
+- Section5b removes run/account/retry/time caps. Keep one GPU job/account with claim lock; one model job on Mac with model lock; disk floor60GiB and protected paths.
+- Preserve train/heldout/dev partitions; no dev-B/validation/public selection, no labels on Kaggle, no hidden-state inference. Keep Kaggle private.
+- Competition: LLM<5B,total<6B,context<=16384,offline,one ToolEnv,actual calls,watchdog30; pre-cutoff public models/data and suitable licence.
+- No helpers/subagents/browser, merge to main, force-push, spending or portal submission. Do not modify ENG worktree/NOW/claims.
+- Commit/push only ARCH files to this branch. Before code commits run full unittest with LIFEMATE_DATA_ROOT and Ruff; never commit data/audio/weights/predictions/secrets or absolute paths.
+- Exactly one hourly ARCH schedule. Continue while authorized work remains; stop after Phase4 or explicit user stop, save state and pause schedule, never cancel Kaggle jobs.

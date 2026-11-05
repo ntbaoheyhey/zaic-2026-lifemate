@@ -1,0 +1,18 @@
+# ARCH-NOW — v13 Phase 1
+- Role ARCH in .worktrees/train on codex/lifemate-train; updated 2026-11-06T00:01:19+07:00.
+- Disk 436 GiB; no ARCH model job or claim; no BEST change.
+- Phase0 source import29 and pipeline map14 stages complete; authoritative BEST lives in main.
+- T-001 approved: D-FIT100 main200 actual train sources, gold/E5, hard30s, estimated1.25hMac; no hold-time cap.
+- T-002 approved: CPU-only native render parity; T-003 approved: CPU-only fixed scoring harness.
+- Current substep: B1–B4 dossiers, new primary sources, teacher feasibility and three top-value designs.
+- Next: verify SFT-vs-ICL, STaR/RFT and constrained-decoding sources; write dossiers.
+- Outputs: outputs/handoff/v13/SOURCES.jsonl, PIPELINE-SPEC.md, DECISIONS.md, tickets/T-001..003.json.
+- Existing evidence: Q12-005 main mask/step0 pass; P11-224 wrong values already observed; L-0026 grammar3pairs null.
+- acc5 external claim recorded running23:06VN, ETA unknown; not ours, never cancel.
+- ENG active; Phase0 reports907tests/7skips + Ruff, hashes4/4+68/68; awaiting infra/results; do not take over ENG work.
+- Schedule lifemate-v13-arch-hourly ACTIVE; legacy LifeMate schedules PAUSED.
+- last_seen: T-001 approved; T-002 approved; T-003 approved.
+- Source docs imported with historical access dates; supplement exact numeric quotes before new numeric approvals.
+- Latest5b acknowledged: caps removed; disk floor60GiB, locks/legality/privacy remain.
+- Coverage audit: eligible911 (1081 minus heldout union170), main803, new108; no heldout reuse.
+- Primary source cache14documents fetched; source ledger43entries; teacherQwen14/30 metadata/licences checked.
