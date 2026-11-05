@@ -1,0 +1,17 @@
+{
+  "id": "P11-Research45",
+  "time": "2026-11-05T18:30:44+07:00",
+  "question": "Trong 38 mẫu còn sai tool trên Kaggle MMR, tên tool cần dùng có xuất hiện trong những ví dụ đã chọn hay không?",
+  "trigger": "P11-180:38wrongtool after retained MMR; prior Mac counts are not deployment evidence.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "scope": "Motivates comparison of recorded selection; does not establish the cause of audio regression."
+  },
+  "method": "Audit frozen terminal traces and exact demo bank for both Kaggle arms; first and later turn coverage; no model, thresholds, public labels or training changes.",
+  "limit_minutes": 45,
+  "criteria": "38 candidate wrongtool and152/arm IDs must reproduce Research44; missing/present are associations, not counterfactual gains.",
+  "decision": "If recorded demos are missing needed tool names, preregister only train-heldout retrieval comparison; if already present, prioritize reasoning/grounding research. No immediate BEST or recipe change."
+}
