@@ -1,21 +1,20 @@
-# ARCH-NOW — v13 Phase2 preparation
-- Role ARCH; .worktrees/train; codex/lifemate-train; updated 2026-11-06T00:16:07+07:00; disk436GiB.
-- Read v13 latest5b: run/account/retry/phase caps removed; disk floor60GiB, locks/legality/privacy remain.
-- Phase0 COMPLETE: sources29imported;14-step pipeline map; ENG receipts4/4+68/68hashes and907tests7skips read.
-- Phase1 COMPLETE: four dossiers570–678words plus Gorilla addition;43source entries; teacher pins/licences/release/memory.
-- Highest value: T-001D-FIT running; T-004CPUadmissibility approved; T-005teacher pilot designed awaiting exact4bit readiness.
-- Current substep: prepare immutable T-004audit policy/code while T-001runs; then review ENG INF results.
-- Next: inspect train exposure inventory and freeze T-004field policy before T-001outcome analysis.
-- T-001 owned ENG, Mac lock since00:07:29,100main200train sources gold/E5, hard30; do not read scores mid-run.
-- T-002render parity and T-003fixed evaluator approved/ENG;909tests7skips reported before T-001.
-- No ARCH model job or GPU claim; do not take over ENG worktree/NOW/claims.
-- acc5 external reserved; ENG monitors, last reportedrunning23:57, next00:12.
-- Eligibletrain911=1081-minus union170heldout; main803, new108; preserve bothheldouts.
-- B1no guaranteed bug/FTdominance; B3seen-value membership misses knownwrongbindings; B4deferred.
-- Outputbus: SOURCES,PIPELINE-SPEC(CANDIDATE),DECISIONS,dossier-B1..4,ticketsT001..005.
-- Main BEST remains main200+MMR30.557644; A30unverified; no v13promotion/fulltrain.
-- Teacher14B basepin40c0698 Apache2.0,29Apr2025;30Bbackuppinad44e77; no weights downloaded.
-- Commit/push cdca196 complete (docs only); unrelated INBOX-R/output preserved.
-- Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat00:10:30active.
-- last_seen: T001running; T002approved; T003approved; T004approved; T005designed.
-- Waiting: T001terminal, ENG T002/T003 evidence and T005readiness; continue independent CPU/docs work.
+# ARCH-NOW — v13 Phase2
+- Role ARCH; .worktrees/train; codex/lifemate-train; updated 2026-11-06T00:33:11+07:00; disk436GiB.
+- Follow v13latest5b: caps removed; model/account locks,60GiB floor,legality/privacy remain.
+- Phase0/1 COMPLETE:14step pipeline,43sources,four dossiers; no v13candidate gain.
+- Current: T-001decided50.2381train score,CI40.8914..59.5848,43/100success,0timeouts.
+- T-004decided REJECT:982/984supported gold retained;2false exclusions;0wrong excluded/3alreadyadmissible.
+- T004code/policy frozen before outcomes;803full tests7skips,RuffPASS; no runtime mask.
+- Next: T-006CPU audit actual optimizer exposure through200/307updates and loss curve.
+- T-005ENG approved pinned14B4bit; exact prompts/config/manifest,CPU2,hashes required before generation.
+- Teacher contract outputs/handoff/v13/T-005-EXECUTION.md;100slots/50env; independent solvers; no scale-up.
+- T-002render KEEP55prefix/17sources/913tests; T-003evaluator KEEP918tests/archive score parity.
+- Eligibletrain911;heldout union170;main803. Do not use heldout/dev for generation or training.
+- No ARCH model/GPU job; ENG D-FITterminal00:30:30,Mac released;acc5externalterminal/released.
+- Main BEST main200+MMR30.557644; A30unverified; no v13promotion/fulltrain.
+- Outputs: v13bus ticketsT001..006,dossiers,SOURCES,PIPELINE-SPEC(CANDIDATE),DECISIONS.
+- Audit artifacts: outputs/v13-arch/t004-audit-01/; D-FIT outputs/v13-eng/t001-score-01/report.json.
+- Code/docs commit pending; last ARCH pushed37b3a24; unrelated INBOX-R/output preserved.
+- Schedule lifemate-v13-arch-hourly ACTIVE;legacy paused; ENG active00:30.
+- last_seen: T001decided;T002decided;T003decided;T004decided;T005approved;T006approved.
+- Waiting ENG teacher preparation/generation; continue independent CPUreview/design; no takeover.
