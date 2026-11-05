@@ -85,6 +85,90 @@ def verify_sequences(document, vocabulary, special_ids):
         raise ValueError("Random sequences differ from frozen generator")
 
 
+def canonical_tokenizer(model_path, model_files):
+    """Read the pinned token declarations, independent of tokenizer API versions.
+
+    ``all_special_ids`` omits some declared AddedTokens in both observed
+    Transformers versions. Exclude every declared special, including TTS tokens
+    absent from the named special-token attributes.
+    """
+    model_path = Path(model_path)
+    documents = {}
+    for name in ("tokenizer.json", "tokenizer_config.json"):
+        if name not in model_files or digest(model_path / name) != model_files[name]:
+            raise ValueError("Tokenizer file pin mismatch")
+        documents[name] = json.loads((model_path / name).read_text())
+    raw, config = documents["tokenizer.json"], documents["tokenizer_config.json"]
+    vocabulary = dict(raw["model"]["vocab"])
+    declarations = {}
+    added = list(raw["added_tokens"]) + [
+        dict(item, id=int(key)) for key, item in config["added_tokens_decoder"].items()
+    ]
+    for item in added:
+        token, index, special = item["content"], item["id"], item["special"]
+        if type(index) is not int or type(special) is not bool:
+            raise ValueError("Invalid token declaration")
+        if token in vocabulary and vocabulary[token] != index:
+            raise ValueError("Conflicting token identity")
+        declaration = (token, special)
+        if index in declarations and declarations[index] != declaration:
+            raise ValueError("Conflicting token declaration")
+        vocabulary[token] = index
+        declarations[index] = declaration
+    if any(type(i) is not int or i < 0 for i in vocabulary.values()) or len(
+        set(vocabulary.values())
+    ) != len(vocabulary):
+        raise ValueError("Invalid canonical vocabulary")
+    special_ids = {index for index, (_, special) in declarations.items() if special}
+    named = [
+        config.get(key)
+        for key in (
+            "bos_token",
+            "eos_token",
+            "pad_token",
+            "unk_token",
+            "sep_token",
+            "cls_token",
+            "mask_token",
+        )
+    ]
+    named += config.get("additional_special_tokens", [])
+    named += list(config.get("extra_special_tokens", {}).values())
+    for token in named:
+        if token is None:
+            continue
+        if isinstance(token, dict):
+            token = token["content"]
+        if token not in vocabulary:
+            raise ValueError("Named special token missing from vocabulary")
+        special_ids.add(vocabulary[token])
+    return vocabulary, sorted(special_ids)
+
+
+def verify_runtime_tokenizer(document, tokenizer, model_path, model_files):
+    """Check canonical regeneration and runtime identity before any model load."""
+    vocabulary, special_ids = canonical_tokenizer(model_path, model_files)
+    if tokenizer.get_vocab() != vocabulary:
+        raise ValueError("Runtime vocabulary differs from pinned declarations")
+    runtime_special = set(tokenizer.all_special_ids)
+    if not runtime_special <= set(special_ids):
+        raise ValueError("Runtime reports an undeclared special token")
+    verify_sequences(document, vocabulary.values(), special_ids)
+    if any(set(row["tokens"]) & set(special_ids) for row in document["rows"]):
+        raise ValueError("Synthetic array contains a declared special token")
+    return {
+        "vocabulary_count": len(vocabulary),
+        "vocabulary_sha256": value_sha(vocabulary),
+        "canonical_special_ids": special_ids,
+        "runtime_special_ids": sorted(runtime_special),
+        "runtime_omitted_special_ids": sorted(set(special_ids) - runtime_special),
+        "tokenizer_files_sha256": {
+            name: model_files[name]
+            for name in ("tokenizer.json", "tokenizer_config.json")
+        },
+    }
+
+
 def verify_payload(root):
     """Closed file inventory, with complete deterministic sequence regeneration."""
     root = Path(root).resolve()
@@ -108,10 +192,10 @@ def verify_payload(root):
             raise ValueError("Payload integrity failed")
     config = json.loads((root / "config.json").read_text())
     if (
-        config["ticket"] != "T-025"
+        config["ticket"] not in {"T-025", "T-030"}
         or config["purpose"] != "random-token-readiness-only"
     ):
-        raise ValueError("Not a label-free T025 payload")
+        raise ValueError("Not an approved label-free readiness payload")
     vocabulary = json.loads((root / "vocabulary.json").read_text())
     document = json.loads((root / "synthetic.json").read_text())
     verify_sequences(document, vocabulary["ids"], vocabulary["special_ids"])
@@ -631,8 +715,8 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(
         args.model, local_files_only=True, trust_remote_code=False
     )
-    verify_sequences(
-        document, tokenizer.get_vocab().values(), tokenizer.all_special_ids
+    tokenizer_audit = verify_runtime_tokenizer(
+        document, tokenizer, args.model, config["model_files"]
     )
     runtime = {
         "python": sys.version,
@@ -640,6 +724,7 @@ def main():
             d.metadata["Name"]: d.version for d in importlib.metadata.distributions()
         },
         "manifest_sha256": args.approved_manifest_sha,
+        "tokenizer_contract": tokenizer_audit,
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     with args.output.with_suffix(".preload.json").open("x") as stream:
