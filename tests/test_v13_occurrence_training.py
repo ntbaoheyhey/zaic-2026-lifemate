@@ -245,7 +245,7 @@ class OccurrenceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "inventory"):
             verify_local(bundle, sha, self.root)
 
-    def test_configuration_changes_only_data_and_checkpoint_boundaries(self):
+    def test_configuration_changes_only_data_and_final_checkpoint_policy(self):
         parent = {
             "observer": {"checkpoints": [0, 307], "resume_allowed": False},
             "final_checkpoint_attempt": 307,
@@ -260,6 +260,9 @@ class OccurrenceTests(unittest.TestCase):
         self.assertEqual(parent, before)
         self.assertEqual(
             config["observer"], {"checkpoints": [0, 384], "resume_allowed": False}
+        )
+        self.assertEqual(
+            config["selection"], "fixed final384 only, no early stopping or sweep"
         )
         self.assertEqual(config["loss_reduction"], "sequence_mean")
         self.assertEqual(config["runtime"], parent["runtime"])

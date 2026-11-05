@@ -167,6 +167,7 @@ def configuration(parent, stats, slots_sha):
         "occurrence_sha256": slots_sha,
     }
     config["final_checkpoint_attempt"] = 384
+    config["selection"] = "fixed final384 only, no early stopping or sweep"
     config["observer"]["checkpoints"] = [0, 384]
     return config
 
