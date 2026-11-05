@@ -13,7 +13,7 @@ Research35 đo 299 truy vấn heldout, 3 lượt, 2.691 lần gọi selector: MM
 
 Research36: lợi thế MMR giảm 3,388 điểm khi chuyển gold→audio; 41 mẫu giữ nguyên demo góp −2,116. Research37 audio: nhóm sai tool đóng góp +4,950; 5 mẫu trước đúng nay sai làm mất 3,289 điểm. Còn 40 lỗi tool, 36 argument, 10 false-empty theo taxonomy cố định; đây là mô tả, không suy nguyên nhân hay chỉnh theo dev-A.
 
-P3 E5/MMR152 đã push private một lần lúc 15:19 lên acc5: CPU2 đúng pip, preflight4, privacy, quota và nguồn model PASS. Bước tiếp: theo dõi cách ≥10 phút, chỉ tải/chấm sau terminal, giữ theo gain≥2/timeout không tăng/empty đúng giảm≤2. R giữ lượt Mac để gỡ cổng số học tiny32; giữ E5 cho R5 tới khi Kaggle xác nhận. FINDINGS tới P11-152; chưa có gain Kaggle mới sau P1.
+P3 E5/MMR152 đã push private một lần lúc 15:19 lên acc5: CPU2 đúng pip, preflight4, privacy, quota và nguồn model PASS. Bước tiếp: theo dõi cách ≥10 phút, chỉ tải/chấm sau terminal, giữ theo gain≥2/timeout không tăng/empty đúng giảm≤2. R giữ lượt Mac để gỡ cổng số học tiny32; giữ E5 cho R5 tới khi Kaggle xác nhận. Research38 không thấy literal demo-only trong 41 string mismatch, chưa có bằng chứng lỗi do chép demo. Đường public theo đúng nhánh đã giữ hoàn tất: 766 unittest/Ruff và 44 test trong container ghim PASS, preflight4 PASS (P11-157). Chưa có gain Kaggle mới sau P1.
 
 ## R
 Chờ R cập nhật mục riêng.

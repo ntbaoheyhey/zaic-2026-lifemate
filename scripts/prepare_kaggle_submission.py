@@ -43,6 +43,8 @@ def main():
     parser.add_argument("--shard-index", type=int, choices=(0, 1))
     parser.add_argument("--trial-request", type=Path)
     parser.add_argument("--candidate-snapshot", type=Path)
+    parser.add_argument("--retrieval-score", type=Path)
+    parser.add_argument("--retrieval-arm")
     parser.add_argument("--external-input", type=Path, action="append", default=[])
     parser.add_argument("--full-public", action="store_true")
     parser.add_argument("--smoke-only", action="store_true")
@@ -51,7 +53,18 @@ def main():
         raise ValueError("Invalid job identifier")
     deployment = json.loads((args.gate_job / "run.json").read_text())
     authorization = None
-    if args.trial_request:
+    if bool(args.retrieval_score) != bool(args.retrieval_arm):
+        raise ValueError("Retrieval preparation needs both score and selected arm")
+    if args.retrieval_score:
+        from retrieval_public_gate import load_retrieval_reference
+
+        if args.trial_request or args.candidate_snapshot:
+            raise ValueError("Retrieval public preparation requires a retained BEST")
+        gate_run, report = load_retrieval_reference(
+            args.gate_job, args.retrieval_score, args.retrieval_arm
+        )
+        reports = [report]
+    elif args.trial_request:
         request = json.loads(args.trial_request.read_text())
         authorization = request["trial_authorization"]
         if authorization.get("job_id") != args.job_id:
@@ -68,15 +81,22 @@ def main():
     if len(reports) != 1:
         raise ValueError("Require one scored gate in the CUDA handoff")
     report = reports[0]
-    gate_run = json.loads((args.gate_job / "results/b1-fla.run.json").read_text())
-    best = select_snapshot(
-        deployment,
-        json.loads(Path("outputs/BEST.json").read_text()),
-        json.loads(args.candidate_snapshot.read_text())
-        if args.candidate_snapshot
-        else None,
-        authorization,
-    )
+    if args.retrieval_score:
+        from retrieval_public_gate import select_retrieval_snapshot
+
+        best = select_retrieval_snapshot(
+            deployment, json.loads(Path("outputs/BEST.json").read_text()), report
+        )
+    else:
+        gate_run = json.loads((args.gate_job / "results/b1-fla.run.json").read_text())
+        best = select_snapshot(
+            deployment,
+            json.loads(Path("outputs/BEST.json").read_text()),
+            json.loads(args.candidate_snapshot.read_text())
+            if args.candidate_snapshot
+            else None,
+            authorization,
+        )
     frozen = args.gate_job / "payload/package"
     external = deployment.get("external_weights", {})
     template = json.loads((frozen / "package.json").read_text())
@@ -127,11 +147,14 @@ def main():
     )
     if selection["samples"] != (634 if args.full_public else 317):
         raise ValueError("Expected the complete public input or one exact half")
-    for name in (
+    setup_scripts = [
         "kaggle_submission_job.py",
         "kaggle_public_gate.py",
         "kaggle_public_shards.py",
-    ):
+    ]
+    if args.retrieval_score:
+        setup_scripts.append("retrieval_public_gate.py")
+    for name in setup_scripts:
         shutil.copy2(Path("scripts") / name, payload / "setup" / name)
     write_json(payload / "gate-run.json", gate_run)
     write_json(payload / "gate-report.json", report)

@@ -1,0 +1,22 @@
+{
+  "id": "P11-Research38",
+  "created_at": "2026-11-05T15:38:14+07:00",
+  "question": "Do the36 remaining terminalMMRaudio wrong-argument cases show literal demo-value overlap, or values already present in observed ASR context/toolresults?",
+  "trigger": "Research37 residual36wrongargument and5formerlycorrect regressions after MMRaudio; never inspected partialKaggle.",
+  "source": {
+    "url": "https://aclanthology.org/2024.findings-acl.430/",
+    "authors": "Lvxue Li et al.",
+    "year": 2024,
+    "quote": "semantic ambiguity induced by demonstrations",
+    "scope": "Supports a demonstration-ambiguity hypothesis on other tasks; does not establish LifeMate value copying."
+  },
+  "method": [
+    "Use complete152 candidate predictions, run hashes and recorded per-turn selected demo IDs.",
+    "Reuse unique same-tool nearestgold alignment and report ambiguous events/pairings separately.",
+    "Build actual input with recorded ASR audio->text mapping; never substitute gold transcription into observed context.",
+    "Compare full string substring matches with selected demos, ASR context and prior executed tool results; partial HH:MM overlaps separate.",
+    "No causal-copying/ASRclaim; no new model, repair, threshold or arm."
+  ],
+  "budget_minutes": 30,
+  "keep": "Descriptive only. Require actual evidence before proposing demo-content intervention; P2/P3/P4 retain priority."
+}
