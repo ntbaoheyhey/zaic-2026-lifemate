@@ -12,12 +12,27 @@ from paired_main_audio import check_summary
 from paired_retrieval_audio import CONTROL, POLICIES, validate_arms
 from prepare_cuda_release import runtime_constraints
 from prepare_retrieval_audio import qualify
-from score_paired_main_audio import retention
 
 from lifemate.data import load_runtime, read_jsonl, select_rows, tools_from_catalog
 from lifemate.evaluate import evaluate_train
 from lifemate.fewshot import FewShotBank
 from lifemate.run_io import atomic_json
+
+
+def retention_v11(control, candidate, pair, control_empty, candidate_empty):
+    """Use the current v11 P1 rule for P3, not v7's timeout allowance."""
+    checks = {
+        "gain_at_least_two": pair["delta_points"] >= 2,
+        "empty_regression_at_most_two": control_empty - candidate_empty <= 2,
+        "timeouts_do_not_increase": candidate["timeouts"] <= control["timeouts"],
+        "no_execution_errors": candidate["execution_errors"] == 0,
+    }
+    return {
+        "policy": "codex-v11-P.md:P1/P3",
+        "checks": checks,
+        "passed": all(checks.values()),
+        "best_updated": False,
+    }
 
 
 def expected_pin(package, arm):
@@ -176,7 +191,7 @@ def score(results, job, root, manifest):
         pair = paired_bootstrap(scores[CONTROL], scores[arm], repeats=10000, seed=2026)
         comparisons[arm] = {
             "paired": pair,
-            "retention": retention(
+            "retention": retention_v11(
                 reports[CONTROL],
                 reports[arm],
                 pair,

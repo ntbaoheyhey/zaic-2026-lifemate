@@ -13,3 +13,5 @@ BESTmainE5Kaggle27,404971;pipeline02/634/DockerCPU/tarPASS;chưaA30/GPUcontainer
 P4R1gold+0,292<1→dừngaudio;repairgoldplan sẵn sauP2/P3.
 Research12MMRquotaCPU+CLI PASS;727tests/Ruff;goldplan sauP2/P3/P4. Research13exposure tradeoff đãghi;reverse-render299CPUchecksPASS xếpcuối.
 Đĩa453GiB;dev-B2/6,validation0/2;P6khoảng13–15/11;khôngtrainfull/publictuning. Commit research cdd8919;PR7draft đãcậpnhật.
+Quota đãqueuePID62989 sauRpart1 terminal/lockfree; outputs/v11-p/quota-gold-queue-01.json;pause/sameday/model/sourceguards.
+P3retention fix theo v11P1:gain>=2,timeoutkhôngtăng;730tests/RuffPASS;P11-056. Khôngsửaoutputs/control/inferencecũ.

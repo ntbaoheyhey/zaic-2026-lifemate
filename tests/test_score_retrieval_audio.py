@@ -2,10 +2,44 @@ import copy
 import unittest
 
 import test_cuda_gate_report as fixtures
-from score_retrieval_audio import expected_pin, verify_arm, verify_progress
+from score_retrieval_audio import (
+    expected_pin,
+    retention_v11,
+    verify_arm,
+    verify_progress,
+)
 
 
 class RetrievalEvidenceTests(unittest.TestCase):
+    def test_v11_rejects_even_one_extra_timeout(self):
+        control = {"timeouts": 3}
+        candidate = {"timeouts": 4, "execution_errors": 0}
+        pair = {"delta_points": 5, "ci95": [1, 9]}
+        result = retention_v11(control, candidate, pair, 7, 7)
+        self.assertFalse(result["passed"])
+        self.assertFalse(result["checks"]["timeouts_do_not_increase"])
+        candidate["timeouts"] = 3
+        self.assertTrue(retention_v11(control, candidate, pair, 7, 7)["passed"])
+
+    def test_v11_requires_two_points_even_when_ci_is_positive(self):
+        control = {"timeouts": 3}
+        candidate = {"timeouts": 2, "execution_errors": 0}
+        pair = {"delta_points": 1.99, "ci95": [0.5, 3]}
+        self.assertFalse(retention_v11(control, candidate, pair, 7, 7)["passed"])
+        pair.update(delta_points=2, ci95=[-0.5, 4.5])
+        self.assertTrue(retention_v11(control, candidate, pair, 7, 7)["passed"])
+
+    def test_v11_empty_and_execution_guards_still_apply(self):
+        control = {"timeouts": 3}
+        candidate = {"timeouts": 0, "execution_errors": 0}
+        pair = {"delta_points": 5, "ci95": [1, 9]}
+        self.assertTrue(retention_v11(control, candidate, pair, 7, 5)["passed"])
+        self.assertFalse(retention_v11(control, candidate, pair, 7, 4)["passed"])
+        candidate["execution_errors"] = 1
+        result = retention_v11(control, candidate, pair, 7, 7)
+        self.assertFalse(result["passed"])
+        self.assertFalse(result["best_updated"])
+
     def fixture(self, arm="main-bm25"):
         data = fixtures.CudaGateReportTests().fixture(20)
         package = data[4]
