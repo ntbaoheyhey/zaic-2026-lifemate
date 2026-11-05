@@ -22,7 +22,7 @@ P4 R1 gold+0,292<1 đã dừng; frozen repair gold plan/CLI preflight PASS, sauP
 MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứng minh gain.
 Reverse sauMMR; scorer hỗ trợ nhãn riêng+terminalguard; goldregression/741tests/Ruff PASS; P11-071.
 Audit19 anchor coverage307/286; empty63/73; thêm176/160offtarget soBM25; chỉCPU; P11-073.
-Audit18 PASS304selections;133prompt giống→prediction giống;19đổi demo→toàn bộ+1,184gold; P11-069.
-Đã pushcd48693; PR#7 cập nhật scorer/741tests; core inference giữ nguyên.
+Audit20:3timeout T4 giữ actualcalls/hash, thiếu stage timing; trần cứu3mẫu=1,974đ; P11-076.
+Đã push829820a; PR#7 scorer/741tests; status P/R đã báo người dùng11:25; P11-074.
 ## Giới hạn
 Dev-B2/6, validation0/2; P6 khoảng13–15/11; không trainfull; watchdog30; tensor5.321.691.648 PASS.

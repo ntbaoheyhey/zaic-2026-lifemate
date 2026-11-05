@@ -1,0 +1,20 @@
+{
+  "id": "P11-Research20",
+  "created_at": "2026-11-05T11:26:11+07:00",
+  "question": "What do retained mainE5 T4 watchdog artifacts establish about three timeouts?",
+  "measured_trigger": "P1 mainE5 T4 audio152 has3 watchdog timeouts; final traces omit events",
+  "source": {
+    "url": "https://docs.pytorch.org/docs/2.15/notes/cuda.html",
+    "organization": "PyTorch",
+    "year": "documentation accessed2026",
+    "quote": "time measurements without synchronizations are not accurate",
+    "scope": "Supports timing caution only; no claim about the three LifeMate watchdog causes."
+  },
+  "method": [
+    "Inspect frozen source hashes and retained artifacts",
+    "Count timeout actual calls/state-known and stage timing availability",
+    "Bound maximum possible score recovered from3timeouts without modifying any prediction"
+  ],
+  "keep": "Descriptive only; no new arm, BEST change, latency extrapolation or model rerun",
+  "budget_minutes": 45
+}
