@@ -22,3 +22,11 @@
 ## v11 R tiếp tục — 2026-11-05T06:50:50+07:00
 - Nhận INBOX research2b; D/L takeover cũ được lệnh người dùng v11 thay thế; R user_paused=false.
 - Làm R1→R6 theo codex-v11-R.md, dùng R-NOW≤30 dòng và R-FINDINGS append-only; không sửa P/BEST/submission.
+
+## R tạm dừng theo người dùng — 2026-11-05T01:34:52+00:00
+- user_paused=true;người dùng mang máy ra ngoài;chỉtiếp tục khi cólệnh.
+- Đãdừng waiterR PID47402;slotwait01 JSON cũ chỉlàsnapshot,không còn tiếntrình. R3part0 chưa modelrun,không cójobR local/Kaggle. P BM25audio đangchạy;khôngđụng jobP,khônghủyKaggle.
+- Code6a37f81 đãpush:CPUaudit R3 phânbiệt rescue/targettrùng,kiểm input/obs/hash;711unittest códata+Ruff515PASS.
+- R3 prior48/64mainGold;16nguồnthiếu đều goldref>8072,8/16firstprompt cũng>8072. Báocáo outputs/v11-r3-prior-coverage-cpu-01.json,outputs/v11-r3-fullschema-gold-length-cpu-01.json,outputs/v11-r3-firstprompt-bound-cpu-01.json. Chưa modelyield,khôngđổi gate15%.
+- Khi tiếp tục:đọc INBOX-R/R-NOW/v11,kiểmđĩa/claims/lock vàpart0output;queue bằngrecord mới nếuchưa chạy;đủ4part mớicollect;post-audit trướcSFT. Khôngtựtrainfull.
+- Pause record outputs/v11-r-pause-20261105-0834.json;R schedule vắngtrongregistry,L PAUSED;khôngtạolịchmới.
