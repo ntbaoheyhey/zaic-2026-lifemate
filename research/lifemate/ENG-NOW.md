@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T01:47:32+07:00; main codex/lifemate-autopilot; disk425GiB NORMAL.
+- Updated: 2026-11-06T01:57:43+07:00; main codex/lifemate-autopilot; disk425GiB NORMAL.
 - Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
 - BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
 - T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
@@ -7,19 +7,20 @@
 - T-001 COMPLETE100:50.238095,CI[40.8914,59.5848],43success,0timeouts/errors,p9519.304s; Mac lock released00:29.
 - External acc5 COMPLETE00:16; overdue unknown claim released under v7.2. No ENG Kaggle job.
 - Outputs: outputs/v13-eng/phase0-01,t001-dfit-01,t002-render-01,t003-eval-01,t001-score-01,t005-readiness-01.
-- last_seen: T-001 decided,T-002 decided,T-003 decided,T-004 decided-reject(ARCH),T-006 decided(ARCH),T-007 running(ENG),T-005 running(ENG),T-009 decided(ARCH CPU).
+- last_seen: T-001 decided,T-002 decided,T-003 decided,T-004 decided-reject(ARCH),T-006 decided(ARCH),T-007 running(ENG),T-005 running(ENG),T-009 decided(ARCH CPU),T010decidedKEEP,T011measuredCPU.
 - Schedule lifemate-v13-eng-hourly-work ACTIVE; all legacy schedules PAUSED.
 - Section5b caps removed; retain one Mac model lock,oneGPU/account claims,disk60GiB,protected paths,legality,ticket gates.
 - Unrelated untracked files preserved; no ARCH state/worktree/job edits.
 - T-005 ready: frozen plan497491ed; CPU2PASS2;927tests7skips/RuffPASS; weights verified; launch authorized.
 - T-005 run: outputs/v13-eng/t005-pilot-01; one journal/100fixed slots; ARCH audit required after completion.
-- Next: check acc8 T007 at2026-11-06T01:49:18+07:00; monitor T005 to terminal100, then run frozenmetrics and handoff ARCH.
+- Next: acc8 status after2026-11-06T01:59:25+07:00; monitor T005 until100terminal, then frozenmetrics and ARCHaudit.
 - T-005 active PID86955/session99277; start00:49; warmuppeak7.834GiB; fresh927tests7skips/RuffPASS before commit.
 - T005 metrics frozen: outputs/v13-eng/t005-metrics-01;11testsPASS; generation boundaries preserved, no partial outcome read.
 - T007 finalfreeze: outputs/v13-eng/t007-readiness-01/freeze.json;manifest32452620;CPU2/preflight4PASS;932tests7skips/RuffPASS.
-- T007 acc8 private notebookv1 RUNNING01:39:18; nextstatus2026-11-06T01:49:18+07:00; exactmanifest32452620 unchanged.
+- T007 acc8 private notebookv1 RUNNING; nextstatus2026-11-06T01:59:25+07:00; exactmanifest32452620 unchanged.
 - T007 scorer935full-data tests7skips/RuffPASS; reports train100/heldout150 separately only after bothcomplete.
 - ARCH terminalaudit v2ready; owns invocation after100+metrics. T007scorer reviewPASS. Duplicateuploadtarremoved withtombstone; activepayload neededforscore.
 - T009 ARCH feasibilityKEEP:911sources/2891goldpairs fit16384+256bothE5/MMR,maxprompt11577/11444,target127; no training authorized.
-- T010 measured CPU-only plan/cursor; no trainerintegration; ARCH60configs1417boundaries502skipsPASS.
-- T010 audit2450/803PASS groups307/614/921,tail2; finalreport02; explicitCUDA/MLXLRunits preserve exactrounding;final942tests7skips/Ruff/formatPASS; commit pending.
+- T010 decided KEEP CPU-only plan/cursor; no trainerintegration; ARCH60configs1417boundaries502skipsPASS.
+- T010 audit2450/803PASS groups307/614/921,tail2; finalreport02; explicitCUDA/MLXLRunits preserve exactrounding;final942tests7skips/Ruff/formatPASS; pushed c9129d4.
+- T011 measured exact2450/803 E5/MMR; E5fileSHAoriginal;65981targets both; maxprompt8066/8715;948tests7skips/RuffPASS; await ARCHreview/commit.
