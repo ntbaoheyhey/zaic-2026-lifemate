@@ -1,30 +1,25 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T18:31:47+07:00
-- USER RESUMED;disk447GiB;R3part0/1/2 + CUDApilot01 COMPLETE;downloaded lightoutputs;no remote job running or repush.
-- R7 materialized32PASS0.00024204;128FAIL0.0018844>0.001;matchedsuffixgradient0. No wholeprompt/pilot.
-- Next: exactruntime remaining32 control02,join150;then step4/8 eval using PYTHONPATH=outputs/v11-r5-runtime-pinned-01:scripts;compare actualsourcehash before accept.
-- R24CPU:seed2026first64pairs1newR3terminal/0newcall;128pairs3novelR3. Keepseed/recipe,budgetfromR7only;no isolatedR3claim.
-- R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
-- Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
-- R3expand part1 collection:1212tasks/303sources,497fullsuccess,180unique,2timeouts; all observation/call/hash replayPASS; nongold review pending.
-- Part2:3/64 mới đúng,2nguồn rescue;12unique,10fit8072,2fitrescue;replay/hash PASS.
-- R3curated34/37;13nongold giữ10/loại3;E5render23trajectories/53pairs/2empty;gatekhôngđổi.
-- R1 dừng:goldΔ+0,2924,CI[-2,6974;3,3189],falseempty7→7;khôngaudio/Kaggle;flag off. R8 fail.
-- R2 retryID chưa đạt:17/38field copyable,14/32mẫu chỉcopyable,0unsupported actual ID;heldoutfast15/34.
-- R4 grounded03:3092trajectories/773sources,replay/hash PASS;loại252alias thiếu nguồn;120empty,30numeric,2time.
-- R4 E5 render02:1177trajectories/3648pairs/93empty;loại328whole quá8072;source-family exclusion.
-- Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.
-- Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.
-- Resumecontrol01 DISQUALIFIED: imported main editable package; stopped/released;118original intact. Control02 must use19file hash-exact snapshot.
-- R26firstdrift frozenattention3;cachedprefix plainbitexactstock,suffixgradfinite;rawfullgradient differs0.00465,oldgateFAIL unchanged.
-- R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
-- CUDAprobe02 4stagesPASS,lossrelative0,unchangedfrozenhash;455.387s/0.253GPUh actual,0.5reserved;pilotremaining1.5GPUh. Gate v11-r28-cuda-probe-gate-01.json.
-- R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.
-- Control02 RUNNING; actual19source+modelmetadata exact118. R3render02=01SHA;427trajectories/1188pairs/34empty,not used in fixedpilot.
-- R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
-- R3expanded909sources/3636tasks:1518fullsuccess/562unique;120nongold reviewed,13excluded,549curated; outputs/v11-r3-expanded-curated-01;render next.
-- R31coverage32:25call/7terminal,21/143tools,29/205fields,1148/167069targettokens;0novelR3call. No recipechange/isolatedSTaRclaim.
-- CUDApilot01 verified8updates/32micro/1148targettokens;frozenhashunchanged;step4/8 MLX exported;gate outputs/v11-r5-cuda-pilot01-gate-01.json;no quality claim.
-- R5 evaluation wrappers verified;239616LoRAparams;MacLLM4.337B/total5.138B;fixedstep4/8 await32control completion;do not change sampler from heldout.
-- R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.
-- Lịch R không tồn tại (inventory+API xác nhận khi pause); L paused; không tạo lịch mới, không sửa P/BEST/submission; train full cần đúng lệnh.
-- R32DONE: differentialempty flags1/13reject,0/549valid;blanketempty woulddrop15valid. Manualreviewtriageonly,not inference. Nextresearch awaits R5scores.
+# R-NOW — v11 ACTIVE — 2026-11-05T18:44:00+07:00
+- R/worktree train;user_paused=false;disk451GiB;all R3expansion/CUDApilot remote jobs COMPLETE,claims terminal. Do not poll/repush.
+- ACTIVE Mac: v11-r5-step4-h150-e5-30s-01,supervisor pid11069,start11:35:59UTC,deadline12:34:19UTC,3500s cap;23/150 at11:43UTC.
+- Next: finish step4 then score via outputs/v11-r5-score-complete-01.py --step 4;then launch fixedstep8 via outputs/v11-r5-launch-adapter-01.py --step 8,score --step 8.
+- Commands use PYTHONPATH=outputs/v11-r5-runtime-pinned-01:scripts ../../.venv-full/bin/python;actual19sourceSHA+modelmetadata step4 match control.
+- Fixed evaluation plan: outputs/v11-r5-adapter-evaluation-plan-01.json;each job3500s,shared mkdir Maclock;check P handoff before nextclaim,never end while Rjob running.
+- Control150 COMPLETE24.6141414 Macgold TRAINheldout,0timeouts/errors;outputs/v11-r5-main-h150-complete-01/report.json;118original+32exactruntime/actualcalls/hash verified.
+- Resumecontrol01 DISQUALIFIED(main editable import);original118 preserved;control02 exactruntime. No old output overwritten;score script verifies input/source/config hashes.
+- CUDApilot01 verified8updates/32micro/1148targettokens,frozenhashunchanged;step4/8 MLX exports239616params;gate outputs/v11-r5-cuda-pilot01-gate-01.json;no quality claim.
+- Pilot total reservation2GPUh incl0.5probe+1.5pilot;probeactual0.253GPUh,pilotactual0.403GPUh. No extra training/budget/seed/recipe change.
+- Select only paired150 agent CI95lower>0,never loss;finish both predetermined checkpoints. Then only eligible candidate to P forKaggle FP16 confirmation;R never BEST/submission.
+- P has retainedMMR but explicitly frozeE5 for currentR5;handoff mac_slot authorizesR. Currentpilot cannot identify isolatedSTaR:0novelR3calltarget in32micro.
+- R5frozenmix1971trajectories/5935pairs/156empty/724sources;mainE5771/2234/61;groundedR4E51177/3648/93;R3pilotE523/53/2;0EOSconflicts.
+- R3pilot64 gate41/256newcorrect=16.016%,rescues13/44greedyfail;curated34/37. Expanded909sources3636tasks1518fullsuccess562unique;review120nongold excludes13,keeps549.
+- ExpandedR3render02 exactruntime equals01SHA:427wholetrajectories/1188pairs/34empty;separate pool,NOT in fixedpilot. outputs/v11-r3-expanded-render-e5-02/report.json.
+- R33novelty expanded1188=964prior+90alternativecall+26newcallprompt+108newterminal;116nonduplicatecallpairs/60sources/31tools;0EOSconflicts;no modelgain claim.
+- R32observation audit562:emptyread16 incl15valid;differentialgold flags1/13reject,0/549valid. Manualreviewtriage only;no automatic empty rejection.
+- R1stopped:goldDelta+0.2924 CI[-2.6974;3.3189],noaudio/Kaggle. R2unsupportedID0,17/38fieldcopyable;retrygatefails. R8fail.
+- R4grounded03:3092trajectories773sources,replay/hashPASS;252ungroundedaliasesremoved. R4render01 invalid7targetconflicts;usegrounded02 only.
+- R7MLXtrainingparityfailed128tokens;R16/26/27attempts not adopted. CUDAindependent4stageprobe passed,not a quality result;do not rerun failed approaches.
+- R6pending afterR5/Macfree. Existingcontext200MacagentfailedDelta-1.774;do not repeat. R30audio/goldgap7.606 is descriptive,not recoverablegain guarantee.
+- R34ASR API audited:sampleparams but no rankednbest;unknownkwargsdiscarded. Explicit sampled-alternative proposal outputs/v11-r6-asr-alternatives-proposal-01.json NOT executable;freeze TRAINsettings/CPUtests/live30s gate first.
+- ResearchR32/R33/R34 complete;nextquestion from full R5result. Sources r-sources.jsonl,findings throughR11-0166;researchlog update at major milestone.
+- LịchR absent(localinventory+APIverified atpause);Lpaused;never create replacement. Nohelpers/browser/Pstate/job edits;fulltrain needs exact user command train full.
+- Journals one/run,outputs immutable,stateatomic;beforecodecommit fullunittest LIFEMATE_DATA_ROOT=data +Ruff. Lastdocs push3e990ac;pendingdocs only.
