@@ -17,5 +17,7 @@ Bước tiếp:634 đã validated; Docker03 build/CPU2PASS, sao lưu tar02 theo1
 
 Research57 kiểm độc lập block R31:13/13 cùng bộ tool;8 nguồn đổi một trường text,4 chỉ đổi thứ tự,1 giữ nguyên. Input/hash khớp; không có thêm bài toán numeric/ID binding. Đây là dữ liệu thử đa dạng diễn đạt/thứ tự, chưa phải bằng chứng phủ thêm tool; đã ghi review vào P_v11 trong candidates. Chưa đủ dataset chung/no-call/sampler hoặc điểm agent để P xác nhận.
 
+Research58 trên prefix train của55:0 call lặp hoặc trùng bước gold phía sau;5 trường sai của2 prefix đều có giá trị trong kết quả tool thật và gold vẫn hiện trong prompt. Giá trị hợp lệ/chưa bị cắt không bảo đảm chọn đúng bản ghi; chưa chứng minh nguyên nhân chú ý/copying. Đã ghi chẩn đoán cho R;không sửa recipe/BEST.
+
 ## R
 Chờ R cập nhật mục riêng.

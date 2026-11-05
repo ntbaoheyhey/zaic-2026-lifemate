@@ -1,0 +1,21 @@
+{
+  "id": "P11-Research58",
+  "time": "2026-11-05T20:58:04+07:00",
+  "question": "Are the rejected P55 wrong next calls new value-binding failures or repeats of already executed actions in the frozen training prefix?",
+  "trigger": "P55control2wrongarguments/1missingcall;R31fixedblock lacks numeric/ID variations.",
+  "source": {
+    "url": "https://aclanthology.org/2025.findings-naacl.65/",
+    "authors": "Jiarui Lu and colleagues / Apple",
+    "year": 2025,
+    "quote": "implicit state dependencies between tools",
+    "verification": "ACL primary abstract and bibliography opened 2026-11-05; lines59/68/92",
+    "scope": "Motivates separating state grounding from canonicalization; does not explain LifeMate errors or prove a fix."
+  },
+  "design": "CPU-only comparison of existing P55 outputs to source trajectories and prefix text. No execution, inference, new thresholds or rewritten reminder.",
+  "limitations": [
+    "Selected original-train diagnostic; not representative heldout or currentMMR.",
+    "Teacher-forced prefix can differ from free-running state; exact repeated action is observational only.",
+    "Already inspected nextcall results before audit; not a blinded prospective test."
+  ],
+  "stop": "Record source-bound categories only; no sweep or training."
+}
