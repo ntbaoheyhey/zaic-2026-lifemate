@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T04:50:16+07:00; disk420GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T04:53:34+07:00; disk420GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
 - Phase0/1 COMPLETE:14-step pipeline/50source records/4dossiers; B4priorE6rejection verified; no v13gain.
-- Current: T025acc6 submitted04:48:39,nextstatus04:58:39; T026plan631d9e04frozen-source launchAPPROVED; noqualityresult.
+- Current: T025acc6 submitted04:48:39,nextstatus04:58:39; T026plan631d9e04frozen-source modelrunning; noqualityresult.
 - Next: review T025GPU result/T026all50 using T-026-AUDIT when ENG delivers. T014target-route asyncquestion pending.
 - T005 REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous; no scale/student use.
 - T005 contracts: v13/T-005-EXECUTION.md and T-005-AUDIT.md; fixed audit20, all extra multi-record cases, strict raw JSON.
@@ -20,8 +20,8 @@
 - T004 REJECT:982/984supported gold retained,2false exclusions;0wrong fields excluded/3already admissible. No runtime mask.
 - T002 render KEEP55prefixes/17sources; T003 evaluator KEEP/archive score parity.
 - Eligible train911; heldout union170; main803. Original2272gold pairs cover803sources but only733terminal rows.
-- Outputs: shared v13 ticketsT001..027,50sources,dossiers,PIPELINE(CANDIDATE),DECISIONS; docs/team drafts updated.
-- Draftdocs now include T022loss_reduction/oldidentity rejection and T020historicalexport; ENG rereviewpending.
+- Outputs: shared v13 ticketsT001..028,50sources,dossiers,PIPELINE(CANDIDATE),DECISIONS; docs/team drafts updated.
+- Draftdocs include activeT025/T026 and designedT028matched384updates; T020export remains historical; ENG rereviewpending.
 - BEST remains main200+MMR30.557644; A30unverified; no v13promotion or fulltrainingapproved.
 - Schedule audit04:38: exactlyoneARCHhourly+oneENGhourlyACTIVE,6legacyPAUSED; ENGactive04:32; no ARCH model/GPU job.
-- last_seen: T022 decided; T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 decided. T023 decided. T024 decided. T025 running. T026 launch-approved. T027 designed.
+- last_seen: T022 decided; T021 decided; T001..004 decided; T005 decided; T006 decided; T007 decided; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 decided; T019 decided; T020 decided. T023 decided. T024 decided. T025 running. T026 running. T027 designed. T028 designed.
