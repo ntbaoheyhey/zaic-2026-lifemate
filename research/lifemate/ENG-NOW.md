@@ -1,10 +1,10 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T05:24:10+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushede2a45fe.
+- Updated: 2026-11-06T05:34:16+07:00; main codex/lifemate-autopilot; disk420GiB; latest pushed4d6f24c.
 - BEST unchanged: main200+MMR+ASR2; Kaggle30.557644;5,321,691,648params; no new submission.
 - T005 COMPLETE100/100 at03:47:55; Mac lock released; frozen report: outputs/v13-eng/t005-metrics-01/report.json.
 - T005 ARCH REJECT:30automatic/22env/19novel;original20audit11pass8fail1ambiguous;5done=false;strictJSON0affected;proxy0 undercounts real bindings.
-- Next: ARCHreview strictobserver6focused/48torch/988main7skips/Ruff+plans02; T030statusdue05:26:30; targetroutepending.
-- Running: T030acc6 privateversion1; nextstatus>=2026-11-06T05:26:30+07:00; localCPUparity done, noMacmodel.
+- Next: ARCH review complete LOCAL entrypoint bundle67605b41 (996main7skips/51torch/Ruff); T030 next05:37:43; target route pending.
+- Running: T030 acc6 private version1 RUNNING at05:27:43; next status>=05:37:43 VN; no Mac model job.
 - Terminal prior jobs: T02650/50COMPLETE/Maclockreleased; T025acc6ERROR/claimfailed. Both terminalreports handedARCH.
 - T007 ARCH REJECT: heldout20033.728042->30726.305820,delta-7.422222 CI[-11.866667,-3.288889];train57.55->49.55.
 - T026 outputs: outputs/v13-eng/t026-baseline-01/terminal.json;226source/104runtimepins,50attempts/100calls,0selfdemo leak.
@@ -14,7 +14,7 @@
 - T018 outputs: outputs/v13-eng/t018-setup-01/report.json; initial nested-layout/observer failures preserved; no source/dependency patches; no CUDA/fresh-machine claim.
 - T017 docs reviewed/accepted; ARCH docs pushed1309516; Phase4 remains draft until locked pipeline/portable exports/setup.
 - T019 ARCH decided:20train falseempty are initial1token stop;17new/6previous successes; no parser/EOS patch/model authority.
-- T014/T027 CPUonly:3plans frozen; all4900Macrows byte/tokenPASS; both tokenizers all4900rows independently accepted74+9pins. TRAIN-target route pendingARCHchat.
+- T014/T027 CPU: 4900rows/3plans and strictobserver independently accepted; complete local27file bundle ready review; no launch.
 - T015 KEEP/pushea19f7c:3069pairs/911sources,exact2450prefix+619gold,178ASRunchanged,84915targets; ARCH53pins/619retokenPASS.
 - T011 KEEP: historical2450/803 pairedE5/MMR;65981targets; E5originalfileSHA exact; no training authority.
 - T010/T012 KEEP: exact multi-epoch plan/core,ordered optimizer name binding,CPUresume parity; sparse journals fail closed; real CUDA unverified.
