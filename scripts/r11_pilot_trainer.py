@@ -34,6 +34,7 @@ def train_pilot(
     resume=None,
     stop_after=None,
     on_update=None,
+    forward_strategy="full",
 ):
     """Run a frozen budget with exact optimizer/RNG/cursor checkpoint resume.
 
@@ -45,6 +46,9 @@ def train_pilot(
     from completion_loss import exclusive_end_loss
     from mlx import nn, optimizers
     from mlx.utils import tree_flatten, tree_map
+
+    if forward_strategy not in {"full", "materialized-prefix"}:
+        raise ValueError("Unknown pilot forward strategy")
 
     if (
         type(updates) is not int
@@ -94,6 +98,7 @@ def train_pilot(
             "lr_floor_ratio": 0.1,
             "seconds": seconds,
             "frozen_prefix": frozen_prefix,
+            "forward_strategy": forward_strategy,
             "selection": "external train-heldout agent score only",
             "loss": "exclusive-end-completion",
         },
@@ -137,7 +142,14 @@ def train_pilot(
     ):
         return progress
     configure_training_mode(model, frozen_prefix)
-    loss_and_grad = nn.value_and_grad(model, exclusive_end_loss)
+    prefix = None
+    if forward_strategy == "materialized-prefix":
+        from r11_materialized_prefix import MaterializedPrefixLoss
+
+        prefix = MaterializedPrefixLoss(model)
+    loss_and_grad = nn.value_and_grad(
+        model, prefix.loss if prefix else exclusive_end_loss
+    )
     started = time.monotonic()
     prior_elapsed = progress["elapsed_training_seconds"]
     deadline = started + seconds - prior_elapsed
@@ -148,7 +160,14 @@ def train_pilot(
         for index in progress["example_order"][cursor:end]:
             if time.monotonic() >= deadline:
                 raise TimeoutError("Pilot wall budget exhausted before update")
-            (loss, count), grad = loss_and_grad(model, *_batch(dataset, index))
+            batch, lengths = _batch(dataset, index)
+            if prefix:
+                prefix.prepare(batch)
+                if time.monotonic() >= deadline:
+                    raise TimeoutError(
+                        "Pilot wall budget exhausted while preparing frozen prefix"
+                    )
+            (loss, count), grad = loss_and_grad(model, batch, lengths)
             gradients = (
                 grad
                 if gradients is None

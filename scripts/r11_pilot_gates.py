@@ -18,7 +18,16 @@ from r11_rationalize import digest
 from render_fewshot_training import verify_paths
 
 
-def verify_ladder(probes, model_identity, selection_paths, dataset_path, report_path):
+def verify_ladder(
+    probes,
+    model_identity,
+    selection_paths,
+    dataset_path,
+    report_path,
+    mode="frozen-prefix",
+):
+    if mode not in {"frozen-prefix", "materialized-prefix"}:
+        raise ValueError("Unknown independent ladder forward strategy")
     if set(probes) != {"tiny32", "tiny128", "whole_min", "whole_max"} or set(
         selection_paths
     ) != {"whole_min", "whole_max"}:
@@ -32,7 +41,16 @@ def verify_ladder(probes, model_identity, selection_paths, dataset_path, report_
         directory = Path(probes[stage])
         if directory.is_absolute():
             raise ValueError("Relative probe paths required")
-        report, gradients, _ = load_probe(directory, "frozen-prefix")
+        report, gradients, _ = load_probe(directory, mode)
+        if mode == "materialized-prefix" and (
+            report.get("forward_source_sha256")
+            != digest("scripts/r11_materialized_prefix.py")
+            or not 0
+            <= report.get("matched_suffix_gradient_relative_l2", math.inf)
+            <= 1e-3
+            or not 0 <= report.get("matched_suffix_loss_relative", math.inf) <= 1e-3
+        ):
+            raise ValueError("Materialized-prefix suffix parity/source gate failed")
         if (
             report["layers"] != 1
             or report["frozen_prefix_eval_layers"] != 31

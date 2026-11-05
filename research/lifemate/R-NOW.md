@@ -1,8 +1,8 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T08:10:57+00:00
-- R user_paused=false;disk450GiB;R3part0acc8/part1acc6/part2acc7 RUNNING verified15:06VN;nextstatus>=15:21:19VN.
-- R7 corrected32PASS lossrel0.00034359,prefix16;oldblanket32FAIL0.00100347;matched128/whole/pilot blocked.
-- Next:R7lastlayer tiny32 waitsP Macrelease;inspect before128/whole2743/8068. R3nextstatus>=15:21:19VN.
-- R23CPU:13shortstops/64greedy;8exactgoldprefix,6covered by plannedSFTmix,2over8072cap;0terminal conflicts. Not proof of main exposure/cause.
+# R-NOW — v11 ACTIVE — 2026-11-05T08:42:25+00:00
+- R user_paused=false;disk450GiB;R3part0acc8/part1acc6/part2acc7 RUNNING verified15:39VN;nextstatus>=15:54:19VN.
+- R7 materialized32PASS lossrel0.00024204,matchedgradient0,7adapters changed/frozen0;oldwhole-autodiff failures unchanged.
+- Next:independent materialized128;then inspect whole2743/8068;pilot remainsblocked.R3poll>=15:54:19VN.
+- R24CPU:seed2026first64pairs1newR3terminal/0newcall;128pairs3novelR3. Keepseed/recipe,budgetfromR7only;no isolatedR3claim.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
 - Part1:13/64 mới đúng,4nguồn rescue;7unique,6fit8072,3fitrescue;replay/hash PASS.
@@ -14,8 +14,8 @@
 - R4 E5 render02:1177trajectories/3648pairs/93empty;loại328whole quá8072;source-family exclusion.
 - Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.
 - Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.
-- MacP mmrquota-audio152 since14:33VN;R waits without modifying P lock/job. No local R model process.
-- R7fallbackCPU:prefix31,14adaptertensors onlylayer31,no trainableGDN;isolatedsmallblock eval/train output+gradient exact. Planlastlayer01.
+- Mac released afterRtiny32;no active R modelprocess. Allold32failures immutable;no tolerancechange.
+- R26firstdrift frozenattention3;cachedprefix plainbitexactstock,suffixgradfinite;rawfullgradient differs0.00465,oldgateFAIL unchanged.
 - R5mix1971trajectories/5935pairs/156empty/724sources;6reviewedalternatives,0EOSconflict;max8068.
 - R5runner769tests/Ruff544PASS;R7ladder+source/data/prompt+actualadapter gates,cumulative1h inclfailures;no pilotplan/train.
 - R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.

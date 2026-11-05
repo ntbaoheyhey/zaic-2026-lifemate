@@ -204,10 +204,39 @@ class IndependentLadderTests(unittest.TestCase):
                 }
             atomic_json(directory / "run.json", report)
 
-    def check(self):
+    def check(self, mode="frozen-prefix"):
         return verify_ladder(
-            self.probes, {"test": "identity"}, self.selections, self.data, self.recipe
+            self.probes,
+            {"test": "identity"},
+            self.selections,
+            self.data,
+            self.recipe,
+            mode=mode,
         )
+
+    def test_materialized_ladder_requires_own_source_and_matched_suffix_gradients(self):
+        for folder in self.probes.values():
+            path = Path(folder) / "run.json"
+            report = json.loads(path.read_text())
+            report.update(
+                mode="materialized-prefix",
+                forward_source_sha256=digest("scripts/r11_materialized_prefix.py"),
+                matched_suffix_gradient_relative_l2=0.0,
+                matched_suffix_loss_relative=0.0,
+            )
+            atomic_json(path, report)
+        self.check("materialized-prefix")
+        path = Path(self.probes["tiny32"]) / "run.json"
+        report = json.loads(path.read_text())
+        for change in (
+            {"forward_source_sha256": "stale"},
+            {"matched_suffix_gradient_relative_l2": 0.0011},
+            {"matched_suffix_loss_relative": float("nan")},
+            {"mode": "frozen-prefix"},
+        ):
+            path.write_text(json.dumps({**report, **change}))
+            with self.assertRaises(ValueError):
+                self.check("materialized-prefix")
 
     def test_all_four_validated_artifacts_required_and_old_capacity_cannot_substitute(
         self,

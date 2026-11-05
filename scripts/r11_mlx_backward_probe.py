@@ -129,7 +129,11 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--model", default="models/v10-d-main-4bit")
     parser.add_argument("--layers", type=int, choices=[1, 4, 16], default=16)
-    parser.add_argument("--mode", choices=["blanket", "frozen-prefix"], required=True)
+    parser.add_argument(
+        "--mode",
+        choices=["blanket", "frozen-prefix", "materialized-prefix"],
+        required=True,
+    )
     parser.add_argument("--tokens", type=int, default=128)
     parser.add_argument("--whole-training-pair", action="store_true")
     parser.add_argument(
@@ -146,6 +150,7 @@ def main():
         or args.output.is_absolute()
         or Path(args.model).is_absolute()
         or not 4 <= args.tokens <= 512
+        or (args.mode == "materialized-prefix" and args.layers != 1)
     ):
         raise ValueError("Fresh relative output and synthetic length4..512 required")
     args.output.mkdir(parents=True)
@@ -216,8 +221,17 @@ def main():
         mx.eval(reference)
         reference = reference.item()
         record["frozen_prefix_eval_layers"] = configure_training_mode(
-            model, args.mode == "frozen-prefix"
+            model, args.mode != "blanket"
         )
+        prefix = None
+        if args.mode == "materialized-prefix":
+            from r11_materialized_prefix import MaterializedPrefixLoss
+
+            prefix = MaterializedPrefixLoss(model)
+            prefix.prepare(batch)
+            record["forward_source_sha256"] = digest(
+                "scripts/r11_materialized_prefix.py"
+            )
         record.update(
             tokens=len(tokens),
             completion_tokens=len(tokens) - offset,
@@ -226,10 +240,38 @@ def main():
         )
         atomic_json(args.output / "run.json", record)
         begin = time.monotonic()
-        (loss, count), gradients = nn.value_and_grad(model, exclusive_end_loss)(
-            model, batch, lengths
-        )
+        (loss, count), gradients = nn.value_and_grad(
+            model, prefix.loss if prefix else exclusive_end_loss
+        )(model, batch, lengths)
         mx.eval(loss, count, gradients)
+        if prefix:
+            # Same precomputed prefix and exact capacity; this paired comparison
+            # does not reuse the failed whole-autodiff gradient as a reference.
+            model.eval()
+            (eval_loss, _), eval_gradients = nn.value_and_grad(model, prefix.loss)(
+                model, batch, lengths
+            )
+            mx.eval(eval_loss, eval_gradients)
+            a, b = dict(tree_flatten(gradients)), dict(tree_flatten(eval_gradients))
+            delta = math.sqrt(
+                sum(
+                    float(
+                        np.square(
+                            np.array(a[k], dtype=np.float64)
+                            - np.array(b[k], dtype=np.float64)
+                        ).sum()
+                    )
+                    for k in a
+                )
+            )
+            norm = math.sqrt(
+                sum(float(np.square(np.array(b[k], dtype=np.float64)).sum()) for k in b)
+            )
+            record["matched_suffix_gradient_relative_l2"] = delta / max(norm, 1e-12)
+            record["matched_suffix_loss_relative"] = abs(
+                loss.item() - eval_loss.item()
+            ) / max(abs(eval_loss.item()), 1e-12)
+            configure_training_mode(model, True)
         flat = tree_flatten(gradients)
         values = {name: np.array(value.astype(mx.float32)) for name, value in flat}
         finite = all(np.isfinite(value).all() for value in values.values())
@@ -258,6 +300,8 @@ def main():
             gate_pass=finite
             and norm > 0
             and relative <= 1e-3
+            and record.get("matched_suffix_gradient_relative_l2", 0) <= 1e-3
+            and record.get("matched_suffix_loss_relative", 0) <= 1e-3
             and update_audit["adapter_only_update"],
             updates=1,
             update_audit=update_audit,

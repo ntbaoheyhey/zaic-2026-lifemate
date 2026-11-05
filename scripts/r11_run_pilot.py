@@ -63,6 +63,7 @@ def prepare(plan_path, attempt, job):
         "scripts/r11_pilot_trainer.py",
         "scripts/r11_pilot_gates.py",
         "scripts/r11_mlx_backward_probe.py",
+        "scripts/r11_materialized_prefix.py",
         "scripts/completion_dataset.py",
         "scripts/completion_loss.py",
         "scripts/completion_trainer.py",
@@ -91,6 +92,7 @@ def prepare(plan_path, attempt, job):
         or Path(plan["model"]).is_absolute()
         or plan["capacity"] != "last-full-attention-block"
         or plan["prompt"] != "e5"
+        or plan["forward_strategy"] != "materialized-prefix"
     ):
         raise ValueError("Active R and its matching one-block E5 pilot required")
     budget, previous = attempt_budget(plan["output_root"], attempt, plan["config"])
@@ -115,6 +117,7 @@ def prepare(plan_path, attempt, job):
         plan["selections"],
         plan["dataset"],
         plan["recipe_report"],
+        mode=plan["forward_strategy"],
     )
     runtime = {
         package: version(package)
@@ -169,6 +172,7 @@ def prepare(plan_path, attempt, job):
         "model_path": plan["model"],
         "model_identity": model_identity,
         "lora_config": lora_configuration(1),
+        "forward_strategy": plan["forward_strategy"],
         **counts,
         "plan": str(plan_path),
         "plan_sha256": digest(plan_path),
@@ -230,6 +234,7 @@ def execute(plan, rows, allowed, output, provenance, checks, resume=None):
         seconds=config["wall_seconds"],
         frozen_prefix=True,
         resume=resume,
+        forward_strategy=provenance.get("forward_strategy", "full"),
         on_update=lambda value: print(json.dumps(value), flush=True),
     )
 
