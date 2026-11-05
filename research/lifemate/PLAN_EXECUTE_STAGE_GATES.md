@@ -30,4 +30,10 @@ running and inspect it when the user asks.
 S0 reviewed: **proceed to S1 preflight only**, based on the implementation,
 all-source CPU contract audit, complete test suite, packaging and prompt audit
 recorded in [the architecture report](PLAN_EXECUTE_ALTERNATIVE_2026-11-06.md).
-S1–S4 have no acceptance decision yet. Full152 remains blocked by the S1 review.
+S1 v1 reviewed: **revise**. The notebook failed before model execution while
+looking for deployed ASR metadata inside the original training output. The
+original four-layout CPU gate checked input extraction, not model-export
+assembly. Preserve the failure evidence, assemble the exact frozen deployed
+metadata with hash-verified source weights, and test missing, duplicate and
+corrupt exports before another preflight. No model-quality conclusion follows
+from this bootstrap failure. S2–S4 remain unstarted; full152 remains blocked.

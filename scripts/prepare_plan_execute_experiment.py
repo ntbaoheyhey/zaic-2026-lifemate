@@ -24,6 +24,7 @@ from plan_execute_experiment import (
     verify_input,
 )
 from prepare_cuda_latency import sanitize
+from plan_execute_exports import copy_asr_metadata
 
 from lifemate.data import read_jsonl
 from lifemate.run_io import atomic_json
@@ -113,6 +114,7 @@ def prepare(root, original, reference, package, output, owner):
         payload / "scripts/l10_dynamic_fewshot.py"
     )
     exports = frozen["merged_checkpoints"]
+    copy_asr_metadata(package, payload / "model-metadata/asr", exports["asr"])
     config = {
         "kind": "plan-execute-gold-p1",
         "ids": ids,
@@ -186,21 +188,20 @@ with (WORK / "install.log").open("x") as log:
     subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "torchao", "flash-linear-attention", "fla-core", "causal-conv1d"], check=True, stdout=log, stderr=subprocess.STDOUT)
     subprocess.run([sys.executable, "-m", "pip", "install", *[f"{k}=={v}" for k,v in config["versions"].items()]], check=True, stdout=log, stderr=subprocess.STDOUT)
 """)
-    execute = code_cell("""if MODE not in {"preflight", "full"}:
+    execute = code_cell(r"""if MODE not in {"preflight", "full"}:
     raise ValueError("MODE must be preflight or full")
 if MODE == "full" and S1_REVIEW is None:
     raise ValueError("Collect and review preflight before full152")
-def export_directory(spec):
-    matches = [p.parent for p in INPUT.rglob("run.json") if sha256_file(p) == spec["export_run_sha256"]]
-    if len(matches) != 1:
-        raise ValueError("Expected exactly one pinned model export")
-    path = matches[0]
-    for name, expected in spec["files_sha256"].items():
-        if sha256_file(path / name) != expected:
-            raise ValueError("Model/tokenizer artifact hash mismatch")
-    return path
-model = export_directory(config["model_exports"]["llm"])
-asr = export_directory(config["model_exports"]["asr"])
+sys.path.insert(0, str(BUNDLE / "scripts"))
+from plan_execute_exports import resolve_exports
+with (WORK / "bootstrap.log").open("x") as log:
+    try:
+        model, asr = resolve_exports(INPUT, BUNDLE, TEMP, config["model_exports"])
+        log.write("All frozen LLM/ASR artifacts verified. No model loaded yet.\n")
+    except Exception:
+        import traceback
+        traceback.print_exc(file=log)
+        raise
 command = [sys.executable, str(BUNDLE / "scripts/plan_execute_experiment.py"), MODE,
            "--bundle", str(BUNDLE), "--model", str(model), "--asr", str(asr),
            "--output", str(WORK / "plan-execute-results")]

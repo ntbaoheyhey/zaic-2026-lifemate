@@ -192,3 +192,31 @@ Different step IDs do not formally prevent semantically repeated actions. A
 valid schema does not establish a correct plan. These are reasons for a limited
 preflight and trace review, not reasons to claim success or abandon the entire
 architecture before observing the model.
+
+## S1 v1 review — bootstrap failure
+
+Decision: **revise**. Exact Kaggle version 1 failed in cell 3 after dependency
+installation and before starting the experiment subprocess. The session log
+records `ValueError: Expected exactly one pinned model export` while locating
+ASR, at about 124 seconds. There are no prediction or execution traces.
+
+The selected training output provides merged ASR weights, but its training
+`run.json` is not the deployed export's `run.json`; its config and tokenizer
+also differ from the deployed metadata. The resolver incorrectly assumed a
+complete deployed directory was present in that output. The four-layout setup
+test did not exercise this resolver. Successful input extraction was therefore
+insufficient launch evidence.
+
+Repair: package the exact small deployed ASR metadata from the original frozen
+comparison package, verify its existing hashes, and join it to the uniquely
+located, hash-verified source weight file under Kaggle temporary storage. Keep
+the original model/config/tokenizer hashes and parameter limits. The new helper
+does not load or convert models. Preserve a bootstrap traceback separately from
+the model-run log. Reject missing, ambiguous or corrupted inputs.
+
+Regression coverage includes four extracted/archive and nested/flat metadata
+layouts, intentionally different training metadata, missing/duplicate weight
+sources, changed weights/tokenizers, missing/duplicate LLM exports and changed
+original metadata. A successful repair check permits another preflight only.
+All twelve actual model traces, runtime and latency evidence still need review;
+neither architecture acceptance nor full152 approval is established.
