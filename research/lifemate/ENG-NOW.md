@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T03:14:16+07:00; main codex/lifemate-autopilot; disk424GiB.
+- Updated: 2026-11-06T03:16:30+07:00; main codex/lifemate-autopilot; disk424GiB.
 - Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
 - BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
 - T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
@@ -26,4 +26,4 @@
 - T011 KEEP exact2450/803 E5/MMR; E5fileSHAoriginal;65981targets both; maxprompt8066/8715;948tests7skips/RuffPASS; pushed93e618d; ARCHindependent47pins/178ASRretokenPASS; terminal model reports pending.
 - T009 coverage addendum: original70sources lack164suffixsteps;108new add455; potential3069pairs includes unchanged178ASR; no data/train approval.
 - T012 KEEP/pushedfbc8a72: ARCH6configs38resumeboundariesPASS;948fulltests7skips+30torchCPU/RuffPASS; noCUDA/modelauthority.
-- T015 KEEP:3069pairs/911sources,exact2450prefix+619gold,84915targets; ARCH53pins/619retokenPASS;955fulltests7skips/RuffPASS; commit pending.
+- T015 KEEP:3069pairs/911sources,exact2450prefix+619gold,84915targets; ARCH53pins/619retokenPASS;955fulltests7skips/RuffPASS; pushedea19f7c; PR7updated.
