@@ -1,7 +1,7 @@
-# R-NOW - v11 ACTIVE - 2026-11-05T06:39:15.893900+00:00
-- R user_paused=false;đĩa451GiB;smoke04 chưa push,CPU2 exactpip thật ở generation-cpu2-05/out/cpu2-report.json.
+# R-NOW - v11 ACTIVE - 2026-11-05T06:44:36+00:00
+- R user_paused=false;disk451GiB;acc8 smoke04privateversion1 RUNNING at13:43VN;nextstatus>=13:58:08VN.
 - R7 nested-empty prefix bug confirmed/fixed;751tests+Ruff536PASS. Plan05 corrective32 only;old32FAIL;128/pilot blocked.
-- Next:smoke04 queued for freshstatus>=06:41:45UTC thenprivatepush;3shards stagingCPU only,no remote expansion before smoke gate.
+- Next:collect smoke04 at>=06:58:08UTC,localreplay+runtimegate;then freshclaim3shards only ifpass.
 - R22 reviewqueueCPU verified37pilot/1CUDAaccepted;13nongold require explicitreview,12rawstate differ;no autoaccept or scoreclaim.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -22,7 +22,7 @@
 - Heldout control outputs/v11-r5-main-h150-launch-plan-02.json đã kiểm disjoint;chưa modelrun.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
 - R17/18:70lượt thiếu call;69 dừng1token khi còn budget;không chứng minh nguyên nhân hay cách sửa.
-- CUDA749tests/CPU2exactpip/preflight4PASS;prefixfix751tests/Ruff536PASS;acc8quota27h,no R Kagglejob yet.
+- 3shards303sources/1212tasks each staged;CPU2exactpip6samples/preflight12layoutsPASS;no shardGPUlaunch.
 - CUDA warmup+collector:749fullunittest với data/Ruff536PASS;CPU2report05 khớp bundle04;acc8rảnh27h/sourceaccessPASS.
 - R5 exporter CPU roundtrip stockloader PASS;735fullunittest với LIFEMATE_DATA_ROOT=data và Ruff529PASS.
 - R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.
