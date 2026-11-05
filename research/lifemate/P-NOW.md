@@ -14,10 +14,10 @@ P2 khóa theo research/lifemate/v11-p2-plan.json; bank530, quota trainheldout150
 R1clf gold152-02 giữMac đến08:31:49VN; Pkhôngjob. BM25gold37,449875,Δ5,980576,CIlo0,054785,falseempty7→10.
 P3 CPU2 frozen Docker PASS: 2 input/8dispatch/4arms; không model/ToolEnv.
 ## Bước kế tiếp
-Đã nhả khóa cho R1; sau R, claimMac chạy BM25main audio152 so controlD audio cùngngày.
+Sau R nhảMac, dùng scripts/p11_mac_job.py chạy BM25main audio152; plan outputs/v11-p/bm25-audio-supervised-plan-02.json.
 ## Hàng đợi
 P2 BM25 audio→quota gold→anchor gold; goldΔ≥1 mới audio; khôngđổi ngưỡng/plan.
-P3 runner/preparer/scorer + portable policy sẵn sàng;717fulltests+Ruff,CPU2 PASS; chưa pushKaggle.
+P3 runner/preparer/scorer + portable policy sẵn;724fulltests+Ruff,CPU2PASS;Psupervisor6900sPASS;chưaKaggle.
 P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
 P4 theo candidates.json; P_v11 báo R1 nhậnMac; chờ R giao candidate và trảkhóa.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
