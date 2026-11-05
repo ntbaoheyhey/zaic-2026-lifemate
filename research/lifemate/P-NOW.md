@@ -2,7 +2,7 @@
 ## Trạng thái
 user_paused=false; repo zaic, nhánh codex/lifemate-autopilot; đĩa452GiB NORMAL.
 Anchor audio152 RUNNING12:33; supervisor93511/worker93512; max6900s.
-R7first-arm COMPLETE12:32:24; R nhận Mac sauaudio; R3smoke acc8, P khôngclaimKaggle.
+R7first gateFAIL; R nhận Mac sauaudio; R3smoke xong, sửa coldstart104s; P khôngclaimKaggle.
 Đúng1 lịch A mỗi giờ ACTIVE đã nối chat này10:37; D/L PAUSED; P11-061.
 ## Một bước kế tiếp
 Đợi anchor audio COMPLETE152→score_mac_retrieval→1journal→trả R; đủcổng mới Kaggle.
@@ -22,7 +22,7 @@ P3 giữ BEST khi Kaggle gain≥2, timeout không tăng, empty đúng giảm≤2
 P4 R1 đã dừng; repair gold plan/scorer sẵn sauP2/P3;746tests+Ruff/regressionPASS; P11-084.
 MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứng minh gain.
 Reverse sauMMR; scorer hỗ trợ nhãn riêng+terminalguard; goldregression/741tests/Ruff PASS; P11-071.
-Research25 oracle trần389/375 vs305/276; bỏtokenbudget, khônggainagent; P11-097.
+Research26 gold: tool +3,272; argument +2,961; 7mẫu từng đúng giảm −3,553; P11-104.
 Audit22:repair1gold/2audio;1parseerror audio đãretry;P4livegiữlịch;P11-090.
 P3 research23:598tokenID/message/selection/count khớp host/pinned; khôngmodel; P11-092.
 ## Giới hạn

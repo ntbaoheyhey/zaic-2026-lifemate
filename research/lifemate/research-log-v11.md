@@ -19,5 +19,7 @@ Bước tiếp: chấm anchor audio sau COMPLETE152, nhường R; giữ E5 cho R
 
 OracleCPU chỉheldout:top32quota cótrần389/421gold,375/416cachedASR với≤3demo nếu bỏtokenbudget; actual305/276. Pool thiếu32/41toolinstances. Đây là trầncoverage lỏng, không phải gainagent hay demo khảthi; không sinharmmới.
 
+Anchor gold theo taxonomy cố định: nhóm sai tool đóng góp +3,272đ, sai argument +2,961đ; 7 mẫu từng hoàn toàn đúng bị giảm, đóng góp −3,553đ. Số hoàn toàn đúng 37→43; false-empty mới3/cứu1 nhưng mẫu được cứu vẫn 0đ. Đây là mô tả gold, không chứng minh nguyên nhân hay gain audio (P11-104).
+
 ## R
 Chờ R cập nhật mục riêng.
