@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T03:27:33+07:00; disk424GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T03:35:03+07:00; disk424GiB.
 - Follow latest v13 section 5b: caps removed; account/model locks, disk floor 60 GiB, legality/privacy remain.
-- Phase 0/1 COMPLETE: 14-step pipeline, 46 source records, four dossiers; no v13 candidate gain.
-- Current: T015 completegold KEEP; T017 corrected workstreams/environment draft KEEP after ENG review; T014 designed only.
+- Phase 0/1 COMPLETE: 14-step pipeline, 47 source records, four dossiers; no v13 candidate gain.
+- Current: T017 corrected docs KEEP; T018 installs/torch/lint pass; main955 has nested-output fixture error, layout rerun requested; T014 designed only.
 - Next: review terminal T005 teacher or T007 checkpoint pair; user train-label route question still pending.
 - T005: fixed 100 slots/50 environments; ENG Mac model running since00:49; no partial outcomes read.
 - T005 contracts: v13/T-005-EXECUTION.md and T-005-AUDIT.md; fixed audit20, all extra multi-record cases, strict raw JSON.
@@ -23,4 +23,4 @@
 - Outputs: shared v13 ticketsT001..011, dossiers, SOURCES, PIPELINE-SPEC(CANDIDATE), DECISIONS; docs/team/WORKSTREAMS draft.
 - ARCH draft uses TORCH_PYTHON, exact core API and sparse-checkpoint limitation; Phase4 portable text export required.
 - Schedule lifemate-v13-arch-hourly ACTIVE; legacy paused; ENG heartbeat active01:58; no ARCH model/GPU job.
-- last_seen: T001..004 decided; T005 running; T006 decided; T007 running; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided.
+- last_seen: T001..004 decided; T005 running; T006 decided; T007 running; T008..011 decided; T012..013 decided; T014 designed; T015..016 decided; T017 decided; T018 running.
