@@ -1,0 +1,38 @@
+{
+  "id": "P11-Research48",
+  "time": "2026-11-05T18:42:45+07:00",
+  "question": "Can greedy marginal query coverage select better demos inside the exact MMRquota pool under the same2048token/3demo limits?",
+  "trigger": "Research46 heldout78gold/90audio requirednames lost at final selection; bank/top32 smaller.",
+  "source": {
+    "url": "https://aclanthology.org/2023.findings-emnlp.930/",
+    "pdf": "https://aclanthology.org/2023.findings-emnlp.930.pdf",
+    "authors": "Shivanshu Gupta, Matt Gardner, Sameer Singh",
+    "year": 2023,
+    "quote": "We further extend BSR and many standard metrics to easily optimizable set-level metrics",
+    "location": "Section5 equation6 and algorithm1",
+    "scope": "Supports greedy marginal coverage over sets; reported gains are other NLP tasks, not Vietnamese tool-agent or latency evidence."
+  },
+  "timebox_minutes": 45,
+  "candidate": "Replace only final first-turn selection: use existing MMRQuotaBank candidate pool and tieorder; compute exact existing BM25 contribution per query term; sum max over selected demos. Greedily choose largest marginal coverage candidate that fits exact2048tokens/context; reset coverage only on nonpositive maximum as Algorithm1. Keep query requestx2,last2userhistory,tokenizer,all demos,quota,max3,min2,subsequent truncation unchanged. No labels used in selection.",
+  "control": "Current MMRQuotaBank+FewShotBackend, same runtime/tokenizer; all299 control sourceIDs must match frozen Research13.",
+  "data": {
+    "gold": "train-heldout150",
+    "audio": "same149 old cachedASR from Research33",
+    "source_family_exclusion": "bank530 originaltrain disjoint150heldout",
+    "scope": "No devA/public inputs in selection experiment"
+  },
+  "cpu_gate": {
+    "gold_covered_names_strict_increase": true,
+    "audio_covered_names_strict_increase": true,
+    "gold_extra_names_no_increase": true,
+    "audio_extra_names_no_increase": true,
+    "gold_empty_demos_no_increase": true,
+    "audio_empty_demos_no_increase": true,
+    "gold_zero_coverage_nonempty_no_increase": true,
+    "audio_zero_coverage_nonempty_no_increase": true,
+    "gold_audio_demo_set_change_no_increase": true
+  },
+  "stop": "Any CPUgate failure:reject this fixedcandidate,no sweep or followupagent. Ifpassed queuegold/audio with currentMMR matchedcontrol afterR/P5Docker; standardKaggleconfirmation beforeBEST.",
+  "latency": "Report selector and tokenization hostCPU distribution; not CUDA/A30. No newmodel loaded;2CPUthreads,nice19.",
+  "status": "preregistered-before-output"
+}

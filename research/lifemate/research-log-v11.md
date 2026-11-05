@@ -1,21 +1,17 @@
 # Research v11 — 05/11/2026
 
 ## P
-BEST đã đổi sang MMR: Kaggle30,558 vs E527,405 (+3,153;CI95[-1,205;7,748]); timeout3→2,emptyđúng6→8/11,falseempty8/8. Cả hai BEST đồng bộ; CI vẫn cắt0. Pipeline-02 đủ634, validate PASS, public26,44; Docker build/CPU/tar PASS, còn GPUcontainer/A30. Chưa có điểm public mới cho MMR.
+BEST đã đổi sang MMR trên Kaggle T4: **30,558 vs27,405**, tăng3,153; CI95[-1,205;7,748] vẫn cắt0. Timeout3→2, empty đúng6→8/11, false-empty8/8. Hai bản BEST đồng bộ. Pipeline02 có public26,44 và634 dòng hợp lệ; Docker build/CPU/tar PASS, chưa GPUcontainer/A30. Pipeline03 MMR đã gửi hai job private317 mẫu trên acc6/8; chờ terminal để ghép, chưa có điểm public mới.
 
-P2 audio: BM25 +5,336 nhưng false-empty8→12; quota +5,007 nhưng CIlo−0,808; anchor +3,362 nhưng CIlo−2,489: đều bị loại. Repair P4 gold+0,526 dưới cổng+1. Không đổi ngưỡng theo dev-A.
+[Carbonell & Goldstein1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf) gợi ý chọn ví dụ liên quan và đa dạng. MMR qua gold/audio Mac rồi Kaggle; các biến thể BM25/quota/anchor không qua cổng audio, repair không qua gold. Không đổi ngưỡng theo dev-A. Public CPU2/preflight4 và772 unittest/Ruff PASS; giả lập CPU chỉ kiểm tích hợp.
 
-[Carbonell & Goldstein1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf): MMR gợi ý chọn demo vừa liên quan vừa đa dạng. MMR gold40,717 vs31,469 (+9,248;CI[3,399;15,438];false-empty7/7); audio29,723 vs23,863 (+5,860;CI[−0,061;12,076];false-empty10/8), đủ P3. CPU ranking p95 13,90ms,598case tokenparity PASS; không suy CUDA/A30.
+Research44–46 trên Kaggle: còn38 lỗi tool và36 argument. Trong37 mẫu sai tool có trace (1timeout thiếu trace),23/51 tên tool bị bỏ sót đã có trong demo;28 chưa có gồm3 vắng bank,7 không đủ điều kiện và18 mất ở bước chọn cuối. Train-heldout cũng mất78gold/90audio ở bước cuối. Đây là mô tả, không phải điểm có thể lấy lại.
 
-P3 E5/MMR152 COMPLETE17:00; source/hash/runtime và retention PASS; đã promote lúc người dùng cho tiếp tục18:13. Giữ khi gain≥2,timeout không tăng,empty đúng giảm≤2. Public/Docker đã nối exact retained reference;767unittest/Ruff và pinnedCPU PASS. PublicCPU2 dùng2inputthật×2arm,4ToolEnv/4actualcalls PASS với ASR/LLM giả lập, không phải đo chất lượng. P5 đãpush2shard317 privatev1 acc6/8 lúc18:20/18:22; CPU2/preflight4/idle/quota/source PASS; đang chờ terminal.
+[Gupta, Gardner & Singh2023](https://aclanthology.org/2023.findings-emnlp.930/) gợi ý chọn tập demo theo độ phủ. Research48 thử duy nhất Set-BM25 trong cùng pool MMR và2048token, tái lập299 đối chứng heldout: phủ thêm14 tên tool mỗi chế độ nhưng thừa+180gold/+100audio và selection đổi113→140. **Loại CPU**, không thử model hoặc dò cấu hình tiếp. Kế hoạch semantic117,65M theo [Wang2024](https://arxiv.org/abs/2402.05672) còn chờ lượt; chưa tải/nạp model. Research49 giữ nguyên candidate33, bổ sung MMR làm đối chứng thứ hai trước quan sát và yêu cầu qua mọi cổng với cả hai.
 
-Research45 Kaggle:37/38wrongtool có selectiontrace (1timeoutunknown),23/51tool bỏsót đãcódemo,28vắng;14mẫu đủmọitool thiếu trongdemo,23mẫu cònthiếu. Không shrink context;2/8falseempty đãcó đủtool. Chỉ là liên hệ,không chứng minh gain; tiếp tục kếhoạch semantic train-heldout đã đăng ký.
+[SUTime/Chang & Manning2012](https://aclanthology.org/L12-1122/) hướng dẫn tách biểu thức thời gian và mốc tham chiếu. Research40–43 Mac:9timestamp sai thời điểm;3nguồn đổi cue qua ASR. Trainmix phủ173/221 nguồn temporal; pilot32 có6 cặp temporal. Chỉ là độ phủ dữ liệu, không chứng minh đã học hay đủ fine-tune; giữ recipe/seed R đã khóa.
 
-Research44 Kaggle:gain3,153 gồm wrongtool+1,206;argument+1,112;extracalls+0,988;correctgroup−1,118. Còn38wrongtool/36argument;falseempty8/8 gồm3mới/3cứu/5cũ. Chỉ là taxonomy mô tả, không nhân quả. Research36–39 Mac: audio còn40lỗi tool/36argument/10false-empty;5mẫu trước đúng nay sai làm mất3,289đ.26/60tên tool bị bỏ sót đã có trong demo; không thấy literal demo-only trong41string mismatch. Những thống kê này không chứng minh nguyên nhân hay dùng để chỉnh dev-A.
-
-[Chang & Manning2012](https://aclanthology.org/L12-1122/) và [Stanford SUTime](https://stanfordnlp.github.io/CoreNLP/sutime.html) gợi ý tách biểu thức thời gian, mốc tham chiếu và chuẩn hóa. Research40–42:9timestamp đều sai thời điểm;3nguồn/3field đổi cue quaASR,3nguồn/6field giữcue,clock giữ6/6. Trainmix phủ173/221nguồn temporal;43/48nguồn thiếu có trajectoryR4 quá dài. Research43: prefix32 của pilot cố định chứa6temporalpair/4loại argument, so full515/5935pairs; chỉ là exposure,không suy learning/gain. Giữ nguyên recipe/seed; đã giao R.
-
-Bước tiếp: P5 public634, kiểm make_submission/validate, Docker. R đãresume:controlE5h150 tiếp32mẫu bằng snapshot cốđịnh;pilot CUDA đãexport step4/8; giữ recipe E5 đã đóng băng, chưa có điểm model mới. [Lu2022](https://aclanthology.org/2022.acl-long.556/) sinh arm đảo thứ tự, chỉ thử sau MMR bị loại và lượt R; phải thắng BM25. [Wang2024](https://arxiv.org/abs/2402.05672) sinh kế hoạch semantic117,65M sau đó, chưa nạp. Không train full.
+Bước tiếp: theo dõi634, make_submission/validate, Docker03 sau cửa sổ dọn gói cũ. R đã xong control150 train-heldout24,614, đang chấm step4 rồistep8 cùng nền; chưa gain model mới. Không train full; dev-B2/6,validation0/2 không đổi. Docker/A30 phải kiểm riêng.
 
 ## R
 Chờ R cập nhật mục riêng.
