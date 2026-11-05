@@ -4,11 +4,12 @@
 - Start every turn with ENG-NOW, shared INBOX-ENG, changed/owned tickets, open claims and disk space. Keep ENG-NOW <=30 lines and ENG-FINDINGS append-only after each result.
 - Shared bus: `outputs/handoff/v13/`; atomic writes under `.lockdir`. Run only ARCH-approved tickets; Phase 0 integration is explicitly authorized by v13.
 - ARCH owns `.worktrees/train`; never edit its worktree, NOW, claims or jobs. Send ticket messages through INBOX-ARCH.
-- Mac model screening: shared `mac-model.lockdir`, one model job, maximum 2h hold. Kaggle confirms; BEST uses T4x2/FP16/pip evidence. Never infer A30 from T4.
-- Account pool acc1-acc8; ENG <=4, ARCH <=2; mkdir/atomic claim before push, one GPU job/account, real quota/source access, status >=10min, no duplicate push; CPU2 and preflight4.
+- Mac model screening: shared `mac-model.lockdir`, one model job. Kaggle confirms; BEST uses T4x2/FP16/pip evidence. Never infer A30 from T4.
+- Account pool acc1-acc8; mkdir/atomic claim before push, one GPU job/account, real quota/source access, status >=10min, no duplicate push; CPU2 and preflight4.
 - Notebook/dataset private; no labels/final_state/dev-B/validation upload; no public tuning. One ToolEnv/sample, actual calls, watchdog30, context <=16384, LLM <5B/total <6B.
-- Disk rules: `research/lifemate/disk-policy.md`; claim flow: `research/lifemate/codex-v7.2-accounts.md`, with v13 limits overriding old role limits.
-- Full training only inside an ARCH-approved B1/B2 ticket under v13 budgets. No model run except approved D-FIT during Phase 1.
+- Section5b overrides all older resource/retry/phase caps: disk floor60GiB and protected paths remain; preserve claim/model locks and ticket review.
+- Disk rules: `research/lifemate/disk-policy.md`; claim flow: `research/lifemate/codex-v7.2-accounts.md`, subject to latest v13 section5b.
+- Full training only inside an ARCH-approved B1/B2 ticket. No model run except approved D-FIT during Phase 1.
 - No helpers/subagents, browser control, merge to main, force-push, spending or portal submission. Drive only for policy backups.
 - Exactly one hourly ENG schedule; older schedules remain disabled. Do not end while work or jobs remain. On user stop: save ENG-NOW, pause ENG schedule, never cancel Kaggle.
 - Preserve old outputs/snapshots; atomic state, one journal/run. Never commit data, audio, weights, predictions, secrets or absolute paths.

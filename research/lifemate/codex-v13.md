@@ -131,24 +131,19 @@ Send the user a Vietnamese message (≤ 12 lines) at the end of each phase. Stop
 - **Mac:** one model job at a time (`outputs/handoff/mac-model.lockdir`), at most 2 h per hold.
 - **Disk:** follow `disk-policy.md` (200/120/60 GiB). Teacher outputs are stored as compact JSONL; never keep intermediate checkpoints locally; back up to Google Drive per policy.
 - **Data:** train and selection use only the train partition and train-heldout. dev-A is used for decisions only through pre-registered tickets, and the number of dev-A looks per ticket is recorded. Never use dev-B, validation or public for selection (dev-B and validation only in final checks, as before). No labels on Kaggle beyond input + audio + environment. Synthetic data only from **train** environments and tools.
-### 5b. Hard caps per session and per phase (added 06/11 at the user's request)
+### 5b. Limits removed (06/11, user decision)
 
-| | ARCH | ENG |
-|---|---|---|
-| Scope | Research, design, review and approval. Runs **no** model, except helping read outputs. Never edits ENG's worktree, BEST or submissions. | Implementation, experiments, BEST, submission and Docker. Runs only `approved` tickets. Never approves its own tickets. |
-| Kaggle accounts held at once | ≤ 2 (only for read or light checks) | ≤ 4 |
-| GPU budget for the whole v13 program | ≤ 10 GPU-h | ≤ 100 GPU-h (out of about 240 per week across 8 accounts) |
-| Mac model time | 0 (ARCH does not run models) | ≤ 2 h per lock hold, one job at a time |
-| Disk it may add | ≤ 2 GB (docs, ledgers, small JSONL) | ≤ 40 GB at any time, including teacher data and LoRA adapters. Delete or back up once a ticket is decided. |
-| Retries per ticket | — | ≤ 2 runs for the same design. A failure before the first sample does not count, but a 3rd infra failure stops the ticket. |
+The user removed the run limits so that both sessions can work at full speed. **This section overrides any cap written elsewhere in this file** (per-ticket GPU budgets, accounts held per session, GPU totals, Mac hold time, disk added per session, retry counts, phase deadlines, stop-loss, and the "≤ 6 tickets running" rule).
 
-**Phase deadlines (VN time).** Missing a deadline means: record the status, decide with what exists, and move on.
-- Phase 0: 06/11 at 12:00.
-- Phase 1 (dossiers + D-FIT): 07/11 at 23:00.
-- Phase 2 (decisive tests): 11/11 at 23:00.
-- Phase 3 (locked pipeline + submission + Docker): 13/11 at 23:00.
-- Phase 4 (WORKSTREAMS): 14/11 at 12:00.
+- Use as much Kaggle quota and as many accounts as is useful. Run as many tickets in parallel as the hardware allows. Retry or iterate whenever evidence justifies it.
+- Phase dates are **targets only**. Hand-in still has to happen before the 16/11 freeze.
+- The ticket process stays in place: sources, mechanism, pre-registered criteria, ARCH review, decisions log. It is a working method, not a limit, and the user wants every decision verified.
 
-**Stop-loss.** A bet whose cheap decisive test fails is dropped. It is not retried with tweaks unless a new source-backed ticket explains why. At most 6 tickets may be in `running` across both sessions at once. If 2 bets in a row are dropped, ARCH writes a 1-page re-plan and notifies the user before opening new bets.
+**Only these safety essentials remain:**
+1. **One GPU job per Kaggle account, with the claim lock (v7.2).** Kaggle itself allows only one job per account, and the lock is what prevents the sessions from overwriting each other's jobs.
+2. **One model job on the Mac at a time (`mac-model.lockdir`).** Two models at once exceed the 36 GB of RAM and crash both runs.
+3. **Disk:** stop new Mac work below 60 GiB free. Never delete the BEST models and artifacts, data, `.git`, `.worktrees`, tokens or `.venv`. The protected paths in `disk-policy.md` still apply. A full disk kills every running job.
+4. **Competition legality:** data partitions (no dev-B, validation or public for selection, no labels on Kaggle), model and parameter limits, models released before 26/10/2026, no external model at inference. Breaking these disqualifies the team.
+5. **Irreversible or outward actions:** no merge to `main`, no force-push, no spending, no portal submission. Everything on Kaggle stays private, and the user shares it with the group "Zalo AI Challenge 2026".
 
 - **Not allowed:** merge to `main`, force-push, spending money, portal submission, helpers or subagents, browser control, absolute paths in committed files. Run unittest + Ruff before every code commit. The model and parameter audit is repeated for every changed artifact.
