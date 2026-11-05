@@ -1,14 +1,14 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T10:13:34+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T10:17:44+07:00
 - Vai trò R tại worktree train, nhánh codex/lifemate-train; user_paused=false; INBOX đã đọc.
-- Job hiện tại: R3 part1, supervisor61575, bắt đầu10:06:41 VN, hạn10:51:41; giữ khóa Mac.
-- Bước kế tiếp: part1 xong → nhường P quota gold152 → chạy CPU audit03; part2 chỉ sau P nhả khóa.
+- R không có job model đang chạy;P quota gold152 giữ Mac từ10:16VN;claim Kaggle0.
+- Bước kế tiếp: P quota nhả khóa → chạy R3part2 theo launch-plan01;không chạy lại part0/part1.
 - R3 launch-plan01:64 train×(greedy+4 hints),4 phần; không thay nguồn/model/E5/seed; không chạy lại phần xong.
 - Part0 hoàn tất80/80:8/64 lượt đúng mới(12,5%),2nguồn được sửa đúng; chưa xét cổng toàn64.
 - Part0 CPU:replay/hash/input/observation PASS;7quỹ đạo riêng,6vừa8072;1nguồn sửa đúng còn dùng được làempty trùng.
-- Report part0: outputs/v11-r3-part0-cpu-audit-01/report.json; runner outputs/v11-r3-subgroup-render-audit-03.py.
+- Part1 COMPLETE80/80:newcorrect13/64=20,3125%,rescued4;CPU7unique/6fit8072/3fitrescued/4prior duplicates.
 - Collector scripts/r11_collect_rationalization.py chỉ chạy đủ4phần; mới đúng/256≥15% mới mở rộng Kaggle.
-- R12 lỗi part0:hint64 đúng18,tool multiset24,argument17,falseempty5;runner outputs/v11-r12-posthint-failures-01.py;aggregate đủ64.
-- P plainBM25audio bị loại:falseempty12vs8 dùΔ+5,3359;giữE5. P xin khóa saupart1 cho quota gold152;R đãack.
+- CPU audit cả2phần PASS;runner outputs/v11-r3-subgroup-render-audit-03.py. R12 chỉdiagnostic;aggregate đủ64.
+- P plainBM25audio bị loại:falseempty12vs8;giữE5. Pquota đang chạy;R đã xin lượt part2 sau P.
 - R1 dừng:goldΔ+0,2924,CI[-2,6974;3,3189],falseempty7→7;không audio/Kaggle;flag off;R8 cũng fail.
 - R2 retryID không đạt:copyable17/38field mainGold,14/32mẫu chỉcopyable,0unsupportedID;heldoutfast15/34.
 - R4:3128quỹ đạo/782nguồn qua replay/hash;120empty,30numeric,2time;loại12hash sai;text-only,chưaTTS.
