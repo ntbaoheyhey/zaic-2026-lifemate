@@ -10,7 +10,7 @@
 - E5 fallback: outputs/release/pipeline-02/, image lifemate:pipeline-02-main-e5; public26.44.
 - Single local tar: outputs/release/pipeline-02/pipeline-02-main-e5.tar; 13731727360 bytes.
 - Tar SHA-256: 222c1a7808741ee3c8b44aaf3c0293c33e8aa550235c5fef8fd87acfa3088a64.
-- Backup in progress: private MyDrive/ZAIC2026-LifeMate-backup; folderID1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv; chunkfolderID1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_. Connector512MiBlimit; noDriveDesktop installed. Keep tar02 until allremotechunks streamhashverified.
+- Backup in progress: private MyDrive/ZAIC2026-LifeMate-backup; folderID1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv; chunkfolderID1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_. Transport100MiBlimit discovered after500MiB failed before action;137parts of<=96MiB in outputs/backup/pipeline02-drive-chunks-02; noDriveDesktop installed. Keep tar02 until allremotechunks streamhashverified.
 - Pipeline01 duplicate weights/image retired; metadata and restoration tombstones preserved. Its prior Drive confirmation: outputs/release/pipeline-01/drive.json.
 - Notebook provenance: notebooks/pipeline-03/provenance.json. Prior validated public634: outputs/submissions/sub-main-e5-01/submission.jsonl.
 - User handles competition submission/sharing; add group Zalo AI Challenge 2026 to private Kaggle notebook/dataset. Backup remains private.

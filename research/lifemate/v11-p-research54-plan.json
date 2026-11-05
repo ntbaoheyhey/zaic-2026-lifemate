@@ -1,0 +1,23 @@
+{
+  "id": "P11-Research54",
+  "time": "2026-11-05T19:55:16+07:00",
+  "question": "Did the four wrongargument fields with earlier recorded gold exposure actually retain that evidence in the rendered model input, or did serialization/context limits remove it?",
+  "trigger": "Research50/52 four prior-tool-result exposures: three bank amounts and one assignee. Raw traces and prompt counts were inspected before this exploratory diagnostic, so this is not a blinded quality gate.",
+  "source": {
+    "url": "https://aclanthology.org/2025.findings-naacl.65/",
+    "authors": "Jiarui Lu and colleagues / Apple",
+    "year": 2025,
+    "quote": "implicit state dependencies between tools",
+    "verification": "ACL primary abstract and bibliography opened 2026-11-05; lines59/68/92",
+    "scope": "Motivates separating state grounding from canonicalization; does not explain LifeMate errors or prove a fix."
+  },
+  "timebox_minutes": 45,
+  "method": "Deterministically select all prior50 records with gold_in_prior_tool_results=true. Reconstruct only simple successful single-call trace prefixes with exact frozen package native parsing/serialization, observed ASR and observed fewshot IDs. Verify package hashes and each rendered prompt token count against recorded CUDA trace. Inspect prior-role-tool message exact scalar membership before mismatching action. No model, ToolEnv, state replay, sample scoring, new thresholds, or repair. Stop and report unverified if reconstruction differs.",
+  "control": "Recorded immutable Kaggle prompts token counts, ASR, actualcalls/results and fewshot source IDs, not another model run.",
+  "limitations": [
+    "Reconstruction and matching token counts show serialization evidence, not model attention, numeric reasoning causality, official scoring equivalence or recoverable score.",
+    "Selected four cases only; no generalization to all errors or ASR causality.",
+    "Any future intervention must be separately frozen using train/train-heldout; current R pilot/MMR/public artifacts unchanged."
+  ],
+  "status": "exploratory-plan-before-reconstruction"
+}

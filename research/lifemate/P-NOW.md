@@ -6,8 +6,8 @@
 - P5monitor PID5435 là chủpoll duy nhất; cách>=10phút,giờkiểm trongrun.json; outputs/v11-p/p5-monitor-01.json.
 - Rstep4 COMPLETE150:24,6141414=control,delta0 CI[0,0],gateFAIL; R đang chấm fixedstep8 PID23247,deadline20:30:59VN.
 ## Một bước kế tiếp
-- Sao lưu tar02: part000 đang upload,27phần<=500MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. P5terminal ưu tiêncollect634/validate.
-- Drivefolder1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv;parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_;connectorfilelimit512MiB; khôngDriveDesktop.
+- Sao lưu tar02: part000 đã streamSHA PASS; cell224 tiếp tục1..136,<=96MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. P5terminal ưu tiêncollect634/validate.
+- Drivefolder1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv;parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_;transportlimit100MiB(500MiB bị413); khôngDriveDesktop.
 ## Kết quả đã xác nhận
 - BEST MMR Kaggle30,557644 vsE527,404971;delta+3,152673;CI[-1,205253;7,747598]cắt0;timeout2/3;emptyđúng8/6;falseempty8/8;chưa publicmới.
 - Docker03build/CPU2 PASS;68fileSHA đúngpackageT4,tensor5.321.691.648;772postcleanupunittestPASS;chưaGPUcontainer/A30;final_candidate=false.
@@ -20,7 +20,7 @@
 - R CUDApilot8updates xong;step4khônggain,step8chưa chốt. GiữE5frozenprotocol;khôngtrainfull.
 - P2BM25/quota/anchor,P4repair/R1 khôngqua;Set-BM25Research48 loạiCPU;không chạy lại/sweep. ReversekhôngmởvìMMRđãgiữ.
 - Research44Kaggle:38wrongtool/36argument. Research45/46:23toolthiếu đãcódemo,28vắng=3bank/7eligibility/18selection;heldoutmất78gold/90audioởselection.
-- Research50/52:52rawfield=4fuzzypass/12fuzzyfail/24exactfail/12keypresence;proxycallkhôngphảiofficial/finalstate. Không sửa theodevA(P11-200).
+- Research50/52:52rawfield=4fuzzypass/12fuzzyfail/24exactfail/12keypresence;proxycallkhôngphảiofficial/finalstate. Không sửa theodevA(P11-200). Research54:4/4goldvaluecòntrongprompt,19tokencountkhớp,khôngphảicắtcontext;khôngsuycausal.
 - Research51:23billbindingpairs/5nguồn,pilot32có0;Research53fullnamemaskchưađủ:79/246argthiếumôtả. Khôngđổirecipe(P11-196/203).
 - D.5archiveP0 0,294GiB chưa xửlý;khôngxóaoutput/snapshotcũ. Drivebackupủyquyền theo disk-policy,khôngshare/nộp.
 ## Giới hạn
