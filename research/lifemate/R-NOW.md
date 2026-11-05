@@ -1,11 +1,12 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T09:42:07+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T09:57:36+07:00
 - R/worktree train/codex/lifemate-train;user_paused=false;INBOX không mới;v11+CHONG-QUEN đã đọc.
 - API xácnhận lịchR khôngtồntại,khôngthểpause;L PAUSED;khôngtạolịchmới;đĩa457GiB;claimKaggle0.
 - R1gold152-02 COMPLETE:31.761696 vsD31.469298;Δ+0.292398;CI95[-2.697368,3.318896];falseempty7→7.
 - R1 gategoldΔ≥1 FAIL:không audio/Kaggle,flag off;summary outputs/v11-r1-clf-gold152-02-summary.json.
 - R1 CPUclf24fit911/heldoutrecall97.387%,24.35/147tools;devschema còn76%;R8threshold cũngFAIL.
-- R3part0 RUNNING supervisor56587/worker56589 từ09:42VN;deadline10:27;sharedlockR.
-- Bước kế tiếp:part0 đủ80→runner outputs/v11-r3-subgroup-render-audit-03.py audit→part1;hash frozen.
+- R3 part0 COMPLETE:80rollouts/16sources;newcorrect8/64=12.5%,rescued2;chưa xét gate64.
+- CPU part0 replay/hash PASS;7unique,6fit8072,1fitrescued(empty duplicate);audit outputs/v11-r3-part0-cpu-audit-01/report.json.
+- Bước kế tiếp: P34audio nhả khóa → chạy R3part1 theo launch-plan01;không chạy lại part0.
 - R3plan64train51action/8ask/5empty×4+greedy=320rollout;4part16sources;CPU2realToolEnvstrip/renderPASS.
 - R3 collector đòi đủ4part,same8modelhash/source/E5bank;newcorrect/256≥15% mới mởrộng Kaggle.
 - R3sanitizedCPU2:inputidentical+copiedToolEnvhashPASS;payload khônglabel/finalstate;chưaKagglepreflight/modelyield.
@@ -23,5 +24,5 @@
 - R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
 - R5mainheldout150 launchplan01 prepared/disjoint main+R4+bank;chỉchạy sauR7wholePASS/promptretained.
 - R3audit sửa reader:rollouts trùngsource kháctrial hợp lệ;712fulltests+RuffPASS;generator khôngđổi.
-- Researchđangchờ:R3 rescue tập trung48seen hay16unseen/8promptquádài?audit subgroup khi đủpart.
-- P đãpause vànhảMac;BM25audio118/152 chưa gate;chờP promptfreeze;khôngtựresumeP.
+- P giữ Mac từ09:56:57;R không model/claimKaggle;đĩa453GiB;chờ Ppromptfreeze trướcR5.
+- Research: R3 rescue có thêm action target vừa8072 hay chỉ reweight gold?Đợi đủ64,không đổi gate.
