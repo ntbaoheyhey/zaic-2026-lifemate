@@ -1,12 +1,12 @@
-# P-NOW — v11 ACTIVE
+# P-NOW — v12 BACKUP ONLY
 - Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa428GiB NORMAL.
-- User cho tiếp tục18:13 ngày05/11; đúng một lịch P hourlyACTIVE; D/L PAUSED.
+- Đã nhận INBOX v12 lúc2026-11-05T21:44:59+07:00; P hourlyPAUSED,Q/Wresearch. Chỉ hoàn tất backup đang chạy; khôngmodel/train/dataset/build/pushjob/export.
 ## Việc đang chạy
 - P5 public634 MMR COMPLETE; make_submission/validate PASS634,4timeouts,83empty; Userđãnộp;ảnhpublic29,68(+3,24vs26,44),P11-225.
 - P5monitor terminal20:14:46; acc6/8claims done. File outputs/submissions/pipeline-03-mmr-01/submission.jsonl; review P11-213.
 - Rstep4/8 COMPLETE150:đều24,6141414=control,delta0 CI[0,0],gateFAIL. RASR16delta−1,25gateFAIL. P49CPU loại;P55 COMPLETE14:4/7exact mỗiarm,gateFAIL;Maclockreleased.
 ## Một bước kế tiếp
-- Sao lưu tar02: 67/137parts streamSHA PASS21:25; cell224 tiếp tục phần còn lại,<=96MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. Sau đủbackup dùng pipeline03-export-01.local.py xuất/kiểm tar03; P55 đãloại.
+- Tiếp tục cell224 backup02 đã82/137SHA PASS21:43. Đủ137thì kiểm manifest và bảo toàn khả năng khôi phục; KHÔNG chạy pipeline03-export theo v12. Giữtar gốc tới đủbackup.
 - Drivefolder1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv;parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_;transportlimit100MiB(500MiB bị413); khôngDriveDesktop.
 ## Kết quả đã xác nhận
 - BEST MMR Kaggle30,557644 vsE527,404971;delta+3,152673;CI[-1,205253;7,747598]cắt0;timeout2/3;emptyđúng8/6;falseempty8/8;ảnhuserpublic29,68,khôngtuningpublic.
@@ -22,7 +22,7 @@
 - Research44Kaggle:38wrongtool/36argument. Research45/46:23toolthiếu đãcódemo,28vắng=3bank/7eligibility/18selection;heldoutmất78gold/90audioởselection.
 - Research50/52:52rawfield=4fuzzypass/12fuzzyfail/24exactfail/12keypresence;proxycallkhôngphảiofficial/finalstate. Không sửa theodevA(P11-200). Research54:4/4goldvaluecòntrongprompt,19tokencountkhớp,khôngphảicắtcontext;khôngsuycausal.
 - Research51:23billbindingpairs/5nguồn,pilot32có0;Research53fullnamemaskchưađủ:79/246argthiếumôtả. Khôngđổirecipe(P11-196/203).
-- D.5archiveP0 0,294GiB chưa xửlý;khôngxóaoutput/snapshotcũ. Drivebackupủyquyền theo disk-policy,khôngshare/nộp.
+- Research60 COMPLETE:1243/5935pair cótargetnumeric/ID hiệngiữa nhiềurecord;pilot32 chỉ3pair/4ID/0numeric. Proxyexposure,khôngsuynguyênnhân;P11-229 đãgiaoR.
 ## Giới hạn
 - Dev-B2/6,validation0/2;P6khoảng13–15/11;trainfull chỉkhilệnhđúng;watchdog30;P<=3account GPU.
 - Theo codex-v11-P.md,CHONG-QUEN-CONTEXT.md,disk-policy.md;khôngportal/helper/browser;khôngkếtthúc khi jobchạy.

@@ -50,5 +50,5 @@ Việc trước tiên:
 4. Tiếp tục việc 1: FLA conv + soft 27,5 trên 152 mẫu.
 
 
-## [mới 2026-11-05T21:36:11+07:00] v12 research tiếp quản — Phiên W
+## [đã nhận 2026-11-05T21:44:59+07:00] v12 research tiếp quản — Phiên W
 Chỉ nghiên cứu theo codex-v12.md; không chạy model/train/sinh dữ liệu/tải model hoặc dataset/build Docker/push job. Không huỷ job Kaggle đang chạy. Q xử lý backup tar02. W làm tài liệu ngoài, bàn giao atomic tại outputs/handoff/research-v12.json.
