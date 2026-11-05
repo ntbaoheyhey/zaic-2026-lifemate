@@ -1,28 +1,26 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T06:43:12+07:00; main codex/lifemate-autopilot; T033 terminal; see terminal-handoff.json for frozen evidence.
-- BEST unchanged: main200+MMR+ASR2; Kaggle30.557644;5,321,691,648params; no new submission.
-- T005 COMPLETE100/100 at03:47:55; Mac lock released; frozen report: outputs/v13-eng/t005-metrics-01/report.json.
-- T005 ARCH REJECT:30automatic/22env/19novel;original20audit11pass8fail1ambiguous;5done=false;strictJSON0affected;proxy0 undercounts real bindings.
-- Next: review T033 terminal boundaries and ARCH decision; only approved follow-up work; no numerical setting changes.
-- Running: no owned GPU or Mac model after T033 KernelWorkerStatus.COMPLETE; acc6 claim done.
-- T032 ARCH DEPRIORITIZE:94/47of50,97calls,0errors/timeouts,P9515.719s;147renders/200attemptpins/21semanticcases;3choresreadthen1tokenstop.
-- T007 ARCH REJECT: heldout20033.728042->30726.305820,delta-7.422222 CI[-11.866667,-3.288889];train57.55->49.55.
-- T026 outputs: outputs/v13-eng/t026-baseline-01/terminal.json;226source/104runtimepins,50attempts/100calls,0selfdemo leak.
-- T007 falseempty1->27heldout/3->20train;timeouts3/3heldout,0/0train;errors0; acc8COMPLETE/claimdone,2.225846GPUh.
-- T007 outputs: t007-score-01/report.json; outputs/kaggle/v13-eng-t007-pair-01/terminal-results-01;16files/2MB; no dev/audio follow-up.
-- T018 ARCH KEEP: fresh same-Mac3env,40/47/1pins,3pipcheckPASS,955main7skips+30torch/Ruff;370importsbound.
-- T018 outputs: outputs/v13-eng/t018-setup-01/report.json; initial nested-layout/observer failures preserved; no source/dependency patches; no CUDA/fresh-machine claim.
-- T017 docs reviewed/accepted; ARCH docs pushed1309516; Phase4 remains draft until locked pipeline/portable exports/setup.
-- T014/T027notebook352cc835 ARCHacceptedCPU; T0289107fa98 ARCHacceptedCPU:6138byte refs/384groups,83274vs84915targets;5focused/1018full-data7skips/RuffPASS.
-- T014/T027 CPU: 4900rows/3plans and strictobserver independently accepted; complete local27file bundle independently accepted; no launch.
-- T015 KEEP/pushea19f7c:3069pairs/911sources,exact2450prefix+619gold,178ASRunchanged,84915targets; ARCH53pins/619retokenPASS.
-- T011 KEEP: historical2450/803 pairedE5/MMR;65981targets; E5originalfileSHA exact; no training authority.
-- T010/T012 KEEP: exact multi-epoch plan/core,ordered optimizer name binding,CPUresume parity; sparse journals fail closed; real CUDA unverified.
-- T001 D-FIT10050.238095 CI[40.8914,59.5848],43success,0timeouts/errors; Mac diagnostic only. T002/T003 sharedrender/eval accepted.
-- Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact. T009911gold fits16384+256; T004/T016B3 probes rejected.
-- T022 ARCHKEEP:12ENGobjective/42resume,8ARCHobjective/40updates/18resume;962main7skips+36CPUtorch/RuffPASS; t022-reduction-01/report.json.
-- T020 ARCH KEEP:report outputs/v13-eng/t020-handoff-01/report-02.json;22pins/68package/47sources/21tickets/30links;7focused+962full7skips/RuffPASS.
-- last_seen:T001-004decided,T005decided,T006-013decided,T014runningCPU,T015-019decided,T020decided,T021ARCHdecided,T022decided,T023ARCHdecided(structuralonly),T024decided,T025decided(premodelfailure),T026decided(deprioritize),T027runningCPU,T028runningCPUaccepted,T029decidedKEEP,T030decidedREJECT,T033runningGPUacc6,T031decidedKEEP,T032decidedDEPRIORITIZE.
-- Exactly1ENGhourly schedule ACTIVE; legacy schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
-- Preserve snapshots, outputs, claims, model lock, protected paths and disk60GiB floor; bus changes under mkdir lock; no labels to Kaggle.
-- All codecommits require full-data unittest/Ruff; onlyENGfiles autopilot; draftPR7 verified b9e0818published/T032DEPRIORITIZE/T030REJECT; CUDA/targetrouteclosed.
+- Updated: 2026-11-06T06:44:52+07:00; main codex/lifemate-autopilot; disk 420 GiB; published 7e0a3e0.
+- BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
+- Next: publish T028 occurrence CPU source/state; await ARCH exact T028/T033 review before any follow-up.
+- Running: no owned GPU or Mac model. T033 acc6 COMPLETE 06:41:44; claim done, 0.373593 GPU-h.
+- T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
+- T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
+- T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
+- T028 CPU: manifest1cc57eb3,17members/8refs/13unchangedparent sources; original identities -> occurrence expansion -> unchanged core/strictobserver.
+- T028:3069slots/384groups/final5/checkpoints0/384; 1026full-data7skips/62CPUtorch/RuffPASS; two384 artificial runs and late fail/skip aborts.
+- T028 report: outputs/v13-eng/t028-occurrence-01/report.json; exact review pending, no model/target transfer/train.
+- T028 new619 tokens: 619/619 full IDs/offsets equal5.22.1/5.13.0; ARCH accepted16pins/independentretoken; original2450 proofs reused.
+- T028 slots9107fa98 ARCH accepted:619gold repeats449sources; control83274 vs treatment84915 targets; original2450prefix/178ASR exact.
+- T014/T027 notebook352cc835 + inner67605b41 CPU independently accepted; shared E5/plans/runtime unchanged; launch closed.
+- Gates remain: T033 numerical issue; separate actual12000 probe for T028; explicit TRAIN target route; exact package/notebook execution approval.
+- T032 ARCH DEPRIORITIZE:47/50 proxy94,97actualcalls,0errors/timeouts,P9515.719s; no scale or training.
+- T005 ARCH REJECT:100pilot,30automatic/22env/19novel; original20manual audit11pass8fail1ambiguous.
+- T007 ARCH REJECT:heldout33.728042->26.305820,delta-7.422222 CI[-11.866667,-3.288889]; train57.55->49.55.
+- T018 fresh MacCPU setup KEEP; T020 portablehandoff KEEP; docs/team draft accepted but Phase4 awaits locked pipeline.
+- T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
+- T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
+- Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUreview;T029-032decided;T033measured.
+- Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
+- Preserve old snapshots and protected paths; bus atomic under mkdir lock; no evaluation labels on Kaggle.
+- Before codecommit: full-data unittest and Ruff; only ENG files on autopilot; draft PR7 remains draft.
