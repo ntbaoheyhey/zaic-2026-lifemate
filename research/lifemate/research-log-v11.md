@@ -1,7 +1,7 @@
 # Research v11 — 05/11/2026
 
 ## P
-BEST đã đổi sang MMR trên Kaggle T4: **30,558 vs27,405**, tăng3,153; CI95[-1,205;7,748] vẫn cắt0. Timeout3→2, empty đúng6→8/11, false-empty8/8. Hai bản BEST đồng bộ. Pipeline02 có public26,44 và634 dòng hợp lệ; Docker build/CPU/tar PASS, chưa GPUcontainer/A30. Pipeline03 MMR đã chạy xong317+317; submission634 make_submission/validate PASS,4timeout,83empty. Chưa nộp, chưa có điểm public mới.
+BEST đã đổi sang MMR trên Kaggle T4: **30,558 vs27,405**, tăng3,153; CI95[-1,205;7,748] vẫn cắt0. Timeout3→2, empty đúng6→8/11, false-empty8/8. Hai bản BEST đồng bộ. Pipeline02 có public26,44 và634 dòng hợp lệ; Docker build/CPU/tar PASS, chưa GPUcontainer/A30. Pipeline03 MMR đã chạy xong317+317; submission634 make_submission/validate PASS,4timeout,83empty. Người dùng đã báo ảnh public **29,68** lúc21:02:41, tăng3,24 so với E526,44; gắn MMR theo ngữ cảnh, không kiểm hash trên portal. Không dùng public chọn cấu hình.
 
 [Carbonell & Goldstein1998](https://www.cs.cmu.edu/afs/cs/Web/People/jgc/publication/MMR_DiversityBased_Reranking_SIGIR_1998.pdf) gợi ý chọn ví dụ liên quan và đa dạng. MMR qua gold/audio Mac rồi Kaggle; các biến thể BM25/quota/anchor không qua cổng audio, repair không qua gold. Không đổi ngưỡng theo dev-A. Public CPU2/preflight4 và772 unittest/Ruff PASS; giả lập CPU chỉ kiểm tích hợp.
 

@@ -2,14 +2,14 @@
 - Repo zaic; nhánh codex/lifemate-autopilot; user_paused=false; đĩa429GiB NORMAL.
 - User cho tiếp tục18:13 ngày05/11; đúng một lịch P hourlyACTIVE; D/L PAUSED.
 ## Việc đang chạy
-- P5 public634 MMR COMPLETE; make_submission/validate PASS634,4timeouts,83empty; chưa nộp/publicscore.
+- P5 public634 MMR COMPLETE; make_submission/validate PASS634,4timeouts,83empty; Userđãnộp;ảnhpublic29,68(+3,24vs26,44),P11-225.
 - P5monitor terminal20:14:46; acc6/8claims done. File outputs/submissions/pipeline-03-mmr-01/submission.jsonl; review P11-213.
 - Rstep4/8 COMPLETE150:đều24,6141414=control,delta0 CI[0,0],gateFAIL. RASR16delta−1,25gateFAIL. P49CPU loại;P55 COMPLETE14:4/7exact mỗiarm,gateFAIL;Maclockreleased.
 ## Một bước kế tiếp
 - Sao lưu tar02: part000 đã streamSHA PASS; cell224 tiếp tục1..136,<=96MiB; streamSHA từngphần trướcxóa bảnđệm,giữtar gốc tới đủbackup. Sau đủbackup dùng pipeline03-export-01.local.py xuất/kiểm tar03; P55 đãloại.
 - Drivefolder1LoQSmnCsewsHkaCQ1PKIJQ_sOaSbV4Bv;parts1s485zMQ424ybd-H-ZcuSlai2c54AqNZ_;transportlimit100MiB(500MiB bị413); khôngDriveDesktop.
 ## Kết quả đã xác nhận
-- BEST MMR Kaggle30,557644 vsE527,404971;delta+3,152673;CI[-1,205253;7,747598]cắt0;timeout2/3;emptyđúng8/6;falseempty8/8;chưa publicmới.
+- BEST MMR Kaggle30,557644 vsE527,404971;delta+3,152673;CI[-1,205253;7,747598]cắt0;timeout2/3;emptyđúng8/6;falseempty8/8;ảnhuserpublic29,68,khôngtuningpublic.
 - Docker03build/CPU2 PASS;68fileSHA đúngpackageT4,tensor5.321.691.648;772postcleanupunittestPASS;chưaGPUcontainer/A30;final_candidate=false.
 - Docker03 receipt outputs/release/pipeline-03/verification.json;supervisor02 COMPLETE19:32:19,khóađãnhả; lần01 lỗiDockerđang tắt,trướcxóa(P11-204/205).
 - Dọnpipeline01exactduplicate/image thu10,114GiB;ASR/fallbackimage/gitstategiữ nguyên;chỉcòn2gói/2image và1tar02. Chưa tar03.
