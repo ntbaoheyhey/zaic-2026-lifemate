@@ -22,6 +22,6 @@ P3 FP16snapshot,runner/scorer,724tests/Ruff,CPU2PASS;finalpreflight4/quota/sourc
 P4 R1gold+0,292<1→dừng audio;repair gold plan/CLIpreflightPASS,chờsauP2/P3.
 Research12 CPU PASS:MMR+max1empty coverage311/285,empty69/76;modelxếpsauP2/P3/P4;khôngđổiP2.
 MMR+quota CLI riêng PASS299query replay/727tests/Ruff;goldplan sẵn sauP2/P3/P4;P11-048.
-Research13:MMRquota vsquota +6/+9covered,+34/+35extra demo toolnames;chưa agentgain;P11-051.
+Research13P11-051;Research14reverse-render299CPUinvariancePASS;optionalcuốihàngđợi,khôngđổi agent.
 ## Giới hạn
 Dev-B2/6;validation0/2;P6 khoảng13–15/11;khôngtrainfull;watchdog30;tensor5.321.691.648PASS.
