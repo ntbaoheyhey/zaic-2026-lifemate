@@ -22,7 +22,7 @@ P3 giữ BEST khi Kaggle gain≥2, timeout không tăng, empty đúng giảm≤2
 P4 R1 đã dừng; repair gold plan/scorer sẵn sauP2/P3;746tests+Ruff/regressionPASS; P11-084.
 MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứng minh gain.
 Reverse sauMMR; scorer hỗ trợ nhãn riêng+terminalguard; goldregression/741tests/Ruff PASS; P11-071.
-Research27: chỉ1/31field trùngdemo, cũngcó trongtoolresult thật; khôngthêm repair; P11-106.
+Research28:31wrongtool;40tool thiếu có17đãtrongdemo;12/40toolsai trùngdemo; khôngsuycausal; P11-111.
 Audit22:repair1gold/2audio;1parseerror audio đãretry;P4livegiữlịch;P11-090.
 P3 research23:598tokenID/message/selection/count khớp host/pinned; khôngmodel; P11-092.
 ## Giới hạn
