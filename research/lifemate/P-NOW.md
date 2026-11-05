@@ -24,6 +24,6 @@ MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứn
 Reverse sauMMR; scorer hỗ trợ nhãn riêng+terminalguard; goldregression/741tests/Ruff PASS; P11-071.
 Audit19 anchor coverage307/286; empty63/73; thêm176/160offtarget soBM25; chỉCPU; P11-073.
 Audit22:repair1gold/2audio;1parseerror audio đãretry;P4livegiữlịch;P11-090.
-Research23 đang kiểm598 tokenID xuyên host/pinned; khôngmodel; P11-091.
+P3 research23:598tokenID/message/selection/count khớp host/pinned; khôngmodel; P11-092.
 ## Giới hạn
 Dev-B2/6, validation0/2; P6 khoảng13–15/11; không trainfull; watchdog30; tensor5.321.691.648 PASS.
