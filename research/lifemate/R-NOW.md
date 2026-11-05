@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T09:10:46+00:00
+# R-NOW — v11 ACTIVE — 2026-11-05T09:23:29+00:00
 - R active; disk445GiB; R3 part0acc8/part1acc6/part2acc7 RUNNING16:09:59VN; CUDAprobe02 acc4 launched16:10VN; nextstatus all>=16:25:00VN.
 - R7 materialized32PASS0.00024204;128FAIL0.0018844>0.001;matchedsuffixgradient0. No wholeprompt/pilot.
-- Next: prepare CUDA pilot/evaluation budget with unchanged recipe while probe runs; at16:25VN poll4 Rjobs, download diagnostic only if terminal. No pilot before ladderPASS.
+- Next: poll4 Rjobs>=16:25VN; no pilot before CUDA ladderPASS. R29 CPU matrix8casesPASS; R30 shows9/25gold-improved stillwrong; keep tool/argument priority.
 - R24CPU:seed2026first64pairs1newR3terminal/0newcall;128pairs3novelR3. Keepseed/recipe,budgetfromR7only;no isolatedR3claim.
 - R3full64:41/256đúngmới=16,016%PASS15%;cứu13/44greedyfail;37unique,28fit8072;report outputs/v11-r3-pilot64-final-01.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
