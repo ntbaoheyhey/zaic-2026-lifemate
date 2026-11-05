@@ -1,15 +1,15 @@
 # ENG-NOW — v13 Phase 1/2
-- Updated: 2026-11-06T00:22:11+07:00; main codex/lifemate-autopilot; disk436GiB NORMAL.
+- Updated: 2026-11-06T00:31:35+07:00; main codex/lifemate-autopilot; disk436GiB NORMAL.
 - Phase0 PASS: merged train f8a097d;907tests7skips; BEST results4/4 and package68/68 hashes intact.
 - BEST unchanged: Kaggle MMR30.557644;5,321,691,648params; no new submission.
-- T-002 measured:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
+- T-002 accepted by ARCH:55prefix/17train-source byte/token parity;12mutation checks;913tests7skips/Ruff PASS; pushed ac8c8c6.
 - T-003 measured: frozen dev-A152/heldout150; archived E5/MMR scores exactly reproduced; 918tests7skips/Ruff PASS.
-- T-001 Mac running since00:07:29,PID78650,61/100; frozen source/E5/mainMLX,hard30s; no partial scoring.
+- T-001 COMPLETE100:50.238095,CI[40.8914,59.5848],43success,0timeouts/errors,p9519.304s; Mac lock released00:29.
 - External acc5 COMPLETE00:16; overdue unknown claim released under v7.2. No ENG Kaggle job.
-- Next: prepare T-005 exact4bit teacher provenance without download/model.
-- Await ARCH T-002 decision; ARCH owns T-004 audit and published four dossiers; T-005 designed, not approved.
-- Outputs: outputs/v13-eng/phase0-01,t001-dfit-01,t002-render-01,t003-eval-01.
-- last_seen: T-001 running,T-002 measured,T-003 measured,T-004 approved(ARCH),T-005 designed(ENG).
+- Next: ARCH review of T-005 provenance+recipe proposal; implement approved scope only.
+- Await ARCH T-003 decision/teacher-provenance review; ARCH owns T-004 audit and published four dossiers; T-005 designed, not approved.
+- Outputs: outputs/v13-eng/phase0-01,t001-dfit-01,t002-render-01,t003-eval-01,t001-score-01,t005-readiness-01.
+- last_seen: T-001 measured,T-002 decided,T-003 measured,T-004 approved(ARCH),T-005 designed(ENG).
 - Schedule lifemate-v13-eng-hourly-work ACTIVE; all legacy schedules PAUSED.
 - Section5b caps removed; retain one Mac model lock,oneGPU/account claims,disk60GiB,protected paths,legality,ticket gates.
 - Unrelated untracked files preserved; no ARCH state/worktree/job edits.
