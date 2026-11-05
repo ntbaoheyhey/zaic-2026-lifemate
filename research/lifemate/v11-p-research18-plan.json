@@ -1,0 +1,25 @@
+{
+  "id": "P11-Research18",
+  "created_at": "2026-11-05T11:01:56+07:00",
+  "question": "For completed gold152, is quota versus BM25 difference confined to requests whose selected demonstrations changed?",
+  "measured_trigger": "QuotaGold38.634085 versus BM25Gold37.449875; falseempty9vs10. Need isolate changed demos before attributing difference to quota.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "local": "outputs/v11-p/retrieval-source-rubin-01.html",
+    "scope": "Motivates demo-selection inspection; no determinism or causal guarantee."
+  },
+  "control": "outputs/v11-p/v11-p-main-bm25-gold152-01.jsonl",
+  "candidate": "outputs/v11-p/v11-p-main-quota-gold152-01.jsonl",
+  "method": [
+    "Verify frozen data/core/model and152 IDs",
+    "Group by first-turn selected sourceIDs and token count",
+    "For identical selections reconstruct first-turn prompts with frozen tokenizer and verify byte/token identity",
+    "Report prediction changes and score contribution separately for changed/unchanged groups; no retuning or rerun"
+  ],
+  "keep": "Descriptive audit only; no new model variant or gate. Existing mainE5 paired audio qualification unchanged.",
+  "budget_minutes": 45,
+  "scope": "CPU; complete gold outputs only; no live audio analysis."
+}

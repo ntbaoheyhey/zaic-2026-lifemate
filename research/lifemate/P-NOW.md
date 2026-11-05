@@ -22,7 +22,7 @@ P4 R1 gold+0,292<1 đã dừng; frozen repair gold plan/CLI preflight PASS, sauP
 MMR+quota CPU coverage311/285, empty69/76; agent thử sauP2/P3/P4; chưa chứng minh gain.
 Reverse wrapper PASS299replays/734tests/Ruff; CLI152/source19 PASS; sauMMR, scorer cần nhãn riêng; P11-062.
 Research17: frozenrepair chạm0/35wrongarg quota;8EOS+1enum falseempty, sửa0; P11-067.
-Audit15: BM25audio11/12false-empty EOS ngay,1sau enum; frozenrepair sửa0; không đổi quy tắc.
-Đã push ddc37aa và f4c6b87; draft PR#7 cập nhật; core inference của quota/control giữ nguyên.
+Audit18 PASS304selections;133prompt giống→prediction giống;19đổi demo→toàn bộ+1,184gold; P11-069.
+Đã push 89dbc18; draft PR#7; core inference của quota/control giữ nguyên.
 ## Giới hạn
 Dev-B2/6, validation0/2; P6 khoảng13–15/11; không trainfull; watchdog30; tensor5.321.691.648 PASS.

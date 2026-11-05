@@ -15,6 +15,8 @@ CPU heldout: char4, request-only và MMR thuần bị loại theo cổng khóa. 
 
 Audit17 trên quota gold: frozenrepair không chạm35wrongarg hoặc9false-empty (8EOS ngay,1enum rồiEOS). Không đổi rules; replay không thay liveP4.
 
+Audit18: 133/152 prompt quota/BM25 giống hệt tái hiện toàn bộ output; 19 prompt đổi demo giải thích trọn +1,184 điểm quota so BM25. False-empty còn8 trên nhóm không đổi; chưa suy ra audio.
+
 Bước tiếp: quota audio→anchor→Kaggle theo guard. CPU2 runtime PASS2input×4arm/8ToolEnv/8actualcalls nhưng dùng stub; phải preflight4/CPU2 lại trên payload cuối. Giữ BEST theo số Kaggle.
 
 ## R
