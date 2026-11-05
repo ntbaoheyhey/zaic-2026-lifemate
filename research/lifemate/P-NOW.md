@@ -11,15 +11,15 @@ Control Mac cùng ngày: outputs/v10-d/main-{gold,audio}152-01.jsonl; model mode
 Main gold31,469298/falseempty7; audio23,863304/falseempty8. Chỉ Kaggle được đổi BEST.
 P2 khóa theo research/lifemate/v11-p2-plan.json; bank530, quota trainheldout150 không có ngưỡng hỗ trợ→tắt exception.
 ## Job đang chạy
-BM25 main gold152: PID18318; outputs/v11-p/v11-p-main-bm25-gold152-01.log; khóaP hạn08:48:29+07.
+P khôngcójob; BM25 goldDONE37,449875 vs31,469298;Δ5,980576 CI[0,054785;11,987821],falseempty7→10.
 P3 CPU2 frozen Docker PASS: 2 input/8dispatch/4arms; không model/ToolEnv.
 ## Bước kế tiếp
-Khi BM25 gold xong: chấm so controlD (19core/model/selection khớp), ghi journal, nhả khóa cho R1.
+Đã nhả khóa cho R1; sau R, claimMac chạy BM25main audio152 so controlD audio cùngngày.
 ## Hàng đợi
-P2 quota rồi anchor gold152 sau R; goldΔ≥1 mới audio. Main BM25 chưa được quyết định giữ.
+P2 BM25 audio→quota gold→anchor gold; goldΔ≥1 mới audio; khôngđổi ngưỡng/plan.
 P3 runner/preparer/scorer + portable policy sẵn sàng;717fulltests+Ruff,CPU2 PASS; chưa pushKaggle.
 P3 chỉ gửi control+≤3arm khi audioΔ>0/CIlo>−0,5/falseempty≤+2; CPU2+preflight4+quota/claim, max2run/arm.
-P4 theo candidates.json; P_v11 đã ACK R dùng Mac ngay sau run hiện tại.
+P4 theo candidates.json; P_v11 báo R1 nhậnMac; chờ R giao candidate và trảkhóa.
 P5 DONE: notebook02+collector634 PASS cùng SHA của S; Dockerbuild/structural/tarSHA PASS; docs/handover/RESOURCES.md.
 Tar duy nhất outputs/release/pipeline-02/pipeline-02-main-e5.tar; thiếu DriveDesktop mount nên giữlocal; A30/GPUcontainer chưađo.
 Research3 DONE P11-015/017: R1heldout410/421;9mẫumất11tool(8write/3read); chờagentgain, khôngđổi P2/R1.
