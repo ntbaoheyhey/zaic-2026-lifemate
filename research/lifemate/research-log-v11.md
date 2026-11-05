@@ -3,7 +3,7 @@
 ## P
 Main E5 đã thành BEST: Kaggle 27,405 so với 22,730; CI95 [−0,27;10,18], timeout 10→3, empty đúng 3→6/11. Pipeline-02/634 và Docker CPU/tar PASS; chưa đo A30/GPU container.
 
-P2 BM25 trên main tăng gold +5,981 và audio +5,336 điểm, nhưng audio false-empty 8→12 nên bị loại. Quota và anchor đã khóa; train-heldout150 không đủ bằng chứng cho ngoại lệ confident-empty nên tắt. Quota gold38,634vs31,469, Δ+7,165; CI[1,184;13,311], false-empty9vs7: qua gold. Quota audio đang chạy sau Rpart2; trả lượt Rpart3 khi xong.
+P2 BM25 trên main tăng gold +5,981 và audio +5,336 điểm, nhưng audio false-empty 8→12 nên bị loại. Quota và anchor đã khóa; train-heldout150 không đủ bằng chứng cho ngoại lệ confident-empty nên tắt. Quota gold38,634vs31,469, Δ+7,165; CI[1,184;13,311], false-empty9vs7: qua gold. Quota audio28,870vs23,863, Δ+5,007; CI[−0,808;10,895], false-empty10vs8: bị loại bởi CIlo≤−0,5. Rpart3 đang chạy; anchor chờ sau đó.
 
 Nguồn [Rubin2022](https://aclanthology.org/2022.naacl-main.191/), [Min2022](https://aclanthology.org/2022.emnlp-main.759/) và [Zhao2021](https://proceedings.mlr.press/v139/zhao21c.html) gợi ý kiểm demo/bias, chưa chứng minh nguyên nhân EOS. Audit main BM25 audio:11/12 false-empty dừng ngay;1 lỗi enum rồi dừng. Frozen repair sửa0; copy argument chỉ2/35wrongarg gold. R1 lọc schema gold+0,292<1 nên không audio.
 
@@ -21,9 +21,9 @@ Anchor CPU heldout: coverage307/286, empty63/73, nhưng thêm176/160 tên tool n
 
 Audit20 phục hồi đúng hash source watchdog T4:3timeout giữ actualcalls/hash nhưng không có thời gian từng khâu. Chỉ cứu3mẫu thì trần tăng1,974đ/152; chưa biết gain thực. [PyTorch](https://docs.pytorch.org/docs/2.15/notes/cuda.html) nhắc CUDA bất đồng bộ cần đồng bộ khi đo; không suy timing từ Mac.
 
-P3 portable:598case quota/anchor khớp demo, prompt và tokenID giữa hai tokenizer gốc trong hostCPU. Kiểm hash byte đầu thất bại do artifact khác; không suy CUDA/cross-library.
+P3 portable:598case quota/anchor khớp demo, prompt và tokenID giữa hai tokenizer gốc trong hostCPU. Pinned Docker598case cũng PASS prompt/selection/count; tokenID giữa hai artifact khớp trong từng runtime, chưa lưu vector xuyên runtime. Không suy chất lượng CUDA.
 
-Bước tiếp: quota audio→anchor→Kaggle theo guard. CPU2 runtime PASS2input×4arm/8ToolEnv/8actualcalls nhưng dùng stub; phải preflight4/CPU2 lại trên payload cuối. Giữ BEST theo số Kaggle.
+Bước tiếp: anchor gold→audio nếu đạt→Kaggle theo guard. CPU2 runtime PASS2input×4arm/8ToolEnv/8actualcalls nhưng dùng stub; phải preflight4/CPU2 lại trên payload cuối. Giữ BEST theo số Kaggle.
 
 ## R
 Chờ R cập nhật mục riêng.
