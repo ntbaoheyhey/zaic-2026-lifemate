@@ -1,4 +1,4 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T07:38:16+00:00
+# R-NOW — v11 ACTIVE — 2026-11-05T07:42:47+00:00
 - R user_paused=false;disk450GiB;R3part0acc8/part1acc6/part2acc7 RUNNING verified14:35VN;nextstatus>=14:50:27VN.
 - R7 corrected32PASS lossrel0.00034359,prefix16;oldblanket32FAIL0.00100347;matched128/whole/pilot blocked.
 - Next:queueR7lastlayer tiny32 afterP releasesMac;inspect before128/whole2743/8068. R3nextstatus>=14:50:27VN.
@@ -23,7 +23,7 @@
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
 - 3shards909sources/3636tasks launched14:06VN;CPU2exactpip6samples/preflight12layoutsPASS;11h/account ceiling.
 - Smoke04runtimegatePASS:8tasks/41calls replay,0timeout,maxprefill3.88s;3correct/1unique;dataonly,notmodelgain.
-- CUDA warmup+collector:749fullunittest với data/Ruff536PASS;CPU2report05 khớp bundle04;acc8rảnh27h/sourceaccessPASS.
+- Shardcuration CLI ready;755fullunittest(data)/Ruff538PASS;smoke04 exactgold1roundtripPASS. Explicitsemantic review requiredfor nongold.
 - R5 exporter CPU roundtrip stockloader PASS;735fullunittest với LIFEMATE_DATA_ROOT=data và Ruff529PASS.
 - R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.
 - Lịch R vắng trong inventory,L paused;không tạo lịch mới. Không sửa P/BEST/submission;train full cần đúng lệnh.
