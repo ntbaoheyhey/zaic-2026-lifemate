@@ -1,5 +1,5 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T09:55:34+00:00
-- R active;disk439GiB;R3part0acc8/part1acc6/part2acc7 RUNNING16:42:37VN,next>=16:57:38VN;pilot01acc4 pushed16:54:18,next>=17:09:19VN.
+# R-NOW — v11 ACTIVE — 2026-11-05T09:59:17+00:00
+- R active;disk439GiB;R3part0acc8/part1acc6/part2acc7 RUNNING,COMPLETE,RUNNING16:59:16VN,next>=17:14:17VN;pilot01acc4 next>=17:09:19VN.
 - R7 materialized32PASS0.00024204;128FAIL0.0018844>0.001;matchedsuffixgradient0. No wholeprompt/pilot.
 - Next: finish mainh150control then score; pollR3>=16:57:38/pilot>=17:09:19,verify pilot checkpoints then pairedMac eval withplan04.
 - R24CPU:seed2026first64pairs1newR3terminal/0newcall;128pairs3novelR3. Keepseed/recipe,budgetfromR7only;no isolatedR3claim.
@@ -22,7 +22,7 @@
 - Mainh150control plan04/watchdog30 running since16:32VN;50+rows;deadline17:30VN. Candidate config must match04,not old60s.
 - R16 FP32PASS nhưng actualhead FP16 kgradient0,00354/0,00340>1e-3;giữoff,chặn modelprobe.
 - 3shards909sources/3636tasks launched14:06VN;CPU2exactpip6samples/preflight12layoutsPASS;11h/account ceiling.
-- R31research<=45min: tool/argument coverage of fixed32micro with0novelR3calls;diagnostic only,no sampler/recipe change.
+- R31coverage32:25call/7terminal,21/143tools,29/205fields,1148/167069targettokens;0novelR3call. No recipechange/isolatedSTaRclaim.
 - CUDApilot01 acc4RUNNING8updates/32micro/checkpoints4,8,45mincap;receipt/payloadtombstones;783tests/Ruff555PASS;commit3a41c54pushed.
 - R5adapter heldout150 wrapper ready;759fulltests(data)/Ruff540PASS;239616LoRAparams;MacLLM4.337B/total5.138B. No actualpilot/evaluation.
 - R6 chưa mở;đo agent,không chỉCER;Mac main audio23,8633/gold31,4693;không suy T4/A30.
