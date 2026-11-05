@@ -1,29 +1,28 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T09:57:36+07:00
-- R/worktree train/codex/lifemate-train;user_paused=false;INBOX không mới;v11+CHONG-QUEN đã đọc.
-- API xácnhận lịchR khôngtồntại,khôngthểpause;L PAUSED;khôngtạolịchmới;đĩa457GiB;claimKaggle0.
-- R1gold152-02 COMPLETE:31.761696 vsD31.469298;Δ+0.292398;CI95[-2.697368,3.318896];falseempty7→7.
-- R1 gategoldΔ≥1 FAIL:không audio/Kaggle,flag off;summary outputs/v11-r1-clf-gold152-02-summary.json.
-- R1 CPUclf24fit911/heldoutrecall97.387%,24.35/147tools;devschema còn76%;R8threshold cũngFAIL.
-- R3 part0 COMPLETE:80rollouts/16sources;newcorrect8/64=12.5%,rescued2;chưa xét gate64.
-- CPU part0 replay/hash PASS;7unique,6fit8072,1fitrescued(empty duplicate);audit outputs/v11-r3-part0-cpu-audit-01/report.json.
-- Bước kế tiếp: R3part1 xong → nhường Pquota gold152 → CPUaudit03;part2 sau P nhả khóa.
-- R3plan64train51action/8ask/5empty×4+greedy=320rollout;4part16sources;CPU2realToolEnvstrip/renderPASS.
-- R3 collector đòi đủ4part,same8modelhash/source/E5bank;newcorrect/256≥15% mới mởrộng Kaggle.
-- R3sanitizedCPU2:inputidentical+copiedToolEnvhashPASS;payload khônglabel/finalstate;chưaKagglepreflight/modelyield.
-- R2CPU03:copyable15/34heldoutfast,17/38mainGold;14/32main samples chỉcopyable,0unsupportedID;retry gateFAIL.
-- R4CPU911-02 giữ3128traj/782sources,120empty,30numeric,2time;12hashmismatch loại;textonly chưaTTS.
-- R5R4E5render1181wholetraj/3658pairs/93empty7.87%;loại324overlong;sourcefamilyexcluded.
-- R5mainraw852traj733gold+119realASR,replay/hashPASS;globalrender771/2234/61empty7.91%.
-- R9audit:global chelệchASR30/78empty38.46%,gold31/6934.47%;hypothesis shortcut,chưa nhânquả.
-- R9alternative771/2234 giữ710nonempty;gold57/7197.93%,ASR4/527.69%;0overlong;chưa train/gain.
-- R9 output outputs/v11-r9-render-main-e5-02/report.json;plan research/lifemate/r11-mode-balance-plan.md.
-- R7launchplan02:32→128→whole3505→max8068;cổng từngarm;frozenprefix vsblanket;chưa modelprobe.
-- R7 CPU2 source/length/mask PASS3505+8068;713fulltests/Ruff517PASS;R5legacytrainer chưa phùhợp.
-- R10cap mất2tool,8variants đềuquádài;R11audit1041/1181đổi request/history/calls,140context/obs;khôngloại.
-- R5≤2GPUh pilot;chờR3yield/R7/Ppromptfreeze;chọncheckpointheldout150agentCIlo>0;full chỉ đúng “train full”.
-- R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
-- R5mainheldout150 launchplan01 prepared/disjoint main+R4+bank;chỉchạy sauR7wholePASS/promptretained.
-- R3audit sửa reader:rollouts trùngsource kháctrial hợp lệ;712fulltests+RuffPASS;generator khôngđổi.
-- R3part1 RUNNING supervisor61575 từ10:06VN;P34audio exit0 đãnhả;đĩa453GiB;claimKaggle0.
-- P plainBM25audio reject falseempty12vs8;giữE5. PxinMac saupart1 choquota gold152;R đãack.
-- R5 fixed-update library CPU resume/budget/nonfinite PASS;717tests/Ruff519. Chưa CLI/realtrain;gates R3/R7 giữ.
+# R-NOW — v11 ACTIVE — 2026-11-05T10:13:34+07:00
+- Vai trò R tại worktree train, nhánh codex/lifemate-train; user_paused=false; INBOX đã đọc.
+- Job hiện tại: R3 part1, supervisor61575, bắt đầu10:06:41 VN, hạn10:51:41; giữ khóa Mac.
+- Bước kế tiếp: part1 xong → nhường P quota gold152 → chạy CPU audit03; part2 chỉ sau P nhả khóa.
+- R3 launch-plan01:64 train×(greedy+4 hints),4 phần; không thay nguồn/model/E5/seed; không chạy lại phần xong.
+- Part0 hoàn tất80/80:8/64 lượt đúng mới(12,5%),2nguồn được sửa đúng; chưa xét cổng toàn64.
+- Part0 CPU:replay/hash/input/observation PASS;7quỹ đạo riêng,6vừa8072;1nguồn sửa đúng còn dùng được làempty trùng.
+- Report part0: outputs/v11-r3-part0-cpu-audit-01/report.json; runner outputs/v11-r3-subgroup-render-audit-03.py.
+- Collector scripts/r11_collect_rationalization.py chỉ chạy đủ4phần; mới đúng/256≥15% mới mở rộng Kaggle.
+- R12 lỗi part0:hint64 đúng18,tool multiset24,argument17,falseempty5;runner outputs/v11-r12-posthint-failures-01.py;aggregate đủ64.
+- P plainBM25audio bị loại:falseempty12vs8 dùΔ+5,3359;giữE5. P xin khóa saupart1 cho quota gold152;R đãack.
+- R1 dừng:goldΔ+0,2924,CI[-2,6974;3,3189],falseempty7→7;không audio/Kaggle;flag off;R8 cũng fail.
+- R2 retryID không đạt:copyable17/38field mainGold,14/32mẫu chỉcopyable,0unsupportedID;heldoutfast15/34.
+- R4:3128quỹ đạo/782nguồn qua replay/hash;120empty,30numeric,2time;loại12hash sai;text-only,chưaTTS.
+- R5 R4 render E5:1181quỹ đạo/3658cặp/93empty7,87%;loại324quá dài;đã loại source-family khỏi fewshot.
+- R5 main:852raw(733gold+119ASR thật)→771quỹ đạo/2234cặp/61empty7,91%;replay/hash PASS.
+- R9 alternative:771/2234;gold57/719empty7,93%,ASR4/52empty7,69%;chưa train;outputs/v11-r9-render-main-e5-02/report.json.
+- Main+R4 không trùng whole supervision;72step pairs trùng;1952quỹ đạo/5892cặp/723nguồn;không đổi sampler(R13).
+- R7 dùng outputs/v11-r7-launch-plan-02.json:32→128→whole3505→max8068;kiểm từng cổng;chưa model probe.
+- R7 CPU2 source/length/mask PASS3505+8068;max-pair bắt buộc trước pilot;refresh nếu đổi prompt/data.
+- R5 library scripts/r11_pilot_trainer.py:fixed updates,không chọn bằngloss;CPU resume/budget/frozen-base PASS;chưaCLI/realtrain.
+- Code hiện tại717full unittest(LIFEMATE_DATA_ROOT=data)+Ruff519 PASS;commit0fa8aa0 đãpush.
+- R5 phải chờ R3/R7,khóa prompt và budget theo runtime;≤1h Mac/≤2GPUh;checkpoint theo heldout150 agent CIlo>0.
+- Heldout150 control plan outputs/v11-r5-main-h150-launch-plan-01.json đã kiểm disjoint;chưa modelrun.
+- R10 mất2tool do cap,8variants đều quá dài;R11 1041/1181đổi request/history/calls,140context/obs;không đổi recipe.
+- R6 chưa mở;đánh giá agent,không chỉCER;main Mac audio23,8633/gold31,4693;không suy T4/A30.
+- Không claim Kaggle mở;đĩa453GiB NORMAL. Theo kiểm API trước:không còn lịchR,Lpaused;không tạo lịch mới.
+- Không sửa P/BEST/submission;train full chỉ khi người dùng nhắn đúng “train full”.

@@ -18,3 +18,5 @@
 - R3audit:phânbiệt rescue model với target mới;CPU2 goldfixture replay/hash/input/obs PASS,2/2trùng nhưdựkiến. STaR học rationale tựsinh;R3 họccalls. Chờ modelyield,khôngđổi gate15%;R40–R41.
 - R43–R56:48/64pilot cómainGold;16nguồnthiếu đều goldref>8072,8firstprompt vượtcap. Đãresume;part0 8/64lượt mớiđúng(12,5%),2nguồnrescue;7unique replayPASS,6fit,1fitrescue làempty duplicate;chưa đủ64 đểxétcổng.
 - R12 part0:hint64 còn toolmultiset24/argument17/falseempty5;18đúng. CPUaudit cùngquy tắc đủ64 rồi quyếtđịnh,khôngthêm modelarm. PgiữMac34audio;Rpart1 tiếpsauP.
+
+- R57–R63:main/R4 khôngtrùng whole supervision;72pairs trùng,1952traj/5892pairs. Empty7.89%traj/2.61%pairs làkhác đơnvị,khôngsuy lỗi. Lee etal.(ACL2022),https://aclanthology.org/2022.acl-long.577/ chỉgợiýaudit,khôngchứngminhđổi sampler. R7 thêm max8068gate;R5fixedtrainerCPU717testsPASS,chưa realtrain.
