@@ -1,0 +1,16 @@
+# R5 bounded pilot runtime prerequisites
+
+This plan uses current main + verified R3/R4 training inputs. It does not authorize full training or launch before R3 and R7 finish.
+
+The legacy MLX training runner is not suitable unchanged: `completion_trainer.py` calls `model.train()` on the entire model, and its evaluation restores that blanket mode. It also tracks best validation loss and uses loss patience for stopping. R7 may require frozen-prefix eval mode, and v11 requires checkpoint selection by heldout150 agent score. `train_lora.py` verifies an allowlisted base checkpoint and older state/bundle schema; R5 must pin the converted fine-tuned main checkpoint instead.
+
+Before a pilot:
+- Require R7 finite gradient, adapter-only update and complete-prompt feasibility. If frozen-prefix mode succeeds, preserve it at training start and after any evaluation; never place frozen layers after trainable inputs in a non-differentiable kernel mode.
+- Pin main model/tokenizer bytes using the verified conversion manifest, plus data, source code, sampler and optimizer settings. Verify parameter limits including adapters.
+- Choose a fixed update budget from measured whole-prompt feasibility, not heldout loss; obey the existing ≤1h Mac / ≤2 GPUh pilot limits. This choice is pending measurements, not permission to train a full epoch.
+- Freeze complete training trajectories and empty prevalence using train only. Report the R3 restoration/cap yield and duplicate weights explicitly. Do not shorten prompts or use label-aware tool filtering in SFT inputs.
+- Save adapters at predetermined update boundaries; retain exact optimizer/RNG/cursor provenance if resumable. Training loss may diagnose numerical failures but cannot select the final checkpoint or trigger patience stopping.
+- Compare candidate and main using the same frozen train-heldout150 agent protocol. Require paired CI95 lower bound >0 before merge/export and handoff to P. Existing fastE5 heldout and main loss-smoke results are not main agent controls.
+- Use current retained E5 unless P has retained BM25 by then. If the retained prompt changes, rerender and use a matching control before drawing conclusions.
+
+No BEST, submission, or shared P state writes. No main trainer or model edits while R3 generation is running.

@@ -17,7 +17,7 @@
 - R9alternative771/2234 giữ710nonempty;gold57/7197.93%,ASR4/527.69%;0overlong;chưa train/gain.
 - R9 output outputs/v11-r9-render-main-e5-02/report.json;plan research/lifemate/r11-mode-balance-plan.md.
 - R7launchplan01 sẵn6arm cócổng;32→128→whole3505;frozenprefix vsblanket;chưa modelprobe.
-- R7 source research/lifemate/r11-training-feasibility.md;shortestwhole3505token,tinysmoke chưa chứngminhfull.
+- R7 source r11-training-feasibility.md;whole3505token;R5legacytrainer chưa phùhợp(mode+losspatience).
 - R10cap mất2tool,8variants đềuquádài;R11audit1041/1181đổi request/history/calls,140context/obs;khôngloại.
 - R5≤2GPUh pilot;chờR3yield/R7/Ppromptfreeze;chọncheckpointheldout150agentCIlo>0;full chỉ đúng “train full”.
 - R6ASR chưa mở;chỉagent score;mainaudio23.8633 vsgold31.4693 Mac,không suyT4/A30.
