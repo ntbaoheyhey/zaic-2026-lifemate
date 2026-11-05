@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T07:23:28+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T07:33:42+07:00
 - R/worktree train/codex/lifemate-train;user_paused=false;INBOX+v11+CHONG-QUEN đã đọc.
 - Đúng1lịch R hourly ACTIVE/chat hiện tại;L PAUSED;không tạo lịch mới.
-- P giữ Mac BM25gold PID18318 tới08:48;R chờ khóa;không job/claim GPU R;đĩa457GiB.
+- R1clf gold152-02 RUNNING supervisorPID33551/worker33562;hạn08:31:49VN;session29712;đĩa457GiB;khôngclaimKaggle.
 - R1 CPU01 xong:fit911,147/147clf hội tụ;clf top24 khóa trên heldout150.
 - Heldout recall97.387%,macro97.089%,24.35/147tool;devA gold97.170%/ASR97.484%,23.49tool.
 - Schema devA vẫn76%tool khả dụng;kNN/union chưa qua;chưa điểm agent.
@@ -9,7 +9,7 @@
 - R1 tiếp:Mac mainE5 gold152,controlD gold31.4693 cùng ngày;goldΔ≥1 mới audio152.
 - R2 CPU02 xong:copyable16/35field heldoutfast,19/43field mainGold;không đa số;0unsupportedID actual.
 - R2 3trace thiếu đãreplay/hashPASS;IDguard cósẵn;không thêm retry chưa cócổng. Mainheldout chưa đo.
-- Bước kế tiếp:claim Mac sau Pgold;R1clf gold152 soDcontrol. Trong lúc chờ audit MLX backward lỗi499000.
+- Bước kế tiếp:đọc outputs/v11-r1-clf-gold152-02-supervisor/worker.log;đủ152 thì chấmsoD;goldΔ≥1 mới audio.
 - R4CPU32run02:104accepted/128,8empty,0replayreject;R5–R6 chưa mở;R3 tỷlệ đúngmới≥15% mới mởrộng;R5≤2GPUh;full chỉ khi đúng lệnh.
 - Không tuning devA/devB/validation/public;không BEST/submission/đụng Pjob;1journal/run.
 - R1 report:outputs/v11-r1-tool-filter-cpu-01/report.json;bank frozen.json+classifier.npz local.
@@ -19,5 +19,6 @@
 - R3/R4 code685unittest+Ruff499PASS;R3plan:outputs/v11-r3-pilot-plan-01.json;chưa model run.
 - R5renderE5 xong1181trajectory/565sources,3658pairs,93empty;324overlong whole dropped;source-family excluded;chưa train.
 - CPUdefault parity D↔R152 prompt/call/hash/fewshot/stop exact;outputs/v11-r1-default-parity-01.json;tests688PASS.
-- R16:boundedMac supervisor692unittest+Ruff503PASS;R1command ready,chưa load model khi Pgiữkhóa.
-- R17:collectorR3 ready;697unittest+Ruff505PASS;R7backward probe queued tại r11-training-feasibility.md.
+- R17:collectorR3 ready;697unittest+Ruff506PASS;R7backward probe queued tại r11-training-feasibility.md.
+- R18:model8files/hash+manifest đúngD;R5 shortestwhole3505token nên tinysmoke không chứngminhfullprompt.
+- R19:run01 entrypoint lỗi trướcmodel;retry02 lifemate.cli,không đổi config;R7probe699fulltests+RuffPASS,chưa model.
