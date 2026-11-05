@@ -21,6 +21,6 @@ P2 quota/anchor gold plans sẵn;goldΔ≥1 mới audio;audioΔ>0/CIlo>−0,5/fa
 P3 FP16snapshot,runner/scorer,724tests/Ruff,CPU2PASS;finalpreflight4/quota/sourceaccess/claim phải kiểm lại.
 P4 R1gold+0,292<1→dừng audio;repair gold plan/CLIpreflightPASS,chờsauP2/P3.
 Research12 CPU PASS:MMR+max1empty coverage311/285,empty69/76;modelxếpsauP2/P3/P4;khôngđổiP2.
-Research12 đã ghi P11-047; P-FINDINGS append-only; HANDOFF.md cập nhật điểm dừng.
+MMR+quota CLI riêng PASS299query replay/727tests/Ruff;goldplan sẵn sauP2/P3/P4;P11-048.
 ## Giới hạn
 Dev-B2/6;validation0/2;P6 khoảng13–15/11;khôngtrainfull;watchdog30;tensor5.321.691.648PASS.
