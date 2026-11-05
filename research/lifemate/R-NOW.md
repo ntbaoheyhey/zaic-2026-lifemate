@@ -14,8 +14,9 @@
 - Không tuning devA/devB/validation/public;không BEST/submission/đụng Pjob;1journal/run.
 - R1 report:outputs/v11-r1-tool-filter-cpu-01/report.json;bank frozen.json+classifier.npz local.
 - R2 report:outputs/v11-r2-argument-audit-02/report.json;FINDINGS R11-0001..0009.
-- Research:R5MLX cũ lỗiMetal499000 ởbackward;unrollgated_delta theo seq có gây resourcecount và frozenprefix eval giúp không?
+- ResearchR15:hypothesis blanket model.train unrolls frozenGDN;R5 probe frozenprefix-eval/lastattention-only, gate finitegrad/parity≤1e-3 rồi mớipilot.
 - R4 giữ:outputs/v11-r4-entities-cpu911-02/report.json;3128verified,30numeric/2time,120empty;FINDINGS0011.
 - R3/R4 code685unittest+Ruff499PASS;R3plan:outputs/v11-r3-pilot-plan-01.json;chưa model run.
 - R5renderE5 xong1181trajectory/565sources,3658pairs,93empty;324overlong whole dropped;source-family excluded;chưa train.
 - CPUdefault parity D↔R152 prompt/call/hash/fewshot/stop exact;outputs/v11-r1-default-parity-01.json;tests688PASS.
+- R16:boundedMac supervisor692unittest+Ruff503PASS;R1command ready,chưa load model khi Pgiữkhóa.
