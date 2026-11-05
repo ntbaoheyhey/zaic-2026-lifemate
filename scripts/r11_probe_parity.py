@@ -25,6 +25,20 @@ def load_probe(directory, mode):
         or report.get("update_audit", {}).get("adapter_only_update") is not True
     ):
         raise ValueError("Probe did not complete its individual gradient/update gate")
+    if (
+        any(
+            not report.get(key)
+            for key in (
+                "model",
+                "model_identity",
+                "lora_config",
+                "runtime_versions",
+                "input_token_sha256",
+            )
+        )
+        or type(report.get("seed")) is not int
+    ):
+        raise ValueError("Probe model, runtime, adapter, input and seed must be pinned")
     reference, loss = report["reference_loss"], report["loss"]
     if (
         not all(math.isfinite(x) for x in [reference, loss])
@@ -61,6 +75,12 @@ def compare(control, treatment):
         "input_sha256",
         "source_sha256",
         "trainable_parameters",
+        "model",
+        "model_identity",
+        "seed",
+        "lora_config",
+        "runtime_versions",
+        "input_token_sha256",
     ):
         if left.get(key) != right.get(key):
             raise ValueError(f"Matched probe identity differs: {key}")

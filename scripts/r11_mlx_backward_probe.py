@@ -7,10 +7,12 @@ import hashlib
 import json
 import math
 import time
+from importlib.metadata import version
 from pathlib import Path
 
 from completion_dataset import RawCompletionDataset
 from completion_loss import exclusive_end_loss
+from r11_rationalize import verify_model
 
 from lifemate.data import read_jsonl
 from lifemate.run_io import atomic_json, timestamp
@@ -86,6 +88,32 @@ def audit_update(before, after, trainable_names):
     }
 
 
+def lora_configuration(layers):
+    return {
+        "fine_tune_type": "lora",
+        "num_layers": layers,
+        "lora_parameters": {
+            "rank": 4,
+            "scale": 1.0,
+            "dropout": 0.0,
+            "keys": [
+                "self_attn.q_proj",
+                "self_attn.k_proj",
+                "self_attn.v_proj",
+                "self_attn.o_proj",
+                "linear_attn.in_proj_qkv",
+                "linear_attn.in_proj_z",
+                "linear_attn.in_proj_a",
+                "linear_attn.in_proj_b",
+                "linear_attn.out_proj",
+                "mlp.gate_proj",
+                "mlp.up_proj",
+                "mlp.down_proj",
+            ],
+        },
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--job", required=True)
@@ -104,7 +132,12 @@ def main():
     owner = json.loads(Path("outputs/handoff/mac-model.lockdir/owner.json").read_text())
     if owner.get("session") != "R" or owner.get("job") != args.job:
         raise ValueError("R must own the shared Mac slot")
-    if args.output.exists() or args.output.is_absolute() or not 4 <= args.tokens <= 512:
+    if (
+        args.output.exists()
+        or args.output.is_absolute()
+        or Path(args.model).is_absolute()
+        or not 4 <= args.tokens <= 512
+    ):
         raise ValueError("Fresh relative output and synthetic length4..512 required")
     args.output.mkdir(parents=True)
     record = {
@@ -116,10 +149,18 @@ def main():
         "source_sha256": digest(__file__),
         "quality_claim": False,
         "updates": 0,
+        "model": args.model,
+        "seed": 2026,
+        "lora_config": lora_configuration(args.layers),
     }
     atomic_json(args.output / "run.json", record)
     started = time.monotonic()
     try:
+        record["model_identity"] = verify_model(Path(args.model))
+        record["runtime_versions"] = {
+            package: version(package)
+            for package in ("mlx", "mlx-lm", "numpy", "transformers")
+        }
         import mlx.core as mx
         import numpy as np
         from mlx import nn, optimizers
@@ -129,29 +170,11 @@ def main():
 
         model, tokenizer = load(args.model, lazy=False, trust_remote_code=False)
         model.freeze()
-        mx.random.seed(2026)
+        mx.random.seed(record["seed"])
         linear_to_lora_layers(
             model,
             args.layers,
-            {
-                "rank": 4,
-                "scale": 1.0,
-                "dropout": 0.0,
-                "keys": [
-                    "self_attn.q_proj",
-                    "self_attn.k_proj",
-                    "self_attn.v_proj",
-                    "self_attn.o_proj",
-                    "linear_attn.in_proj_qkv",
-                    "linear_attn.in_proj_z",
-                    "linear_attn.in_proj_a",
-                    "linear_attn.in_proj_b",
-                    "linear_attn.out_proj",
-                    "mlp.gate_proj",
-                    "mlp.up_proj",
-                    "mlp.down_proj",
-                ],
-            },
+            record["lora_config"]["lora_parameters"],
         )
         params = tree_flatten(model.trainable_parameters())
         if not params or any(not n.endswith((".lora_a", ".lora_b")) for n, _ in params):
@@ -176,6 +199,9 @@ def main():
             record["input"] = "synthetic Vietnamese runtime probe, not SFT data"
         batch = mx.array([tokens])
         lengths = mx.array([[offset, len(tokens)]])
+        record["input_token_sha256"] = hashlib.sha256(
+            json.dumps([tokens, offset]).encode()
+        ).hexdigest()
         model.eval()
         reference, _ = exclusive_end_loss(model, batch, lengths)
         mx.eval(reference)

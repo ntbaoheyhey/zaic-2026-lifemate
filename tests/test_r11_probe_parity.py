@@ -38,6 +38,12 @@ class ProbeParityTests(unittest.TestCase):
             "input": "synthetic runtime input",
             "source_sha256": "pinned probe source",
             "trainable_parameters": 2,
+            "model": "models/pinned",
+            "model_identity": {"manifest_sha256": "pinned model"},
+            "seed": 2026,
+            "lora_config": {"rank": 4},
+            "runtime_versions": {"mlx": "pinned"},
+            "input_token_sha256": "pinned input",
             **changes,
         }
         (directory / "run.json").write_text(json.dumps(report))
@@ -56,9 +62,20 @@ class ProbeParityTests(unittest.TestCase):
             ("length", [1, 2], {"tokens": 128}),
             ("source", [1, 2], {"source_sha256": "changed"}),
             ("shape", [[1, 2]], {}),
+            ("model", [1, 2], {"model_identity": {"manifest_sha256": "changed"}}),
+            ("seed", [1, 2], {"seed": 7}),
+            ("adapter", [1, 2], {"lora_config": {"rank": 8}}),
+            ("runtime", [1, 2], {"runtime_versions": {"mlx": "changed"}}),
+            ("tokens", [1, 2], {"input_token_sha256": "changed"}),
         ]:
             with self.assertRaisesRegex(ValueError, "differs"):
                 compare(a, self.fixture(name, values, **changes))
+
+    def test_missing_identity_cannot_pass_as_a_matched_pair(self):
+        a = self.fixture("control", [1, 2], model_identity=None)
+        b = self.fixture("treatment", [1, 2], model_identity=None)
+        with self.assertRaisesRegex(ValueError, "pinned"):
+            compare(a, b)
 
     def test_corrupt_nonfinite_zero_and_incomplete_gradients_fail_closed(self):
         a = self.fixture("control", [1, 2])

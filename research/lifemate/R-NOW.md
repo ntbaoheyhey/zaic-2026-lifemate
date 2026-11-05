@@ -1,7 +1,7 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T04:48:28+00:00
+# R-NOW — v11 ACTIVE — 2026-11-05T04:52:03+00:00
 - R worktree train;user_paused=false;đĩa452GiB NORMAL;không claim Kaggle mở.
 - R3part3 RUNNING11:42:28VN,supervisor80609/worker80610;deadline12:27:28;Pquota đã trả khóa.
-- Bước kế tiếp:part3 xong→collect đủ64→CPU replay/render/semantic audit→cổng15%;trả Mac cho Panchor.
+- Bước kế tiếp:waiterCPU outputs/v11-r3-finalize-cpu-01.json→full64audit→semanticcuration/gate15%;trảMacPanchor.
 - Sau part3 nhường P anchor; đã xin lượt R7 sau anchor qua candidates.json. Không chạy lại phần đã xong.
 - R3 parts0..2:48/64 nguồn;24/192 hinted rollout đúng mới;chưa quyết định mở rộng.
 - Part0:8/64 mới đúng,2nguồn rescue;7unique,6fit8072;1fitrescue là empty trùng.
@@ -15,7 +15,7 @@
 - Dùng outputs/v11-r5-render-r4-grounded-e5-02;R4render01 cũ có7nhóm target mâu thuẫn,không dùng train.
 - Main E5:771trajectories/2234pairs/61empty (gold+ASR thật);combined main+R4=1948/5882;0targetconflicts.
 - R9 alternative mode-balanced main771/2234 vẫn chưa train;không tự đổi sampler/recipe.
-- R7 plan outputs/v11-r7-launch-plan-03.json:32→128 matched parity→whole2743→max8068;chưa modelprobe.
+- R7 identity/model/tokenizer/seed/runtime pin thêm,741testsPASS;plan03stale,cầnrefresh sau R3;chưa modelprobe.
 - R7 CPU2 grounded source/length/mask PASS2743+8068;refresh nếu thêm R3 hoặc đổi prompt.
 - R5 library scripts/r11_pilot_trainer.py fixed updates/resume/frozen-base CPU PASS;chưa CLI hay realtrain.
 - R5 ≤1h Mac/≤2GPUh;chờ R3/R7 và prompt;checkpoint theo train-heldout150 agent CIlo>0,không theo loss.
