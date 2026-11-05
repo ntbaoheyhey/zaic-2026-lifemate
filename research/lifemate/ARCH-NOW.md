@@ -1,15 +1,15 @@
 # ARCH-NOW — v13 Phase 2
-- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T05:22:00+07:00; disk 420 GiB.
+- Role ARCH; worktree .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T05:25:17+07:00; disk 420 GiB.
 - Follow v13 section 5b and CHONG-QUEN-CONTEXT; no helpers/browser or edits to ENG worktree/claims.
-- Current: T014/T027 local full tokenizer parity and three frozen plans accepted; strict observer source pending.
-- Next: independently review ENG strict observer source, then T030 terminal handoff after scheduled GPU status.
+- Current: T014/T027 local full tokenizer parity and three frozen plans accepted; strict observer9f9ea482/plans02 accepted.
+- Next: review complete local training entrypoint/package and T030 terminal handoff after scheduled GPU status.
 - Running: T030 acc6/thvy2507/notebook-zaic26-v13-eng-t030-readiness-01 v1; submitted05:16:30; next status>=05:26:30 VN, ENG owns polling.
 - ARCH has no GPU/Mac model job. Shared claims currently contain only T030 running; disk floor60GiB applies.
 - Waiting on user: TRAIN-target route clarification asked asynchronously earlier; no answer/transfer authority inferred.
 - T030 exact manifest e301bdd0/notebook652f0e3d launch approved; complete21special pool, all6arrays/26448tokenIDs unchanged. ActualCUDA pending.
 - T029 KEEP corrected tokenizer contract;17local/9pinnedruntime specials versus21artifactdeclared; T025 failed before model load,0numericstages.
 - T014/T027 CPU review:74pins+9receipts,4900rows independently retokenized, journals identical;803sources/65981targets perarm.
-- Three plans: E5sequence7fa9dc53, MMRsequencef53c0851, E5token28120347;307groups/final2rows/LR0; sharedE5configb40b64a4.
+- Three plans: E5sequencec55d0dbd, MMRsequencef1758acf, E5token2df5c8e7;307groups/final2rows/LR0; sharedE5config1e5e6c6b.
 - Observer scope: unchanged core/arithmetic, first nonfinite/AMPskip abort, durable failure audit; checkpoints0/307, no arbitrary crash recovery.
 - T028 designed only: complete3069slots versus619oldgoldrepeats,384groups both; requires separately approved12000readiness and target route.
 - T007 REJECT307: heldout33.7280→26.3058,delta−7.4222 CI[−11.8667,−3.2889]; train57.55→49.55. BEST200 retained.

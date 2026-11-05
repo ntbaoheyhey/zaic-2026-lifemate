@@ -48,3 +48,5 @@ T018 evidence: `outputs/v13-eng/t018-setup-01/report.json` and independent `outp
 Later source revisions reused these environments: T022 passed 36 CPU torch checks and 962 main tests (7 skips); T024 passed 972 main tests (7 skips), 10 focused artificial checks and Ruff. Those are updated-source receipts, not a repeat of the T018 fresh-install experiment.
 
 T030 source checks passed 988 main tests (7 skips), 42 CPU torch checks and Ruff. T014/T027 locally compared all 4,900 E5/MMR rows under Transformers 5.22.1 and pinned 5.13.0: complete token/render journals are identical. These source/tokenizer checks do not establish CUDA readiness or authorize target transfer.
+
+The subsequent strict-observer revision retains 988 main tests (7 skips), adds six focused checks and passes 48 CPU torch checks plus Ruff. Independent review compares both reductions with the unchanged core across 307 artificial groups, then checks eight late failures. CPU acceptance does not replace the pending full-model CUDA probe.
