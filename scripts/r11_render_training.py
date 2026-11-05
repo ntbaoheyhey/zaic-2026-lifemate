@@ -57,9 +57,17 @@ def render(trajectory, catalog, tokenizer, bank):
     prior = {
         r["step"]: r for r in step_examples(canonical, catalog, "native", tokenizer)
     }
+    mode = trajectory.get("input_mode", "gold")
+    if mode not in {"gold", "asr"}:
+        raise ValueError("Only gold or real train ASR inputs are supported")
+    if mode == "asr":
+        prior = {
+            step: {**row, "id": row["id"] + ":asr", "input_mode": "asr"}
+            for step, row in prior.items()
+        }
     result = []
     for row, selection in render_source(
-        canonical, catalog, tokenizer, bank, "gold", prior
+        canonical, catalog, tokenizer, bank, mode, prior
     ):
         if original_id in selection["source_ids"]:
             raise ValueError("Source family leaked into its own demonstration")

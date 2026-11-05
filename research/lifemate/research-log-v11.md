@@ -10,4 +10,5 @@
 - R5 CPU render:1181quỹđạo/3658cặp,93empty=7,87%;train7,90%;loại324quỹđạoquádài,không cắt target,không tự-minh-họa;chưa train.
 - MLX:Apple gated_delta/qwen3_next dùng vònglặp token khi train;frozenprefix cũng bịmodel.train bật. Đây là giảthuyết lỗi499000,cần smoke parity/finitegrad;nguồn vàcổng ở r11-training-feasibility.md.
 - Tiếp:R1 main gold/audio khi PnhảMac rồi R3;collector kiểm đủ4part64×4+greedy trước cổng15%.
-- Evidence:R-FINDINGS R11-0001..0021;outputs/v11-r1-tool-filter-cpu-01/report.json;outputs/v11-r2-argument-audit-03/report.json.
+- R5 main:852replayverified→771balanced wholetrajectories/2234pairs/61empty;realASR. R8 threshold(CRC,Angelopoulos etal.ICLR2024) audit75 recall96.65%,23.47tool,available56.74%;fail gate≤1/3,dừng.
+- Evidence:R-FINDINGS R11-0001..0027;outputs/v11-r1-tool-filter-cpu-01/report.json;outputs/v11-r2-argument-audit-03/report.json.

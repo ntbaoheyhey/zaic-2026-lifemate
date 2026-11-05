@@ -30,6 +30,21 @@ class RenderAugmentedTrainingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             render(trajectory, catalog, tokenizer, bank)
 
+    def test_real_asr_mode_keeps_targets_and_source_family_exclusion(self):
+        trajectory, catalog, bank, tokenizer, _ = (
+            test_fewshot_training.FewShotTrainingTests().prepare()
+        )
+        source = trajectory["id"]
+        trajectory.update(source_id=source, id=source + ":main:asr", input_mode="asr")
+        trajectory["item"]["request"] = "REAL_TRAIN_ASR_SENTINEL"
+        pairs = render(trajectory, catalog, tokenizer, bank)
+        self.assertEqual(len(pairs), len(trajectory["steps"]) + 1)
+        self.assertTrue(all(p["input_mode"] == "asr" for p in pairs))
+        self.assertTrue(all(source not in p["demonstration_sources"] for p in pairs))
+        self.assertIn("REAL_TRAIN_ASR_SENTINEL", pairs[0]["prompt"])
+        self.assertNotIn("FUTURE_TARGET_SENTINEL", pairs[0]["prompt"])
+        self.assertIn("FUTURE_TARGET_SENTINEL", pairs[0]["completion"])
+
     def test_balance_uses_trajectories_not_turns_and_is_order_independent(self):
         rows = [
             {"id": str(i), "steps": [] if i < 2 else [{"action": "x"}] * 8}

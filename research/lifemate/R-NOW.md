@@ -1,4 +1,4 @@
-# R-NOW — v11 ACTIVE — 2026-11-05T07:46:48+07:00
+# R-NOW — v11 ACTIVE — 2026-11-05T07:52:22+07:00
 - R/worktree train/codex/lifemate-train;user_paused=false;INBOX+v11+CHONG-QUEN đã đọc.
 - Đúng1lịch R hourly ACTIVE/chat hiện tại;L PAUSED;không tạo lịch mới.
 - R1clf gold152-02 RUNNING supervisor33551/worker33562;hạn08:31:49VN;đĩa457GiB;claimKaggle mở=0.
@@ -13,7 +13,7 @@
 - R4CPU32run02:104accepted/128,8empty,0replayreject;R5–R6 chưa mở;R3 tỷlệ đúngmới≥15% mới mởrộng;R5≤2GPUh;full chỉ khi đúng lệnh.
 - Không tuning devA/devB/validation/public;không BEST/submission/đụng Pjob;1journal/run.
 - R1 report:outputs/v11-r1-tool-filter-cpu-01/report.json;bank frozen.json+classifier.npz local.
-- R2 report:outputs/v11-r2-argument-audit-03/report.json;FINDINGS R11-0001..0009.
+- R25–26:R8thresholdCPU gateFAIL:recall96.65%/23.47tool,available56.74%;dừng;không đổi R1clf24.
 - ResearchR2 hoàn tất:R21 correction6benignfields,không đổi gate. TiếpR3/R7 khi Macrảnh.
 - R4 giữ:outputs/v11-r4-entities-cpu911-02/report.json;3128verified,30numeric/2time,120empty;FINDINGS0011.
 - R3/R4 code685unittest+Ruff499PASS;R3plan:outputs/v11-r3-pilot-plan-01.json;chưa model run.
@@ -25,3 +25,4 @@
 - R22:R2correction701unittest+RuffPASS;P nhận Rdiagatomic;Pslot BM25audio sauR1gold,thenR1audio/R3.
 - Recovered:INBOXtrain khôngmới;đúng1R ACTIVE/L PAUSED;train-state user_paused=false;R2CPU03/701tests đãcommit465fd98.
 - R23:R3model8hashverified/collector pin;R7one-SGD adapter-onlyaudit;705fullunittest+Ruff508PASS;chưa modelprobe.
+- R24/27:main771traj/2234pairs/61empty7.91% CPUrenderPASS;realASR;706fulltests+Ruff511;R3+promptfreeze cònchờ.
