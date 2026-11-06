@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree .worktrees/train on codex/lifemate-train, updated 2026-11-06T19:29:21+07:00, disk378GiB.
+- ARCH worktree .worktrees/train on codex/lifemate-train, updated 2026-11-06T19:45:44+07:00, disk374GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT. ARCH owns reviews and decisions. Preserve ENG worktree and claims.
-- Current T045 CPU04 bc4d5e44 KEEP;21tests/6source/86imports/3freshprocess routes; all4latehooks corrected.1265full7skips/Ruff receipts pass.
-- Next validate partial-creation retention and pair transfer for T048, then independently review combined CPU package/collector before launch.
-- T047KEEP10pins/33tests/35refusals/3processes; T048runningCPU; independent generated-success reader7positives/1442refusals frozen.
+- Current T048CPU02 5b5463e2 accepted:82tests/4layouts/4freshprocesses/8pins;1281full7skips/Ruff receipts.
+- Next review exact T048 collector and terminal-reader failures, then launch decision.
+- T048 pairreader4/166refusals,boundary4/73 and creationregression7/351 frozen;GPU awaits exact review.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
