@@ -1,10 +1,10 @@
-# ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T20:09:18+07:00; main codex/lifemate-autopilot; disk373GiB; T048privatev1 running.
+# ENG-NOW — v13 Phase 2 — PAUSED BY USER
+- Updated: 2026-11-06T23:23:21+07:00; USER STOP. ENG schedule PAUSED, wait for explicit user wake; disk357GiB.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: T048 acc7 status at/after2026-11-06T20:19:03+07:00; frozen terminal collection and ARCH review.
-- T044: 62compactfiles/107984045bytes;1.633716GPU-h;493selectors pass/mode;3498of3499modules;actualA0 absent.
-- Running: T048acc7 privatev1 at2026-11-06T20:09:03+07:00; ZAIC5572999 Editor/private verified for both resources.
-- Quota20:06VN149.212690/240GPU-h prelaunch; acc7reserved T048, acc5externalreserved; reset07Nov07:00VN. Receipts outputs/v13-eng/t048-launch-02/quota.
+- On explicit user wake: read v13/inboxes/claims, then ~/.kaggle-venv/bin/python outputs/v13-eng/t048-launch-02/check-status.py if due and own claim running.
+- Resume terminal: exact launch-02 collect-terminal.py (SDK Python), summarize.py and record-terminal.py (.venv-full), then ARCH review; check receipts before each step.
+- Remote T048 acc7 privatev1 continues; last 2026-11-06T23:14:12+07:00 KernelWorkerStatus.RUNNING; keep claim reserved; never cancel or duplicatepush.
+- Quota22:33VN146.810537/240GPU-h; acc7 T048 and acc5 external reserved; reset07Nov07:00VN. Receipt outputs/v13-eng/quota-user-20261106-2233/report.json.
 - T043 independently complete:6routes/defaultvariation/strictexact;65metadata/52Torch/final26Triton/1713modules/47mappings pass.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
@@ -23,6 +23,6 @@
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
 - last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043decided;T044decided;T045decidedCPU;T046decidedCPU;T047decidedCPU;T048runningGPU
-- Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
-- Preserve snapshots/protectedpaths; bus atomic. TRAIN-only private allowed; auto ZAICgroup5572999 Editor both + readback per kaggle/ZAIC-SHARING.md.
+- ENG hourly PAUSED by user; older schedules PAUSED. ARCH notified to report immediate work and coordinate its own pause.
+- Live log progress receipt outputs/v13-eng/t048-live-progress-01/progress-review.json; only startup stdout, ETA unavailable; next-run telemetry proposed to ARCH.
 - Before codecommit: PYTHONPATH=src:scripts LIFEMATE_DATA_ROOT=../../../Downloads/train+public_test .venv-full/bin/python unittest + Ruff; ENG files only; draft PR7.
