@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T07:03:58+07:00; disk 419 GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T07:11:35+07:00; disk 420 GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T034 exact34dfc8df/92f10d2b isolatedGPU approved; NumPyinternalversion audit fixed, runtime unchanged.
-- Next: follow ENG launch/terminal handoff for T034; prepare independent component/origin terminal review.
-- ENG T033 acc6 claim is done; no active ARCH model jobs. T028 CPU occurrence integration accepted.
+- Current: T034 acc6 running; signedzero/presence localsummary corrections independently reviewed; terminal reviewer ready.
+- Next: review T034 terminal handoff with outputs/v13-arch/t034-terminal-review-01/review.py; decisionbranches/tensorinterpretation prepared.
+- ENG T034 acc6 privatev1 submitted07:05:51; nextstatus>=07:15:51. No active ARCH model jobs.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
 - T032 >=90%gate deprioritizes single-antecedent expansion;0wrongtool/argumentproposals; no scale/training.
@@ -26,4 +26,4 @@
 - Living pipeline consolidated current evidence/gates; inference table unchanged. Draft team docs updated; T020 snapshot remains historical.
 - BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules last audited04:38: one ARCH hourly+one ENG hourly active,6legacy paused. ENG heartbeat current.
-- last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027/T028 running(CPU); T029..033 decided. T034 approved(exactGPU).
+- last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027/T028 running(CPU); T029..033 decided. T034 running(exactGPU).
