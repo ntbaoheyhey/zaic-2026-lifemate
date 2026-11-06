@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T19:12:27+07:00; T045CPU04 independently KEEP; T047CPU01 aa80e234 1269full-data7skips/fullRuffPASS; ARCH review.
+- Updated: 2026-11-06T19:17:27+07:00; T047 freshprocess cold4/5,warm0/5,rebuild1/6 PASS; rawjournals retained; independent review.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
 - Next: T047 independent decision, then only approved combination CPU package and exact GPU launch review.
 - T044: 62compactfiles/107984045bytes;1.633716GPU-h;493selectors pass/mode;3498of3499modules;actualA0 absent.
@@ -22,7 +22,7 @@
 - T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043decided;T044decided;T045runningCPU;T046decidedCPU;T047runningCPU
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043decided;T044decided;T045decidedCPU;T046decidedCPU;T047runningCPU
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots/protectedpaths; bus atomic. TRAIN-only private allowed; auto ZAICgroup5572999 Editor both + readback per kaggle/ZAIC-SHARING.md.
 - Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
