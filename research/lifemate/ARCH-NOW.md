@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T08:02:55+07:00; disk 405 GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T08:22:48+07:00; disk403GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T036CPU02 passes45pins/17focused/24extra refusals; final source-boundary gap sent to ENG.
-- Next: review final wrapper guard correction and exact new freeze; no execution approval yet.
-- No active modeljobs; T035claimclosed,0.020392GPU-h; 10moduleorigins/11Torchlibs checked, no arithmetic.
+- Current: T036CPU03 f9d25898/beefa999 exact privateT4x2 component execution approved; no model/training.
+- Next: review ENG frozen collector and compact terminal evidence after launch.
+- No active modeljobs at approval; ENG preparing publication/launch. No ARCH remote query.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
 - T032 >=90%gate deprioritizes single-antecedent expansion;0wrongtool/argumentproposals; no scale/training.
@@ -26,4 +26,4 @@
 - Pipeline inference unchanged; team draft1194words. Terminal provenance reader55192cb2 prepared; T020snapshot historical.
 - BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027/T028 running(CPU); T029..035 decided; T036 approved(CPU).
+- last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027/T028 running(CPU); T029..035 decided; T036 approved(execution).
