@@ -95,6 +95,8 @@ def reviewed_root(module, image, selected):
         or Path(module["file"]).resolve() != origin
         or Path(module["spec_origin"]).resolve() != origin
         or candidate.get("relative_path") != "torch/__init__.py"
+        or candidate.get("raw_record_line")
+        != "torch/__init__.py,sha256=A4fYuBGyiSh0eci_304drDpxskb5ONgtoTMc8tyL8AE,107845\n"
         or candidate.get("resolved_path") != str(origin)
         or candidate.get("version") != ROOT["version"]
         or candidate.get("version_status") != "match"

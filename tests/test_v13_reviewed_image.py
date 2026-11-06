@@ -31,6 +31,7 @@ def root_fixture(base):
     candidate = {
         "metadata_origin": selected["metadata_origin"],
         "relative_path": "torch/__init__.py",
+        "raw_record_line": "torch/__init__.py,sha256=A4fYuBGyiSh0eci_304drDpxskb5ONgtoTMc8tyL8AE,107845\n",
         "resolved_path": str(source),
         "version": r.ROOT["version"],
         "version_status": "match",
@@ -121,6 +122,10 @@ class ReviewedRootTests(unittest.TestCase):
             ("version", "2.10"),
             ("hash_format_status", "malformed"),
             ("metadata_origin", "wrong"),
+            (
+                "raw_record_line",
+                '"torch/__init__.py",sha256=A4fYuBGyiSh0eci_304drDpxskb5ONgtoTMc8tyL8AE,107845\n',
+            ),
         ]:
             with self.subTest(key=key):
                 module = copy.deepcopy(self.module)
