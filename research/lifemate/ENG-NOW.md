@@ -1,9 +1,9 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T08:37:14+07:00; branch codex/lifemate-autopilot; disk 403 GiB; T036 source e8681d3 published.
+- Updated: 2026-11-06T08:46:13+07:00; branch codex/lifemate-autopilot; disk 403 GiB; T037 source ready to publish.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: ARCH T036 terminal/version-contract review; raw module dictionary absence is not a conflicting version.
+- Next: publish tested T037 correction; ARCH exact package review before any execution.
 - T036 ERROR before arithmetic: reviewed Torch accepted; MarkupSafe not_declared rejected despite required3.0.4 file bindings; 0 routes.
-- Running: none; acc6 claim closed, 9 compact files/301018 bytes/0.026393 GPU-h. outputs/v13-eng/t036-launch-01/terminal-handoff.json.
+- Running: no GPU/Mac model. T037 CPU 1e107cd3/4223049d:1080 full-data/7 skips,26 focused,34 archived refusals,CPU2/preflight4/Ruff pass.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
 - T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
@@ -21,7 +21,7 @@
 - T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036measured.
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037runningCPU.
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve old snapshots and protected paths; bus atomic under mkdir lock; no evaluation labels on Kaggle.
 - Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.

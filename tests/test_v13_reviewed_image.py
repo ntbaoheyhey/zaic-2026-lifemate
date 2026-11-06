@@ -155,6 +155,158 @@ class ReviewedRootTests(unittest.TestCase):
             self.accept()
 
 
+class MarkupSafeVersionTests(unittest.TestCase):
+    def setUp(self):
+        base = Path(tempfile.gettempdir()).resolve() / "t037-artificial-root"
+        self.selected = {
+            "name": "MarkupSafe",
+            "expected_version": "3.0.4",
+            "version": "3.0.4",
+            "version_status": "match",
+            "metadata_origin": str(base / "markupsafe-3.0.4.dist-info"),
+        }
+        origin = str(base / "markupsafe/__init__.py")
+        row = {
+            "metadata_origin": self.selected["metadata_origin"],
+            "relative_path": "markupsafe/__init__.py",
+            "resolved_path": origin,
+            "version": "3.0.4",
+            "path_status": "match",
+            "version_status": "match",
+            "hash_status": "match",
+            "size_status": "match",
+            "hash_format_status": "ok",
+            "size_format_status": "ok",
+            "decoded_sha256": r.MARKUPSAFE["source_sha256"],
+            "expected_bytes": r.MARKUPSAFE["source_bytes"],
+        }
+        self.module = {
+            "module_version": None,
+            "version_status": "not_declared",
+            "origin_status": "match",
+            "file": origin,
+            "spec_origin": origin,
+            "binding": {
+                "distribution": "markupsafe",
+                "expected_version": "3.0.4",
+                "actual": {
+                    "resolved_path": origin,
+                    "status": "ok",
+                    "sha256": r.MARKUPSAFE["source_sha256"],
+                    "bytes": r.MARKUPSAFE["source_bytes"],
+                },
+                "stable": True,
+                "stable_through_boundary": True,
+                "candidates": [row],
+            },
+        }
+
+    def accept(self):
+        return r.reviewed_markupsafe(self.module, self.selected)
+
+    def test_absence_preserved_separately_from_metadata_acceptance(self):
+        before = copy.deepcopy(self.module)
+        self.assertEqual(
+            self.accept(),
+            {
+                "raw_module_version": None,
+                "raw_version_status": "not_declared",
+                "acceptance": "metadata_authoritative_absent",
+            },
+        )
+        self.assertEqual(self.module, before)
+
+    def test_matching_declared_version_remains_explicit(self):
+        self.module.update(module_version="3.0.4", version_status="match")
+        self.assertEqual(self.accept()["acceptance"], "declared_exact")
+
+    def test_conflicting_and_inconsistent_raw_pairs_refuse(self):
+        for version, status in [
+            (None, "match"),
+            (None, "mismatch"),
+            ("3.0.4", "not_declared"),
+            ("3.0.4", "mismatch"),
+            ("2.1.5", "match"),
+            ("2.1.5", "mismatch"),
+            ("", "not_declared"),
+        ]:
+            with self.subTest(version=version, status=status):
+                self.module.update(module_version=version, version_status=status)
+                with self.assertRaises(ValueError):
+                    self.accept()
+        self.module.update(module_version=None, version_status="not_declared")
+        del self.module["module_version"]
+        with self.assertRaises(ValueError):
+            self.accept()
+
+    def test_wrong_selected_distribution_version_origin_and_binding_refuse(self):
+        for key, value in [
+            ("name", "other"),
+            ("version", "2.1.5"),
+            ("expected_version", "2.1.5"),
+            ("version_status", "mismatch"),
+            ("metadata_origin", str(Path(self.selected["metadata_origin"]) / "other")),
+        ]:
+            with self.subTest(key=key):
+                original = dict(self.selected)
+                self.selected[key] = value
+                with self.assertRaises(ValueError):
+                    self.accept()
+                self.selected = original
+        for key in ["distribution", "expected_version"]:
+            original = self.module["binding"][key]
+            self.module["binding"][key] = "other"
+            with self.assertRaises(ValueError):
+                self.accept()
+            self.module["binding"][key] = original
+
+    def test_exact_source_and_active_file_spec_origin_required(self):
+        for key, value in [
+            ("sha256", "0" * 64),
+            ("bytes", r.MARKUPSAFE["source_bytes"] + 1),
+            ("status", "missing"),
+            ("resolved_path", str(Path(self.module["file"]).parent / "other.py")),
+        ]:
+            with self.subTest(key=key):
+                original = copy.deepcopy(self.module)
+                self.module["binding"]["actual"][key] = value
+                with self.assertRaises(ValueError):
+                    self.accept()
+                self.module = original
+        for key in ["file", "spec_origin", "origin_status"]:
+            original = copy.deepcopy(self.module)
+            self.module[key] += "changed"
+            with self.assertRaises(ValueError):
+                self.accept()
+            self.module = original
+
+    def test_record_hash_size_version_path_and_stability_required(self):
+        for key, value in [
+            ("decoded_sha256", "0" * 64),
+            ("expected_bytes", 1),
+            ("relative_path", "other.py"),
+            ("resolved_path", "other.py"),
+            ("version", "2.1.5"),
+            ("version_status", "mismatch"),
+            ("hash_status", "mismatch"),
+            ("size_status", "mismatch"),
+            ("hash_format_status", "malformed"),
+            ("metadata_origin", "other"),
+        ]:
+            with self.subTest(key=key):
+                original = copy.deepcopy(self.module)
+                self.module["binding"]["candidates"][0][key] = value
+                with self.assertRaises(ValueError):
+                    self.accept()
+                self.module = original
+        for key in ["stable", "stable_through_boundary"]:
+            original = copy.deepcopy(self.module)
+            self.module["binding"][key] = False
+            with self.assertRaises(ValueError):
+                self.accept()
+            self.module = original
+
+
 class CudaEvidenceTests(unittest.TestCase):
     def setUp(self):
         temporary = tempfile.TemporaryDirectory()

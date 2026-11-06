@@ -22,6 +22,11 @@ ROOT = {
     "actual_sha256": "f30968f8aeabc2e5b5530a65de2de412ef7e29e3193de9cda2118a033fb3745c",
     "actual_bytes": 107872,
 }
+MARKUPSAFE = {
+    "version": "3.0.4",
+    "source_sha256": "1f512743b0ba6e96c1d7a9450e425889e9978eb3d2d15e72dd57c8c47f518686",
+    "source_bytes": 13354,
+}
 DRIVER_NAMES = re.compile(
     r"lib(?:cuda|nvidia-(?:ml|ptxjitcompiler|nvvm|fatbinaryloader|gpucomp))"
     r"\.so(?:\.[0-9]+)*"
@@ -119,6 +124,54 @@ def reviewed_root(module, image, selected):
     return {"accepted_reviewed_image_variant": True, "record_integrity": False}
 
 
+def reviewed_markupsafe(module, selected):
+    """Keep raw dictionary absence distinct from a declared version match (S62)."""
+    version = MARKUPSAFE["version"]
+    raw = module.get("module_version")
+    status = module.get("version_status")
+    absent = raw is None and status == "not_declared"
+    declared = raw == version and status == "match"
+    if "module_version" not in module or not (absent or declared):
+        raise ValueError("Inconsistent or conflicting MarkupSafe raw version")
+    binding = module["binding"]
+    actual = binding["actual"]
+    metadata_origin = Path(selected["metadata_origin"])
+    origin = metadata_origin.parent / "markupsafe" / "__init__.py"
+    if (
+        selected.get("version") != version
+        or selected.get("expected_version") != version
+        or selected.get("version_status") != "match"
+        or p.normalize(selected.get("name", "")) != "markupsafe"
+        or metadata_origin.name != "markupsafe-" + version + ".dist-info"
+        or module.get("origin_status") != "match"
+        or Path(module["file"]).resolve() != origin
+        or Path(module["spec_origin"]).resolve() != origin
+        or actual.get("resolved_path") != str(origin)
+        or binding.get("distribution") != "markupsafe"
+        or binding.get("expected_version") != version
+    ):
+        raise ValueError("MarkupSafe selected version or active origin differs")
+    require_record(binding, str(metadata_origin))
+    if absent and (
+        actual.get("sha256") != MARKUPSAFE["source_sha256"]
+        or actual.get("bytes") != MARKUPSAFE["source_bytes"]
+        or any(
+            row.get("version") != version
+            or row.get("relative_path") != "markupsafe/__init__.py"
+            or row.get("resolved_path") != str(origin)
+            or row.get("decoded_sha256") != MARKUPSAFE["source_sha256"]
+            or row.get("expected_bytes") != MARKUPSAFE["source_bytes"]
+            for row in required_candidates(binding, str(metadata_origin))
+        )
+    ):
+        raise ValueError("Reviewed MarkupSafe absence source/RECORD differs")
+    return {
+        "raw_module_version": raw,
+        "raw_version_status": status,
+        "acceptance": "metadata_authoritative_absent" if absent else "declared_exact",
+    }
+
+
 def accept_modules(report):
     result = {"valid": False, "reviewed_root": None}
     try:
@@ -135,9 +188,11 @@ def accept_modules(report):
             module = report["modules"][name]
             if module.get("error") or module.get("origin_status") != "match":
                 raise ValueError("Unresolved active module origin: " + name)
-            if name in p.ROOT_VERSIONS and module.get("version_status") != "match":
-                raise ValueError("Active root version differs: " + name)
             selected = report["selected_metadata"][distribution]
+            if name == "markupsafe":
+                result["markupsafe_version"] = reviewed_markupsafe(module, selected)
+            elif name in p.ROOT_VERSIONS and module.get("version_status") != "match":
+                raise ValueError("Active root version differs: " + name)
             active_rows = [
                 row
                 for row in report["distributions"]
