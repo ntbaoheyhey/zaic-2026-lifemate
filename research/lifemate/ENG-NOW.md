@@ -1,9 +1,9 @@
-# ENG-NOW — v13 Phase 2 — PAUSED BY USER
-- Updated: 2026-11-06T23:23:21+07:00; USER STOP. ENG schedule PAUSED, wait for explicit user wake; disk357GiB.
+# ENG-NOW — v13 Phase 2 — ACTIVE
+- Updated: 2026-11-06T23:28:07+07:00; user resumed ENG continuous monitoring; ARCH paused and wakes only through the user.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- On explicit user wake: read v13/inboxes/claims, then ~/.kaggle-venv/bin/python outputs/v13-eng/t048-launch-02/check-status.py if due and own claim running.
+- Next: T048 status at/after 2026-11-06T23:37:32+07:00; use ~/.kaggle-venv/bin/python outputs/v13-eng/t048-launch-02/check-status.py.
 - Resume terminal: exact launch-02 collect-terminal.py (SDK Python), summarize.py and record-terminal.py (.venv-full), then ARCH review; check receipts before each step.
-- Remote T048 acc7 privatev1 continues; last 2026-11-06T23:14:12+07:00 KernelWorkerStatus.RUNNING; keep claim reserved; never cancel or duplicatepush.
+- Running: T048acc7 privatev1; status2026-11-06T23:27:32+07:00 KernelWorkerStatus.RUNNING; notebook-zaic26-v13-eng-t048-generated-01; ZAIC Editor verified.
 - Quota22:33VN146.810537/240GPU-h; acc7 T048 and acc5 external reserved; reset07Nov07:00VN. Receipt outputs/v13-eng/quota-user-20261106-2233/report.json.
 - T043 independently complete:6routes/defaultvariation/strictexact;65metadata/52Torch/final26Triton/1713modules/47mappings pass.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
@@ -23,6 +23,6 @@
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
 - last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043decided;T044decided;T045decidedCPU;T046decidedCPU;T047decidedCPU;T048runningGPU
-- ENG and ARCH hourly schedules verified PAUSED; older schedules PAUSED. Wait for explicit user wake; both current roles await T048 terminal evidence.
+- Exactly one ENG hourly schedule ACTIVE; ARCH schedule PAUSED. Notify the user when ARCH is needed and await user wake; never wake ARCH automatically.
 - Live log progress receipt outputs/v13-eng/t048-live-progress-01/progress-review.json; only startup stdout, ETA unavailable; next-run telemetry proposed to ARCH.
 - Before codecommit: PYTHONPATH=src:scripts LIFEMATE_DATA_ROOT=../../../Downloads/train+public_test .venv-full/bin/python unittest + Ruff; ENG files only; draft PR7.

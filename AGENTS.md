@@ -12,7 +12,7 @@
 - Full training only inside an ARCH-approved B1/B2 ticket. No model run except approved D-FIT during Phase 1.
 - No helpers/subagents, browser control, merge to main, force-push, spending or portal submission. Drive only for policy backups.
 - After every Kaggle dataset creation/version or notebook push, automatically share the exact ZAIC resources with Zalo AI Challenge 2026 (group5572999), Editor for both. Use account-specific SDK IAM, preserve private/other access, verify readback; see kaggle/ZAIC-SHARING.md. No manual-sharing reminder gate.
-- Exactly one hourly ENG schedule; older schedules remain disabled. Do not end while work or jobs remain. On user stop: save ENG-NOW, pause ENG schedule, never cancel Kaggle.
+- Exactly one hourly ENG schedule; older schedules remain disabled. Do not end while work or jobs remain. On user stop: save ENG-NOW, pause ENG schedule, never cancel Kaggle. When ARCH review or approval is needed, notify the user and wait for the user to wake ARCH. Never wake ARCH or resume its schedule automatically.
 - Preserve old outputs/snapshots; atomic state, one journal/run. Never commit data, audio, weights, predictions, secrets or absolute paths.
 - Before every code commit: full unittest with LIFEMATE_DATA_ROOT and Ruff. Commit/push only authorized ENG/integration files to autopilot; maintain draft PR #7.
 - Prose artifacts in English; user messages in Vietnamese. Stop after Phase 4.
