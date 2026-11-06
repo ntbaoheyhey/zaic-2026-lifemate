@@ -1,9 +1,10 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T09:01:52+07:00; branch codex/lifemate-autopilot; disk 403 GiB; T037 source 91de830 published.
+- Updated: 2026-11-06T09:16:37+07:00; main codex/lifemate-autopilot; disk403GiB; T038 CPU02final; source publication next.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: ARCH independent T037 review/decision on conflicting cu12/cu13 libcudnn RECORD owners; no repair or retry yet.
-- T037: incomplete_or_failed; 0 routes; 0.025618 GPU-h. outputs/v13-eng/t037-launch-01/terminal-handoff.json.
+- Next: publish T038 source after1095full-data7skips/Ruff; await ARCH exact CPU review/coherent-runtime next scope.
+- T037 ARCHdecided: pre-arithmetic genuine cuDNN sharedpath conflict;13mapping prefix,0routes,claimclosed; no ABI/cause claim.
 - Running: no GPU or Mac model jobs; T037 acc6 claim closed.
+- T038 CPU02 3eea759f/a1021aa8:15focused/1095full-data7skips/CPU2/preflight4/RuffPASS; fullsuite testisolation fixed; payloadunchanged.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
 - T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
@@ -12,7 +13,7 @@
 - T028 report: outputs/v13-eng/t028-occurrence-02/report.json; corrected CPU accepted by ARCH; no model/target transfer/train.
 - T028 new619 tokens: 619/619 full IDs/offsets equal5.22.1/5.13.0; ARCH accepted16pins/independentretoken; original2450 proofs reused.
 - T028 slots9107fa98 ARCH accepted:619gold repeats449sources; control83274 vs treatment84915 targets; original2450prefix/178ASR exact.
-- T014/T027 notebook352cc835 + inner67605b41 CPU independently accepted; shared E5/plans/runtime unchanged; launch closed.
+- Gates: T033 numerical issue; separate12000 probe forT028; user TRAIN-only Kaggle-target clarification now pending; exact execution approval.
 - Gates remain: T033 numerical issue; separate actual12000 probe for T028; explicit TRAIN target route; exact package/notebook execution approval.
 - T032 ARCH DEPRIORITIZE:47/50 proxy94,97actualcalls,0errors/timeouts,P9515.719s; no scale or training.
 - T005 ARCH REJECT:100pilot,30automatic/22env/19novel; original20manual audit11pass8fail1ambiguous.
@@ -21,7 +22,7 @@
 - T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037measured.
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038runningCPU.
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve old snapshots and protected paths; bus atomic under mkdir lock; no evaluation labels on Kaggle.
 - Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
