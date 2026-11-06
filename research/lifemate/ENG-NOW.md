@@ -1,7 +1,7 @@
 # ENG-NOW — v13 Phase 2
-- Updated 2026-11-06T19:42:51+07:00 — T048CPU02 5b5463e2 ready for ARCH review.1281full-data/7skips/Ruff and CPU2/preflight4 pass.
+- Updated 2026-11-06T20:01:27+07:00 — T048 collector correction202refusals pass; ARCH finite ABCMeta reader correction pending.1281retest/Ruff pass.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next — publish T048CPU02 tested source and finish exact collector. ARCH pair/runtime integration review pending.
+- Next — receive ARCH reader correction, freeze replacement collector, finish acc3 inventory diagnosis before fresh launch checks.
 - T044: 62compactfiles/107984045bytes;1.633716GPU-h;493selectors pass/mode;3498of3499modules;actualA0 absent.
 - Running — local CPU collector preparation. No ENG GPU/Mac model job. Disk374GiB free. acc5 external claim reserved.
 - Quota17:46VN150.100372/240GPU-h;acc5external plannerfit RUNNING17:48VN,unknownclaim reserved;reset07Nov07:00VN;receipt outputs/v13-eng/quota-user-20261106-174638/report.json.
@@ -25,4 +25,4 @@
 - last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043decided;T044decided;T045decidedCPU;T046decidedCPU;T047decidedCPU;T048runningCPU
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots/protectedpaths; bus atomic. TRAIN-only private allowed; auto ZAICgroup5572999 Editor both + readback per kaggle/ZAIC-SHARING.md.
-- Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
+- Before codecommit: PYTHONPATH=src:scripts LIFEMATE_DATA_ROOT=../../../Downloads/train+public_test .venv-full/bin/python unittest + Ruff; ENG files only; draft PR7.
