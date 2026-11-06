@@ -1,10 +1,10 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T12:50:37+07:00; main codex/lifemate-autopilot; disk395GiB; T042privatev1 running.
+- Updated: 2026-11-06T13:22:15+07:00; main codex/lifemate-autopilot; disk395GiB; T042 terminal.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: T042 acc6 status at/after2026-11-06T13:00:08+07:00; frozen terminal collection and ARCH review.
-- T041: incomplete_or_failed; 0routes; 0.395178GPU-h. outputs/v13-eng/t041-launch-01/terminal-handoff.json.
-- Running: T042acc6 privatev1 at2026-11-06T12:50:08+07:00; ZAIC5572999 Editor/private verified for both resources.
-- T04285ff99b5/6491c375:59focused/1166full-data7skips/CPU2/4layouts/RuffPASS;9filecollector41branches;22of23members exactT041.
+- Next: ARCH independent T042 terminal review and next approved scope.
+- T042: incomplete_or_failed; 6routes; 0.460479GPU-h. outputs/v13-eng/t042-launch-01/terminal-handoff.json.
+- Running: noGPU or Macmodel jobs; T042acc6 claimclosed.
+- T042:52Torch contractsPASS;6routes/defaultvariation/strictexact raw, overallfailedfinal25Tritonsubmodules. No readiness; ARCHreviewpending.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
 - T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
