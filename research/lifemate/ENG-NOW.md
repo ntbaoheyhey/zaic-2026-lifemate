@@ -1,9 +1,9 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T07:17:21+07:00; main codex/lifemate-autopilot; disk420GiB; published4302b36.
+- Updated: 2026-11-06T07:30:34+07:00; main codex/lifemate-autopilot; disk419GiB; publishedfc1b194, T035 code ready.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: ARCH review T034 activeTorch RECORD failure and approve prospective provenance-only diagnostic; no rerun/repair authority.
-- T034 terminal:ERROR07:16:01 beforefixture/SDPA;73selectedversions/76distributions,torchroot RECORD mismatch;0routes,0.013864GPU-h. outputs/v13-eng/t034-launch-02/terminal-handoff.json.
-- Running: no GPU or Mac model jobs; T034 acc6 claimfailed/closed. No model or task targets in T034.
+- Next: ARCH exact T03549ee5ff7/b2eb89e9 review; commit/push CPU observer now, then approved execution only.
+- T035 CPU:3members/73pins/10imports/3boundaries;16focused/1054full-data7skips/CPU2/preflight4/RuffPASS. outputs/v13-eng/t035-cpu-01/report.json.
+- Running: no GPU or Mac model jobs; T034 acc6 failed/closed before arithmetic, activeTorch RECORD mismatch. T035 no launch authority.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
 - T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
@@ -21,7 +21,7 @@
 - T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-032decided;T033decided;T034measuredOriginFailure.
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035approvedCPU.
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve old snapshots and protected paths; bus atomic under mkdir lock; no evaluation labels on Kaggle.
-- Before codecommit: full-data unittest and Ruff; only ENG files on autopilot; draft PR7 remains draft.
+- Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
