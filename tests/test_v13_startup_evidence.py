@@ -1,6 +1,8 @@
 """Synthetic startup sources and hooks with no customization execution."""
 
+import errno
 import importlib.machinery
+import importlib.util
 import sys
 import tempfile
 import types
@@ -197,3 +199,186 @@ class StartupEvidenceTests(unittest.TestCase):
             )
         self.assertFalse(result["accepted"])
         self.assertEqual(result["errors"][0]["message"], "resolver")
+
+    def make_symlink(self):
+        referent = self.root / "configuration/sitecustomize.py"
+        referent.parent.mkdir()
+        self.source.rename(referent)
+        self.source.symlink_to(referent)
+        return referent
+
+    def test_regular_and_symlink_paths_bind_alias_referent_and_lexical_cache(self):
+        regular = self.observe()
+        self.assertTrue(regular["accepted"], regular)
+        referent = self.make_symlink()
+        lexical_cache = Path(importlib.util.cache_from_source(str(self.source)))
+        lexical_cache.parent.mkdir()
+        lexical_cache.write_bytes(b"artificial candidate only")
+        result = self.observe()
+        self.assertTrue(result["accepted"], result)
+        self.assertEqual(result["source"]["kind"], "symlink")
+        self.assertEqual(result["source"]["resolved_path"], str(referent))
+        self.assertIn(str(self.source), result["tracked"])
+        self.assertIn(str(referent), result["tracked"])
+        self.assertEqual(result["cache"]["path"], str(lexical_cache))
+        self.assertNotEqual(
+            result["cache"]["path"], importlib.util.cache_from_source(str(referent))
+        )
+        self.assertTrue(result["cache"]["selection_not_execution_history"])
+        after = self.observe(previous=result)
+        self.assertTrue(after["accepted"], after)
+
+    def test_same_bytes_late_retarget_and_link_identity_change_refuse(self):
+        referent = self.make_symlink()
+        before = self.observe()
+        self.assertTrue(before["accepted"])
+        alternate = referent.with_name("other.py")
+        alternate.write_bytes(referent.read_bytes())
+        self.source.unlink()
+        self.source.symlink_to(alternate)
+        after = self.observe(previous={"tracked": before["tracked"]})
+        self.assertFalse(after["accepted"])
+        failed = [x for x in after["final_rechecks"] if not x["same_file"]]
+        self.assertEqual([x["path"] for x in failed], [str(self.source)])
+        self.assertTrue(all(x["boundary"] == "previous" for x in failed))
+        before = self.observe()
+        self.source.unlink()
+        self.source.symlink_to("../../configuration/other.py")
+        after = self.observe(previous=before)
+        self.assertFalse(after["accepted"])
+        self.assertEqual(after["source"]["resolved_path"], str(alternate))
+
+    def test_path_loader_and_source_refusals_preserve_independent_evidence(self):
+        for failure in (
+            "origin",
+            "loader_type",
+            "loader_name",
+            "loader_path",
+            "spec_name",
+            "missing",
+            "loop",
+            "directory",
+            "oversized",
+            "mutated",
+            "unreadable",
+            "resolvable_wrapt",
+            "wrong_warning",
+            "cache_oversized",
+        ):
+            with self.subTest(failure=failure):
+                case = StartupEvidenceTests()
+                case.setUp()
+                self.addCleanup(case.doCleanups)
+                alternate = case.root / "alternate.py"
+                alternate.write_bytes(case.source.read_bytes())
+                if failure == "origin":
+                    case.spec.origin = str(alternate)
+                elif failure == "loader_type":
+
+                    class UnknownLoader:
+                        def __getattribute__(self, name):
+                            raise AssertionError("Unknown loader was invoked")
+
+                    loader = UnknownLoader()
+                    object.__setattr__(loader, "name", "sitecustomize")
+                    object.__setattr__(loader, "path", str(case.source))
+                    case.spec.loader = loader
+                elif failure == "loader_name":
+                    case.spec.loader.name = "other"
+                elif failure == "loader_path":
+                    case.spec.loader.path = str(alternate)
+                elif failure == "spec_name":
+                    case.spec.name = "other"
+                elif failure in ("missing", "loop", "directory"):
+                    case.source.unlink()
+                    if failure == "directory":
+                        case.source.mkdir()
+                    else:
+                        case.source.symlink_to(
+                            case.source
+                            if failure == "loop"
+                            else alternate.with_name("absent.py")
+                        )
+                elif failure == "oversized":
+                    case.source.write_bytes(b"x" * 4097)
+                elif failure == "mutated":
+                    case.source.write_bytes(b"changed")
+                elif failure == "resolvable_wrapt":
+                    case.resolved["wrapt"] = importlib.machinery.ModuleSpec(
+                        "wrapt", None
+                    )
+                elif failure == "wrong_warning":
+                    case.pip["stderr"] = "other"
+                elif failure == "cache_oversized":
+                    cache = Path(importlib.util.cache_from_source(str(case.source)))
+                    cache.parent.mkdir()
+                    cache.write_bytes(b"x" * 1048577)
+
+                original_open = Path.open
+
+                def controlled_open(
+                    path,
+                    *args,
+                    failure=failure,
+                    case=case,
+                    original_open=original_open,
+                    **kwargs,
+                ):
+                    if failure == "unreadable" and path == case.source:
+                        raise PermissionError(
+                            errno.EACCES, "Artificial unreadable source"
+                        )
+                    return original_open(path, *args, **kwargs)
+
+                with patch.object(Path, "open", controlled_open):
+                    result = case.observe()
+                self.assertFalse(result["accepted"], failure)
+                self.assertEqual(
+                    set(result["paths"]), {"selected", "expected", "loader"}
+                )
+                self.assertIn("loader_name", result["sitecustomize_spec"])
+                self.assertIn("loader_path", result["sitecustomize_spec"])
+                self.assertIn("source", result)
+                self.assertIn("cache", result)
+                self.assertTrue(result["final_rechecks"])
+                self.assertEqual(sum(x["accepted"] for x in result["hooks"]), 4)
+                if failure in (
+                    "origin",
+                    "loader_type",
+                    "loader_name",
+                    "loader_path",
+                    "spec_name",
+                    "resolvable_wrapt",
+                    "wrong_warning",
+                ):
+                    self.assertEqual(
+                        result["source"]["sha256"], case.identity["sha256"]
+                    )
+
+    def test_missing_and_non_string_loader_fields_keep_selected_source(self):
+        for value in (None, 7, object(), "x" * 4097):
+            with self.subTest(value_type=type(value).__name__):
+                self.spec.loader.path = value
+                result = self.observe()
+                self.assertFalse(result["accepted"])
+                self.assertEqual(result["source"]["sha256"], self.identity["sha256"])
+                self.assertEqual(result["paths"]["expected"]["status"], "ok")
+                self.assertTrue(any(x["boundary"] == "cache" for x in result["errors"]))
+
+    def test_cache_appearance_and_byte_changes_are_rechecked(self):
+        before = self.observe()
+        cache = Path(before["cache"]["path"])
+        cache.parent.mkdir()
+        cache.write_bytes(b"candidate")
+        after = self.observe(previous=before)
+        self.assertFalse(after["accepted"])
+        before = self.observe()
+        cache.write_bytes(b"different")
+        after = self.observe(previous=before)
+        self.assertFalse(after["accepted"])
+        self.assertTrue(
+            any(
+                x["path"] == str(cache) and not x["same_file"]
+                for x in after["final_rechecks"]
+            )
+        )

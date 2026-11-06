@@ -17,10 +17,12 @@ import v13_startup_evidence as startup
 
 
 class StartupIntegrationTests(unittest.TestCase):
-    def run_case(self, failure=None):
+    def run_case(self, failure=None, linked=False):
         fixture = fixtures.StartupEvidenceTests()
         fixture.setUp()
         self.addCleanup(fixture.doCleanups)
+        if linked:
+            fixture.make_symlink()
         root = fixture.root
         bundle = root / "bundle"
         bundle.mkdir()
@@ -66,6 +68,11 @@ class StartupIntegrationTests(unittest.TestCase):
             provenance_check()
             if failure in ("final_source", "component_and_final"):
                 fixture.source.write_text("# changed at final boundary\n")
+            if failure == "late_retarget":
+                alternate = root / "late-same-bytes.py"
+                alternate.write_bytes(fixture.source.read_bytes())
+                fixture.source.unlink()
+                fixture.source.symlink_to(alternate)
             if failure in ("component", "component_and_final"):
                 raise ValueError("artificial component error")
             return {"complete": True, "classification": "artificial_only"}
@@ -155,6 +162,25 @@ class StartupIntegrationTests(unittest.TestCase):
                 self.assertTrue((output / "startup-after.json").is_file())
                 self.assertIn("final_provenance_error", summary)
                 self.assertIn("final_source_error", summary)
+
+    def test_symlink_entrypoint_and_late_same_byte_retarget(self):
+        output, events = self.run_case(linked=True)
+        self.assertTrue(json.loads((output / "summary.json").read_text())["complete"])
+        self.assertIn("component_stub", events)
+        output, events = self.run_case("late_retarget", linked=True)
+        summary = json.loads((output / "summary.json").read_text())
+        self.assertFalse(summary["complete"])
+        self.assertTrue(summary["component_started"])
+        self.assertIn("after", events)
+        self.assertIn("final_provenance_error", summary)
+        self.assertIn("final_source_error", summary)
+        startup_after = json.loads((output / "startup-after.json").read_text())
+        self.assertTrue(
+            any(
+                x["boundary"] == "previous" and not x["same_file"]
+                for x in startup_after["final_rechecks"]
+            )
+        )
 
     def test_component_exception_and_final_startup_drift_remain_separate(self):
         for failure in ("component", "final_source", "component_and_final"):

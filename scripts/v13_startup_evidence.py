@@ -2,8 +2,11 @@
 
 from __future__ import annotations
 
+import hashlib
 import importlib.machinery
 import importlib.util
+import os
+import stat
 import sys
 from pathlib import Path
 
@@ -22,15 +25,101 @@ WARNING = (
 )
 
 
+def raw_field(value):
+    if type(value) is str and len(value) > 4096:
+        return {"prefix": value[:4096], "length": len(value), "oversize": True}
+    return dynamic.scalar(value)
+
+
+def path_evidence(filename, limit=4096, allow_missing=False):
+    """Capture one finite lexical alias and its strict, bounded referent."""
+    result = {
+        "path": raw_field(filename),
+        "startup_path": True,
+        "limit": limit,
+        "allow_missing": allow_missing,
+    }
+    try:
+        if type(filename) is not str or len(filename) > 4096:
+            raise ValueError("Invalid bounded startup filename")
+        path = Path(filename)
+        if not path.is_absolute():
+            raise ValueError("Startup filename must be absolute")
+        before_link = path.lstat()
+        result["kind"] = (
+            "symlink"
+            if stat.S_ISLNK(before_link.st_mode)
+            else "regular"
+            if stat.S_ISREG(before_link.st_mode)
+            else "other"
+        )
+        result["link_target"] = str(path.readlink()) if path.is_symlink() else None
+        canonical = path.resolve(strict=True)
+        result["resolved_path"] = str(canonical)
+        before = canonical.stat()
+        if not stat.S_ISREG(before.st_mode):
+            raise ValueError("Startup referent must be a regular file")
+        if before.st_size > limit:
+            raise ValueError("Startup file exceeds bounded read")
+        with canonical.open("rb") as stream:
+            opened = os.fstat(stream.fileno())
+            raw = stream.read(limit + 1)
+            closed = os.fstat(stream.fileno())
+        if len(raw) > limit:
+            raise ValueError("Startup file exceeds bounded read")
+        result.update(sha256=hashlib.sha256(raw).hexdigest(), bytes=len(raw))
+        after = canonical.stat()
+        after_link = path.lstat()
+        fields = ("st_dev", "st_ino", "st_size", "st_mtime_ns", "st_mode")
+        result["stable_during_read"] = (
+            all(
+                getattr(before, k) == getattr(s, k)
+                for s in (opened, closed, after)
+                for k in fields
+            )
+            and all(getattr(before_link, k) == getattr(after_link, k) for k in fields)
+            and path.resolve(strict=True) == canonical
+            and len(raw) == after.st_size
+        )
+        result["status"] = "ok" if result["stable_during_read"] else "changed"
+    except Exception as exc:  # noqa: BLE001 - preserve all sibling candidates
+        if (
+            isinstance(exc, FileNotFoundError)
+            and allow_missing
+            and "kind" not in result
+        ):
+            result.update(status="absent", kind="absent", link_target=None)
+        else:
+            result.update(status="unreadable", error=p.error(exc))
+    return result
+
+
+def same_path(first, second):
+    return first.get("status") in ("ok", "absent") and all(
+        first.get(key) == second.get(key)
+        for key in (
+            "status",
+            "path",
+            "kind",
+            "link_target",
+            "resolved_path",
+            "sha256",
+            "bytes",
+        )
+    )
+
+
 def spec_evidence(spec):
     if spec is None:
         return None
     raw = dynamic.dictionary(spec)
     return {
-        "name": dynamic.scalar(raw.get("name")),
-        "origin": dynamic.scalar(raw.get("origin")),
-        "cached": dynamic.scalar(raw.get("_cached")),
+        "name": raw_field(raw.get("name")),
+        "origin": raw_field(raw.get("origin")),
+        "cached": raw_field(raw.get("_cached")),
         "loader_type": dynamic.type_name(raw.get("loader")),
+        "loader_name": raw_field(dynamic.dictionary(raw.get("loader")).get("name")),
+        "loader_path": raw_field(dynamic.dictionary(raw.get("loader")).get("path")),
         "has_location": raw.get("_set_fileattr"),
     }
 
@@ -49,9 +138,7 @@ def observe(
     modules = dict(sys.modules) if modules is None else dict(modules)
     hooks = list(sys.meta_path) if hooks is None else list(hooks)
     resolver = importlib.util.find_spec if resolver is None else resolver
-    base_prefix = Path(
-        sys.base_prefix if base_prefix is None else base_prefix
-    ).resolve()
+    base_prefix = Path(sys.base_prefix if base_prefix is None else base_prefix)
     expected_source = expected_source or {"sha256": SOURCE_SHA, "bytes": SOURCE_BYTES}
     result = {
         "accepted": False,
@@ -170,57 +257,119 @@ def observe(
             }
         )
     else:
+        specs = {}
+        for name in ("sitecustomize", "wrapt"):
+
+            def capture_spec(name=name):
+                specs[name] = resolver(name)
+                result[name + "_spec"] = spec_evidence(specs[name])
+
+            attempt(name + "_spec", capture_spec)
 
         def inspect_source():
-            spec = resolver("sitecustomize")
-            result["sitecustomize_spec"] = spec_evidence(spec)
-            wrapt = resolver("wrapt")
-            result["wrapt_spec"] = spec_evidence(wrapt)
-            if any(result["memberships"].values()) or wrapt is not None:
-                raise ValueError("Customization/wrapt present or resolvable")
-            if earlier_pip_check.get("returncode") != 0:
-                raise ValueError("Earlier pip check unsuccessful")
+            spec = specs.get("sitecustomize")
+            checks = {
+                "Customization/wrapt present or resolvable": not any(
+                    result["memberships"].values()
+                )
+                and specs.get("wrapt") is None,
+                "Earlier pip check unsuccessful": earlier_pip_check.get("returncode")
+                == 0,
+            }
             if spec is None:
                 result["kind"] = "explicit_absence"
-                if earlier_pip_check.get("stderr") != "":
-                    raise ValueError("Absent customization has earlier warning")
-                return
-            result["kind"] = "reviewed_early_failure"
-            fields = dynamic.dictionary(spec)
-            origin = fields.get("origin")
-            loader = fields.get("loader")
-            if fields.get("name") != "sitecustomize" or not isinstance(origin, str):
-                raise ValueError("Customization spec differs")
-            path = Path(origin).resolve()
-            if (
-                path != base_prefix / "lib" / "python3.13" / "sitecustomize.py"
-                or type(loader) is not importlib.machinery.SourceFileLoader
-                or loader.name != "sitecustomize"
-                or Path(loader.path).resolve() != path
-            ):
-                raise ValueError("Customization selected path/loader differs")
-            if path.stat().st_size > 4096:
-                raise ValueError("Customization source exceeds bounded read")
-            identity = p.fingerprint(path)
-            result["source"] = identity
-            result["tracked"][str(path)] = identity
-            if identity.get("status") != "ok" or any(
-                identity.get(k) != v for k, v in expected_source.items()
-            ):
-                raise ValueError("Customization source differs")
-            cache = Path(importlib.util.cache_from_source(str(path)))
-            result["cache"] = {
-                "path": str(cache),
-                "exists": cache.exists(),
-                "selection_not_execution_history": True,
-            }
-            if cache.exists():
-                if cache.stat().st_size > 1048576:
-                    raise ValueError("Customization cache exceeds bounded read")
-                result["cache"]["identity"] = p.fingerprint(cache)
-                result["tracked"][str(cache)] = result["cache"]["identity"]
-            if earlier_pip_check.get("stderr") != WARNING:
-                raise ValueError("Earlier-process early failure witness differs")
+                checks["Absent customization has earlier warning"] = (
+                    earlier_pip_check.get("stderr") == ""
+                )
+            else:
+                result["kind"] = "reviewed_early_failure"
+                fields = dynamic.dictionary(spec)
+                loader = fields.get("loader")
+                loader_fields = dynamic.dictionary(loader)
+                expected = str(base_prefix / "lib" / "python3.13" / "sitecustomize.py")
+                paths = result["paths"] = {}
+
+                def track(identity):
+                    filename = identity.get("path")
+                    if type(filename) is str:
+                        result["tracked"].setdefault(filename, identity)
+
+                for role, filename in (
+                    ("selected", fields.get("origin")),
+                    ("expected", expected),
+                    ("loader", loader_fields.get("path")),
+                ):
+                    identity = paths[role] = path_evidence(filename)
+                    track(identity)
+                    if identity.get("resolved_path"):
+                        referent = path_evidence(identity["resolved_path"])
+                        identity["referent"] = referent
+                        track(referent)
+                    if identity.get("status") != "ok":
+                        result["errors"].append(
+                            {
+                                "boundary": role + "_path",
+                                "message": "Startup path observation failed",
+                                "detail": identity.get("error"),
+                            }
+                        )
+                result["source"] = paths["selected"]
+
+                def inspect_cache():
+                    filename = loader_fields.get("path")
+                    if (
+                        type(filename) is not str
+                        or len(filename) > 4096
+                        or not Path(filename).is_absolute()
+                    ):
+                        raise ValueError("Invalid lexical cache source filename")
+                    cache = importlib.util.cache_from_source(filename)
+                    identity = path_evidence(cache, limit=1048576, allow_missing=True)
+                    result["cache"] = {
+                        "path": cache,
+                        "exists": identity.get("status") != "absent",
+                        "identity": identity,
+                        "source_filename": filename,
+                        "selection_not_execution_history": True,
+                    }
+                    track(identity)
+                    if identity.get("status") not in ("ok", "absent"):
+                        raise ValueError("Customization cache observation failed")
+
+                attempt("cache", inspect_cache)
+                checks.update(
+                    {
+                        "Customization spec differs": fields.get("name")
+                        == "sitecustomize",
+                        "Customization lexical origin differs": fields.get("origin")
+                        == expected,
+                        "Customization loader type differs": type(loader)
+                        is importlib.machinery.SourceFileLoader,
+                        "Customization loader name differs": loader_fields.get("name")
+                        == "sitecustomize",
+                        "Customization lexical loader filename differs": loader_fields.get(
+                            "path"
+                        )
+                        == expected,
+                        "Customization canonical identities differ": all(
+                            x.get("status") == "ok"
+                            and x.get("resolved_path")
+                            == paths["expected"].get("resolved_path")
+                            for x in paths.values()
+                        ),
+                        "Customization source differs": all(
+                            paths["selected"].get(k) == v
+                            for k, v in expected_source.items()
+                        ),
+                        "Earlier-process early failure witness differs": earlier_pip_check.get(
+                            "stderr"
+                        )
+                        == WARNING,
+                    }
+                )
+            for message, passed in checks.items():
+                if not passed:
+                    result["errors"].append({"boundary": "source", "message": message})
 
         attempt("source", inspect_source)
     result["complete_observation"] = (
@@ -231,12 +380,18 @@ def observe(
         ("previous", (previous or {}).get("tracked", {})),
     ):
         for path, original in entries.items():
-            actual = p.fingerprint(path)
+            actual = (
+                path_evidence(path, original["limit"], original["allow_missing"])
+                if original.get("startup_path")
+                else p.fingerprint(path)
+            )
             result["final_rechecks"].append(
                 {
                     "boundary": boundary,
                     "path": path,
-                    "same_file": p.same_file(original, actual),
+                    "same_file": same_path(original, actual)
+                    if original.get("startup_path")
+                    else p.same_file(original, actual),
                     "actual": actual,
                 }
             )
