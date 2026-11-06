@@ -16,6 +16,20 @@ import v13_fullmodel_contract as contract
 import v13_provenance_probe as p
 
 MODES = {"default": False, "strict": True}
+POLICY_BOOLEANS = {
+    "deterministic",
+    "warn_only",
+    "fill_uninitialized_memory",
+    "effective_fill",
+    "inductor_present",
+    "inductor_deterministic",
+}
+POLICY_ENVIRONMENT = {
+    "CUBLAS_WORKSPACE_CONFIG",
+    "TORCHINDUCTOR_DETERMINISTIC",
+    "FLA_DISABLE_BACKEND_DISPATCH",
+}
+POLICY_DERIVATIVES = {"deterministic", "effective_fill", "inductor_deterministic"}
 
 
 def policy(torch):
@@ -70,29 +84,49 @@ def loaded_state(model, modules):
     }
 
 
+def verify_policy(value, expected):
+    """Validate the nine observed fields and three source-defined derivatives."""
+    if (
+        not isinstance(value, dict)
+        or set(value) != POLICY_BOOLEANS | POLICY_ENVIRONMENT
+    ):
+        raise ValueError("Outer policy field inventory differs")
+    if any(type(value[key]) is not bool for key in POLICY_BOOLEANS):
+        raise ValueError("Outer policy boolean type differs")
+    if any(
+        value[key] is not None and not isinstance(value[key], str)
+        for key in POLICY_ENVIRONMENT
+    ):
+        raise ValueError("Outer policy environment type differs")
+    if (
+        value["deterministic"] is not expected
+        or value["warn_only"] is not False
+        or value["effective_fill"]
+        is not (expected and value["fill_uninitialized_memory"])
+        or value["inductor_present"] is not True
+        or value["inductor_deterministic"] is not expected
+    ):
+        raise ValueError("Outer deterministic policy or checked derivative differs")
+    return {key: item for key, item in value.items() if key not in POLICY_DERIVATIVES}
+
+
+def verify_mode_policies(records, expected):
+    """Require exact policy equality at set, before and after boundaries."""
+    if set(records) != {"set", "before", "after"}:
+        raise ValueError("Outer policy boundary inventory differs")
+    for value in records.values():
+        verify_policy(value, expected)
+        if value != records["set"]:
+            raise ValueError("Outer policy changed within mode")
+    return records["set"]
+
+
 def verify_policies(default, strict):
-    """Compare recorded outer policy, retaining the derived effective-fill value."""
-    normalized = []
-    for value, expected in ((default, False), (strict, True)):
-        if (
-            value["deterministic"] is not expected
-            or value["warn_only"] is not False
-            or value["effective_fill"]
-            is not bool(expected and value["fill_uninitialized_memory"])
-        ):
-            raise ValueError("Outer deterministic policy or derived fill differs")
-        normalized.append(
-            {
-                key: item
-                for key, item in value.items()
-                if key not in {"deterministic", "effective_fill"}
-            }
-        )
+    """Compare both modes after validating their exact policy derivatives."""
+    normalized = [verify_policy(default, False), verify_policy(strict, True)]
     if normalized[0] != normalized[1]:
-        raise ValueError(
-            "Outer policies differ outside registered mode and derived fill"
-        )
-    return {"equal_except_mode_and_derived_fill": True}
+        raise ValueError("Outer policies differ outside checked derivatives")
+    return {"equal_except_checked_derivatives": True}
 
 
 def execute_mode(
@@ -475,8 +509,16 @@ def run_pair(args, *, run=subprocess.run):
         summary["actual_initial"] = contract.compare_initial(*actual)
         summary["outer_policy"] = verify_policies(
             *[
-                json.loads((output / mode / "policy-before.json").read_text())
-                for mode in MODES
+                verify_mode_policies(
+                    {
+                        phase: json.loads(
+                            (output / mode / f"policy-{phase}.json").read_text()
+                        )
+                        for phase in ("set", "before", "after")
+                    },
+                    expected,
+                )
+                for mode, expected in MODES.items()
             ]
         )
         summary["complete"] = all(row["complete"] for row in summary["modes"])

@@ -37,7 +37,10 @@ def policy(strict=False):
         "fill_uninitialized_memory": True,
         "effective_fill": strict,
         "inductor_present": True,
-        "inductor_deterministic": False,
+        "inductor_deterministic": strict,
+        "CUBLAS_WORKSPACE_CONFIG": None,
+        "TORCHINDUCTOR_DETERMINISTIC": None,
+        "FLA_DISABLE_BACKEND_DISPATCH": None,
     }
 
 
@@ -197,8 +200,12 @@ class PairTests(unittest.TestCase):
             )
             observed_policy = policy(mode == "strict")
             if failure == "policy" and mode == "strict":
-                observed_policy["inductor_deterministic"] = True
-            p.atomic(output / "policy-before.json", observed_policy)
+                observed_policy["inductor_deterministic"] = False
+            for phase in ("set", "before", "after"):
+                p.atomic(output / f"policy-{phase}.json", observed_policy)
+            if failure == "within-mode-policy" and mode == "strict":
+                observed_policy["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+                p.atomic(output / "policy-after.json", observed_policy)
             if failure == "missing-summary" and mode == "default":
                 (output / "summary.json").unlink()
             return subprocess.CompletedProcess(
@@ -234,14 +241,87 @@ class PairTests(unittest.TestCase):
         self.assertTrue(result["modes"][1]["complete"])
 
     def test_cross_mode_mismatches_refuse(self):
-        for failure in ("loaded-state", "actual-state", "duplicate-a0", "policy"):
+        for failure in (
+            "loaded-state",
+            "actual-state",
+            "duplicate-a0",
+            "policy",
+            "within-mode-policy",
+        ):
             with self.subTest(failure=failure):
                 self.assertFalse(self.case(failure)["complete"])
 
 
 class PolicyTests(unittest.TestCase):
-    def test_only_registered_mode_and_derived_fill_differ(self):
+    def test_only_three_checked_derivatives_differ(self):
         self.assertTrue(fullmodel.verify_policies(policy(), policy(True)))
+
+    def test_each_missing_or_extra_policy_field_refuses(self):
+        for key in policy():
+            with self.subTest(key=key):
+                value = policy(True)
+                del value[key]
+                with self.assertRaises(ValueError):
+                    fullmodel.verify_policies(policy(), value)
+        value = {**policy(True), "extra": None}
+        with self.assertRaises(ValueError):
+            fullmodel.verify_policies(policy(), value)
+
+    def test_non_boolean_policy_fields_refuse(self):
+        for key in fullmodel.POLICY_BOOLEANS:
+            for substitute in (None, 0, 1, "false", [], {}):
+                with self.subTest(key=key, substitute=substitute):
+                    value = policy(True)
+                    value[key] = substitute
+                    with self.assertRaises(ValueError):
+                        fullmodel.verify_policies(policy(), value)
+
+    def test_wrong_mode_and_inductor_derivatives_refuse(self):
+        for strict in (False, True):
+            for key in ("deterministic", "effective_fill", "inductor_deterministic"):
+                with self.subTest(strict=strict, key=key):
+                    value = policy(strict)
+                    value[key] = not strict
+                    with self.assertRaises(ValueError):
+                        fullmodel.verify_policy(value, strict)
+        for key in ("inductor_present", "warn_only"):
+            value = policy(True)
+            value[key] = not value[key]
+            with self.assertRaises(ValueError):
+                fullmodel.verify_policy(value, True)
+
+    def test_changed_or_invalid_environment_refuses(self):
+        for key in fullmodel.POLICY_ENVIRONMENT:
+            for substitute in ("changed", 0, False, [], {}):
+                with self.subTest(key=key, substitute=substitute):
+                    value = policy(True)
+                    value[key] = substitute
+                    with self.assertRaises(ValueError):
+                        fullmodel.verify_policies(policy(), value)
+
+    def test_shared_fill_and_environment_are_preserved(self):
+        default, strict = policy(), policy(True)
+        for value in (default, strict):
+            value["fill_uninitialized_memory"] = False
+            value["effective_fill"] = False
+            value["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+        self.assertTrue(fullmodel.verify_policies(default, strict))
+
+    def test_all_three_mode_boundaries_are_required_and_exact(self):
+        records = {phase: policy(True) for phase in ("set", "before", "after")}
+        self.assertEqual(fullmodel.verify_mode_policies(records, True), policy(True))
+        for phase in records:
+            with self.subTest(phase=phase):
+                missing = dict(records)
+                del missing[phase]
+                with self.assertRaises(ValueError):
+                    fullmodel.verify_mode_policies(missing, True)
+                changed = {key: dict(value) for key, value in records.items()}
+                changed[phase]["FLA_DISABLE_BACKEND_DISPATCH"] = "1"
+                with self.assertRaises(ValueError):
+                    fullmodel.verify_mode_policies(changed, True)
+        with self.assertRaises(ValueError):
+            fullmodel.verify_mode_policies({**records, "extra": policy(True)}, True)
 
     def test_wrong_effective_fill_refuses(self):
         value = policy(True)
