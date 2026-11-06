@@ -1,8 +1,8 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T07:45:28+07:00; main codex/lifemate-autopilot; disk411GiB; sourcec646f7b/state74dfae9 published.
+- Updated: 2026-11-06T07:48:20+07:00; main codex/lifemate-autopilot; disk410GiB; sourcec646f7b/state7d31811 published.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: ARCH independent T035 provenance/source review; no repair/rerun/model authority.
-- T035 terminal: mismatch_observed_before_install; finished=True; 0.020392GPU-h. outputs/v13-eng/t035-launch-01/terminal-handoff.json.
+- Next: ARCH loader-semantics decision/new approved scope; no repair/rerun/model authority.
+- T035 ARCH KEEP provenance: beforeinstall root mismatch persists3boundaries; sole source diff CUDA search priority. outputs/v13-arch/t035-terminal-review-01/report.json.
 - Running: no GPU or Mac model jobs; T035 acc6 claim closed; no arithmetic/model/targets in this diagnostic.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
@@ -21,7 +21,7 @@
 - T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035measuredProvenance.
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance.
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve old snapshots and protected paths; bus atomic under mkdir lock; no evaluation labels on Kaggle.
 - Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
