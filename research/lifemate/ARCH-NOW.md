@@ -1,5 +1,5 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T08:53:48+07:00; disk403GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T08:58:37+07:00; disk403GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
 - Current:T037 exact1e107cd3/4223049d privateT4x2 component submitted acc6v1 at08:51:18.
 - Next: review compact terminal handoff after ENG status>=09:01:18; independent reader frozen.
@@ -22,7 +22,7 @@
 - T005 teacher pilot REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale/student use.
 - T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
-- Phase0/1 complete:14-step candidate pipeline,62sources,4dossiers. No v13 gain or Phase3/4 completion.
+- Phase0/1 complete:14-step candidate pipeline,63sources,4dossiers. No v13 gain or Phase3/4 completion.
 - T037 source: officialMarkupSafe3.0.4 exact1f512743/13354B; dynamicversion via metadata; rawabsence preserved.
 - BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
