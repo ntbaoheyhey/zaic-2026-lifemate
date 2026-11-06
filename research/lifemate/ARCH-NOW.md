@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T07:11:35+07:00; disk 420 GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T07:21:05+07:00; disk 420 GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T034 acc6 running; signedzero/presence localsummary corrections independently reviewed; terminal reviewer ready.
-- Next: review T034 terminal handoff with outputs/v13-arch/t034-terminal-review-01/review.py; decisionbranches/tensorinterpretation prepared.
-- ENG T034 acc6 privatev1 submitted07:05:51; nextstatus>=07:15:51. No active ARCH model jobs.
+- Current: T034 decided pre-arithmetic activeTorch RECORD mismatch; zero component routes; exact hash/size absent.
+- Next: review ENG T035 provenance-only CPU observer; preinstall/postinstall/preimport/postimport, no repair/arithmetic.
+- No active ARCH model jobs; ENG T034 terminalERROR07:16:01, claimclosed,0.0138639GPU-h; T035CPUapproved.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
 - T032 >=90%gate deprioritizes single-antecedent expansion;0wrongtool/argumentproposals; no scale/training.
@@ -22,8 +22,8 @@
 - T005 teacher pilot REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale/student use.
 - T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
-- Phase0/1 complete:14-step candidate pipeline,57 source records,4 dossiers. No v13 gain or Phase3/4 completion.
+- Phase0/1 complete:14-step candidate pipeline,60 source records,4 dossiers. No v13 gain or Phase3/4 completion.
 - Living pipeline consolidated current evidence/gates; inference table unchanged. Draft team docs updated; T020 snapshot remains historical.
 - BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules last audited04:38: one ARCH hourly+one ENG hourly active,6legacy paused. ENG heartbeat current.
-- last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027/T028 running(CPU); T029..033 decided. T034 running(exactGPU).
+- last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027/T028 running(CPU); T029..034 decided; T035 approved(CPU).
