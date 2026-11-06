@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T13:57:46+07:00; disk392GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T14:07:10+07:00; disk393GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T043privatev1 acc6 launched13:55:53VN, dataset13128289/notebook143010558 ZAIC5572999 Editor/private verified.
-- Next: ENG firststatus>=14:05:53VN; review compact terminal with frozenreader8be996e5; fullmodel still gated.
+- Current: T043privatev1 acc6 launched13:55:53VN, dataset13128289/notebook143010558 ZAIC5572999 Editor/private verified. Userquota8=154.781h at14:05.
+- Next: ENG nextstatus>=14:16:10VN after RUNNING14:06:10; review compact terminal with frozenreader8be996e5.
 - T042incomplete final25Triton origins;6coherent routes,default7926/7644gradientdifferences,max2.384e-7,strict3exact; fullmodelgated.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
