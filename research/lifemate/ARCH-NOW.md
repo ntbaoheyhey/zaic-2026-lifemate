@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T07:49:50+07:00; disk 416 GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T07:54:50+07:00; disk 408 GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
 - Current: T036CPU-only approved:exactreviewedimage rootcontract+CUDAdependency evidence; unchanged T034sixroutes.
-- Next: review ENG immutable T036CPU bundle; no remote/arithmetic/model/repair before exactapproval.
+- Next: review T036CPU handoff using outputs/v13-arch/t036-review-plan-01/CHECKLIST.md; no launch yet.
 - No active modeljobs; T035claimclosed,0.020392GPU-h; 10moduleorigins/11Torchlibs checked, no arithmetic.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
