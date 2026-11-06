@@ -209,7 +209,7 @@ class DynamicModuleTests(unittest.TestCase):
 
     def test_raw_parent_and_singleton_evidence_survives_all_bad_specs(self):
         case = self.fixture()
-        for name in dynamic.NAMES:
+        for name in dynamic.LEGACY_NAMES:
             case.modules[name].__spec__ = object()
         report = case.observe(require_dynamic=True)
         self.assertFalse(report["accepted"])

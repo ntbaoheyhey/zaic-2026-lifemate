@@ -34,7 +34,57 @@ EXTENSIONS = frozenset(
         "_distributed_rpc",
     )
 )
-NAMES = frozenset(BACKENDS) | frozenset(DISPATCHERS) | EXTENSIONS
+LEGACY_NAMES = frozenset(BACKENDS) | frozenset(DISPATCHERS) | EXTENSIONS
+NATIVE_PARENTS = {
+    "torch._C._acc": "torch._C",
+    "torch._C._aoti": "torch._C",
+    "torch._C._cpu": "torch._C",
+    "torch._C._cudart": "torch._C",
+    "torch._C._cudnn": "torch._C",
+    "torch._C._cusparselt": "torch._C",
+    "torch._C._distributed": "torch._C",
+    "torch._C._dynamo": "torch._C",
+    "torch._C._dynamo.autograd_compiler": "torch._C._dynamo",
+    "torch._C._dynamo.eval_frame": "torch._C._dynamo",
+    "torch._C._dynamo.guards": "torch._C._dynamo",
+    "torch._C._dynamo.utils": "torch._C._dynamo",
+    "torch._C._export": "torch._C",
+    "torch._C._export.pt2_archive_constants": "torch._C._export",
+    "torch._C._fft": "torch._C",
+    "torch._C._functionalization": "torch._C",
+    "torch._C._functorch": "torch._C",
+    "torch._C._instruction_counter": "torch._C",
+    "torch._C._itt": "torch._C",
+    "torch._C._jit": "torch._C",
+    "torch._C._jit_tree_views": "torch._C",
+    "torch._C._lazy": "torch._C",
+    "torch._C._lazy_ts_backend": "torch._C",
+    "torch._C._linalg": "torch._C",
+    "torch._C._monitor": "torch._C",
+    "torch._C._nativert": "torch._C",
+    "torch._C._nested": "torch._C",
+    "torch._C._nn": "torch._C",
+    "torch._C._nvtx": "torch._C",
+    "torch._C._onnx": "torch._C",
+    "torch._C._profiler": "torch._C",
+    "torch._C._return_types": "torch._C",
+    "torch._C._sparse": "torch._C",
+    "torch._C._special": "torch._C",
+    "torch._C._te": "torch._C",
+    "torch._C._verbose": "torch._C",
+    "torch._C.cpp": "torch._C",
+    "torch._C.cpp.nn": "torch._C.cpp",
+}
+NATIVE_EXPORTS = frozenset(NATIVE_PARENTS)
+REQUIRED_EXPORT_KEYS = {
+    "torch._C._dynamo.autograd_compiler": "compiled_autograd",
+}
+NATIVE_MEMBER = "torch/_C.cpython-313-x86_64-linux-gnu.so"
+SOURCE_HASHES = {
+    "torch/__init__.py": "0387d8b811b289287479c8bfdf4e1dac3a71b246f938d82da1331cf2dc8bf001",
+    "torch/_VF.py": "5c87e1f29223cef1b4c9259c392733e04d3aec31684fef1391c9801b9a189fde",
+}
+NAMES = LEGACY_NAMES | NATIVE_EXPORTS | {"torch._VF"}
 
 
 def dictionary(value):
@@ -135,6 +185,8 @@ def class_source(cls, module_name, class_name, defining_module, path):
 
 def bind(name, module, modules, site, bind_file, evidence):
     """Validate one explicitly reviewed object; caller preserves evidence on errors."""
+    if name in NATIVE_EXPORTS or name == "torch._VF":
+        return bind_export(name, module, modules, site, bind_file, evidence)
     fields = dictionary(module)
     evidence.update(raw=describe(module), bindings=[], kind="unknown_dynamic")
     if name in BACKENDS:
@@ -231,4 +283,191 @@ def bind(name, module, modules, site, bind_file, evidence):
             raise ValueError("Extension child file differs")
         source(parent, "torch._C", str(path.relative_to(site)))
         source(modules.get("torch"), "torch", "torch/__init__.py")
+    return evidence
+
+
+def namespace_module(fields):
+    """Represent only the ordinary origin fields retained in function globals."""
+    module = types.ModuleType("observed_namespace")
+    module.__dict__.clear()
+    module.__dict__.update(
+        (key, fields[key])
+        for key in ("__name__", "__file__", "__spec__")
+        if key in fields
+    )
+    return module
+
+
+def export_source(module, name, member, site, bind_file, evidence):
+    entry = {"module": name, "member": member, "raw": describe(module)}
+    evidence["bindings"].append(entry)
+    path = ordinary_origin(module, name)
+    if path != Path(site).resolve() / member:
+        raise ValueError("Export defining source differs")
+    binding = bind_file(path)
+    entry["binding"] = binding
+    if not binding["valid"] or {
+        owner["distribution"] for owner in binding["owners"]
+    } != {"torch"}:
+        raise ValueError("Export defining wheel owner differs")
+    expected = SOURCE_HASHES.get(member)
+    if expected is not None and any(
+        owner["upstream"]["sha256"] != expected for owner in binding["owners"]
+    ):
+        raise ValueError("Export reviewed source digest differs")
+    return path
+
+
+def absent_file(module):
+    missing = object()
+    return (
+        "__file__" not in dictionary(module)
+        and inspect.getattr_static(module, "__file__", missing) is missing
+    )
+
+
+def bind_export(name, module, modules, site, bind_file, evidence):
+    """Bind finite native exports or VF through observed static relationships."""
+    root = modules.get("torch")
+    core = modules.get("torch._C")
+    fields = dictionary(module)
+    evidence.update(
+        kind="native_export" if name in NATIVE_EXPORTS else "vf_wrapper",
+        raw=describe(module),
+        bindings=[],
+        root=describe(root),
+        native_root=describe(core),
+        root_export_same=dictionary(root).get("_C") is core and core is not None,
+        file_absent=absent_file(module),
+    )
+    if name in NATIVE_EXPORTS:
+        hops = []
+        child_name = name
+        while child_name != "torch._C":
+            parent_name = NATIVE_PARENTS[child_name]
+            parent = modules.get(parent_name)
+            child = modules.get(child_name)
+            matches = sorted(
+                key
+                for key, value in dictionary(parent).items()
+                if type(key) is str and value is child and child is not None
+            )
+            hops.append(
+                {
+                    "parent_registry_name": parent_name,
+                    "parent": describe(parent),
+                    "name": child_name,
+                    "registered": describe(child),
+                    "matching_keys": matches,
+                    "required_key": REQUIRED_EXPORT_KEYS.get(child_name),
+                    "file_absent": absent_file(child),
+                }
+            )
+            child_name = parent_name
+        evidence["hops"] = list(reversed(hops))
+        evidence["leaf_same"] = modules.get(name) is module
+    else:
+        cls = type(module)
+        class_fields = dictionary(cls)
+        methods = {}
+        method_objects = {}
+        for method_name in ("__init__", "__getattr__"):
+            method = class_fields.get(method_name)
+            method_objects[method_name] = method
+            record = {"type": type_name(method)}
+            methods[method_name] = record
+            if type(method) is types.FunctionType:
+                namespace = method.__globals__
+                record.update(
+                    module=method.__module__,
+                    qualname=method.__qualname__,
+                    filename=method.__code__.co_filename,
+                    defining=describe(namespace_module(namespace)),
+                    class_export_same=namespace.get("VFModule") is cls,
+                    torch_export_same=namespace.get("torch") is root,
+                )
+        init = method_objects["__init__"]
+        getter = method_objects["__getattr__"]
+        same_globals = (
+            type(init) is types.FunctionType
+            and type(getter) is types.FunctionType
+            and init.__globals__ is getter.__globals__
+        )
+        target = dictionary(core).get("_VariableFunctions")
+        evidence.update(
+            wrapper_export_same=dictionary(root).get("_VF") is module,
+            registry_same=modules.get(name) is module,
+            target_type=type_name(target),
+            actual_target_type=type_name(fields.get("vf")),
+            target_export_same=fields.get("vf") is target and target is not None,
+            class_identity=type_name(module),
+            bases=[
+                {"module": base.__module__, "qualname": base.__qualname__}
+                for base in cls.__bases__
+            ],
+            class_method_names=sorted(
+                k for k, v in class_fields.items() if type(v) is types.FunctionType
+            ),
+            methods=methods,
+            shared_method_globals=same_globals,
+        )
+
+    if (
+        fields.get("__name__") != name
+        or "__spec__" not in fields
+        or fields["__spec__"] is not None
+        or not evidence["file_absent"]
+    ):
+        raise ValueError("Export name/spec/file state differs")
+    if (
+        type(root) is not types.ModuleType
+        or type(core) is not types.ModuleType
+        or not evidence["root_export_same"]
+    ):
+        raise ValueError("Export root/native relationship differs")
+    export_source(root, "torch", "torch/__init__.py", site, bind_file, evidence)
+    export_source(core, "torch._C", NATIVE_MEMBER, site, bind_file, evidence)
+    if name in NATIVE_EXPORTS:
+        for hop in hops:
+            raw = hop["registered"]
+            if (
+                not hop["matching_keys"]
+                or (
+                    hop["required_key"] is not None
+                    and hop["required_key"] not in hop["matching_keys"]
+                )
+                or not hop["file_absent"]
+                or raw["name"] != hop["name"]
+                or raw["type"] != {"module": "builtins", "qualname": "module"}
+                or not raw["spec_present"]
+                or raw["spec"] is not None
+            ):
+                raise ValueError("Native export hop relationship differs")
+        if type(module) is not types.ModuleType or not evidence["leaf_same"]:
+            raise ValueError("Native export leaf identity differs")
+    else:
+        if (
+            cls.__module__ != name
+            or cls.__qualname__ != "VFModule"
+            or cls.__bases__ != (types.ModuleType,)
+            or not evidence["wrapper_export_same"]
+            or not evidence["registry_same"]
+            or not evidence["target_export_same"]
+            or not same_globals
+            or evidence["class_method_names"] != ["__getattr__", "__init__"]
+        ):
+            raise ValueError("VF class/export relationship differs")
+        namespace = init.__globals__
+        path = export_source(
+            namespace_module(namespace), name, "torch/_VF.py", site, bind_file, evidence
+        )
+        for method_name, record in methods.items():
+            if (
+                record.get("module") != name
+                or record.get("qualname") != "VFModule." + method_name
+                or Path(record["filename"]).resolve() != path
+                or not record["class_export_same"]
+                or not record["torch_export_same"]
+            ):
+                raise ValueError("VF method/globals source differs")
     return evidence
