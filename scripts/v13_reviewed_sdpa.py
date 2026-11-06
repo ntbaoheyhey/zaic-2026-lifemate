@@ -11,6 +11,26 @@ from v13_reviewed_image import accept_modules, cuda_evidence
 from v13_sdpa_diagnostic import run_component, verify_payload
 
 
+def guarded_component(output, operation, guard):
+    """Retain component and final source errors, including the last route."""
+    evidence = {"valid": False, "guard_attempted": False}
+    try:
+        return operation()
+    except Exception as exc:
+        evidence["component_error"] = p.error(exc)
+        raise
+    finally:
+        evidence["guard_attempted"] = True
+        try:
+            guard()
+            evidence["valid"] = True
+        except Exception as exc:
+            evidence["error"] = p.error(exc)
+            raise
+        finally:
+            p.atomic(Path(output) / "source-after.json", evidence)
+
+
 def execute(config, output, *, observe=None, dependency_observer=None, component=None):
     """Injected CPU observers test orchestration without public runtime imports."""
     output = Path(output)
@@ -156,8 +176,12 @@ def main():
                 if p.bounded_text(Path(path), p.LIMITS["image"]) != original_image:
                     raise ValueError("Reviewed image identity changed")
 
-        return run_component(
-            config["component"], output / "component", provenance_check=guard
+        return guarded_component(
+            output,
+            lambda: run_component(
+                config["component"], output / "component", provenance_check=guard
+            ),
+            guard,
         )
 
     result = execute(config, args.output, observe=observe, component=component)

@@ -348,6 +348,59 @@ class WrapperTests(unittest.TestCase):
         self.assertFalse(report["component_started"])
         self.assertEqual(self.calls, ["cuda-before"])
 
+    def guarded(self, mutation=False, operation_error=False):
+        source = self.base / "source.py"
+        source.write_bytes(b"approved source")
+        fingerprint = p.fingerprint(source)
+
+        def operation():
+            if mutation:
+                source.write_bytes(b"changed in final route")
+            if operation_error:
+                raise ValueError("component final route failed")
+            return {"complete": True, "classification": "artificial"}
+
+        def guard():
+            self.calls.append("final_guard")
+            if not p.same_file(fingerprint, p.fingerprint(source)):
+                raise ValueError("final source drift")
+
+        def deps(phase, previous):
+            self.calls.append(phase)
+            return {"valid": True}
+
+        with patch.object(wrapper, "accept_modules", return_value={"valid": True}):
+            return wrapper.execute(
+                {"packages": {}},
+                self.base / "guarded",
+                observe=lambda _: {},
+                dependency_observer=deps,
+                component=lambda output, runtime: wrapper.guarded_component(
+                    output, operation, guard
+                ),
+            )
+
+    def test_final_source_mutation_refuses_and_still_captures_post_cuda(self):
+        report = self.guarded(mutation=True)
+        self.assertFalse(report["complete"])
+        self.assertEqual(self.calls, ["cuda-before", "final_guard", "cuda-after"])
+        source = json.loads((self.base / "guarded/source-after.json").read_text())
+        self.assertFalse(source["valid"])
+        self.assertIn("final source drift", source["error"]["message"])
+
+    def test_final_guard_runs_after_component_error_and_preserves_both_errors(self):
+        report = self.guarded(mutation=True, operation_error=True)
+        self.assertFalse(report["complete"])
+        source = json.loads((self.base / "guarded/source-after.json").read_text())
+        self.assertIn("component_error", source)
+        self.assertIn("error", source)
+        self.assertEqual(self.calls[-1], "cuda-after")
+
+    def test_final_unchanged_source_has_durable_acceptance(self):
+        self.assertTrue(self.guarded()["complete"])
+        source = json.loads((self.base / "guarded/source-after.json").read_text())
+        self.assertTrue(source["guard_attempted"] and source["valid"])
+
 
 if __name__ == "__main__":
     unittest.main()

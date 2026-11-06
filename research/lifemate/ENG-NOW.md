@@ -1,9 +1,9 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T07:59:47+07:00; main codex/lifemate-autopilot; disk404GiB; sourceaf76c8e published.
+- Updated: 2026-11-06T08:19:49+07:00; main codex/lifemate-autopilot; disk403GiB; source8e82a67 published.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: ARCH exact T036f34f8ae7/f0718ea5 review; publish rawRECORD correction. No launch/repair/model authority.
+- Next: ARCH exact T036f9d25898/beefa999 review; publish finalboundary correction. No launch/repair/model authority.
 - T035 ARCH KEEP provenance: beforeinstall root mismatch persists3boundaries; sole source diff CUDA search priority. outputs/v13-arch/t035-terminal-review-01/report.json.
-- Running: no GPU/Macmodel; T036 CPU17focused/1071full-data7skips/CPU2/preflight4/RuffPASS;72CPUtorch reused. outputs/v13-eng/t036-cpu-02/report.json.
+- Running: no GPU/Macmodel; T036 CPU20focused/1074full-data7skips/CPU2/preflight4/RuffPASS;72CPUtorch reused. outputs/v13-eng/t036-cpu-03/report.json.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
 - T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
