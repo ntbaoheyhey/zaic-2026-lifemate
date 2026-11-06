@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T12:55:47+07:00; disk395GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T13:28:43+07:00; disk395GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T042acc6 privatev1 launched12:50:08VN;85ff99b5/6491c375/8349e75a+9filecollector verified;ZAIC Editor/private both.
-- Next: ENG status>=13:00:08VN then frozen terminalreview at outputs/v13-arch/t042-terminal-review-01/review.py;52mandatoryobjects.
-- T037:10files/400354B;13maps partial;13ownerbindingsmatch/1conflict; MarkupSafeaccepted; no activejob.
+- Current: T043CPU-only approved finite25Triton parent/key/native contracts;sourcefixture25shapes/25refusals;52Torch preserved.
+- Next: review ENG exact T043observer/package/collector; mandatory25finalinventory, rawfailure capture; no launchyet.
+- T042incomplete final25Triton origins;6coherent routes,default7926/7644gradientdifferences,max2.384e-7,strict3exact; fullmodelgated.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
 - T032 >=90%gate deprioritizes single-antecedent expansion;0wrongtool/argumentproposals; no scale/training.
@@ -22,7 +22,7 @@
 - T005 teacher pilot REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale/student use.
 - T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
-- Phase0/1 complete:14-step candidate pipeline,80sources,4dossiers. No v13 gain or Phase3/4 completion.
+- Phase0/1 complete:14-step candidate pipeline,92sources,4dossiers. No v13 gain or Phase3/4 completion.
 - BEST main200+MMR Kaggle30.557644;A30 unverified. NewZAIC private resources auto-share group5572999 Editor both;see kaggle/ZAIC-SHARING.md.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..041decided;T042running; soleopenclaimENGacc6.
+- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..042decided;T043approvedCPU; noopenclaims.
