@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T07:21:05+07:00; disk 420 GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T07:27:50+07:00; disk 420 GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
 - Current: T034 decided pre-arithmetic activeTorch RECORD mismatch; zero component routes; exact hash/size absent.
-- Next: review ENG T035 provenance-only CPU observer; preinstall/postinstall/preimport/postimport, no repair/arithmetic.
-- No active ARCH model jobs; ENG T034 terminalERROR07:16:01, claimclosed,0.0138639GPU-h; T035CPUapproved.
+- Next: review ENG T035 CPU handoff using outputs/v13-arch/t035-review-plan-01/CHECKLIST.md; no repair/arithmetic.
+- No active ARCH model jobs; ENG T034 terminalERROR07:16:01, claimclosed,0.0138639GPU-h; T035CPU preparation acknowledged07:22:55.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
 - T032 >=90%gate deprioritizes single-antecedent expansion;0wrongtool/argumentproposals; no scale/training.
