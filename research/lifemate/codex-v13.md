@@ -147,3 +147,7 @@ The user removed the run limits so that both sessions can work at full speed. **
 5. **Irreversible or outward actions:** no merge to `main`, no force-push, no spending, no portal submission. Everything on Kaggle stays private, and the user shares it with the group "Zalo AI Challenge 2026".
 
 - **Not allowed:** merge to `main`, force-push, spending money, portal submission, helpers or subagents, browser control, absolute paths in committed files. Run unittest + Ruff before every code commit. The model and parameter audit is repeated for every changed artifact.
+
+### 5c. Automatic private ZAIC sharing (06/11, standing user instruction)
+
+This supersedes the older manual group-sharing reminders above. Use Kaggle API/SDK with separate external credentials per account and verify the authenticated resource owner. After every private notebook push or dataset creation/version, immediately grant **Zalo AI Challenge 2026** (group ID `5572999`) Editor access for both resource types, preserving existing principals and ownership. Read IAM and metadata back to confirm group access and private status; save receipts. Existing valid credentials do not require another permission request or browser step. Follow `kaggle/ZAIC-SHARING.md`. Scope is the exact ZAIC resources being created or updated; portal submission remains with the user. Sharing does not authorize another job or change a ticket's execution gates.

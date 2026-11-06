@@ -6,7 +6,8 @@
 - Shared bus `outputs/handoff/v13`: acquire `.lockdir`, reread latest state, write tmp+atomic replace. Preserve prior decisions and ticket history.
 - Use sources and measured loss groups; preregister exact tests before approval. No duplicate experiment when prior artifacts already answer it.
 - Section5b removes run/account/retry/time caps. Keep one GPU job/account with claim lock; one model job on Mac with model lock; disk floor60GiB and protected paths.
-- Preserve train/heldout/dev partitions; no dev-B/validation/public selection, no labels on Kaggle, no hidden-state inference. Keep Kaggle private.
+- Preserve train/heldout/dev partitions; no dev-B/validation/public selection or evaluation-label upload, no hidden-state inference. TRAIN-only targets on private Kaggle are user-authorized by the shared receipt.
+- Kaggle create/version/push uses per-account API/SDK credentials and verified owner; immediately grant ZAIC group5572999 Editor for both notebook/dataset, preserve other access, verify IAM+private metadata. Follow kaggle/ZAIC-SHARING.md; no repeated approval/browser step while credentials work.
 - Competition: LLM<5B,total<6B,context<=16384,offline,one ToolEnv,actual calls,watchdog30; pre-cutoff public models/data and suitable licence.
 - No helpers/subagents/browser, merge to main, force-push, spending or portal submission. Do not modify ENG worktree/NOW/claims.
 - Commit/push only ARCH files to this branch. Before code commits run full unittest with LIFEMATE_DATA_ROOT and Ruff; never commit data/audio/weights/predictions/secrets or absolute paths.

@@ -1,5 +1,5 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T09:54:38+07:00; disk403GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T09:56:24+07:00; disk403GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
 - Current:T039625759d9/223a88db running acc6v1 since09:48:18; nextstatus>=09:58:18.
 - Next: on ENG terminalhandoff run frozen t039-terminal-review-01/review.py; conditional full-model selectors prepared, no new gate.
@@ -23,7 +23,7 @@
 - T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
 - Phase0/1 complete:14-step candidate pipeline,73sources,4dossiers. No v13 gain or Phase3/4 completion.
-- T038 acceptedCPU:19pins/15focused/CPU2/preflight4; no oldstackremote. T039 exactcomponent approved;65-wheel closure accepted.
+- BEST main200+MMR Kaggle30.557644;A30 unverified. NewZAIC private resources auto-share group5572999 Editor both;see kaggle/ZAIC-SHARING.md.
 - BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
 - last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..037decided;T038decidedCPU;T039runningExactComponent.
