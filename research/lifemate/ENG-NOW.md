@@ -1,7 +1,7 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T09:41:35+07:00; main codex/lifemate-autopilot; disk403GiB; T039 CPU02 review pending.
+- Updated: 2026-11-06T09:43:17+07:00; main codex/lifemate-autopilot; disk403GiB; T039 source5a2b46a published, PR7 verified.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: normal source publication and ARCH exact CPU02 decision; no remote launch approval.
+- Next: ARCH exact CPU02 decision; source5a2b46a published and draftPR7 verified; no remote launch approval.
 - T037 ARCHdecided: pre-arithmetic genuine cuDNN sharedpath conflict;13mapping prefix,0routes,claimclosed; no ABI/cause claim.
 - Running: T039 CPU preparation only; no GPU/Mac model jobs or open claims; no launch authority.
 - T039 CPU02 625759d9/223a88db:65officialmetadata/37directpins;33focused/1128full-data7skips/CPU2/preflight4/Ruff PASS.
@@ -13,8 +13,7 @@
 - T028 report: outputs/v13-eng/t028-occurrence-02/report.json; corrected CPU accepted by ARCH; no model/target transfer/train.
 - T028 new619 tokens: 619/619 full IDs/offsets equal5.22.1/5.13.0; ARCH accepted16pins/independentretoken; original2450 proofs reused.
 - T028 slots9107fa98 ARCH accepted:619gold repeats449sources; control83274 vs treatment84915 targets; original2450prefix/178ASR exact.
-- Gates: T033 numerical issue; separate12000 probe forT028; user TRAIN-only Kaggle-target clarification now pending; exact execution approval.
-- Gates remain: T033 numerical issue; separate actual12000 probe for T028; explicit TRAIN target route; exact package/notebook execution approval.
+- Gates remain: T033 numerical issue; separate actual12000 probe for T028; TRAIN-only private target route authorized; exact transferpreflight; exact package/notebook execution approval.
 - T032 ARCH DEPRIORITIZE:47/50 proxy94,97actualcalls,0errors/timeouts,P9515.719s; no scale or training.
 - T005 ARCH REJECT:100pilot,30automatic/22env/19novel; original20manual audit11pass8fail1ambiguous.
 - T007 ARCH REJECT:heldout33.728042->26.305820,delta-7.422222 CI[-11.866667,-3.288889]; train57.55->49.55.
@@ -22,7 +21,7 @@
 - T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038runningCPU.
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039runningCPU02review.
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve old snapshots and protected paths; bus atomic under mkdir lock; no evaluation labels on Kaggle.
 - Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
