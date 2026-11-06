@@ -1,10 +1,10 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T13:44:01+07:00; main codex/lifemate-autopilot; disk391GiB; T043 immutable CPU01 ready.
+- Updated: 2026-11-06T13:56:13+07:00; main codex/lifemate-autopilot; disk392GiB; T043privatev1 running.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: publish T043 source and freeze compact Triton collector for ARCH review.
+- Next: T043 acc6 status at/after2026-11-06T14:05:53+07:00; frozen terminal collection and ARCH review.
 - T043453bdf32/bc408af8:56focused/1176full-data7skips/CPU2/4layouts/RuffPASS,21of23members exactT042 plus1new.
-- Running: noGPU or Macmodel jobs; T042acc6 claimclosed.
-- T042 independently decided incomplete at final25Triton bindings; six routes/defaultvariation/strictexact raw evidence retained.
+- Running: T043acc6 privatev1 at2026-11-06T13:55:53+07:00; ZAIC5572999 Editor/private verified for both resources.
+- T043453bdf32/bc408af8:56focused/1176full-data7skips/CPU2/4layouts/RuffPASS;10filecollector66branches;21inheritedmembers.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
 - T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
@@ -21,7 +21,7 @@
 - T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043runningCPU
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043runningGPU
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots/protectedpaths; bus atomic. TRAIN-only private allowed; auto ZAICgroup5572999 Editor both + readback per kaggle/ZAIC-SHARING.md.
 - Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
