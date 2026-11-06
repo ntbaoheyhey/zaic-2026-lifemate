@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T06:53:45+07:00; disk 419 GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T07:03:58+07:00; disk 419 GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T028 corrected9cfe08d1 occurrence CPU accepted; T034 isolated SDPA CPU preparation running.
-- Next: review T034 exact component/provenance CPU package when ENG hands it off.
+- Current: T034 exact34dfc8df/92f10d2b isolatedGPU approved; NumPyinternalversion audit fixed, runtime unchanged.
+- Next: follow ENG launch/terminal handoff for T034; prepare independent component/origin terminal review.
 - ENG T033 acc6 claim is done; no active ARCH model jobs. T028 CPU occurrence integration accepted.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -26,4 +26,4 @@
 - Living pipeline consolidated current evidence/gates; inference table unchanged. Draft team docs updated; T020 snapshot remains historical.
 - BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules last audited04:38: one ARCH hourly+one ENG hourly active,6legacy paused. ENG heartbeat current.
-- last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027/T028 running(CPU); T029..033 decided. T034 running(CPU).
+- last_seen: T001..013 decided; T014 running(CPU); T015..026 decided; T027/T028 running(CPU); T029..033 decided. T034 approved(exactGPU).
