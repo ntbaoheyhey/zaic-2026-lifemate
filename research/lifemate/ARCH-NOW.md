@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree .worktrees/train on codex/lifemate-train, updated 2026-11-06T18:23:13+07:00, disk380GiB.
+- ARCH worktree .worktrees/train on codex/lifemate-train, updated 2026-11-06T19:06:12+07:00, disk379GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT. ARCH owns reviews and decisions. Preserve ENG worktree and claims.
-- Current T045 utility and T047 launcher CPU observers pending. T046 accepted80tests/128boolean cases.
-- Next review separate immutable T045/T047 components before a combined numerical package ticket.
-- T044 decided incomplete provenance, 62files verified. Both modes reject cuda_utils before actual A0 or numerical routes. All493selectors pass.
+- Current T045 CPU03 needs4current-hook checks (buildcache/backendcompile/buildimpl/cacheclass);19tests/6source/3freshprocess routes pass.
+- Next review correctedT045 and T047, then activate generated-combination-draft-01 after both decisions;15baselinepins frozen.
+- T046 accepted80tests/128boolean cases; independent policy reader7positives/413refusals. T044 actualA0/numerical absent.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -25,6 +25,6 @@
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
 - Phase0/1 complete:14-step candidate pipeline,102sources,4dossiers. No v13 gain or Phase3/4 completion.
 - BEST main200+MMR Kaggle30.557644. A30 unverified. Private ZAIC resources auto-share group5572999 Editor per kaggle/ZAIC-SHARING.md.
-- Quota17:46VN150.100372/240GPU-h. Acc5 external plannerfit RUNNING with unknown claim. Reset07Nov07:00VN. Receipt outputs/v13-eng/quota-user-20261106-174638/report.json.
+- Quota19:00VN149.472430/240GPU-h;acc5 external claim preserved;reset07Nov07:00VN;outputs/v13-arch/quota-user-20261106-1901/report.json.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen T001..013decided, T014runningCPU, T015..026decided, T027/T028runningCPU, T029..044decided, T045runningCPU/T046decided/T047approvedCPU. External acc5 claim preserved.
+- last_seen T001..013decided, T014runningCPU, T015..026decided, T027/T028runningCPU, T029..044decided, T045runningCPU/T046decided/T047runningCPU. External acc5 claim preserved.
