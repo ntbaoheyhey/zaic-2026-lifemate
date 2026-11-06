@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T09:29:39+07:00; disk403GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T09:37:50+07:00; disk403GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current:T039 metadata65/37direct/2.61GiB acceptedCPU; exact isolated-runtime wrapper/provenance pending.
-- Next: review T039 immutable CPU package/tests; no external launch or model readiness yet.
+- Current:T039CPU review found outside-fixed-root skipped (accepted9/10); ENG correction requested.
+- Next: verify T039 fixed-root refusals/installer receipt in immutable CPU package; external gate closed.
 - T037:10files/400354B;13maps partial;13ownerbindingsmatch/1conflict; MarkupSafeaccepted; no activejob.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
