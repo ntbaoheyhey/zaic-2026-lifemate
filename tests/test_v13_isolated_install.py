@@ -69,7 +69,14 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(observed["args"], ["literal;no-shell", "--value", "a b"])
 
     def case(
-        self, fail_hook=False, fail_install=False, fail_check=False, missing_child=False
+        self,
+        fail_hook=False,
+        fail_install=False,
+        fail_check=False,
+        missing_child=False,
+        child_stderr="",
+        fail_child=False,
+        startup_kind="explicit_absence",
     ):
         temp = tempfile.TemporaryDirectory()
         self.addCleanup(temp.cleanup)
@@ -124,16 +131,19 @@ class InstallerTests(unittest.TestCase):
                             "complete": True,
                             "readiness_granted": False,
                             "classification": "non_reproduction_on_fixture",
+                            "startup_kind": startup_kind,
                         }
                     )
                 )
-            fail = (step == "install" and fail_install) or (
-                step == "check" and fail_check
+            fail = (
+                (step == "install" and fail_install)
+                or (step == "check" and fail_check)
+                or (step == "child" and fail_child)
             )
             return types.SimpleNamespace(
                 returncode=int(fail),
                 stdout="No broken requirements found.\n" if step == "check" else "",
-                stderr="",
+                stderr=child_stderr if step == "child" else "",
             )
 
         config = {"ticket": "T-039", "purpose": "isolated-official-CUDA13-SDPA"}
@@ -172,6 +182,34 @@ class InstallerTests(unittest.TestCase):
         result, events = self.case(fail_hook=True)
         self.assertFalse(result["complete"])
         self.assertNotIn("create", events)
+
+    def test_actual_child_startup_error_invalidates_complete_child(self):
+        result, events = self.case(child_stderr="Error in sitecustomize\n")
+        self.assertIn("child", events)
+        self.assertFalse(result["complete"])
+        self.assertIn("startup error", result["error"]["message"])
+
+    def test_later_library_stderr_survives_actual_child_startup_check(self):
+        result, _ = self.case(child_stderr="Profiler diagnostic\n")
+        self.assertTrue(result["complete"])
+        self.assertEqual(
+            result["actual_child_startup_witness"]["later_stderr_preserved"],
+            "Profiler diagnostic\n",
+        )
+
+    def test_failed_child_retains_separate_final_startup_witness(self):
+        result, _ = self.case(
+            fail_child=True,
+            startup_kind="reviewed_early_failure",
+            child_stderr=installer.startup.WARNING + "Traceback: component failed\n",
+        )
+        self.assertFalse(result["complete"])
+        self.assertTrue(result["actual_child_startup_witness"]["accepted"])
+        self.assertEqual(
+            result["actual_child_startup_witness"]["later_stderr_preserved"],
+            "Traceback: component failed\n",
+        )
+        self.assertIn("component-child", result["error"]["message"])
 
     def test_install_and_pip_check_failure_block_child(self):
         for option in ({"fail_install": True}, {"fail_check": True}):

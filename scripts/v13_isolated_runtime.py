@@ -12,6 +12,7 @@ import sys
 from importlib import metadata
 from pathlib import Path
 
+import v13_dynamic_modules as dynamic
 import v13_native_inventory as n
 import v13_provenance_probe as p
 import v13_reviewed_image as r
@@ -259,6 +260,7 @@ def observe(
     maps_reader=None,
     driver_reader=r.driver_version,
     previous=None,
+    require_dynamic=False,
 ):
     """Complete independent attempts, then strict acceptance; no arithmetic."""
     output, site = Path(output), Path(site).resolve()
@@ -373,84 +375,154 @@ def observe(
                 report["errors"].append(
                     {"message": "Fixed public module scope missing"}
                 )
+            if require_dynamic and not dynamic.NAMES <= set(current_modules):
+                report["errors"].append(
+                    {
+                        "message": "Fixed dynamic module scope missing",
+                        "missing": sorted(dynamic.NAMES - set(current_modules)),
+                    }
+                )
             for name, module in sorted(current_modules.items()):
-                origin = getattr(module, "__file__", None)
-                if name in p.MODULES and (
-                    not origin or not Path(origin).resolve().is_relative_to(site)
-                ):
-                    report["modules"].append(
-                        {
+                try:
+                    raw = dynamic.describe(module)
+                    if name in dynamic.NAMES:
+                        item = {
                             "name": name,
-                            "path": origin,
+                            "path": raw["file"],
+                            "raw": raw,
                             "accepted": False,
-                            "error": {
-                                "message": "Fixed public module missing/outside isolated origin"
-                            },
                         }
-                    )
-                    continue
-                if not origin:
-                    for entry in getattr(module, "__path__", ()):
-                        path = Path(entry).resolve()
-                        if (
-                            "site-packages" in path.parts
-                            or "dist-packages" in path.parts
-                        ) and not path.is_relative_to(site):
-                            report["modules"].append(
-                                {
-                                    "name": name,
-                                    "path": str(path),
-                                    "accepted": False,
-                                    "error": {"message": "Outside-venv namespace path"},
-                                }
+                        report["modules"].append(item)
+                        try:
+
+                            def bind_dynamic_file(path):
+                                tracked[str(path)] = p.fingerprint(path)
+                                return bound_origin(
+                                    path, required, rows, handles, owners, site
+                                )
+
+                            dynamic.bind(
+                                name,
+                                module,
+                                current_modules,
+                                site,
+                                bind_dynamic_file,
+                                item,
                             )
-                    continue
-                path = Path(origin).resolve()
-                # Observe every active wheel file; reject outside-site third-party roots.
-                if not path.is_relative_to(site):
-                    standard = Path(sys.base_prefix).resolve() / "lib"
-                    payload = Path(__file__).resolve().parent
-                    if (
-                        "site-packages" in path.parts
-                        or "dist-packages" in path.parts
-                        or (
-                            not path.is_relative_to(standard) and path.parent != payload
-                        )
+                            item["accepted"] = True
+                        except Exception as exc:  # noqa: BLE001
+                            item["error"] = p.error(exc)
+                        continue
+                    fields = dynamic.dictionary(module)
+                    origin = fields.get("__file__")
+                    if name in p.MODULES and (
+                        not origin or not Path(origin).resolve().is_relative_to(site)
                     ):
                         report["modules"].append(
                             {
                                 "name": name,
-                                "path": str(path),
+                                "path": origin,
+                                "raw": raw,
+                                "kind": "ordinary",
                                 "accepted": False,
                                 "error": {
-                                    "message": "Outside-venv active wheel module"
+                                    "message": "Fixed public module missing/outside isolated origin"
                                 },
                             }
                         )
-                    continue
-                item = {"name": name, "path": str(path), "accepted": False}
-                report["modules"].append(item)
-                try:
-                    spec = getattr(module, "__spec__", None)
-                    if (
-                        not spec
-                        or not spec.origin
-                        or Path(spec.origin).resolve() != path
-                    ):
-                        raise ValueError("Module/spec origins differ")
-                    item["binding"] = bound_origin(
-                        path, required, rows, handles, owners, site
+                        continue
+                    if not origin:
+                        namespace = fields.get("__path__", ())
+                        if name.startswith("torch.") and not namespace:
+                            report["modules"].append(
+                                {
+                                    "name": name,
+                                    "path": None,
+                                    "raw": raw,
+                                    "kind": "unknown_dynamic",
+                                    "accepted": False,
+                                    "error": {
+                                        "message": "Unknown dynamic object without origin"
+                                    },
+                                }
+                            )
+                        for entry in namespace:
+                            path = Path(entry).resolve()
+                            if (
+                                "site-packages" in path.parts
+                                or "dist-packages" in path.parts
+                            ) and not path.is_relative_to(site):
+                                report["modules"].append(
+                                    {
+                                        "name": name,
+                                        "path": str(path),
+                                        "raw": raw,
+                                        "kind": "namespace",
+                                        "accepted": False,
+                                        "error": {
+                                            "message": "Outside-venv namespace path"
+                                        },
+                                    }
+                                )
+                        continue
+                    path = Path(origin).resolve()
+                    # Observe every active wheel file; reject outside-site third-party roots.
+                    if not path.is_relative_to(site):
+                        standard = Path(sys.base_prefix).resolve() / "lib"
+                        payload = Path(__file__).resolve().parent
+                        if (
+                            "site-packages" in path.parts
+                            or "dist-packages" in path.parts
+                            or (
+                                not path.is_relative_to(standard)
+                                and path.parent != payload
+                            )
+                        ):
+                            report["modules"].append(
+                                {
+                                    "name": name,
+                                    "path": str(path),
+                                    "raw": raw,
+                                    "kind": "ordinary",
+                                    "accepted": False,
+                                    "error": {
+                                        "message": "Outside-venv active wheel module"
+                                    },
+                                }
+                            )
+                        continue
+                    item = {
+                        "name": name,
+                        "path": str(path),
+                        "raw": raw,
+                        "kind": "ordinary",
+                        "accepted": False,
+                    }
+                    report["modules"].append(item)
+                    try:
+                        dynamic.ordinary_origin(module)
+                        item["binding"] = bound_origin(
+                            path, required, rows, handles, owners, site
+                        )
+                        if not item["binding"]["valid"]:
+                            raise ValueError("Active module wheel binding failed")
+                        if name in p.MODULES and {
+                            owner["distribution"] for owner in item["binding"]["owners"]
+                        } != {p.MODULES[name]}:
+                            raise ValueError("Fixed module distribution differs")
+                        tracked[str(path)] = p.fingerprint(path)
+                        item["accepted"] = True
+                    except Exception as exc:  # noqa: BLE001
+                        item["error"] = p.error(exc)
+                except Exception as exc:  # noqa: BLE001 - keep later module/native evidence
+                    report["modules"].append(
+                        {
+                            "name": name,
+                            "accepted": False,
+                            "kind": "unresolved",
+                            "error": p.error(exc),
+                        }
                     )
-                    if not item["binding"]["valid"]:
-                        raise ValueError("Active module wheel binding failed")
-                    if name in p.MODULES and {
-                        owner["distribution"] for owner in item["binding"]["owners"]
-                    } != {p.MODULES[name]}:
-                        raise ValueError("Fixed module distribution differs")
-                    tracked[str(path)] = p.fingerprint(path)
-                    item["accepted"] = True
-                except Exception as exc:  # noqa: BLE001
-                    item["error"] = p.error(exc)
             fixed = [item for item in report["modules"] if item["name"] in p.MODULES]
             if len(fixed) != len(p.MODULES) or not all(
                 item["accepted"] for item in fixed

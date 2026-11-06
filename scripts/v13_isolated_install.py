@@ -16,6 +16,7 @@ from pathlib import Path
 
 import v13_isolated_runtime as isolated
 import v13_provenance_probe as p
+import v13_startup_evidence as startup
 from v13_runtime_lock import validate_closure, wheel_reference
 from v13_sdpa_diagnostic import verify_payload
 
@@ -163,7 +164,7 @@ def execute(bundle, approved, output, *, download=download_wheel, run=subprocess
     site = venv / "lib" / "python3.13" / "site-packages"
     wheels.mkdir()
 
-    def command(name, argv):
+    def command(name, argv, *, require_success=True):
         verify_payload(bundle, approved)
         result = run(
             argv,
@@ -183,7 +184,7 @@ def execute(bundle, approved, output, *, download=download_wheel, run=subprocess
         p.atomic(output / (name + ".json"), receipt)
         state["events"].append({"step": name, "returncode": result.returncode})
         p.atomic(output / "installer-summary.json", state)
-        if result.returncode != 0:
+        if require_success and result.returncode != 0:
             raise ValueError("Isolated subprocess failed: " + name)
         return receipt
 
@@ -238,10 +239,15 @@ def execute(bundle, approved, output, *, download=download_wheel, run=subprocess
                 output / "observation",
             ],
         )
-        command("component-child", argv)
+        child_receipt = command("component-child", argv, require_success=False)
         child_summary = json.loads(
             (output / "observation" / "summary.json").read_text()
         )
+        state["actual_child_startup_witness"] = startup.validate_child_stderr(
+            child_summary, child_receipt["stderr"]
+        )
+        if child_receipt["returncode"] != 0:
+            raise ValueError("Isolated subprocess failed: component-child")
         if not child_summary.get("complete") or child_summary.get("readiness_granted"):
             raise ValueError("Child result incomplete or outside scoped evidence")
         state["component_classification"] = child_summary["classification"]

@@ -9,6 +9,7 @@ from pathlib import Path
 
 import v13_isolated_runtime as isolated
 import v13_provenance_probe as p
+import v13_startup_evidence as startup
 from v13_runtime_lock import validate_closure
 from v13_sdpa_diagnostic import run_component, verify_payload
 
@@ -32,6 +33,7 @@ def execute(
         source_guard()
         device_gate()
         before = observe("before", None)
+        summary["startup_kind"] = before.get("startup", {}).get("kind")
         if not before["accepted"]:
             raise ValueError("Complete isolated provenance gate failed")
         summary["component_started"] = True
@@ -43,6 +45,8 @@ def execute(
     finally:
         try:
             after = observe("after", before)
+            if "startup_kind" not in summary:
+                summary["startup_kind"] = after.get("startup", {}).get("kind")
             summary["final_provenance_accepted"] = after["accepted"]
             if not after["accepted"]:
                 raise ValueError("Final isolated provenance gate failed")
@@ -95,6 +99,7 @@ def main():
     modules = {}
     active_sdpa = None
     source_snapshots = {}
+    startup_snapshots = {}
 
     def prepare():
         nonlocal active_sdpa
@@ -103,6 +108,11 @@ def main():
             isolated.process_evidence(args.venv, args.bundle, site),
         )
         p.atomic(args.output / "startup-state.json", isolated.startup_state(site))
+        initial_startup = startup.observe(pip_check)
+        p.atomic(args.output / "startup-preimport.json", initial_startup)
+        startup_snapshots.update(initial_startup["tracked"])
+        if not initial_startup["accepted"]:
+            raise ValueError("Inherited startup evidence gate failed")
         preimport = isolated.observe(
             closure,
             references,
@@ -127,6 +137,11 @@ def main():
                 raise ValueError("Payload module origin changed")
         isolated.process_evidence(args.venv, args.bundle, site)
         isolated.startup_state(site)
+        current_startup = startup.observe(
+            pip_check, previous={"tracked": startup_snapshots}
+        )
+        if not current_startup["accepted"]:
+            raise ValueError("Inherited startup state/source changed")
         if (
             p.fingerprint(args.references)["sha256"] != args.references_sha
             or p.fingerprint(args.pip_check)["sha256"] != args.pip_check_sha
@@ -152,7 +167,15 @@ def main():
             site,
             args.output / (phase + ".json"),
             previous=previous,
+            require_dynamic=True,
         )
+        startup_result = startup.observe(
+            pip_check, previous={"tracked": startup_snapshots}
+        )
+        p.atomic(args.output / ("startup-" + phase + ".json"), startup_result)
+        result["startup"] = startup_result
+        result["accepted"] = result["accepted"] and startup_result["accepted"]
+        p.atomic(args.output / (phase + ".json"), result)
         if phase == "before":
             source_snapshots.update(
                 {
