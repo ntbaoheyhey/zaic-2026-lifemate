@@ -263,6 +263,7 @@ def observe(
     previous=None,
     require_dynamic=False,
     require_triton=False,
+    local_sources=None,
 ):
     """Complete independent attempts, then strict acceptance; no arithmetic."""
     output, site = Path(output), Path(site).resolve()
@@ -373,6 +374,14 @@ def observe(
         )
         if collect_active:
             current_modules = dict(sys.modules) if modules is None else dict(modules)
+            local_sources = local_sources or {}
+            if set(local_sources) - set(current_modules):
+                report["errors"].append(
+                    {
+                        "message": "Required immutable local module missing",
+                        "missing": sorted(set(local_sources) - set(current_modules)),
+                    }
+                )
             if not set(p.MODULES) <= set(current_modules):
                 report["errors"].append(
                     {"message": "Fixed public module scope missing"}
@@ -404,6 +413,41 @@ def observe(
             for name, module in sorted(current_modules.items()):
                 try:
                     raw = dynamic.describe(module)
+                    if name in local_sources:
+                        expected = local_sources[name]
+                        item = {
+                            "name": name,
+                            "path": raw["file"],
+                            "raw": raw,
+                            "kind": "immutable_local",
+                            "accepted": False,
+                        }
+                        report["modules"].append(item)
+                        try:
+                            path = Path(expected["path"]).resolve()
+                            actual = p.fingerprint(path)
+                            item["source"] = actual
+                            tracked[str(path)] = actual
+                            specification = getattr(module, "__spec__", None)
+                            if (
+                                module is not expected["module"]
+                                or Path(raw["file"]).resolve() != path
+                                or specification is None
+                                or Path(specification.origin).resolve() != path
+                                or Path(
+                                    specification.loader.get_filename(name)
+                                ).resolve()
+                                != path
+                                or actual.get("status") != "ok"
+                                or actual.get("sha256") != expected["sha256"]
+                            ):
+                                raise ValueError(
+                                    "Immutable local module binding differs"
+                                )
+                            item["accepted"] = True
+                        except Exception as exc:  # noqa: BLE001
+                            item["error"] = p.error(exc)
+                        continue
                     if name in dynamic.NAMES or name in triton_modules.NAMES:
                         item = {
                             "name": name,

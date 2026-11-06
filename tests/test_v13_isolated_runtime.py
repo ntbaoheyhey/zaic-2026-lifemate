@@ -3,6 +3,7 @@
 import base64
 import copy
 import csv
+import importlib.util
 import io
 import sys
 import tempfile
@@ -158,6 +159,88 @@ class IsolatedObservationTests(unittest.TestCase):
                 self.root / filename,
                 **options,
             )
+
+    def local_source(self):
+        path = self.root / "inner" / "immutable.py"
+        path.parent.mkdir()
+        path.write_text("VALUE = 17\n")
+        specification = importlib.util.spec_from_file_location("immutable", path)
+        module = importlib.util.module_from_spec(specification)
+        self.modules["immutable"] = module
+        return {
+            "immutable": {
+                "module": module,
+                "path": str(path),
+                "sha256": p.fingerprint(path)["sha256"],
+            }
+        }
+
+    def test_explicit_immutable_local_source_is_bound(self):
+        sources = self.local_source()
+        result = self.observe(local_sources=sources)
+        self.assertTrue(result["accepted"], result["errors"])
+        row = next(row for row in result["modules"] if row["name"] == "immutable")
+        self.assertEqual(row["kind"], "immutable_local")
+        self.assertTrue(row["accepted"])
+        self.assertEqual(row["source"]["sha256"], sources["immutable"]["sha256"])
+
+    def test_unknown_local_source_remains_rejected(self):
+        self.local_source()
+        result = self.observe()
+        self.assertFalse(result["accepted"])
+        self.assertFalse(
+            next(row for row in result["modules"] if row["name"] == "immutable")[
+                "accepted"
+            ]
+        )
+
+    def test_local_binding_refusals_retain_raw_source(self):
+        sources = self.local_source()
+        original = self.modules["immutable"]
+        for case in ("substitution", "sha", "spec", "loader"):
+            with self.subTest(case=case):
+                expected = {name: dict(value) for name, value in sources.items()}
+                specification = importlib.util.spec_from_file_location(
+                    "immutable", original.__file__
+                )
+                replacement = importlib.util.module_from_spec(specification)
+                self.modules["immutable"] = replacement
+                expected["immutable"]["module"] = replacement
+                if case == "substitution":
+                    expected["immutable"]["module"] = original
+                elif case == "sha":
+                    expected["immutable"]["sha256"] = "0" * 64
+                elif case == "spec":
+                    specification.origin = str(self.root / "wrong.py")
+                else:
+                    specification.loader = types.SimpleNamespace(
+                        get_filename=lambda _: str(self.root / "wrong.py")
+                    )
+                result = self.observe(case + ".json", local_sources=expected)
+                self.assertFalse(result["accepted"])
+                row = next(
+                    row for row in result["modules"] if row["name"] == "immutable"
+                )
+                self.assertFalse(row["accepted"])
+                self.assertIn("raw", row)
+                self.assertIn("source", row)
+
+    def test_missing_local_source_is_rejected(self):
+        sources = self.local_source()
+        del self.modules["immutable"]
+        result = self.observe(local_sources=sources)
+        self.assertFalse(result["accepted"])
+        self.assertTrue(
+            any(row.get("missing") == ["immutable"] for row in result["errors"])
+        )
+
+    def test_local_source_late_mutation_is_rejected(self):
+        sources = self.local_source()
+        before = self.observe("local-before.json", local_sources=sources)
+        Path(sources["immutable"]["path"]).write_text("VALUE = 18\n")
+        after = self.observe("local-after.json", local_sources=sources, previous=before)
+        self.assertFalse(after["accepted"])
+        self.assertTrue(any(not row["same_file"] for row in after["final_rechecks"]))
 
     def test_complete_metadata_active_modules_native_and_final_rechecks(self):
         before = set(sys.modules)

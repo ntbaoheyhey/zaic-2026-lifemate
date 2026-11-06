@@ -1,0 +1,293 @@
+"""T044 fresh-process lifecycle and durable errors with artificial callbacks."""
+
+import argparse
+import json
+import subprocess
+import sys
+import tempfile
+import types
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import v13_fullmodel as fullmodel
+import v13_fullmodel_contract as contract
+import v13_isolated_install as installer
+import v13_provenance_probe as p
+import v13_startup_evidence as startup
+
+
+def initial(strict=False):
+    return {
+        "tensors": {"adapter": {"finite": True, "sha256": "artificial"}},
+        "non_tensor_sha256": "artificial",
+        "devices": {},
+        "frozen": {},
+        "frozen_devices": {},
+        "metadata": {},
+        "flags": {"deterministic_algorithms": strict, "deterministic_warn_only": False},
+    }
+
+
+def policy(strict=False):
+    return {
+        "deterministic": strict,
+        "warn_only": False,
+        "fill_uninitialized_memory": True,
+        "effective_fill": strict,
+        "inductor_present": True,
+        "inductor_deterministic": False,
+    }
+
+
+class LifecycleTests(unittest.TestCase):
+    def case(self, failure=None, mode="strict"):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name) / "run"
+        events = []
+
+        def step(name):
+            events.append(name)
+            if name == failure:
+                raise ValueError("artificial " + name)
+
+        def observe(phase, previous, loaded):
+            step(phase)
+            return {"accepted": True, "startup": {"kind": "explicit_absence"}}
+
+        def operation():
+            step("operation")
+            return {
+                "passed_finite_protocol": True,
+                "diagnosis": {"classification": "artificial_exact"},
+            }
+
+        def capture():
+            step("capture")
+            return {"loaded": "artificial"}
+
+        result = fullmodel.execute_mode(
+            root,
+            mode,
+            prepare=lambda: step("prepare"),
+            load=lambda: step("load"),
+            capture=capture,
+            set_mode=lambda value: step("set:" + str(value)),
+            observe=observe,
+            guard=lambda: step("guard"),
+            operation=operation,
+        )
+        self.assertEqual(json.loads((root / "summary.json").read_text()), result)
+        return result, events, root
+
+    def test_fresh_load_and_capture_precede_mode_and_actual_core(self):
+        result, events, root = self.case()
+        self.assertTrue(result["complete"])
+        self.assertEqual(
+            events,
+            [
+                "prepare",
+                "guard",
+                "load",
+                "capture",
+                "set:True",
+                "before",
+                "guard",
+                "operation",
+                "after",
+                "guard",
+            ],
+        )
+        self.assertTrue((root / "loaded-initial.json").is_file())
+
+    def test_default_mode_explicitly_sets_false(self):
+        result, events, _ = self.case(mode="default")
+        self.assertTrue(result["complete"])
+        self.assertIn("set:False", events)
+
+    def test_each_early_failure_retains_independent_final_checks(self):
+        for failure in (
+            "prepare",
+            "guard",
+            "load",
+            "capture",
+            "set:True",
+            "before",
+            "operation",
+        ):
+            with self.subTest(failure=failure):
+                result, events, _ = self.case(failure)
+                self.assertFalse(result["complete"])
+                self.assertEqual(events[-2:], ["after", "guard"])
+                self.assertEqual(result["error"]["message"], "artificial " + failure)
+
+    def test_final_observer_failure_keeps_source_guard(self):
+        result, events, _ = self.case("after")
+        self.assertFalse(result["complete"])
+        self.assertTrue(result["final_sources_accepted"])
+        self.assertEqual(events[-1], "guard")
+
+    def test_output_reuse_refuses(self):
+        _, _, root = self.case()
+        with self.assertRaises(FileExistsError):
+            fullmodel.execute_mode(
+                root,
+                "default",
+                prepare=None,
+                load=None,
+                capture=None,
+                set_mode=None,
+                observe=None,
+                guard=None,
+                operation=None,
+            )
+
+    def test_unknown_mode_refuses_before_callbacks(self):
+        with self.assertRaises(ValueError):
+            self.case(mode="unknown")
+
+
+class PairTests(unittest.TestCase):
+    def case(self, failure=None):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        root = Path(temporary.name).resolve()
+        args = argparse.Namespace(
+            output=root / "observation",
+            bundle=root / "bundle",
+            approved_manifest_sha="artificial",
+            model=root / "model",
+            venv=root / "venv",
+            references=root / "references.json",
+            references_sha="artificial",
+            pip_check=root / "pip-check.json",
+            pip_check_sha="artificial",
+        )
+        args.pip_check.write_text("{}")
+        calls = []
+
+        def run(argv, **kwargs):
+            mode = argv[argv.index("--mode") + 1]
+            calls.append(mode)
+            self.assertEqual(argv[1], "-I")
+            self.assertEqual(argv[4], str(args.bundle))
+            self.assertFalse(kwargs["check"])
+            output = Path(argv[argv.index("--output") + 1])
+            output.mkdir()
+            child = {
+                "complete": not (failure == "default-error" and mode == "default"),
+                "startup_kind": "explicit_absence",
+            }
+            p.atomic(output / "summary.json", child)
+            loaded = {"identity": "shared"}
+            if failure == "loaded-state" and mode == "strict":
+                loaded["identity"] = "different"
+            p.atomic(output / "loaded-initial.json", loaded)
+            snapshot = initial(mode == "strict")
+            if failure == "actual-state" and mode == "strict":
+                snapshot["non_tensor_sha256"] = "different"
+            audit = [{"kind": "live_boundary", "boundary": "A0", "snapshot": snapshot}]
+            if failure == "duplicate-a0" and mode == "strict":
+                audit *= 2
+            (output / "diagnostic").mkdir()
+            (output / "diagnostic/audit.jsonl").write_text(
+                "".join(json.dumps(row) + "\n" for row in audit)
+            )
+            observed_policy = policy(mode == "strict")
+            if failure == "policy" and mode == "strict":
+                observed_policy["inductor_deterministic"] = True
+            p.atomic(output / "policy-before.json", observed_policy)
+            if failure == "missing-summary" and mode == "default":
+                (output / "summary.json").unlink()
+            return subprocess.CompletedProcess(
+                argv, 0 if child["complete"] else 1, "", ""
+            )
+
+        with (
+            patch.object(contract, "verify_inventory", return_value={}),
+            patch.object(
+                startup,
+                "observe",
+                return_value={"accepted": True, "kind": "explicit_absence"},
+            ),
+        ):
+            result = fullmodel.run_pair(args, run=run)
+        self.assertEqual(json.loads((args.output / "summary.json").read_text()), result)
+        self.assertEqual(calls, ["default", "strict"])
+        return result
+
+    def test_two_fresh_children_with_matching_actual_a0(self):
+        self.assertTrue(self.case()["complete"])
+
+    def test_default_failure_preserves_strict_attempt_and_both_results(self):
+        result = self.case("default-error")
+        self.assertFalse(result["complete"])
+        self.assertTrue(result["modes"][1]["complete"])
+        self.assertFalse(result["modes"][0]["complete"])
+
+    def test_missing_first_summary_still_runs_second_mode(self):
+        result = self.case("missing-summary")
+        self.assertFalse(result["complete"])
+        self.assertIn("error", result["modes"][0])
+        self.assertTrue(result["modes"][1]["complete"])
+
+    def test_cross_mode_mismatches_refuse(self):
+        for failure in ("loaded-state", "actual-state", "duplicate-a0", "policy"):
+            with self.subTest(failure=failure):
+                self.assertFalse(self.case(failure)["complete"])
+
+
+class PolicyTests(unittest.TestCase):
+    def test_only_registered_mode_and_derived_fill_differ(self):
+        self.assertTrue(fullmodel.verify_policies(policy(), policy(True)))
+
+    def test_wrong_effective_fill_refuses(self):
+        value = policy(True)
+        value["effective_fill"] = False
+        with self.assertRaises(ValueError):
+            fullmodel.verify_policies(policy(), value)
+
+    def test_other_policy_field_change_refuses(self):
+        value = policy(True)
+        value["fill_uninitialized_memory"] = False
+        value["effective_fill"] = False
+        with self.assertRaises(ValueError):
+            fullmodel.verify_policies(policy(), value)
+
+    def test_absent_inductor_stays_absent(self):
+        torch = types.SimpleNamespace(
+            are_deterministic_algorithms_enabled=lambda: True,
+            is_deterministic_algorithms_warn_only_enabled=lambda: False,
+            utils=types.SimpleNamespace(
+                deterministic=types.SimpleNamespace(fill_uninitialized_memory=True)
+            ),
+        )
+        with patch.dict(sys.modules, {"torch._inductor.config": None}):
+            observed = fullmodel.policy(torch)
+            self.assertFalse(observed["inductor_present"])
+            self.assertIsNone(observed["inductor_deterministic"])
+
+    def test_unknown_installer_child_refuses_before_output_creation(self):
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            patch.object(
+                installer,
+                "verify_payload",
+                return_value={
+                    "ticket": "T-039",
+                    "purpose": "isolated-official-CUDA13-SDPA",
+                },
+            ),
+        ):
+            output = Path(directory) / "output"
+            with self.assertRaises(ValueError):
+                installer.execute(
+                    directory, "artificial", output, child_script="unknown.py"
+                )
+            self.assertFalse(output.exists())
+
+
+if __name__ == "__main__":
+    unittest.main()

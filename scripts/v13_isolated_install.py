@@ -140,7 +140,16 @@ def install_commands(interpreter, venv, requirements):
     }
 
 
-def execute(bundle, approved, output, *, download=download_wheel, run=subprocess.run):
+def execute(
+    bundle,
+    approved,
+    output,
+    *,
+    download=download_wheel,
+    run=subprocess.run,
+    child_script="v13_isolated_sdpa.py",
+    child_arguments=(),
+):
     bundle, output = Path(bundle).resolve(), Path(output).resolve()
     config = verify_payload(bundle, approved)
     if (
@@ -148,6 +157,10 @@ def execute(bundle, approved, output, *, download=download_wheel, run=subprocess
         or config.get("purpose") != "isolated-official-CUDA13-SDPA"
     ):
         raise ValueError("Wrong isolated-runtime ticket scope")
+    if child_script not in {"v13_isolated_sdpa.py", "v13_fullmodel.py"}:
+        raise ValueError("Unregistered isolated child entry point")
+    if child_script == "v13_isolated_sdpa.py" and child_arguments:
+        raise ValueError("Component entry point takes no extra arguments")
     output.mkdir(parents=True, exist_ok=False)
     state = {
         "ticket": "T-039",
@@ -219,7 +232,7 @@ def execute(bundle, approved, output, *, download=download_wheel, run=subprocess
         argv = bootstrap_command(
             venv / "bin" / "python",
             bundle,
-            "v13_isolated_sdpa.py",
+            child_script,
             [
                 "--bundle",
                 bundle,
@@ -237,6 +250,7 @@ def execute(bundle, approved, output, *, download=download_wheel, run=subprocess
                 venv,
                 "--output",
                 output / "observation",
+                *child_arguments,
             ],
         )
         child_receipt = command("component-child", argv, require_success=False)

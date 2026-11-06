@@ -1,0 +1,552 @@
+"""T044 paired fresh-process full-model observations with immutable inner code."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import platform
+import subprocess
+import sys
+import sysconfig
+import time
+from pathlib import Path
+
+import v13_fullmodel_contract as contract
+import v13_provenance_probe as p
+
+MODES = {"default": False, "strict": True}
+
+
+def policy(torch):
+    """Observe imported configuration without imports or RNG draws."""
+    inductor = sys.modules.get("torch._inductor.config")
+    deterministic = torch.are_deterministic_algorithms_enabled()
+    fill = torch.utils.deterministic.fill_uninitialized_memory
+    return {
+        "deterministic": deterministic,
+        "warn_only": torch.is_deterministic_algorithms_warn_only_enabled(),
+        "fill_uninitialized_memory": fill,
+        "effective_fill": bool(deterministic and fill),
+        "inductor_present": inductor is not None,
+        "inductor_deterministic": None if inductor is None else inductor.deterministic,
+        "CUBLAS_WORKSPACE_CONFIG": os.environ.get("CUBLAS_WORKSPACE_CONFIG"),
+        "TORCHINDUCTOR_DETERMINISTIC": os.environ.get("TORCHINDUCTOR_DETERMINISTIC"),
+        "FLA_DISABLE_BACKEND_DISPATCH": os.environ.get("FLA_DISABLE_BACKEND_DISPATCH"),
+    }
+
+
+def loaded_state(model, modules):
+    """Hash the actual freshly loaded state before setting the treatment mode."""
+    torch = modules["torch"]
+    diagnostic = modules["v13_continuation_diagnostic"]
+    readiness = modules["v13_cuda_readiness"]
+    values = diagnostic.flatten(readiness.capture_initial(model))
+    return {
+        "tensors": {
+            name: {
+                "shape": list(value.shape),
+                "dtype": str(value.dtype),
+                "sha256": readiness.tensor_sha(value),
+                "finite": bool(torch.isfinite(value).all()),
+            }
+            for name, value in values.items()
+            if isinstance(value, torch.Tensor)
+        },
+        "non_tensor_sha256": readiness.value_sha(
+            {
+                name: value
+                for name, value in values.items()
+                if not isinstance(value, torch.Tensor)
+            }
+        ),
+        "placements": {
+            name: str(value.device) for name, value in model.named_parameters()
+        },
+        "frozen": readiness.frozen_fingerprint(model),
+        "frozen_devices": diagnostic.frozen_devices(model),
+        "flags": diagnostic.flags(model),
+        "policy": policy(torch),
+    }
+
+
+def verify_policies(default, strict):
+    """Compare recorded outer policy, retaining the derived effective-fill value."""
+    normalized = []
+    for value, expected in ((default, False), (strict, True)):
+        if (
+            value["deterministic"] is not expected
+            or value["warn_only"] is not False
+            or value["effective_fill"]
+            is not bool(expected and value["fill_uninitialized_memory"])
+        ):
+            raise ValueError("Outer deterministic policy or derived fill differs")
+        normalized.append(
+            {
+                key: item
+                for key, item in value.items()
+                if key not in {"deterministic", "effective_fill"}
+            }
+        )
+    if normalized[0] != normalized[1]:
+        raise ValueError(
+            "Outer policies differ outside registered mode and derived fill"
+        )
+    return {"equal_except_mode_and_derived_fill": True}
+
+
+def execute_mode(
+    output, mode, *, prepare, load, capture, set_mode, observe, guard, operation
+):
+    """Retain both independent final guards after any loading or route failure."""
+    if mode not in MODES:
+        raise ValueError("Unregistered comparison mode")
+    output = Path(output)
+    output.mkdir(parents=True, exist_ok=False)
+    summary = {
+        "ticket": "T-044",
+        "mode": mode,
+        "complete": False,
+        "readiness_granted": False,
+        "quality_claim": False,
+        "loaded": False,
+    }
+    started = time.monotonic()
+    before = None
+    try:
+        prepare()
+        guard()
+        load()
+        summary["loaded"] = True
+        p.atomic(output / "loaded-initial.json", capture())
+        set_mode(MODES[mode])
+        before = observe("before", None, True)
+        summary["startup_kind"] = before.get("startup", {}).get("kind")
+        if not before["accepted"]:
+            raise ValueError("Full-model active provenance gate failed")
+        guard()
+        summary["diagnostic_started"] = True
+        result = operation()
+        summary["finite_protocol_complete"] = result["passed_finite_protocol"]
+        summary["numerical_classification"] = result["diagnosis"]["classification"]
+    except Exception as exc:  # noqa: BLE001 - durable evidence precedes failure
+        summary["error"] = p.error(exc)
+    finally:
+        try:
+            after = observe("after", before, summary["loaded"])
+            summary.setdefault("startup_kind", after.get("startup", {}).get("kind"))
+            summary["final_provenance_accepted"] = after["accepted"]
+            if not after["accepted"]:
+                raise ValueError("Final full-model provenance gate failed")
+        except Exception as exc:  # noqa: BLE001
+            summary["final_provenance_error"] = p.error(exc)
+        try:
+            guard()
+            summary["final_sources_accepted"] = True
+        except Exception as exc:  # noqa: BLE001
+            summary["final_source_error"] = p.error(exc)
+        summary["complete"] = bool(
+            summary.get("finite_protocol_complete")
+            and summary.get("final_provenance_accepted")
+            and summary.get("final_sources_accepted")
+            and not any(key.endswith("error") for key in summary)
+        )
+        summary["classification"] = (
+            summary["numerical_classification"]
+            if summary["complete"]
+            else "incomplete_or_failed"
+        )
+        summary["seconds"] = time.monotonic() - started
+        p.atomic(output / "summary.json", summary)
+    return summary
+
+
+def run_child(args, inner, settings):
+    import v13_fullmodel_selectors as selectors
+    import v13_isolated_runtime as isolated
+    import v13_startup_evidence as startup
+    from v13_runtime_lock import validate_closure
+
+    bundle, output = args.bundle.resolve(), args.output
+    config, document, rows, plan = inner["v13_continuation_diagnostic"].verify_payload(
+        bundle / "inner"
+    )
+    closure = json.loads((bundle / "closure.json").read_text())
+    validate_closure(closure, (bundle / "requirements.txt").read_text())
+    effective = json.loads((bundle / "loader-manifest.json").read_text())
+    projection = contract.verify_loader(
+        config, effective, closure, settings["projection"]
+    )
+    if (
+        contract.sha256(bundle / "loader-manifest.json")
+        != settings["loader_manifest_sha256"]
+    ):
+        raise ValueError("Effective loader manifest pin differs")
+    references = json.loads(args.references.read_text())
+    pip_check = json.loads(args.pip_check.read_text())
+    site = args.venv.resolve() / "lib/python3.13/site-packages"
+    public = {}
+    state = {}
+    tracked = {}
+    startup_tracked = {}
+    local = contract.guard_inner(bundle / "inner", inner)
+    local = {name: {**row, "module": inner[name]} for name, row in local.items()}
+    original_calls = {
+        (name, function): getattr(inner[name], function)
+        for name, function in (
+            ("v13_continuation_diagnostic", "run_diagnostic"),
+            ("v13_cuda_readiness", "load_foundation"),
+            ("multi_epoch_cuda", "_publish"),
+            ("multi_epoch_cuda", "_restore"),
+        )
+    }
+
+    def guard():
+        contract.verify_inventory(bundle, args.approved_manifest_sha)
+        contract.guard_inner(bundle / "inner", inner)
+        for name, module in list(sys.modules.items()):
+            expected = bundle / (name + ".py")
+            if (
+                expected.is_file()
+                and Path(getattr(module, "__file__", "")).resolve() != expected
+            ):
+                raise ValueError("Outer module source identity changed")
+        isolated.process_evidence(args.venv, bundle, site)
+        isolated.startup_state(site)
+        if (
+            contract.sha256(args.references) != args.references_sha
+            or contract.sha256(args.pip_check) != args.pip_check_sha
+        ):
+            raise ValueError("Installer receipt changed")
+        for name, module in public.items():
+            if sys.modules.get(name) is not module:
+                raise ValueError("Fixed imported module replaced")
+        for (name, function), original in original_calls.items():
+            if getattr(inner[name], function) is not original:
+                raise ValueError("Original diagnostic callable replaced")
+        for path, original in tracked.items():
+            if not p.same_file(original, p.fingerprint(path)):
+                raise ValueError("Observed active source changed")
+        startup_result = startup.observe(
+            pip_check, previous={"tracked": startup_tracked}
+        )
+        if not startup_result["accepted"]:
+            raise ValueError("Startup source/state changed")
+
+    def prepare():
+        if (
+            contract.sha256(args.references) != args.references_sha
+            or contract.sha256(args.pip_check) != args.pip_check_sha
+        ):
+            raise ValueError("Pinned installer receipt differs before import")
+        if (
+            pip_check["returncode"] != 0
+            or pip_check["stdout"].strip() != "No broken requirements found."
+        ):
+            raise ValueError("Actual isolated pip check failed")
+        p.atomic(
+            output / "process.json", isolated.process_evidence(args.venv, bundle, site)
+        )
+        p.atomic(output / "startup-state.json", isolated.startup_state(site))
+        p.atomic(output / "loader-projection.json", projection)
+        initial = startup.observe(pip_check)
+        p.atomic(output / "startup-preimport.json", initial)
+        startup_tracked.update(initial["tracked"])
+        if not initial["accepted"]:
+            raise ValueError("Initial startup evidence failed")
+        preimport = isolated.observe(
+            closure, references, site, output / "preimport.json", collect_active=False
+        )
+        tracked.update(preimport["tracked"])
+        if not preimport["accepted"]:
+            raise ValueError("Preimport metadata failed")
+        public.update(isolated.import_fixed_modules())
+        torch = public["torch"]
+        if torch.cuda.device_count() != 2 or any(
+            torch.cuda.get_device_capability(index) != (7, 5)
+            or "T4" not in torch.cuda.get_device_name(index)
+            for index in range(2)
+        ):
+            raise ValueError("Exactly two T4 GPUs required")
+        p.atomic(
+            output / "gpus.json",
+            [
+                {
+                    "name": torch.cuda.get_device_name(index),
+                    "capability": list(torch.cuda.get_device_capability(index)),
+                }
+                for index in range(2)
+            ],
+        )
+
+    def load():
+        from transformers import AutoTokenizer
+
+        readiness = inner["v13_cuda_readiness"]
+        tokenizer = AutoTokenizer.from_pretrained(
+            args.model, local_files_only=True, trust_remote_code=False
+        )
+        p.atomic(
+            output / "tokenizer.json",
+            readiness.verify_runtime_tokenizer(
+                document, tokenizer, args.model, config["model_files"]
+            ),
+        )
+        state["tokenizer"] = tokenizer
+        model, audit = readiness.load_foundation(args.model, effective)
+        state["model"] = model
+        p.atomic(output / "load-audit.json", audit)
+
+    def set_mode(value):
+        torch = public["torch"]
+        torch.use_deterministic_algorithms(value, warn_only=False)
+        actual = policy(torch)
+        p.atomic(output / "policy-set.json", actual)
+        if actual["deterministic"] is not value or actual["warn_only"] is not False:
+            raise ValueError("Actual global policy differs")
+
+    def observe(phase, previous, loaded):
+        result = isolated.observe(
+            closure,
+            references,
+            site,
+            output / (phase + ".json"),
+            previous=previous,
+            require_dynamic=bool(public),
+            require_triton=phase == "after" and loaded,
+            local_sources=local,
+        )
+        initial = startup.observe(pip_check, previous={"tracked": startup_tracked})
+        p.atomic(output / ("startup-" + phase + ".json"), initial)
+        result["startup"] = initial
+        result["accepted"] = bool(result["accepted"] and initial["accepted"])
+        if "model" in state:
+            configured = selectors.observe(
+                state["model"],
+                state["tokenizer"],
+                config,
+                result,
+                local,
+                output / ("selectors-" + phase + ".json"),
+            )
+            result["selectors_accepted"] = configured["accepted"]
+            result["accepted"] &= configured["accepted"]
+            current = policy(public["torch"])
+            p.atomic(output / ("policy-" + phase + ".json"), current)
+            result["policy"] = current
+            if (
+                current["deterministic"] is not MODES[args.mode]
+                or current["warn_only"] is not False
+            ):
+                result["accepted"] = False
+            if previous is not None and current != previous.get("policy"):
+                result["accepted"] = False
+                result["policy_changed"] = True
+        if phase == "before":
+            tracked.update(
+                {
+                    path: row
+                    for path, row in result["tracked"].items()
+                    if ".so" not in Path(path).name
+                }
+            )
+        p.atomic(output / (phase + ".json"), result)
+        return result
+
+    def operation():
+        diagnostic = inner["v13_continuation_diagnostic"]
+        result = diagnostic.run_diagnostic(
+            state["model"],
+            [(row["tokens"], row["offset"]) for row in rows],
+            plan,
+            output / "diagnostic",
+            {"manifest_sha256": contract.INNER_MANIFEST_SHA},
+            device="cuda:0",
+            dtype=public["torch"].float16,
+        )
+        audit = [
+            json.loads(line)
+            for line in (output / "diagnostic/audit.jsonl").read_text().splitlines()
+        ]
+        p.atomic(output / "actual-initial.json", contract.actual_initial(audit))
+        return result
+
+    return execute_mode(
+        output,
+        args.mode,
+        prepare=prepare,
+        load=load,
+        capture=lambda: loaded_state(state["model"], {**inner, **public}),
+        set_mode=set_mode,
+        observe=observe,
+        guard=guard,
+        operation=operation,
+    )
+
+
+def run_pair(args, *, run=subprocess.run):
+    import v13_isolated_install as installer
+    import v13_isolated_runtime as isolated
+    import v13_startup_evidence as startup
+
+    output = args.output
+    output.mkdir(parents=True, exist_ok=False)
+    summary = {
+        "ticket": "T-044",
+        "complete": False,
+        "readiness_granted": False,
+        "quality_claim": False,
+        "modes": [],
+        "errors": [],
+    }
+    initial = startup.observe(json.loads(args.pip_check.read_text()))
+    p.atomic(output / "startup-parent.json", initial)
+    summary["startup_kind"] = initial.get("kind")
+    try:
+        if not initial["accepted"]:
+            raise ValueError("Pair parent startup evidence failed")
+        for mode in MODES:
+            row = {"mode": mode, "complete": False}
+            summary["modes"].append(row)
+            try:
+                contract.verify_inventory(args.bundle, args.approved_manifest_sha)
+                arguments = ["--role", "child", "--mode", mode, "--model", args.model]
+                for name in (
+                    "bundle",
+                    "approved_manifest_sha",
+                    "references",
+                    "references_sha",
+                    "pip_check",
+                    "pip_check_sha",
+                    "venv",
+                ):
+                    arguments.extend(
+                        ["--" + name.replace("_", "-"), getattr(args, name)]
+                    )
+                arguments.extend(["--output", output / mode])
+                argv = installer.bootstrap_command(
+                    args.venv / "bin/python", args.bundle, "v13_fullmodel.py", arguments
+                )
+                result = run(
+                    argv,
+                    env=isolated.child_environment(os.environ),
+                    cwd=output,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                )
+                receipt = {
+                    "argv": list(map(str, argv)),
+                    "returncode": result.returncode,
+                    "stdout": result.stdout,
+                    "stderr": result.stderr,
+                }
+                p.atomic(output / (mode + "-child.json"), receipt)
+                (output / (mode + "-child.log")).write_text(
+                    result.stdout + result.stderr
+                )
+                child = json.loads((output / mode / "summary.json").read_text())
+                row["startup_witness"] = startup.validate_child_stderr(
+                    child, result.stderr
+                )
+                row["summary"] = child
+                row["complete"] = (
+                    result.returncode == 0 and child.get("complete") is True
+                )
+            except Exception as exc:  # noqa: BLE001 - always attempt the other preregistered mode
+                row["error"] = p.error(exc)
+            p.atomic(output / "summary.json", summary)
+        loaded = [
+            json.loads((output / mode / "loaded-initial.json").read_text())
+            for mode in MODES
+        ]
+        summary["loaded_initial_equal"] = loaded[0] == loaded[1]
+        if not summary["loaded_initial_equal"]:
+            raise ValueError("Freshly loaded pre-mode states differ")
+        actual = []
+        for mode in MODES:
+            audit = [
+                json.loads(line)
+                for line in (output / mode / "diagnostic/audit.jsonl")
+                .read_text()
+                .splitlines()
+            ]
+            actual.append(contract.actual_initial(audit))
+        summary["actual_initial"] = contract.compare_initial(*actual)
+        summary["outer_policy"] = verify_policies(
+            *[
+                json.loads((output / mode / "policy-before.json").read_text())
+                for mode in MODES
+            ]
+        )
+        summary["complete"] = all(row["complete"] for row in summary["modes"])
+    except Exception as exc:  # noqa: BLE001
+        summary["errors"].append(p.error(exc))
+    finally:
+        try:
+            contract.verify_inventory(args.bundle, args.approved_manifest_sha)
+            final_startup = startup.observe(
+                json.loads(args.pip_check.read_text()), previous=initial
+            )
+            p.atomic(output / "startup-parent-final.json", final_startup)
+            if not final_startup["accepted"]:
+                raise ValueError("Pair parent final startup evidence failed")
+            summary["final_parent_sources_accepted"] = True
+        except Exception as exc:  # noqa: BLE001
+            summary["errors"].append(p.error(exc))
+            summary["complete"] = False
+        summary["classification"] = (
+            "paired_fullmodel_observed"
+            if summary["complete"]
+            else "incomplete_or_failed"
+        )
+        p.atomic(output / "summary.json", summary)
+    return summary
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--role", choices=("install", "pair", "child"), required=True)
+    parser.add_argument("--mode", choices=tuple(MODES))
+    for name in ("bundle", "model", "output"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--approved-manifest-sha", required=True)
+    for name in ("references", "pip-check", "venv"):
+        parser.add_argument("--" + name, type=Path)
+    for name in ("references-sha", "pip-check-sha"):
+        parser.add_argument("--" + name)
+    args = parser.parse_args()
+    contract.verify_inventory(args.bundle, args.approved_manifest_sha)
+    settings = json.loads((args.bundle / "fullmodel-contract.json").read_text())
+    inner = contract.load_inner(args.bundle / "inner")
+    if args.role == "install":
+        import v13_isolated_install as installer
+
+        if (
+            sys.version_info[:2] != (3, 13)
+            or platform.system() != "Linux"
+            or platform.machine() != "x86_64"
+            or sysconfig.get_config_var("Py_GIL_DISABLED")
+            or not Path.cwd().resolve().is_relative_to(Path("/kaggle"))
+        ):
+            raise ValueError("Approved CPython3.13 Linux Kaggle worker required")
+        libc, version = platform.libc_ver()
+        if libc != "glibc" or tuple(map(int, version.split(".")[:2])) < (2, 28):
+            raise ValueError("Target manylinux2.28 baseline not satisfied")
+        result = installer.execute(
+            args.bundle,
+            args.approved_manifest_sha,
+            args.output,
+            child_script="v13_fullmodel.py",
+            child_arguments=("--role", "pair", "--model", args.model),
+        )
+    elif args.role == "pair":
+        result = run_pair(args)
+    else:
+        result = run_child(args, inner, settings)
+    if not result["complete"]:
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()
