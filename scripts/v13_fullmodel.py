@@ -1,4 +1,4 @@
-"""T044 paired fresh-process full-model observations with immutable inner code."""
+"""T048 paired full-model observations with source-bound generated extensions."""
 
 from __future__ import annotations
 
@@ -130,7 +130,17 @@ def verify_policies(default, strict):
 
 
 def execute_mode(
-    output, mode, *, prepare, load, capture, set_mode, observe, guard, operation
+    output,
+    mode,
+    *,
+    prepare,
+    load,
+    capture,
+    set_mode,
+    observe,
+    guard,
+    operation,
+    finalize=None,
 ):
     """Retain both independent final guards after any loading or route failure."""
     if mode not in MODES:
@@ -179,6 +189,17 @@ def execute_mode(
             summary["final_sources_accepted"] = True
         except Exception as exc:  # noqa: BLE001
             summary["final_source_error"] = p.error(exc)
+        if finalize is not None:
+            try:
+                generated_final = finalize()
+                summary["generated_final"] = {
+                    key: generated_final.get(key)
+                    for key in ("accepted", "pid", "mode", "journal_sha256")
+                }
+                if not generated_final["accepted"]:
+                    raise ValueError("Generated lifecycle finalization refused")
+            except Exception as exc:  # noqa: BLE001 - retain all earlier guards
+                summary["generated_final_error"] = p.error(exc)
         summary["complete"] = bool(
             summary.get("finite_protocol_complete")
             and summary.get("final_provenance_accepted")
@@ -199,6 +220,7 @@ def run_child(args, inner, settings):
     import v13_fullmodel_selectors as selectors
     import v13_isolated_runtime as isolated
     import v13_startup_evidence as startup
+    from v13_generated_runtime import GeneratedRuntime
     from v13_runtime_lock import validate_closure
 
     bundle, output = args.bundle.resolve(), args.output
@@ -261,6 +283,9 @@ def run_child(args, inner, settings):
         for path, original in tracked.items():
             if not p.same_file(original, p.fingerprint(path)):
                 raise ValueError("Observed active source changed")
+        if "generated" in state:
+            state["generated"].verify_cache()
+            state["generated"].witness.check_callback()
         startup_result = startup.observe(
             pip_check, previous={"tracked": startup_tracked}
         )
@@ -294,6 +319,20 @@ def run_child(args, inner, settings):
         tracked.update(preimport["tracked"])
         if not preimport["accepted"]:
             raise ValueError("Preimport metadata failed")
+        generated_settings = json.loads(
+            (bundle / "generated-contract.json").read_text()
+        )
+        state["generated"] = GeneratedRuntime(
+            site,
+            generated_settings["source_pins"],
+            output,
+            args.generated_cache,
+            args.generated_cache_sha,
+            prior_receipts=args.prior_creations,
+            prior_sha=args.prior_creations_sha,
+            mode=args.mode,
+        )
+        state["generated"].start()
         public.update(isolated.import_fixed_modules())
         torch = public["torch"]
         if torch.cuda.device_count() != 2 or any(
@@ -349,6 +388,9 @@ def run_child(args, inner, settings):
             require_dynamic=bool(public),
             require_triton=phase == "after" and loaded,
             local_sources=local,
+            generated_runtime=state.get("generated"),
+            require_generated_utility=loaded,
+            require_generated_launchers=state.get("operation_complete", False),
         )
         initial = startup.observe(pip_check, previous={"tracked": startup_tracked})
         p.atomic(output / ("startup-" + phase + ".json"), initial)
@@ -403,7 +445,13 @@ def run_child(args, inner, settings):
             for line in (output / "diagnostic/audit.jsonl").read_text().splitlines()
         ]
         p.atomic(output / "actual-initial.json", contract.actual_initial(audit))
+        state["operation_complete"] = result["passed_finite_protocol"]
         return result
+
+    def finalize():
+        if "generated" not in state:
+            raise ValueError("Generated lifecycle failed before construction setup")
+        return state["generated"].finish()
 
     return execute_mode(
         output,
@@ -415,6 +463,7 @@ def run_child(args, inner, settings):
         observe=observe,
         guard=guard,
         operation=operation,
+        finalize=finalize,
     )
 
 
@@ -422,11 +471,17 @@ def run_pair(args, *, run=subprocess.run):
     import v13_isolated_install as installer
     import v13_isolated_runtime as isolated
     import v13_startup_evidence as startup
+    from v13_generated_runtime import (
+        cache_identity,
+        create_cache,
+        file_hash,
+        read_transfer,
+    )
 
-    output = args.output
+    output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     summary = {
-        "ticket": "T-044",
+        "ticket": "T-048",
         "complete": False,
         "readiness_granted": False,
         "quality_claim": False,
@@ -439,6 +494,12 @@ def run_pair(args, *, run=subprocess.run):
     try:
         if not initial["accepted"]:
             raise ValueError("Pair parent startup evidence failed")
+        cache_record = create_cache(output)
+        cache_sha = file_hash(cache_record)
+        summary["generated_cache"] = {
+            "path": str(cache_record),
+            "sha256": cache_sha,
+        }
         for mode in MODES:
             row = {"mode": mode, "complete": False}
             summary["modes"].append(row)
@@ -458,12 +519,39 @@ def run_pair(args, *, run=subprocess.run):
                         ["--" + name.replace("_", "-"), getattr(args, name)]
                     )
                 arguments.extend(["--output", output / mode])
+                arguments.extend(
+                    [
+                        "--generated-cache",
+                        cache_record,
+                        "--generated-cache-sha",
+                        cache_sha,
+                    ]
+                )
+                transfer = output / "default/generated-creations.json"
+                if mode == "strict":
+                    transfer_sha = (
+                        file_hash(transfer) if transfer.is_file() else "missing"
+                    )
+                    row["prior_creations"] = {
+                        "path": str(transfer),
+                        "sha256": transfer_sha,
+                    }
+                    arguments.extend(
+                        [
+                            "--prior-creations",
+                            transfer,
+                            "--prior-creations-sha",
+                            transfer_sha,
+                        ]
+                    )
                 argv = installer.bootstrap_command(
                     args.venv / "bin/python", args.bundle, "v13_fullmodel.py", arguments
                 )
+                environment = isolated.child_environment(os.environ)
+                environment["TRITON_CACHE_DIR"] = str(output / "generated-cache")
                 result = run(
                     argv,
-                    env=isolated.child_environment(os.environ),
+                    env=environment,
                     cwd=output,
                     capture_output=True,
                     text=True,
@@ -479,6 +567,11 @@ def run_pair(args, *, run=subprocess.run):
                 (output / (mode + "-child.log")).write_text(
                     result.stdout + result.stderr
                 )
+                row["creation_transfer"] = read_transfer(output / mode, mode, cache_sha)
+                if row["creation_transfer"]["prior_transfer"] != row.get(
+                    "prior_creations"
+                ):
+                    raise ValueError("Child receipt does not bind the parent transfer")
                 child = json.loads((output / mode / "summary.json").read_text())
                 row["startup_witness"] = startup.validate_child_stderr(
                     child, result.stderr
@@ -490,6 +583,13 @@ def run_pair(args, *, run=subprocess.run):
             except Exception as exc:  # noqa: BLE001 - always attempt the other preregistered mode
                 row["error"] = p.error(exc)
             p.atomic(output / "summary.json", summary)
+        if (
+            file_hash(cache_record) != cache_sha
+            or cache_identity(output / "generated-cache")
+            != json.loads(cache_record.read_text())["identity"]
+            or len({row["creation_transfer"]["pid"] for row in summary["modes"]}) != 2
+        ):
+            raise ValueError("Pair cache identity or distinct child process differs")
         loaded = [
             json.loads((output / mode / "loaded-initial.json").read_text())
             for mode in MODES
@@ -557,6 +657,9 @@ def main():
         parser.add_argument("--" + name, type=Path)
     for name in ("references-sha", "pip-check-sha"):
         parser.add_argument("--" + name)
+    for name in ("generated-cache", "prior-creations"):
+        parser.add_argument("--" + name, type=Path)
+        parser.add_argument("--" + name + "-sha")
     args = parser.parse_args()
     contract.verify_inventory(args.bundle, args.approved_manifest_sha)
     settings = json.loads((args.bundle / "fullmodel-contract.json").read_text())

@@ -13,6 +13,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import v13_fullmodel as fullmodel
 import v13_fullmodel_contract as contract
+import v13_generated_runtime as generated
 import v13_isolated_install as installer
 import v13_provenance_probe as p
 import v13_startup_evidence as startup
@@ -45,7 +46,7 @@ def policy(strict=False):
 
 
 class LifecycleTests(unittest.TestCase):
-    def case(self, failure=None, mode="strict"):
+    def case(self, failure=None, mode="strict", finalize=False):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name) / "run"
@@ -71,6 +72,10 @@ class LifecycleTests(unittest.TestCase):
             step("capture")
             return {"loaded": "artificial"}
 
+        def finish():
+            step("finalize")
+            return {"accepted": True}
+
         result = fullmodel.execute_mode(
             root,
             mode,
@@ -81,6 +86,7 @@ class LifecycleTests(unittest.TestCase):
             observe=observe,
             guard=lambda: step("guard"),
             operation=operation,
+            finalize=finish if finalize else None,
         )
         self.assertEqual(json.loads((root / "summary.json").read_text()), result)
         return result, events, root
@@ -132,6 +138,16 @@ class LifecycleTests(unittest.TestCase):
         self.assertTrue(result["final_sources_accepted"])
         self.assertEqual(events[-1], "guard")
 
+    def test_finalization_runs_after_failed_operation_and_guards(self):
+        for failure in ("operation", "after", "guard", "finalize"):
+            with self.subTest(failure=failure):
+                result, events, _ = self.case(failure, finalize=True)
+                self.assertFalse(result["complete"])
+                self.assertEqual(events[-1], "finalize")
+                self.assertIn("after", events)
+                if failure == "finalize":
+                    self.assertIn("generated_final_error", result)
+
     def test_output_reuse_refuses(self):
         _, _, root = self.case()
         with self.assertRaises(FileExistsError):
@@ -179,6 +195,27 @@ class PairTests(unittest.TestCase):
             self.assertFalse(kwargs["check"])
             output = Path(argv[argv.index("--output") + 1])
             output.mkdir()
+            journal = output / "generated-events.jsonl"
+            journal.write_text("")
+            cache_sha = argv[argv.index("--generated-cache-sha") + 1]
+            transfer = {
+                "pid": 123 if mode == "default" else 456,
+                "mode": mode,
+                "journal": str(journal),
+                "journal_sha256": generated.file_hash(journal),
+                "cache_record_sha256": cache_sha,
+                "creations": [],
+            }
+            prior = None
+            if mode == "strict":
+                prior = {
+                    "path": argv[argv.index("--prior-creations") + 1],
+                    "sha256": argv[argv.index("--prior-creations-sha") + 1],
+                }
+            p.atomic(output / "generated-creations.json", transfer)
+            p.atomic(
+                output / "generated-final.json", {**transfer, "prior_transfer": prior}
+            )
             child = {
                 "complete": not (failure == "default-error" and mode == "default"),
                 "startup_kind": "explicit_absence",

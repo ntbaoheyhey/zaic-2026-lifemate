@@ -264,6 +264,9 @@ def observe(
     require_dynamic=False,
     require_triton=False,
     local_sources=None,
+    generated_runtime=None,
+    require_generated_utility=False,
+    require_generated_launchers=False,
 ):
     """Complete independent attempts, then strict acceptance; no arithmetic."""
     output, site = Path(output), Path(site).resolve()
@@ -374,6 +377,29 @@ def observe(
         )
         if collect_active:
             current_modules = dict(sys.modules) if modules is None else dict(modules)
+            maps = (
+                Path("/proc/self/maps").read_text()
+                if maps_reader is None
+                else maps_reader()
+            )
+            generated = {}
+            if generated_runtime is not None:
+
+                def bind_generated_source(path):
+                    tracked[str(path)] = p.fingerprint(path)
+                    return bound_origin(path, required, rows, handles, owners, site)
+
+                generated = generated_runtime.observe(
+                    bind_generated_source,
+                    maps,
+                    require_utility=require_generated_utility,
+                    require_launchers=require_generated_launchers,
+                )
+                report["generated"] = generated
+                if not generated["accepted"]:
+                    report["errors"].append(
+                        {"message": "Generated extension evidence failed"}
+                    )
             local_sources = local_sources or {}
             if set(local_sources) - set(current_modules):
                 report["errors"].append(
@@ -413,6 +439,23 @@ def observe(
             for name, module in sorted(current_modules.items()):
                 try:
                     raw = dynamic.describe(module)
+                    if name in generated.get("modules", {}):
+                        binding = generated["modules"][name]
+                        report["modules"].append(
+                            {
+                                "name": name,
+                                "path": raw["file"],
+                                "raw": raw,
+                                "kind": "generated_extension",
+                                "binding": binding,
+                                "accepted": bool(
+                                    generated["accepted"]
+                                    and binding["accepted"]
+                                    and binding["object_id"] == id(module)
+                                ),
+                            }
+                        )
+                        continue
                     if name in local_sources:
                         expected = local_sources[name]
                         item = {
@@ -601,13 +644,21 @@ def observe(
                 report["errors"].append(
                     {"message": "Incomplete accepted fixed public module bindings"}
                 )
-            maps = (
-                Path("/proc/self/maps").read_text()
-                if maps_reader is None
-                else maps_reader()
-            )
             basenames = {Path(path).name for path in owners if ".so" in Path(path).name}
             selected = mapping_selection(maps, site, basenames)
+            generated_paths = {
+                row["resolved_path"]
+                for row in generated.get("presence", {}).get("mapping_rows", [])
+            }
+            selected_paths = {row["resolved_path"] for row in selected}
+            selected.extend(
+                {
+                    "path": path,
+                    "resolved_path": path,
+                    "deleted_mapping": False,
+                }
+                for path in sorted(generated_paths - selected_paths)
+            )
             report["requested_mappings"] = selected
             report["driver"] = n.attempt(driver_reader)
             for selection in selected:
@@ -619,7 +670,11 @@ def observe(
                     tracked[str(path)] = item["actual"]
                     if item["deleted_mapping"] or item["actual"].get("status") != "ok":
                         raise ValueError("Deleted/missing/unstable mapping")
-                    if path.is_relative_to(site):
+                    if str(path) in generated_paths:
+                        item["classification"] = "generated_extension"
+                        if not generated["accepted"]:
+                            raise ValueError("Generated mapping census failed")
+                    elif path.is_relative_to(site):
                         item["classification"] = "isolated_wheel"
                         item["binding"] = bound_origin(
                             path, required, rows, handles, owners, site

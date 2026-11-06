@@ -175,6 +175,49 @@ class IsolatedObservationTests(unittest.TestCase):
             }
         }
 
+    def test_generated_component_joins_ordinary_module_and_mapping_inventory(self):
+        path = self.root / "generated-cache" / "cuda_utils.so"
+        path.parent.mkdir()
+        path.write_bytes(b"explicit artificial generated extension")
+        module = types.SimpleNamespace(__file__=str(path))
+        self.modules["cuda_utils"] = module
+        proof = {
+            "accepted": True,
+            "modules": {"cuda_utils": {"object_id": id(module), "accepted": True}},
+            "presence": {"mapping_rows": [{"resolved_path": str(path)}]},
+        }
+        observer = types.SimpleNamespace(observe=lambda *args, **kwargs: proof)
+        report = self.observe(generated_runtime=observer)
+        self.assertTrue(report["accepted"], report)
+        generated = [row for row in report["modules"] if row["name"] == "cuda_utils"]
+        self.assertEqual(generated[0]["kind"], "generated_extension")
+        self.assertTrue(
+            any(
+                row.get("classification") == "generated_extension"
+                for row in report["mappings"]
+            )
+        )
+        proof["accepted"] = False
+        refused = self.observe("refused.json", generated_runtime=observer)
+        self.assertFalse(refused["accepted"])
+        self.assertTrue(all(row["accepted"] for row in refused["metadata"]))
+
+    def test_generated_component_rejects_changed_registry_object(self):
+        module = types.SimpleNamespace(__file__=str(self.root / "cuda_utils.so"))
+        self.modules["cuda_utils"] = module
+        observer = types.SimpleNamespace(
+            observe=lambda *args, **kwargs: {
+                "accepted": True,
+                "modules": {
+                    "cuda_utils": {"object_id": id(module) + 1, "accepted": True}
+                },
+            }
+        )
+        report = self.observe(generated_runtime=observer)
+        self.assertFalse(report["accepted"])
+        generated = [row for row in report["modules"] if row["name"] == "cuda_utils"]
+        self.assertFalse(generated[0]["accepted"])
+
     def test_explicit_immutable_local_source_is_bound(self):
         sources = self.local_source()
         result = self.observe(local_sources=sources)
