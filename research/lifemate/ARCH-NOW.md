@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T12:43:47+07:00; disk395GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T12:55:47+07:00; disk395GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T042CPU01 85ff99b5/6491c375 accepted58pins;59focused/1166full7skips/CPU2/4layouts;89positives/155refusals.
-- Next: review ENG frozenT042collector for execution; independent terminalreader ready52objects/145exportrefusals;0numericroutes.
+- Current: T042acc6 privatev1 launched12:50:08VN;85ff99b5/6491c375/8349e75a+9filecollector verified;ZAIC Editor/private both.
+- Next: ENG status>=13:00:08VN then frozen terminalreview at outputs/v13-arch/t042-terminal-review-01/review.py;52mandatoryobjects.
 - T037:10files/400354B;13maps partial;13ownerbindingsmatch/1conflict; MarkupSafeaccepted; no activejob.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -25,4 +25,4 @@
 - Phase0/1 complete:14-step candidate pipeline,80sources,4dossiers. No v13 gain or Phase3/4 completion.
 - BEST main200+MMR Kaggle30.557644;A30 unverified. NewZAIC private resources auto-share group5572999 Editor both;see kaggle/ZAIC-SHARING.md.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..041decided;T042approvedCPU; noopenclaims.
+- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..041decided;T042running; soleopenclaimENGacc6.
