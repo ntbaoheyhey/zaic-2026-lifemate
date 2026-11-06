@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T11:09:19+07:00; disk397GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T11:20:34+07:00; disk397GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T040 acc6 privatev1 launched11:01:51VN. d5d1b971/53ad84ce +6collector pins. ZAIC Editor/privateboth verified.
-- Next: ENG status>=11:11:51VN, then terminal independentreview. Frozen followup-map gates fresh fullmodel design.
+- Current: T040 incomplete beforeimports/arithmetic;20files/4380954B;65metadata/14modules/144rehash pass;0routes.
+- Next: review T041 CPU startup path/evidence correction; regularfile passes/samebytes symlink reproduces guardfalse-refusal; actualworker linkage unknown.
 - T037:10files/400354B;13maps partial;13ownerbindingsmatch/1conflict; MarkupSafeaccepted; no activejob.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -25,4 +25,4 @@
 - Phase0/1 complete:14-step candidate pipeline,80sources,4dossiers. No v13 gain or Phase3/4 completion.
 - BEST main200+MMR Kaggle30.557644;A30 unverified. NewZAIC private resources auto-share group5572999 Editor both;see kaggle/ZAIC-SHARING.md.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..037decided;T038decidedCPU;T039decided;T040runningGPU.
+- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..040decided;T041approvedCPU; no openclaims.
