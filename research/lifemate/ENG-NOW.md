@@ -1,9 +1,10 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T17:40:49+07:00; T044failed before arithmetic; cuda_utils outside-venv provenance and derived Inductor policy need review.
+- Updated: 2026-11-06T17:49:17+07:00; T044failed before arithmetic; cuda_utils outside-venv provenance and derived Inductor policy need review.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
 - Next: ARCH independent T044 terminal review and next approved readiness/training scope.
 - T044: 62compactfiles/107984045bytes;1.633716GPU-h;493selectors pass/mode;3498of3499modules;actualA0 absent.
 - Running: no ENG GPU or Macmodel job; T044 acc8 claimclosed.
+- Quota17:46VN150.100372/240GPU-h;acc5external plannerfit RUNNING17:48VN,unknownclaim reserved;reset07Nov07:00VN;receipt outputs/v13-eng/quota-user-20261106-174638/report.json.
 - T043 independently complete:6routes/defaultvariation/strictexact;65metadata/52Torch/final26Triton/1713modules/47mappings pass.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
