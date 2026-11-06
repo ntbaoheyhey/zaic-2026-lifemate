@@ -1,10 +1,10 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T11:43:16+07:00; main codex/lifemate-autopilot; disk396GiB; T041acc6 privatev1 submitted.
+- Updated: 2026-11-06T12:14:36+07:00; main codex/lifemate-autopilot; disk396GiB; T041 terminal.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: T041acc6 status at/after2026-11-06T11:52:25+07:00; frozen collector and ARCH terminal review.
-- T041: exactCPU01 c2c8b499/005a5cb8/1a017c3c + collector6a506fec approved. outputs/v13-eng/t041-launch-01/launch-handoff.json.
-- Running: T041acc6 privatev1;21idle kernels/fresh8quotas/atomicclaim; both ZAIC Editor/private verified; Macmodel idle.
-- T041 c2c8b499/005a5cb8:47focused/1154full-data7skips/CPU2/4layouts/Ruff PASS,22of23members exactT040CPU02. Collector8pins/25branches.
+- Next: ARCH independent T041 terminal review and next approved scope.
+- T041: incomplete_or_failed; 0routes; 0.395178GPU-h. outputs/v13-eng/t041-launch-01/terminal-handoff.json.
+- Running: noGPU or Macmodel jobs; T041acc6 claimclosed.
+- T041 startup3boundaries PASS including actual pinned symlink;39dynamic refusals(38torch._C.*,torch._VF);65metadata/816of855modules/35native accepted.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
 - T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
