@@ -33,11 +33,11 @@ NATIVE_CALLBACK = ctypes.CFUNCTYPE(ctypes.py_object, ctypes.py_object, ctypes.py
 NATIVE_REFERENCES = []
 
 
-def artificial_native_function(module, name):
+def artificial_native_function(module, name, result=None):
     """Create a genuine CPython builtin with an artificial body and explicit owner."""
-    callback = NATIVE_CALLBACK(lambda owner, argument: None)
+    callback = NATIVE_CALLBACK(lambda owner, argument: result)
     definition = MethodDefinition(
-        name.encode(), ctypes.cast(callback, ctypes.c_void_p), 8, b"CPU fixture"
+        name.encode(), ctypes.cast(callback, ctypes.c_void_p), 1, b"CPU fixture"
     )
     factory = ctypes.pythonapi.PyCFunction_NewEx
     factory.argtypes = [
@@ -46,9 +46,9 @@ def artificial_native_function(module, name):
         ctypes.py_object,
     ]
     factory.restype = ctypes.py_object
-    result = factory(ctypes.byref(definition), module, module.__name__)
+    native_function = factory(ctypes.byref(definition), module, module.__name__)
     NATIVE_REFERENCES.append((callback, definition))
-    return result
+    return native_function
 
 
 CACHE_SOURCE = """class FileCacheManager:
@@ -165,7 +165,12 @@ class GeneratedFixture:
         source = "explicit artificial CUDA utility source"
         self.write_source("triton/backends/nvidia/driver.c", source)
         knobs = self.define(
-            "triton/knobs.py", "", {"build": types.SimpleNamespace(impl=None)}
+            "triton/knobs.py",
+            "",
+            {
+                "build": types.SimpleNamespace(impl=None),
+                "cache": types.SimpleNamespace(manager_class=None),
+            },
         )
         cache = self.define(
             "triton/runtime/cache.py",
@@ -452,6 +457,38 @@ class GeneratedCudaTests(unittest.TestCase):
             self.assertIn("cuda_utils", fixture.modules)
             self.assert_refused(fixture)
             self.assertTrue(fixture.witness.errors)
+
+    def test_late_build_cache_and_backend_hook_substitutions_refuse(self):
+        for name in ("cache_alias", "build_impl", "manager_class", "compile_alias"):
+            with self.subTest(name=name):
+                fixture = self.fixture()
+                knobs = fixture.modules["triton.knobs"]
+                if name == "cache_alias":
+                    fixture.build.get_cache_manager = object()
+                elif name == "build_impl":
+                    knobs.build.impl = object()
+                elif name == "manager_class":
+                    knobs.cache.manager_class = object()
+                else:
+                    fixture.backend.compile_module_from_src = object()
+                report = self.assert_refused(fixture)
+                hooks = report["construction"]["constructions"][0]["hooks"]
+                self.assertIn("current_knob_state", hooks)
+                self.assertIn("current_backend_compile", hooks)
+
+    def test_late_cache_descriptor_is_observed_without_calling_it(self):
+        fixture = self.fixture()
+        calls = []
+
+        class Replacement:
+            @property
+            def manager_class(self):
+                calls.append("descriptor")
+                raise AssertionError("Replacement descriptor was invoked")
+
+        fixture.modules["triton.knobs"].cache = Replacement()
+        self.assert_refused(fixture)
+        self.assertEqual(calls, [])
 
 
 if __name__ == "__main__":

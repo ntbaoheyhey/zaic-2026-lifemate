@@ -1,9 +1,9 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T18:54:31+07:00; T045 CPU03 c41dd942 ready for ARCH;1255full-data7skips/fullRuff PASS; T047 preparation.
+- Updated: 2026-11-06T19:12:27+07:00; T045CPU04 independently KEEP; T047CPU01 aa80e234 1269full-data7skips/fullRuffPASS; ARCH review.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: finish T045 full-data receipt/independent review, then T047 launcher component; separate combination/launch gates.
+- Next: T047 independent decision, then only approved combination CPU package and exact GPU launch review.
 - T044: 62compactfiles/107984045bytes;1.633716GPU-h;493selectors pass/mode;3498of3499modules;actualA0 absent.
-- Running: no ENG GPU or Macmodel job; T044 acc8 claimclosed.
+- Running: local CPU review; no ENG GPU/Mac model job. Disk379GiB free; acc5 external claim reserved.
 - Quota17:46VN150.100372/240GPU-h;acc5external plannerfit RUNNING17:48VN,unknownclaim reserved;reset07Nov07:00VN;receipt outputs/v13-eng/quota-user-20261106-174638/report.json.
 - T043 independently complete:6routes/defaultvariation/strictexact;65metadata/52Torch/final26Triton/1713modules/47mappings pass.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.

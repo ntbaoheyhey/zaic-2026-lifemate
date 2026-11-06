@@ -62,7 +62,7 @@ def mapped_files(text, cache_root):
     return result
 
 
-def verify_module(module, evidence, loaded):
+def verify_module(module, evidence, loaded, *, name=NAME):
     fields = dynamic.dictionary(module)
     spec = dynamic.dictionary(fields.get("__spec__"))
     loader = spec.get("loader")
@@ -81,9 +81,9 @@ def verify_module(module, evidence, loaded):
         or type(loader) is not importlib.machinery.ExtensionFileLoader
         or not evidence["module_loader_same"]
         or not evidence["observed_return_same"]
-        or fields.get("__name__") != NAME
-        or spec.get("name") != NAME
-        or loader_fields.get("name") != NAME
+        or fields.get("__name__") != name
+        or spec.get("name") != name
+        or loader_fields.get("name") != name
         or type(fields.get("__file__")) is not str
         or fields["__file__"] != spec.get("origin")
         or fields["__file__"] != loader_fields.get("path")
@@ -95,8 +95,8 @@ def verify_module(module, evidence, loaded):
         raise ValueError("Generated live module differs from its observed load file")
 
 
-def verify_sources(witness, bind_file, evidence):
-    for member in SOURCES:
+def verify_sources(witness, bind_file, evidence, *, members=SOURCES):
+    for member in members:
         entry = {"member": member, "accepted": False}
         evidence.append(entry)
         path = witness.site / member

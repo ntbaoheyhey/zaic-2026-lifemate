@@ -57,10 +57,32 @@ def only_return(events, name):
     return selected[0]
 
 
-def validate_hooks(witness, call):
+def validate_hooks(witness, call, evidence):
     live = witness.live[call["index"]]
     build = dynamic.dictionary(witness.modules.get(BUILD))
     cache = dynamic.dictionary(witness.modules.get(CACHE))
+    backend = dynamic.dictionary(witness.modules.get("triton.backends.nvidia.driver"))
+    knobs = witness.modules.get("triton.knobs")
+    current_state = construction.knob_state(knobs)
+    evidence.update(
+        current_build_hooks={
+            name: construction.describe_value(build.get(name))
+            for name in (*live["hooks"], "compile_module_from_src")
+        },
+        current_cache_hook=construction.describe_value(cache.get("get_cache_manager")),
+        current_backend_compile=construction.describe_value(
+            backend.get("compile_module_from_src")
+        ),
+        current_knob_state={
+            name: construction.describe_value(value)
+            for name, value in current_state.items()
+        },
+    )
+    if (
+        build.get("compile_module_from_src") is not live["function"]
+        or backend.get("compile_module_from_src") is not live["function"]
+    ):
+        raise ValueError("Current compilation alias differs from observed callable")
     if set(live["hooks"]) != {
         "_build",
         "_load_module_from_path",
@@ -70,7 +92,7 @@ def validate_hooks(witness, call):
         raise ValueError("Construction hook inventory differs")
     for name, value in live["hooks"].items():
         namespace = cache if name == "get_cache_manager" else build
-        if value is not namespace.get(name):
+        if value is not namespace.get(name) or value is not build.get(name):
             raise ValueError("Observed construction hook differs from selected export")
         function = construction.source_function(namespace, name)
         member = (
@@ -83,9 +105,8 @@ def validate_hooks(witness, call):
             or Path(function.__code__.co_filename).resolve() != witness.site / member
         ):
             raise ValueError("Construction hook defining source differs")
-    if live["build_impl"] is not None:
+    if live["build_impl"] is not None or current_state["build_impl"] is not None:
         raise ValueError("Custom native build hook is unsupported")
-    knobs = witness.modules.get("triton.knobs")
     if (
         knobs is None
         or live["knobs"] is not knobs
@@ -93,11 +114,42 @@ def validate_hooks(witness, call):
         or cache.get("knobs") is not knobs
     ):
         raise ValueError("Construction knob module identity differs")
+    observed_state = live["knob_state"]
+    for name in ("build", "cache", "manager_descriptor"):
+        if current_state[name] is not observed_state[name]:
+            raise ValueError("Current knob object or descriptor differs")
+    for state in (observed_state, current_state):
+        if state["cache"] is None or state["manager_value"] is not None:
+            raise ValueError("Custom cache-manager hook is unsupported")
+        if not state["manager_present"] and state["manager_environment"] is not None:
+            raise ValueError("Custom environment cache-manager hook is unsupported")
+    descriptor = current_state["manager_descriptor"]
+    if descriptor is not None:
+        namespace = dynamic.dictionary(knobs)
+        fields = dynamic.dictionary(descriptor)
+        if (
+            type(current_state["cache"]) is not namespace.get("cache_knobs")
+            or type(descriptor) is not namespace.get("env_class")
+            or fields
+            != {
+                "key": "TRITON_CACHE_MANAGER",
+                "name": "manager_class",
+                "type": "CacheManager",
+            }
+        ):
+            raise ValueError("Cache-manager descriptor identity differs")
+        for name in ("env_base.__get__", "env_base.transform", "env_class.get"):
+            function = construction.source_function(namespace, name)
+            if (
+                function.__globals__ is not namespace
+                or Path(function.__code__.co_filename).resolve()
+                != witness.site / "triton/knobs.py"
+            ):
+                raise ValueError("Cache-manager descriptor defining source differs")
 
 
-def validate_request(witness, call, events, cache_root):
-    if not call["accepted"] or any(not event["accepted"] for event in events):
-        raise ValueError("Construction contains refused observation events")
+def utility_source(witness, call):
+    """Bind the fixed utility source and its enclosing initializer."""
     local = witness.live[call["index"]]["locals"]
     source = local["src"]
     if type(source) is not str or local["name"] != "cuda_utils":
@@ -105,7 +157,6 @@ def validate_request(witness, call, events, cache_root):
     parent = witness.events[call["parent_call"]]
     if parent["function"] != "CudaUtils.__init__" or not parent["accepted"]:
         raise ValueError("CUDA utility construction parent differs")
-    validate_hooks(witness, call)
     source_bytes = source.encode()
     source_pin = witness.source_pins["triton/backends/nvidia/driver.c"]
     if (
@@ -113,6 +164,15 @@ def validate_request(witness, call, events, cache_root):
         or hashlib.sha256(source_bytes).hexdigest() != source_pin["sha256"]
     ):
         raise ValueError("CUDA utility source differs from selected driver.c")
+    return "cuda_utils", source_pin
+
+
+def validate_request(witness, call, events, cache_root, source_validator):
+    if not call["accepted"] or any(not event["accepted"] for event in events):
+        raise ValueError("Construction contains refused observation events")
+    local = witness.live[call["index"]]["locals"]
+    name, source_pin = source_validator(witness, call)
+    source = local["src"]
     manager = only_return(events, "get_cache_manager")
     platform = [
         row
@@ -140,7 +200,7 @@ def validate_request(witness, call, events, cache_root):
     suffix = result_local["suffix"]
     if type(suffix) is not str or not suffix.endswith(".so") or "/" in suffix:
         raise ValueError("Unsupported Python extension suffix")
-    expected = Path(cache_root) / cache_key / ("cuda_utils" + suffix)
+    expected = Path(cache_root) / cache_key / (name + suffix)
     cache_fields = returned["object_fields"]["cache"]
     if (
         cache_fields.get("key") != cache_key
@@ -150,7 +210,7 @@ def validate_request(witness, call, events, cache_root):
     ):
         raise ValueError("Observed cache identity or lexical namespace differs")
     request = {
-        "name": "cuda_utils",
+        "name": name,
         "source_sha256": source_pin["sha256"],
         "source_bytes": source_pin["bytes"],
         "platform": platform_value,
@@ -168,10 +228,14 @@ def validate_request(witness, call, events, cache_root):
     return request, returned
 
 
-def validate_one(witness, call, cache_root, creations, evidence):
+def validate_one(witness, call, cache_root, creations, evidence, source_validator):
     events = children(witness.events, call)
     evidence["event_indices"] = [row["index"] for row in events]
-    request, returned = validate_request(witness, call, events, cache_root)
+    evidence["hooks"] = {}
+    validate_hooks(witness, call, evidence["hooks"])
+    request, returned = validate_request(
+        witness, call, events, cache_root, source_validator
+    )
     evidence["request"] = request
     get_file = only_return(events, "FileCacheManager.get_file")
     cache_path = get_file.get("result")
@@ -268,7 +332,9 @@ def validate_one(witness, call, cache_root, creations, evidence):
     return module
 
 
-def collect(witness, cache_root, *, prior_creations=()):
+def collect(
+    witness, cache_root, *, prior_creations=(), source_validator=utility_source
+):
     """Retain valid creations independently of later load or numerical failures."""
     report = {
         "accepted": False,
@@ -288,7 +354,12 @@ def collect(witness, cache_root, *, prior_creations=()):
         report["constructions"].append(evidence)
         try:
             module = validate_one(
-                witness, call, cache_root, report["creations"], evidence
+                witness,
+                call,
+                cache_root,
+                report["creations"],
+                evidence,
+                source_validator,
             )
             loaded.append((module, evidence))
         except Exception as error:  # noqa: BLE001 - preserve later constructions

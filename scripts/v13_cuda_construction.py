@@ -102,6 +102,25 @@ def source_function(namespace, qualified_name):
     return value
 
 
+def knob_state(knobs):
+    """Capture direct knob state without resolving a configurable descriptor."""
+    namespace = dynamic.dictionary(knobs)
+    build = namespace.get("build")
+    cache = namespace.get("cache")
+    cache_fields = dynamic.dictionary(cache)
+    return {
+        "build": build,
+        "cache": cache,
+        "build_impl": inspect.getattr_static(build, "impl", None),
+        "manager_descriptor": inspect.getattr_static(
+            type(cache), "manager_class", None
+        ),
+        "manager_present": "manager_class" in cache_fields,
+        "manager_value": cache_fields.get("manager_class"),
+        "manager_environment": os.environ.get("TRITON_CACHE_MANAGER"),
+    }
+
+
 def file_identity(path):
     """Retain device and inode alongside the existing stable-byte fingerprint."""
     path = Path(path)
@@ -122,6 +141,9 @@ def file_identity(path):
 class ConstructionWitness:
     """Capture normal calls before imports and preserve every observation error."""
 
+    calls = CALLS
+    local_names = LOCAL_NAMES
+
     def __init__(self, site, source_pins, journal, *, modules=None):
         self.site = Path(site).resolve()
         self.source_pins = {member: dict(pin) for member, pin in source_pins.items()}
@@ -134,7 +156,7 @@ class ConstructionWitness:
         self.installed = False
         self.restored = False
         self.sources = {}
-        self.paths = {str(self.site / name): name for name in CALLS}
+        self.paths = {str(self.site / name): name for name in self.calls}
         self.callback = self.observe
         self.previous_callback = None
         self.stream = None
@@ -146,7 +168,7 @@ class ConstructionWitness:
             self.sources[member] = actual
             if any(actual.get(key) != expected[key] for key in ("sha256", "bytes")):
                 raise ValueError("Selected construction source bytes differ")
-        if not set(CALLS) <= set(self.sources):
+        if not set(self.calls) <= set(self.sources):
             raise ValueError("Construction source inventory is incomplete")
         return self.sources
 
@@ -206,7 +228,7 @@ class ConstructionWitness:
         if event not in ("call", "return"):
             return
         member = self.paths.get(frame.f_code.co_filename)
-        if member is None or frame.f_code.co_qualname not in CALLS[member]:
+        if member is None or frame.f_code.co_qualname not in self.calls[member]:
             return
         record = {
             "index": len(self.events),
@@ -225,10 +247,14 @@ class ConstructionWitness:
             record["callable_id"] = id(function)
             local = {
                 name: frame.f_locals[name]
-                for name in LOCAL_NAMES
+                for name in self.local_names
                 if name in frame.f_locals
             }
-            self.live[record["index"]] = {"locals": local, "result": result}
+            self.live[record["index"]] = {
+                "locals": local,
+                "result": result,
+                "function": function,
+            }
             record["locals"] = {
                 name: describe_value(value) for name, value in local.items()
             }
@@ -254,8 +280,12 @@ class ConstructionWitness:
                     name: describe_value(value) for name, value in hooks.items()
                 }
                 knobs = frame.f_globals.get("knobs")
-                build = dynamic.dictionary(knobs).get("build")
-                implementation = inspect.getattr_static(build, "impl", None)
+                state = knob_state(knobs)
+                self.live[record["index"]]["knob_state"] = state
+                record["knob_state"] = {
+                    name: describe_value(value) for name, value in state.items()
+                }
+                implementation = state["build_impl"]
                 self.live[record["index"]]["build_impl"] = implementation
                 record["build_impl"] = describe_value(implementation)
                 self.live[record["index"]]["knobs"] = knobs
