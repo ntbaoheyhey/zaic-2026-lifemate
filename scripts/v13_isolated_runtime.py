@@ -16,6 +16,7 @@ import v13_dynamic_modules as dynamic
 import v13_native_inventory as n
 import v13_provenance_probe as p
 import v13_reviewed_image as r
+import v13_triton_modules as triton_modules
 from v13_runtime_lock import dependency_graph, safe_member, sha256
 
 LOADER_DIRECTORIES = ("/usr/local/nvidia/lib", "/usr/local/nvidia/lib64")
@@ -261,6 +262,7 @@ def observe(
     driver_reader=r.driver_version,
     previous=None,
     require_dynamic=False,
+    require_triton=False,
 ):
     """Complete independent attempts, then strict acceptance; no arithmetic."""
     output, site = Path(output), Path(site).resolve()
@@ -382,10 +384,27 @@ def observe(
                         "missing": sorted(dynamic.NAMES - set(current_modules)),
                     }
                 )
+            triton_present = triton_modules.TREE_NAMES & set(current_modules)
+            triton_required = require_triton or bool(triton_present)
+            triton_missing = triton_modules.TREE_NAMES - set(current_modules)
+            report["triton_inventory"] = {
+                "mandatory": require_triton,
+                "required": triton_required,
+                "present": sorted(triton_present),
+                "missing": sorted(triton_missing),
+                "accepted": not triton_required or not triton_missing,
+            }
+            if triton_required and triton_missing:
+                report["errors"].append(
+                    {
+                        "message": "Fixed Triton native subtree missing",
+                        "missing": sorted(triton_missing),
+                    }
+                )
             for name, module in sorted(current_modules.items()):
                 try:
                     raw = dynamic.describe(module)
-                    if name in dynamic.NAMES:
+                    if name in dynamic.NAMES or name in triton_modules.NAMES:
                         item = {
                             "name": name,
                             "path": raw["file"],
@@ -401,7 +420,12 @@ def observe(
                                     path, required, rows, handles, owners, site
                                 )
 
-                            dynamic.bind(
+                            binder = (
+                                dynamic.bind
+                                if name in dynamic.NAMES
+                                else triton_modules.bind
+                            )
+                            binder(
                                 name,
                                 module,
                                 current_modules,
@@ -433,7 +457,10 @@ def observe(
                         continue
                     if not origin:
                         namespace = fields.get("__path__", ())
-                        if name.startswith("torch.") and not namespace:
+                        if (
+                            name.startswith(("torch.", triton_modules.ROOT + "."))
+                            and not namespace
+                        ):
                             report["modules"].append(
                                 {
                                     "name": name,

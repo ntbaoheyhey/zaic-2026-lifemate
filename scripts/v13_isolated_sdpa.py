@@ -168,6 +168,7 @@ def main():
             args.output / (phase + ".json"),
             previous=previous,
             require_dynamic=True,
+            require_triton=phase == "after",
         )
         startup_result = startup.observe(
             pip_check, previous={"tracked": startup_snapshots}
