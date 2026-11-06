@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree .worktrees/train on codex/lifemate-train, updated 2026-11-06T20:06:28+07:00, disk373GiB.
+- ARCH worktree .worktrees/train on codex/lifemate-train, updated 2026-11-06T20:10:27+07:00, disk374GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT. ARCH owns reviews and decisions. Preserve ENG worktree and claims.
-- Current T048 exact CPU02 5b5463e2 and32filecollector6e1f2872 GPU approved for fresh paired default/strict synthetic9000.
-- Next review ENG private launch/sharing receipts, then terminal. Candidateacc7 idle7kernels; preserve externalacc5; acc3local inventory404 exclusion.
+- Current T048 acc7 privatev1 submitted20:09:03VN; dataset13135661/notebook143059022 ZAICEditor/private readbacks verified.
+- Next await ENG status at/after20:19:03VN and frozen terminal handoff. ARCH launch review outputs/v13-arch/t048-launch-review-01/report.json.
 - T048 82CPUtests/4layouts/4processes,15collector tests/4projections/202refusals; selector4boundaries/493rows/4336refusals. Native CPU edges artificial.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
@@ -27,4 +27,4 @@
 - BEST main200+MMR Kaggle30.557644. A30 unverified. Private ZAIC resources auto-share group5572999 Editor per kaggle/ZAIC-SHARING.md.
 - Quota19:00VN149.472430/240GPU-h;acc5 external claim preserved;reset07Nov07:00VN;outputs/v13-arch/quota-user-20261106-1901/report.json.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..047decided,T048approvedGPU. External acc5 claim preserved.
+- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..047decided,T048runningGPU. External acc5 claim preserved.
