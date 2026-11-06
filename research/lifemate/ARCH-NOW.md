@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T08:41:07+07:00; disk403GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T08:53:48+07:00; disk403GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T036 failed before arithmetic on MarkupSafe rawdict absence; T037 narrowCPU correction approved.
-- Next: review T037 exactfreeze with realT035/T036 archivedruntime acceptance; no launch approval.
-- No active claims/Macmodel; ENG acc6T036 closed,9files/301018B,0routes; no ARCH remote query.
+- Current:T037 exact1e107cd3/4223049d privateT4x2 component submitted acc6v1 at08:51:18.
+- Next: review compact terminal handoff after ENG status>=09:01:18; independent reader frozen.
+- Reader:2archived realreports/8refusals/6collector pins pass; numerical/native readers unchanged; no Macmodel.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
 - T032 >=90%gate deprioritizes single-antecedent expansion;0wrongtool/argumentproposals; no scale/training.
@@ -26,4 +26,4 @@
 - T037 source: officialMarkupSafe3.0.4 exact1f512743/13354B; dynamicversion via metadata; rawabsence preserved.
 - BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..036decided;T037approvedCPU.
+- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..036decided;T037runningGPU.
