@@ -23,6 +23,6 @@
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
 - last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043decided;T044decided;T045decidedCPU;T046decidedCPU;T047decidedCPU;T048runningGPU
-- ENG hourly PAUSED by user; older schedules PAUSED. ARCH notified to report immediate work and coordinate its own pause.
+- ENG and ARCH hourly schedules verified PAUSED; older schedules PAUSED. Wait for explicit user wake; both current roles await T048 terminal evidence.
 - Live log progress receipt outputs/v13-eng/t048-live-progress-01/progress-review.json; only startup stdout, ETA unavailable; next-run telemetry proposed to ARCH.
 - Before codecommit: PYTHONPATH=src:scripts LIFEMATE_DATA_ROOT=../../../Downloads/train+public_test .venv-full/bin/python unittest + Ruff; ENG files only; draft PR7.
