@@ -55,13 +55,15 @@ class OriginsTests(unittest.TestCase):
     def audit(self, distributions=None, version="2.0", libraries=()):
         return audit_origins(
             {"example-package": "2.0"},
-            {"example": "example-package"},
+            {name: "example-package" for name in self.modules}
+            or {"example": "example-package"},
             distributions=[self.old, self.active]
             if distributions is None
             else distributions,
             importer=self.modules.__getitem__,
             version=lambda name: version,
             libraries=libraries,
+            version_modules=("example",),
         )
 
     def test_duplicate_metadata_retained_and_active_RECORD_binds(self):
@@ -113,6 +115,22 @@ class OriginsTests(unittest.TestCase):
         report = self.audit()
         self.assertFalse(report["valid"])
         self.assertIn("Active module version", report["error"]["message"])
+
+    def test_submodule_internal_version_is_reported_without_package_comparison(self):
+        self.modules["example.internal"] = SimpleNamespace(
+            __file__=str(self.path),
+            __spec__=SimpleNamespace(origin=str(self.path)),
+            __version__="3.1",
+        )
+        report = self.audit()
+        self.assertTrue(report["valid"])
+        self.assertEqual(report["modules"]["example.internal"]["module_version"], "3.1")
+        self.assertFalse(
+            report["modules"]["example.internal"]["module_version_contract"]
+        )
+        self.assertTrue(report["modules"]["example"]["module_version_contract"])
+        self.modules["example"].__version__ = "1.0"
+        self.assertFalse(self.audit()["valid"])
 
     def test_loaded_library_RECORD_bound_and_drift_refuses(self):
         library = self.root / "extension.so"

@@ -1,8 +1,8 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T06:59:17+07:00; main codex/lifemate-autopilot; disk420GiB; T034 code ready for commit.
+- Updated: 2026-11-06T07:02:35+07:00; main codex/lifemate-autopilot; disk420GiB; publishedd6ce407, T034 correction ready.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: ARCH exact T03416f666b3/f0aee4dd review, then approved private launch; no GPU/model running.
-- T034 CPU:13members/10inherited sources+requirements;1037full-data7skips/72CPUtorch/CPU2/preflight4/RuffPASS. Report outputs/v13-eng/t034-cpu-02/report.json.
+- Next: ARCH exact T03434dfc8df/92f10d2b review, then approved private launch; no GPU/model running.
+- T034 CPU: NumPy internalversion false-refusal fixed;1038full-data7skips/72CPUtorch/8origins/CPU2/preflight4/RuffPASS. outputs/v13-eng/t034-cpu-03/report.json.
 - Running: no owned GPU or Mac model. T033 acc6 COMPLETE 06:41:44; claim done, 0.373593 GPU-h.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.

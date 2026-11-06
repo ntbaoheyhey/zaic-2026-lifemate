@@ -115,6 +115,7 @@ def audit_origins(
     importer=importlib.import_module,
     version=metadata.version,
     libraries=(),
+    version_modules=(),
 ):
     """Return durable evidence even on failure; the caller must refuse arithmetic."""
     required = {normalize(k): v for k, v in required.items()}
@@ -132,6 +133,10 @@ def audit_origins(
         ],
     }
     try:
+        if set(version_modules) - set(module_distribution) or any(
+            "." in name for name in version_modules
+        ):
+            raise ValueError("Version contracts require explicit top-level imports")
         inventory, handles = distribution_rows(
             required,
             metadata.distributions() if distributions is None else distributions,
@@ -150,10 +155,12 @@ def audit_origins(
                 "file": origin,
                 "spec_origin": spec_origin,
                 "module_version": module.__dict__.get("__version__"),
+                "module_version_contract": name in version_modules,
             }
             module_version = report["modules"][name]["module_version"]
             if (
-                module_version is not None
+                name in version_modules
+                and module_version is not None
                 and str(module_version) != required[normalize(distribution)]
             ):
                 raise ValueError("Active module version differs: " + name)

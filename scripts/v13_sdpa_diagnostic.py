@@ -406,7 +406,12 @@ def main():
             raise ValueError("Actual T4x2 worker required")
         libraries = lambda: mapped_torch_libraries(torch.__file__, "/proc/self/maps")
         provenance.update(
-            audit_origins(config["packages"], MODULES, libraries=libraries)
+            audit_origins(
+                config["packages"],
+                MODULES,
+                libraries=libraries,
+                version_modules=("torch", "numpy", "packaging", "markupsafe"),
+            )
         )
         provenance["gpus"] = [
             {
