@@ -6,11 +6,12 @@
 - ARCH owns `.worktrees/train`; never edit its worktree, NOW, claims or jobs. Send ticket messages through INBOX-ARCH.
 - Mac model screening: shared `mac-model.lockdir`, one model job. Kaggle confirms; BEST uses T4x2/FP16/pip evidence. Never infer A30 from T4.
 - Account pool acc1-acc8; mkdir/atomic claim before push, one GPU job/account, real quota/source access, status >=10min, no duplicate push; CPU2 and preflight4.
-- Notebook/dataset private; no labels/final_state/dev-B/validation upload; no public tuning. One ToolEnv/sample, actual calls, watchdog30, context <=16384, LLM <5B/total <6B.
+- Notebook/dataset private; TRAIN-only targets permitted by user06/11; no dev/validation/public labels or final-state evaluation upload; no public tuning. One ToolEnv/sample, actual calls, watchdog30, context <=16384, LLM <5B/total <6B.
 - Section5b overrides all older resource/retry/phase caps: disk floor60GiB and protected paths remain; preserve claim/model locks and ticket review.
 - Disk rules: `research/lifemate/disk-policy.md`; claim flow: `research/lifemate/codex-v7.2-accounts.md`, subject to latest v13 section5b.
 - Full training only inside an ARCH-approved B1/B2 ticket. No model run except approved D-FIT during Phase 1.
 - No helpers/subagents, browser control, merge to main, force-push, spending or portal submission. Drive only for policy backups.
+- After every Kaggle dataset creation/version or notebook push, automatically share the exact ZAIC resources with Zalo AI Challenge 2026 (group5572999), Editor for both. Use account-specific SDK IAM, preserve private/other access, verify readback; see kaggle/ZAIC-SHARING.md. No manual-sharing reminder gate.
 - Exactly one hourly ENG schedule; older schedules remain disabled. Do not end while work or jobs remain. On user stop: save ENG-NOW, pause ENG schedule, never cancel Kaggle.
 - Preserve old outputs/snapshots; atomic state, one journal/run. Never commit data, audio, weights, predictions, secrets or absolute paths.
 - Before every code commit: full unittest with LIFEMATE_DATA_ROOT and Ruff. Commit/push only authorized ENG/integration files to autopilot; maintain draft PR #7.

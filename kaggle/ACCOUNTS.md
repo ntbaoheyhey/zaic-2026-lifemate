@@ -27,3 +27,5 @@ Preflight4 và CPU2 trước push; so T4×2/FP16/pip giống control, không upl
 Theo yêu cầu người dùng 05/11/2026: chỉ chia sẻ dataset/notebook thuộc ZAIC vào group Zalo AI Challenge 2026, quyền Editor cho cả hai loại. Dùng Kaggle SDK IAM (GetIamPolicy/SetIamPolicy) với token riêng từng acc; giữ private, bảo toàn quyền khác và đọc lại để xác minh. Không dùng browser; không đưa tài nguyên ngoài ZAIC vào group.
 
 Nguồn LLMmain/ASR2 đọc được danh sách trên8acc; acc8 tải4metadata nhỏ, hash đúng pins V2. Đây là bằng chứng tại08:18, chưa claim hoặc bảo đảm runtime mount; kiểm lại khi push.
+
+User update 06/11/2026: automatically apply and verify ZAIC group sharing immediately after each private dataset create/version and notebook push. This is standing authorization, not a manual user step. Follow `kaggle/ZAIC-SHARING.md`; retain Editor for both resource kinds under the prior explicit05/11 preference.

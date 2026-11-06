@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T09:48:40+07:00; main codex/lifemate-autopilot; disk403GiB; source5a2b46a published.
+- Updated: 2026-11-06T09:55:12+07:00; main codex/lifemate-autopilot; disk403GiB; T039 private running+ZAIC Editor verified.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
 - Next: T039 acc6 status at/after2026-11-06T09:58:18+07:00, terminal compact report and ARCH review.
 - T037 ARCHdecided: pre-arithmetic genuine cuDNN sharedpath conflict;13mapping prefix,0routes,claimclosed; no ABI/cause claim.
@@ -13,7 +13,7 @@
 - T028 report: outputs/v13-eng/t028-occurrence-02/report.json; corrected CPU accepted by ARCH; no model/target transfer/train.
 - T028 new619 tokens: 619/619 full IDs/offsets equal5.22.1/5.13.0; ARCH accepted16pins/independentretoken; original2450 proofs reused.
 - T028 slots9107fa98 ARCH accepted:619gold repeats449sources; control83274 vs treatment84915 targets; original2450prefix/178ASR exact.
-- Gates remain: T033 numerical issue; separate actual12000 probe for T028; TRAIN-only private target route authorized; exact transferpreflight; exact package/notebook execution approval.
+- Gates: TRAIN-only private authority bound to unchanged32-member T014/T027package; numerical readiness and exact target-transfer/launch review remain.
 - T032 ARCH DEPRIORITIZE:47/50 proxy94,97actualcalls,0errors/timeouts,P9515.719s; no scale or training.
 - T005 ARCH REJECT:100pilot,30automatic/22env/19novel; original20manual audit11pass8fail1ambiguous.
 - T007 ARCH REJECT:heldout33.728042->26.305820,delta-7.422222 CI[-11.866667,-3.288889]; train57.55->49.55.
@@ -23,5 +23,5 @@
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
 - last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039runningPrivate02review.
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
-- Preserve old snapshots and protected paths; bus atomic under mkdir lock; no evaluation labels on Kaggle.
+- Preserve snapshots/protectedpaths; bus atomic. TRAIN-only private allowed; auto ZAICgroup5572999 Editor both + readback per kaggle/ZAIC-SHARING.md.
 - Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
