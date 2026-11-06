@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T09:44:59+07:00; disk403GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T09:54:38+07:00; disk403GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current:T039625759d9/223a88db exact isolatedCUDA13 component approved;42pins/33focused/CPU2/actual4layouts.
-- Next: verify frozen T039 compact collector, then independently review terminal origins/numerics.
+- Current:T039625759d9/223a88db running acc6v1 since09:48:18; nextstatus>=09:58:18.
+- Next: on ENG terminalhandoff run frozen t039-terminal-review-01/review.py; conditional full-model selectors prepared, no new gate.
 - T037:10files/400354B;13maps partial;13ownerbindingsmatch/1conflict; MarkupSafeaccepted; no activejob.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -11,7 +11,7 @@
 - T030 RNG/scaler/metadata/journals match; token_mean continuation unattempted. Cause unresolved; no relaxed tolerance.
 - T033:13files/6finite updates; initial/9serialization/immediate restore exact; firstgradient118tensors,maxabs1.296997e-4.
 - T033 fullpip3version conflicts also inT030; metadata guard passed but imported-wheel origins unresolved; no kernel cause.
-- TRAIN-only privateKaggle userauthorized09:42:19; receipt linkedT014/T027/T028; numerical/exactlaunch stillclosed.
+- TRAIN-only private authority binding accepted: T014/T02732members unchanged; final runtime-bound package/numerical/launch gates remain.
 - T014/T027 notebook352cc835/24c3fe66 acceptedCPU:39pins,7tests,24refusals;inner67605b41unchanged; no model/transfer/train.
 - Their4900 E5/MMR rows retokenize identically;803sources/65981targets;307groups/final2rows/LR0.
 - Plans02: E5sequencec55d0dbd, MMRsequencef1758acf, E5token2df5c8e7; sharedE5config1e5e6c6b.
@@ -23,7 +23,7 @@
 - T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
 - Phase0/1 complete:14-step candidate pipeline,73sources,4dossiers. No v13 gain or Phase3/4 completion.
-- T038 acceptedCPU:19pins/15focused/CPU2/preflight4; no oldstackremote. T039 singleCUDA13 closure pending.
+- T038 acceptedCPU:19pins/15focused/CPU2/preflight4; no oldstackremote. T039 exactcomponent approved;65-wheel closure accepted.
 - BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..037decided;T038decidedCPU;T039approvedExactComponent.
+- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..037decided;T038decidedCPU;T039runningExactComponent.
