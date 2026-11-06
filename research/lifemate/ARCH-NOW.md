@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T12:21:59+07:00; disk395GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T12:31:35+07:00; disk395GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T042 CPU-only approved for38nested_C exports+VF;39source-derived fixtures matchT041;52dynamic contracts mandatory.
-- Next: review ENG T042 exactCPU package; T041startup symlink passes,39parent/export bindings pending;0numericalroutes.
+- Current: T042 CPU design02 approved;38explicit parent registries/directidentity membership+VF; known compiled_autograd alias source-confirmed.
+- Next: review ENG T042 exactCPU package against correctedmembership;39sourcefixtures matchT041;52dynamic contracts mandatory;0numericroutes.
 - T037:10files/400354B;13maps partial;13ownerbindingsmatch/1conflict; MarkupSafeaccepted; no activejob.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
