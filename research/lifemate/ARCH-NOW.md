@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T10:12:01+07:00; disk403GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T10:27:05+07:00; disk400GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current:T039625759d9/223a88db acc6v1 RUNNING10:08:59; nextstatus>=10:18:59; ENG owns remotequery.
-- Next: ENG terminalhandoff -> frozen t039-terminal-review-01/review.py; fullmodeldraft/finite selectors ready; no newticket/run.
+- Current: T039 decided pre-arithmetic refusal; T040 CPU finite module/startup observation correction approved.
+- Next: independently review T040 immutable13-object/startup CPU package; no remote/model/training approval.
 - T037:10files/400354B;13maps partial;13ownerbindingsmatch/1conflict; MarkupSafeaccepted; no activejob.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -22,8 +22,7 @@
 - T005 teacher pilot REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale/student use.
 - T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
-- Phase0/1 complete:14-step candidate pipeline,73sources,4dossiers. No v13 gain or Phase3/4 completion.
+- Phase0/1 complete:14-step candidate pipeline,80sources,4dossiers. No v13 gain or Phase3/4 completion.
 - BEST main200+MMR Kaggle30.557644;A30 unverified. NewZAIC private resources auto-share group5572999 Editor both;see kaggle/ZAIC-SHARING.md.
-- BEST main200+MMR Kaggle audio30.557644; A30 unverified. Keep private; user shares with competition group.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..037decided;T038decidedCPU;T039runningExactComponent.
+- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..037decided;T038decidedCPU;T039decided;T040approvedCPU.
