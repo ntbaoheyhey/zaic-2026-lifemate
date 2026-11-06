@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2
-- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T10:27:05+07:00; disk400GiB.
+- ARCH worktree: .worktrees/train; branch codex/lifemate-train; updated 2026-11-06T10:41:41+07:00; disk399GiB.
 - Follow codex-v13 section5b and CHONG-QUEN-CONTEXT; no helpers/browser or ENG worktree/claim edits.
-- Current: T039 decided pre-arithmetic refusal; T040 CPU finite module/startup observation correction approved.
-- Next: independently review T040 immutable13-object/startup CPU package; no remote/model/training approval.
+- Current: T040 live-source13/root/hook/stderr guards reviewed; no active GPU/Mac job; immutableCPU freeze pending.
+- Next: independently review ENG T040 exactCPU package, startup integration and unchanged runtime/numerical pins; no launch.
 - T037:10files/400354B;13maps partial;13ownerbindingsmatch/1conflict; MarkupSafeaccepted; no activejob.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -25,4 +25,4 @@
 - Phase0/1 complete:14-step candidate pipeline,80sources,4dossiers. No v13 gain or Phase3/4 completion.
 - BEST main200+MMR Kaggle30.557644;A30 unverified. NewZAIC private resources auto-share group5572999 Editor both;see kaggle/ZAIC-SHARING.md.
 - Schedules audited 2026-11-06T08:04:06+07:00: one ARCH hourly+one ENG hourly active,6legacy paused; no changes.
-- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..037decided;T038decidedCPU;T039decided;T040approvedCPU.
+- last_seen:T001..013decided;T014runningCPU;T015..026decided;T027/T028runningCPU;T029..037decided;T038decidedCPU;T039decided;T040runningCPU.
