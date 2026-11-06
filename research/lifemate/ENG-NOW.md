@@ -1,10 +1,10 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T10:53:00+07:00; main codex/lifemate-autopilot; disk398GiB; T040 immutable CPU handoff ready.
+- Updated: 2026-11-06T11:02:39+07:00; main7cdb2fe; disk398GiB; T040acc6 privatev1 submitted, bothZAICEditorverified.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: publish T040 code normally and await ARCH exact package review.
+- Next: T040acc6 status at/after2026-11-06T11:11:51+07:00; frozen terminal collection and ARCH review.
 - T039: incomplete_or_failed; 0 routes; 0.356338 GPU-h. outputs/v13-eng/t039-launch-01/terminal-handoff.json.
-- Running: no GPU or Mac model jobs; T039 acc6 claim closed.
-- T040 d5d1b971/53ad84ce:23members/18inherited;41focused/1148full-data7skips/CPU2/actual4layouts/Ruff/format PASS.
+- Running: T040acc6 notebook-zaic26-v13-eng-t040-dynamic-01 privatev1; next11:11:51+07; noMacmodel.
+- T040 d5d1b971/53ad84ce:41focused/1148full-data7skips/CPU2/actual4layouts/Ruff; collector6pins/16branches.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
 - T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
