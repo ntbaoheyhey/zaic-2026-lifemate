@@ -207,6 +207,27 @@ class DynamicModuleTests(unittest.TestCase):
                 self.assertFalse(report["accepted"])
                 self.assertEqual(len(report["mappings"]), 2)
 
+    def test_raw_parent_and_singleton_evidence_survives_all_bad_specs(self):
+        case = self.fixture()
+        for name in dynamic.NAMES:
+            case.modules[name].__spec__ = object()
+        report = case.observe(require_dynamic=True)
+        self.assertFalse(report["accepted"])
+        finite = {x["name"]: x for x in report["modules"] if x["name"] in dynamic.NAMES}
+        self.assertEqual(len(finite), 13)
+        for name, item in finite.items():
+            self.assertFalse(item["accepted"])
+            self.assertIn("raw", item)
+            if name in dynamic.BACKENDS:
+                self.assertEqual(item["retained"]["name"], name)
+            elif name in dynamic.DISPATCHERS:
+                self.assertTrue(all(item["singleton"].values()))
+                self.assertIn("defining_module", item)
+            else:
+                self.assertEqual(item["parent"]["name"], "torch._C")
+                self.assertTrue(item["parent_export_same"])
+        self.assertEqual(len(report["mappings"]), 2)
+
     def test_final_recheck_retains_all_new_defining_files(self):
         case = self.fixture()
         before = case.observe("before.json")

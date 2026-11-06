@@ -139,10 +139,26 @@ def bind(name, module, modules, site, bind_file, evidence):
     evidence.update(raw=describe(module), bindings=[], kind="unknown_dynamic")
     if name in BACKENDS:
         evidence["kind"] = "backend_proxy"
+        class_name, member = BACKENDS[name]
+        retained = fields.get("m")
+        evidence["retained"] = describe(retained)
     elif name in DISPATCHERS:
         evidence["kind"] = "dispatcher_singleton"
+        defining_name, class_name, attribute, pseudo = DISPATCHERS[name]
+        defining = modules.get(defining_name)
+        evidence["defining_module"] = describe(defining)
+        evidence["singleton"] = {
+            "defining_export_same": dictionary(defining).get(attribute) is module,
+            "torch_export_same": dictionary(modules.get("torch")).get(attribute)
+            is module,
+        }
     elif name in EXTENSIONS:
         evidence["kind"] = "extension_submodule"
+        parent = modules.get("torch._C")
+        evidence["parent"] = describe(parent)
+        evidence["parent_export_same"] = (
+            dictionary(parent).get(name.rsplit(".", 1)[1]) is module
+        )
     else:
         raise ValueError("Unknown dynamic object")
     if (
@@ -168,9 +184,6 @@ def bind(name, module, modules, site, bind_file, evidence):
         return path
 
     if name in BACKENDS:
-        class_name, member = BACKENDS[name]
-        retained = fields.get("m")
-        evidence["retained"] = describe(retained)
         if type(retained) is not types.ModuleType or retained is module:
             raise ValueError("Retained original module missing/wrong")
         path = source(retained, name, member)
@@ -190,13 +203,6 @@ def bind(name, module, modules, site, bind_file, evidence):
             ):
                 raise ValueError("PropModule relationship differs")
     elif name in DISPATCHERS:
-        defining_name, class_name, attribute, pseudo = DISPATCHERS[name]
-        defining = modules.get(defining_name)
-        evidence["singleton"] = {
-            "defining_export_same": dictionary(defining).get(attribute) is module,
-            "torch_export_same": dictionary(modules.get("torch")).get(attribute)
-            is module,
-        }
         if (
             not all(evidence["singleton"].values())
             or inspect.getattr_static(module, "__file__", None) != pseudo
@@ -209,11 +215,6 @@ def bind(name, module, modules, site, bind_file, evidence):
         if type(module).__bases__ != (types.ModuleType,):
             raise ValueError("Dispatcher base differs")
     else:
-        parent = modules.get("torch._C")
-        evidence["parent"] = describe(parent)
-        evidence["parent_export_same"] = (
-            dictionary(parent).get(name.rsplit(".", 1)[1]) is module
-        )
         if type(module) is not types.ModuleType or not evidence["parent_export_same"]:
             raise ValueError("Extension parent/type relationship differs")
         path = ordinary_origin(parent, "torch._C")
