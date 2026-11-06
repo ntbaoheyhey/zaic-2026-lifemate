@@ -1,9 +1,9 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T11:02:39+07:00; main7cdb2fe; disk398GiB; T040acc6 privatev1 submitted, bothZAICEditorverified.
+- Updated: 2026-11-06T11:17:05+07:00; main codex/lifemate-autopilot; disk397GiB; T040 terminal.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: T040acc6 status at/after2026-11-06T11:11:51+07:00; frozen terminal collection and ARCH review.
-- T039: incomplete_or_failed; 0 routes; 0.356338 GPU-h. outputs/v13-eng/t039-launch-01/terminal-handoff.json.
-- Running: T040acc6 notebook-zaic26-v13-eng-t040-dynamic-01 privatev1; next11:11:51+07; noMacmodel.
+- Next: ARCH T040 terminal review, then approved startup-source followup. All74claims terminal/released; Mac lock absent.
+- T040: incomplete_or_failed; 0routes; 0.035871GPU-h. outputs/v13-eng/t040-launch-01/terminal-handoff.json.
+- Running: noGPU or Macmodel jobs; T040acc6 claimclosed.
 - T040 d5d1b971/53ad84ce:41focused/1148full-data7skips/CPU2/actual4layouts/Ruff; collector6pins/16branches.
 - T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
 - T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
@@ -21,7 +21,7 @@
 - T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040runningCPU
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040measured
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots/protectedpaths; bus atomic. TRAIN-only private allowed; auto ZAICgroup5572999 Editor both + readback per kaggle/ZAIC-SHARING.md.
 - Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
