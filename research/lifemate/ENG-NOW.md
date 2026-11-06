@@ -1,7 +1,7 @@
 # ENG-NOW — v13 Phase 2
-- Updated: 2026-11-06T18:09:37+07:00; disk380GiB; T046 CPU component21focused/1236full-data7skips/Ruff passes; immutable handoff sent.
+- Updated: 2026-11-06T18:54:31+07:00; T045 CPU03 c41dd942 ready for ARCH;1255full-data7skips/fullRuff PASS; T047 preparation.
 - BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: ARCH T045 first-construction/cache lifecycle review, then source-bound CPU observer implementation; T046 independent review pending.
+- Next: finish T045 full-data receipt/independent review, then T047 launcher component; separate combination/launch gates.
 - T044: 62compactfiles/107984045bytes;1.633716GPU-h;493selectors pass/mode;3498of3499modules;actualA0 absent.
 - Running: no ENG GPU or Macmodel job; T044 acc8 claimclosed.
 - Quota17:46VN150.100372/240GPU-h;acc5external plannerfit RUNNING17:48VN,unknownclaim reserved;reset07Nov07:00VN;receipt outputs/v13-eng/quota-user-20261106-174638/report.json.
@@ -22,7 +22,7 @@
 - T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
 - T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
 - Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043decided;T044decided;T045runningCPU;T046measuredCPU
+- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043decided;T044decided;T045runningCPU;T046decidedCPU;T047runningCPU
 - Exactly1 ENG hourly ACTIVE; older schedules PAUSED. No subagents/browser/portal/mainmerge/forcepush/spend.
 - Preserve snapshots/protectedpaths; bus atomic. TRAIN-only private allowed; auto ZAICgroup5572999 Editor both + readback per kaggle/ZAIC-SHARING.md.
 - Before codecommit: full-data unittest (root ../../../Downloads/train+public_test) and Ruff; only ENG files; draft PR7.
