@@ -1,25 +1,26 @@
-# V15-NOW — Phase B submitted; R-P1 research
-- Updated: 2026-11-07T12:46:35.663575+07:00.
-- Authority: codex-v15.md; one session; legacy role instructions superseded.
-- Main autopilot3a8f52d pushed;train f4c2d1f merged;1325 tests/23skip and Ruff PASS.
-- Training tree codex/lifemate-train; preserve inherited dirty ARCH files and untracked audit.
-- BEST unchanged: main200 + MMR + ASR2; A152 30.557644; exact A152 reused; controls running.
-- acc7 / notebook-zaic26-v13-eng-t053-combined-01 verified RUNNING at stocktake; never use result.
-- acc5 / notebook-zaic26-plannerfit verified RUNNING at stocktake; preserve external job.
-- Six other latest inventories idle; API actual allowance 30h/account; string duration loses days.
-- Old LifeMate schedules PAUSED; exactly one v15 hourly ACTIVE.
-- A1 current audit done: 30 sources, 121 reachable steps, 363 exact prompt/token comparisons.
-- A1 zero reachable mismatch/parser failures; 7 post-ask terminal training examples unreachable.
-- Eligible restoration:931 train IDs after frozen H150 exclusion;101 lost historical IDs are heldout.
-- A1 report: outputs/handoff/v15/A1-mismatch.md; E5 dropped924/3196 gold pairs and201 sources.
-- A0: A152 exact BEST hashes verified/reused; 30.557644, 16 empty, 2 timeouts; RESULTS written.
-- Kaggle A0 RUNNING acc6 / notebook-zaic26-v15-a0-gold-controls-01; verified12:43VN; next status after12:53:05VN; private Editor verified.
-- Coverage DONE:931 IDs;2850 reachable pairs/arm; MMR max11445, none9602;zero over16k.
-- A2 complete:242 prefixes;exact E5 65.29%,MMR62.81%;tool-only57.14%/55.10%;zero timeout.
-- Mac lock released;A2 is MLX4bit diagnostic;not evidence of FP16/T4 or exposure-bias cause.
-- R-T1/R-T2/R-T3 and line-by-line recipe check complete;see RESEARCH and three dossiers.
-- Next1: check acc1/acc2 after12:56VN;API interpreter temporary lifemate-v15-api/bin/python (untracked).
-- Next2: collect A0 after12:53VN;B1/B2 finite-gradient/memory smoke precedes epoch1;local scoring then continuation.
-- Next3: R-P1 active12:37–13:37VN;primary paper/code review;then P2/P3/T4 during training.
-- acc1 / notebook-zaic26-v15-b1-mmr-epoch1-01 submitted 12:45VN;next status 2026-11-07T12:55:50.842822+07:00.
-- acc2 / notebook-zaic26-v15-b2-none-epoch1-01 submitted 12:45VN;next status 2026-11-07T12:55:52.031657+07:00.
+# V15-NOW — PAUSED by user; Phase B jobs preserved
+- Updated: 2026-11-07T13:01:42+07:00; user requested save handoff and stop.
+- Do not resume work or schedules until the user explicitly resumes.
+- Main: codex/lifemate-autopilot; pre-handoff HEAD b1418b6; train f4c2d1f merged.
+- Last code validation: 1325 full-data tests passed, 23 skipped; Ruff passed.
+- All LifeMate schedules verified PAUSED, including v15 hourly and v14 SHIP/FIX.
+- BEST unchanged: main200 + MMR + ASR2; A152 30.557644; 16 empty, 2 timeouts.
+- A0 acc6 / notebook-zaic26-v15-a0-gold-controls-01: COMPLETE at 12:57:16+07:00; collect/score pending.
+- B1 acc1 / notebook-zaic26-v15-b1-mmr-epoch1-01: RUNNING at 12:57:11+07:00; next check >=13:07:11.
+- B2 acc2 / notebook-zaic26-v15-b2-none-epoch1-01: RUNNING at 12:57:13+07:00; next check >=13:07:13.
+- External acc5 / notebook-zaic26-plannerfit: RUNNING at 12:57:19+07:00; preserve job/claim.
+- Legacy acc7 / notebook-zaic26-v13-eng-t053-combined-01: RUNNING at 12:57:21+07:00; never use result.
+- No Kaggle job cancelled or overwritten; active claims preserved; statuses are last verified, not live.
+- Mac model lock absent; no LifeMate model process observed; disk about 346 GiB free (>60 GiB floor).
+- A1: 363/363 reachable prefix/token comparisons match; seven unreachable post-ask targets.
+- Coverage repair: 931 eligible sources, 2850 pairs/arm; MMR max11445, none9602; zero over16k.
+- A2: 242 prefixes; exact E5 65.29%, MMR62.81%; MLX4bit diagnostic, exposure bias unproven.
+- R-T1/R-T2/R-T3 and recipe check recorded; R-P1 partial review/audits saved, not complete.
+- R-P1 files: outputs/handoff/v15/research-rp1/; unfinished audits are not accepted changes.
+- B1/B2 private dataset/notebook group5572999 Editor verified at launch; GPU training result pending.
+- Resume1: reread prompt/NOW/BOARD/claims, check B1/B2 respecting >=10min intervals; no duplicate push.
+- Resume2: collect A0 T100/H150, verify provenance and score locally; one RESULTS row per run.
+- Resume3: inspect B1/B2 smoke and epoch1; T100>50.24 before epoch2; finish R-P1 then P2/P3/T4.
+- Open: actual T4 fit/memory/throughput, A0 scores, B1/B2 quality, unfinished pipeline research.
+- Preserve inherited dirty main ENG/HANDOFF and training ARCH/INBOX-R files and all untracked files.
+- Full stop handoff: outputs/handoff/v15/STOP-HANDOFF.md; schedule evidence: stop-schedules.json.
