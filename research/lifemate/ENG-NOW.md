@@ -1,29 +1,23 @@
 # ENG-NOW — v13 Phase 2 — ACTIVE
-- Updated: 2026-11-07T01:56:18+07:00; T048 measured incomplete_or_failed;113files/531609337bytes;5.513258GPU-h; claimclosed.
-- BEST unchanged: main200 + MMR + ASR2; Kaggle 30.557644; 5,321,691,648 parameters; no new submission.
-- Next: user wakes ARCH for independent T048 terminal review; ENG remains active and monitors shared inbox, no auto-wake.
-- T048 strict20/20 exact, default12/20/first gradients-A1-B1; both finite protocols complete, overall runtime provenance FAILED.
-- Running: no ENG GPU/Macmodel job; terminal summary and handoff saved at outputs/v13-eng/t048-launch-02.
-- T048 inspection: outputs/v13-eng/t048-terminal-inspection-01/HANDOFF.md; tensor_map reader and actual final generated refusals are separate.
-- Resources: disk258GiB; acc7 released/14.139906GPU-h; acc5 external claim preserved; reset07Nov07:00VN.
-- T043 independently complete:6routes/defaultvariation/strictexact;65metadata/52Torch/final26Triton/1713modules/47mappings pass.
-- T033: six finite updates, no skips/frozen changes; initial/serialization/restore exact; first divergence gradients-A1-B1 before restore.
-- T033: repeated computation or untracked state; no unique kernel cause/readiness. Fullpip inventory caveat remains; runtime-inventory-note.json.
-- T033 outputs: outputs/v13-eng/t033-launch-01/terminal-handoff.json; 13 compact files,26.99MB incl automatic2816B log.
-- T028 CPU: corrected9cfe08d1 (selection metadata384), previous1cc57eb3 retained,17members/8refs/13unchangedparent sources; original identities -> occurrence expansion -> unchanged core/strictobserver.
-- T028:3069slots/384groups/final5/checkpoints0/384; 1026full-data7skips/62CPUtorch/RuffPASS; two384 artificial runs and late fail/skip aborts.
-- T028 report: outputs/v13-eng/t028-occurrence-02/report.json; corrected CPU accepted by ARCH; no model/target transfer/train.
-- T028 new619 tokens: 619/619 full IDs/offsets equal5.22.1/5.13.0; ARCH accepted16pins/independentretoken; original2450 proofs reused.
-- T028 slots9107fa98 ARCH accepted:619gold repeats449sources; control83274 vs treatment84915 targets; original2450prefix/178ASR exact.
-- Gates: TRAIN-only private authority bound to unchanged32-member T014/T027package; numerical readiness and exact target-transfer/launch review remain.
-- T032 ARCH DEPRIORITIZE:47/50 proxy94,97actualcalls,0errors/timeouts,P9515.719s; no scale or training.
-- T005 ARCH REJECT:100pilot,30automatic/22env/19novel; original20manual audit11pass8fail1ambiguous.
-- T007 ARCH REJECT:heldout33.728042->26.305820,delta-7.422222 CI[-11.866667,-3.288889]; train57.55->49.55.
-- T018 fresh MacCPU setup KEEP; T020 portablehandoff KEEP; docs/team draft accepted but Phase4 awaits locked pipeline.
-- T015 KEEP:3069pairs/911sources; T011 KEEP2450/803; T010/T012/T022 exact CPU core/continuation/objectives accepted; CUDA unresolved.
-- T001 D-FIT10050.238095,43full,0errors/timeouts; diagnostic only. T002/T003 sharedrender/eval accepted.
-- Phase0 mergedtrainf8a097d; BEST4results/68package hashes intact; no A30 inference or BEST change.
-- last_seen:T001-013decided;T014runningCPU;T015-026decided;T027runningCPU;T028runningCPUaccepted;T029-034decided;T035decidedProvenance;T036decided;T037decided;T038decided;T039decided.;T040decided;T041decided;T042decided;T043decided;T044decided;T045decidedCPU;T046decidedCPU;T047decidedCPU;T048measured
-- Exactly one ENG hourly schedule ACTIVE; ARCH schedule PAUSED. Notify the user when ARCH is needed and await user wake; never wake ARCH automatically.
-- Future telemetry proposal: outputs/v13-eng/t048-live-progress-01/progress-review.json; requires ARCH review before a new run.
-- Before codecommit: PYTHONPATH=src:scripts LIFEMATE_DATA_ROOT=../../../Downloads/train+public_test .venv-full/bin/python unittest + Ruff; ENG files only; draft PR7.
+- Checked 2026-11-07T08:06:36+07:00; ENG active; T049/T050/T051 CPU KEEP; T052 immutable CPU review pending.
+- T050 frozen CPU02 11f3ae66 independently KEEP; integration remains gated;13focused/18refusals/500sourceevents PASS.
+- T049 CPU03 86808ec2 independently KEEP;3native processes,19live/24serialized refusals; integration gated.
+- T051 CPU05 c9ca6c84 independently KEEP;8sourcepairs54events/75refusals/5ARCH regressions/3tests PASS.
+- T052 CPU01 918ba858 returned:10focused/11inherited/3realpairs59exactfiles/liveflush/AST PASS; full-data1308tests/23skips,Ruff PASS.
+- T048 ARCH DIAGNOSTIC_ONLY. Strict20/20 exact, default12/20 first mismatch gradients-A1-B1. Overall runtime provenance unresolved.
+- T048 review outputs/v13-arch/t048-terminal-review-01/review.json. Original113terminal/32collector files preserved.
+- T049 actual native A/B/A/B/A, retained exports and latest registry. T050 existing/future/native-created workers. T051 exceptions and error partials.
+- Each component needs immutable snapshot and independent ARCH review before integration, collector or GPU launch.
+- T048 prospective reader baseline outputs/v13-arch/t048-pair-reader-02/freeze.json accepted for next collector review.
+- Running no ENG GPU/Macmodel job. acc7 claimclosed, acc5 external claim remains reserved.
+- Disk approximately248GiB, v13 floor60GiB. CPU2, no helpers or browser control.
+- BEST main200+MMR+ASR2, Kaggle30.557644, 5,321,691,648params. Latest work supplies diagnostic evidence only.
+- T014/T027 fulltraining and target-transfer remain gated. TRAIN-only private authorization recorded.
+- T028 corrected CPU package9cfe08d1 accepted.3069slots/384groups,619newgoldtokens verified16pins,full-data1026tests/7skips.
+- T043 independently accepted6routes/defaultvariation/strictexact,65metadata/52Torch/26Triton/1713modules/47mappings.
+- T032 deprioritized47/50proxy94. T005 rejected manual11pass8fail1ambiguous. T007 rejected delta-7.422222.
+- Phase0 integratedf8a097d. BEST4results/68package hashes verified. Phase4 awaits locked pipeline.
+- Shared bus atomic writes under.lockdir. Mark inbox items acknowledged. ENG-FINDINGS append-only.
+- Exactly one hourly ENG schedule recordedACTIVE. ARCH may be awakened only by user. Notify user when ARCH review is needed.
+- last_seen T001-013decided;T014running;T015-026decided;T027/028runningCPUaccepted;T029-048decided;T049/050/051decided;T052measured.
+- Before codecommit full-data unittest and Ruff. Commit/push ENG files on autopilot, draftPR7.
