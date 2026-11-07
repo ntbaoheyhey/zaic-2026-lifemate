@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import statistics
 from pathlib import Path
 
@@ -20,19 +21,53 @@ from submission_runtime import (
 def verify_merged_checkpoint(path, expected, *, asr):
     """Accept only a pinned CPU export whose merged bytes and counts still match."""
     record = json.loads((path / "run.json").read_text())
+    epoch_export = "epoch_checkpoint_sha256" in record
     if (
         record.get("status") != "export-complete"
         or record.get("base_model") != expected["repo_id"]
         or record.get("base_revision") != expected["revision"]
         or record.get("merged_layers_verified", 0) <= 0
-        or not isinstance(record.get("best_loss"), (int, float))
-        or not math.isfinite(record["best_loss"])
+    ):
+        raise ValueError("Merged checkpoint lacks pinned layer-verified provenance")
+    if epoch_export:
+        # v15/v16 selects complete epochs on frozen panels, never by best loss.
+        # The package manifest binds this unchanged record to the scored export.
+        layers = record.get("merged_layer_sha256", {})
+        if not isinstance(layers, dict):
+            raise ValueError("Epoch export requires a layer hash mapping")
+        hashes = [record.get(k) for k in ("bundle_sha256", "epoch_checkpoint_sha256")]
+        hashes.extend(layers.values())
+        count = record.get("saved_tensor_elements")
+        total = record.get("combined_with_declared_asr")
+        if (
+            asr
+            or type(record.get("epoch")) is not int
+            or record["epoch"] not in (1, 2)
+            or not isinstance(record.get("train_id"), str)
+            or not record["train_id"]
+            or record.get("retrieval") not in {"mmr_quota", "none"}
+            or record["merged_layers_verified"] != 248
+            or len(layers) != 248
+            or any(
+                not isinstance(h, str) or not re.fullmatch(r"[0-9a-f]{64}", h)
+                for h in hashes
+            )
+            or type(count) is not int
+            or not 0 < count < 5_000_000_000
+            or type(total) is not int
+            or not count < total < 6_000_000_000
+        ):
+            raise ValueError("Epoch export lacks complete checkpoint/layer provenance")
+    elif not isinstance(record.get("best_loss"), (int, float)) or not math.isfinite(
+        record["best_loss"]
     ):
         raise ValueError("Merged checkpoint lacks pinned layer-verified provenance")
     if asr:
         if not record.get("training_completed") or not record.get("adapter_sha256"):
             raise ValueError("Merged ASR requires its completed training audit")
-    elif not record.get("checkpoint_sha256") or not record.get("merged_layer_sha256"):
+    elif not epoch_export and (
+        not record.get("checkpoint_sha256") or not record.get("merged_layer_sha256")
+    ):
         raise ValueError("Merged LLM requires its selected adapter and layer audit")
     expected_files = record["files_sha256"]
     actual = {
@@ -46,6 +81,8 @@ def verify_merged_checkpoint(path, expected, *, asr):
     ):
         raise ValueError("Merged checkpoint bytes differ from its export")
     manifest = path / "download-manifest.json"
+    if epoch_export and not manifest.is_file():
+        raise ValueError("Epoch export requires its original download record")
     if manifest.exists():
         info = json.loads(manifest.read_text())
         if (
@@ -59,7 +96,8 @@ def verify_merged_checkpoint(path, expected, *, asr):
     if (
         not headers
         or any(v["dtype"] != "F16" for v in headers.values())
-        or count != record["base_parameters"]
+        or count
+        != record["saved_tensor_elements" if epoch_export else "base_parameters"]
         or count > expected["base_parameter_count"]
         or (not asr and count != record["saved_tensor_elements"])
     ):

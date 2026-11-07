@@ -1,5 +1,5 @@
 v16.2 governs (merges v16 + v16.1)
-# V16-NOW — ACTIVE 2026-11-08T04:55:56.744933+07:00
+# V16-NOW — ACTIVE 2026-11-08T05:05:25.876371+07:00
 - S1 NOT READY;S3 planned:CPU04 PASS exit0/2samples/4calls;tar verified;GPU03 PASS30.031328/3timeouts/0errors.
 - S2-1:old-package file01 VALID634/0fills;does not confirm cleanup tar. S2-2:cleanup public02 VALID634/0fills/4timeouts/0errors;user upload+score pending.
 - acc1 → notebook-zaic26-v16-b1-mmr-epoch1-resume-02 → start 07Nov 22:16VN → RUNNING verified04:46;next 08Nov 05:06VN.
@@ -15,6 +15,6 @@ v16.2 governs (merges v16 + v16.1)
 - Next1:user uploads outputs/submissions/v16-pipeline03-package-02/submission.jsonl and reports public score.
 - Next2:collect B1/B2 when due;verify_v16_training.py with original template+parent progress;resume exact boundary or score T100/H150.
 - Next3:when cleanup public score confirms29.68±1.5,finish SUBMIT.md;user uploads Drive/shared tar and submits.
-- Context handoff:B3 exclusion complete;placement preparation done;SDK/data root in outputs/handoff/v16/runtime-local.json;no local model running.
+- Context handoff:B3 exclusion complete;epoch-A152 verifier a06c84a passes833/1359tests+Ruff;future B package still needs actual selected export;S1 unchanged.
 - Schedule:exactly1 v16.2 hourly ACTIVE in user-selected current chat;12older PAUSED.
 - Blockers:cleanup public score pending user;A30 unmeasured,FP16 forced.
