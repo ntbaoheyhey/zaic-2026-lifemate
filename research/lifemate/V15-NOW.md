@@ -1,26 +1,29 @@
-# V15-NOW — RESUMED; Phase B running; A0 collection
-- Updated: 2026-11-07T14:02:54.112693+07:00; user explicitly resumed from STOP-HANDOFF.
-- A0 collection and provenance PASS; continue R-P1 review while B1/B2 run.
-- Main: codex/lifemate-autopilot; pre-handoff HEAD b1418b6; train f4c2d1f merged.
-- Last code validation: 1325 full-data tests passed, 23 skipped; Ruff passed.
-- Exactly one v15 hourly ACTIVE; legacy schedules remain PAUSED.
-- BEST unchanged: main200 + MMR + ASR2; A152 30.557644; 16 empty, 2 timeouts.
-- A0 acc6 COMPLETE/scored: T100 56.1591 (empty6,timeout0); H150 43.7317 (empty4,timeout0).
-- B1 acc1 / notebook-zaic26-v15-b1-mmr-epoch1-01: RUNNING at 14:01:44 VN; next >= 14:11:44.
-- B2 acc2 / notebook-zaic26-v15-b2-none-epoch1-01: RUNNING at 14:01:47 VN; next >= 14:11:47.
-- External acc5 / notebook-zaic26-plannerfit: RUNNING at 14:01:49 VN; next >= 14:11:49.
-- Legacy acc7 / notebook-zaic26-v13-eng-t053-combined-01: ERROR at 13:51:38+07:00; claim terminal; never collect/use result.
-- No Kaggle job cancelled or overwritten; active claims preserved; statuses are last verified, not live.
-- Mac model lock absent; no LifeMate model process observed; disk about 346 GiB free (>60 GiB floor).
-- A1: 363/363 reachable prefix/token comparisons match; seven unreachable post-ask targets.
-- Coverage repair: 931 eligible sources, 2850 pairs/arm; MMR max11445, none9602; zero over16k.
-- A2: 242 prefixes; exact E5 65.29%, MMR62.81%; MLX4bit diagnostic, exposure bias unproven.
-- R-T1/R-T2/R-T3 and recipe check recorded; R-P1 review resumed13:52–14:37 VN; partial audits saved, not complete.
-- R-P1: repeat guard mismatch reproduced on2/931 train sources; no BEST/config change.
-- B1/B2 private dataset/notebook group5572999 Editor verified at launch; GPU training result pending.
-- Resume1: reread prompt/NOW/BOARD/claims, check B1/B2 respecting >=10min intervals; no duplicate push.
-- Resume2: A0 controls: outputs/kaggle/v15-a0-gold-controls-01/results/{T100,H150}.jsonl.
-- Resume3: inspect B1/B2 smoke and epoch1; T100>50.24 before epoch2; finish R-P1 then P2/P3/T4.
-- Open: actual T4 fit/memory/throughput, B1/B2 quality, repeated-write guard mismatch, pipeline research.
-- Preserve inherited dirty main ENG/HANDOFF and training ARCH/INBOX-R files and all untracked files.
-- Full stop handoff: outputs/handoff/v15/STOP-HANDOFF.md; schedule evidence: stop-schedules.json.
+# V15-NOW — RESUMED 2026-11-07T20:02:13.659363+07:00
+- Updated: 2026-11-07T20:02:13.659363+07:00; Phase B; only B1/B2, A0, epoch2 gate and R-P1 are authorized by current scope.
+- Governing prompt: codex-v15.md; v13/v14 roles and schedules are historical.
+- Main: codex/lifemate-autopilot; milestone26ef4dd pushed; train f4c2d1f merged.
+- Last CODE validation:1325 full-data tests passed,23 skipped;Ruff passed. This continuation changed docs only.
+- Exactly one v15 hourly ACTIVE; all older LifeMate schedules PAUSED.
+- BEST unchanged:main200+MMR+ASR2;A15230.557644;empty16,timeout2.
+- A0 acc6 COMPLETE/scored:T10056.1591 [46.5,65.4182];H15043.7317 [36.3006,51.2934].
+- A0 rescored identically this turn; unique RESULTS rows retained; hashes PASS; acc6 claim release recorded.
+- External acc5 / notebook-zaic26-plannerfit: RUNNING at 14:52:57 VN; next >= 15:02:57.
+- B2 acc2 / notebook-zaic26-v15-b2-none-epoch1-01: RUNNING at 2026-11-07T15:21:21.886462+07:00; next >= 2026-11-07T15:31:21.886462+07:00.
+- B1 acc1 / notebook-zaic26-v15-b1-mmr-epoch1-01: RUNNING at 2026-11-07T15:21:21.886462+07:00; next >= 2026-11-07T15:31:21.886462+07:00.
+- Legacy acc7 / notebook-zaic26-v13-eng-t053-combined-01:ERROR13:51 VN;never collect/use result.
+- No job cancelled/overwritten;active claims preserved;statuses above are last verified,not live.
+- Mac model lock absent;no model job started;disk329GiB free (>60GiB floor).
+- A1:363/363 sampled reachable prefixes match;7 unreachable post-ask targets;historical924/3196 pairs dropped.
+- Coverage repair:931 eligible sources,2850 pairs/arm;MMR max11445,none9602;zero over16k.
+- A2:242 prefixes;E5 exact65.29%,MMR62.81%;MLX4bit diagnostic;exposure bias unproven.
+- R-P1 reviewed:15 primary hashes PASS; ReAct AppendixB.1 batch64/step omission corrected; no B/BEST change.
+- RP1-GUARD:real ToolEnv confirms valid repeat suppressed in2/931 sources;neither inT100/H150;not broad-deficit cause.
+- PIPELINE all13 steps inventoried;daily3-claim review confirmed with DAgger locator correction.
+- B1/B2 private dataset/notebook group5572999 Editor verified at launch;B1 live stream confirms2xT4; finite-gradient/results pending.
+- Next1:inspect B1/B2 at claim next_status_after;collect only permitted outputs when terminal;no duplicate push.
+- Research scope: R-P1 verification only; R-P2/R-P3/R-T4 and other new work deferred by current user instruction.
+- Next3:score epoch1 T100/H150 against A0; epoch2 only if T100>50.24; BEST only via fixed H150/A152 rule.
+- R-P2:838 A0 turns parse;597/2850 grammar rejects;any_order permits missing/duplicate keys;no T4/A30 timing;deferred.
+- Preserve inherited ENG/HANDOFF,train ARCH/INBOX-R and all unrelated untracked files.
+- Controls:outputs/kaggle/v15-a0-gold-controls-01/results;research:outputs/handoff/v15/research-rp1/.
+- Recovery:current NOW and BOARD supersede historical STOP/RESUME-HANDOFF; resume-scope-schedules-1524.json verified.
