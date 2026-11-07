@@ -1,0 +1,15 @@
+# V16-NOW — ACTIVE 2026-11-07T21:20:20.614575+07:00
+- Today:2026-11-07 VN;v16 supersedes v15;prompt committed06af87c;goal highest validated shipped score,aspiration>90.
+- S1:GPU A152 acc3 launched21:26;CPU model smoke launched21:34 (FP32,7200s/sample);target09Nov12:00.
+- S2:public634 package confirmation after S1 GPU passes;first file08Nov;S3 target15Nov23:59.
+- BEST:main200+MMR+ASR2;A15230.557644;empty16,timeout2;T10056.1591,H15043.7317.
+- acc1→notebook-zaic26-v15-b1-mmr-epoch1-01→started07Nov12:45:50→next>=21:37:47VN;RUNNING21:17.
+- acc2→notebook-zaic26-v15-b2-none-epoch1-01→started07Nov12:45:52→next>=21:37:44VN;RUNNING21:17.
+- acc5 plannerfit untouched;acc7 T053 untouched/never use;no new claim on either.
+- Planned accounts:acc3 S1;acc4 L3;acc6 L2 after CPU gate;acc8 public/spare;verify inventories before claim.
+- acc3→notebook-zaic26-v16-s1-pipeline03-a152-01→started07Nov21:26:31→next21:46:31VN;private+group Editor verified.
+- Next1:launch L3 A152 acc4 and L2 H150 acc6 after package checks;1331 tests/23 skips and Ruff PASS.
+- Next3:check CPU containerlifemate-v16-s1-cpu-01 after21:40;collect L1 when terminal.
+- Safety:one Mac model lock;disk291GiB;preserve inherited dirty/untracked;no Drive/portal/default-branch push.
+- Schedule:v16 hourly ACTIVE verified;all older LifeMate schedules PAUSED.
+- Open:R2 used initial state;new L3 excludes it;old recall gain does not qualify. H150 unequal42/visible18;wrong-arg32/visible16;L2 replay changes0/602 calls.

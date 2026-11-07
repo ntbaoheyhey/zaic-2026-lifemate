@@ -365,6 +365,7 @@ def run_agent(
     current_read_prompt=False,
     batch_grounded_reads=False,
     argument_repair_rules=None,
+    visible_grounding=False,
     tool_filter_names=None,
 ):
     if (
@@ -398,6 +399,13 @@ def run_agent(
         else deadline
     )
     initial_environment = None
+    grounding_sources = None
+    if visible_grounding:
+        from .visible_grounding import input_sources, repair_visible_call
+
+        if argument_repair_rules is not None:
+            raise ValueError("Choose visible grounding or legacy environment repair")
+        grounding_sources = input_sources(item)
     if argument_repair_rules is not None:
         from .argument_repair import repair_call
 
@@ -456,6 +464,9 @@ def run_agent(
     soft_stop_requested = False
     previous_step_started = None
     for step in range(max_steps):
+        turn_grounding = (
+            tuple(grounding_sources) if grounding_sources is not None else ()
+        )
         if time.monotonic() - started >= timeout:
             reason = "timeout"
             break
@@ -634,6 +645,13 @@ def run_agent(
             try:
                 if name not in allowed or name not in catalog:
                     raise ValueError("Tool is not available for this sample")
+                if visible_grounding:
+                    repaired, repairs = repair_visible_call(
+                        action, catalog, turn_grounding
+                    )
+                    event["visible_grounding_repairs"] = repairs
+                    action, args = repaired, repaired["arguments"]
+                    proposals[-1]["function"] = action
                 if argument_repair_rules is not None:
                     repaired = repair_call(
                         action,
@@ -741,6 +759,10 @@ def run_agent(
             if block_repeated_calls and len(env.get_tool_calls()) > before_calls:
                 executed_signatures.add(signature)
             evidence.update(evidence_strings(result))
+            if grounding_sources is not None:
+                grounding_sources.append(
+                    (catalog[name].get("app", name.split(".")[0]), result)
+                )
             observations.append(
                 {
                     "role": "tool",

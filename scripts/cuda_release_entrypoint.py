@@ -100,7 +100,7 @@ def main():
 
     if digest(package / "package.json") != release["package_sha256"]:
         raise ValueError("Release package differs from the measured CUDA package")
-    verify_runtime(release["runtime"], structural=args.structural_smoke)
+    runtime = verify_runtime(release["runtime"], structural=args.structural_smoke)
     if args.input is None:
         parser.error("Set LIFEMATE_DATA_ROOT or --input")
     if args.structural_smoke:
@@ -122,6 +122,23 @@ def main():
     precision = release["backend"].get("cuda_dtype", "float16")
     if precision not in {None, "auto", "float16", "bfloat16"}:
         raise ValueError("Unsupported frozen CUDA dtype")
+    import torch
+
+    from lifemate.numerics import cuda_dtype
+
+    print(
+        json.dumps(
+            {
+                "release_start": release.get("id"),
+                "package_sha256": release["package_sha256"],
+                "gpu": torch.cuda.get_device_name(0),
+                "dtype_policy": precision or "auto",
+                "dtype": str(cuda_dtype(torch, precision=precision or "auto")),
+                "runtime": runtime,
+            }
+        ),
+        flush=True,
+    )
     sys.argv = [
         str(entrypoint),
         "--package",

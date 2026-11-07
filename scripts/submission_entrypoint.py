@@ -35,6 +35,8 @@ BOOLEAN_FLAGS = (
     "block_repeated_calls",
     "asr_aware_prompt",
     "batch_grounded_reads",
+    "visible_grounding",
+    "asr_context_visible",
 )
 
 
@@ -155,6 +157,7 @@ def runtime_config(config):
             "block_repeated_calls",
             "soft_stop_seconds",
             "min_generation_seconds",
+            "visible_grounding",
         )
     ):
         raise ValueError("Native-only options cannot be attached to baseline")

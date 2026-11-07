@@ -24,6 +24,7 @@ def run_sample(
     max_tokens=256,
     asr=None,
     asr_context_from_env=False,
+    asr_context_visible=False,
     transcripts=None,
     controller="baseline",
     ask_continues=False,
@@ -31,6 +32,7 @@ def run_sample(
     compact_tool_spec=False,
     normalize_arguments=False,
     argument_repair_rules=None,
+    visible_grounding=False,
     ask_policy_fix=False,
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
@@ -49,6 +51,12 @@ def run_sample(
         raise ValueError("Unknown controller")
     if asr_context_from_env and asr is None:
         raise ValueError("ASR environment context requires live ASR")
+    if asr_context_visible and (asr is None or asr_context_from_env):
+        raise ValueError(
+            "Visible ASR context requires live ASR and excludes environment context"
+        )
+    if visible_grounding and controller != "native":
+        raise ValueError("Visible grounding supports native only")
     if fewshot_bank is not None and controller != "native":
         raise ValueError("Few-shot demonstrations support native only")
     if tool_filter is not None and controller != "native":
@@ -100,6 +108,13 @@ def run_sample(
     try:
         if asr is not None:
             context = ""
+            if asr_context_visible:
+                from .visible_grounding import asr_visible_context
+
+                context = asr_visible_context(row, catalog, asr.tokenizer)
+                asr_context_tokens = len(
+                    asr.tokenizer.encode(context, add_special_tokens=False)
+                )
             if asr_context_from_env:
                 from .environment_context import asr_environment_context
 
@@ -115,7 +130,11 @@ def run_sample(
                 split,
                 asr,
                 deadline=deadline,
-                **({"context": context} if asr_context_from_env else {}),
+                **(
+                    {"context": context}
+                    if asr_context_from_env or asr_context_visible
+                    else {}
+                ),
             )
         asr_seconds = time.monotonic() - asr_start if asr is not None else 0.0
         item = make_input(row, split, mapping if asr is not None else transcripts)
@@ -163,6 +182,8 @@ def run_sample(
             options["normalize_arguments"] = True
         if argument_repair_rules is not None:
             options["argument_repair_rules"] = argument_repair_rules
+        if visible_grounding:
+            options["visible_grounding"] = True
         if compact_tool_spec:
             options["compact_tool_spec"] = True
         if ask_policy_fix:
@@ -217,6 +238,12 @@ def run_sample(
     trace["asr_segments"] = segments
     if asr_context_from_env:
         trace["asr_environment_context"] = {
+            "enabled": True,
+            "token_budget": 200,
+            "tokens": asr_context_tokens,
+        }
+    if asr_context_visible:
+        trace["asr_visible_context"] = {
             "enabled": True,
             "token_budget": 200,
             "tokens": asr_context_tokens,
