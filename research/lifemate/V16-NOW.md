@@ -1,9 +1,9 @@
 v16.2 governs (merges v16 + v16.1)
-# V16-NOW — ACTIVE 2026-11-08T03:53:20.325440+07:00
+# V16-NOW — ACTIVE 2026-11-08T04:06:25.250152+07:00
 - S1 NOT READY;S3 planned:CPU04 PASS exit0/2samples/4calls;tar verified;GPU03 PASS30.031328/3timeouts/0errors.
 - S2-1:old-package file01 VALID634/0fills;does not confirm cleanup tar. S2-2:cleanup public02 VALID634/0fills/4timeouts/0errors;user upload+score pending.
-- acc1 → notebook-zaic26-v16-b1-mmr-epoch1-resume-02 → start 07Nov 22:16VN → RUNNING verified03:45;next 08Nov 04:05VN.
-- acc2 → notebook-zaic26-v16-b2-none-epoch1-resume-02 → start 07Nov 22:20VN → RUNNING verified03:45;next 08Nov 04:05VN.
+- acc1 → notebook-zaic26-v16-b1-mmr-epoch1-resume-02 → start 07Nov 22:16VN → RUNNING verified04:05;next 08Nov 04:25VN.
+- acc2 → notebook-zaic26-v16-b2-none-epoch1-resume-02 → start 07Nov 22:20VN → RUNNING verified04:05;next 08Nov 04:25VN.
 - acc4 → notebook-zaic26-v16-s2-pipeline03-public-p0-02 → start 08Nov 01:13VN → COMPLETE03:45;collected+validated03:48;account free.
 - acc6 → notebook-zaic26-v16-s2-pipeline03-public-p1-02 → start 08Nov 01:41VN → COMPLETE03:45;collected+validated03:48;account free.
 - acc3/acc8 free;no eligible queued GPU job. acc5 external/acc7 T053 untouched;Mac lock released;disk232GiB.
