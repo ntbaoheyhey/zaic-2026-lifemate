@@ -17,6 +17,17 @@ TUNED_FIELDS = {
     "handoff_id",
     "export_run_sha256",
 }
+EPOCH_FIELDS = {
+    "fine_tuned",
+    "base_model",
+    "base_revision",
+    "export_run_sha256",
+    "train_id",
+    "epoch",
+    "retrieval",
+    "bundle_sha256",
+    "epoch_checkpoint_sha256",
+}
 
 
 def sha256(value):
@@ -33,15 +44,30 @@ def llm_binding(best, package):
         if set(llm) - BASE_FIELDS or llm.get("adapter") or spec is not None:
             raise ValueError("Fine-tuned LLM requires an explicit export binding")
         return None
+    epoch_export = "epoch_checkpoint_sha256" in llm
+    required = EPOCH_FIELDS if epoch_export else TUNED_FIELDS
     if (
-        set(llm) - BASE_FIELDS - TUNED_FIELDS
-        or not TUNED_FIELDS <= set(llm)
+        set(llm) - BASE_FIELDS - required
+        or not required <= set(llm)
         or llm.get("adapter") is not None
         or llm.get("precision") != "float16"
         or llm.get("model_key") != package["model_key"]
         or not isinstance(spec, dict)
     ):
         raise ValueError("Merged LLM configuration is incomplete or unsupported")
+    if epoch_export:
+        if (
+            type(llm["epoch"]) is not int
+            or llm["epoch"] not in (1, 2)
+            or not isinstance(llm["train_id"], str)
+            or not llm["train_id"]
+            or llm["retrieval"] not in {"mmr_quota", "none"}
+            or not sha256(llm["bundle_sha256"])
+            or not sha256(llm["epoch_checkpoint_sha256"])
+        ):
+            raise ValueError("Merged LLM requires a complete epoch binding")
+    elif not sha256(llm["training_run_sha256"]):
+        raise ValueError("Merged LLM requires its selected training run")
     pin = package["model"]
     if (
         spec.get("best_llm") != llm
@@ -50,7 +76,6 @@ def llm_binding(best, package):
         or spec.get("directory") != package["model_directory"]
         or spec.get("export_run_sha256") != llm["export_run_sha256"]
         or not sha256(llm["export_run_sha256"])
-        or not sha256(llm["training_run_sha256"])
         or not sha256(spec.get("download_manifest_sha256"))
         or spec.get("license") != "Apache-2.0"
         or type(spec.get("parameters")) is not int
@@ -87,6 +112,7 @@ def verify_llm_evidence(best, package, model):
             raise ValueError("Undeclared merged LLM cannot be a base-model run")
         return
     llm = best["llm"]
+    epoch_export = "epoch_checkpoint_sha256" in llm
     expected_files = {
         **spec["files_sha256"],
         "run.json": spec["export_run_sha256"],
@@ -95,20 +121,44 @@ def verify_llm_evidence(best, package, model):
     if (
         not isinstance(record, dict)
         or record.get("status") != "export-complete"
-        or record.get("platform") != "kaggle"
-        or record.get("dtype") not in {"float16", "torch.float16"}
         or record.get("base_model") != llm["base_model"]
         or record.get("base_revision") != llm["base_revision"]
-        or record.get("checkpoint") != llm["selected_checkpoint"]
-        or record.get("training_run_sha256") != llm["training_run_sha256"]
-        or not record.get("checkpoint_sha256")
-        or not record.get("merged_layer_sha256")
+        or not isinstance(record.get("merged_layer_sha256"), dict)
+        or not record["merged_layer_sha256"]
         or record.get("merged_layers_verified") != len(record["merged_layer_sha256"])
         or record.get("files_sha256") != spec["files_sha256"]
-        or record.get("base_parameters") != spec["parameters"]
         or record.get("saved_tensor_elements") != spec["parameters"]
         or model.get("tensor_elements_conservative") != spec["parameters"]
         or model.get("files_sha256") != expected_files
+    ):
+        raise ValueError("Measured LLM differs from the selected Kaggle export")
+    if epoch_export:
+        # The immutable epoch exporter records no best loss, platform or dtype.
+        # Actual FP16 tensor headers are checked by verify_checkpoint at staging.
+        if (
+            any(
+                record.get(key) != llm[key]
+                for key in EPOCH_FIELDS - {"fine_tuned", "export_run_sha256"}
+            )
+            or record["merged_layers_verified"] != 248
+            or any(
+                not sha256(value) for value in record["merged_layer_sha256"].values()
+            )
+            or record.get("combined_with_declared_asr")
+            != spec["parameters"]
+            + package.get("merged_checkpoints", {})
+            .get("asr", {})
+            .get("parameters", package["asr"]["base_parameter_count"])
+        ):
+            raise ValueError("Measured LLM differs from the selected complete epoch")
+    elif (
+        "epoch_checkpoint_sha256" in record
+        or record.get("platform") != "kaggle"
+        or record.get("dtype") not in {"float16", "torch.float16"}
+        or record.get("checkpoint") != llm["selected_checkpoint"]
+        or record.get("training_run_sha256") != llm["training_run_sha256"]
+        or not record.get("checkpoint_sha256")
+        or record.get("base_parameters") != spec["parameters"]
     ):
         raise ValueError("Measured LLM differs from the selected Kaggle export")
 
