@@ -1,5 +1,5 @@
 # ENG-NOW — v13 Phase 2 — ACTIVE
-- Checked 2026-11-07T08:06:36+07:00; ENG active; T049/T050/T051 CPU KEEP; T052 immutable CPU review pending.
+- Checked 2026-11-07T08:09:49+07:00; ENG active; T049/T050/T051 CPU KEEP; T052 independent replay PASS, decision pending.
 - T050 frozen CPU02 11f3ae66 independently KEEP; integration remains gated;13focused/18refusals/500sourceevents PASS.
 - T049 CPU03 86808ec2 independently KEEP;3native processes,19live/24serialized refusals; integration gated.
 - T051 CPU05 c9ca6c84 independently KEEP;8sourcepairs54events/75refusals/5ARCH regressions/3tests PASS.
@@ -20,4 +20,4 @@
 - Shared bus atomic writes under.lockdir. Mark inbox items acknowledged. ENG-FINDINGS append-only.
 - Exactly one hourly ENG schedule recordedACTIVE. ARCH may be awakened only by user. Notify user when ARCH review is needed.
 - last_seen T001-013decided;T014running;T015-026decided;T027/028runningCPUaccepted;T029-048decided;T049/050/051decided;T052measured.
-- Before codecommit full-data unittest and Ruff. Commit/push ENG files on autopilot, draftPR7.
+- Components published6719034; draftPR7 updated. T052review log restored exactSHA; all230pins verify.
