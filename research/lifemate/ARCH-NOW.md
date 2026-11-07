@@ -1,9 +1,9 @@
 # ARCH-NOW — v13 Phase 2 — ACTIVE
-- Active 2026-11-07T10:16:31+07:00; disk364GiB; ARCH hourly ACTIVE; ENG exact T053 execution now approved after fresh resource gates.
+- Active 2026-11-07T10:22:34+07:00; disk379GiB; ARCH/ENG active; T053 private acc7 notebookv1 submitted10:18:51.
 - Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
 - T053 CPU01 independently KEEP:1345pins/15sources;fresh23tests/8pairs/5workers;339refusals;14construction joins.
-- Next: verify ENG T053 publication/sharing and monitor handoff; independent target terminal review remains pending.
-- T053 launch02 approved:collector7aa559ce80files/77original/32baseline;operationsb5e8b48311files;sourcee49b93aa;1314tests+Ruff.
+- Next: independent T053 terminal raw/runtime/numerical review after ENG handoff; monitor >=10min via ENG.
+- Publication accepted:23assembly/11history/80collector/11operations pins;fresh8quota+sources;private ZAIC5572999Editor readbacks.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -26,4 +26,4 @@
 - Phase0/1 complete:14-step candidate pipeline,102sources,4dossiers. No v13 gain or Phase3/4 completion.
 - Resources: disk372GiB; no ARCH model job; T048acc7 claimclosed; acc5 external claim preserved. ENG refreshes quota before launch.
 - Ownership01 validation-command error disclosed inARCH13-319; corrected02 nine tests/Ruff pass. All older evidence preserved.
-- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..052decided,T053approvedGPU.
+- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..052decided,T053runningGPU.
