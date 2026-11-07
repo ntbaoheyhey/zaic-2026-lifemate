@@ -1,0 +1,622 @@
+{
+  "date": "2026-11-05",
+  "integration_commit": "2f65005",
+  "train_commit": "4b86651",
+  "data_audit": {
+    "kind": "CPU exact-data audit; no new model quality evaluation",
+    "source_dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+    "frozen_original_split_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4",
+    "official_train_sources": 1545,
+    "original_partition_counts": {
+      "train": 1081,
+      "dev": 232,
+      "validation": 232
+    },
+    "read_policy": "All-source IDs/transcripts/category used only to reproduce exact existing split; detailed analysis restricted to original training1081. No dev-B/validation/public predictions or new scoring.",
+    "train1081": {
+      "sources": 1081,
+      "empty_sources": 77,
+      "history_sources": 712,
+      "calls": {
+        "0": 77,
+        "1": 259,
+        "2": 300,
+        "3": 251,
+        "4": 111,
+        "5": 77,
+        "6": 6
+      },
+      "audio_references": 3519,
+      "catalog_tools": 147,
+      "label_tools": 145,
+      "tool_call_counts": {
+        "contacts.search": 172,
+        "sys.ask_missing_info": 151,
+        "smart_home.light_set": 98,
+        "smart_home.get_status": 81,
+        "bill_payment.list_bills": 78,
+        "reminders.create": 75,
+        "calendar.list_events": 71,
+        "bill_payment.pay": 68,
+        "chat_ott.list_chats": 65,
+        "banking.transfer": 61,
+        "sms.send": 55,
+        "alarm.create": 54,
+        "chat_ott.send_message": 51,
+        "banking.get_balance": 45,
+        "banking.list_beneficiaries": 43,
+        "weather.get_forecast": 40,
+        "smart_home.climate_set": 31,
+        "ewallet.get_balance": 31,
+        "ride_hailing.book": 30,
+        "tasks.add": 27,
+        "door_lock.set_lock": 25,
+        "gold_price.get_price": 25,
+        "phone.call": 25,
+        "household_chores.assign": 24,
+        "calendar.create_event": 24,
+        "calendar.update_event": 23,
+        "ewallet.transfer": 23,
+        "bike_rental.reserve": 23,
+        "notes.create": 22,
+        "subscriptions.cancel": 22,
+        "door_lock.list_locks": 21,
+        "food_delivery.place_order": 20,
+        "home_security.list_alerts": 19,
+        "news.search": 18,
+        "food_delivery.list_restaurants": 18,
+        "email.create_draft": 17,
+        "loyalty.redeem": 17,
+        "food_delivery.get_menu": 17,
+        "appliances.list": 16,
+        "household_chores.list_chores": 16,
+        "calendar.cancel_event": 16,
+        "podcast_radio.search": 16,
+        "subscriptions.list": 15,
+        "flights.book": 15,
+        "maps.get_route": 15,
+        "home_automation.create_rule": 14,
+        "robot_vacuum.start": 14,
+        "home_automation.delete_rule": 14,
+        "loyalty.get_points": 13,
+        "weather.get_current": 13,
+        "maps.search_place": 13,
+        "learning.list_courses": 13,
+        "appliances.start_cycle": 12,
+        "library.reserve": 12,
+        "library.search": 11,
+        "lottery.check_ticket": 11,
+        "video_meeting.create": 11,
+        "news.save": 11,
+        "medication.list": 11,
+        "fitness.get_activity": 10,
+        "exchange_rate.convert": 10,
+        "contacts.update": 10,
+        "music.list_tracks": 10,
+        "maps.save_place": 9,
+        "music.play": 9,
+        "robot_vacuum.stop": 9,
+        "robot_vacuum.get_status": 9,
+        "fitness.set_goal": 9,
+        "video_meeting.list_meetings": 9,
+        "fuel_price.get_price": 9,
+        "ewallet.topup_mobile": 9,
+        "bike_rental.find_bikes": 9,
+        "food_delivery.order_history": 9,
+        "home_automation.list_rules": 9,
+        "podcast_radio.queue": 9,
+        "home_energy.get_usage": 8,
+        "home_security.acknowledge_alert": 8,
+        "home_security.get_camera": 8,
+        "notes.list": 8,
+        "calculator.convert_unit": 8,
+        "reminders.list": 8,
+        "fitness.log_workout": 8,
+        "package_tracking.schedule_pickup": 8,
+        "learning.enroll": 8,
+        "tasks.list": 8,
+        "medication.log_taken": 7,
+        "home_energy.set_alert": 7,
+        "appliances.stop": 7,
+        "video_meeting.join": 7,
+        "chat_ott.read_chat": 7,
+        "bill_payment.schedule_autopay": 7,
+        "tasks.complete": 7,
+        "flights.my_bookings": 7,
+        "learning.log_progress": 7,
+        "package_tracking.track": 7,
+        "medication.remove": 7,
+        "learning.schedule_lesson": 7,
+        "lottery.get_results": 7,
+        "shopping_list.add": 6,
+        "exchange_rate.get_rate": 6,
+        "shopping_list.get": 6,
+        "flights.check_in": 6,
+        "loyalty.list_vouchers": 5,
+        "notes.append": 5,
+        "smart_home.fan_set": 5,
+        "calculator.calculate": 5,
+        "alarm.update": 5,
+        "ride_hailing.cancel": 5,
+        "door_lock.grant_guest_code": 5,
+        "food_delivery.cancel_order": 5,
+        "reminders.complete": 5,
+        "flights.search": 5,
+        "smart_home.switch_set": 4,
+        "music.add_to_playlist": 4,
+        "music.control": 4,
+        "package_tracking.reschedule_delivery": 4,
+        "alarm.list": 4,
+        "email.list": 4,
+        "shopping_list.check": 4,
+        "chat_ott.send_location": 4,
+        "tv.record": 4,
+        "email.read": 4,
+        "tv.guide": 3,
+        "phone.recent_calls": 3,
+        "chat_ott.call": 3,
+        "sms.read_recent": 3,
+        "flights.cancel": 3,
+        "ride_hailing.get_ride": 3,
+        "shopping_list.remove": 3,
+        "tv.control": 3,
+        "medication.add": 3,
+        "banking.open_savings": 3,
+        "email.send": 2,
+        "podcast_radio.subscribe": 2,
+        "tv.tune": 2,
+        "alarm.delete": 2,
+        "home_security.arm": 2,
+        "banking.list_transactions": 2,
+        "news.headlines": 2,
+        "email.reply": 2,
+        "podcast_radio.play": 2,
+        "email.archive": 1,
+        "reminders.delete": 1,
+        "ewallet.pay_qr": 1,
+        "ride_hailing.get_quotes": 1
+      },
+      "never_targeted_catalog_tools": [
+        "contacts.get",
+        "smart_home.scene_run"
+      ]
+    },
+    "asr": {
+      "train_sources": 972,
+      "heldout_sources": 108
+    },
+    "main_bundle": {
+      "pairs": 2450,
+      "sources": 803,
+      "modes": {
+        "gold": 2272,
+        "asr": 178
+      },
+      "source_modes": {
+        "gold": 803,
+        "asr": 121
+      },
+      "terminal_pairs": 852,
+      "true_empty_source_pairs": 142,
+      "step0_pairs": 924,
+      "complete_source_mode_trajectories": 852,
+      "partial_source_mode_trajectories": 72,
+      "source_mode_groups_missing_a_call_step": 58,
+      "no_call_sources": 71,
+      "all_target_tokens": 65981,
+      "terminal_target_tokens": 1704,
+      "max_tokens": 8072
+    },
+    "selected_checkpoint200": {
+      "pairs": 1600,
+      "sources": 751,
+      "modes": {
+        "gold": 1483,
+        "asr": 117
+      },
+      "source_modes": {
+        "gold": 729,
+        "asr": 84
+      },
+      "terminal_pairs": 554,
+      "true_empty_source_pairs": 87,
+      "step0_pairs": 601,
+      "complete_source_mode_trajectories": 305,
+      "partial_source_mode_trajectories": 508,
+      "source_mode_groups_missing_a_call_step": 397,
+      "no_call_sources": 62,
+      "all_target_tokens": 43552,
+      "terminal_target_tokens": 1108,
+      "max_tokens": 8072
+    },
+    "not_seen_by_selected_checkpoint": {
+      "pairs": 850,
+      "sources": 559,
+      "modes": {
+        "gold": 789,
+        "asr": 61
+      },
+      "source_modes": {
+        "gold": 532,
+        "asr": 54
+      },
+      "terminal_pairs": 298,
+      "true_empty_source_pairs": 55,
+      "step0_pairs": 323,
+      "complete_source_mode_trajectories": 96,
+      "partial_source_mode_trajectories": 490,
+      "source_mode_groups_missing_a_call_step": 397,
+      "no_call_sources": 46,
+      "all_target_tokens": 22429,
+      "terminal_target_tokens": 596,
+      "max_tokens": 8066
+    },
+    "whole_bundle_sources_not_seen_at200": 52,
+    "original_train_sources_not_in_main_bundle": 278,
+    "prepared_train_sources_without_main_pairs": 223,
+    "exposure_order": "Reproduced random.Random(2026).shuffle(range(2450)) from exact SHA-verified training script; cursor1600. This is target exposure, not a claim about all example-context exposure.",
+    "main_hash": "1c6ec8626d30c7a6b9116b1b6760fd5d440a70deea678e40d1e41331f361601c"
+  },
+  "asr_paired_audit": {
+    "samples": 350,
+    "source_clusters": 108,
+    "normalization": "NFC lower punctuation-to-space; no numeric semantic expansion",
+    "models": {
+      "asr2": {
+        "wer": 0.1952746365105008,
+        "cer": 0.1406033940917662,
+        "word_errors": 967,
+        "reference_words": 4952,
+        "character_errors": 2237,
+        "reference_characters": 15910,
+        "subsets": {
+          "last": {
+            "samples": 108,
+            "wer": 0.21012658227848102,
+            "cer": 0.14746785620572028,
+            "word_errors": 498,
+            "reference_words": 2370,
+            "character_errors": 1124,
+            "reference_characters": 7622
+          },
+          "history": {
+            "samples": 242,
+            "wer": 0.18164213787761424,
+            "cer": 0.13429054054054054,
+            "word_errors": 469,
+            "reference_words": 2582,
+            "character_errors": 1113,
+            "reference_characters": 8288
+          },
+          "reference_contains_digit": {
+            "samples": 30,
+            "wer": 0.2209026128266033,
+            "cer": 0.17545126353790613,
+            "word_errors": 93,
+            "reference_words": 421,
+            "character_errors": 243,
+            "reference_characters": 1385
+          }
+        }
+      },
+      "phowhisper-medium": {
+        "wer": 0.1869951534733441,
+        "cer": 0.12972972972972974,
+        "word_errors": 926,
+        "reference_words": 4952,
+        "character_errors": 2064,
+        "reference_characters": 15910,
+        "subsets": {
+          "last": {
+            "samples": 108,
+            "wer": 0.19662447257383966,
+            "cer": 0.13998950406717398,
+            "word_errors": 466,
+            "reference_words": 2370,
+            "character_errors": 1067,
+            "reference_characters": 7622
+          },
+          "history": {
+            "samples": 242,
+            "wer": 0.17815646785437644,
+            "cer": 0.12029440154440155,
+            "word_errors": 460,
+            "reference_words": 2582,
+            "character_errors": 997,
+            "reference_characters": 8288
+          },
+          "reference_contains_digit": {
+            "samples": 30,
+            "wer": 0.19714964370546317,
+            "cer": 0.15379061371841155,
+            "word_errors": 83,
+            "reference_words": 421,
+            "character_errors": 213,
+            "reference_characters": 1385
+          }
+        }
+      },
+      "whisper-turbo": {
+        "wer": 0.1811389337641357,
+        "cer": 0.12218730358265242,
+        "word_errors": 897,
+        "reference_words": 4952,
+        "character_errors": 1944,
+        "reference_characters": 15910,
+        "subsets": {
+          "last": {
+            "samples": 108,
+            "wer": 0.19071729957805908,
+            "cer": 0.12805038047756495,
+            "word_errors": 452,
+            "reference_words": 2370,
+            "character_errors": 976,
+            "reference_characters": 7622
+          },
+          "history": {
+            "samples": 242,
+            "wer": 0.1723470178156468,
+            "cer": 0.1167953667953668,
+            "word_errors": 445,
+            "reference_words": 2582,
+            "character_errors": 968,
+            "reference_characters": 8288
+          },
+          "reference_contains_digit": {
+            "samples": 30,
+            "wer": 0.1995249406175772,
+            "cer": 0.15740072202166064,
+            "word_errors": 84,
+            "reference_words": 421,
+            "character_errors": 218,
+            "reference_characters": 1385
+          }
+        }
+      },
+      "gipformer15": {
+        "wer": 0.1167205169628433,
+        "cer": 0.08409805153991201,
+        "word_errors": 578,
+        "reference_words": 4952,
+        "character_errors": 1338,
+        "reference_characters": 15910,
+        "subsets": {
+          "last": {
+            "samples": 108,
+            "wer": 0.12025316455696203,
+            "cer": 0.08790343741800052,
+            "word_errors": 285,
+            "reference_words": 2370,
+            "character_errors": 670,
+            "reference_characters": 7622
+          },
+          "history": {
+            "samples": 242,
+            "wer": 0.11347792408985283,
+            "cer": 0.0805984555984556,
+            "word_errors": 293,
+            "reference_words": 2582,
+            "character_errors": 668,
+            "reference_characters": 8288
+          },
+          "reference_contains_digit": {
+            "samples": 30,
+            "wer": 0.2209026128266033,
+            "cer": 0.16895306859205775,
+            "word_errors": 93,
+            "reference_words": 421,
+            "character_errors": 234,
+            "reference_characters": 1385
+          }
+        }
+      }
+    },
+    "paired_vs_asr2": {
+      "phowhisper-medium": {
+        "delta_wer_percentage_points_negative_is_better": -0.8279483037156699,
+        "cluster_bootstrap95_percentile": [
+          -2.630040911747516,
+          0.9866911427260211
+        ],
+        "fewer_word_errors": 107,
+        "more_word_errors": 129,
+        "same_word_errors": 114
+      },
+      "whisper-turbo": {
+        "delta_wer_percentage_points_negative_is_better": -1.4135702746365109,
+        "cluster_bootstrap95_percentile": [
+          -3.390144497962208,
+          0.5921364282330649
+        ],
+        "fewer_word_errors": 117,
+        "more_word_errors": 118,
+        "same_word_errors": 115
+      },
+      "gipformer15": {
+        "delta_wer_percentage_points_negative_is_better": -7.855411954765751,
+        "cluster_bootstrap95_percentile": [
+          -10.02909796314258,
+          -5.742762221167537
+        ],
+        "fewer_word_errors": 172,
+        "more_word_errors": 61,
+        "same_word_errors": 117
+      }
+    },
+    "limitations": [
+      "Same heldout was used to choose fine-tuning epochs; intervals are descriptive and do not account for selection/multiple comparisons.",
+      "Digit spelling mismatch is not a semantic number-slot error metric.",
+      "ASR measurements do not imply action-score improvements."
+    ]
+  },
+  "venue_ranks": [
+    {
+      "venue": "ICLR",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=ICLR&by=acronym&source=ICORE2026&sort=atitle&page=1",
+      "source": "ICORE2026",
+      "rows": [
+        "International Conference on Learning Representations ICLR ICORE2026 A* none view 4611 0 N/A"
+      ]
+    },
+    {
+      "venue": "NeurIPS",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=NeurIPS&by=acronym&source=ICORE2026&sort=atitle&page=1",
+      "source": "ICORE2026",
+      "rows": [
+        "Advances in Neural Information Processing Systems (was NIPS) NeurIPS ICORE2026 A* none view 4611 0 N/A"
+      ]
+    },
+    {
+      "venue": "ICML",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=ICML&by=acronym&source=ICORE2026&sort=atitle&page=1",
+      "source": "ICORE2026",
+      "rows": [
+        "International Conference on Machine Learning ICML ICORE2026 A* none view 4611 0 N/A",
+        "International Conference on Machine Learning and Applications ICMLA ICORE2026 C none view 4611 4 2.0",
+        "International Conference on Machine Learning and Cybernetics ICMLC ICORE2026 National: China none view 4611 0 N/A"
+      ]
+    },
+    {
+      "venue": "ACL",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=ACL&by=acronym&source=ICORE2026&sort=atitle&page=1",
+      "source": "ICORE2026",
+      "rows": [
+        "Association for Computational Linguistics ACL ICORE2026 A* none view 4602 1 5.0",
+        "European Association for Computational Linguistics EACL ICORE2026 A none view 4602 1 5.0",
+        "North American Association for Computational Linguistics NAACL ICORE2026 A none view 4602 2 5.0",
+        "Pacific Asia Conference on Language, Information and Computation PACLIC ICORE2026 C none view 4602 0 N/A"
+      ]
+    },
+    {
+      "venue": "NAACL",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=NAACL&by=acronym&source=ICORE2026&sort=atitle&page=1",
+      "source": "ICORE2026",
+      "rows": [
+        "North American Association for Computational Linguistics NAACL ICORE2026 A none view 4602 2 5.0"
+      ]
+    },
+    {
+      "venue": "AAAI",
+      "url": "https://portal.core.edu.au/conf-ranks/?search=AAAI&by=acronym&source=ICORE2026&sort=atitle&page=1",
+      "source": "ICORE2026",
+      "rows": [
+        "National Conference of the American Association for Artificial Intelligence AAAI ICORE2026 A* none view 4602 1 5.0"
+      ]
+    }
+  ],
+  "models": [
+    {
+      "id": "Qwen/Qwen3-4B-Instruct-2507",
+      "sha": "cdbee75f17c01a7cc42f958dc650907174af0554",
+      "createdAt": "2025-08-05T10:58:03.000Z",
+      "safetensors": {
+        "parameters": {
+          "BF16": 4022468096
+        },
+        "total": 4022468096
+      },
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507",
+      "card_sha256": "8e3dd0c3b5b11897cc71092ccfe517bb7a9783479baa3665aad73c8d1a2041cd"
+    },
+    {
+      "id": "microsoft/Phi-4-mini-instruct",
+      "sha": "cfbefacb99257ffa30c83adab238a50856ac3083",
+      "createdAt": "2025-02-19T01:00:58.000Z",
+      "safetensors": {
+        "parameters": {
+          "BF16": 3836021760
+        },
+        "total": 3836021760
+      },
+      "license": "mit",
+      "url": "https://huggingface.co/microsoft/Phi-4-mini-instruct",
+      "card_sha256": "c4f34916182a3ee87d95d00c92847cfa687ab21dc338a577275f0c34cf0e1dfd"
+    },
+    {
+      "id": "Qwen/Qwen3.5-4B",
+      "sha": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "createdAt": "2026-02-27T14:45:03.000Z",
+      "safetensors": {
+        "parameters": {
+          "BF16": 4659861248,
+          "F32": 3840
+        },
+        "total": 4659865088
+      },
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/Qwen/Qwen3.5-4B",
+      "card_sha256": "1406be1b6b8fd8a6545870da516912804756593628a1d0fb0a7965211e82a7bb"
+    },
+    {
+      "id": "Salesforce/xLAM-2-3b-fc-r",
+      "sha": "be83286f6a1a82c8bd4bfb751190271f58693f30",
+      "createdAt": "2025-03-27T21:54:23.000Z",
+      "safetensors": {
+        "parameters": {
+          "BF16": 3085938688
+        },
+        "total": 3085938688
+      },
+      "license": "cc-by-nc-4.0",
+      "url": "https://huggingface.co/Salesforce/xLAM-2-3b-fc-r",
+      "card_sha256": "c4b20fab7d3918710a0b87ab67158f20c0d12b77f2f9db28b80187d107c2cfed"
+    },
+    {
+      "id": "google/gemma-3-4b-it",
+      "sha": "093f9f388b31de276ce2de164bdc2081324b9767",
+      "createdAt": "2025-02-20T21:20:07.000Z",
+      "safetensors": {
+        "parameters": {
+          "BF16": 4300079472
+        },
+        "total": 4300079472
+      },
+      "license": "gemma",
+      "url": "https://huggingface.co/google/gemma-3-4b-it",
+      "card_sha256": "eb6df732fd79f239d46a2bbc75302795cf293acd5b75fcc01995344da02aa0bf"
+    },
+    {
+      "id": "Qwen/Qwen3-ASR-1.7B",
+      "sha": "7278e1e70fe206f11671096ffdd38061171dd6e5",
+      "createdAt": "2026-01-28T03:22:40.000Z",
+      "safetensors": {
+        "parameters": {
+          "BF16": 2349217408
+        },
+        "total": 2349217408
+      },
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/Qwen/Qwen3-ASR-1.7B",
+      "card_sha256": "5058416891bc47a2051557765997e8c42f8eb78a0e33c3e775bd17d4b0ba4d50"
+    },
+    {
+      "id": "ibm-granite/granite-4.0-micro",
+      "sha": "56111ae135df9c53a78c99028e7bc24035a9e979",
+      "createdAt": "2025-09-16T19:47:09.000Z",
+      "safetensors": {
+        "parameters": {
+          "BF16": 3402836480
+        },
+        "total": 3402836480
+      },
+      "license": "apache-2.0",
+      "url": "https://huggingface.co/ibm-granite/granite-4.0-micro",
+      "card_sha256": "76e0f4a3b2ac930a03ec6bde09deacb464f66aa8adebeb0ad4926c201624cd29"
+    },
+    {
+      "id": "aisingapore/Qwen-SEA-LION-v4-4B-VL",
+      "sha": "d0734aa1b8113fce90997a83c1e4afe2c37c6205",
+      "createdAt": "2025-11-21T06:09:16.000Z",
+      "safetensors": {
+        "parameters": {
+          "BF16": 4437815808
+        },
+        "total": 4437815808
+      },
+      "license": "mit",
+      "url": "https://huggingface.co/aisingapore/Qwen-SEA-LION-v4-4B-VL",
+      "card_sha256": "8f3d9e00e9ff0ae7ace48885dcd18ca4cc05f958fc8ba532d3757977b8703a98"
+    }
+  ]
+}

@@ -118,17 +118,33 @@ def verify_checkpoint(path, expected, *, converted=False):
 
 class CudaAudioSample(CudaSubmissionSample):
     def __init__(self, settings):
+        backend = settings.get("asr_backend", "qwen")
+        if backend not in {"qwen", "gipformer"}:
+            raise ValueError("Unregistered CUDA ASR backend")
+        if backend == "gipformer" and settings["config"].get("asr_context_from_env"):
+            raise ValueError("Gipformer arm does not support ASR environment context")
         super().__init__(settings)
-        from lifemate.asr import TransformersASR
+        if backend == "gipformer":
+            from lifemate.gipformer_asr import GipformerASR
 
-        self.asr = TransformersASR(
-            settings["asr_model"],
-            language="Vietnamese",
-            precision=settings.get("cuda_dtype", "auto"),
-        )
-        if any(p.device.type != "cuda" for p in self.asr.model.parameters()):
-            raise RuntimeError("ASR CPU/disk offload is not a CUDA measurement")
-        self.asr_count = sum(p.numel() for p in self.asr.model.parameters())
+            self.asr = GipformerASR(
+                settings["asr_model"],
+                python=settings["gipformer_python"],
+                icefall=settings["gipformer_icefall"],
+                manifest_sha256=settings["gipformer_manifest_sha256"],
+            )
+            self.asr_count = self.asr.parameters
+        elif backend == "qwen":
+            from lifemate.asr import TransformersASR
+
+            self.asr = TransformersASR(
+                settings["asr_model"],
+                language="Vietnamese",
+                precision=settings.get("cuda_dtype", "auto"),
+            )
+            if any(p.device.type != "cuda" for p in self.asr.model.parameters()):
+                raise RuntimeError("ASR CPU/disk offload is not a CUDA measurement")
+            self.asr_count = sum(p.numel() for p in self.asr.model.parameters())
         if self.tensor_count + self.asr_count >= 6_000_000_000:
             raise ValueError("Combined real inference parameters must be below 6B")
         self.reset_memory_peak = self.backend.start_sample
@@ -139,6 +155,8 @@ class CudaAudioSample(CudaSubmissionSample):
         from lifemate.pipeline import run_sample
 
         self.reset_memory_peak()
+        if hasattr(self.asr, "peak_allocated_gib"):
+            self.asr.peak_allocated_gib = 0.0
         env = self.sample_environment(row["id"], publish)
         config = {k: v for k, v in self.config.items() if k != "context_limit"}
         prediction, trace, _ = run_sample(
@@ -155,7 +173,17 @@ class CudaAudioSample(CudaSubmissionSample):
             actual_llm_parameters=self.tensor_count,
             actual_asr_parameters=self.asr_count,
         )
-        return {"prediction": prediction, "trace": trace}
+        if hasattr(self.asr, "peak_allocated_gib"):
+            trace["asr_worker_peak_allocated_gib"] = self.asr.peak_allocated_gib
+            if trace.get("error") and not trace.get("timed_out"):
+                trace["execution_error"] = True
+            trace["memory_scope"] = (
+                "LLM process peak and separate ASR process peak; not total VRAM"
+            )
+        result = {"prediction": prediction, "trace": trace}
+        if getattr(self.asr, "healthy", True) is False:
+            result["reload_worker"] = True
+        return result
 
 
 def summarize_audio(predictions, traces, ids):
