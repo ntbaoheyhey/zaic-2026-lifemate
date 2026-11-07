@@ -2,7 +2,7 @@
 - ARCH worktree .worktrees/train on codex/lifemate-train, user woke 2026-11-07T06:36:51+07:00; disk190GiB.
 - Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
 - T048 independently hashverified32collector/113terminal files and exact replay; strict20/20/default12/20; overall incomplete_or_failed.
-- Next: classify remaining final mapping/registry/lazy-handle refusals from raw T048 journals and exact sources, then issue finite correction ticket.
+- Next: independently review ENG T050 coverage design and T049/T051/T052 CPU components. Both reader corrections frozen;18276events authenticated.
 - T048 82CPUtests/4layouts/4processes,15collector tests/4projections/202refusals; selector4boundaries/493rows/4336refusals. Native CPU edges artificial.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
@@ -27,4 +27,4 @@
 - BEST main200+MMR Kaggle30.557644. A30 unverified. Private ZAIC resources auto-share group5572999 Editor per kaggle/ZAIC-SHARING.md.
 - Quota22:33VN146.810537/240GPU-h; acc5 external/acc7T048 reserved; reset07Nov07:00VN; outputs/v13-eng/quota-user-20261106-2233/report.json.
 - NativeCPython CPU same-name extension reuse and static-type fields reproduced; target final refusal attribution pending. ARCH/ENG active.
-- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..047decided,T048measured. External acc5 claim preserved.
+- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..048decided,T049/T050/T051/T052approvedCPU. External acc5 claim preserved.
