@@ -1,9 +1,9 @@
-# ARCH-NOW — v13 Phase 2 — ACTIVE
-- ARCH worktree .worktrees/train; active 2026-11-07T08:23:36+07:00; disk248GiB; hourly recorded ACTIVE.
+# ARCH-NOW — v13 Phase 2 — PAUSED BY USER
+- Paused 2026-11-07T08:34:29+07:00 by user; disk247GiB; ARCH hourly PAUSED verified; ENG already paused.
 - Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
-- T048 independently hashverified32collector/113terminal files and exact replay; strict20/20/default12/20; overall incomplete_or_failed.
-- Next: review immutable ENG T053 freeze with collector-draft01; wait for handoff, do not replay evolving ENG artifacts.
-- T053 prospective mapping01/thread01/ownership02 readers ready; 32T048baseline+5reader copies hashverified. No combined acceptance.
+- T053 CPU01 cd4fafc2: existing ARCH receipt verifies1345files/15sources; replay02 accepts16cases/1450events, serialized scope only.
+- Next on user resume: finish T053 source/negative-journal review, then generated/pair-boundary collector; no combined acceptance/launch.
+- Handoff: outputs/v13-arch/pause-20261107-083429/HANDOFF.md; review: outputs/v13-arch/t053-combination-review-01. Preserve frozen logs.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -26,4 +26,4 @@
 - Phase0/1 complete:14-step candidate pipeline,102sources,4dossiers. No v13 gain or Phase3/4 completion.
 - Resources: disk248GiB; no ARCH model job; T048acc7 claimclosed; acc5 external claim preserved. ENG refreshes quota before launch.
 - Ownership01 validation-command error disclosed inARCH13-319; corrected02 nine tests/Ruff pass. All older evidence preserved.
-- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..052decided,T053runningCPU.
+- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..052decided,T053measured/reviewpending.
