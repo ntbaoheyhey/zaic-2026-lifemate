@@ -64,3 +64,5 @@ PIPELINE-01: file mới đã kiểm tại `outputs/kaggle/v7-a-pub-asr2-trial-01
 Người dùng xác nhận qua ảnh leaderboard: PIPELINE-01 đạt **22.59000**, nhóm SLM, nộp lúc **04/11/2026 14:05:49 (VN)**. So pub-l5-01 (18.87000), tăng **+3.72000 điểm**. Ghi nhận cấp cấu hình; không tuning theo public hoặc thay BEST từ điểm này. Bản vẫn **chưa qua cổng timeout**.
 
 | v16-pipeline03-package-01 | Exact package `cd468f2d` | Validated 634/634; zero fills; user upload pending | `4734d75925ac166c448e81eea0d5aee96c7e544732eee439d88cd6cc43a677fb` | Pending |
+
+| v16-pipeline03-package-02 | Exact package `c34f9c4d` | Validated 634/634; zero fills; user upload pending | `1fd5a9faae01eed32fa7993b6b17adf06e46f6e1b8bdbb4fd6934104f557435f` | Pending |
