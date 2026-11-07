@@ -1,18 +1,19 @@
-# V16-NOW — ACTIVE 2026-11-07T22:00:15.280681+07:00
+# V16-NOW — ACTIVE 2026-11-07T22:22:59.283672+07:00
 - Today:2026-11-07 VN;v16 governs;BEST unchanged A15230.557644.
-- Ship:S1 CPU1/2 done;GPU A152 running;Docker /data correction rebuilding;old tar explicitly STALE.
-- S2 public634 waits S1 A152 gate;first file08Nov;S3 final target15Nov23:59.
-- acc1→v15-b1-mmr-epoch1-01→start2026-11-07T12:45:50.842822+07:00→next2026-11-07T22:08:07.569210+07:00.
-- acc2→v15-b2-none-epoch1-01→start2026-11-07T12:45:52.031657+07:00→next2026-11-07T22:18:03.832875+07:00.
-- acc3→v16-s1-pipeline03-a152-01→start2026-11-07T21:26:31.251457+07:00→next2026-11-07T22:06:43.101270+07:00.
-- acc4→v16-l3-visible-context-a152-01→start2026-11-07T21:48:41.041442+07:00→next2026-11-07T22:08:41.041442+07:00.
-- acc6→v16-l2-visible-grounding-h150-01→start2026-11-07T21:48:58.999625+07:00→next2026-11-07T22:08:58.999625+07:00.
-- acc5 plannerfit external untouched;acc7 T053 untouched/never use;acc8 free,S2 blocked by S1 gate.
-- Mac:lifemate-v16-s1-cpu-01;lock held;FP32,7200s diagnostic watchdog;sample2 running;production30s.
-- Next1:finish Docker build (session39889;log docker-mount-build.log;next22:05VN),then /data structural check;regenerate tar+MD5/SHA256.
-- Next2:collect S1/L3/L2 terminal outputs;score fixed panels;L2 A152 only after H150>=A0-1.
-- Next3:collect B1/B2 after due times;score or resume exact saved state;S2 shards after S1 GPU gate.
-- Tests:1331 run/23 skips,0 failures;full data;Ruff and changed-file formatting PASS.
-- New Kaggle resources private+ZAIC Editor verified;retain sharing;disk270GiB;no Drive/portal upload.
-- Exactly one v16 hourly ACTIVE;11 old schedules PAUSED (last verified earlier this session).
-- Blockers:S1 CPU2/GPU/public pending;A30 unmeasured;FP16 forced;old tar cannot be submitted.
+- S1:CPU2 samples/4 actual calls/schema PASS;cleanup join exit1 disclosed;Docker OFF.
+- S1 tar13,731,736,576bytes;SHA45e01b17;MD51f646e1c;OCI verified;not ready pending GPU/public.
+- acc1:B1-resume-02 submitted22:16:44;parent145/357updates;next22:36:44VN.
+- acc2:B2-resume-02 submitted22:20:07;parent204/357updates;next22:40:07VN.
+- acc3:S1-a152-02 submitted22:12:35;mount fix preflight4 PASS;next22:32:35VN.
+- acc4:L3-a152-02 submitted22:14:57;mount fix preflight4 PASS;next22:34:57VN.
+- acc6:L2-H150-01 QUEUED verified22:09;next22:29:13VN.
+- acc5 external untouched;acc7 T053 untouched;acc8 free,S2 blocked by S1 A152 gate.
+- All4 new notebooks private+ZAIC Editor verified;original private datasets reused.
+- S2 public634 waits S1 gate;first08Nov;S3 target15Nov23:59VN.
+- Next1:check L2 after22:29;mount retry02 prepared,launch only after original terminal.
+- Next2:collect and score S1/L3/L2 terminal outputs;public shards immediately after S1 gate.
+- Next3:L2 audio package preflight4+integration5 PASS;launch only after H150 gate;SUBMIT draft ready.
+- Mac lock absent;Docker off;no model running;disk>260GiB;no local intermediate weights.
+- Full gate1331tests/23skips101s,Ruff PASS22:23;production unchanged sinceaf83755.
+- Exactly one v16 hourly ACTIVE verified;11 older schedules PAUSED.
+- Blockers:GPU/public unvalidated;A30 unmeasured,FP16 fixed.
