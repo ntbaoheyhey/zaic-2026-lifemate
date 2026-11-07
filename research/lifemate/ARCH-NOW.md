@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2 — ACTIVE
-- ARCH worktree .worktrees/train; resumed 2026-11-07T07:35:26+07:00; disk281GiB.
+- ARCH worktree .worktrees/train; active 2026-11-07T07:48:18+07:00; disk264GiB; hourly ACTIVE.
 - Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
 - T048 independently hashverified32collector/113terminal files and exact replay; strict20/20/default12/20; overall incomplete_or_failed.
-- Next: review immutable T049 native lifecycle, T051 partial handles and T052 telemetry; T050 CPU02 independently KEEP199pins/13tests/5pairs.
+- Next: prepare T051 partial-handle reader; T049CPU02 revisionrequired8serializedgaps (66pins/3processes parityPASS); await immutable revision/T052.
 - T050 reader02 accepts540archived+500fresh sourceevents, retains5failedstates;18malformed/162synthetic/4500source-refusals. Integration draft unapproved.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
@@ -25,6 +25,5 @@
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
 - Phase0/1 complete:14-step candidate pipeline,102sources,4dossiers. No v13 gain or Phase3/4 completion.
 - Resources: disk264GiB; T048acc7 claimclosed; acc5 external claim preserved. Quota must be refreshed by ENG before launch.
-- Resources: disk187GiB; T048acc7 claimclosed; acc5 external claim preserved. Last quota22:33VN146.810537/240 precedes07Nov07:00 reset.
 - NativeCPython CPU same-name extension reuse and static-type fields reproduced; target final refusal attribution pending. ARCH/ENG active.
 - last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..048decided,T049/T051runningCPU,T050decided,T052approvedCPU.
