@@ -2,8 +2,8 @@
 - ARCH worktree .worktrees/train; resumed 2026-11-07T07:35:26+07:00; disk281GiB.
 - Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
 - T048 independently hashverified32collector/113terminal files and exact replay; strict20/20/default12/20; overall incomplete_or_failed.
-- Next: bind independent T050 reader(5synthetic/162refusals) to immutable ENG journals and review T049/T050/T051/T052.
-- T048 82CPUtests/4layouts/4processes,15collector tests/4projections/202refusals; selector4boundaries/493rows/4336refusals. Native CPU edges artificial.
+- Next: review immutable T049 native lifecycle, T051 partial handles and T052 telemetry; T050 CPU02 independently KEEP199pins/13tests/5pairs.
+- T050 reader02 accepts540archived+500fresh sourceevents, retains5failedstates;18malformed/162synthetic/4500source-refusals. Integration draft unapproved.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
 - T032 original20+all3nonfull=21valid semanticcases;147historyaudits; all3 stop after correct chore read.
@@ -24,7 +24,7 @@
 - T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
 - T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
 - Phase0/1 complete:14-step candidate pipeline,102sources,4dossiers. No v13 gain or Phase3/4 completion.
-- BEST main200+MMR Kaggle30.557644. A30 unverified. Private ZAIC resources auto-share group5572999 Editor per kaggle/ZAIC-SHARING.md.
+- Resources: disk264GiB; T048acc7 claimclosed; acc5 external claim preserved. Quota must be refreshed by ENG before launch.
 - Resources: disk187GiB; T048acc7 claimclosed; acc5 external claim preserved. Last quota22:33VN146.810537/240 precedes07Nov07:00 reset.
 - NativeCPython CPU same-name extension reuse and static-type fields reproduced; target final refusal attribution pending. ARCH/ENG active.
-- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..048decided,T049/T050/T051runningCPU,T052approvedCPU.
+- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..048decided,T049/T051runningCPU,T050decided,T052approvedCPU.
