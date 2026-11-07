@@ -1,14 +1,14 @@
-# LifeMate — v15 single session
-- Follow `research/lifemate/codex-v15.md` and `research/lifemate/CHONG-QUEN-CONTEXT.md`. v13/v14 roles and gates are historical, superseded by v15.
+# LifeMate — v16 single session
+- Follow `research/lifemate/codex-v16.md` and `research/lifemate/CHONG-QUEN-CONTEXT.md`. v15/v15-big2 and older roles are historical except for evaluation and safety rules explicitly retained by v16.
 - Work in the main repo on `codex/lifemate-autopilot`. Edit training code in `.worktrees/train` on `codex/lifemate-train`, commit there, then merge its remote branch into autopilot.
-- Start each turn and after compaction with `research/lifemate/V15-NOW.md`, `outputs/handoff/v15/BOARD.md` and the current phase. Keep NOW at most 30 lines and append FINDINGS after results.
-- Maintain the v15 BOARD, one RESULTS journal line per run, RESEARCH, PIPELINE and SOURCES. Follow the fixed T100/H150/A152 decision rule and mandatory primary-source research.
-- Train full is authorized. Complete Phase A mismatch/accuracy audit and research recipe check before Phase B. Never select on dev-B, validation or public.
+- Start each turn and after compaction with `research/lifemate/V16-NOW.md`, `outputs/handoff/v16/BOARD.md`, `outputs/handoff/kaggle-claims.json` and the relevant v16 section. Keep NOW at most 20 lines and append FINDINGS after results.
+- Maintain the v16 BOARD, one RESULTS journal line per run, RESEARCH, PIPELINE and SOURCES. Follow the fixed T100/H150/A152 decision rule and mandatory primary-source research.
+- Train full is authorized within v16 L1. Finish B1/B2 and their exact continuations; T100 > 50.24 before epoch 2. Never select on dev-B, validation or public. Prioritize S1, then the three P16 slots; no new workstreams.
 - One GPU job per account under the shared Kaggle claim lock; one Mac model under `outputs/handoff/mac-model.lockdir`. Leave legacy T053 alone and never use its result. Never cancel or overwrite jobs not started here.
 - Keep Kaggle resources private and remind the user to share with Zalo AI Challenge 2026. No evaluation labels or final states uploaded.
 - Inference is offline with one ToolEnv per sample, actual calls, 30-second watchdog, context at most 16384, LLM below 5B and total below 6B. Verify eligible release date and licence.
 - Keep at least 60 GiB free and preserve protected/BEST artifacts under `research/lifemate/disk-policy.md`; no local intermediate checkpoints.
-- Exactly one hourly v15 schedule; older LifeMate role schedules paused. Record every running job before ending a turn. Continue authorized work.
-- No helpers/subagents, browser control, merge to main, force-push, spending or portal submission. Drive backup is allowed.
+- Exactly one hourly v16 schedule in the current chat; v15 and every older LifeMate schedule paused. Record every running job before ending a turn. Launch any runnable queued job on a free eligible account before ending. Continue authorized work.
+- No helpers/subagents, browser control, merge to main, force-push, spending, Drive upload or portal submission. The user uploads and submits.
 - Before every code commit run full unittest with LIFEMATE_DATA_ROOT and Ruff. Do not commit data, audio, weights, predictions, secrets, account identities or absolute paths.
-- English prose artifacts; Vietnamese user updates, at most 8 lines for BEST changes, A1 cause, research plan changes or blockers.
+- English prose artifacts; Vietnamese user updates, at most 8 lines for ready ship items, A152 results, BEST changes, missed calendar dates or blockers.
