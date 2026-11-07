@@ -25,7 +25,7 @@ from stage_kaggle_llm import locate_export, stage, staged_manifest
 
 
 class CudaLlmHandoffTests(unittest.TestCase):
-    def fixture(self):
+    def fixture(self, epoch=False):
         best, _, package, registry = (
             test_cuda_asr_handoff.CudaAsrHandoffTests().fixture()
         )
@@ -40,6 +40,29 @@ class CudaLlmHandoffTests(unittest.TestCase):
             training_run_sha256="1" * 64,
         )
         record["files_sha256"]["LICENSE"] = digest(root / "LICENSE")
+        if epoch:
+            record = {
+                key: record[key]
+                for key in (
+                    "status",
+                    "base_model",
+                    "base_revision",
+                    "saved_tensor_elements",
+                    "files_sha256",
+                )
+            }
+            record.update(
+                train_id="synthetic-b1",
+                epoch=1,
+                retrieval="mmr_quota",
+                bundle_sha256="b" * 64,
+                epoch_checkpoint_sha256="c" * 64,
+                merged_layers_verified=248,
+                merged_layer_sha256={f"layer{i}": "d" * 64 for i in range(248)},
+                combined_with_declared_asr=4
+                + package["merged_checkpoints"]["asr"]["parameters"],
+                quality_measured=False,
+            )
         (root / "run.json").write_text(json.dumps(record))
         (root / "download-manifest.json").write_text(
             json.dumps({**pin, "conversion": record})
@@ -59,11 +82,31 @@ class CudaLlmHandoffTests(unittest.TestCase):
             "base_model": pin["repo_id"],
             "base_revision": pin["revision"],
             "training_run": "synthetic-main",
-            "training_run_sha256": record["training_run_sha256"],
-            "selected_checkpoint": record["checkpoint"],
+            "training_run_sha256": record.get("training_run_sha256"),
+            "selected_checkpoint": record.get("checkpoint"),
             "handoff_id": "synthetic-main-ft",
             "export_run_sha256": digest(root / "run.json"),
         }
+        if epoch:
+            for key in (
+                "training_run",
+                "training_run_sha256",
+                "selected_checkpoint",
+                "handoff_id",
+            ):
+                best["llm"].pop(key)
+            best["llm"].update(
+                {
+                    key: record[key]
+                    for key in (
+                        "train_id",
+                        "epoch",
+                        "retrieval",
+                        "bundle_sha256",
+                        "epoch_checkpoint_sha256",
+                    )
+                }
+            )
         package["merged_checkpoints"]["model"] = export_binding(
             best, package, record, digest(root / "download-manifest.json")
         )
@@ -168,12 +211,18 @@ class CudaLlmHandoffTests(unittest.TestCase):
             )
 
     def test_private_mount_is_staged_once_with_exact_hashes_and_no_network(self):
+        self.check_private_mount(epoch=False)
+
+    def test_epoch_mount_is_staged_without_rewriting_its_export_evidence(self):
+        self.check_private_mount(epoch=True)
+
+    def check_private_mount(self, *, epoch):
         with (
             tempfile.TemporaryDirectory() as tmp,
             tempfile.TemporaryDirectory() as private,
             contextlib.chdir(tmp),
         ):
-            _, package, registry = self.fixture()
+            _, package, registry = self.fixture(epoch=epoch)
             source = Path(private) / "merged-llm-fp16"
             shutil.move("models/llm", source)
             package.update(requires_model_download=True, config={})
@@ -198,8 +247,51 @@ class CudaLlmHandoffTests(unittest.TestCase):
             self.assertFalse(outcome["model_loaded"])
             self.assertEqual(json.loads(Path("package.json").read_text()), expected)
             self.assertEqual((source / "run.json").read_bytes(), before)
+            if epoch:
+                record = json.loads(before)
+                self.assertEqual(
+                    outcome["checkpoint"], record["epoch_checkpoint_sha256"]
+                )
+                self.assertNotIn("best_loss", record)
+                self.assertNotIn("dtype", record)
             with self.assertRaisesRegex(ValueError, "already declares"):
                 stage(Path.cwd(), Path(private))
+
+    def test_epoch_binding_rejects_other_arm_epoch_or_unmeasured_hash_chain(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
+            best, package, _ = self.fixture(epoch=True)
+            model = verify_staged_llm(Path.cwd(), package)
+            for key, value in (
+                ("epoch", 2),
+                ("train_id", "synthetic-b2"),
+                ("retrieval", "none"),
+                ("bundle_sha256", "e" * 64),
+                ("epoch_checkpoint_sha256", "f" * 64),
+                ("combined_with_declared_asr", 9),
+                ("merged_layer_sha256", {"layer": "bad"}),
+            ):
+                altered = copy.deepcopy(model)
+                altered["manifest"]["conversion"][key] = value
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    verify_llm_evidence(best, package, altered)
+            for key, value in (
+                ("epoch", True),
+                ("epoch", 3),
+                ("bundle_sha256", "bad"),
+                ("epoch_checkpoint_sha256", None),
+                ("retrieval", "other"),
+                ("train_id", ""),
+            ):
+                altered_best, altered_package = (
+                    copy.deepcopy(best),
+                    copy.deepcopy(package),
+                )
+                altered_best["llm"][key] = value
+                altered_package["merged_checkpoints"]["model"]["best_llm"] = (
+                    altered_best["llm"]
+                )
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    llm_binding(altered_best, altered_package)
 
     def test_missing_and_ambiguous_private_exports_cannot_be_selected(self):
         with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):

@@ -76,7 +76,8 @@ def stage(package_dir, input_root):
     verify_package(root)
     return {
         "staged": True,
-        "checkpoint": spec["best_llm"]["selected_checkpoint"],
+        "checkpoint": spec["best_llm"].get("selected_checkpoint")
+        or spec["best_llm"]["epoch_checkpoint_sha256"],
         "package_sha256": digest(root / "package.json"),
         "model_loaded": False,
     }
