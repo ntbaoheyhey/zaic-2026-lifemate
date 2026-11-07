@@ -131,8 +131,9 @@ def prepare(request_path, measured_package, measured_run, output):
     (output / "Dockerfile").write_text(
         f"FROM --platform=linux/amd64 {RUNTIME_TAG}\n"
         'LABEL org.opencontainers.image.title="' + release["name"] + '"\n'
-        "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false CUDA_VISIBLE_DEVICES=0 LIFEMATE_DATA_ROOT=/input\n"
+        "ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false CUDA_VISIBLE_DEVICES=0 LIFEMATE_DATA_ROOT=/data\n"
         "WORKDIR /opt/lifemate\n"
+        "RUN mkdir -p /result && ln -s /result result\n"
         "COPY package/ package/\n"
         "COPY release.json cuda_release_entrypoint.py ./\n"
         "RUN python -c \"import json; from cuda_release_entrypoint import verify_runtime; verify_runtime(json.load(open('release.json'))['runtime'], structural=True)\"\n"

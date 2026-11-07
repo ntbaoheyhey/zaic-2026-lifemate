@@ -1,15 +1,18 @@
-# V16-NOW — ACTIVE 2026-11-07T21:20:20.614575+07:00
-- Today:2026-11-07 VN;v16 supersedes v15;prompt committed06af87c;goal highest validated shipped score,aspiration>90.
-- S1:GPU A152 acc3 launched21:26;CPU model smoke launched21:34 (FP32,7200s/sample);target09Nov12:00.
-- S2:public634 package confirmation after S1 GPU passes;first file08Nov;S3 target15Nov23:59.
-- BEST:main200+MMR+ASR2;A15230.557644;empty16,timeout2;T10056.1591,H15043.7317.
-- acc1→notebook-zaic26-v15-b1-mmr-epoch1-01→started07Nov12:45:50→next>=21:37:47VN;RUNNING21:17.
-- acc2→notebook-zaic26-v15-b2-none-epoch1-01→started07Nov12:45:52→next>=21:37:44VN;RUNNING21:17.
-- acc5 plannerfit untouched;acc7 T053 untouched/never use;no new claim on either.
-- Planned accounts:acc3 S1;acc4 L3;acc6 L2 after CPU gate;acc8 public/spare;verify inventories before claim.
-- acc3→notebook-zaic26-v16-s1-pipeline03-a152-01→started07Nov21:26:31→next21:46:31VN;private+group Editor verified.
-- Next1:launch L3 A152 acc4 and L2 H150 acc6 after package checks;1331 tests/23 skips and Ruff PASS.
-- Next3:check CPU containerlifemate-v16-s1-cpu-01 after21:40;collect L1 when terminal.
-- Safety:one Mac model lock;disk291GiB;preserve inherited dirty/untracked;no Drive/portal/default-branch push.
-- Schedule:v16 hourly ACTIVE verified;all older LifeMate schedules PAUSED.
-- Open:R2 used initial state;new L3 excludes it;old recall gain does not qualify. H150 unequal42/visible18;wrong-arg32/visible16;L2 replay changes0/602 calls.
+# V16-NOW — ACTIVE 2026-11-07T22:00:15.280681+07:00
+- Today:2026-11-07 VN;v16 governs;BEST unchanged A15230.557644.
+- Ship:S1 CPU1/2 done;GPU A152 running;Docker /data correction rebuilding;old tar explicitly STALE.
+- S2 public634 waits S1 A152 gate;first file08Nov;S3 final target15Nov23:59.
+- acc1→v15-b1-mmr-epoch1-01→start2026-11-07T12:45:50.842822+07:00→next2026-11-07T22:08:07.569210+07:00.
+- acc2→v15-b2-none-epoch1-01→start2026-11-07T12:45:52.031657+07:00→next2026-11-07T22:18:03.832875+07:00.
+- acc3→v16-s1-pipeline03-a152-01→start2026-11-07T21:26:31.251457+07:00→next2026-11-07T22:06:43.101270+07:00.
+- acc4→v16-l3-visible-context-a152-01→start2026-11-07T21:48:41.041442+07:00→next2026-11-07T22:08:41.041442+07:00.
+- acc6→v16-l2-visible-grounding-h150-01→start2026-11-07T21:48:58.999625+07:00→next2026-11-07T22:08:58.999625+07:00.
+- acc5 plannerfit external untouched;acc7 T053 untouched/never use;acc8 free,S2 blocked by S1 gate.
+- Mac:lifemate-v16-s1-cpu-01;lock held;FP32,7200s diagnostic watchdog;sample2 running;production30s.
+- Next1:finish Docker build (session39889;log docker-mount-build.log;next22:05VN),then /data structural check;regenerate tar+MD5/SHA256.
+- Next2:collect S1/L3/L2 terminal outputs;score fixed panels;L2 A152 only after H150>=A0-1.
+- Next3:collect B1/B2 after due times;score or resume exact saved state;S2 shards after S1 GPU gate.
+- Tests:1331 run/23 skips,0 failures;full data;Ruff and changed-file formatting PASS.
+- New Kaggle resources private+ZAIC Editor verified;retain sharing;disk270GiB;no Drive/portal upload.
+- Exactly one v16 hourly ACTIVE;11 old schedules PAUSED (last verified earlier this session).
+- Blockers:S1 CPU2/GPU/public pending;A30 unmeasured;FP16 forced;old tar cannot be submitted.

@@ -154,6 +154,8 @@ class CudaReleaseTests(unittest.TestCase):
         result = dockerfile(image, runtime)
         self.assertIn("FROM --platform=linux/amd64 " + image, result)
         self.assertIn("HF_HUB_OFFLINE=1", result)
+        self.assertIn("LIFEMATE_DATA_ROOT=/data", result)
+        self.assertIn("ln -s /result result", result)
         self.assertIn("transformers==5.13.0", result)
         self.assertIn("verify_runtime", result)
         self.assertNotIn("torch==", result)

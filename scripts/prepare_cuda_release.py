@@ -67,8 +67,9 @@ RUN python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints
         raise ValueError("Unsupported dependency pin")
     pins = " ".join(f"{name}=={version}" for name, version in requirements.items())
     return f"""{python_stage}FROM --platform=linux/amd64 {base_image}
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false CUDA_VISIBLE_DEVICES=0 LIFEMATE_DATA_ROOT=/input
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false CUDA_VISIBLE_DEVICES=0 LIFEMATE_DATA_ROOT=/data
 WORKDIR /opt/lifemate
+RUN mkdir -p /result && ln -s /result result
 COPY gate-constraints.txt ./
 {python_install}RUN python -m pip uninstall -y causal-conv1d && python -m pip install --no-cache-dir --only-binary=:all: -c gate-constraints.txt {pins}
 COPY package/ package/
