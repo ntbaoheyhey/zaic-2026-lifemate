@@ -1,4 +1,4 @@
-v16 + v16.1 govern
+v16.2 governs (merges v16 + v16.1)
 # V16-NOW — ACTIVE 2026-11-07T22:58:02.279698+07:00
 - S1 NOT READY:original CPU cleanup exit1;production CPU03 running (7200s diagnostic,FP32).
 - CPU02 failed from diagnostic CUDA probe activating FLA on CPU;adapter corrected;shipping code unchanged.
