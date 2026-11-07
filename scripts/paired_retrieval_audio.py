@@ -121,7 +121,7 @@ class SharedFactory:
 
     def close(self):
         if self.worker is not None:
-            self.worker.close()
+            self.worker.close(final=True)
 
 
 def main():

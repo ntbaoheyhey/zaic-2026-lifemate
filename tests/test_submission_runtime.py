@@ -6,7 +6,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from submission_runtime import (
@@ -77,6 +77,40 @@ class StartupFailureSample:
 
 
 class SubmissionWatchdogTests(unittest.TestCase):
+    def test_final_cleanup_reaps_slow_killed_worker_without_extending_sample_cleanup(
+        self,
+    ):
+        from paired_retrieval_audio import SharedFactory
+
+        for final, teardown in ((False, 2), (True, 2), (True, 31)):
+            with self.subTest(final=final, teardown=teardown):
+                worker = HardWatchdog(SyntheticSample, {})
+                process, connection = Mock(), Mock()
+                worker.process, worker.connection = process, connection
+                waited = []
+                process.join.side_effect = lambda timeout, waited=waited: waited.append(
+                    timeout
+                )
+                process.is_alive.side_effect = lambda waited=waited, teardown=teardown: (
+                    not waited or waited[-1] < teardown
+                )
+                shared = SharedFactory(["main-bm25"])
+                shared.worker = worker
+                close = shared.close if final else worker.close
+                if final and teardown == 2:
+                    close()
+                    process.close.assert_called_once()
+                    connection.close.assert_called_once()
+                    self.assertIsNone(worker.process)
+                    self.assertIsNone(worker.connection)
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "did not exit"):
+                        close()
+                    process.close.assert_not_called()
+                process.kill.assert_called_once()
+                self.assertEqual(waited, [30 if final else 1])
+                self.assertEqual(worker.seconds, 30)
+
     def test_startup_failure_reports_type_and_location_without_private_message(self):
         watchdog = HardWatchdog(StartupFailureSample, {}, startup=10)
         with self.assertRaisesRegex(RuntimeError, "did not initialize") as caught:
