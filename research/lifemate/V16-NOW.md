@@ -1,3 +1,4 @@
+v16 + v16.1 govern
 # V16-NOW — ACTIVE 2026-11-07T22:42:23.838204+07:00
 - Today:2026-11-07 VN;v16 governs;BEST unchanged A15230.557644.
 - S1:CPU2 samples/4 actual calls/schema PASS;cleanup exit1 disclosed;Docker OFF.
