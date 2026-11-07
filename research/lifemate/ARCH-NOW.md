@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2 — ACTIVE
-- ARCH worktree .worktrees/train; active 2026-11-07T08:09:34+07:00; disk248GiB; hourly recorded ACTIVE.
+- ARCH worktree .worktrees/train; active 2026-11-07T08:16:32+07:00; disk248GiB; hourly recorded ACTIVE.
 - Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
 - T048 independently hashverified32collector/113terminal files and exact replay; strict20/20/default12/20; overall incomplete_or_failed.
-- Next: independent T053 Linux mapping/cross-record readers while ENG builds approved CPU combination; allT049-T052CPU KEEP.
+- Next: review immutable ENG T053 freeze; mapping/thread/ownership02 readers ready. Ownership01 validation-command error disclosed and superseded.
 - T050 reader02 accepts540archived+500fresh sourceevents, retains5failedstates;18malformed/162synthetic/4500source-refusals. Integration draft unapproved.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
