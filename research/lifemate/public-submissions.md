@@ -6,6 +6,7 @@ upload; Codex không nộp bài trên portal.
 
 | Bản | Cấu hình | Trạng thái | SHA-256 của submission.jsonl | Điểm public |
 |---|---|---|---|---|
+| sub-main-e5-01 | Main FT checkpoint000200 FP16 + ASR2; C1+L3+E5(2048)+L5; Kaggle T4×2 | PASS 634/634; 9 timeout; 85 mẫu 0 call; 0 điền bổ sung; theo yêu cầu người dùng, không phải BEST; dev-A do P báo | `62d7b56f591092017f539817ee422a9481238fc71038ac9284593bf3d7a5ce29` | 26.44000 |
 | v7-a-pub-asr2-trial-01 / PIPELINE-01 | C1+L3+E5+L5+ASR2 FP16, LLM gốc; Kaggle T4 | PASS 634/634; 59 timeout; 58 mẫu 0 call; 0 điền bổ sung; **chưa qua cổng timeout** | `1cb6394c4c8fb2270fc3c14da921dc20734579fe81c3d04b41eb8f47c91e1fea` | 22.59000 |
 | pub-l5-01 | C1+L3+E5+L5: BEST chốt lúc bắt đầu; không sinh lượt mới khi còn dưới 3 giây | PASS 634/634; 5 timeout; 149 mẫu 0 call; 0 điền bổ sung | `21f0bf7c91620204302912781e83fa40b7e3b77e6353ce57d8615c6d0846b5a1` | 18.87000 |
 | pub-c1-01 | C1+L3+E5: native, chặn call lặp, few-shot train gốc tối đa 2.048 token | PASS 634/634; 37 timeout; 0 điền bổ sung | `5951464a841d040e0fe7b74a4bce2bc0adc4ffed82348cd35d3f2babfcefa25b` | 18.86000 |
@@ -62,3 +63,5 @@ nhưng điểm public gần như không đổi. Đây là ghi nhận cấp cấu
 PIPELINE-01: file mới đã kiểm tại `outputs/kaggle/v7-a-pub-asr2-trial-01/validated-submission/submission.jsonl`. So pub-l5-01: timeout +54 (5→59), 0 call −91 (149→58); không suy ra chất lượng từ các thống kê này. Không tuning public. Provenance, make_submission và validate đều PASS; chưa qua cổng timeout. Notebook tái chạy và Docker C còn thiếu; người dùng tự nộp portal.
 
 Người dùng xác nhận qua ảnh leaderboard: PIPELINE-01 đạt **22.59000**, nhóm SLM, nộp lúc **04/11/2026 14:05:49 (VN)**. So pub-l5-01 (18.87000), tăng **+3.72000 điểm**. Ghi nhận cấp cấu hình; không tuning theo public hoặc thay BEST từ điểm này. Bản vẫn **chưa qua cổng timeout**.
+
+Người dùng báo qua ảnh leaderboard: **sub-main-e5-01 đạt 26.44000**, nhóm SLM, nộp lúc **04/11/2026 22:47:47 (VN)**. So PIPELINE-01 (22.59000), tăng **+3.85000 điểm**. Đây là kết quả public được người dùng báo; ghi nhận ở cấp cấu hình, không tuning theo public hoặc thay BEST. Artifact gốc, summary trước nộp và sáu journal/run giữ nguyên; receipt mới tại `outputs/submissions/sub-main-e5-01/public-score-20261104T224747.json`.

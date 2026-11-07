@@ -1,0 +1,25 @@
+# Phiên S — COMPLETE; public score recorded, 22:52 VN 04/11/2026
+- Worktree .worktrees/sub; branch codex/lifemate-submission từ baeba42; chỉ thị codex-v9-S.md. Không sửa P/R/BEST/lịch.
+- Submission: outputs/submissions/sub-main-e5-01/submission.jsonl; summary.json và description.txt/description.vi.txt cùng thư mục.
+- make_submission + validate PASS: 634/634 ID duy nhất đúng thứ tự, 0 điền bổ sung, 0 lỗi thực thi, 0 call không xác định.
+- 9 timeout, 85 mẫu zero-call; pipeline-01 là59/58. Không suy ra chất lượng từ các thống kê public.
+- SHA256 submission: 62d7b56f591092017f539817ee422a9481238fc71038ac9284593bf3d7a5ce29.
+- Main checkpoint000200 FP16 + ASR2 checkpoint792; C1+L3+E5(2048)+L5, watchdog30; không hạn mềm/FLA conv.
+- Runtime pipeline-01 giữ nguyên: Kaggle T4×2 FP16; 57pip pins khớp; inference source đóng băng.
+- Tensor LLM4539265536 + ASR782426112 = 5321691648 (<6B); license base Apache-2.0.
+- Nguồn main private: gianghuongtruong/notebook-zaic26-v8-r-main-merge-fp16-02/version1; không tải weights về Mac.
+- Main export run SHA2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c; manifest60e1f7848185c090a7a15c82dc7e417054d92d6fcdbc6b46ade032cb6c20a51b.
+- Smoke06 PASS5/5,0error/timeout/zero-call; smoke03 push409 và smoke04 setupERROR đã giữ evidence, journal đúng1dòng/run.
+- Part1-04 acc6 COMPLETE/PASS211:6timeout,20zero-call,1.34GPUh.
+- Part2-04 acc1 COMPLETE/PASS211:2timeout,30zero-call,1.09GPUh.
+- Part3-04 acc3 COMPLETE/PASS212:1timeout,35zero-call,1.08GPUh.
+- Quota ba phần3.51GPUh; smoke gồm lỗi0.34GPUh; tổng3.85GPUh, độ chính xácCLI0.01h.
+- Cả6claim S terminal, không còn job S. Monitor1190/PID57190 đã thoát0 sau ALL_THREE_SHARDS_DONE22:43.
+- CPU2 exactpip + preflight4 PASS; full632unittest cóLIFEMATE_DATA_ROOT + Ruff445files PASS; code không đổi sau kiểm.
+- Payload/archive sau push đã dọn với tombstone+manifest; output nhẹ tải sau df; disk510GiB NORMAL.
+- Journal6dòng; public-submissions.md có bản mới. candidates.json đã atomic chỉ sửa request user-main-ft-submission-01 thành done-by-S + relative paths.
+- User đã nộp portal22:47:47VN04/11; ảnh báo public26.44000,SLM,delta+3.85000 so pipeline-01. Dev-A do P báo; S không thay BEST hoặc tuning public.
+- Nhắc share notebook/dataset mới quyền xem cho group Zalo AI Challenge 2026.
+- Code commit62d062c đã push nhánh codex/lifemate-submission. Draft PR#9 vào codex/lifemate-autopilot: https://github.com/ntbaoheyhey/zaic-2026-lifemate/pull/9 ; mergeable, chưa merge.
+
+- Receipt public-score-20261104T224747.json + ảnh lưu riêng cùng submission; không sửa artifact/summary/journal cũ.
