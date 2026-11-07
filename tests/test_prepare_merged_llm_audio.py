@@ -1,3 +1,4 @@
+import ast
 import contextlib
 import copy
 import json
@@ -14,15 +15,21 @@ import test_cuda_llm_handoff
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from cuda_latency import digest
-from prepare_merged_llm_audio import prepare
+from prepare_merged_llm_audio import epoch_audio_source, prepare
 
 
 class PrepareMergedLlmAudioTests(unittest.TestCase):
     def test_main_uses_private_kernel_weights_and_preserves_inference_source(self):
+        self.check_preparation(epoch=False)
+
+    def test_epoch_builder_ships_compatible_verifier_and_original_inference(self):
+        self.check_preparation(epoch=True)
+
+    def check_preparation(self, *, epoch):
         repo = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
             best, package, registry = (
-                test_cuda_llm_handoff.CudaLlmHandoffTests().fixture()
+                test_cuda_llm_handoff.CudaLlmHandoffTests().fixture(epoch=epoch)
             )
             best.update(
                 id="synthetic-main",
@@ -41,6 +48,20 @@ class PrepareMergedLlmAudioTests(unittest.TestCase):
             shutil.copytree("models/asr", original / "models/asr")
             (original / "scripts").mkdir()
             (original / "scripts/inference.py").write_text("# immutable inference\n")
+            if epoch:
+                source = (repo / "scripts/cuda_audio.py").read_text()
+                function = next(
+                    node
+                    for node in ast.parse(source).body
+                    if isinstance(node, ast.FunctionDef)
+                    and node.name == "verify_merged_checkpoint"
+                )
+                lines = source.splitlines(True)
+                lines[function.lineno - 1 : function.end_lineno] = [
+                    "def verify_merged_checkpoint(path, expected, *, asr):\n",
+                    '    raise ValueError("synthetic legacy export format")\n',
+                ]
+                (original / "scripts/cuda_audio.py").write_text("".join(lines))
             (original / "configs").mkdir()
             registry["qwen3-asr"].update(
                 base_model=package["asr"]["repo_id"],
@@ -126,9 +147,29 @@ class PrepareMergedLlmAudioTests(unittest.TestCase):
                 prepared_package["merged_checkpoints"]["asr"],
             )
             self.assertEqual(
+                result["verification_only_refresh"],
+                ["scripts/cuda_audio.py"] if epoch else [],
+            )
+            self.assertEqual(
                 Path("candidate/payload/package/scripts/inference.py").read_bytes(),
                 prior,
             )
+            if epoch:
+                updated = Path("candidate/payload/package/scripts/cuda_audio.py")
+                epoch_package = json.loads(
+                    Path("candidate/payload/package/package.json").read_text()
+                )
+                self.assertEqual(
+                    updated.read_bytes(), (repo / "scripts/cuda_audio.py").read_bytes()
+                )
+                self.assertEqual(
+                    epoch_package["files_sha256"]["scripts/cuda_audio.py"],
+                    digest(updated),
+                )
+                self.assertNotEqual(
+                    updated.read_bytes(),
+                    (original / "scripts/cuda_audio.py").read_bytes(),
+                )
             meta = json.loads(Path("candidate/kernel/kernel-metadata.json").read_text())
             self.assertTrue(meta["is_private"])
             self.assertEqual(
@@ -146,7 +187,7 @@ class PrepareMergedLlmAudioTests(unittest.TestCase):
             )
             self.assertEqual((original / "scripts/inference.py").read_bytes(), prior)
             stale = json.loads((export / "download-manifest.json").read_text())
-            stale["conversion"].pop("platform")
+            stale["conversion"].pop("epoch" if epoch else "platform")
             (export / "download-manifest.json").write_text(json.dumps(stale))
             with self.assertRaisesRegex(ValueError, "same completed export"):
                 prepare(
@@ -159,3 +200,14 @@ class PrepareMergedLlmAudioTests(unittest.TestCase):
                     source,
                 )
             self.assertFalse(Path("bad-candidate").exists())
+
+    def test_verifier_refresh_cannot_change_audio_execution_or_dtype(self):
+        source = (
+            Path(__file__).resolve().parents[1] / "scripts/cuda_audio.py"
+        ).read_text()
+        changed = source.replace(
+            'precision=settings.get("cuda_dtype", "auto")', 'precision="bfloat16"'
+        )
+        self.assertNotEqual(source, changed)
+        with self.assertRaisesRegex(ValueError, "frozen audio inference"):
+            epoch_audio_source(source, changed)
