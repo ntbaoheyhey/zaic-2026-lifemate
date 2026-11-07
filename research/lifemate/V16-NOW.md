@@ -1,5 +1,5 @@
 v16.2 governs (merges v16 + v16.1)
-# V16-NOW — ACTIVE 2026-11-08T04:06:25.250152+07:00
+# V16-NOW — ACTIVE 2026-11-08T04:17:04.491859+07:00
 - S1 NOT READY;S3 planned:CPU04 PASS exit0/2samples/4calls;tar verified;GPU03 PASS30.031328/3timeouts/0errors.
 - S2-1:old-package file01 VALID634/0fills;does not confirm cleanup tar. S2-2:cleanup public02 VALID634/0fills/4timeouts/0errors;user upload+score pending.
 - acc1 → notebook-zaic26-v16-b1-mmr-epoch1-resume-02 → start 07Nov 22:16VN → RUNNING verified04:05;next 08Nov 04:25VN.
@@ -10,7 +10,7 @@ v16.2 governs (merges v16 + v16.1)
 - L2 CLOSED:H15043.731698;delta0 CI[0,0];0/282 audio changes;no A152/retuning.
 - L3 REJECTED:A15228.474311;delta-2.083333 CI[-6.228070,1.929825];ASR CER12.956→13.207%;slots17/26→16/26.
 - L1 verifier/epoch2 builder ready;strict T100>50.24 required. B3 CPU exclusion633/634,0matches;incomplete/gated.
-- acc6 upload403 recovered;dataset+notebook private/group Editor verified;one version;local sessions25535/65032/73132 terminal.
+- L1 quota:acc1/acc2 ~14.8h left04:11,reset14Nov;epoch2 ETA conditional on feasible account placement after T100 gate.
 - Next1:user uploads outputs/submissions/v16-pipeline03-package-02/submission.jsonl and reports public score.
 - Next2:collect B1/B2 when due;verify_v16_training.py with original template+parent progress;resume exact boundary or score T100/H150.
 - Next3:when cleanup public score confirms29.68±1.5,finish SUBMIT.md;user uploads Drive/shared tar and submits.
