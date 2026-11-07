@@ -1,5 +1,5 @@
-# ENG-NOW — v13 Phase 2 — WAITING ARCH REVIEW
-- Checked 2026-11-07T08:29:36+07:00; T053 local CPU package frozen; no ENG GPU/Mac model job.
+# ENG-NOW — v13 Phase 2 — PAUSED BY USER
+- Paused 2026-11-07T08:32:02+07:00 at user request; T053 CPU01 frozen; no ENG GPU/Mac model job.
 - T050 frozen CPU02 11f3ae66 independently KEEP; integration remains gated;13focused/18refusals/500sourceevents PASS.
 - T049 CPU03 86808ec2 independently KEEP;3native processes,19live/24serialized refusals; integration gated.
 - T051 CPU05 c9ca6c84 independently KEEP;8sourcepairs54events/75refusals/5ARCH regressions/3tests PASS.
@@ -7,7 +7,7 @@
 - T048 ARCH DIAGNOSTIC_ONLY. Strict20/20 exact, default12/20 first mismatch gradients-A1-B1. Overall runtime provenance unresolved.
 - T048 review outputs/v13-arch/t048-terminal-review-01/review.json. Original113terminal/32collector files preserved.
 - T053 CPU01 cd4fafc2:1314full-data tests/23skips,33CPython3.13tests,Ruff PASS;8matrix rows complete.
-- Next: ARCH independent CPU/package review and combined terminal collector. No publish/launch before exact approval.
+- On user resume: read INBOX-ENG/T053, then handle ARCH review or collector requirements. No publish/launch before approval.
 - T048 prospective reader baseline outputs/v13-arch/t048-pair-reader-02/freeze.json accepted for next collector review.
 - Running no ENG GPU/Macmodel job. acc7 claimclosed, acc5 external claim remains reserved.
 - Disk approximately247GiB, v13 floor60GiB. CPU2, no helpers or browser control.
@@ -17,8 +17,9 @@
 - T043 independently accepted6routes/defaultvariation/strictexact,65metadata/52Torch/26Triton/1713modules/47mappings.
 - T032 deprioritized47/50proxy94. T005 rejected manual11pass8fail1ambiguous. T007 rejected delta-7.422222.
 - Phase0 integratedf8a097d. BEST4results/68package hashes verified. Phase4 awaits locked pipeline.
-- Exactly one ENG hourly schedule verified ACTIVE. ARCH schedule already ACTIVE; not changed or awakened by ENG.
+- ENG hourly schedule PAUSED by user request; ARCH schedule untouched. Never wake ARCH automatically.
 - Shared bus writes atomic under.lockdir; inbox items acknowledged. ARCH wake remains user-only.
 - last_seen T001-013decided;T014running;T015-026decided;T027/028runningCPUaccepted;T029-052decided;T053measured.
 - Components published6719034; draftPR7 updated. T052review log restored exactSHA; all230pins verify.
 - T053 freeze/report/REVIEW at outputs/v13-eng/t053-cpu-01; INBOX-ARCH handoff sent; current source uncommitted pending review.
+- Handoff state commit2b0812d pushed; runtime source is local and also hash-frozen in CPU01. Preserve both; no jobs cancelled.
