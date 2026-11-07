@@ -1,8 +1,7 @@
-# V15-NOW — Phase A complete; B implementation
-- Updated: 2026-11-07T12:35:44.690413+07:00.
+# V15-NOW — Phase B submitted; R-P1 research
+- Updated: 2026-11-07T12:46:35.663575+07:00.
 - Authority: codex-v15.md; one session; legacy role instructions superseded.
-- Main autopilot: train a37b591 merged; v15 prompt and instructions committed/pushed as 646f40f.
-- Startup tests: 1320 PASS, 23 skips; full-data root set; Ruff PASS (outputs/handoff/v15/startup-*.log).
+- Main autopilot3a8f52d pushed;train f4c2d1f merged;1325 tests/23skip and Ruff PASS.
 - Training tree codex/lifemate-train; preserve inherited dirty ARCH files and untracked audit.
 - BEST unchanged: main200 + MMR + ASR2; A152 30.557644; exact A152 reused; controls running.
 - acc7 / notebook-zaic26-v13-eng-t053-combined-01 verified RUNNING at stocktake; never use result.
@@ -14,11 +13,13 @@
 - Eligible restoration:931 train IDs after frozen H150 exclusion;101 lost historical IDs are heldout.
 - A1 report: outputs/handoff/v15/A1-mismatch.md; E5 dropped924/3196 gold pairs and201 sources.
 - A0: A152 exact BEST hashes verified/reused; 30.557644, 16 empty, 2 timeouts; RESULTS written.
-- Kaggle A0 RUNNING acc6 / notebook-zaic26-v15-a0-gold-controls-01; verified11:53VN; next status after12:03:05VN; private Editor verified.
+- Kaggle A0 RUNNING acc6 / notebook-zaic26-v15-a0-gold-controls-01; verified12:43VN; next status after12:53:05VN; private Editor verified.
 - Coverage DONE:931 IDs;2850 reachable pairs/arm; MMR max11445, none9602;zero over16k.
 - A2 complete:242 prefixes;exact E5 65.29%,MMR62.81%;tool-only57.14%/55.10%;zero timeout.
 - Mac lock released;A2 is MLX4bit diagnostic;not evidence of FP16/T4 or exposure-bias cause.
 - R-T1/R-T2/R-T3 and line-by-line recipe check complete;see RESEARCH and three dossiers.
-- Next1: train f4c2d1f pushed;main merge pending full integration checks;rebuilding paired data02.
-- Next2: package paired B1/B2;T4 finite-gradient/memory smoke,then authorized epoch1.
-- Next3: collect A0 controls;R-P1 begins12:37VN (60min cap),then P2/P3/T4 during training.
+- Next1: check acc1/acc2 after12:56VN;API interpreter temporary lifemate-v15-api/bin/python (untracked).
+- Next2: collect A0 after12:53VN;B1/B2 finite-gradient/memory smoke precedes epoch1;local scoring then continuation.
+- Next3: R-P1 active12:37–13:37VN;primary paper/code review;then P2/P3/T4 during training.
+- acc1 / notebook-zaic26-v15-b1-mmr-epoch1-01 submitted 12:45VN;next status 2026-11-07T12:55:50.842822+07:00.
+- acc2 / notebook-zaic26-v15-b2-none-epoch1-01 submitted 12:45VN;next status 2026-11-07T12:55:52.031657+07:00.
