@@ -1,8 +1,8 @@
 # ARCH-NOW — v13 Phase 2 — ACTIVE
-- ARCH worktree .worktrees/train; active 2026-11-07T07:48:18+07:00; disk264GiB; hourly ACTIVE.
+- ARCH worktree .worktrees/train; active 2026-11-07T08:09:34+07:00; disk248GiB; hourly recorded ACTIVE.
 - Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
 - T048 independently hashverified32collector/113terminal files and exact replay; strict20/20/default12/20; overall incomplete_or_failed.
-- Next: review frozen T052 telemetry, then design separate combination. T049CPU03/T050CPU02/T051CPU05 independently KEEP; no integration/GPU approval.
+- Next: independent T053 Linux mapping/cross-record readers while ENG builds approved CPU combination; allT049-T052CPU KEEP.
 - T050 reader02 accepts540archived+500fresh sourceevents, retains5failedstates;18malformed/162synthetic/4500source-refusals. Integration draft unapproved.
 - T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
 - T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
@@ -26,4 +26,4 @@
 - Phase0/1 complete:14-step candidate pipeline,102sources,4dossiers. No v13 gain or Phase3/4 completion.
 - Resources: disk264GiB; T048acc7 claimclosed; acc5 external claim preserved. Quota must be refreshed by ENG before launch.
 - NativeCPython CPU same-name extension reuse and static-type fields reproduced; target final refusal attribution pending. ARCH/ENG active.
-- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..048decided,T049decided/T051decided,T050decided,T052approvedCPU.
+- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..052decided,T053approvedCPU.
