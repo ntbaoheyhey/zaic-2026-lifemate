@@ -1,29 +1,29 @@
-# V15-NOW — RESUMED 2026-11-07T20:24:44.449840+07:00
-- Updated: 2026-11-07T20:31:11.978216+07:00; Phase B epoch1; big2 prompt saved verbatim in c198a95.
-- Governing:codex-v15-big2.md + codex-v15.md; freeze2026-11-16; goal>90; v13/v14 historical.
-- Main:codex/lifemate-autopilot; big2 prompt saved verbatim in commit c198a95; train f4c2d1f already merged.
-- Last production CODE validation:1325 tests passed,23 skipped;Ruff passed;production code unchanged.
-- Exactly one v15 hourly ACTIVE; all older LifeMate schedules PAUSED.
-- BEST unchanged:main200+MMR+ASR2;A15230.557644;empty16,timeout2.
-- A0 acc6 COMPLETE/scored:T10056.1591 [46.5,65.4182];H15043.7317 [36.3006,51.2934].
-- A0 previously rescored identically; unique RESULTS rows retained; hashes PASS; acc6 released.
-- External acc5 / notebook-zaic26-plannerfit: RUNNING at 14:52:57 VN; next >= 15:02:57.
-- B2 acc2 / notebook-zaic26-v15-b2-none-epoch1-01: RUNNING at 2026-11-07T20:27:11.020712+07:00; next 2026-11-07T20:37:11.020712+07:00.
-- B1 acc1 / notebook-zaic26-v15-b1-mmr-epoch1-01: RUNNING at 2026-11-07T20:27:08.664246+07:00; next 2026-11-07T20:37:08.664246+07:00.
-- Legacy acc7 / notebook-zaic26-v13-eng-t053-combined-01:ERROR13:51 VN;never collect/use result.
-- No job cancelled/overwritten;active claims preserved;statuses above are last verified,not live.
-- Mac model lock absent;no local model started;disk327GiB free (>60GiB floor).
+# V15-NOW — RESUMED 2026-11-07T20:59:46+07:00
+- Updated: 2026-11-07T21:08:44.907092+07:00; Phase B epoch1; no terminal outputs or quality result yet.
+- Governing: codex-v15-big2.md + codex-v15.md; goal >90; freeze 2026-11-16; v13/v14 historical.
+- Main: codex/lifemate-autopilot; train f4c2d1f merged; big2 saved verbatim in c198a95.
+- Exactly one v15 hourly ACTIVE; ten older LifeMate schedules PAUSED (verified this turn).
+- BEST unchanged: main200 + MMR + ASR2; A152 30.557644; empty16, timeout2.
+- A0 COMPLETE/scored: T100 56.1590909; H150 43.7316979; unique RESULTS rows; acc6 released.
+- B1 acc1 / notebook-zaic26-v15-b1-mmr-epoch1-01: RUNNING 2026-11-07T21:07:40.484533+07:00; next 2026-11-07T21:17:40.484533+07:00.
+- B2 acc2 / notebook-zaic26-v15-b2-none-epoch1-01: RUNNING 2026-11-07T21:07:37.488446+07:00; next 2026-11-07T21:17:37.488446+07:00.
+- B1/B2 output inventories at21:08 VN expose zero files; status is not evidence of fit or a score.
+- External acc5 / notebook-zaic26-plannerfit: last verified RUNNING14:52 VN; preserve job/claim; untouched.
+- Legacy acc7 / notebook-zaic26-v13-eng-t053-combined-01: last verified ERROR13:51 VN; never collect/use.
 - A1:363/363 sampled reachable prefixes match;7 unreachable post-ask targets;historical924/3196 pairs dropped.
-- Coverage repair:931 eligible sources,2850 pairs/arm;MMR max11445,none9602;zero over16k.
-- A2:242 prefixes;E5 exact65.29%,MMR62.81%;MLX4bit diagnostic;exposure bias unproven.
-- R-P1 reviewed:15 primary hashes PASS; ReAct AppendixB.1 batch64/step omission corrected; no B/BEST change.
-- RP1-GUARD:real ToolEnv confirms valid repeat suppressed in2/931 sources;neither inT100/H150;not broad-deficit cause.
-- PIPELINE all13 steps inventoried;daily3-claim review confirmed with DAgger locator correction.
-- B1/B2 private dataset/notebook group5572999 Editor verified at launch;both streams confirm2xT4;training metrics pending.
-- Next1:check_jobs.py at next_status_after;terminal-only collect_b_reports.py ready,weights excluded;no duplicate push.
-- Next2/research:R-P2/P3 done/deferred;R-T4 primary/static review saved;actual gradients/memory/throughput await outputs.
-- Next3:score each epoch1 against A0; >50.24 floor for epoch2; prefer H150 delta; both only with two free accounts.
-- R-P2:838 A0 turns parse;597/2850 grammar rejects;any_order permits missing/duplicate keys;no T4/A30 timing;deferred.
-- Preserve inherited ENG/HANDOFF,train ARCH/INBOX-R and all unrelated untracked files.
-- Controls:outputs/kaggle/v15-a0-gold-controls-01/results;research:outputs/handoff/v15/research-rp1/.
-- Open:epoch1 scores/gradient/memory/throughput;20:27 API inventories empty;R-T4 actual validation pending.
+- B coverage:931 sources,2850 pairs/arm;MMR max11445,none9602;zero over16k;all248 projections/32 layers.
+- A2:242 prefixes;exact E5 65.29%,MMR62.81%;MLX4bit diagnostic;exposure bias unproven.
+- R-P1 complete;valid-repeat mismatch2/931 outside T100/H150;not a broad-deficit explanation.
+- R-P2/P3 reviewed and deferred; R-T4 static/primary review done; real gradient/memory/throughput pending.
+- B1/B2 private + Zalo AI Challenge 2026 Editor verified at launch; both streams confirm2xT4.
+- B/A0 frozen panels/runtime and309 evaluation input hashes match; runtime/checkpoint provenance pending.
+- Terminal collector and verifier ready;6 synthetic acceptance/rejection checks + Ruff PASS;no quality claim.
+- Next1:check_jobs.py after claim timestamps;on terminal collect_b_reports.py;no duplicate push.
+- Next2:verify_b_reports.py then score T100/H150 against A0;one RESULTS row/run;release only matching claim.
+- Next3:epoch2 only if T100>50.24;prefer larger H150 delta;both only with two free accounts;A152 decides BEST.
+- Time-boundary is unfinished epoch1:exact remote checkpoint resume;see outputs/handoff/v15/CONTINUATION-RUNBOOK.md.
+- If failed:read logs,fix cause,relaunch once on same account;no blind retry or loss-based selection.
+- Open:epoch1 completion/scores and actual T4 telemetry;one-shot local status wait71558 completed;no watcher alive.
+- Mac lock absent;no model job started;disk 325.3GiB free;production code unchanged.
+- Preserve inherited ENG/HANDOFF,train ARCH/INBOX-R and all unrelated untracked files;hash snapshot still PASS.
+- Last production validation:1325 tests passed,23 skipped;Ruff passed;no new production code commit.
