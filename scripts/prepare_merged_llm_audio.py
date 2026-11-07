@@ -1,6 +1,7 @@
 """Prepare a frozen main-FT audio evaluation using private Kaggle kernel weights."""
 
 import argparse
+import ast
 import copy
 import json
 import re
@@ -16,6 +17,37 @@ from stage_kaggle_llm import staged_manifest
 from submission_entrypoint import verify_package
 
 from lifemate.run_io import atomic_json
+
+
+def epoch_audio_source(frozen, current):
+    """Refresh only the audited export verifier, preserving frozen inference."""
+
+    def inference_tree(source):
+        tree = ast.parse(source)
+        verifiers = [
+            node
+            for node in tree.body
+            if isinstance(node, ast.FunctionDef)
+            and node.name == "verify_merged_checkpoint"
+        ]
+        if len(verifiers) != 1:
+            raise ValueError("Require the frozen merged-checkpoint verifier")
+        tree.body = [
+            node
+            for node in tree.body
+            if node not in verifiers
+            and not (
+                isinstance(node, ast.Import)
+                and len(node.names) == 1
+                and node.names[0].name == "re"
+                and node.names[0].asname is None
+            )
+        ]
+        return ast.dump(tree, include_attributes=False)
+
+    if inference_tree(frozen) != inference_tree(current):
+        raise ValueError("Epoch verifier refresh would change frozen audio inference")
+    return current
 
 
 def prepare(
@@ -63,6 +95,12 @@ def prepare(
     spec = export_binding(
         best, original, record, digest(export_metadata / "download-manifest.json")
     )
+    epoch_source = None
+    if "epoch_checkpoint_sha256" in record:
+        epoch_source = epoch_audio_source(
+            (control / "payload/package/scripts/cuda_audio.py").read_text(),
+            Path("scripts/cuda_audio.py").read_text(),
+        )
     payload = output / "payload"
     shutil.copytree(
         control / "payload",
@@ -78,6 +116,10 @@ def prepare(
         target = package / "scripts" / name
         shutil.copy2(Path("scripts") / name, target)
         meta["files_sha256"]["scripts/" + name] = digest(target)
+    if epoch_source is not None:
+        target = package / "scripts/cuda_audio.py"
+        target.write_text(epoch_source)
+        meta["files_sha256"]["scripts/cuda_audio.py"] = digest(target)
     shutil.copy2(
         "scripts/materialize_cuda_package.py",
         payload / "setup/materialize_cuda_package.py",
@@ -192,7 +234,8 @@ assert sha256_file(PACKAGE / "package.json") == {digest(output / "expected-packa
         "private": True,
         "model_loaded_on_mac": False,
         "llm_weights_downloaded_to_mac": False,
-        "change": "Selected main FP16 export replaces only the LLM; identical control inference source, ASR2, prompt, IDs, runtime and hard30.",
+        "verification_only_refresh": ["scripts/cuda_audio.py"] if epoch_source else [],
+        "change": "Selected main FP16 export replaces the LLM; frozen inference logic, ASR2, prompt, IDs, runtime and hard30. Complete-epoch exports additionally refresh only the checkpoint verifier.",
     }
     atomic_json(output / "run.json", result)
     return result
