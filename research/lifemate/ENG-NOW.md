@@ -14,10 +14,12 @@
 - acc7 claim closed; acc5 external claim reserved. Never modify another session job or claim.
 - Disk367.49GiB; floor60GiB. One Mac model lock,CPU2,preflight4; no helpers/browser.
 - Exactly one ENG hourly schedule ACTIVE. ARCH schedule observed ACTIVE, not changed or awakened by ENG.
-- ARCH pause handoff08:34:29 is latest review checkpoint; wait for new inbox feedback, do not take over review.
+- ARCH heartbeat09:49:45 ACTIVE: next combined generated/pair collector integration; await independent feedback.
 - Shared bus atomic under.lockdir; ENG-FINDINGS append-only; acknowledged ARCH pause note.
 - Phase0 complete; Phase2 active; Phase3/4 locked pipeline and team handoff pending.
 - last_seen T001-013decided;T014running;T015-026decided;T027/028runningCPUaccepted;T029-052decided;T053measured.
 - Components published6719034; handoff2b0812d/pausee2b4418 pushed; draftPR7 remains open.
 - Cleanup receipts: outputs/handoff/cleanup-2026-11-07.md and cleanup-2026-11-07-docker.md; protected artifacts retained.
 - Resume integrity receipt: outputs/v13-eng/t053-resume-20261107-094823/integrity.json.
+- Read-only quota09:50: seven accounts30h,acc5 29.58h; zero reserved. Claims/idle checks still required before any launch.
+- All11pinned foundation URLs accessible via localHEAD; zero weights downloaded. Resource receipts t053-quota-readonly-20261107-094932.
