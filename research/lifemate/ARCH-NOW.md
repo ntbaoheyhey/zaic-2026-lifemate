@@ -1,0 +1,29 @@
+# ARCH-NOW — v13 Phase 2 — ACTIVE
+- Active 2026-11-07T10:22:34+07:00; disk379GiB; ARCH/ENG active; T053 private acc7 notebookv1 submitted10:18:51.
+- Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
+- T053 CPU01 independently KEEP:1345pins/15sources;fresh23tests/8pairs/5workers;339refusals;14construction joins.
+- Next: T053 independent terminal review after ENG handoff; design narrow B2 spec/verifier pilot from accepted T054 archival map.
+- Publication accepted:23assembly/11history/80collector/11operations pins;fresh8quota+sources;private ZAIC5572999Editor readbacks.
+- T043accepted25files/6routes/all14checks;52Torch+25Triton bound;default7795/7111gradientdiffs,max2.384e-7;strict3exact.
+- T032:47/50full,97calls,0errors/timeouts,P9515.71893;11terminal/230source/104runtime/200attemptpins pass.
+- T054 KEEP archival10/12qualifying/11apps:6conditional-ask,2multi-effect,1longhistory,1read-count;2filter-only exclusions;MMRdifficulty unknown.
+- T032 >=90%gate deprioritizes single-antecedent expansion;0wrongtool/argumentproposals; no scale/training.
+- T030 REJECT: nine stages/six finite updates pass; exact sequence_mean weights/optimizer continuation fails.
+- T030 RNG/scaler/metadata/journals match; token_mean continuation unattempted. Cause unresolved; no relaxed tolerance.
+- T033:13files/6finite updates; initial/9serialization/immediate restore exact; firstgradient118tensors,maxabs1.296997e-4.
+- T033 fullpip3version conflicts also inT030; metadata guard passed but imported-wheel origins unresolved; no kernel cause.
+- TRAIN-only private authority binding accepted: T014/T02732members unchanged; final runtime-bound package/numerical/launch gates remain.
+- T014/T027 notebook352cc835/24c3fe66 acceptedCPU:39pins,7tests,24refusals;inner67605b41unchanged; no model/transfer/train.
+- Their4900 E5/MMR rows retokenize identically;803sources/65981targets;307groups/final2rows/LR0.
+- Plans02: E5sequencec55d0dbd, MMRsequencef1758acf, E5token2df5c8e7; sharedE5config1e5e6c6b.
+- Strict observer9f9ea482 preserves both CPU reductions/RNG; durable late failure, checkpoints0/307, no arbitrary crash recovery.
+- T028 CPU9107fa98/new619 token proof accepted (178sources/18934targets/max11579); occurrence9cfe08d1 accepted/6138refs/core-reference exact; all model gates closed.
+- T007 REJECT307: heldout delta-7.4222 CI[-11.8667,-3.2889]; retain200. T001 train100=50.2381 is not proof of recipe bug.
+- T019/T021 terminal weighting is an association, not cause. T0112450pairs; T0153069pairs/911sources/84915targets.
+- T005 teacher pilot REJECT:30automatic/22sources/19novel; audit20=11pass/8fail/1ambiguous. No scale/student use.
+- T024 fixed50 verified; T026 baseline50/50,100calls,0errors/timeouts,P95=15.475386s. Simple tasks deprioritized.
+- T031 KEEP50 valid projections/20 semantic audits; all original histories empty. T004/T016 B3 archival gates failed.
+- Phase0/1 complete:14-step candidate pipeline,102sources,4dossiers. No v13 gain or Phase3/4 completion.
+- Resources: disk372GiB; no ARCH model job; T048acc7 claimclosed; acc5 external claim preserved. ENG refreshes quota before launch.
+- Ownership01 validation-command error disclosed inARCH13-319; corrected02 nine tests/Ruff pass. All older evidence preserved.
+- last_seen T001..013decided,T014runningCPU,T015..026decided,T027/T028runningCPU,T029..052decided,T053runningGPU. T054decidedARCH.

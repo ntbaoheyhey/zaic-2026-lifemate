@@ -1,0 +1,17 @@
+# V15-NOW — Phase A startup
+- Updated: 2026-11-07T11:26:56+07:00.
+- Authority: codex-v15.md; one session; legacy role instructions superseded.
+- Main branch codex/lifemate-autopilot; pre-existing merge from train a37b591 awaiting checks/commit.
+- Prompt saved verbatim; initial isolated commit refused because merge already in progress.
+- Startup full unittest running, LIFEMATE_DATA_ROOT set; log outputs/handoff/v15/startup-unittest.log.
+- Training tree codex/lifemate-train; preserve inherited dirty ARCH files.
+- BEST unchanged: main200 + MMR + ASR2, A152 30.557644; exact control reuse audit pending.
+- Legacy job acc7 / notebook-zaic26-v13-eng-t053-combined-01 last RUNNING; never use result.
+- External acc5 / notebook-zaic26-plannerfit last RUNNING; remote recheck pending.
+- No local model job; disk 361 GiB (floor 60).
+- Old LifeMate schedules paused; one v15 hourly heartbeat created ACTIVE.
+- v14 F1 capture exists: 30 sources / 121 reached steps; review before reuse.
+- Next 1: check acc1–acc8 quota/status, release only remotely terminal claims.
+- Next 2: finish unittest/Ruff and merge/prompt commit; verify BEST artifacts and control configs.
+- Next 3: launch A0 controls, validate A1 and run A2; begin R-T1 (45–60 min).
+- Open: exact T100/H150 MMR controls; later-step historical parity; A2 learning accuracy.
