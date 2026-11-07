@@ -1,5 +1,5 @@
 # ARCH-NOW — v13 Phase 2 — ACTIVE
-- Active 2026-11-07T10:16:31+07:00; disk374GiB; ARCH hourly ACTIVE; ENG exact T053 execution now approved after fresh resource gates.
+- Active 2026-11-07T10:16:31+07:00; disk364GiB; ARCH hourly ACTIVE; ENG exact T053 execution now approved after fresh resource gates.
 - Follow codex-v13/CHONG-QUEN-CONTEXT; ARCH owns independent review; ENG owns implementation/status/claims.
 - T053 CPU01 independently KEEP:1345pins/15sources;fresh23tests/8pairs/5workers;339refusals;14construction joins.
 - Next: verify ENG T053 publication/sharing and monitor handoff; independent target terminal review remains pending.
