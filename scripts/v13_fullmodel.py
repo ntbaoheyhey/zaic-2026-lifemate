@@ -220,7 +220,7 @@ def run_child(args, inner, settings):
     import v13_fullmodel_selectors as selectors
     import v13_isolated_runtime as isolated
     import v13_startup_evidence as startup
-    from v13_generated_runtime import GeneratedRuntime
+    from v13_combined_runtime import CombinedRuntime as GeneratedRuntime
     from v13_runtime_lock import validate_closure
 
     bundle, output = args.bundle.resolve(), args.output
@@ -480,6 +480,10 @@ def run_pair(args, *, run=subprocess.run):
 
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
+    from v13_outer_progress import Progress
+    progress = Progress(echo=False, journal_path=output.parent / "operational/pair.jsonl")
+    if run is subprocess.run:
+        run = progress.run
     summary = {
         "ticket": "T-048",
         "complete": False,
@@ -625,24 +629,25 @@ def run_pair(args, *, run=subprocess.run):
     except Exception as exc:  # noqa: BLE001
         summary["errors"].append(p.error(exc))
     finally:
-        try:
-            contract.verify_inventory(args.bundle, args.approved_manifest_sha)
-            final_startup = startup.observe(
-                json.loads(args.pip_check.read_text()), previous=initial
+        with progress.stage("pair_finalization"):
+            try:
+                contract.verify_inventory(args.bundle, args.approved_manifest_sha)
+                final_startup = startup.observe(
+                    json.loads(args.pip_check.read_text()), previous=initial
+                )
+                p.atomic(output / "startup-parent-final.json", final_startup)
+                if not final_startup["accepted"]:
+                    raise ValueError("Pair parent final startup evidence failed")
+                summary["final_parent_sources_accepted"] = True
+            except Exception as exc:  # noqa: BLE001
+                summary["errors"].append(p.error(exc))
+                summary["complete"] = False
+            summary["classification"] = (
+                "paired_fullmodel_observed"
+                if summary["complete"]
+                else "incomplete_or_failed"
             )
-            p.atomic(output / "startup-parent-final.json", final_startup)
-            if not final_startup["accepted"]:
-                raise ValueError("Pair parent final startup evidence failed")
-            summary["final_parent_sources_accepted"] = True
-        except Exception as exc:  # noqa: BLE001
-            summary["errors"].append(p.error(exc))
-            summary["complete"] = False
-        summary["classification"] = (
-            "paired_fullmodel_observed"
-            if summary["complete"]
-            else "incomplete_or_failed"
-        )
-        p.atomic(output / "summary.json", summary)
+            p.atomic(output / "summary.json", summary)
     return summary
 
 

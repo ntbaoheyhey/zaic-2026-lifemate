@@ -162,6 +162,8 @@ def execute(
     if child_script == "v13_isolated_sdpa.py" and child_arguments:
         raise ValueError("Component entry point takes no extra arguments")
     output.mkdir(parents=True, exist_ok=False)
+    from v13_outer_progress import Progress
+    progress = Progress(echo=False, journal_path=output / "operational/installer.jsonl")
     state = {
         "ticket": "T-039",
         "complete": False,
@@ -179,7 +181,11 @@ def execute(
 
     def command(name, argv, *, require_success=True):
         verify_payload(bundle, approved)
-        result = run(
+        command_runner = run
+        if run is subprocess.run:
+            from functools import partial
+            command_runner = partial(progress.run, stage=name)
+        result = command_runner(
             argv,
             env=environment,
             cwd=output,

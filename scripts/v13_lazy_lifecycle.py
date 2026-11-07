@@ -386,11 +386,20 @@ def validate_records(report):
         for key in ("init", "resource", "repeat")
     }
     events = report["events"]
-    stack = []
+    stacks = {}
+    threaded = any("transport" in event for event in events)
     init_calls = set()
     repeat_calls = set()
     endings = {}
+    parents = {}
     for index, event in enumerate(events):
+        token = None
+        if threaded:
+            transport = event.get("transport", {})
+            token = transport.get("thread_token")
+            if type(token) is not int or token < 0:
+                raise ValueError("Lazy event lacks authenticated thread ownership")
+        stack = stacks.setdefault(token, [])
         if event["index"] != index or event["kind"] not in ("call", "return", "unwind"):
             raise ValueError("Lazy event order or type differs")
         if event["kind"] == "unwind" and not event.get("exception"):
@@ -406,6 +415,7 @@ def validate_records(report):
         ):
             raise ValueError("Lazy selected source or frame identity differs")
         if event["kind"] == "call":
+            parents[index] = stack[-1]["index"] if stack else None
             stack.append(event)
             if event["function"] == sources["init"]["function"]:
                 init_calls.add(index)
@@ -421,7 +431,7 @@ def validate_records(report):
             ):
                 raise ValueError("Lazy return refers to another call")
             endings[called["index"]] = index
-    if stack:
+    if any(stacks.values()):
         raise ValueError("Lazy events contain unfinished calls")
     if init_calls != {row["call_event"] for row in report["attempts"]} or len(
         init_calls
@@ -508,6 +518,7 @@ def validate_records(report):
                 or resource_start["function"] != nested["function"]
                 or resource_start["state"]["kernel_id"] != row["kernel_id"]
                 or resource_start["state"]["run_id"] != row["launcher_id"]
+                or parents[resource["call_event"]] != row["call_event"]
                 or nested["exception"] != resource["original"]
                 or nested["original"] != resource["original"]
                 or nested["saved"] != resource["saved"]

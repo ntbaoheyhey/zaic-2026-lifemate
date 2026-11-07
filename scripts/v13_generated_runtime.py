@@ -87,6 +87,9 @@ def read_transfer(output, mode, cache_sha):
 class GeneratedRuntime:
     """Compose accepted observers while retaining creations after later failures."""
 
+    witness_type = launcher.LauncherWitness
+    source_validator = staticmethod(launcher.launcher_source)
+
     def __init__(
         self,
         site,
@@ -125,7 +128,7 @@ class GeneratedRuntime:
             self.prior = document["creations"]
             self.transfer = {"path": str(prior_receipts), "sha256": prior_sha}
         self.creations = list(self.prior)
-        self.witness = launcher.LauncherWitness(
+        self.witness = self.witness_type(
             site, source_pins, self.output / "generated-events.jsonl", modules=modules
         )
         self.started = False
@@ -232,7 +235,7 @@ class GeneratedRuntime:
                 self.witness,
                 self.cache_root,
                 prior_creations=self.prior,
-                source_validator=launcher.launcher_source,
+                source_validator=self.source_validator,
             )
             result["construction"] = collected
             self.remember_creations(result)
