@@ -1,14 +1,14 @@
-# V17-NOW — 2026-11-09 04:13 VN
-- Governing prompt: research/lifemate/codex-v17.md; BEST +V17-C1 A15232.531328 (+1.973684); C1 public pending; prior public29.68.
-- Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
+# V17-NOW — 2026-11-09 04:23 VN
+- Governing prompt:research/lifemate/codex-v17.md;BEST C1+C19 A15233.847118(+1.315789vsC1);public pending;prior public29.68.
+- Solution1 READY,not submitted;outputs/release/pipeline-03/SUBMIT.md;MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;user upload+score pending.
-- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING03:55;next04:15;FINAL continuation;no further continuation.
-- acc2 → zaic26-v17-c19-partial-capability-a152-01 → RUNNING04:00;next04:20;private/group Editor verified.
-- acc6 → zaic26-v17-c20-failed-action-recheck-a152-01 → RUNNING04:07;next04:27;private/group Editor verified;C15 CLOSED31.215539.
-- acc4 → zaic26-v17-c21-price-comparison-a152-01 → RUNNING03:55;next04:15;private/group Editor verified;C16 CLOSED delta0.
-- acc8 → zaic26-v17-c22-empty-read-review-a152-01 → RUNNING04:03;next04:23;private/group Editor verified;C17 CLOSED32.005013.
-- C23 requested-optional prompt:5focused+6C19 compatibility tests PASS;Ruff PASS;1487full-data tests/23skips PASS;104extra system tokens;one C1 A152 next eligible account.
-- C13 CLOSED:A15232.531328(delta0,CI[0,0]),17empty/2timeouts/0errors;152equal scores;no rerun/public. C18 CLOSED:CPU date fixes2,score0.
-- C8/C10/C12 CLOSED:30.086153/32.531328/32.662907;C10/C12 timeouts5. C2/C3/C4/C5/C6/C7/C14 closed. C9/C11 parked;C1+C4 CPU-only until second promotion.
-- Next:validate/build C23;collect due C19/C20/C21/C22;B1 terminal T100/H150 once. acc1 below4.5h reserve;acc5/acc7 untouched.
-- Exactly1v17 hourly;13older paused;Mac unused;disk219GiB. Ambiguity/compact-schema/prefill2048 screens do not justify repeats. S1+C1 public await user.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING04:15;next04:35;FINAL continuation;no further continuation.
+- acc6 → zaic26-v17-c20-failed-action-recheck-a152-01 → RUNNING04:07;next04:27;private/group Editor verified.
+- acc4 → zaic26-v17-c21-price-comparison-a152-01 → RUNNING04:15;next04:35;private/group Editor verified.
+- acc8 → zaic26-v17-c22-empty-read-review-a152-01 → RUNNING04:23;next04:43;private/group Editor verified.
+- acc2 C19 public-p0 CLAIM/UPLOAD in progress;both exact317shard bundles verified;public-p1 queued next free eligible account.
+- C19 promoted:33.847118,CI delta[-0.065789,3.026316],3up/1down;16empty/2timeouts/0errors;provenance PASS;already measured C1+C19 combination.
+- C23 code b5bc4ea:1487tests/23skips+Ruff PASS;pre-C19 package bc8f8ad3 verified/unlaunched;fresh C19-based package needed after public priority.
+- Next:finish C19public-p0 launch;queue public-p1;collect due C20/C21/C22 vs currentBEST;B1 terminal T100/H150 once.
+- Closed:C2-C8,C10,C12-C18 except C11parked;C9parked;no failed-run repeats. C1+C4 CPU-only diagnostic remains.
+- Exactly1v17 hourly;13older paused;Mac unused;disk219GiB;acc1quota4.45964h<4.5h reserve;acc5/acc7 untouched.

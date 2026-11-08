@@ -1,6 +1,6 @@
 {
-  "id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1",
-  "commit": "764c1aa",
+  "id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19",
+  "commit": "16dc3db5123f0168b35abf8315fffb80469c1917",
   "controller": "native",
   "flags": [
     "--block-repeated-calls",
@@ -47,17 +47,17 @@
     "context_limit": 16384
   },
   "scores_mac": {
-    "note": "Not measured for v17 C1; historical baseline evidence is retained in the previous BEST Git version."
+    "note": "Not measured for v17 C19; historical controls are retained separately."
   },
   "evidence": {
-    "kaggle_summary": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/a152-gate.json",
-    "terminal_review": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/collection.json",
-    "reference_run": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/predictions.run.json",
-    "public_use": "Two actual public shards are running; C1 public file and score are pending. Prior baseline public remains 29.68.",
-    "prior_best_id": "C1+L3+MMR+L5+ASR2+MAIN200"
+    "kaggle_summary": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/a152-gate.json",
+    "terminal_review": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/collection.json",
+    "reference_run": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/predictions.run.json",
+    "public_use": "C19 public634 preparation; C1 file ready but user score pending. Prior baseline public29.68 is not C1 or C19 confirmation.",
+    "prior_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1"
   },
   "training_render_needed": true,
-  "updated": "2026-11-09T00:30:46.545777+07:00",
+  "updated": "2026-11-09T04:22:29.876993+07:00",
   "retention": {
     "policy": "codex-v17.md section 4",
     "checks": {
@@ -70,23 +70,23 @@
     },
     "passed": true,
     "best_updated": true,
-    "delta_points": 1.9736842105263157,
+    "delta_points": 1.3157894736842106,
     "ci95": [
-      0.0,
-      4.605263157894737
+      -0.06578947368421051,
+      3.026315789473684
     ],
-    "control_best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
+    "control_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1",
     "final_candidate": false,
     "public_confirmation": "pending",
     "caveat": "A152 T4 measurement only; no new public score or A30 latency claim."
   },
   "scores_kaggle": {
     "samples": 152,
-    "score": 32.531328320802004,
+    "score": 33.84711779448621,
     "timeouts": 2,
     "execution_errors": 0,
-    "p50_seconds": 14.397015206999981,
-    "p95_seconds": 27.477682318000006,
+    "p50_seconds": 14.629699126000105,
+    "p95_seconds": 27.849367454999992,
     "runtime": {
       "gpu_name": "Tesla T4",
       "torch_version": "2.11.0+cu130",
@@ -105,16 +105,16 @@
     },
     "provenance_verified": true,
     "zero_call_samples": 16,
-    "summary": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/a152-gate.json",
+    "summary": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/a152-gate.json",
     "artifacts_sha256": {
-      "predictions.jsonl": "5f2372d88a0a5074ae66c985f5996f0d515343f12c45a15d18e604a7815c9abe",
-      "predictions.traces.jsonl": "b1ddab729cf602c2bb3542583b080b2f686529f663c9c11cb74521efeab69ea8",
-      "predictions.run.json": "c3347a9c06a5f609ad03fe70a98ecb8c020f876f000b08b1839436c8dab75133",
-      "predictions.summary.json": "fd777b09eaf1d8f5c689cbc5fe87b1dbc65460266c0b86a523ff6cf1e690d297",
-      "a152-gate.json": "631319b94040d57118593dc3caf7bf0e4c1bd6f67519ed3e561677f55aa03227",
-      "a152-metrics.json": "6578d6c02c9da6acdb75d50138ae2e36930a6f7ce20e9d5f5ecc962c26f8d028",
-      "package.json": "4f0425284744c010fdf24be3d499ec41452da7b20a20efff09a7409557efd703",
-      "release.json": "1f10b9f2e4b684f5e40f87fde6bd15316fb6a7bedd33b4de559647488125c3d0"
+      "predictions.jsonl": "bb1274d9b93d09768060b533b27146ccf2693fcf56e3591bf97d085390ae1e71",
+      "predictions.traces.jsonl": "ac53fc25dc5ece1ea71a617840d039fd9c5cd1a30831f27f59e5943752877fab",
+      "predictions.run.json": "e660069cff92af6e7728e1d8b342ca42878997c49b979a78fca2cf8caa7de65d",
+      "predictions.summary.json": "ae0ed847e4da9e70fa28ad015bc30ea79a8f9073e6c5dafdecde9363f58182fd",
+      "a152-gate.json": "b04bb5a4847cb073147f51e1343a316aed1413126085156992a9bd8450c8f855",
+      "a152-metrics.json": "a5ea7272a9f7b1b0331f98c3b29da488ca7e461bb4da9cad7a98e40f43553195",
+      "package.json": "4954ca313bdc4d83ecb64f7e0adc3f17df7badf53489ba465f4ea1b29eccada1",
+      "release.json": "905c389074a44b153198d9b9d94dab605252bacfbffbf5160f2611a05bc0f9d3"
     }
   },
   "final_candidate": false,
@@ -135,9 +135,9 @@
       "quota_max_empty": 1,
       "policy_source_sha256": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb"
     },
-    "reference_job": "v17-c1-contact-ambiguity-a152-01",
-    "reference_score": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/a152-gate.json",
-    "gate_run_fingerprint": "e562f9836a8284ecc7f5b45d3f8ff34ba30c1b46249b064c6e98cc7b5e2e82d0"
+    "reference_job": "v17-c19-partial-capability-a152-01",
+    "reference_score": "outputs/kaggle/v17-c19-partial-capability-a152-01/results/a152-gate.json",
+    "gate_run_fingerprint": "beb4c08fd4207a1f0de39a0d47a9d902f59d9ed9e218e4e66cbc1fdf7db4ed4a"
   },
   "prior_training_bundle": "outputs/e5-training-bundle-v4-01",
   "user_reported_public_observation": {
@@ -168,7 +168,8 @@
     "block_repeated_calls": true,
     "asr_aware_prompt": false,
     "batch_grounded_reads": false,
-    "contact_ambiguity_guard": true
+    "contact_ambiguity_guard": true,
+    "partial_capability_prompt": true
   },
-  "release_package": "outputs/handoff/v17/c1-release"
+  "release_package": "outputs/handoff/v17/c19-release"
 }
