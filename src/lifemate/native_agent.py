@@ -399,6 +399,7 @@ def run_agent(
     visible_grounding=False,
     contact_ambiguity_guard=False,
     appliance_ambiguity_guard=False,
+    light_exception_guard=False,
     completion_recheck=False,
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
@@ -511,6 +512,7 @@ def run_agent(
     previous_step_started = None
     contact_observations = []
     appliance_observations = []
+    light_observations = []
     payment_observations = []
     completion_rechecked = False
     for step in range(max_steps):
@@ -755,6 +757,18 @@ def run_agent(
             try:
                 if name not in allowed or name not in catalog:
                     raise ValueError("Tool is not available for this sample")
+                if light_exception_guard:
+                    from .light_exception import blocked_light
+
+                    blocked = blocked_light(action, item, light_observations)
+                    if blocked is not None:
+                        event["light_exception"] = blocked
+                        raise ValueError(
+                            "Not executed: this light is in a room the user explicitly "
+                            "excluded because its fan/climate device is active in the "
+                            "latest status result. Preserve this light and continue "
+                            "only with other requested actions."
+                        )
                 if visible_grounding:
                     repaired, repairs = repair_visible_call(
                         action, catalog, turn_grounding
@@ -875,6 +889,8 @@ def run_agent(
                 contact_observations.append((action, result))
             if appliance_ambiguity_guard:
                 appliance_observations.append((action, result))
+            if light_exception_guard:
+                light_observations.append((action, result))
             if grounding_sources is not None:
                 grounding_sources.append(
                     (catalog[name].get("app", name.split(".")[0]), result)

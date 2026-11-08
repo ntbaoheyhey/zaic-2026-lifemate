@@ -37,6 +37,7 @@ def run_sample(
     visible_grounding=False,
     contact_ambiguity_guard=False,
     appliance_ambiguity_guard=False,
+    light_exception_guard=False,
     completion_recheck=False,
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
@@ -83,6 +84,8 @@ def run_sample(
         raise ValueError("Visible grounding supports native only")
     if contact_ambiguity_guard and controller != "native":
         raise ValueError("Contact ambiguity guard supports native only")
+    if light_exception_guard and controller != "native":
+        raise ValueError("Light exception guard supports native only")
     if appliance_ambiguity_guard and controller != "native":
         raise ValueError("Appliance ambiguity guard supports native only")
     if completion_recheck and controller != "native":
@@ -236,6 +239,8 @@ def run_sample(
             options["contact_ambiguity_guard"] = True
         if appliance_ambiguity_guard:
             options["appliance_ambiguity_guard"] = True
+        if light_exception_guard:
+            options["light_exception_guard"] = True
         if completion_recheck:
             options["completion_recheck"] = True
         if record_grounding_prompt:

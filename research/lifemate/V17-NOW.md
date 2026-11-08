@@ -1,7 +1,7 @@
-# V17-NOW — 2026-11-09 02:42 VN
+# V17-NOW — 2026-11-09 02:56 VN
 - Governing prompt: research/lifemate/codex-v17.md; BEST +V17-C1 A15232.531328 (+1.973684); C1 public pending; prior public29.68.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
-- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING02:34; next02:54; FINAL continuation.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING02:54; next03:14; FINAL continuation.
 - acc2 → zaic26-v17-c13-request-revision-a152-01 → RUNNING02:36; next02:56; private/group Editor verified.
 - acc6 → v17-c15-current-asr-auto-language-a152-01 → RUNNING02:38; next02:58; private/group Editor verified.
 - C15 commit40a2f51:1440tests/23skips+Ruff PASS;6exact-package tests+4layouts+one-factor config verified;greedy current auto-language on C1;no gain claim.
@@ -9,6 +9,6 @@
 - C12 CLOSED:32.662907(+0.131579vsC1),16empty/5timeouts/0errors;not eligible as probe;prepared local public inputs stay unlaunched.
 - C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;announced01:39;user upload+score pending.
 - C2/C3/C4/C5/C6/C7/C14 CLOSED;C9 parked(audio+1.315789,gold0);C11 parked(gold+2.666667,audio0calls);C1+C4 CPU diagnostic only until second promotion.
-- C16 appliance-delay prompt:CPU triggers A1522/H1502/T1001(all imperfect);1447tests/23skips+Ruff PASS;package/A152 on acc4 next. B1 H150>0 required.
-- Free:acc4/acc8;acc1 below4.5h reserve;acc5/acc7 untouched. Exactly1v17 hourly;13older paused;Mac unused;disk223GiB.
+- acc4 → v17-c16-appliance-delay-a152-01 → RUNNING02:46;next03:06;private/group Editor verified after403 retry. 118ba23;1447tests/23skips+Ruff+7package checks+4layouts PASS.
+- C17:CPU audio+0.657895(1/0),gold3/0;1455tests/23skips+Ruff/8focused PASS;exact package next on acc8. Free:acc8;acc1 below4.5h reserve;acc5/acc7 untouched. Exactly1v17 hourly;13older paused;Mac unused;disk223GiB.
 - Audio534 format/clipping clean;C8 CER improves on149common but A152 worsens;no retuning. B1 no further continuation. S1+C1 public await user.
