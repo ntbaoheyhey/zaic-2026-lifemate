@@ -108,6 +108,24 @@ def require_passed_gate(gate_run, gate_report):
         from retrieval_public_gate import require_retrieval_reference
 
         return require_retrieval_reference(gate_run, gate_report)
+    policy = gate_report.get("gate", {}).get("policy")
+    if policy == "v17-a152-public":
+        delta = gate_report.get("delta", {})
+        interval = delta.get("ci95", [])
+        reference_empty = gate_report.get("reference_empty")
+        if not (
+            delta.get("delta_points", float("-inf")) >= 1.0
+            and len(interval) == 2
+            and interval[1] > 0
+            and isinstance(reference_empty, int)
+            and 0 <= reference_empty <= 152
+            and gate_report.get("empty", 153) <= reference_empty + 2
+            and gate_report.get("timeouts", 153) <= 3
+            and gate_report.get("execution_errors") == 0
+            and gate_report.get("checks", {}).get("offline_replay_or_prompt_exception")
+            is True
+        ):
+            raise ValueError("Public inference requires the fixed v17 promotion rule")
     fingerprint = hashlib.sha256(
         json.dumps(gate_run, sort_keys=True).encode()
     ).hexdigest()
@@ -116,7 +134,7 @@ def require_passed_gate(gate_run, gate_report):
         or gate_report.get("samples") != 152
         or gate_report.get("gate", {}).get("passed") is not True
         or gate_report["gate"].get("reasons") != []
-        or gate_report["gate"].get("policy") != "kaggle-only-v7"
+        or policy not in {"kaggle-only-v7", "v17-a152-public"}
         or gate_report["gate"].get("reference_platform") != "kaggle"
         or not gate_report["gate"].get("reference_run_fingerprint")
         or gate_report.get("gate_run_fingerprint") != fingerprint

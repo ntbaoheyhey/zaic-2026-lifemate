@@ -174,6 +174,36 @@ class KagglePublicShardTests(unittest.TestCase):
         self.assertTrue(all(t["timed_out"] for t in traces))
         self.assertEqual(predictions[0], shards[0]["predictions"][0])
 
+    def test_v17_pass_requires_numeric_promotion_rule_and_exact_public_shards(self):
+        shards, ids, gate, report = self.fixture()
+        report["gate"]["policy"] = "v17-a152-public"
+        report.update(
+            delta={"delta_points": 1.0, "ci95": [-2.0, 4.0]},
+            reference_empty=16,
+            empty=18,
+            timeouts=3,
+            execution_errors=0,
+            checks={"offline_replay_or_prompt_exception": True},
+        )
+        predictions, _ = merge_actual_shards(shards, ids, gate, report)
+        self.assertEqual([r["id"] for r in predictions], ids)
+        changes = [
+            {"delta": {"delta_points": 0.99, "ci95": [-2.0, 4.0]}},
+            {"delta": {"delta_points": 1.0, "ci95": [-2.0, 0.0]}},
+            {"empty": 19},
+            {"timeouts": 4},
+            {"execution_errors": 1},
+            {"reference_empty": None},
+            {"checks": {"offline_replay_or_prompt_exception": False}},
+        ]
+        for change in changes:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "v17"):
+                merge_actual_shards(shards, ids, gate, {**report, **change})
+        changed = copy.deepcopy(shards)
+        changed[1]["run"]["config"]["package_sha256"] = "different"
+        with self.assertRaisesRegex(ValueError, "runtime"):
+            merge_actual_shards(changed, ids, gate, report)
+
     def test_missing_duplicate_reordered_or_runtime_drift_is_blocked(self):
         for kind in ("missing", "duplicate", "reverse", "runtime", "calls", "input"):
             shards, ids, gate, report = self.fixture()
