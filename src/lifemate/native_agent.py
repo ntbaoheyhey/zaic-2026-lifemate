@@ -367,6 +367,7 @@ def run_agent(
     argument_repair_rules=None,
     visible_grounding=False,
     contact_ambiguity_guard=False,
+    completion_recheck=False,
     tool_filter_names=None,
 ):
     if (
@@ -465,6 +466,7 @@ def run_agent(
     soft_stop_requested = False
     previous_step_started = None
     contact_observations = []
+    completion_rechecked = False
     for step in range(max_steps):
         turn_grounding = (
             tuple(grounding_sources) if grounding_sources is not None else ()
@@ -611,6 +613,32 @@ def run_agent(
             )
             break
         if not plan:
+            if (
+                completion_recheck
+                and not completion_rechecked
+                and step + 1 < max_steps
+                and len(env.get_tool_calls()) < max_calls
+                and deadline - time.monotonic() >= max(6.0, min_generation_seconds)
+            ):
+                from .completion_recheck import completion_feedback
+
+                feedback = completion_feedback(
+                    item,
+                    env.get_tool_calls(),
+                    catalog,
+                    {t["function"]["name"] for t in tools},
+                )
+                if feedback is not None:
+                    completion_rechecked = True
+                    trace.append(
+                        {
+                            **base_event,
+                            "completion_recheck": feedback["candidate_tools"],
+                        }
+                    )
+                    messages.append({"role": "assistant", "content": reply})
+                    messages.append({"role": "user", "content": feedback["content"]})
+                    continue
             if recheck_empty_done and step == 0 and not env.get_tool_calls():
                 trace.append({**base_event, "empty_done_rechecked": True})
                 messages.append({"role": "assistant", "content": reply})

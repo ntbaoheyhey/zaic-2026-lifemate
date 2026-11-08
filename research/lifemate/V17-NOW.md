@@ -1,15 +1,15 @@
-# V17-NOW — 2026-11-08 23:22 VN
+# V17-NOW — 2026-11-08 23:48 VN
 - Governing prompt: research/lifemate/codex-v17.md; v16.2 and earlier superseded.
 - BEST MAIN200+MMR+ASR2; A15230.557644/public29.68; no new promotion.
-- Solution1 READY, user has not submitted; outputs/release/pipeline-03/SUBMIT.md.
-- acc3 → notebook-zaic26-v16-b1-mmr-epoch2-01 → RUNNING verified23:08; next23:28; at most1 continuation.
-- B2 epoch2 COMPLETE verified23:08; claim released; CLOSED overfit H150−8.38, no continuation.
-- acc1/acc2/acc4/acc6/acc8 require live availability/quota; acc5/acc7 untouched.
-- Census done: outputs/handoff/v17/census-2026-11-08.md; A152 top TOOL-WRONG32,ASR18,TOOL-MISSING13,TOOL-EXTRA13,ARG-NAME11.
-- C1 contact ambiguity: CPU replay A152+1.973684 (3better/0worse),H150+3.2(5/0),T100 unchanged; no GPU score yet.
-- C1 full unittest1371 PASS(skipped23); tracked Ruff PASS; 8 new unit tests.
-- Next1: package only C1 on frozen cleanup release; launch A152 + 2 public317 shards on 3 eligible accounts.
-- Next2: continue next census-backed inference fix while GPU runs; no dedicated polling.
-- Next3: check due B1 between work items; score H150 on epoch completion, gate delta>0.
-- Exactly1 v17 hourly ACTIVE;13 older LifeMate schedules PAUSED. Mac model unused; disk284GiB.
-- Ready unsubmitted: Solution1 tar; no new v17 public file. User alone uploads/submits.
+- Solution1 READY, user has not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
+- acc4 → notebook-zaic26-v17-c1-contact-ambiguity-a152-01 → RUNNING23:47; next00:07.
+- acc6 → zaic26-v17-c1-contact-ambiguity-public-p0-01 → submitted23:32; next23:52.
+- acc8 → zaic26-v17-c1-contact-ambiguity-public-p1-01 → submitted23:32; next23:52.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → submitted23:32; next23:52; FINAL allowed continuation.
+- B1 parent boundary511updates/514attempts,1232 epoch2 pairs; provenance PASS; no epoch2 score. B2 CLOSED overfit.
+- C1 CPU replay A152+1.973684(3/0),H150+3.2(5/0),T100 unchanged;1371tests/Ruff PASS;commit764c1aa;GPU pending.
+- C1 all3 datasets/notebooks private+ZAIC Editor verified; notebook titles shortened for Kaggle50-char limit; claims recorded.
+- Next1: collect C1 when due; A152 paired delta>=1,hygiene and replay gate; validate actual public634 then notify user.
+- C2: action-cued completion recheck implemented; screen A15225/H15013 imperfect,T1005+2perfect risk; 1382tests(23skips)/Ruff PASS; next launch A152 on free acc1.
+- Next3: B1 completion score T100/H150 once; H150 delta>0 for A152; no further continuation. acc5/acc7 untouched.
+- Exactly1 v17 hourly ACTIVE;13 older PAUSED. Mac unused;disk~260GiB;ready unsubmitted:Solution1 only.

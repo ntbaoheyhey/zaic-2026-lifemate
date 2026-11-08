@@ -34,6 +34,7 @@ def run_sample(
     argument_repair_rules=None,
     visible_grounding=False,
     contact_ambiguity_guard=False,
+    completion_recheck=False,
     ask_policy_fix=False,
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
@@ -60,6 +61,8 @@ def run_sample(
         raise ValueError("Visible grounding supports native only")
     if contact_ambiguity_guard and controller != "native":
         raise ValueError("Contact ambiguity guard supports native only")
+    if completion_recheck and controller != "native":
+        raise ValueError("Completion recheck supports native only")
     if fewshot_bank is not None and controller != "native":
         raise ValueError("Few-shot demonstrations support native only")
     if tool_filter is not None and controller != "native":
@@ -189,6 +192,8 @@ def run_sample(
             options["visible_grounding"] = True
         if contact_ambiguity_guard:
             options["contact_ambiguity_guard"] = True
+        if completion_recheck:
+            options["completion_recheck"] = True
         if compact_tool_spec:
             options["compact_tool_spec"] = True
         if ask_policy_fix:

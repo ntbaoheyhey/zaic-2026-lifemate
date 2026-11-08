@@ -37,6 +37,7 @@ BOOLEAN_FLAGS = (
     "batch_grounded_reads",
     "visible_grounding",
     "contact_ambiguity_guard",
+    "completion_recheck",
     "asr_context_visible",
 )
 
@@ -160,6 +161,7 @@ def runtime_config(config):
             "min_generation_seconds",
             "visible_grounding",
             "contact_ambiguity_guard",
+            "completion_recheck",
         )
     ):
         raise ValueError("Native-only options cannot be attached to baseline")
