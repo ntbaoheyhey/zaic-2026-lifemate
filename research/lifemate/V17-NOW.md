@@ -1,15 +1,15 @@
-# V17-NOW — 2026-11-08T23:07:43.267078+07:00
-- Governing prompt:research/lifemate/codex-v17.md;v16.2 and earlier prompts superseded.
-- BEST:MAIN200+MMR+ASR2;A15230.557644/public29.68;no new promotion.
-- S1 READY;user has not submitted;outputs/release/pipeline-03/SUBMIT.md;target09Nov12:00VN.
-- acc3 → notebook-zaic26-v16-b1-mmr-epoch2-01 → RUNNING verified08Nov15:19;next15:39;allow at most1 further continuation.
-- acc8 → notebook-zaic26-v16-b2-none-epoch2-01 → cancellation requested by v17;not yet performed;claim remains reserved.
-- acc1/acc2/acc4/acc6 have no current v16 claims;verify live availability/quota;acc5/acc7 untouched.
-- Current work:v17 takeover,stop B2,then label BEST errors from existing traces.
-- Next1:update the single hourly schedule to V17;cancel exact B2 job and release only after terminal confirmation.
-- Next2:build census with one primary bucket per imperfect sample;show top5;choose largest inference-fixable bucket.
-- Next3:research2primary sources,implement1general fix,offline replay,A152;parallel public if net corrections>=5.
-- v17 gates:A152 paired delta>=1 and CI upper>0;empty<=BEST+2,timeouts<=3,0errors;gold replay netpositive when applicable.
-- No dedicated polling loop;check due jobs between work items;no new training except bounded B1.
-- Ready but unsubmitted:Solution1 tar;public file02 score29.68 already confirmed.
-- Local monitor56420 stopped;Mac model lock free;disk approximately284GiB;new schedule update pending.
+# V17-NOW — 2026-11-08 23:22 VN
+- Governing prompt: research/lifemate/codex-v17.md; v16.2 and earlier superseded.
+- BEST MAIN200+MMR+ASR2; A15230.557644/public29.68; no new promotion.
+- Solution1 READY, user has not submitted; outputs/release/pipeline-03/SUBMIT.md.
+- acc3 → notebook-zaic26-v16-b1-mmr-epoch2-01 → RUNNING verified23:08; next23:28; at most1 continuation.
+- B2 epoch2 COMPLETE verified23:08; claim released; CLOSED overfit H150−8.38, no continuation.
+- acc1/acc2/acc4/acc6/acc8 require live availability/quota; acc5/acc7 untouched.
+- Census done: outputs/handoff/v17/census-2026-11-08.md; A152 top TOOL-WRONG32,ASR18,TOOL-MISSING13,TOOL-EXTRA13,ARG-NAME11.
+- C1 contact ambiguity: CPU replay A152+1.973684 (3better/0worse),H150+3.2(5/0),T100 unchanged; no GPU score yet.
+- C1 full unittest1371 PASS(skipped23); tracked Ruff PASS; 8 new unit tests.
+- Next1: package only C1 on frozen cleanup release; launch A152 + 2 public317 shards on 3 eligible accounts.
+- Next2: continue next census-backed inference fix while GPU runs; no dedicated polling.
+- Next3: check due B1 between work items; score H150 on epoch completion, gate delta>0.
+- Exactly1 v17 hourly ACTIVE;13 older LifeMate schedules PAUSED. Mac model unused; disk284GiB.
+- Ready unsubmitted: Solution1 tar; no new v17 public file. User alone uploads/submits.

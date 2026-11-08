@@ -366,6 +366,7 @@ def run_agent(
     batch_grounded_reads=False,
     argument_repair_rules=None,
     visible_grounding=False,
+    contact_ambiguity_guard=False,
     tool_filter_names=None,
 ):
     if (
@@ -463,6 +464,7 @@ def run_agent(
     executed_signatures = set()
     soft_stop_requested = False
     previous_step_started = None
+    contact_observations = []
     for step in range(max_steps):
         turn_grounding = (
             tuple(grounding_sources) if grounding_sources is not None else ()
@@ -640,6 +642,15 @@ def run_agent(
                 trace.append({**event, "not_executed": "call budget"})
                 break
             name, args = action["name"], action["arguments"]
+            if contact_ambiguity_guard:
+                from .contact_ambiguity import clarify_ambiguous_contact
+
+                action, clarification = clarify_ambiguous_contact(
+                    action, item, contact_observations
+                )
+                if clarification is not None:
+                    event["contact_ambiguity"] = clarification
+                    name, args = action["name"], action["arguments"]
             call_id = f"call_{step}_{index}"
             proposals.append({"id": call_id, "type": "function", "function": action})
             try:
@@ -759,6 +770,8 @@ def run_agent(
             if block_repeated_calls and len(env.get_tool_calls()) > before_calls:
                 executed_signatures.add(signature)
             evidence.update(evidence_strings(result))
+            if contact_ambiguity_guard:
+                contact_observations.append((action, result))
             if grounding_sources is not None:
                 grounding_sources.append(
                     (catalog[name].get("app", name.split(".")[0]), result)

@@ -36,6 +36,7 @@ BOOLEAN_FLAGS = (
     "asr_aware_prompt",
     "batch_grounded_reads",
     "visible_grounding",
+    "contact_ambiguity_guard",
     "asr_context_visible",
 )
 
@@ -158,6 +159,7 @@ def runtime_config(config):
             "soft_stop_seconds",
             "min_generation_seconds",
             "visible_grounding",
+            "contact_ambiguity_guard",
         )
     ):
         raise ValueError("Native-only options cannot be attached to baseline")
