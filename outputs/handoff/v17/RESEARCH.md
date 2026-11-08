@@ -429,3 +429,9 @@
 
 - C26 exact CPU screen completed in42.98s. Old C19 first-turn selections match all150complete audio traces;2hard-timeout inputs are excluded. Candidate changes fitted demonstrations on91A152/84H150/47T100 samples,including29/27/21perfect controls at risk. Gold-tool coverage increases/decreases on4/8audio,7/5H150 and3/8T100 samples. These are exposure counts,not score changes or corrected calls.
 - Decision:PARK C26. The audio and pooled gold diagnostics do not support discarding history from retrieval. Do not tune query weights on these labels or launch a GPU experiment without a new independent rationale. Existing BEST/release code restored unchanged;standalone prototype and integration test bytes archived in c26-prototype. Five focused checks and1498full-data tests with23optional skips pass;tracked Python Ruff passes. First local renderer attempt missed the implicit ask tool/returns schema and stopped on a selection mismatch;corrected renderer matches150/150before any candidate conclusion.
+
+## C23 measured result — 09 November
+- A152 31.898496; paired delta -1.948622 versus C19, CI [-4.072682, -0.281955]; 0 improved/5 regressed/147 equal. Hygiene: 14 empty, 3 timeouts, 0 execution errors. Exact package/runtime/models/actual calls/provenance verified. CLOSE without rerun/public; keep C19. Evidence: outputs/kaggle/v17-c23-requested-optional-a152-02/results/a152-gate.json.
+
+## C24 measured result — 09 November
+- A152 31.895363; paired delta -1.951754 versus C19, CI [-4.539474, 0.219298]; 1 improved/5 regressed/146 equal. Hygiene: 12 empty, 3 timeouts, 0 execution errors. Exact package/runtime/models/actual calls/provenance verified. CLOSE without rerun/public; keep C19. Evidence: outputs/kaggle/v17-c24-referent-grounding-a152-01/results/a152-gate.json.
