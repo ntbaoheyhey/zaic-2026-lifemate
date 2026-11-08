@@ -141,15 +141,19 @@
   },
   "prior_training_bundle": "outputs/e5-training-bundle-v4-01",
   "user_reported_public_observation": {
-    "public_score": 29.68,
-    "prior_E5_public_score": 26.44,
-    "delta_points": 3.24,
-    "portal_displayed_time": "2026-11-05T21:02:41+07:00",
-    "association_basis": "Immediate conversation context; screenshot does not expose uploaded file bytes/hash.",
-    "used_for_tuning_or_selection": false,
-    "evidence": "outputs/v11-p/public-mmr-user-score-01.json",
-    "applies_to_best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
-    "not_current_variant_public_confirmation": true
+    "public_score": 29.81,
+    "reported_text": "29.81000 điểm",
+    "reported_at": "2026-11-09T06:39:34.145698+07:00",
+    "prior_best_public_score": 29.68,
+    "delta_points": 0.13,
+    "submission_id": "v17-c19-partial-capability-01",
+    "submission_sha256": "8d788f1ee4f7366d5238eded324591e6465459c87555aa6438c069a1bd6e35e8",
+    "association_basis": "User reply immediately after C19 public-file delivery; portal upload bytes not independently observed.",
+    "applies_to_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19",
+    "confirmation": "improved; retain current BEST under v17 section4",
+    "used_for_per_sample_tuning": false,
+    "evidence": "outputs/submissions/v17-c19-partial-capability-01/public-score.json",
+    "not_current_variant_public_confirmation": false
   },
   "controller_options": {
     "controller": "native",
@@ -171,5 +175,18 @@
     "contact_ambiguity_guard": true,
     "partial_capability_prompt": true
   },
-  "release_package": "outputs/handoff/v17/c19-release"
+  "release_package": "outputs/handoff/v17/c19-release",
+  "previous_public_observations": [
+    {
+      "public_score": 29.68,
+      "prior_E5_public_score": 26.44,
+      "delta_points": 3.24,
+      "portal_displayed_time": "2026-11-05T21:02:41+07:00",
+      "association_basis": "Immediate conversation context; screenshot does not expose uploaded file bytes/hash.",
+      "used_for_tuning_or_selection": false,
+      "evidence": "outputs/v11-p/public-mmr-user-score-01.json",
+      "applies_to_best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
+      "not_current_variant_public_confirmation": true
+    }
+  ]
 }

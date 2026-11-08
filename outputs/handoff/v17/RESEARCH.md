@@ -463,3 +463,12 @@
 ## C19 public file ready — 09 November06:34 VN
 - Both exact4954ca31-package shards COMPLETE and checksummed collection verified. Existing merger,make_submission and validate_submission PASS:634ordered unique IDs,actual calls only,zero filled samples,71empty,2timeouts,zero execution errors. Submission SHA2568d788f1ee4f7366d5238eded324591e6465459c87555aa6438c069a1bd6e35e8.
 - Folder outputs/submissions/v17-c19-partial-capability-01 includes EN/VI descriptions and summary. A15233.847118(+1.315789versusC1);public pending,user upload required. Announced immediately;second validated v17 public file now ready alongside C1. B1 final continuation still RUNNING06:34,next06:54;no further continuation.
+- Additional primary code inspected:https://github.com/openai/whisper/blob/main/whisper/decoding.py;DecodingOptions language,temperature0,promptNone and GreedyDecoder argmax document the frozen greedy/no-context family. This is reference behavior,not a claim of byte parity with Transformers4.48.0. Retained source SHA25694084fedc5af74cabf8e1883a85552700057081f00ea669ad49435ecb29039db.
+
+## Demonstration position diagnostic — 09 November
+- Current C19 false-empty outputs have a no-call demonstration last on3/8samples versus1/8correct-empty;both groups contain a no-call demo on6/8. H150 has1/2last-negative in each empty group;T100 false-empty0/1versuscorrect-empty1/5. The tiny/inconsistent groups do not establish recency as a cause or support a no-call-demo ordering intervention. Preserve selection/order;no new GPU candidate or forced call.
+- Evidence:demo-order-audit.json from recorded first-turn source IDs and frozen training-bank actual calls;no new generations,parameter tuning or quality claims.
+
+## C19 public confirmation — 09 November06:39 VN
+- User reports29.81000 immediately after the C19 file delivery;associate with v17-c19-partial-capability-01,submission SHA2568d788f1ee4f7366d5238eded324591e6465459c87555aa6438c069a1bd6e35e8. Gain+0.13versus prior29.68;retain C19 BEST under v17 section4. Portal bytes were not independently inspected;the agent did not submit.
+- Evidence:outputs/submissions/v17-c19-partial-capability-01/public-score.json. BEST,submission summary and public journal updated;historical public observation preserved. This result supports the existing promotion;no per-sample tuning or threshold changes. Solution1 user submission remains unconfirmed;Solution2 packaging stays scheduled for13November with exact-package gates.

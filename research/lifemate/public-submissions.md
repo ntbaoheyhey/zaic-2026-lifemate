@@ -69,4 +69,4 @@ Người dùng xác nhận qua ảnh leaderboard: PIPELINE-01 đạt **22.59000*
 
 | v17-c1-contact-ambiguity-01 | Clarify ambiguous contact recipients from actual search results; A152 32.531328 (+1.973684) | Validated 634/634; zero fills; user upload pending | `fbf1fa95f4fa110b140e8055a31fcf0dc8c9cd7833855786b0ca75b8336fde93` | Pending |
 
-| v17-c19-partial-capability-01 | Handle each independent request clause with its available tools on C1; A152 33.847118 (+1.315789) | Validated 634/634; zero fills; user upload pending | `8d788f1ee4f7366d5238eded324591e6465459c87555aa6438c069a1bd6e35e8` | Pending |
+| v17-c19-partial-capability-01 | Handle each independent request clause with its available tools on C1; A152 33.847118 (+1.315789) | Validated 634/634; zero fills; user-reported submission; +0.13 vs prior public | `8d788f1ee4f7366d5238eded324591e6465459c87555aa6438c069a1bd6e35e8` | 29.81000 (user reported) |
