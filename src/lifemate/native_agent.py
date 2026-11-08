@@ -21,6 +21,7 @@ from .baseline_agent import (
 from .calendar_reference import calendar_reference
 from .conditional_branch import conditional_branch
 from .partial_capability import partial_capability
+from .referent_grounding import referent_grounding
 from .request_revision import request_revision
 from .requested_optional import requested_optional
 from .telemetry import generation_metrics
@@ -118,10 +119,13 @@ def build_messages(
     appliance_delay_prompt=False,
     partial_capability_prompt=False,
     requested_optional_prompt=False,
+    referent_grounding_prompt=False,
 ):
     system = partial_capability(SYSTEM) if partial_capability_prompt else SYSTEM
     if requested_optional_prompt:
         system = requested_optional(system)
+    if referent_grounding_prompt:
+        system = referent_grounding(system)
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
     messages = [
@@ -419,6 +423,7 @@ def run_agent(
     tool_filter_names=None,
     partial_capability_prompt=False,
     requested_optional_prompt=False,
+    referent_grounding_prompt=False,
     phone_digit_grounding=False,
     payment_source_grounding=False,
 ):
@@ -515,6 +520,7 @@ def run_agent(
         appliance_delay_prompt=appliance_delay_prompt,
         partial_capability_prompt=partial_capability_prompt,
         requested_optional_prompt=requested_optional_prompt,
+        referent_grounding_prompt=referent_grounding_prompt,
     )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})

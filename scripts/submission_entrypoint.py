@@ -50,6 +50,7 @@ BOOLEAN_FLAGS = (
     "appliance_delay_prompt",
     "partial_capability_prompt",
     "requested_optional_prompt",
+    "referent_grounding_prompt",
     "asr_current_beam_search",
     "asr_current_auto_language",
     "phone_digit_grounding",
@@ -190,6 +191,7 @@ def runtime_config(config):
             "appliance_delay_prompt",
             "partial_capability_prompt",
             "requested_optional_prompt",
+            "referent_grounding_prompt",
             "phone_digit_grounding",
             "payment_source_grounding",
         )

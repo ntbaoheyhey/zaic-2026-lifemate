@@ -1,14 +1,14 @@
-# V17-NOW — 2026-11-09 04:23 VN
+# V17-NOW — 2026-11-09 04:34 VN
 - Governing prompt:research/lifemate/codex-v17.md;BEST C1+C19 A15233.847118(+1.315789vsC1);public pending;prior public29.68.
 - Solution1 READY,not submitted;outputs/release/pipeline-03/SUBMIT.md;MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;user upload+score pending.
 - acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING04:15;next04:35;FINAL continuation;no further continuation.
-- acc6 → zaic26-v17-c20-failed-action-recheck-a152-01 → RUNNING04:07;next04:27;private/group Editor verified.
+- acc6 → zaic26-v17-c20-failed-action-recheck-a152-01 → RUNNING04:29;next04:49;private/group Editor verified.
 - acc4 → zaic26-v17-c21-price-comparison-a152-01 → RUNNING04:15;next04:35;private/group Editor verified.
 - acc8 → zaic26-v17-c22-empty-read-review-a152-01 → RUNNING04:23;next04:43;private/group Editor verified.
-- acc2 C19 public-p0 CLAIM/UPLOAD in progress;both exact317shard bundles verified;public-p1 queued next free eligible account.
+- acc2 → zaic26-v17-c19-partial-capability-public-p0-01 → RUNNING04:26;next04:46;private/group Editor verified;public-p1 QUEUED.
 - C19 promoted:33.847118,CI delta[-0.065789,3.026316],3up/1down;16empty/2timeouts/0errors;provenance PASS;already measured C1+C19 combination.
-- C23 code b5bc4ea:1487tests/23skips+Ruff PASS;pre-C19 package bc8f8ad3 verified/unlaunched;fresh C19-based package needed after public priority.
-- Next:finish C19public-p0 launch;queue public-p1;collect due C20/C21/C22 vs currentBEST;B1 terminal T100/H150 once.
-- Closed:C2-C8,C10,C12-C18 except C11parked;C9parked;no failed-run repeats. C1+C4 CPU-only diagnostic remains.
+- C23 QUEUED job02 onC19:package b7866623;1487tests/23skips+Ruff,11package tests+4layouts PASS;oldjob01 unlaunched;after public priority.
+- Next:launch queued C19public-p1 on next free account;then C23job02;collect due C20/C21/C22 vs currentBEST;B1 terminal T100/H150 once.
+- C24 in validation:uniform referent-grounding instruction onC19;12focused tests+Ruff PASS;full-data suite running;after C23. Closed variants stay closed.
 - Exactly1v17 hourly;13older paused;Mac unused;disk219GiB;acc1quota4.45964h<4.5h reserve;acc5/acc7 untouched.
