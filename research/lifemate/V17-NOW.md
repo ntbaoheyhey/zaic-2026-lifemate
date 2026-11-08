@@ -1,4 +1,4 @@
-# V17-NOW — 2026-11-09 06:17 VN
+# V17-NOW — 2026-11-09 06:31 VN
 - Governing prompt:research/lifemate/codex-v17.md;BEST C1+C19 A15233.847118(+1.315789vsC1);public pending;prior public29.68.
 - Solution1 READY,not submitted;outputs/release/pipeline-03/SUBMIT.md;MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;user upload+score pending.
@@ -8,4 +8,5 @@
 - C24 CLOSED:A15231.895363,delta-1.951754vsC19;12empty/3timeouts/0errors;1improved/5regressed;no rerun/public.
 - Next:merge C19public when both complete;B1 terminal T100/H150 once;CPU census screen for next general inference fix.
 - C25/C26 PARKED/noGPU;C21/C22 CLOSED;acc4/acc8 free,no eligible queued job;acc1quota4.45964h<4.5hreserve.
-- Exactly1v17 hourly;13older paused;Mac unused;disk217GiB;acc5/acc7 untouched.
+- C19 public-p0 COMPLETE acc2,collected;public-p1 pending. C27 PARKED:CER12.956→17.433%;broadslots17/26→15/26;152/534complete,0errors/timeouts;noGPU.
+- Exactly1v17 hourly;13older paused;Mac free;disk215GiB;acc5/acc7 untouched.
