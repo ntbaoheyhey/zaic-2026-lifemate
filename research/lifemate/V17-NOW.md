@@ -7,7 +7,7 @@
 - acc6 → zaic26-v17-c20-failed-action-recheck-a152-01 → RUNNING03:45;next04:05;private/group Editor verified;C15 CLOSED31.215539.
 - acc4 FREE;C16 CLOSED A15232.531328,delta0,152equal,16empty/2timeouts/0errors;no rerun/public.
 - acc8 → zaic26-v17-c17-light-room-exception-a152-01 → RUNNING03:39;next03:59;private/group Editor verified.
-- C20 failure-feedback recheck:1469tests/23optional skips+Ruff PASS;trigger A1521/H1501/T1002(all imperfect);exact C1 package PASS;RUNNING.
+- C21 price-comparison feedback:1477tests/23skips+Ruff PASS;8focused PASS;triggers A1522/H1501imperfect,T1003perfect;exact C1 rebuild adds required parser dependency;acc4 next.
 - C13 CLOSED:A15232.531328(delta0,CI[0,0]),17empty/2timeouts/0errors;152equal scores;no rerun/public. C18 CLOSED:CPU date fixes2,score0.
 - C8/C10/C12 CLOSED:30.086153/32.531328/32.662907;C10/C12 timeouts5. C2/C3/C4/C5/C6/C7/C14 closed. C9/C11 parked;C1+C4 CPU-only until second promotion.
 - Next:collect due C16/C17/C19/C20;B1 terminal T100/H150 once. acc1 below4.5h reserve;acc5/acc7 untouched.

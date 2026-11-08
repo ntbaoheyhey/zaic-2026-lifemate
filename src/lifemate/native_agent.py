@@ -406,6 +406,7 @@ def run_agent(
     light_exception_guard=False,
     completion_recheck=False,
     failed_action_recheck=False,
+    price_comparison_feedback=False,
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
     conditional_branch_prompt=False,
@@ -726,6 +727,7 @@ def run_agent(
             trace.append({**base_event, "final_text": True})
             break
         proposals, observations = [], []
+        arithmetic_facts = []
         finish = False
         ask_sent = False
         turn_evidence = set(evidence)
@@ -913,6 +915,13 @@ def run_agent(
             if block_repeated_calls and len(env.get_tool_calls()) > before_calls:
                 executed_signatures.add(signature)
             evidence.update(evidence_strings(result))
+            if price_comparison_feedback:
+                from .price_comparison import price_comparison
+
+                fact = price_comparison(item, action, result)
+                if fact is not None:
+                    arithmetic_facts.append(fact["content"])
+                    event["price_comparison"] = fact
             if payment_source_grounding:
                 payment_observations.append((action, result))
             if contact_ambiguity_guard:
@@ -988,6 +997,8 @@ def run_agent(
                 {"role": "assistant", "content": preamble, "tool_calls": proposals}
             )
             messages.extend(observations)
+            for fact in arithmetic_facts:
+                messages.append({"role": "user", "content": fact})
             if ask_sent:
                 messages.append({"role": "user", "content": SYSTEM_ASK_CONTINUES})
     elapsed = time.monotonic() - started
