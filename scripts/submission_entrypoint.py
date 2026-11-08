@@ -40,6 +40,7 @@ BOOLEAN_FLAGS = (
     "completion_recheck",
     "record_grounding_prompt",
     "phone_digit_grounding",
+    "payment_source_grounding",
     "asr_context_visible",
 )
 
@@ -166,6 +167,7 @@ def runtime_config(config):
             "completion_recheck",
             "record_grounding_prompt",
             "phone_digit_grounding",
+            "payment_source_grounding",
         )
     ):
         raise ValueError("Native-only options cannot be attached to baseline")

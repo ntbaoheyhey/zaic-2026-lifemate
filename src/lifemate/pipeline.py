@@ -37,6 +37,7 @@ def run_sample(
     completion_recheck=False,
     record_grounding_prompt=False,
     phone_digit_grounding=False,
+    payment_source_grounding=False,
     ask_policy_fix=False,
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
@@ -69,6 +70,8 @@ def run_sample(
         raise ValueError("Record grounding prompt supports native only")
     if phone_digit_grounding and controller != "native":
         raise ValueError("Phone digit grounding supports native only")
+    if payment_source_grounding and controller != "native":
+        raise ValueError("Payment source grounding supports native only")
     if fewshot_bank is not None and controller != "native":
         raise ValueError("Few-shot demonstrations support native only")
     if tool_filter is not None and controller != "native":
@@ -204,6 +207,8 @@ def run_sample(
             options["record_grounding_prompt"] = True
         if phone_digit_grounding:
             options["phone_digit_grounding"] = True
+        if payment_source_grounding:
+            options["payment_source_grounding"] = True
         if compact_tool_spec:
             options["compact_tool_spec"] = True
         if ask_policy_fix:

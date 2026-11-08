@@ -390,6 +390,7 @@ def run_agent(
     record_grounding_prompt=False,
     tool_filter_names=None,
     phone_digit_grounding=False,
+    payment_source_grounding=False,
 ):
     if (
         not isinstance(soft_stop_seconds, (int, float))
@@ -488,6 +489,7 @@ def run_agent(
     soft_stop_requested = False
     previous_step_started = None
     contact_observations = []
+    payment_observations = []
     completion_rechecked = False
     for step in range(max_steps):
         turn_grounding = (
@@ -692,6 +694,15 @@ def run_agent(
                 trace.append({**event, "not_executed": "call budget"})
                 break
             name, args = action["name"], action["arguments"]
+            if payment_source_grounding:
+                from .payment_source import repair_payment_source
+
+                action, source_repair = repair_payment_source(
+                    action, item, payment_observations
+                )
+                if source_repair is not None:
+                    event["payment_source_grounding"] = source_repair
+                    name, args = action["name"], action["arguments"]
             if phone_digit_grounding:
                 from .phone_digits import repair_phone_digits
 
@@ -827,6 +838,8 @@ def run_agent(
             if block_repeated_calls and len(env.get_tool_calls()) > before_calls:
                 executed_signatures.add(signature)
             evidence.update(evidence_strings(result))
+            if payment_source_grounding:
+                payment_observations.append((action, result))
             if contact_ambiguity_guard:
                 contact_observations.append((action, result))
             if grounding_sources is not None:
