@@ -22,6 +22,7 @@ from .calendar_reference import calendar_reference
 from .conditional_branch import conditional_branch
 from .partial_capability import partial_capability
 from .request_revision import request_revision
+from .requested_optional import requested_optional
 from .telemetry import generation_metrics
 
 SYSTEM = (
@@ -116,15 +117,17 @@ def build_messages(
     request_revision_prompt=False,
     appliance_delay_prompt=False,
     partial_capability_prompt=False,
+    requested_optional_prompt=False,
 ):
+    system = partial_capability(SYSTEM) if partial_capability_prompt else SYSTEM
+    if requested_optional_prompt:
+        system = requested_optional(system)
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
     messages = [
         {
             "role": "system",
-            "content": (
-                partial_capability(SYSTEM) if partial_capability_prompt else SYSTEM
-            )
+            "content": system
             + ("\n" + SYSTEM_ASK_POLICY_FIX if ask_policy_fix else "")
             + ("\n" + SYSTEM_ASR_AWARE if asr_aware_prompt else "")
             + ("\n" + SYSTEM_CURRENT_READ if current_read_prompt else "")
@@ -415,6 +418,7 @@ def run_agent(
     appliance_delay_prompt=False,
     tool_filter_names=None,
     partial_capability_prompt=False,
+    requested_optional_prompt=False,
     phone_digit_grounding=False,
     payment_source_grounding=False,
 ):
@@ -510,6 +514,7 @@ def run_agent(
         request_revision_prompt=request_revision_prompt,
         appliance_delay_prompt=appliance_delay_prompt,
         partial_capability_prompt=partial_capability_prompt,
+        requested_optional_prompt=requested_optional_prompt,
     )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})

@@ -48,6 +48,7 @@ def run_sample(
     request_revision_prompt=False,
     appliance_delay_prompt=False,
     partial_capability_prompt=False,
+    requested_optional_prompt=False,
     phone_digit_grounding=False,
     payment_source_grounding=False,
     ask_policy_fix=False,
@@ -108,6 +109,8 @@ def run_sample(
         raise ValueError("Appliance delay prompt supports native only")
     if partial_capability_prompt and controller != "native":
         raise ValueError("Partial capability prompt supports native only")
+    if requested_optional_prompt and controller != "native":
+        raise ValueError("Requested optional prompt supports native only")
     if request_revision_prompt and controller != "native":
         raise ValueError("Request revision prompt supports native only")
     if conditional_branch_prompt and controller != "native":
@@ -269,6 +272,8 @@ def run_sample(
             options["appliance_delay_prompt"] = True
         if partial_capability_prompt:
             options["partial_capability_prompt"] = True
+        if requested_optional_prompt:
+            options["requested_optional_prompt"] = True
         if request_revision_prompt:
             options["request_revision_prompt"] = True
         if conditional_branch_prompt:
