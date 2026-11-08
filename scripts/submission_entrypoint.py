@@ -39,6 +39,7 @@ BOOLEAN_FLAGS = (
     "contact_ambiguity_guard",
     "completion_recheck",
     "record_grounding_prompt",
+    "phone_digit_grounding",
     "asr_context_visible",
 )
 
@@ -164,6 +165,7 @@ def runtime_config(config):
             "contact_ambiguity_guard",
             "completion_recheck",
             "record_grounding_prompt",
+            "phone_digit_grounding",
         )
     ):
         raise ValueError("Native-only options cannot be attached to baseline")

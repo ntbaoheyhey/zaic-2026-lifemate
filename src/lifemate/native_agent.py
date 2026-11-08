@@ -389,6 +389,7 @@ def run_agent(
     completion_recheck=False,
     record_grounding_prompt=False,
     tool_filter_names=None,
+    phone_digit_grounding=False,
 ):
     if (
         not isinstance(soft_stop_seconds, (int, float))
@@ -691,6 +692,13 @@ def run_agent(
                 trace.append({**event, "not_executed": "call budget"})
                 break
             name, args = action["name"], action["arguments"]
+            if phone_digit_grounding:
+                from .phone_digits import repair_phone_digits
+
+                action, digit_repair = repair_phone_digits(action, item)
+                if digit_repair is not None:
+                    event["phone_digit_grounding"] = digit_repair
+                    name, args = action["name"], action["arguments"]
             if contact_ambiguity_guard:
                 from .contact_ambiguity import clarify_ambiguous_contact
 
