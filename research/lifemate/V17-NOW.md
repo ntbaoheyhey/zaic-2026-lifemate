@@ -1,4 +1,4 @@
-# V17-NOW — 2026-11-09 01:05 VN
+# V17-NOW — 2026-11-09 01:14 VN
 - Governing prompt: research/lifemate/codex-v17.md; v16.2 superseded; BEST +V17-C1 A15232.531328 (+1.973684);C1 public pending;prior public29.68.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - acc4 → notebook-zaic26-v17-c4-phone-digits-a152-01 → RUNNING00:56;next01:16;private/group Editor verified;push receipt reconciled without duplicate job.
@@ -12,4 +12,4 @@
 - Next1: collect C1 public when due;1399tests/Ruff PASS for promotion/probe export;validate634 actual outputs before announcing file.
 - C2 CLOSED:A15230.689223,delta-1.842105vsC1,4timeouts;C3 CLOSED:30.473058,delta-2.058271,5timeouts;provenance PASS;no public/retry. C9 PARKED:CPU audio+1.315789(2/0),gold scored0/0;no production/GPU.
 - C8 current-request two-beam ASR on C1: 8ab0b0d;1411tests/23skips+Ruff+6package tests PASS;NEXT free eligible account via outputs/handoff/v17/launch_c8.py;no early public. Next3: score B1 T100/H150 once at epoch completion; H150 delta>0 for A152; no more continuation; B2 CLOSED; acc5/acc7 untouched.
-- Exactly1 v17 hourly ACTIVE;13older PAUSED(inherited receipt);Mac unused;disk225GiB;6ownedGPU jobs recorded above;C8 ready queued;acc5/acc7 untouched;next research:grounded branch consistency.
+- Exactly1 v17 hourly ACTIVE;13older PAUSED(inherited receipt);Mac unused;disk225GiB;6ownedGPU jobs recorded above;C8 ready queued;acc5/acc7 untouched;C10 conditional-branch prompt implemented:1417tests/23skips+Ruff PASS;screen35audio triggers/6perfect at risk;package next,queue after C8.
