@@ -102,19 +102,23 @@ def _prepare_public(root, output, index):
     }
 
 
-def require_passed_gate(gate_run, gate_report):
-    """A completed measurement alone does not authorize public inference."""
+def require_passed_gate(gate_run, gate_report, *, allow_v17_probe=False):
+    """Require a promotion, or an explicitly labeled positive v17 probe."""
+    policy = gate_report.get("gate", {}).get("policy")
+    if allow_v17_probe and policy != "v17-a152-public":
+        raise ValueError("A public probe requires a measured v17 A152 candidate")
     if gate_report.get("gate", {}).get("policy") == "kaggle-retrieval-v11":
         from retrieval_public_gate import require_retrieval_reference
 
         return require_retrieval_reference(gate_run, gate_report)
-    policy = gate_report.get("gate", {}).get("policy")
     if policy == "v17-a152-public":
         delta = gate_report.get("delta", {})
+        gain = delta.get("delta_points", float("-inf"))
+        eligible_gain = 0 < gain < 1.0 if allow_v17_probe else gain >= 1.0
         interval = delta.get("ci95", [])
         reference_empty = gate_report.get("reference_empty")
         if not (
-            delta.get("delta_points", float("-inf")) >= 1.0
+            eligible_gain
             and len(interval) == 2
             and interval[1] > 0
             and isinstance(reference_empty, int)
@@ -125,15 +129,18 @@ def require_passed_gate(gate_run, gate_report):
             and gate_report.get("checks", {}).get("offline_replay_or_prompt_exception")
             is True
         ):
-            raise ValueError("Public inference requires the fixed v17 promotion rule")
+            raise ValueError(
+                "Public inference requires the fixed v17 gain and hygiene rules"
+            )
     fingerprint = hashlib.sha256(
         json.dumps(gate_run, sort_keys=True).encode()
     ).hexdigest()
     if (
         gate_report.get("provenance_verified") is not True
         or gate_report.get("samples") != 152
-        or gate_report.get("gate", {}).get("passed") is not True
-        or gate_report["gate"].get("reasons") != []
+        or gate_report.get("gate", {}).get("passed") is not (not allow_v17_probe)
+        or gate_report["gate"].get("reasons")
+        != (["a152_delta_at_least_one"] if allow_v17_probe else [])
         or policy not in {"kaggle-only-v7", "v17-a152-public"}
         or gate_report["gate"].get("reference_platform") != "kaggle"
         or not gate_report["gate"].get("reference_run_fingerprint")
@@ -177,11 +184,11 @@ def require_public_reference(run, report, trial_authorization=None):
         )
 
 
-def merge_actual_shards(shards, ids, gate_run, gate_report):
+def merge_actual_shards(shards, ids, gate_run, gate_report, *, allow_v17_probe=False):
     """Require both exact shards and the gated runtime; retain every executed call."""
     if len(shards) != 2:
         raise ValueError("Both public shards are required; no filling or retry")
-    require_passed_gate(gate_run, gate_report)
+    require_passed_gate(gate_run, gate_report, allow_v17_probe=allow_v17_probe)
     if (
         gate_run.get("mode") != "live-audio"
         or gate_run.get("samples") != 152

@@ -204,6 +204,47 @@ class KagglePublicShardTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "runtime"):
             merge_actual_shards(changed, ids, gate, report)
 
+    def test_positive_v17_probe_is_explicit_and_keeps_failed_promotion_evidence(self):
+        shards, ids, gate, report = self.fixture()
+        report["gate"].update(
+            policy="v17-a152-public", passed=False, reasons=["a152_delta_at_least_one"]
+        )
+        report.update(
+            delta={"delta_points": 0.5, "ci95": [-2.0, 3.0]},
+            reference_empty=16,
+            empty=18,
+            timeouts=3,
+            execution_errors=0,
+            checks={"offline_replay_or_prompt_exception": True},
+        )
+        original = copy.deepcopy(report)
+        with self.assertRaises(ValueError):
+            merge_actual_shards(shards, ids, gate, report)
+        predictions, _ = merge_actual_shards(
+            shards, ids, gate, report, allow_v17_probe=True
+        )
+        self.assertEqual([r["id"] for r in predictions], ids)
+        self.assertEqual(report, original)
+        failures = [
+            {"delta": {"delta_points": gain, "ci95": [-2.0, 3.0]}}
+            for gain in (-0.1, 0, 1.0)
+        ] + [
+            {"empty": 19},
+            {"timeouts": 4},
+            {"execution_errors": 1},
+            {"checks": {"offline_replay_or_prompt_exception": False}},
+            {"provenance_verified": False},
+            {"gate_run_fingerprint": "wrong-run"},
+            {"gate": {**report["gate"], "passed": True}},
+            {"gate": {**report["gate"], "reasons": ["timeouts_at_most_three"]}},
+            {"gate": {**report["gate"], "policy": "kaggle-only-v7"}},
+        ]
+        for change in failures:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                merge_actual_shards(
+                    shards, ids, gate, {**report, **change}, allow_v17_probe=True
+                )
+
     def test_missing_duplicate_reordered_or_runtime_drift_is_blocked(self):
         for kind in ("missing", "duplicate", "reverse", "runtime", "calls", "input"):
             shards, ids, gate, report = self.fixture()

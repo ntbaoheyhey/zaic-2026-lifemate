@@ -1,4 +1,4 @@
-# V17-NOW — 2026-11-09 00:24 VN
+# V17-NOW — 2026-11-09 00:26 VN
 - Governing prompt: research/lifemate/codex-v17.md; v16.2 superseded; BEST A15230.557644/public29.68 unchanged.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - acc4 → notebook-zaic26-v17-c1-contact-ambiguity-a152-01 → RUNNING00:07; next09Nov00:27.
@@ -10,6 +10,6 @@
 - C1 replay A152+1.973684/H150+3.2/T1000; C2 prompt screen25/13/7 triggers, no gain claim; C3 prompt-only; all GPU pending.
 - C4 phone digits: CPU A152+1.242690(2/0),T100+0.666667(1/0),H1500;1391tests/Ruff+6package checks PASS;5aac65d;queued A152 next free account;no GPU gain claimed.
 - Next1: collect C1 A152/public when due; fixed v17 promotion+hygiene gate; validate all634 actual outputs before announcing file.
-- Next2: collect C2/C3 A152; no CPU replay possible; public only after positive GPU result. C4 next queued; C5 payment-source CPU +0.094 audio/+0.857 T100;1398tests/Ruff PASS;package next.
+- Next2: collect C2/C3 A152; no CPU replay possible; public only after positive GPU result. C4 next queued; C5 payment-source CPU +0.094 audio/+0.857 T100;1398tests/Ruff+6package checks PASS;00a0089;queued after C4.
 - Next3: score B1 T100/H150 once at epoch completion; H150 delta>0 for A152; no more continuation; B2 CLOSED; acc5/acc7 untouched.
-- Exactly1 v17 hourly ACTIVE;13 older PAUSED (inherited receipt); Mac unused;disk243GiB; no new public file; all six eligible accounts reserved.
+- Exactly1 v17 hourly ACTIVE;13 older PAUSED (inherited receipt); Mac unused;disk239GiB; no new public file; all six eligible accounts reserved.
