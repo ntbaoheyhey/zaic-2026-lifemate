@@ -36,6 +36,7 @@ def run_sample(
     contact_ambiguity_guard=False,
     completion_recheck=False,
     record_grounding_prompt=False,
+    calendar_reference_prompt=False,
     phone_digit_grounding=False,
     payment_source_grounding=False,
     ask_policy_fix=False,
@@ -68,6 +69,8 @@ def run_sample(
         raise ValueError("Completion recheck supports native only")
     if record_grounding_prompt and controller != "native":
         raise ValueError("Record grounding prompt supports native only")
+    if calendar_reference_prompt and controller != "native":
+        raise ValueError("Calendar reference prompt supports native only")
     if phone_digit_grounding and controller != "native":
         raise ValueError("Phone digit grounding supports native only")
     if payment_source_grounding and controller != "native":
@@ -205,6 +208,8 @@ def run_sample(
             options["completion_recheck"] = True
         if record_grounding_prompt:
             options["record_grounding_prompt"] = True
+        if calendar_reference_prompt:
+            options["calendar_reference_prompt"] = True
         if phone_digit_grounding:
             options["phone_digit_grounding"] = True
         if payment_source_grounding:

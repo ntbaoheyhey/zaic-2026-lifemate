@@ -39,6 +39,7 @@ BOOLEAN_FLAGS = (
     "contact_ambiguity_guard",
     "completion_recheck",
     "record_grounding_prompt",
+    "calendar_reference_prompt",
     "phone_digit_grounding",
     "payment_source_grounding",
     "asr_context_visible",
@@ -166,6 +167,7 @@ def runtime_config(config):
             "contact_ambiguity_guard",
             "completion_recheck",
             "record_grounding_prompt",
+            "calendar_reference_prompt",
             "phone_digit_grounding",
             "payment_source_grounding",
         )

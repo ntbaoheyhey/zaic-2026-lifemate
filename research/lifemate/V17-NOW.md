@@ -1,15 +1,15 @@
-# V17-NOW — 2026-11-09 00:31 VN
+# V17-NOW — 2026-11-09 00:44 VN
 - Governing prompt: research/lifemate/codex-v17.md; v16.2 superseded; BEST +V17-C1 A15232.531328 (+1.973684);C1 public pending;prior public29.68.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
-- acc4 → v17-c4-phone-digits-a152-01 → private dataset/group Editor verified;push in progress;inspect launch receipt.
-- acc6 → zaic26-v17-c1-contact-ambiguity-public-p0-01 → RUNNING00:15; next09Nov00:35.
-- acc8 → zaic26-v17-c1-contact-ambiguity-public-p1-01 → RUNNING00:15; next09Nov00:35.
-- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING00:15; next09Nov00:35; FINAL continuation.
-- acc1 → zaic26-v17-c2-completion-recheck-a152-01 → RUNNING00:15; next09Nov00:35; actual push slug reconciled.
-- acc2 → zaic26-v17-c3-record-grounding-a152-01 → RUNNING00:16; next09Nov00:36.
+- acc4 → notebook-zaic26-v17-c4-phone-digits-a152-01 → RUNNING00:35;next00:55;private/group Editor verified;push receipt reconciled without duplicate job.
+- acc6 → zaic26-v17-c1-contact-ambiguity-public-p0-01 → RUNNING00:35;next00:55.
+- acc8 → zaic26-v17-c1-contact-ambiguity-public-p1-01 → RUNNING00:36;next00:56.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING00:36;next00:56; FINAL continuation.
+- acc1 → zaic26-v17-c2-completion-recheck-a152-01 → RUNNING00:36;next00:56.
+- acc2 → zaic26-v17-c3-record-grounding-a152-01 → RUNNING00:36;next00:56.
 - C1 promoted:32.531328,CI delta[0,4.605263],3up/0down,16empty/2timeouts/0errors;census09Nov refreshed;C2/C3 pending.
-- C4 phone digits: CPU A152+1.242690(2/0),T100+0.666667(1/0),H1500;1391tests/Ruff+6package checks PASS;5aac65d;queued A152 next free account;no GPU gain claimed.
+- C4 phone digits: CPU A152+1.242690(2/0),T100+0.666667(1/0),H1500;1391tests/Ruff+6package checks PASS;5aac65d;A152 now on acc4;no GPU gain claimed.
 - Next1: collect C1 public when due;1399tests/Ruff PASS for promotion/probe export;validate634 actual outputs before announcing file.
-- Next2: collect C2/C3 A152; no CPU replay possible; public only after positive GPU result. C4 next queued; C5 payment-source CPU +0.094 audio/+0.857 T100;1398tests/Ruff+6package checks PASS;00a0089;queued after C4.
+- Next2: collect C2/C3 A152; no CPU replay possible; public only after positive GPU result. C4 RUNNING; C5 payment-source CPU +0.094 audio/+0.857 T100;1398tests/Ruff+6package checks PASS;00a0089;queued next free account;C6 calendar-reference on C1:1405tests/23skips+Ruff PASS;packaging;prompt-only,no gain claimed.
 - Next3: score B1 T100/H150 once at epoch completion; H150 delta>0 for A152; no more continuation; B2 CLOSED; acc5/acc7 untouched.
-- Exactly1 v17 hourly ACTIVE;13 older PAUSED (inherited receipt); Mac unused;disk239GiB; no new public file; acc4 C4 claim;other five running.
+- Exactly1 v17 hourly ACTIVE;13 older PAUSED (inherited receipt);Mac unused;disk234GiB;no new public file;six owned jobs running;C5 next free account.

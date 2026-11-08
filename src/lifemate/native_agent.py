@@ -17,6 +17,7 @@ from .baseline_agent import (
     evidence_strings,
     validate_references,
 )
+from .calendar_reference import calendar_reference
 from .telemetry import generation_metrics
 
 SYSTEM = (
@@ -106,6 +107,7 @@ def build_messages(
     asr_aware_prompt=False,
     current_read_prompt=False,
     record_grounding_prompt=False,
+    calendar_reference_prompt=False,
 ):
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
@@ -117,6 +119,7 @@ def build_messages(
             + ("\n" + SYSTEM_ASR_AWARE if asr_aware_prompt else "")
             + ("\n" + SYSTEM_CURRENT_READ if current_read_prompt else "")
             + ("\n" + SYSTEM_RECORD_GROUNDING if record_grounding_prompt else "")
+            + (calendar_reference(item) if calendar_reference_prompt else "")
             + "\nCURRENT CONTEXT:\n"
             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
         }
@@ -388,6 +391,7 @@ def run_agent(
     contact_ambiguity_guard=False,
     completion_recheck=False,
     record_grounding_prompt=False,
+    calendar_reference_prompt=False,
     tool_filter_names=None,
     phone_digit_grounding=False,
     payment_source_grounding=False,
@@ -479,6 +483,7 @@ def run_agent(
         asr_aware_prompt=asr_aware_prompt,
         current_read_prompt=current_read_prompt,
         record_grounding_prompt=record_grounding_prompt,
+        calendar_reference_prompt=calendar_reference_prompt,
     )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
