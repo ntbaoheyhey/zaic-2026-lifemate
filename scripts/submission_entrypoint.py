@@ -44,6 +44,7 @@ BOOLEAN_FLAGS = (
     "conditional_branch_prompt",
     "request_revision_prompt",
     "asr_current_beam_search",
+    "asr_current_auto_language",
     "phone_digit_grounding",
     "payment_source_grounding",
     "asr_context_visible",

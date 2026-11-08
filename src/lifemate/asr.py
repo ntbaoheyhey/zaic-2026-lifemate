@@ -111,6 +111,7 @@ class TransformersASR:
     """Native Qwen3-ASR HF checkpoint; CUDA path awaits target-hardware testing."""
 
     supports_beam_search = True
+    supports_auto_language = True
 
     def __init__(
         self, model_path, language="Vietnamese", max_tokens=256, precision="auto"
@@ -138,7 +139,9 @@ class TransformersASR:
     def tokenizer(self):
         return self.processor.tokenizer
 
-    def transcribe(self, path, deadline=None, context="", *, num_beams=1):
+    def transcribe(
+        self, path, deadline=None, context="", *, num_beams=1, automatic_language=False
+    ):
         import numpy as np
         import torch
         from transformers import (
@@ -151,6 +154,8 @@ class TransformersASR:
 
         if type(num_beams) is not int or num_beams not in (1, 2):
             raise ValueError("ASR supports greedy or fixed two-beam decoding only")
+        if type(automatic_language) is not bool:
+            raise ValueError("Automatic ASR language flag must be boolean")
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
         with wave.open(str(path), "rb") as wav:
@@ -175,7 +180,7 @@ class TransformersASR:
         prompt = self.processor.apply_chat_template(
             messages, add_generation_prompt=True, tokenize=False
         )
-        if self.language:
+        if self.language and not automatic_language:
             prompt += f"language {self.language}<asr_text>"
         inputs = self.processor(
             text=[prompt],
@@ -216,10 +221,27 @@ def load_asr(backend, model_path, language="Vietnamese"):
 
 
 def transcribe_row(
-    row, root, split, backend, deadline=None, *, context="", current_beam_search=False
+    row,
+    root,
+    split,
+    backend,
+    deadline=None,
+    *,
+    context="",
+    current_beam_search=False,
+    current_auto_language=False,
 ):
     if type(current_beam_search) is not bool:
         raise ValueError("Current-request beam flag must be boolean")
+    if type(current_auto_language) is not bool:
+        raise ValueError("Current-request automatic language flag must be boolean")
+    if (
+        current_auto_language
+        and getattr(backend, "supports_auto_language", False) is not True
+    ):
+        raise ValueError(
+            "Automatic language identification requires supported live ASR"
+        )
     if (
         current_beam_search
         and getattr(backend, "supports_beam_search", False) is not True
@@ -234,6 +256,11 @@ def transcribe_row(
             deadline=deadline,
             **({"context": context} if context else {}),
             **(
+                {"automatic_language": True}
+                if current_auto_language and relative == row["audio"]
+                else {}
+            ),
+            **(
                 {"num_beams": 2}
                 if current_beam_search and relative == row["audio"]
                 else {}
@@ -243,6 +270,11 @@ def transcribe_row(
             {
                 "audio": relative,
                 "text": result[relative],
+                **(
+                    {"automatic_language": relative == row["audio"]}
+                    if current_auto_language
+                    else {}
+                ),
                 "elapsed_seconds": round(time.monotonic() - started, 4),
                 **(
                     {"num_beams": 2 if relative == row["audio"] else 1}

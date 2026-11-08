@@ -26,6 +26,7 @@ def run_sample(
     asr_context_from_env=False,
     asr_context_visible=False,
     asr_current_beam_search=False,
+    asr_current_auto_language=False,
     transcripts=None,
     controller="baseline",
     ask_continues=False,
@@ -61,6 +62,14 @@ def run_sample(
         raise ValueError("Unknown controller")
     if asr_context_from_env and asr is None:
         raise ValueError("ASR environment context requires live ASR")
+    if type(asr_current_auto_language) is not bool:
+        raise ValueError("Current-request automatic language flag must be boolean")
+    if asr_current_auto_language and (
+        asr is None or getattr(asr, "supports_auto_language", False) is not True
+    ):
+        raise ValueError(
+            "Automatic language identification requires supported live ASR"
+        )
     if asr_current_beam_search and (
         asr is None or getattr(asr, "supports_beam_search", False) is not True
     ):
@@ -163,6 +172,9 @@ def run_sample(
                 asr,
                 deadline=deadline,
                 **({"current_beam_search": True} if asr_current_beam_search else {}),
+                **(
+                    {"current_auto_language": True} if asr_current_auto_language else {}
+                ),
                 **(
                     {"context": context}
                     if asr_context_from_env or asr_context_visible
