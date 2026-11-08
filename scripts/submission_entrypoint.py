@@ -42,6 +42,7 @@ BOOLEAN_FLAGS = (
     "record_grounding_prompt",
     "calendar_reference_prompt",
     "conditional_branch_prompt",
+    "request_revision_prompt",
     "asr_current_beam_search",
     "phone_digit_grounding",
     "payment_source_grounding",
@@ -173,6 +174,7 @@ def runtime_config(config):
             "record_grounding_prompt",
             "calendar_reference_prompt",
             "conditional_branch_prompt",
+            "request_revision_prompt",
             "phone_digit_grounding",
             "payment_source_grounding",
         )

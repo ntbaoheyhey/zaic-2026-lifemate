@@ -19,6 +19,7 @@ from .baseline_agent import (
 )
 from .calendar_reference import calendar_reference
 from .conditional_branch import conditional_branch
+from .request_revision import request_revision
 from .telemetry import generation_metrics
 
 SYSTEM = (
@@ -110,6 +111,7 @@ def build_messages(
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
     conditional_branch_prompt=False,
+    request_revision_prompt=False,
 ):
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
@@ -123,6 +125,7 @@ def build_messages(
             + ("\n" + SYSTEM_RECORD_GROUNDING if record_grounding_prompt else "")
             + (calendar_reference(item) if calendar_reference_prompt else "")
             + (conditional_branch(item) if conditional_branch_prompt else "")
+            + (request_revision(item) if request_revision_prompt else "")
             + "\nCURRENT CONTEXT:\n"
             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
         }
@@ -397,6 +400,7 @@ def run_agent(
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
     conditional_branch_prompt=False,
+    request_revision_prompt=False,
     tool_filter_names=None,
     phone_digit_grounding=False,
     payment_source_grounding=False,
@@ -490,6 +494,7 @@ def run_agent(
         record_grounding_prompt=record_grounding_prompt,
         calendar_reference_prompt=calendar_reference_prompt,
         conditional_branch_prompt=conditional_branch_prompt,
+        request_revision_prompt=request_revision_prompt,
     )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})

@@ -1,4 +1,4 @@
-# V17-NOW — 2026-11-09 01:25 VN
+# V17-NOW — 2026-11-09 01:26 VN
 - Governing prompt: research/lifemate/codex-v17.md; v16.2 superseded; BEST +V17-C1 A15232.531328 (+1.973684);C1 public pending;prior public29.68.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - acc4 → notebook-zaic26-v17-c4-phone-digits-a152-01 → RUNNING01:16;next01:36;private/group Editor verified.
@@ -8,8 +8,8 @@
 - acc1 → zaic26-v17-c5-payment-source-a152-01 → RUNNING01:20;next01:40;private/group Editor verified;one exact job.
 - acc2 → zaic26-v17-c6-calendar-reference-a152-01 → RUNNING01:21;next01:41;private/group Editor verified;one exact job.
 - C1 promoted:32.531328,CI delta[0,4.605263],3up/0down,16empty/2timeouts/0errors;census09Nov refreshed;C2/C3 CLOSED;BEST unchanged.
-- Queue: C10 (492640d;1417tests/Ruff+6package checks PASS) next eligible free account via outputs/handoff/v17/launch_c10.py;C12 after C10:CPU audio+0.657895(1/0),T100+1(1/0);1427tests/23skips+Ruff PASS;package next.
+- Queue: C10 (492640d;1417tests/Ruff+6package checks PASS) next eligible free account via outputs/handoff/v17/launch_c10.py;C12 after C10:CPU audio+0.657895(1/0),T100+1(1/0);3d64d38;1427tests/23skips+Ruff+10package checks PASS;ready via launch_c12.py.
 - Next1: C1 public p0 collected317/4timeouts/0errors;p1 due01:37;1399tests/Ruff PASS for promotion/probe export;validate634 actual outputs before announcing file.
 - Closed:C2 A15230.689223/4timeouts;C3 30.473058/5timeouts. Parked:C9 audio+1.315789/gold0;C11 gold+2.666667/audio0calls. No reruns or public for failures.
 - B1 final continuation:collect/verify T100/H150 once complete;H150 delta>0 for A152;no further continuation. C8 running on C1;C10/C12 do not include C8;no early public.
-- Exactly1 v17 hourly ACTIVE;13older PAUSED(inherited receipt);Mac unused;disk224GiB;6ownedGPU jobs above;acc5/acc7 untouched. Next:collect due results;launch C10 then C12 on free eligible accounts.
+- Exactly1 v17 hourly ACTIVE;13older PAUSED(inherited receipt);Mac unused;disk224GiB;6ownedGPU jobs above;acc5/acc7 untouched. Next:collect due results;launch C10 then C12. C13 revision prompt:1434tests/23skips+Ruff PASS;screen5audio/3H150/6T100;package next;queue third.
