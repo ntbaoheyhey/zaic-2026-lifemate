@@ -1,14 +1,14 @@
-# V17-NOW — 2026-11-09 03:14 VN
+# V17-NOW — 2026-11-09 03:19 VN
 - Governing prompt: research/lifemate/codex-v17.md; BEST +V17-C1 A15232.531328 (+1.973684); C1 public pending; prior public29.68.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
-- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING02:54; next03:14; FINAL continuation.
-- acc2 → zaic26-v17-c13-request-revision-a152-01 → RUNNING02:56; next03:16; private/group Editor verified.
-- acc6 → v17-c15-current-asr-auto-language-a152-01 → RUNNING02:58; next03:18; private/group Editor verified.
-- C19 preparing: one-sentence partial-capability prompt on C1;6focused+1461full tests/23skips+Ruff PASS;no quality claim. Next: tests/package, launch on next free account, collect due jobs.
-- C8 CLOSED:A15230.086153(-2.445175vsC1),13empty/2timeouts/0errors. C10 CLOSED:32.531328(delta0),16empty/5timeouts/0errors.
-- C12 CLOSED:32.662907(+0.131579vsC1),16empty/5timeouts/0errors;not eligible as probe;prepared local public inputs stay unlaunched.
-- C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;announced01:39;user upload+score pending.
-- C2/C3/C4/C5/C6/C7/C14/C18 CLOSED;C9 parked(audio+1.315789,gold0);C11 parked(gold+2.666667,audio0calls);C1+C4 CPU diagnostic only until second promotion.
-- acc4 → v17-c16-appliance-delay-a152-01 → RUNNING03:06;next03:26;private/group Editor verified after403 retry. 118ba23;1447tests/23skips+Ruff+7package checks+4layouts PASS.
-- acc8 → v17-c17-light-room-exception-a152-01 → RUNNING02:58;next03:18;private/group Editor verified;9fd8e65. Free:none;acc1 below4.5h reserve;acc5/acc7 untouched. Exactly1v17 hourly;13older paused;Mac unused;disk223GiB.
-- Audio534 format/clipping clean;C8 CER improves on149common but A152 worsens;no retuning. B1 no further continuation. S1+C1 public await user.
+- C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;user upload+score pending.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING03:14;next03:34;FINAL B1 continuation; no further continuation.
+- acc2 → zaic26-v17-c19-partial-capability-a152-01 → RUNNING03:18;next03:38;private/group Editor verified.
+- acc6 → zaic26-v17-c15-current-asr-auto-language-a152-01 → RUNNING03:18;next03:38;private/group Editor verified.
+- acc4 → zaic26-v17-c16-appliance-delay-a152-01 → RUNNING03:06;next03:26;private/group Editor verified.
+- acc8 → zaic26-v17-c17-light-room-exception-a152-01 → RUNNING03:18;next03:38;private/group Editor verified.
+- C19 16dc3db:1461full-data tests/23optional skips+Ruff,6exact-package tests+4layouts PASS;single C1 sentence substitution,+53tokens;unmeasured.
+- C13 CLOSED:A15232.531328(delta0,CI[0,0]),17empty/2timeouts/0errors;152equal scores;no rerun/public. C18 CLOSED:CPU date fixes2,score0.
+- C8/C10/C12 CLOSED:30.086153/32.531328/32.662907;C10/C12 timeouts5. C2/C3/C4/C5/C6/C7/C14 closed. C9/C11 parked;C1+C4 CPU-only until second promotion.
+- Next:collect due C16/C15/C17/C19 and apply fixed gate;B1 terminal T100/H150 once;continue census only for new evidence. No queued jobs;acc1 below4.5h reserve;acc5/acc7 untouched.
+- Exactly1v17 hourly;13older paused;Mac unused;disk221GiB. Ambiguity/compact-schema/prefill2048 screens do not justify repeats. S1+C1 public await user.
