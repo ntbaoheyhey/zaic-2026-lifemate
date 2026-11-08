@@ -41,6 +41,7 @@ def run_sample(
     completion_recheck=False,
     failed_action_recheck=False,
     price_comparison_feedback=False,
+    empty_read_review=False,
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
     conditional_branch_prompt=False,
@@ -97,6 +98,8 @@ def run_sample(
         raise ValueError("Failed action recheck supports native only")
     if price_comparison_feedback and controller != "native":
         raise ValueError("Price comparison feedback supports native only")
+    if empty_read_review and controller != "native":
+        raise ValueError("Empty read review supports native only")
     if record_grounding_prompt and controller != "native":
         raise ValueError("Record grounding prompt supports native only")
     if calendar_reference_prompt and controller != "native":
@@ -256,6 +259,8 @@ def run_sample(
             options["failed_action_recheck"] = True
         if price_comparison_feedback:
             options["price_comparison_feedback"] = True
+        if empty_read_review:
+            options["empty_read_review"] = True
         if record_grounding_prompt:
             options["record_grounding_prompt"] = True
         if calendar_reference_prompt:

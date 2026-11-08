@@ -1,13 +1,13 @@
-# V17-NOW — 2026-11-09 03:49 VN
+# V17-NOW — 2026-11-09 03:56 VN
 - Governing prompt: research/lifemate/codex-v17.md; BEST +V17-C1 A15232.531328 (+1.973684); C1 public pending; prior public29.68.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;user upload+score pending.
-- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING03:34;next03:54;FINAL B1 continuation; no further continuation.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING03:55;next04:15;FINAL continuation;no further continuation.
 - acc2 → zaic26-v17-c19-partial-capability-a152-01 → RUNNING03:39;next03:59;private/group Editor verified.
 - acc6 → zaic26-v17-c20-failed-action-recheck-a152-01 → RUNNING03:45;next04:05;private/group Editor verified;C15 CLOSED31.215539.
-- acc4 FREE;C16 CLOSED A15232.531328,delta0,152equal,16empty/2timeouts/0errors;no rerun/public.
+- acc4 → zaic26-v17-c21-price-comparison-a152-01 → RUNNING03:55;next04:15;private/group Editor verified;C16 CLOSED delta0.
 - acc8 → zaic26-v17-c17-light-room-exception-a152-01 → RUNNING03:39;next03:59;private/group Editor verified.
-- C21 price-comparison feedback:1477tests/23skips+Ruff PASS;8focused PASS;triggers A1522/H1501imperfect,T1003perfect;exact C1 rebuild adds required parser dependency;acc4 next.
+- C22 empty-read feedback:1482tests/23skips+Ruff PASS;5focused PASS;first actual filtered empty read only,one reminder,no forced retry;next free account.
 - C13 CLOSED:A15232.531328(delta0,CI[0,0]),17empty/2timeouts/0errors;152equal scores;no rerun/public. C18 CLOSED:CPU date fixes2,score0.
 - C8/C10/C12 CLOSED:30.086153/32.531328/32.662907;C10/C12 timeouts5. C2/C3/C4/C5/C6/C7/C14 closed. C9/C11 parked;C1+C4 CPU-only until second promotion.
 - Next:collect due C16/C17/C19/C20;B1 terminal T100/H150 once. acc1 below4.5h reserve;acc5/acc7 untouched.

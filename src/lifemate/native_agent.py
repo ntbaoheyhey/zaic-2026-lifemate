@@ -407,6 +407,7 @@ def run_agent(
     completion_recheck=False,
     failed_action_recheck=False,
     price_comparison_feedback=False,
+    empty_read_review=False,
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
     conditional_branch_prompt=False,
@@ -522,6 +523,7 @@ def run_agent(
     appliance_observations = []
     light_observations = []
     payment_observations = []
+    empty_read_reviewed = False
     completion_rechecked = False
     for step in range(max_steps):
         turn_grounding = (
@@ -728,6 +730,7 @@ def run_agent(
             break
         proposals, observations = [], []
         arithmetic_facts = []
+        empty_read_facts = []
         finish = False
         ask_sent = False
         turn_evidence = set(evidence)
@@ -915,6 +918,14 @@ def run_agent(
             if block_repeated_calls and len(env.get_tool_calls()) > before_calls:
                 executed_signatures.add(signature)
             evidence.update(evidence_strings(result))
+            if empty_read_review and not empty_read_reviewed:
+                from .empty_read_feedback import empty_read_feedback
+
+                feedback = empty_read_feedback(action, result, catalog)
+                if feedback is not None:
+                    empty_read_reviewed = True
+                    empty_read_facts.append(feedback["content"])
+                    event["empty_read_feedback"] = feedback
             if price_comparison_feedback:
                 from .price_comparison import price_comparison
 
@@ -998,6 +1009,8 @@ def run_agent(
             )
             messages.extend(observations)
             for fact in arithmetic_facts:
+                messages.append({"role": "user", "content": fact})
+            for fact in empty_read_facts:
                 messages.append({"role": "user", "content": fact})
             if ask_sent:
                 messages.append({"role": "user", "content": SYSTEM_ASK_CONTINUES})
