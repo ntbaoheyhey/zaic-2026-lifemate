@@ -405,6 +405,7 @@ def run_agent(
     appliance_ambiguity_guard=False,
     light_exception_guard=False,
     completion_recheck=False,
+    failed_action_recheck=False,
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
     conditional_branch_prompt=False,
@@ -667,6 +668,29 @@ def run_agent(
             )
             break
         if not plan:
+            if (
+                failed_action_recheck
+                and not completion_rechecked
+                and step + 1 < max_steps
+                and len(env.get_tool_calls()) < max_calls
+                and deadline - time.monotonic() >= max(6.0, min_generation_seconds)
+            ):
+                from .failed_action_recheck import failed_action_feedback
+
+                feedback = failed_action_feedback(
+                    trace, catalog, {t["function"]["name"] for t in tools}
+                )
+                if feedback is not None:
+                    completion_rechecked = True
+                    trace.append(
+                        {
+                            **base_event,
+                            "failed_action_recheck": feedback["candidate_tools"],
+                        }
+                    )
+                    messages.append({"role": "assistant", "content": reply})
+                    messages.append({"role": "user", "content": feedback["content"]})
+                    continue
             if (
                 completion_recheck
                 and not completion_rechecked
