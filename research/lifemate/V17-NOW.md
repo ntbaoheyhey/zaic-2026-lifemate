@@ -1,15 +1,14 @@
-# V17-NOW — 2026-11-09 02:33 VN
-- Governing prompt: research/lifemate/codex-v17.md; v16.2 superseded; BEST +V17-C1 A15232.531328 (+1.973684);C1 public pending;prior public29.68.
+# V17-NOW — 2026-11-09 02:42 VN
+- Governing prompt: research/lifemate/codex-v17.md; BEST +V17-C1 A15232.531328 (+1.973684); C1 public pending; prior public29.68.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
-- acc4 → zaic26-v17-c10-conditional-branch-a152-01 → RUNNING02:14;next02:34;private/groupEditor verified.
-- acc6 → zaic26-v17-c8-current-asr-beams-a152-01 → RUNNING02:14;next02:34;private/groupEditor verified.
-- acc8 → zaic26-v17-c12-appliance-ambiguity-a152-01 → RUNNING02:14;next02:34;private/groupEditor verified.
-- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING02:14;next02:34;FINAL continuation.
-- acc1 C5 COMPLETE30.125313(-2.406015vsC1),16empty/2timeouts/0errors;CLOSED;free4.460h (<4.5h launch reserve).
-- acc2 → zaic26-v17-c13-request-revision-a152-01 → submitted02:16;next02:36;private/group Editor verified.
-- C1 promoted:32.531328,CI delta[0,4.605263],3up/0down,16empty/2timeouts/0errors;census09Nov refreshed;C2/C3/C4/C14 CLOSED;C4 A15231.800334(-0.730994vsC1).
-- C15 current-request auto-language ASR on C1: code+6focused tests READY;1440tests/23skips+Ruff PASS;package/launch next;no gain claim.
-- Next1: C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;announced01:39;user upload+score pending.
-- Closed:C2 A15230.689223/4timeouts;C3 30.473058/5timeouts. Parked:C9 audio+1.315789/gold0;C11 gold+2.666667/audio0calls. C1+C4 replay+1.242690/gold+0.666667;no GPU until second promotion.
-- B1 final continuation:collect/verify T100/H150 once complete;H150 delta>0 for A152;no further continuation. C8 running on C1;C10/C12 do not include C8;no early public.
-- Audio534:format/clipping clean;no normalization fix. C12 public inputs prepared local;launch only after A152 gate. Exactly1v17 hourly;older13paused;disk223GiB;acc5/acc7 untouched.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING02:34; next02:54; FINAL continuation.
+- acc2 → zaic26-v17-c13-request-revision-a152-01 → RUNNING02:36; next02:56; private/group Editor verified.
+- acc6 → v17-c15-current-asr-auto-language-a152-01 → RUNNING02:38; next02:58; private/group Editor verified.
+- C15 commit40a2f51:1440tests/23skips+Ruff PASS;6exact-package tests+4layouts+one-factor config verified;greedy current auto-language on C1;no gain claim.
+- C8 CLOSED:A15230.086153(-2.445175vsC1),13empty/2timeouts/0errors. C10 CLOSED:32.531328(delta0),16empty/5timeouts/0errors.
+- C12 CLOSED:32.662907(+0.131579vsC1),16empty/5timeouts/0errors;not eligible as probe;prepared local public inputs stay unlaunched.
+- C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;announced01:39;user upload+score pending.
+- C2/C3/C4/C5/C6/C7/C14 CLOSED;C9 parked(audio+1.315789,gold0);C11 parked(gold+2.666667,audio0calls);C1+C4 CPU diagnostic only until second promotion.
+- C16 appliance-delay prompt:CPU triggers A1522/H1502/T1001(all imperfect);1447tests/23skips+Ruff PASS;package/A152 on acc4 next. B1 H150>0 required.
+- Free:acc4/acc8;acc1 below4.5h reserve;acc5/acc7 untouched. Exactly1v17 hourly;13older paused;Mac unused;disk223GiB.
+- Audio534 format/clipping clean;C8 CER improves on149common but A152 worsens;no retuning. B1 no further continuation. S1+C1 public await user.

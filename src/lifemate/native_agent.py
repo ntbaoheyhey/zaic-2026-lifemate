@@ -8,6 +8,7 @@ import math
 import re
 import time
 
+from .appliance_delay import appliance_delay
 from .argument_normalization import normalize_arguments as normalize_tool_arguments
 from .argument_normalization import object_coercion_schema, scalar_coercion_schema
 from .baseline_agent import SYSTEM as CONTROL_SYSTEM
@@ -112,6 +113,7 @@ def build_messages(
     calendar_reference_prompt=False,
     conditional_branch_prompt=False,
     request_revision_prompt=False,
+    appliance_delay_prompt=False,
 ):
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
@@ -126,6 +128,7 @@ def build_messages(
             + (calendar_reference(item) if calendar_reference_prompt else "")
             + (conditional_branch(item) if conditional_branch_prompt else "")
             + (request_revision(item) if request_revision_prompt else "")
+            + (appliance_delay(item) if appliance_delay_prompt else "")
             + "\nCURRENT CONTEXT:\n"
             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
         }
@@ -401,6 +404,7 @@ def run_agent(
     calendar_reference_prompt=False,
     conditional_branch_prompt=False,
     request_revision_prompt=False,
+    appliance_delay_prompt=False,
     tool_filter_names=None,
     phone_digit_grounding=False,
     payment_source_grounding=False,
@@ -495,6 +499,7 @@ def run_agent(
         calendar_reference_prompt=calendar_reference_prompt,
         conditional_branch_prompt=conditional_branch_prompt,
         request_revision_prompt=request_revision_prompt,
+        appliance_delay_prompt=appliance_delay_prompt,
     )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
