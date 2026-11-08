@@ -1,6 +1,6 @@
 {
-  "id": "C1+L3+MMR+L5+ASR2+MAIN200",
-  "commit": "2f650052862b85aa3edfc707a9899b3f0cf1df69",
+  "id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1",
+  "commit": "764c1aa",
   "controller": "native",
   "flags": [
     "--block-repeated-calls",
@@ -47,58 +47,75 @@
     "context_limit": 16384
   },
   "scores_mac": {
-    "gold_report": "outputs/v11-p/v11-p-main-mmrquota-gold152-01.score.json",
-    "audio_report": "outputs/v11-p/v11-p-main-mmrquota-audio152-01.score.json",
-    "note": "Existing paired Mac MLX4bit/diagnostic60s screens; not Kaggle/A30 latency."
+    "note": "Not measured for v17 C1; historical baseline evidence is retained in the previous BEST Git version."
   },
   "evidence": {
-    "kaggle_summary": "outputs/kaggle/v11-p-retrieval-a152-01/score-01.json",
-    "terminal_review": "outputs/kaggle/v11-p-retrieval-a152-01/terminal-review-01.json",
-    "reference_run": "outputs/kaggle/v11-p-retrieval-a152-01/results/paired-retrieval/audio152-main-mmr-quota.run.json",
-    "public_use": "No new public score or submission exists at promotion.",
-    "prior_best_id": "C1+L3+E5+L5+ASR2+MAIN200"
+    "kaggle_summary": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/a152-gate.json",
+    "terminal_review": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/collection.json",
+    "reference_run": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/predictions.run.json",
+    "public_use": "Two actual public shards are running; C1 public file and score are pending. Prior baseline public remains 29.68.",
+    "prior_best_id": "C1+L3+MMR+L5+ASR2+MAIN200"
   },
   "training_render_needed": true,
-  "updated": "2026-11-05T18:14:27+07:00",
+  "updated": "2026-11-09T00:30:46.545777+07:00",
   "retention": {
-    "policy": "codex-v11-P.md:P1/P3",
+    "policy": "codex-v17.md section 4",
     "checks": {
-      "gain_at_least_two": true,
-      "empty_regression_at_most_two": true,
-      "timeouts_do_not_increase": true,
-      "no_execution_errors": true
+      "a152_delta_at_least_one": true,
+      "paired_ci_upper_positive": true,
+      "empty_at_most_best_plus_two": true,
+      "timeouts_at_most_three": true,
+      "zero_execution_errors": true,
+      "offline_replay_or_prompt_exception": true
     },
     "passed": true,
     "best_updated": true,
-    "delta_points": 3.152673350041771,
+    "delta_points": 1.9736842105263157,
     "ci95": [
-      -1.205252715121136,
-      7.747598162071844
+      0.0,
+      4.605263157894737
     ],
-    "control_best_id": "C1+L3+E5+L5+ASR2+MAIN200",
+    "control_best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
     "final_candidate": false,
-    "dev_b_confirmation": "pending-scheduled-P6",
-    "caveat": "Kaggle paired retention only. No public/A30 claim."
+    "public_confirmation": "pending",
+    "caveat": "A152 T4 measurement only; no new public score or A30 latency claim."
   },
   "scores_kaggle": {
     "samples": 152,
-    "score": 30.55764411027569,
+    "score": 32.531328320802004,
     "timeouts": 2,
     "execution_errors": 0,
-    "zero_call_samples": 16,
-    "p50_seconds": 14.760109624000052,
-    "p95_seconds": 27.748319917000117,
-    "empty_full_score": 8,
-    "false_empty": 8,
-    "artifacts_sha256": {
-      "audio152-main-mmr-quota.jsonl": "971c618238bf60a39eb9168c89657a8b8229ac2bf4b957fd23478a8f5a523288",
-      "audio152-main-mmr-quota.traces.jsonl": "6026dc1fe1ff9724785dd4d2e7448c1c78092eb85c388bd5f2c636ed84cd5ab0",
-      "audio152-main-mmr-quota.run.json": "be4c3b9000968c67a1ca75c5e022a125fdcf22bb97edc4bee394d42115a4c8fd",
-      "audio152-main-mmr-quota.summary.json": "a03d21a97de7f92c13174162a3ee119bac0d03bade06c4c319085dd503a5fe65"
+    "p50_seconds": 14.397015206999981,
+    "p95_seconds": 27.477682318000006,
+    "runtime": {
+      "gpu_name": "Tesla T4",
+      "torch_version": "2.11.0+cu130",
+      "cuda_version": "13.0",
+      "dtype": "float16",
+      "dtype_policy": "float16",
+      "python_version": "3.13.16",
+      "packages": {
+        "transformers": "5.13.0",
+        "tokenizers": "0.22.2",
+        "accelerate": "1.12.0",
+        "numpy": "2.1.3"
+      },
+      "seed": 2026,
+      "attention_backend": "memory-efficient"
     },
     "provenance_verified": true,
-    "runtime": "T4x2/FP16/pip verified",
-    "summary": "outputs/kaggle/v11-p-retrieval-a152-01/score-01.json"
+    "zero_call_samples": 16,
+    "summary": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/a152-gate.json",
+    "artifacts_sha256": {
+      "predictions.jsonl": "5f2372d88a0a5074ae66c985f5996f0d515343f12c45a15d18e604a7815c9abe",
+      "predictions.traces.jsonl": "b1ddab729cf602c2bb3542583b080b2f686529f663c9c11cb74521efeab69ea8",
+      "predictions.run.json": "c3347a9c06a5f609ad03fe70a98ecb8c020f876f000b08b1839436c8dab75133",
+      "predictions.summary.json": "fd777b09eaf1d8f5c689cbc5fe87b1dbc65460266c0b86a523ff6cf1e690d297",
+      "a152-gate.json": "631319b94040d57118593dc3caf7bf0e4c1bd6f67519ed3e561677f55aa03227",
+      "a152-metrics.json": "6578d6c02c9da6acdb75d50138ae2e36930a6f7ce20e9d5f5ecc962c26f8d028",
+      "package.json": "4f0425284744c010fdf24be3d499ec41452da7b20a20efff09a7409557efd703",
+      "release.json": "1f10b9f2e4b684f5e40f87fde6bd15316fb6a7bedd33b4de559647488125c3d0"
+    }
   },
   "final_candidate": false,
   "retrieval": {
@@ -118,9 +135,9 @@
       "quota_max_empty": 1,
       "policy_source_sha256": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb"
     },
-    "reference_job": "v11-p-retrieval-a152-01",
-    "reference_score": "outputs/kaggle/v11-p-retrieval-a152-01/score-01.json",
-    "gate_run_fingerprint": "16cd8904a53ef10c732910774876033a0f5b0d5a30308ae942aa0ab9a040239f"
+    "reference_job": "v17-c1-contact-ambiguity-a152-01",
+    "reference_score": "outputs/kaggle/v17-c1-contact-ambiguity-a152-01/results/a152-gate.json",
+    "gate_run_fingerprint": "e562f9836a8284ecc7f5b45d3f8ff34ba30c1b46249b064c6e98cc7b5e2e82d0"
   },
   "prior_training_bundle": "outputs/e5-training-bundle-v4-01",
   "user_reported_public_observation": {
@@ -130,6 +147,28 @@
     "portal_displayed_time": "2026-11-05T21:02:41+07:00",
     "association_basis": "Immediate conversation context; screenshot does not expose uploaded file bytes/hash.",
     "used_for_tuning_or_selection": false,
-    "evidence": "outputs/v11-p/public-mmr-user-score-01.json"
-  }
+    "evidence": "outputs/v11-p/public-mmr-user-score-01.json",
+    "applies_to_best_id": "C1+L3+MMR+L5+ASR2+MAIN200",
+    "not_current_variant_public_confirmation": true
+  },
+  "controller_options": {
+    "controller": "native",
+    "timeout": 30,
+    "max_steps": 10,
+    "max_tokens": 256,
+    "context_limit": 16384,
+    "soft_stop_seconds": 0,
+    "min_generation_seconds": 3.0,
+    "fewshot_token_budget": 2048,
+    "ask_continues": false,
+    "recheck_empty_done": false,
+    "compact_tool_spec": false,
+    "normalize_arguments": false,
+    "ask_policy_fix": false,
+    "block_repeated_calls": true,
+    "asr_aware_prompt": false,
+    "batch_grounded_reads": false,
+    "contact_ambiguity_guard": true
+  },
+  "release_package": "outputs/handoff/v17/c1-release"
 }
