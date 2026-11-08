@@ -1,0 +1,15 @@
+# V17-NOW — 2026-11-08T23:07:43.267078+07:00
+- Governing prompt:research/lifemate/codex-v17.md;v16.2 and earlier prompts superseded.
+- BEST:MAIN200+MMR+ASR2;A15230.557644/public29.68;no new promotion.
+- S1 READY;user has not submitted;outputs/release/pipeline-03/SUBMIT.md;target09Nov12:00VN.
+- acc3 → notebook-zaic26-v16-b1-mmr-epoch2-01 → RUNNING verified08Nov15:19;next15:39;allow at most1 further continuation.
+- acc8 → notebook-zaic26-v16-b2-none-epoch2-01 → cancellation requested by v17;not yet performed;claim remains reserved.
+- acc1/acc2/acc4/acc6 have no current v16 claims;verify live availability/quota;acc5/acc7 untouched.
+- Current work:v17 takeover,stop B2,then label BEST errors from existing traces.
+- Next1:update the single hourly schedule to V17;cancel exact B2 job and release only after terminal confirmation.
+- Next2:build census with one primary bucket per imperfect sample;show top5;choose largest inference-fixable bucket.
+- Next3:research2primary sources,implement1general fix,offline replay,A152;parallel public if net corrections>=5.
+- v17 gates:A152 paired delta>=1 and CI upper>0;empty<=BEST+2,timeouts<=3,0errors;gold replay netpositive when applicable.
+- No dedicated polling loop;check due jobs between work items;no new training except bounded B1.
+- Ready but unsubmitted:Solution1 tar;public file02 score29.68 already confirmed.
+- Local monitor56420 stopped;Mac model lock free;disk approximately284GiB;new schedule update pending.
