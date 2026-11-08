@@ -3,10 +3,10 @@
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;user upload+score pending.
 - acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING03:55;next04:15;FINAL continuation;no further continuation.
-- acc2 → zaic26-v17-c19-partial-capability-a152-01 → RUNNING03:39;next03:59;private/group Editor verified.
+- acc2 → zaic26-v17-c19-partial-capability-a152-01 → RUNNING04:00;next04:20;private/group Editor verified.
 - acc6 → zaic26-v17-c20-failed-action-recheck-a152-01 → RUNNING03:45;next04:05;private/group Editor verified;C15 CLOSED31.215539.
 - acc4 → zaic26-v17-c21-price-comparison-a152-01 → RUNNING03:55;next04:15;private/group Editor verified;C16 CLOSED delta0.
-- acc8 → zaic26-v17-c17-light-room-exception-a152-01 → RUNNING03:39;next03:59;private/group Editor verified.
+- acc8 FREE→C22 launch next;C17 CLOSED32.005013(delta-0.526316),16empty/2timeouts/0errors;no rerun/public.
 - C22 empty-read feedback:1482tests/23skips+Ruff PASS;5focused PASS;first actual filtered empty read only,one reminder,no forced retry;next free account.
 - C13 CLOSED:A15232.531328(delta0,CI[0,0]),17empty/2timeouts/0errors;152equal scores;no rerun/public. C18 CLOSED:CPU date fixes2,score0.
 - C8/C10/C12 CLOSED:30.086153/32.531328/32.662907;C10/C12 timeouts5. C2/C3/C4/C5/C6/C7/C14 closed. C9/C11 parked;C1+C4 CPU-only until second promotion.
