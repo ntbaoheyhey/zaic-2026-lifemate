@@ -44,6 +44,7 @@ def run_sample(
     conditional_branch_prompt=False,
     request_revision_prompt=False,
     appliance_delay_prompt=False,
+    partial_capability_prompt=False,
     phone_digit_grounding=False,
     payment_source_grounding=False,
     ask_policy_fix=False,
@@ -96,6 +97,8 @@ def run_sample(
         raise ValueError("Calendar reference prompt supports native only")
     if appliance_delay_prompt and controller != "native":
         raise ValueError("Appliance delay prompt supports native only")
+    if partial_capability_prompt and controller != "native":
+        raise ValueError("Partial capability prompt supports native only")
     if request_revision_prompt and controller != "native":
         raise ValueError("Request revision prompt supports native only")
     if conditional_branch_prompt and controller != "native":
@@ -249,6 +252,8 @@ def run_sample(
             options["calendar_reference_prompt"] = True
         if appliance_delay_prompt:
             options["appliance_delay_prompt"] = True
+        if partial_capability_prompt:
+            options["partial_capability_prompt"] = True
         if request_revision_prompt:
             options["request_revision_prompt"] = True
         if conditional_branch_prompt:
