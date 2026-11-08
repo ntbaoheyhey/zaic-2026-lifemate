@@ -110,6 +110,8 @@ def visible_asr_context(row, catalog, prior_transcripts, budget_chars=2048):
 class TransformersASR:
     """Native Qwen3-ASR HF checkpoint; CUDA path awaits target-hardware testing."""
 
+    supports_beam_search = True
+
     def __init__(
         self, model_path, language="Vietnamese", max_tokens=256, precision="auto"
     ):
@@ -136,7 +138,7 @@ class TransformersASR:
     def tokenizer(self):
         return self.processor.tokenizer
 
-    def transcribe(self, path, deadline=None, context=""):
+    def transcribe(self, path, deadline=None, context="", *, num_beams=1):
         import numpy as np
         import torch
         from transformers import (
@@ -147,6 +149,8 @@ class TransformersASR:
 
         from .numerics import FiniteLogits
 
+        if type(num_beams) is not int or num_beams not in (1, 2):
+            raise ValueError("ASR supports greedy or fixed two-beam decoding only")
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR deadline exceeded")
         with wave.open(str(path), "rb") as wav:
@@ -190,6 +194,7 @@ class TransformersASR:
                 **inputs,
                 max_new_tokens=self.max_tokens,
                 do_sample=False,
+                **({"num_beams": 2} if num_beams == 2 else {}),
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
                 logits_processor=LogitsProcessorList([FiniteLogits()]),
             )
@@ -210,7 +215,16 @@ def load_asr(backend, model_path, language="Vietnamese"):
     return (MLXASR if backend == "mlx" else TransformersASR)(model_path, language)
 
 
-def transcribe_row(row, root, split, backend, deadline=None, *, context=""):
+def transcribe_row(
+    row, root, split, backend, deadline=None, *, context="", current_beam_search=False
+):
+    if type(current_beam_search) is not bool:
+        raise ValueError("Current-request beam flag must be boolean")
+    if (
+        current_beam_search
+        and getattr(backend, "supports_beam_search", False) is not True
+    ):
+        raise ValueError("Current-request beam search requires a supported ASR backend")
     # Per-sample only: a prior sample's cache must not hide ASR latency.
     result, segments = {}, []
     for relative in audio_references(row):
@@ -219,12 +233,22 @@ def transcribe_row(row, root, split, backend, deadline=None, *, context=""):
             audio_path(root, split, relative),
             deadline=deadline,
             **({"context": context} if context else {}),
+            **(
+                {"num_beams": 2}
+                if current_beam_search and relative == row["audio"]
+                else {}
+            ),
         )
         segments.append(
             {
                 "audio": relative,
                 "text": result[relative],
                 "elapsed_seconds": round(time.monotonic() - started, 4),
+                **(
+                    {"num_beams": 2 if relative == row["audio"] else 1}
+                    if current_beam_search
+                    else {}
+                ),
             }
         )
     return result, segments

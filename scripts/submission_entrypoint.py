@@ -40,6 +40,7 @@ BOOLEAN_FLAGS = (
     "completion_recheck",
     "record_grounding_prompt",
     "calendar_reference_prompt",
+    "asr_current_beam_search",
     "phone_digit_grounding",
     "payment_source_grounding",
     "asr_context_visible",

@@ -25,6 +25,7 @@ def run_sample(
     asr=None,
     asr_context_from_env=False,
     asr_context_visible=False,
+    asr_current_beam_search=False,
     transcripts=None,
     controller="baseline",
     ask_continues=False,
@@ -57,6 +58,10 @@ def run_sample(
         raise ValueError("Unknown controller")
     if asr_context_from_env and asr is None:
         raise ValueError("ASR environment context requires live ASR")
+    if asr_current_beam_search and (
+        asr is None or getattr(asr, "supports_beam_search", False) is not True
+    ):
+        raise ValueError("Current-request beam search requires supported live ASR")
     if asr_context_visible and (asr is None or asr_context_from_env):
         raise ValueError(
             "Visible ASR context requires live ASR and excludes environment context"
@@ -148,6 +153,7 @@ def run_sample(
                 split,
                 asr,
                 deadline=deadline,
+                **({"current_beam_search": True} if asr_current_beam_search else {}),
                 **(
                     {"context": context}
                     if asr_context_from_env or asr_context_visible
