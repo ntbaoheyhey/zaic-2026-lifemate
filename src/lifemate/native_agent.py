@@ -392,6 +392,7 @@ def run_agent(
     argument_repair_rules=None,
     visible_grounding=False,
     contact_ambiguity_guard=False,
+    appliance_ambiguity_guard=False,
     completion_recheck=False,
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
@@ -499,6 +500,7 @@ def run_agent(
     soft_stop_requested = False
     previous_step_started = None
     contact_observations = []
+    appliance_observations = []
     payment_observations = []
     completion_rechecked = False
     for step in range(max_steps):
@@ -729,6 +731,15 @@ def run_agent(
                 if clarification is not None:
                     event["contact_ambiguity"] = clarification
                     name, args = action["name"], action["arguments"]
+            if appliance_ambiguity_guard:
+                from .appliance_ambiguity import clarify_appliance
+
+                action, clarification = clarify_appliance(
+                    action, item, appliance_observations
+                )
+                if clarification is not None:
+                    event["appliance_ambiguity"] = clarification
+                    name, args = action["name"], action["arguments"]
             call_id = f"call_{step}_{index}"
             proposals.append({"id": call_id, "type": "function", "function": action})
             try:
@@ -852,6 +863,8 @@ def run_agent(
                 payment_observations.append((action, result))
             if contact_ambiguity_guard:
                 contact_observations.append((action, result))
+            if appliance_ambiguity_guard:
+                appliance_observations.append((action, result))
             if grounding_sources is not None:
                 grounding_sources.append(
                     (catalog[name].get("app", name.split(".")[0]), result)
