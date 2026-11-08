@@ -1,14 +1,14 @@
-# V17-NOW — 2026-11-09 03:33 VN
+# V17-NOW — 2026-11-09 03:49 VN
 - Governing prompt: research/lifemate/codex-v17.md; BEST +V17-C1 A15232.531328 (+1.973684); C1 public pending; prior public29.68.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;user upload+score pending.
-- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING03:14;next03:34;FINAL B1 continuation; no further continuation.
-- acc2 → zaic26-v17-c19-partial-capability-a152-01 → RUNNING03:18;next03:38;private/group Editor verified.
-- acc6 → zaic26-v17-c15-current-asr-auto-language-a152-01 → RUNNING03:18;next03:38;private/group Editor verified.
-- acc4 → zaic26-v17-c16-appliance-delay-a152-01 → RUNNING03:27;next03:47;private/group Editor verified.
-- acc8 → zaic26-v17-c17-light-room-exception-a152-01 → RUNNING03:18;next03:38;private/group Editor verified.
-- C20 failure-feedback recheck:1469tests/23optional skips+Ruff PASS;trigger A1521/H1501/T1002(all imperfect);GPU unmeasured.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING03:34;next03:54;FINAL B1 continuation; no further continuation.
+- acc2 → zaic26-v17-c19-partial-capability-a152-01 → RUNNING03:39;next03:59;private/group Editor verified.
+- acc6 → zaic26-v17-c20-failed-action-recheck-a152-01 → RUNNING03:45;next04:05;private/group Editor verified;C15 CLOSED31.215539.
+- acc4 FREE;C16 CLOSED A15232.531328,delta0,152equal,16empty/2timeouts/0errors;no rerun/public.
+- acc8 → zaic26-v17-c17-light-room-exception-a152-01 → RUNNING03:39;next03:59;private/group Editor verified.
+- C20 failure-feedback recheck:1469tests/23optional skips+Ruff PASS;trigger A1521/H1501/T1002(all imperfect);exact C1 package PASS;RUNNING.
 - C13 CLOSED:A15232.531328(delta0,CI[0,0]),17empty/2timeouts/0errors;152equal scores;no rerun/public. C18 CLOSED:CPU date fixes2,score0.
 - C8/C10/C12 CLOSED:30.086153/32.531328/32.662907;C10/C12 timeouts5. C2/C3/C4/C5/C6/C7/C14 closed. C9/C11 parked;C1+C4 CPU-only until second promotion.
-- Next:collect due C16/C15/C17/C19;package C20;B1 terminal T100/H150 once. C20 not launch-ready;acc1 below4.5h reserve;acc5/acc7 untouched.
+- Next:collect due C16/C17/C19/C20;B1 terminal T100/H150 once. acc1 below4.5h reserve;acc5/acc7 untouched.
 - Exactly1v17 hourly;13older paused;Mac unused;disk221GiB. Ambiguity/compact-schema/prefill2048 screens do not justify repeats. S1+C1 public await user.
