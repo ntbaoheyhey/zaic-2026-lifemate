@@ -9,6 +9,6 @@
 - acc2 → zaic26-v17-c19-partial-capability-public-p0-01 → RUNNING04:46;next05:06;private/group Editor verified;both public shards running.
 - C21 CLOSED:A15232.531328,delta-1.315789vsC19,CI[-3.026316,0.065789];16empty/2timeouts/0errors;no rerun/public.
 - C23 RUNNING acc4 job02 onC19:package b7866623;1487tests/23skips+Ruff,11package tests+4layouts PASS;oldjob01 unlaunched;after public priority.
-- Next:collect due C22 vs currentBEST;launch C24 on freed account on freed accounts;merge C19public when both complete;B1 terminal T100/H150 once.
-- C24 QUEUED after C23:package69a9b8ba onC19;1493tests/23skips+Ruff,12package tests+pipeline+4layouts PASS. C4 CPUdelta+0.584795;no GPU.
+- Next:collect due C22 vs currentBEST;launch C24 on freed account;merge C19public when both complete;B1 terminal T100/H150 once.
+- C24 QUEUED after C23:package69a9b8ba onC19;1493tests/23skips+Ruff,12package tests+pipeline+4layouts PASS. C25 CPU+0.438596,0goldchanges:PARKED/noGPU.
 - Exactly1v17 hourly;13older paused;Mac unused;disk218GiB;acc1quota4.45964h<4.5h reserve;acc5/acc7 untouched.
