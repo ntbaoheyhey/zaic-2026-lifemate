@@ -1,15 +1,15 @@
-# V17-NOW — 2026-11-09 01:26 VN
+# V17-NOW — 2026-11-09 01:39 VN
 - Governing prompt: research/lifemate/codex-v17.md; v16.2 superseded; BEST +V17-C1 A15232.531328 (+1.973684);C1 public pending;prior public29.68.
 - Solution1 READY, not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
-- acc4 → notebook-zaic26-v17-c4-phone-digits-a152-01 → RUNNING01:16;next01:36;private/group Editor verified.
-- acc6 → zaic26-v17-c8-current-asr-beams-a152-01 → submitted01:19;next01:39;private/groupEditor verified.
-- acc8 → zaic26-v17-c1-contact-ambiguity-public-p1-01 → RUNNING01:17;next01:37.
-- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING01:17;next01:37;FINAL continuation.
+- acc4 → zaic26-v17-c10-conditional-branch-a152-01 → submitted01:38;next01:58;private/group Editor verified.
+- acc6 → zaic26-v17-c8-current-asr-beams-a152-01 → RUNNING01:40;next02:00;private/groupEditor verified.
+- acc8 → zaic26-v17-c12-appliance-ambiguity-a152-01 → submitted01:40;next02:00;private/group Editor verified.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING01:37;next01:57;FINAL continuation.
 - acc1 → zaic26-v17-c5-payment-source-a152-01 → RUNNING01:20;next01:40;private/group Editor verified;one exact job.
 - acc2 → zaic26-v17-c6-calendar-reference-a152-01 → RUNNING01:21;next01:41;private/group Editor verified;one exact job.
-- C1 promoted:32.531328,CI delta[0,4.605263],3up/0down,16empty/2timeouts/0errors;census09Nov refreshed;C2/C3 CLOSED;BEST unchanged.
-- Queue: C10 (492640d;1417tests/Ruff+6package checks PASS) next eligible free account via outputs/handoff/v17/launch_c10.py;C12 after C10:CPU audio+0.657895(1/0),T100+1(1/0);3d64d38;1427tests/23skips+Ruff+10package checks PASS;ready via launch_c12.py.
-- Next1: C1 public p0 collected317/4timeouts/0errors;p1 due01:37;1399tests/Ruff PASS for promotion/probe export;validate634 actual outputs before announcing file.
+- C1 promoted:32.531328,CI delta[0,4.605263],3up/0down,16empty/2timeouts/0errors;census09Nov refreshed;C2/C3/C4/C14 CLOSED;C4 A15231.800334(-0.730994vsC1).
+- Queue: C13 revision prompt8b2c6ba;1434tests/23skips+Ruff+7package checks PASS;launch_c13.py next eligible free account;no early public.
+- Next1: C1 public READY outputs/submissions/v17-c1-contact-ambiguity-01/submission.jsonl;VALID634/0fills/83empty/5timeouts/0errors;announced01:39;user upload+score pending.
 - Closed:C2 A15230.689223/4timeouts;C3 30.473058/5timeouts. Parked:C9 audio+1.315789/gold0;C11 gold+2.666667/audio0calls. No reruns or public for failures.
 - B1 final continuation:collect/verify T100/H150 once complete;H150 delta>0 for A152;no further continuation. C8 running on C1;C10/C12 do not include C8;no early public.
-- Exactly1 v17 hourly ACTIVE;13older PAUSED(inherited receipt);Mac unused;disk224GiB;6ownedGPU jobs above;acc5/acc7 untouched. Next:collect due results;launch C10 then C12. C13 revision prompt:1434tests/23skips+Ruff PASS;screen5audio/3H150/6T100;package next;queue third.
+- Exactly1 v17 hourly ACTIVE;13older PAUSED(inherited receipt);Mac unused;disk223GiB;owned jobs above;acc5/acc7 untouched. Next:collect due C5/C6;launch C13;continue error loop.

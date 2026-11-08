@@ -66,3 +66,5 @@ Người dùng xác nhận qua ảnh leaderboard: PIPELINE-01 đạt **22.59000*
 | v16-pipeline03-package-01 | Exact package `cd468f2d` | Validated 634/634; zero fills; user upload pending | `4734d75925ac166c448e81eea0d5aee96c7e544732eee439d88cd6cc43a677fb` | Pending |
 
 | v16-pipeline03-package-02 | Exact package `c34f9c4d` | Validated 634/634; zero fills; user-reported score on 08 Nov 2026; confirmation only | `1fd5a9faae01eed32fa7993b6b17adf06e46f6e1b8bdbb4fd6934104f557435f` | 29.68 (gap 0.00; S1 public gate PASS) |
+
+| v17-c1-contact-ambiguity-01 | Clarify ambiguous contact recipients from actual search results; A152 32.531328 (+1.973684) | Validated 634/634; zero fills; user upload pending | `fbf1fa95f4fa110b140e8055a31fcf0dc8c9cd7833855786b0ca75b8336fde93` | Pending |
