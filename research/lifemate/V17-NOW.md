@@ -1,15 +1,15 @@
-# V17-NOW — 2026-11-08 23:48 VN
+# V17-NOW — 2026-11-08 23:53 VN
 - Governing prompt: research/lifemate/codex-v17.md; v16.2 and earlier superseded.
 - BEST MAIN200+MMR+ASR2; A15230.557644/public29.68; no new promotion.
 - Solution1 READY, user has not submitted; outputs/release/pipeline-03/SUBMIT.md; MD5 eb5b48adc6dee6e68baa821c4ddecfbd.
 - acc4 → notebook-zaic26-v17-c1-contact-ambiguity-a152-01 → RUNNING23:47; next00:07.
-- acc6 → zaic26-v17-c1-contact-ambiguity-public-p0-01 → submitted23:32; next23:52.
+- acc6 → zaic26-v17-c1-contact-ambiguity-public-p0-01 → RUNNING23:52; next00:12.
 - acc8 → zaic26-v17-c1-contact-ambiguity-public-p1-01 → submitted23:32; next23:52.
-- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → submitted23:32; next23:52; FINAL allowed continuation.
+- acc3 → notebook-zaic26-v17-b1-mmr-epoch2-resume-01 → RUNNING23:52; next00:12; FINAL allowed continuation.
 - B1 parent boundary511updates/514attempts,1232 epoch2 pairs; provenance PASS; no epoch2 score. B2 CLOSED overfit.
 - C1 CPU replay A152+1.973684(3/0),H150+3.2(5/0),T100 unchanged;1371tests/Ruff PASS;commit764c1aa;GPU pending.
-- C1 all3 datasets/notebooks private+ZAIC Editor verified; notebook titles shortened for Kaggle50-char limit; claims recorded.
+- C2 acc1 private dataset READY; sharing retry after transient processing403; bb2eed4;1382tests(23skips)/Ruff PASS; exact-package13checks PASS; awaiting push.
 - Next1: collect C1 when due; A152 paired delta>=1,hygiene and replay gate; validate actual public634 then notify user.
-- C2: action-cued completion recheck implemented; screen A15225/H15013 imperfect,T1005+2perfect risk; 1382tests(23skips)/Ruff PASS; next launch A152 on free acc1.
+- C3 record-copy prompt:1385tests(23skips)/Ruff PASS; then build frozen package and launch A152 on acc2.
 - Next3: B1 completion score T100/H150 once; H150 delta>0 for A152; no further continuation. acc5/acc7 untouched.
 - Exactly1 v17 hourly ACTIVE;13 older PAUSED. Mac unused;disk~260GiB;ready unsubmitted:Solution1 only.

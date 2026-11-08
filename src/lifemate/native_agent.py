@@ -57,6 +57,19 @@ SYSTEM_CURRENT_READ = (
 )
 
 
+SYSTEM_RECORD_GROUNDING = (
+    "Khi lấy argument từ kết quả tra cứu, chọn đúng bản ghi theo tên, loại và "
+    "điều kiện của yêu cầu trước, rồi sao chép chính xác trường của bản ghi đó. "
+    "Không lấy số tiền hay ID của mục khác đứng cạnh trong danh sách. "
+    "Phân biệt internet (mạng/Wi-Fi), phone (điện thoại), tv (truyền hình). "
+    "Nếu chuyển cho nhiều người các khoản khác nhau, gắn từng người với đúng "
+    "khoản trong mệnh đề tương ứng, không hoán đổi số tiền. "
+    "Chỉ dùng yêu cầu, context và kết quả tool đã thấy; không dùng giá trị ví dụ. "
+    "Không gọi lại tool để xác nhận dữ liệu đã có. Nếu chưa xác định duy nhất "
+    "thì tra cứu phù hợp hoặc hỏi tham số còn thiếu, không đoán.\n"
+)
+
+
 def compact_schema(schema):
     """Remove schema annotations only; retain property names and all constraints."""
     if not isinstance(schema, dict):
@@ -87,7 +100,12 @@ def compact_schema(schema):
 
 
 def build_messages(
-    item, *, ask_policy_fix=False, asr_aware_prompt=False, current_read_prompt=False
+    item,
+    *,
+    ask_policy_fix=False,
+    asr_aware_prompt=False,
+    current_read_prompt=False,
+    record_grounding_prompt=False,
 ):
     context = {k: v for k, v in item["context"].items() if k != "installed_apps"}
     context["installed_apps"] = list(item["context"]["installed_apps"])
@@ -98,6 +116,7 @@ def build_messages(
             + ("\n" + SYSTEM_ASK_POLICY_FIX if ask_policy_fix else "")
             + ("\n" + SYSTEM_ASR_AWARE if asr_aware_prompt else "")
             + ("\n" + SYSTEM_CURRENT_READ if current_read_prompt else "")
+            + ("\n" + SYSTEM_RECORD_GROUNDING if record_grounding_prompt else "")
             + "\nCURRENT CONTEXT:\n"
             + json.dumps(context, ensure_ascii=False, separators=(",", ":")),
         }
@@ -368,6 +387,7 @@ def run_agent(
     visible_grounding=False,
     contact_ambiguity_guard=False,
     completion_recheck=False,
+    record_grounding_prompt=False,
     tool_filter_names=None,
 ):
     if (
@@ -456,6 +476,7 @@ def run_agent(
         ask_policy_fix=ask_policy_fix,
         asr_aware_prompt=asr_aware_prompt,
         current_read_prompt=current_read_prompt,
+        record_grounding_prompt=record_grounding_prompt,
     )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
