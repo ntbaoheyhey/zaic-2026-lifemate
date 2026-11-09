@@ -1,12 +1,12 @@
-v18.1 accounts+checkpoint read 2026-11-09 15:19 VN.
+v18.1 accounts+checkpoint read 2026-11-09 17:51 VN.
 BEST remains C1+C19 at public29.81000 and A15233.847118.
-Acc9 and acc10 are registered securely and pass T4x2 CUDA plus Internet smokes with29.99h remaining each.
-Both new accounts need group access to existing model sources because private-source reads return403.
-S1 main200 on acc7 and alpha batches on acc8 and acc6 remain RUNNING at15:16 VN.
-S1 T1 retry02 runs on acc5 after removing incompatible optional TorchAO and passing a tiny PEFT merge.
-S1 soup retry02 is QUEUED on acc4 at15:20 VN and will stage pinned weights on Kaggle scratch.
-W1 a050/a070/a085 each has634 valid rows but all fail fixed-slice S2 and cannot proceed to S3.
-No new A152 or portal score exists and E1, D1 and ASR3 remain rejected.
-All retained checkpoints remain protected and B1/B2 remain closed.
-Mac S1 stays stopped and free disk is148.0GiB with one hourly v18.1 schedule active.
-Next confirm soup startup and collect complete S1 panels without new downstream inference or training.
+S1 main200 acc7, low-alpha acc8 and high-alpha acc6 remain RUNNING at17:59 VN.
+S1 T1 retry02 remains RUNNING on acc5 at17:59 VN.
+Soup retry02 failed without published output files and consumed1.356524 GPU hours.
+Soup startup-only diagnostic03 is RUNNING on acc4 with unchanged weights and a1200s worker limit.
+The diagnostic emits live stage and resource logs and generates no predictions.
+W1 alpha variants fail S2 and E1, D1 and ASR3 remain rejected.
+Acc9 and acc10 are securely registered but existing private model-source access remains blocked.
+All retained checkpoints are protected and B1/B2 remain closed.
+Mac S1 stays stopped with118.5GiB free and the existing single hourly v18.1 schedule.
+Next inspect diagnostic03 live logs and collect complete S1 panels before any downstream run.
