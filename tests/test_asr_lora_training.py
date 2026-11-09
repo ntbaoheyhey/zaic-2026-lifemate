@@ -14,11 +14,35 @@ from train_asr_lora_cuda import (
     training_epochs,
     verified_data,
     verify_resume,
+    verify_warm_start_adapter,
     warm_start_evidence,
 )
 
 
 class ASRLoRATrainingTests(unittest.TestCase):
+    def test_asr3_checks_injected_layers_instead_of_compacted_target_strings(self):
+        expected = ["model.language_model.layers.0.self_attn.q_proj"]
+        adapter = SimpleNamespace(
+            r=8, lora_alpha=16, lora_dropout=0.05, target_modules=["q_proj"]
+        )
+        layers = [(expected[0], SimpleNamespace(lora_A={"default": object()}))]
+        model = SimpleNamespace(
+            peft_config={"default": adapter},
+            get_base_model=lambda: SimpleNamespace(named_modules=lambda: iter(layers)),
+        )
+        config = {"rank": 8, "alpha": 16, "dropout": 0.05}
+        self.assertEqual(verify_warm_start_adapter(model, config, expected), expected)
+        layers.append(("model.audio_tower.q_proj", layers[0][1]))
+        with self.assertRaisesRegex(ValueError, "frozen recipe"):
+            verify_warm_start_adapter(model, config, expected)
+        layers.clear()
+        with self.assertRaisesRegex(ValueError, "frozen recipe"):
+            verify_warm_start_adapter(model, config, expected)
+        layers.append((expected[0], SimpleNamespace(lora_A={"default": object()})))
+        adapter.r = 16
+        with self.assertRaisesRegex(ValueError, "frozen recipe"):
+            verify_warm_start_adapter(model, config, expected)
+
     def test_asr3_warm_start_rejects_wrong_parent_and_source(self):
         config = {
             "rank": 8,
