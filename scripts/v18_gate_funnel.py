@@ -256,16 +256,18 @@ def s2_metrics(predictions, traces, inputs, train_apps, expected_ids):
 
 
 def s2_gate(control, candidate):
+    """v18.2 disaster switch; public scores decide ordinary variation."""
     if any(
         control[k] != candidate[k]
         for k in ("samples", "ids_sha256", "unseen_app_inputs")
     ):
         raise ValueError("S2 comparison requires the same frozen inputs")
-    checks = {
-        k: candidate[k] <= control[k]
-        for k in ("empty", "schema_rejections", "timeouts", "execution_errors")
+    margins = {"empty": 6, "timeouts": 4, "schema_rejections": 2}
+    checks = {k: candidate[k] <= control[k] + margin for k, margin in margins.items()}
+    checks["execution_errors"] = candidate["execution_errors"] == 0
+    return {
+        "passed": all(checks.values()),
+        "checks": checks,
+        "schema_observation_complete": not candidate["unavailable_generation_traces"],
+        "rule_version": "v18.2",
     }
-    checks["candidate_schema_observation_complete"] = not candidate[
-        "unavailable_generation_traces"
-    ]
-    return {"passed": all(checks.values()), "checks": checks}

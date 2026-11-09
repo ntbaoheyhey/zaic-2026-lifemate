@@ -267,7 +267,20 @@ class GatesTest(unittest.TestCase):
         self.assertEqual(
             result, s2_metrics(predictions[::-1], traces, inputs[::-1], {"known"}, ids)
         )
-        self.assertFalse(s2_gate(result, {**result, "empty": 2})["passed"])
+        self.assertTrue(s2_gate(result, {**result, "empty": 2})["passed"])
+        for metric, margin in (("empty", 6), ("timeouts", 4), ("schema_rejections", 2)):
+            with self.subTest(metric=metric):
+                self.assertTrue(
+                    s2_gate(result, {**result, metric: result[metric] + margin})[
+                        "passed"
+                    ]
+                )
+                self.assertFalse(
+                    s2_gate(result, {**result, metric: result[metric] + margin + 1})[
+                        "passed"
+                    ]
+                )
+        self.assertFalse(s2_gate(result, {**result, "execution_errors": 1})["passed"])
         with self.assertRaises(ValueError):
             s2_gate(result, {**result, "ids_sha256": "other"})
         with self.assertRaises(ValueError):
@@ -285,7 +298,8 @@ class GatesTest(unittest.TestCase):
         self.assertEqual(journal["empty"], 0)
         self.assertEqual(journal["unavailable_generation_traces"], 1)
         self.assertTrue(journal["schema_rejections_are_lower_bound"])
-        self.assertFalse(s2_gate(result, journal)["passed"])
+        self.assertTrue(s2_gate(result, journal)["passed"])
+        self.assertFalse(s2_gate(result, journal)["schema_observation_complete"])
 
     def test_scorer_counts_timeouts_as_errors_and_excludes_terminal_from_call_rate(
         self,

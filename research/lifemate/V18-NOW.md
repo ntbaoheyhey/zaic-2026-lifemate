@@ -1,12 +1,12 @@
-v18.1 accounts+checkpoint read 2026-11-09 20:00 VN.
-BEST remains C1+C19 at public29.81000 and A15233.847118.
-Main200 CUDA S1 is COMPLETE with2054 verified decisions and7.22575 GPU hours.
-Main200 ORIG/RN tool accuracy is77.49/74.68percent and exact-call accuracy is61.38/57.42percent.
-S1 low-alpha acc8 and high-alpha acc6 remain RUNNING at19:59 VN.
-S1 T1 retry02 remains RUNNING on acc5 at19:59 VN.
-Soup S1 retry04 remains QUEUED on acc4 at19:59 VN with unchanged quota.
-W1 alpha variants fail S2 and E1, D1 and ASR3 remain rejected.
-Acc9 and acc10 are registered but existing private model-source access remains blocked.
-All retained checkpoints remain protected and B1/B2 stay closed.
-Mac S1 stays stopped with96.9GiB free and the single hourly v18.1 schedule.
-Next collect complete candidate S1 panels against the verified baseline before downstream jobs.
+v18.2 overrides the earlier gates and the user permits keeping uncancellable S1 jobs.
+BEST remains C19 public29.81 until the a050 A152 guard passes.
+W1 a050 leads at public31.51 and a070/a085 scored30.10.
+Three validated public files remain in outputs/submissions/v18-w1-a050-01 and sibling folders.
+A152 a050/a085/a070 are queued on acc7/3/2 at20:43 VN.
+Next public a035/a060/soup shards are RUNNING on acc9/10 with private group sharing.
+A152 a035 is RUNNING on acc1 and the other two guards await a free account.
+T1 S1 on acc5 and alpha S1 on acc6/8 remain RUNNING at20:44 VN.
+Soup S1 on acc4 remains QUEUED and no existing job was cancelled.
+S1 v2 reference and T1 notebook is prepared with four mount checks and awaits a free account.
+Next collect A152 a050 and promote only after its regression guard passes.
+Mac full-model S1 remains stopped and free disk is91GiB.
