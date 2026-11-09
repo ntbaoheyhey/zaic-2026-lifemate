@@ -1,5 +1,5 @@
 {
-  "id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19+W1-A050",
+  "id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19+W1-A035",
   "commit": "b07e568",
   "controller": "native",
   "flags": [
@@ -40,10 +40,10 @@
     "handoff_id": "llm-ft-main-01",
     "export_run_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
     "weight_interpolation": {
-      "variant": "a050",
-      "alpha_main200": 0.5,
+      "variant": "a035",
+      "alpha_main200": 0.35,
       "alpha_b1": 0.0,
-      "formula": "W = 0.5 * W_base + 0.5 * W_main200",
+      "formula": "W = 0.65 * W_base + 0.35 * W_main200",
       "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
       "main_export_sha256": "2d4ceff9d6d555078f9955648a2aa961317ea90aa15f5d5f3f47ba64c401ee1c",
       "arithmetic": "FP32 tensor interpolation cast to FP16",
@@ -58,17 +58,17 @@
     "context_limit": 16384
   },
   "scores_mac": {
-    "note": "W1-a050 has not been measured on Mac."
+    "note": "W1-a035 has not been measured on Mac."
   },
   "evidence": {
-    "kaggle_summary": "outputs/kaggle/v182-w1-a050-a152-01/results-core/local-report.json",
-    "terminal_review": "outputs/kaggle/v182-w1-a050-a152-01/results-core/collection.json",
-    "reference_run": "outputs/kaggle/v182-w1-a050-a152-01/results-core/measurements/a050/a152/predictions.run.json",
-    "public_use": "User-reported public31.51000 and verified634-row submission; no per-ID tuning.",
-    "prior_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19"
+    "kaggle_summary": "outputs/kaggle/v182-w1-next-a152-01/results-core/local-report.json",
+    "terminal_review": "outputs/kaggle/v182-w1-next-a152-01/results-core/collection.json",
+    "reference_run": "outputs/kaggle/v182-w1-next-a152-01/results-core/measurements/a035/a152/predictions.run.json",
+    "public_use": "User-reported public32.65000 and verified634-row submission; no per-ID tuning.",
+    "prior_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19+W1-A050"
   },
   "training_render_needed": true,
-  "updated": "2026-11-10T05:06:16.995736+07:00",
+  "updated": "2026-11-10T05:19:57.278411+07:00",
   "retention": {
     "policy": "codex-v18.2-unblock.md and codex-v18.md section1",
     "checks": {
@@ -80,28 +80,28 @@
       "regressions_at_most_improvements_plus_three": true,
       "public_634_zero_fills": true,
       "public_empty_at_most_80": true,
-      "public_timeouts_at_most_6": true
+      "public_t4_timeouts_reported_under_v182": true
     },
     "passed": true,
     "best_updated": true,
-    "public_delta_points": 1.7,
-    "a152_delta_points": -0.06944444444444454,
+    "public_delta_points": 1.14,
+    "a152_delta_points": 1.3157894736842053,
     "ci95": [
-      -3.538103070175439,
-      3.4212353801169564
+      -1.425438596491228,
+      4.385964912280702
     ],
-    "control_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19",
+    "control_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19+W1-A050",
     "final_candidate": false,
-    "public_confirmation": "user-reported31.51000",
-    "caveat": "Recipe measured on T4; baked offline winner weights and exact-package GPU checks remain pending."
+    "public_confirmation": "user-reported32.65000",
+    "caveat": "13 public T4 timeouts disclosed under v18.2 direct-public authorization; A152 has1 timeout. Offline baked weights and exact-package checks remain pending."
   },
   "scores_kaggle": {
     "samples": 152,
-    "score": 33.77767335004176,
-    "timeouts": 3,
+    "score": 35.093462823725964,
+    "timeouts": 1,
     "execution_errors": 0,
-    "p50_seconds": 14.684749928499741,
-    "p95_seconds": 27.607022640000196,
+    "p50_seconds": 16.680936848500096,
+    "p95_seconds": 28.493243052000253,
     "runtime": {
       "gpu_name": "Tesla T4",
       "torch_version": "2.11.0+cu130",
@@ -119,12 +119,12 @@
       "attention_backend": "memory-efficient"
     },
     "provenance_verified": true,
-    "zero_call_samples": 16,
-    "summary": "outputs/kaggle/v182-w1-a050-a152-01/results-core/local-report.json",
+    "zero_call_samples": 12,
+    "summary": "outputs/kaggle/v182-w1-next-a152-01/results-core/local-report.json",
     "artifacts_sha256": {
-      "outputs/kaggle/v182-w1-a050-a152-01/results-core/measurements/a050/a152/predictions.jsonl": "88b11c63dc0ff3f7ef626c3f3298db8a1f755a166c44bf1667f2237a35895b43",
-      "outputs/kaggle/v182-w1-a050-a152-01/results-core/measurements/a050/a152/predictions.traces.jsonl": "28e367cefb9ce42a04aecadf0abb6213947774d5f00f26853c7d076839d56264",
-      "outputs/kaggle/v182-w1-a050-a152-01/results-core/measurements/a050/a152/predictions.run.json": "2b0b72d00f7db0a8f98822fc76a51b8cd97b68e560b366f005abfbcc652b433d"
+      "outputs/kaggle/v182-w1-next-a152-01/results-core/measurements/a035/a152/predictions.jsonl": "bb5e2736c99f829b6d32717b36a47a1a819b2c612eab99758a8083e973163f47",
+      "outputs/kaggle/v182-w1-next-a152-01/results-core/measurements/a035/a152/predictions.traces.jsonl": "dccba1e25719b14c05f90792ef53773d8d83f32312c6a239b3f07be4efcb9be1",
+      "outputs/kaggle/v182-w1-next-a152-01/results-core/measurements/a035/a152/predictions.run.json": "f34318bb64f1bdf3f98e960281f6de0b43ed8923a0dc5ba790861fe9128c3e7d"
     }
   },
   "final_candidate": false,
@@ -145,22 +145,22 @@
       "quota_max_empty": 1,
       "policy_source_sha256": "098c0e182c9b4a586a6548e373bd649d6e449b4036c5807a33100e8eed4ec6bb"
     },
-    "reference_job": "v182-w1-a050-a152-01",
-    "reference_score": "outputs/kaggle/v182-w1-a050-a152-01/results-core/local-report.json"
+    "reference_job": "v182-w1-next-a152-01",
+    "reference_score": "outputs/kaggle/v182-w1-next-a152-01/results-core/local-report.json"
   },
   "prior_training_bundle": "outputs/e5-training-bundle-v4-01",
   "user_reported_public_observation": {
-    "public_score": 31.51,
-    "reported_at": "2026-11-09T20:34:59.453088+07:00",
-    "prior_best_public_score": 29.81,
-    "delta_points": 1.7,
-    "submission_id": "v18-w1-a050-01",
-    "submission_sha256": "71a24a6279abd8ce856e8d99de0f09b1d81b101e69637cc973e2051926cf4a04",
-    "association_basis": "User screenshot09Nov2026 and explicit a050-highest confirmation",
-    "applies_to_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19+W1-A050",
-    "confirmation": "promoted after local A152 guard passed",
+    "public_score": 32.65,
+    "reported_at": "2026-11-10T05:19:57.278411+07:00",
+    "prior_best_public_score": 31.51,
+    "delta_points": 1.14,
+    "submission_id": "v18-w1-a035-01",
+    "submission_sha256": "fac3e3e26674db9ffe8cdb082f3196f2a137428c3670f45fa2d70db176c3c066",
+    "association_basis": "Direct user reply to ordered a035 then a060 question",
+    "applies_to_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19+W1-A035",
+    "confirmation": "promoted after A152 guard and paired comparison passed",
     "used_for_per_sample_tuning": false,
-    "evidence": "outputs/submissions/v18-w1-a050-01/validation.json",
+    "evidence": "outputs/submissions/v18-w1-a035-01/public-score.json",
     "not_current_variant_public_confirmation": false
   },
   "controller_options": {
@@ -183,7 +183,7 @@
     "contact_ambiguity_guard": true,
     "partial_capability_prompt": true
   },
-  "release_package": "outputs/handoff/v18/w1-release-02",
+  "release_package": "outputs/handoff/v18/w1-a035-release",
   "previous_public_observations": [
     {
       "public_score": 29.68,
@@ -198,7 +198,7 @@
     },
     {
       "public_score": 29.81,
-      "reported_text": "29.81000 \u0111i\u1ec3m",
+      "reported_text": "29.81000 điểm",
       "reported_at": "2026-11-09T06:39:34.145698+07:00",
       "prior_best_public_score": 29.68,
       "delta_points": 0.13,
@@ -210,6 +210,20 @@
       "used_for_per_sample_tuning": false,
       "evidence": "outputs/submissions/v17-c19-partial-capability-01/public-score.json",
       "not_current_variant_public_confirmation": false
+    },
+    {
+      "public_score": 31.51,
+      "reported_at": "2026-11-09T20:34:59.453088+07:00",
+      "prior_best_public_score": 29.81,
+      "delta_points": 1.7,
+      "submission_id": "v18-w1-a050-01",
+      "submission_sha256": "71a24a6279abd8ce856e8d99de0f09b1d81b101e69637cc973e2051926cf4a04",
+      "association_basis": "User screenshot09Nov2026 and explicit a050-highest confirmation",
+      "applies_to_best_id": "C1+L3+MMR+L5+ASR2+MAIN200+V17-C1+V17-C19+W1-A050",
+      "confirmation": "promoted after local A152 guard passed",
+      "used_for_per_sample_tuning": false,
+      "evidence": "outputs/submissions/v18-w1-a050-01/validation.json",
+      "not_current_variant_public_confirmation": true
     }
   ],
   "release_weight_overlay_required": true

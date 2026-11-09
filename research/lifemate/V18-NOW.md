@@ -1,12 +1,12 @@
-v18.2 governs active work and explicit direct-public probes.
-BEST is W1 a050 at public31.51 and A15233.777673.
-A050 passes every v18 promotion and hygiene guard.
-Public a035 and a060 are ready and await user scores.
-A035 has A15235.093463 and13 public T4 timeouts.
-Soup has125 public empty outputs and is rejected.
-A060 guard runs on acc7 and soup guard still runs on acc3.
-S1v2 reader retry02 is submitted on acc9 after eight CPU tests.
-Alpha S1 acc6/8 ended ERROR and their partial outputs are saved.
-T1 acc5 already ended CANCEL_ACKNOWLEDGED without our action.
-Soup acc4/acc3 stop is blocked by unavailable session IDs.
-Next collect S1v2 and a060 while awaiting public scores.
+v18.2 governs active work and direct-public probes.
+BEST is W1 a035 at public32.65 and A15235.093463.
+A035 has12 A152 empty outputs and1 timeout with no execution errors.
+A035 improves5 A152 sources and regresses3 versus a050.
+Its13 public T4 timeouts are disclosed under v18.2.
+A060 public31.42 cannot promote and its guard runs on acc7.
+S1v2 retry02 runs on acc9 with timing and ranking pending.
+Soup is rejected with125 public empty outputs.
+Soup acc4 and acc3 remain reserved because cancellation lacks session IDs.
+Alpha S1 partials and cancelled T1 acc5 outputs are preserved.
+Solution2 recipe now targets a035 with baked weights still pending.
+Next collect S1v2 and a060 then launch T1 public only if eligible.

@@ -79,6 +79,8 @@ Người dùng xác nhận qua ảnh leaderboard: PIPELINE-01 đạt **22.59000*
 
 10Nov2026: W1-a050 is promoted to BEST after its A152 guard scores33.777673 with16 empty,3 T4 timeouts and zero execution errors;7 sources improve and8 regress versus C19. Public31.51000 remains the previously user-reported score. New validated634-row zero-fill probes a035 and a060 await user upload and scores. A035 guard35.093463 passes;13 public T4 timeouts are disclosed under the explicit direct-public v18.2 authorization. A060 has6 public timeouts and its A152 guard is running. Soup is not for submission because125 public outputs are empty. No new portal score is inferred.
 
-| v18-w1-a035-01 | Fixed global interpolation; direct-public v18.2 probe | 634/634, zero fills; 13 T4 timeouts | `fac3e3e26674db9ffe8cdb082f3196f2a137428c3670f45fa2d70db176c3c066` | Pending user upload and score |
+| v18-w1-a035-01 | Fixed global interpolation; direct-public v18.2 probe | 634/634, zero fills; 13 T4 timeouts | `fac3e3e26674db9ffe8cdb082f3196f2a137428c3670f45fa2d70db176c3c066` | 32.65000 (user reported) |
 
-| v18-w1-a060-01 | Fixed global interpolation; direct-public v18.2 probe | 634/634, zero fills; 6 T4 timeouts | `9e7f0ef018db49ec5347cf8462485663988124e4a086fe091a8d97e8d388afef` | Pending user upload and score |
+| v18-w1-a060-01 | Fixed global interpolation; direct-public v18.2 probe | 634/634, zero fills; 6 T4 timeouts | `9e7f0ef018db49ec5347cf8462485663988124e4a086fe091a8d97e8d388afef` | 31.42000 (user reported) |
+
+10Nov05:19 VN: User reported a035 public32.65000 and a06031.42000. A035 is promoted to BEST with public gain1.14 over a050 and A15235.093463 (+1.315789),12 empty,1 timeout,0 execution errors,5 improvements and3 regressions. The13 public T4 timeouts are reported under v18.2 direct-public authorization. A060 is not promoted. Exact a035 source files match the measured package and the Solution2 recipe is updated; weight slots remain unfilled.
