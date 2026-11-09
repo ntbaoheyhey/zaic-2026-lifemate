@@ -11,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from kaggle_public_shards import (
     merge_actual_shards,
     prepare_full_public,
+    prepare_public_subset,
     prepare_shard,
     shard_ids,
 )
@@ -47,6 +48,17 @@ class KagglePublicShardTests(unittest.TestCase):
             with patch.object(Path, "read_text", guarded_read):
                 report = prepare_shard(root / "source", root / "shard", 1)
                 full = prepare_full_public(root / "source", root / "full")
+                subset = prepare_public_subset(
+                    root / "source", root / "subset", ["synthetic-3", "synthetic-0"]
+                )
+            self.assertEqual(subset["samples"], 2)
+            self.assertEqual(
+                sorted(p.name for p in (root / "subset/public_test/audio").iterdir()),
+                ["0.wav", "3.wav"],
+            )
+            for ids in (["missing"], ["synthetic-0", "synthetic-0"], []):
+                with self.assertRaisesRegex(ValueError, "slice membership"):
+                    prepare_public_subset(root / "source", root / "invalid-subset", ids)
             self.assertEqual(full["count"], 1)
             self.assertEqual(full["samples"], 4)
             self.assertEqual(

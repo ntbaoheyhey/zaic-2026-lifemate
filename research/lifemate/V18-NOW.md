@@ -1,12 +1,12 @@
-# LifeMate v18 — active 09 November 2026 08:43 VN
-Read research/lifemate/codex-v18.md before work.
-BEST remains C1+C19 with public 29.81000 and A152 33.847118.
-W1 corrected retry02 runs on acc4 and acc6 with checks due after 09:00.
-D1 common A152 and public shard0 run on acc1 and acc2 with checks due after 09:00.
-D1 public shard1 was submitted on acc8 at 08:42 and is due after 09:02.
-ASR3 completed 200 updates with early stopping and exported checkpoint50 pending acoustic screening.
-B1 final epoch2 runs on acc3 with its next check after 09:00 and no further continuation.
-T1 is packaged with 1815 verified pairs and waits for an eligible free account.
-Final ASR data covers all 1545 sources and 5036 audio files locally without training or upload.
-Live quota totals 72.38 hours at 08:40 and all six eligible accounts are occupied.
-Next prepare ASR3 acoustic screening and collect due jobs while preserving at least 60 GiB free.
+v18.1 accounts+checkpoint read 2026-11-09 10:21:30 VN
+LifeMate v18.1 governs and the sole active hourly schedule reads the three required files.
+BEST remains C1+C19 with public29.81000 and A15233.847118, with B1/B2 closed.
+W1 retry02 runs on acc4 and acc6, verified10:13 VN.
+D1 public runs on acc2 and acc8 with its shared A152 guard passed, verified10:13 VN.
+S2 BEST runs on acc3 over160 fixed IDs with110 unseen-app inputs, verified10:13 VN.
+T1 planned60-update pilot runs on acc5 with protected30/45/60/75 checkpoints, verified10:13 VN.
+Matched ASR screen retry02 runs on acc7, verified10:13 VN.
+Mac E1 calibration retry02 has100/402 rows and0 timeouts under the model lock.
+The local16-chunk full S1 baseline queue waits for E1 completion and lock release.
+Eight accounts have102.88497h remaining at10:13 and disk has165GiB free.
+Next collect ASR and S2 results before opening their downstream gates.

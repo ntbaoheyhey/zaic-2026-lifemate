@@ -99,6 +99,50 @@ def verified_adapter(training_result, model_manifest, data_manifest):
     }
 
 
+def equivalent_base_manifest(model, evidence):
+    """Bridge a historical manifest only through an audited byte-identical base.
+
+    JSON ordering and download metadata may differ. Model files, converter,
+    revision and tensor payload must equal the base used by the saved export.
+    The caller's input manifest must pin both evidence files.
+    """
+    reference_path = evidence / "download-manifest.json"
+    reference = json.loads(reference_path.read_text())
+    exported = json.loads((evidence / "export.json").read_text())
+    actual = json.loads((model / "download-manifest.json").read_text())
+    if (
+        exported.get("status") != "export-complete"
+        or exported.get("training_completed") is not True
+        or exported["local_equivalent_base_manifest_sha256"] != digest(reference_path)
+        or exported["base_model"] != reference["repo_id"]
+        or exported["base_revision"] != reference["revision"]
+        or exported["native_converter_sha256"] != reference["converter_sha256"]
+        or exported["source_tensor_sha256"]
+        != reference["source_sha256"]["model.safetensors"]
+    ):
+        raise ValueError("Historical base equivalence evidence changed")
+    for key in (
+        "repo_id",
+        "revision",
+        "conversion",
+        "converter_sha256",
+        "files_sha256",
+        "tensor_elements_conservative",
+        "byte_preservation",
+    ):
+        if actual.get(key) != reference[key]:
+            raise ValueError(
+                "Regenerated base differs from the audited equivalent base"
+            )
+    if actual["source_sha256"]["model.safetensors"] != exported["source_tensor_sha256"]:
+        raise ValueError("Original source tensor identity changed")
+    for name, expected in reference["files_sha256"].items():
+        path = (model / name).resolve()
+        if not path.is_relative_to(model.resolve()) or digest(path) != expected:
+            raise ValueError("Equivalent base file bytes changed")
+    return exported["training_model_manifest_sha256"]
+
+
 def adapter_targets_match(targets, modules):
     """PEFT saves compact suffixes; require exact coverage of the audited modules."""
     if not isinstance(targets, list) or not targets or not modules:
@@ -192,15 +236,24 @@ def infer(args):
         "base_parameter_count": pin["base_parameter_count"],
     }
     base = verify_checkpoint(args.model, expected, converted=True)
+    model_manifest = digest(args.model / "download-manifest.json")
+    equivalence = getattr(args, "base_equivalence", None)
+    if equivalence:
+        model_manifest = equivalent_base_manifest(args.model, equivalence)
     adapter = (
         verified_adapter(
             args.training_result,
-            digest(args.model / "download-manifest.json"),
+            model_manifest,
             manifest["training_manifest_sha256"],
         )
         if args.training_result
         else None
     )
+    if equivalence and adapter:
+        adapter["base_equivalence_sha256"] = {
+            name: digest(equivalence / name)
+            for name in ("download-manifest.json", "export.json")
+        }
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
     import torch
 
@@ -342,6 +395,7 @@ if __name__ == "__main__":
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--model", type=Path)
     parser.add_argument("--training-result", type=Path)
+    parser.add_argument("--base-equivalence", type=Path)
     parser.add_argument("--training-data", type=Path)
     parser.add_argument("--control", type=Path)
     parser.add_argument("--registry", type=Path, default=Path("configs/models.json"))

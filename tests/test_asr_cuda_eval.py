@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from asr_cuda_eval import (
     audio_requests,
     digest,
+    equivalent_base_manifest,
     paired_filter,
     transcribe_request,
     verified_adapter,
@@ -178,7 +179,68 @@ class CudaASREvaluationTests(unittest.TestCase):
             (root / "adapter/adapter_config.json").write_text(json.dumps(config))
             with self.assertRaisesRegex(ValueError, "configuration"):
                 verified_adapter(root, "base", "data")
+
             summary["status"] = "smoke-complete"
             (root / "summary.json").write_text(json.dumps(summary))
             with self.assertRaisesRegex(ValueError, "completed training"):
                 verified_adapter(root, "base", "data")
+
+    def test_equivalent_base_requires_export_chain_and_exact_model_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            model, evidence = root / "model", root / "evidence"
+            model.mkdir()
+            evidence.mkdir()
+            (model / "model.safetensors").write_bytes(b"synthetic weights")
+            reference = {
+                "repo_id": "synthetic/asr",
+                "revision": "pinned",
+                "conversion": "native",
+                "converter_sha256": "converter",
+                "source_sha256": {"model.safetensors": "source"},
+                "files_sha256": {
+                    "model.safetensors": digest(model / "model.safetensors")
+                },
+                "tensor_elements_conservative": 10,
+                "byte_preservation": {
+                    "payload_sha256": "payload",
+                    "tied_values_equal": True,
+                },
+            }
+            (evidence / "download-manifest.json").write_text(json.dumps(reference))
+            exported = {
+                "status": "export-complete",
+                "training_completed": True,
+                "base_model": "synthetic/asr",
+                "base_revision": "pinned",
+                "native_converter_sha256": "converter",
+                "source_tensor_sha256": "source",
+                "local_equivalent_base_manifest_sha256": digest(
+                    evidence / "download-manifest.json"
+                ),
+                "training_model_manifest_sha256": "historical",
+            }
+            (evidence / "export.json").write_text(json.dumps(exported))
+            (model / "download-manifest.json").write_text(
+                json.dumps(reference, sort_keys=True)
+            )
+            self.assertEqual(equivalent_base_manifest(model, evidence), "historical")
+            for key, value in (
+                ("revision", "changed"),
+                ("converter_sha256", "other"),
+                ("files_sha256", {}),
+                ("byte_preservation", {}),
+            ):
+                bad = {**reference, key: value}
+                (model / "download-manifest.json").write_text(json.dumps(bad))
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    equivalent_base_manifest(model, evidence)
+            (model / "download-manifest.json").write_text(json.dumps(reference))
+            (model / "model.safetensors").write_bytes(b"corrupt")
+            with self.assertRaisesRegex(ValueError, "bytes"):
+                equivalent_base_manifest(model, evidence)
+            (evidence / "download-manifest.json").write_text(
+                json.dumps({**reference, "revision": "other"})
+            )
+            with self.assertRaisesRegex(ValueError, "evidence"):
+                equivalent_base_manifest(model, evidence)

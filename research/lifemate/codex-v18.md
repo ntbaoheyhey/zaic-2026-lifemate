@@ -1,3 +1,7 @@
+> **[mới 09/11 09:30 VN] User: ALL Kaggle accounts acc1–acc8 (incl. acc5, acc7) are the team's and may be used now. See codex-v18.1-gate-funnel.md.**
+
+> **[mới 09/11 ~09:20 VN] Read `research/lifemate/codex-v18.1-gate-funnel.md` now: it overrides v18 on gates, empty outputs (E1) and training (user request). Stop B1.**
+
 # LifeMate v18 — Measure on public, fix generalisation, ship #2
 
 You are the **single** LifeMate Codex session. Written 09/11/2026 ~07:45 VN after an independent review of v17 (user approved). This prompt **replaces v17** and governs to the end. Branch `codex/lifemate-autopilot`, repo root.
@@ -18,6 +22,7 @@ First action: save this file verbatim as `research/lifemate/codex-v18.md`, repla
 
 - **Public634 is the primary measurement.** A152 is a regression guard only.
 - **Promote** a variant when: public ≥ current best public **+0.4**, A152 ≥ BEST A152 −1.5, timeouts ≤ 3/152, 0 execution errors, valid 634-row file. Ties (|Δpublic| < 0.4) keep the simpler/cheaper variant.
+- **Pre-upload hygiene gate (added 09/11 09:05 VN):** before telling the user a public file is ready, require A152 empty ≤ BEST empty + 2 and public empty ≤ 80 (C19 has 71), public timeouts ≤ 6, and for W1/T1 A152 regressions (samples down) ≤ improvements + 3. A file failing this is not uploaded; record it on BOARD only.
 - Never hand-edit predictions, never tune per-id, never use public outputs as training data or demos. Tuning a few global knobs (α, demo policy) on public aggregate is allowed and is the plan.
 - Target **3–5 public files/day**. A file is ready → message the user at once (Vietnamese, ≤ 4 lines: path, what changed, A152, "nộp và báo điểm"). Record the score as soon as the user reports it in `research/lifemate/public-submissions.md` + BOARD.
 - Run public as 2 × 317 shards on two accounts; always keep ≥ 3 Kaggle accounts busy. Batch variants that share a model load.
@@ -54,7 +59,7 @@ First action: save this file verbatim as `research/lifemate/codex-v18.md`, repla
 - One commit per real result. No status-only commits, no new runbooks or verifiers.
 - BOARD row per variant: id | change | A152 | public | decision.
 - Check jobs between work items only; never idle while an account is free and a W/A/D item is runnable.
-- Kaggle claim lock, ≤ 3 accounts per job, datasets/notebooks private + shared with group "Zalo AI Challenge 2026" (Editor). Never touch acc5 or acc7 T053. Mac: one model job, disk ≥ 60 GiB.
+- Kaggle claim lock, ≤ 3 accounts per job, datasets/notebooks private + shared with group "Zalo AI Challenge 2026" (Editor). All accounts acc1–acc8 may be used (user 09/11); never cancel a job someone else started. Mac: one model job, disk ≥ 60 GiB.
 
 ## 5. Rules (unchanged)
 

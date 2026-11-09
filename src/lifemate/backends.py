@@ -249,7 +249,9 @@ class TransformersBackend:
                 do_sample=False,
                 eos_token_id=eos or None,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
-                logits_processor=LogitsProcessorList([FiniteLogits()]),
+                logits_processor=LogitsProcessorList(
+                    [FiniteLogits(), *getattr(self, "logits_processors", ())]
+                ),
                 **cache_options,
             )
         ended_at = time.monotonic()

@@ -34,7 +34,12 @@ def prepare_full_public(root, output):
     return _prepare_public(root, output, None)
 
 
-def _prepare_public(root, output, index):
+def prepare_public_subset(root, output, ids):
+    """Stage a previously frozen input-only screening slice."""
+    return _prepare_public(root, output, None, selected_ids=ids)
+
+
+def _prepare_public(root, output, index, selected_ids=None):
     """Only input/audio/catalog/runtime and opaque initial environments are copied."""
     root, output = Path(root), Path(output)
     if output.exists():
@@ -45,6 +50,15 @@ def _prepare_public(root, output, index):
     ids = shard_ids(all_ids, 0 if index is None else index)
     if index is None:
         ids = all_ids
+    if selected_ids is not None:
+        if (
+            index is not None
+            or not selected_ids
+            or len(selected_ids) != len(set(selected_ids))
+            or not set(selected_ids) <= set(all_ids)
+        ):
+            raise ValueError("Invalid frozen public slice membership")
+        ids = [sid for sid in all_ids if sid in set(selected_ids)]
     membership = set(ids)
     selected = [row for row in rows if row["id"] in membership]
     if any({"label", "final_state", "audio_text"} & row.keys() for row in selected):
