@@ -1,12 +1,12 @@
 V19 governs; BEST remains a035 public 32.65 / A152 35.093463.
-Acc10 low-alpha and acc9 S1 reference are running at 06:31 VN.
-Acc3 timeout diagnostic is running at 06:31 VN.
-Acc7 S1 runtime probe submitted privately with group Editor verified.
-F-C attempt01 failed before teacher startup: missing scratch parent.
-F-C retry02 preserves all 44 tasks, teacher, verifier and gates.
-Retry02 passes absent/existing scratch-root checks; queued for a slot.
-S1 reference exceeds 1500 seconds; alpha selection remains blocked.
-No-demo median is 6400 tokens; only 7/302 prompts reach 3000.
-Next collect probe timing and launch F-C retry within four-job cap.
-No new public file or score; no model promotion from diagnostics.
-No packaging before 14 November 12:00; no ungated long training.
+Acc10 low-alpha, acc9 S1 reference and acc3 timeout remain recorded running.
+Acc7 S1 runtime probe completed; its preregistered gate failed.
+FLA has0 categorical mismatches but NLL delta0.01436 exceeds0.005.
+Projected604-trajectory runtime6273s exceeds1500s;alpha selector stays blocked.
+Acc7 F-C retry02 submitted privately with group Editor verified;44 tasks.
+User authorization covers the fixed synthetic pilot;no public instances enter it.
+BM25 top16 misses required schemas on128/768 train sources;no GPU pruning.
+No-demo prompts still have median6400tokens;B1/B2 remain closed.
+Next collect F-C,alpha,timeout outputs and diagnose S1 timing without reruns.
+No new public file or score;no model promotion from diagnostics.
+No packaging before14November12:00;no ungated long training.
