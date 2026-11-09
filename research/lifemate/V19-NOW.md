@@ -1,12 +1,11 @@
-V19 replaces all older optimization prompts.
-BEST is W1 a035 at public32.65 and A15235.093463.
-Phase A starts with official scorer and submission sanity.
-GAP90 findings are due10Nov14:00 VN.
-At most four GPU jobs may run with preregistered hypotheses.
-Acc3 soup guard and acc7 a060 guard remain running.
-S1v2 retry02 runs on acc9 and cannot yet select candidates.
-Acc4 soup S1 is complete and its outputs need preservation.
-Prepare alpha0.25 and0.15 public plus A152 on one eligible account.
-No packaging work before14Nov12:00 VN.
-One current-chat v19 hourly schedule is active.
-Next replay20 public rows and compare official scoring semantics.
+V19 governs; BEST is a035 public32.65 and A15235.093463.
+A2 replay passes20 public rows and3 official examples without hash or call-log mismatch.
+GAP90 remains in progress; exact render and controller census come next.
+Training contained E5 demos; inference uses MMR,so no-demo training is not the cause.
+Acc10 runs v19-w1-low-alpha-01 with a025,a015 public634 and A152.
+Its notebook and existing datasets are private with verified group Editor access.
+Acc3 soup guard,acc7 a060 guard andacc9 S1v2 retry02 remain running.
+Four GPU slots are occupied;timeout diagnostic is next after a slot frees.
+S1v2 cannot select candidates until public alpha ranking is reproduced.
+No packaging before14Nov12:00 VN;one v19 hourly schedule remains active.
+Next complete A3-A7 and preregister the highest-ceiling fix.
