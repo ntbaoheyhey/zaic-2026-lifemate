@@ -1,12 +1,12 @@
 # LifeMate v18 — active 09 November 2026
 Read research/lifemate/codex-v18.md before work.
-Public634 is primary and A152 is a regression guard.
 Current BEST is C1+C19 with public 29.81000 and A152 33.847118.
-W1 interpolation and ASR3 preparation are next.
-B1 epoch2 final continuation is recorded running on acc3 and needs a due terminal check.
-No more C-candidates or B1 continuations are authorized.
-The v18 BOARD is outputs/handoff/v18/BOARD.md.
-All older LifeMate schedules are paused and the single hourly schedule now reads v18.
-Solution #1 is ready for user upload and submission.
-The Mac has 196 GiB free and no model job is launched here.
+W1 batch01 on acc4 and acc6 has a confirmed split-runtime defect and cannot supply quality results.
+Corrected W1 batch02 packages are ready for the same accounts after batch01 ends.
+ASR3 was submitted on acc8 at 07:45 VN with two additional epochs from ASR2 checkpoint792.
+ASR3 datasets and notebook are private with competition group Editor verified.
+B1 final epoch2 on acc3 was RUNNING at 07:32 VN with no further continuation allowed.
+Training commit 49efc48 and W1 runtime passed 1495 main tests and Ruff.
+Only the hourly v18 schedule is active.
 Never touch acc5 or acc7 T053.
+Next finish corrected W1 launches and prepare D1 while GPU jobs run.

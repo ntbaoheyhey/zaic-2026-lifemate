@@ -14,10 +14,41 @@ from train_asr_lora_cuda import (
     training_epochs,
     verified_data,
     verify_resume,
+    warm_start_evidence,
 )
 
 
 class ASRLoRATrainingTests(unittest.TestCase):
+    def test_asr3_warm_start_rejects_wrong_parent_and_source(self):
+        config = {
+            "rank": 8,
+            "alpha": 16,
+            "dropout": 0.05,
+            "learning_rate": 0.0001,
+            "accumulation": 8,
+            "seed": 2026,
+        }
+        provenance = {
+            "data_manifest_sha256": "data",
+            "model_manifest_sha256": "model",
+            "config": config,
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "lifemate-provenance.json").write_text(json.dumps(provenance))
+            (root / "adapter_model.safetensors").write_bytes(b"synthetic")
+            (root / "adapter_config.json").write_text("{}")
+            state = root / "trainer_state.json"
+            state.write_text(json.dumps({"global_step": 792, "max_steps": 792}))
+            self.assertEqual(warm_start_evidence(root, provenance)["source_steps"], 792)
+            with self.assertRaisesRegex(ValueError, "source data or base"):
+                warm_start_evidence(
+                    root, {**provenance, "data_manifest_sha256": "other"}
+                )
+            state.write_text(json.dumps({"global_step": 750, "max_steps": 792}))
+            with self.assertRaisesRegex(ValueError, "completed ASR2"):
+                warm_start_evidence(root, provenance)
+
     def test_epoch_extension_is_explicit_bounded_and_changes_resume_provenance(self):
         self.assertEqual(training_epochs({}), 1)
         self.assertEqual(training_epochs({"epochs": 2}), 2)

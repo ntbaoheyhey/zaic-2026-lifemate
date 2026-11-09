@@ -130,6 +130,37 @@ def verify_resume(output, provenance, checkpoint):
         raise ValueError("Use a fresh ASR output, including when resuming")
 
 
+def warm_start_evidence(checkpoint, provenance):
+    """Bind a completed ASR2 adapter; restart optimizer for the new epoch budget."""
+    checkpoint = Path(checkpoint)
+    source = read(checkpoint / "lifemate-provenance.json")
+    state = read(checkpoint / "trainer_state.json")
+    if state["global_step"] != 792 or state["global_step"] != state["max_steps"]:
+        raise ValueError("ASR3 must start from completed ASR2 checkpoint792")
+    if any(
+        source[key] != provenance[key]
+        for key in ("data_manifest_sha256", "model_manifest_sha256")
+    ):
+        raise ValueError("ASR3 source data or base differs from ASR2")
+    for key in ("rank", "alpha", "dropout", "learning_rate", "accumulation", "seed"):
+        if source["config"][key] != provenance["config"][key]:
+            raise ValueError("ASR3 recipe differs from ASR2")
+    return {
+        "checkpoint": checkpoint.name,
+        "source_steps": 792,
+        "optimizer": "fresh for the declared continuation epoch budget",
+        "files_sha256": {
+            name: digest(checkpoint / name)
+            for name in (
+                "adapter_model.safetensors",
+                "adapter_config.json",
+                "lifemate-provenance.json",
+                "trainer_state.json",
+            )
+        },
+    }
+
+
 def smoke_control(stop_after, step, control):
     if stop_after is not None and step >= stop_after:
         control.should_training_stop = True
@@ -194,7 +225,7 @@ class Collator:
 
 def train(args):
     import torch
-    from peft import LoraConfig, TaskType, get_peft_model
+    from peft import LoraConfig, PeftModel, TaskType, get_peft_model
     from transformers import (
         AutoModelForMultimodalLM,
         AutoProcessor,
@@ -238,6 +269,11 @@ def train(args):
             for name in ("transformers", "peft", "accelerate", "tokenizers")
         },
     }
+    warm_start = getattr(args, "warm_start", None)
+    if warm_start:
+        if args.resume:
+            raise ValueError("Choose optimizer resume or ASR2 warm start, not both")
+        provenance["warm_start"] = warm_start_evidence(warm_start, provenance)
     verify_resume(args.output, provenance, args.resume)
     set_seed(config["seed"])
     processor = AutoProcessor.from_pretrained(args.model, local_files_only=True)
@@ -251,17 +287,30 @@ def train(args):
         for name, layer in model.named_modules()
         if isinstance(layer, torch.nn.Linear)
     )
-    model = get_peft_model(
-        model,
-        LoraConfig(
-            task_type=TaskType.CAUSAL_LM,
-            r=config["rank"],
-            lora_alpha=config["alpha"],
-            lora_dropout=config["dropout"],
-            target_modules=modules,
-            bias="none",
-        ),
-    )
+    if warm_start:
+        model = PeftModel.from_pretrained(model, warm_start, is_trainable=True)
+        adapter = model.peft_config["default"]
+        if (
+            adapter.r != config["rank"]
+            or adapter.lora_alpha != config["alpha"]
+            or adapter.lora_dropout != config["dropout"]
+            or set(adapter.target_modules) != set(modules)
+        ):
+            raise ValueError(
+                "ASR2 adapter configuration differs from the frozen recipe"
+            )
+    else:
+        model = get_peft_model(
+            model,
+            LoraConfig(
+                task_type=TaskType.CAUSAL_LM,
+                r=config["rank"],
+                lora_alpha=config["alpha"],
+                lora_dropout=config["dropout"],
+                target_modules=modules,
+                bias="none",
+            ),
+        )
     adapter_count = sum(p.numel() for p in model.parameters() if p.requires_grad)
     declared = (
         entry["base_parameter_count"] + registry["qwen3.5-4b"]["base_parameter_count"]
@@ -419,6 +468,7 @@ if __name__ == "__main__":
     for name in ("data", "model", "output", "config", "registry"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--resume", type=Path)
+    parser.add_argument("--warm-start", type=Path)
     parser.add_argument("--stop-after", type=int)
     args = parser.parse_args()
     if args.stop_after is not None and args.stop_after < 1:
