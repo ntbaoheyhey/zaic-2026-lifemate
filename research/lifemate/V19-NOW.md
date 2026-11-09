@@ -7,6 +7,6 @@ Acc7 F-C retry02 submitted privately with group Editor verified;44 tasks.
 User authorization covers the fixed synthetic pilot;no public instances enter it.
 BM25 top16 misses required schemas on128/768 train sources;no GPU pruning.
 No-demo prompts still have median6400tokens;B1/B2 remain closed.
-Next collect F-C,alpha,timeout outputs and diagnose S1 timing without reruns.
+S1 stage diagnostic is CPU-ready;launch after a slot frees,then collect outputs.
 No new public file or score;no model promotion from diagnostics.
 No packaging before14November12:00;no ungated long training.
