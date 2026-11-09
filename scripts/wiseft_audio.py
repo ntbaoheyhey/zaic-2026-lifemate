@@ -132,10 +132,10 @@ class WiseSample(RetrievalSample):
         return result
 
 
-def worker_loop(connection, settings):
+def worker_loop(connection, settings, factory=WiseSample):
     try:
         started = time.monotonic()
-        handler = WiseSample(settings)
+        handler = factory(settings)
         connection.send({"ready": True, "load_seconds": time.monotonic() - started})
         while True:
             message = connection.recv()
@@ -167,7 +167,7 @@ class WiseWatchdog(HardWatchdog):
         context = multiprocessing.get_context("spawn")
         self.connection, child = context.Pipe()
         self.process = context.Process(
-            target=worker_loop, args=(child, self.settings), daemon=True
+            target=worker_loop, args=(child, self.settings, self.factory), daemon=True
         )
         self.process.start()
         child.close()
@@ -212,8 +212,9 @@ class BorrowedWatchdog:
 
 
 class BatchFactory:
-    def __init__(self, paths):
+    def __init__(self, paths, factory=WiseSample):
         self.paths = paths
+        self.factory = factory
         self.worker = None
         self.variant = "control"
         self.invariants = None
@@ -243,7 +244,7 @@ class BatchFactory:
             self.worker.close(final=True)
             self.worker = None
         if self.worker is None:
-            self.worker = WiseWatchdog(WiseSample, settings, startup=1200)
+            self.worker = WiseWatchdog(self.factory, settings, startup=1200)
         else:
             if (
                 settings["initial_state_hashes"]
