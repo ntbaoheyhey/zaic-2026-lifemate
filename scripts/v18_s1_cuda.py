@@ -60,6 +60,10 @@ class CudaDecision:
         self.backend = TransformersBackend(
             settings["model"], precision="float16", cuda_attention="memory-efficient"
         )
+        if settings.get("weights"):
+            from v18_s1_cuda_weights import apply_candidate
+
+            apply_candidate(self.backend, settings["weights"])
         self.eos = set(settings["eos_ids"])
         tokenizer = self.backend.tokenizer
         call = tokenizer.encode("<tool_call>", add_special_tokens=False)
@@ -133,7 +137,7 @@ class CudaDecision:
         return {"prediction": {}, "trace": {}, "decision": decision}
 
 
-def measure(prepared, model, output, scratch):
+def measure(prepared, model, output, scratch, weights=None):
     manifest = json.loads((prepared / "manifest.json").read_text())
     authorization = manifest["authorization"]
     if (
@@ -155,6 +159,12 @@ def measure(prepared, model, output, scratch):
             raise ValueError("S1 model file hash changed")
     output.mkdir(parents=True, exist_ok=False)
     settings = {"model": str(model), "eos_ids": manifest["eos_ids"]}
+    candidate = None
+    if weights is not None:
+        from v18_s1_cuda_weights import verified_plan
+
+        candidate = verified_plan(weights, model)
+        settings["weights"] = candidate
     atomic_json(
         output / "plan.json",
         {
@@ -171,10 +181,13 @@ def measure(prepared, model, output, scratch):
             "toolenv_calls": 0,
             "training": False,
             "evaluation_only": True,
+            "candidate": candidate,
         },
     )
     results = []
-    watchdog = HardWatchdog(CudaDecision, settings, seconds=30)
+    watchdog = HardWatchdog(
+        CudaDecision, settings, seconds=30, startup=1200 if candidate else 600
+    )
     try:
         with (output / "steps.jsonl").open("x") as handle:
             for index, row in enumerate(rows):
@@ -246,5 +259,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("prepared", "model", "output", "scratch"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--weights", type=Path)
     args = parser.parse_args()
-    measure(args.prepared, args.model, args.output, args.scratch)
+    measure(args.prepared, args.model, args.output, args.scratch, args.weights)

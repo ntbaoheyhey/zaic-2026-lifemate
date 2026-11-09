@@ -25,6 +25,7 @@ class WiseFTTests(unittest.TestCase):
         main = torch.tensor([6.0, 8.0], dtype=torch.float16)
         second = torch.tensor([-2.0, 2.0], dtype=torch.float16)
         self.assertTrue(torch.equal(interpolate(base, main, None, (1, 0)), main))
+        self.assertTrue(torch.equal(interpolate(base, main, None, (0, 0)), base))
         self.assertTrue(
             torch.equal(
                 interpolate(base, main, second, (0.5, 0.5)),

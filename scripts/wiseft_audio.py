@@ -18,6 +18,7 @@ from submission_runtime import HardWatchdog
 from lifemate.run_io import atomic_json
 
 VARIANTS = {
+    "base": (0.0, 0.0),
     "a050": (0.5, 0.0),
     "a070": (0.7, 0.0),
     "a085": (0.85, 0.0),
@@ -80,8 +81,13 @@ class TensorMixer:
         if variant != self.current:
             with torch.no_grad():
                 for name, parameter in self.parameters.items():
-                    base = self.maps["base"][name].get_tensor(name).to(torch.float16)
                     main = self.maps["main"][name].get_tensor(name)
+                    # Soup has zero base coefficient; avoid paging a third model.
+                    base = (
+                        self.maps["base"][name].get_tensor(name).to(torch.float16)
+                        if sum(coefficients) < 1
+                        else main
+                    )
                     second = (
                         self.maps["second"][name].get_tensor(name)
                         if coefficients[1]
