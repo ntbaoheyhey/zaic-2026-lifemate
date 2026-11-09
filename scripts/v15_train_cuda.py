@@ -187,7 +187,7 @@ def train(args):
         ],
         config["lora"]["keys"],
         32,
-        32,
+        config["num_layers"],
     )
     model = get_peft_model(
         model,
@@ -243,7 +243,7 @@ def train(args):
         "modules": modules,
         "progress": progress,
         "quality_claim": False,
-        "epoch_gate_required": True,
+        "epoch_gate_required": config.get("recipe") != "v18-T1",
         "input_files": len(manifest["files_sha256"]),
     }
     atomic_json(args.output / "run.json", record)
@@ -283,10 +283,19 @@ def train(args):
         random.seed(config["seed"])
         torch.manual_seed(config["seed"])
         torch.cuda.manual_seed_all(config["seed"])
-    total = math.ceil(len(examples) / config["accumulation"]) * config["epochs"]
+    total = (
+        config["optimizer_updates"]
+        if config.get("recipe") == "v18-T1"
+        else math.ceil(len(examples) / config["accumulation"]) * config["epochs"]
+    )
+    if progress["optimizer_updates"] >= total:
+        raise ValueError("The fixed training budget is already complete")
     skipped_streak = 0
     try:
-        while progress["epoch"] < args.through_epoch:
+        while (
+            progress["epoch"] < args.through_epoch
+            and progress["optimizer_updates"] < total
+        ):
             if time.monotonic() - started >= args.seconds:
                 break
             order = epoch_order(len(examples), config["seed"], progress["epoch"])
@@ -362,7 +371,10 @@ def train(args):
             )
             record["checkpoint"] = checkpoint.name
         record["status"] = (
-            "epoch-complete"
+            "complete"
+            if config.get("recipe") == "v18-T1"
+            and progress["optimizer_updates"] == total
+            else "epoch-complete"
             if progress["epoch"] == args.through_epoch
             else "time-boundary"
         )
