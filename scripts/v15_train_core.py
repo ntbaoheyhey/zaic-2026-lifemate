@@ -7,6 +7,11 @@ import random
 
 
 def validate_config(config):
+    if config.get("recipe") == "v18-T1":
+        from v18_train_core import validate_config as validate_t1
+
+        validate_t1(config)
+        return
     if (
         config["epochs"] != 3
         or config["max_seq_length"] != 16384
@@ -55,7 +60,8 @@ def validate_rows(rows, config):
             or row["prompt_tokens"] + 256 > 16384
             or not 0 < row["completion_tokens"] <= 256
             or not row["completion"].endswith("<|im_end|>")
-            or row["input_mode"] != "gold"
+            or row["input_mode"]
+            not in ({"gold", "asr"} if config.get("recipe") == "v18-T1" else {"gold"})
         ):
             raise ValueError("Invalid complete response-only sequence")
 
