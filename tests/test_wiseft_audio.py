@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from wiseft_audio import interpolate
+from wiseft_audio import copy_soup, interpolate
 
 
 class WiseFTTests(unittest.TestCase):
@@ -46,6 +46,59 @@ class WiseFTTests(unittest.TestCase):
             interpolate(torch.ones(2), torch.ones(3), None, (0.5, 0))
         with self.assertRaises(ValueError):
             interpolate(torch.ones(2), torch.ones(2), None, (1.5, 0))
+
+    def test_soup_chunks_preserve_bits_and_bound_temporary_inputs(self):
+        from unittest.mock import patch
+
+        import torch
+
+        generator = torch.Generator().manual_seed(2026)
+        for shape in ((73,), (17, 29), (3, 11, 13), ()):
+            for dtype in (torch.float16, torch.bfloat16):
+                main = (torch.randn(shape, generator=generator) * 100).to(dtype)
+                second = (torch.randn(shape, generator=generator) * 100).to(dtype)
+                expected = interpolate(main, main, second, (0.5, 0.5))
+                actual = torch.empty_like(main)
+                sizes = []
+
+                def observe(base, main, second, coefficients, sizes=sizes):
+                    sizes.append(main.numel())
+                    return interpolate(base, main, second, coefficients)
+
+                with patch("wiseft_audio.interpolate", side_effect=observe):
+                    copy_soup(actual, main, second, chunk_elements=23)
+                self.assertTrue(
+                    torch.equal(actual.view(torch.int16), expected.view(torch.int16))
+                )
+                self.assertLessEqual(max(sizes), 23)
+
+    def test_soup_chunks_preserve_strided_views_and_half_extremes(self):
+        import torch
+
+        main = torch.tensor(
+            [65504, -65504, 0, -0.0, 2**-24, -(2**-24), 1, -1], dtype=torch.float16
+        )
+        main = main.repeat(11, 1).T
+        second = main.flip(0)
+        storage = torch.full((11, 8), 42.0, dtype=torch.float16)
+        actual = storage.T
+        expected = interpolate(main, main, second, (0.5, 0.5))
+        copy_soup(actual, main, second, chunk_elements=7)
+        self.assertTrue(
+            torch.equal(
+                actual.contiguous().view(torch.int16),
+                expected.contiguous().view(torch.int16),
+            )
+        )
+
+    def test_soup_rejects_shape_or_budget_before_mutating(self):
+        import torch
+
+        actual = torch.full((3, 4), 42.0)
+        for second, budget in ((torch.zeros(3, 5), 8), (torch.zeros(3, 4), 0)):
+            with self.assertRaises(ValueError):
+                copy_soup(actual, torch.zeros(3, 4), second, chunk_elements=budget)
+            self.assertTrue(torch.equal(actual, torch.full((3, 4), 42.0)))
 
 
 class BatchRuntimeTests(unittest.TestCase):

@@ -42,6 +42,35 @@ def interpolate(base, main, second, coefficients):
     return result.to(main.dtype)
 
 
+def copy_soup(parameter, main, second, *, chunk_elements=4 * 1024 * 1024):
+    """Copy the same FP32 soup arithmetic with bounded temporary tensors."""
+    if (
+        chunk_elements < 1
+        or parameter.shape != main.shape
+        or main.shape != second.shape
+    ):
+        raise ValueError("Invalid soup shape or chunk bound")
+    if main.numel() <= chunk_elements:
+        parameter.copy_(interpolate(main, main, second, VARIANTS["soup"]))
+        return
+    row_elements = main[0].numel()
+    if row_elements > chunk_elements:
+        for index in range(main.shape[0]):
+            copy_soup(
+                parameter[index],
+                main[index],
+                second[index],
+                chunk_elements=chunk_elements,
+            )
+        return
+    rows = chunk_elements // row_elements
+    for start in range(0, main.shape[0], rows):
+        part = slice(start, start + rows)
+        parameter[part].copy_(
+            interpolate(main[part], main[part], second[part], VARIANTS["soup"])
+        )
+
+
 class TensorMixer:
     def __init__(self, model, paths):
         from safetensors import safe_open
@@ -93,8 +122,11 @@ class TensorMixer:
                         if coefficients[1]
                         else None
                     )
-                    value = interpolate(base, main, second, coefficients)
-                    parameter.copy_(value)
+                    if variant == "soup":
+                        copy_soup(parameter, main, second)
+                    else:
+                        value = interpolate(base, main, second, coefficients)
+                        parameter.copy_(value)
                     if variant == "identity" and not torch.equal(parameter.cpu(), main):
                         raise ValueError("Identity interpolation changed tensor bytes")
             torch.cuda.synchronize()
