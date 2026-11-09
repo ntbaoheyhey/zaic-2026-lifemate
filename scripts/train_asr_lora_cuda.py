@@ -161,6 +161,24 @@ def warm_start_evidence(checkpoint, provenance):
     }
 
 
+def verify_warm_start_adapter(model, config, modules):
+    """Compare installed LoRA layers; PEFT can shorten saved target suffixes."""
+    adapter = model.peft_config["default"]
+    adapted = {
+        name
+        for name, layer in model.get_base_model().named_modules()
+        if "default" in getattr(layer, "lora_A", {})
+    }
+    if (
+        adapter.r != config["rank"]
+        or adapter.lora_alpha != config["alpha"]
+        or adapter.lora_dropout != config["dropout"]
+        or adapted != set(modules)
+    ):
+        raise ValueError("ASR2 adapter configuration differs from the frozen recipe")
+    return sorted(adapted)
+
+
 def smoke_control(stop_after, step, control):
     if stop_after is not None and step >= stop_after:
         control.should_training_stop = True
@@ -289,16 +307,9 @@ def train(args):
     )
     if warm_start:
         model = PeftModel.from_pretrained(model, warm_start, is_trainable=True)
-        adapter = model.peft_config["default"]
-        if (
-            adapter.r != config["rank"]
-            or adapter.lora_alpha != config["alpha"]
-            or adapter.lora_dropout != config["dropout"]
-            or set(adapter.target_modules) != set(modules)
-        ):
-            raise ValueError(
-                "ASR2 adapter configuration differs from the frozen recipe"
-            )
+        provenance["warm_start"]["adapted_modules"] = verify_warm_start_adapter(
+            model, config, modules
+        )
     else:
         model = get_peft_model(
             model,
