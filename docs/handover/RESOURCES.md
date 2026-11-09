@@ -1,6 +1,10 @@
 # LifeMate resources
 
-- Current BEST release: outputs/release/pipeline-03/; exact retained Kaggle MMR package.
+Current state, 2026-11-09: the user retired the old Docker pipeline; it is not the official submission pipeline. All three remaining LifeMate images and the old pipeline-03 tar were removed. Current BEST is recorded in research/lifemate/BEST.json; source package outputs/handoff/v17/c19-release and canonical model weights remain. W1-a050 leads on public and awaits its A152 guard. The unbuilt Solution 2 skeleton remains in outputs/release/v18-solution2-skeleton. Cleanup evidence and recovery: outputs/handoff/cleanup-2026-11-09-deep.md.
+
+## Historical resources below are not current submission instructions
+
+- Historical BEST release: outputs/release/pipeline-03/; exact retained Kaggle MMR package.
 - Docker image: lifemate:pipeline-03-main-mmr; linux/amd64.
 - Image ID: sha256:ee8f9579f2e2833acc0f3cdc527e6ff5f69903176a081df234630e0f5e630730.
 - Package SHA-256: fc8032bb493da4d6537b9360c53db8b82d0a644ed2d18223b5b4b72769bdd85f; all68 measured files verified.

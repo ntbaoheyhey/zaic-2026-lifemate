@@ -1,5 +1,7 @@
 # Luật dung lượng Mac (P và R) — `research/lifemate/disk-policy.md`
 
+> User override, 2026-11-09: the old Docker pipeline is abandoned and is not the official submission pipeline. Its images, build cache and tar may be removed; earlier instructions to preserve pipeline-01/pipeline-03 shipping images or tar no longer apply. Preserve current BEST sources, canonical weights, every retained checkpoint, active jobs and the unbuilt Solution 2 skeleton. Rebuild a Docker runtime only when needed for the measured final winner. Evidence: `outputs/handoff/cleanup-2026-11-09-deep.md`.
+
 > Một bộ luật duy nhất về đĩa cho cả P và R. File này **khớp với mục 3 của `codex-v8.2-phan-luong.md` và mở rộng mục đó** (cùng ngưỡng 120 và 60, thêm mức 200 để dọn sớm). Chỗ nào hai file nói khác nhau thì theo file này. P và R nhận file qua INBOX, không cần dán tay.
 
 ## 1. Ngưỡng dung lượng trống (đơn vị GB = GiB, đo bằng `df -g /System/Volumes/Data`)
