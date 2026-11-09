@@ -6,6 +6,7 @@ import json
 import multiprocessing
 import sys
 import time
+import traceback
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -135,7 +136,27 @@ class WiseSample(RetrievalSample):
 def worker_loop(connection, settings, factory=WiseSample):
     try:
         started = time.monotonic()
-        handler = factory(settings)
+        try:
+            handler = factory(settings)
+        except Exception as error:  # noqa: BLE001 -- isolated startup boundary
+            frames = traceback.extract_tb(error.__traceback__)[-3:]
+            connection.send(
+                {
+                    "ready": False,
+                    "startup_error": {
+                        "type": type(error).__name__,
+                        "frames": [
+                            {
+                                "file": Path(frame.filename).name,
+                                "line": frame.lineno,
+                                "function": frame.name,
+                            }
+                            for frame in frames
+                        ],
+                    },
+                }
+            )
+            return
         connection.send({"ready": True, "load_seconds": time.monotonic() - started})
         while True:
             message = connection.recv()
@@ -176,7 +197,10 @@ class WiseWatchdog(HardWatchdog):
                 raise RuntimeError("Model startup exceeded startup budget")
             ready = self.connection.recv()
             if not ready.get("ready"):
-                raise RuntimeError("Worker failed to initialize")
+                raise RuntimeError(
+                    "Worker failed to initialize: "
+                    + json.dumps(ready.get("startup_error", {}), sort_keys=True)
+                )
             self.load_seconds.append(ready["load_seconds"])
         except BaseException:
             super().close()

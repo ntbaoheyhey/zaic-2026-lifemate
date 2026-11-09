@@ -48,6 +48,38 @@ class WiseFTTests(unittest.TestCase):
 
 
 class BatchRuntimeTests(unittest.TestCase):
+    def test_startup_failure_is_reported_without_exception_payload(self):
+        import json
+
+        from wiseft_audio import worker_loop
+
+        class Connection:
+            def __init__(self):
+                self.sent = []
+                self.closed = False
+
+            def send(self, value):
+                self.sent.append(value)
+
+            def close(self):
+                self.closed = True
+
+        def missing_module(settings):
+            raise ModuleNotFoundError("private sample or credential text")
+
+        connection = Connection()
+        worker_loop(connection, {}, factory=missing_module)
+        self.assertTrue(connection.closed)
+        self.assertEqual(len(connection.sent), 1)
+        result = connection.sent[0]
+        self.assertFalse(result["ready"])
+        self.assertEqual(result["startup_error"]["type"], "ModuleNotFoundError")
+        self.assertEqual(
+            result["startup_error"]["frames"][-1]["function"], "missing_module"
+        )
+        self.assertNotIn("private sample", json.dumps(result))
+        self.assertNotIn(str(Path(__file__).parent), json.dumps(result))
+
     def test_reuses_root_within_panel_and_restarts_between_splits(self):
         from unittest.mock import patch
 
