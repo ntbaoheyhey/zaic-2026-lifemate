@@ -29,6 +29,7 @@ from v15_train_core import (
     validate_progress,
     validate_rows,
 )
+from v18_train_core import checkpoint_due
 
 from lifemate.data import read_jsonl
 from lifemate.run_io import atomic_json
@@ -83,6 +84,8 @@ def save_checkpoint(model, optimizer, scaler, output, progress, provenance):
         },
     )
     temporary.rename(target)
+    if provenance["config"].get("checkpoint_policy", {}).get("retain_all") is True:
+        return target
     # Retain epoch boundaries and two latest continuation states, within this run.
     checkpoints = sorted(output.glob("checkpoint-??????-??????"))
     for old in checkpoints[:-2]:
@@ -113,6 +116,8 @@ def train(args):
         raise ValueError(
             "Training budget must leave time for checkpoint export and panels"
         )
+    if config.get("id") == "T1-pilot" and args.seconds > 10800:
+        raise ValueError("T1 pilot training is capped at three hours plus setup")
     if torch.cuda.device_count() != 2 or any(
         torch.cuda.get_device_name(i) != "Tesla T4" for i in range(2)
     ):
@@ -248,6 +253,11 @@ def train(args):
     }
     atomic_json(args.output / "run.json", record)
     started = time.monotonic()
+    protected_checkpoints = bool(config.get("checkpoint_policy"))
+    previous_seconds = progress.get("training_seconds", 0.0)
+    if protected_checkpoints:
+        progress.setdefault("training_seconds", previous_seconds)
+        progress.setdefault("last_checkpoint_seconds", 0.0)
     # Exercise the actual longest sequence and every requested adapter before
     # spending an epoch. Do not step the optimizer or advance the data cursor.
     longest = max(range(len(examples)), key=lambda i: len(examples[i][0]))
@@ -352,9 +362,18 @@ def train(args):
             with (args.output / "updates.jsonl").open("a") as f:
                 f.write(json.dumps(event) + "\n")
             print(json.dumps(event), flush=True)
-            if not skipped and (
-                progress["optimizer_updates"] % 25 == 0 or progress["cursor"] == 0
-            ):
+            if protected_checkpoints:
+                progress["training_seconds"] = (
+                    previous_seconds + time.monotonic() - started
+                )
+                save_due = checkpoint_due(config, progress, skipped=skipped)
+            else:
+                save_due = not skipped and (
+                    progress["optimizer_updates"] % 25 == 0 or progress["cursor"] == 0
+                )
+            if save_due:
+                if protected_checkpoints:
+                    progress["last_checkpoint_seconds"] = progress["training_seconds"]
                 checkpoint = save_checkpoint(
                     model, optimizer, scaler, args.output, progress, provenance
                 )
@@ -366,6 +385,12 @@ def train(args):
                     "Eight consecutive overflows; preserve last valid state and audit"
                 )
         if progress["optimizer_updates"] > 0:
+            current_name = f"checkpoint-{progress['optimizer_updates']:06d}-{progress['attempts']:06d}"
+            if protected_checkpoints and not (args.output / current_name).exists():
+                progress["training_seconds"] = (
+                    previous_seconds + time.monotonic() - started
+                )
+                progress["last_checkpoint_seconds"] = progress["training_seconds"]
             checkpoint = save_checkpoint(
                 model, optimizer, scaler, args.output, progress, provenance
             )
