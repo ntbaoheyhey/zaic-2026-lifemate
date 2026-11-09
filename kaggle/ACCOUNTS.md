@@ -1,3 +1,18 @@
+# Kaggle account pool — current v18.1 status
+
+User authorization on 09 November 2026 extends the team pool to acc1–acc10. The two new credentials use the existing ignored account mapping and separate external credential directories, with directory mode 0700 and token mode 0600. No token or account identity is stored in tracked files.
+
+| Account | Authentication | CUDA verification | Remaining GPU hours at 15:10 VN |
+|---|---|---|---:|
+| acc9 | Valid | T4×2, tensor operation and Internet PASS | 29.99209 |
+| acc10 | Valid | T4×2, tensor operation and Internet PASS | 29.99232 |
+
+Existing private main200 and B1 model-source notebooks currently return403 to both new accounts. Source-dependent jobs must wait for access within the competition group; runtime verification alone does not establish dataset or notebook access.
+
+Both private smoke notebooks have verified Editor access for Zalo AI Challenge 2026. Owner-view group names are redacted on these accounts; an existing group account verified the canonical group and cross-account access. Combined smoke cost was 0.01559 GPU hours by exclusive-account quota difference. Each new job still requires fresh quota, source access and idle-account checks under the shared claim lock.
+
+Evidence is kept in the ignored registration, source-access and launch receipts under outputs/handoff/v18. Historical snapshots below do not restrict the current authorized pool.
+
 # Kaggle — v11, snapshot 05/11/2026 08:15 VN
 
 Pool acc1–acc8 dùng chung qua mkdir lock và claims atomic; P tối đa3 tài khoản.
