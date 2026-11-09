@@ -12,12 +12,42 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from v18_s1_v2 import (
     batches,
+    linear_runtime,
     prepare_records,
     read_trajectories,
     score_batch,
     summarize,
     validate_authorization,
 )
+
+
+class LinearRuntimeTests(unittest.TestCase):
+    def test_requested_fla_cannot_silently_fall_back(self):
+        def kernel():
+            pass
+
+        def convolution():
+            pass
+
+        kernel.__module__ = "fla.ops.gated_delta_rule"
+        convolution.__module__ = "fla_conv_runtime"
+        layer = type("Qwen3_5GatedDeltaNet", (), {})()
+        layer.chunk_gated_delta_rule = kernel
+        layer.causal_conv1d_fn = convolution
+        model = SimpleNamespace(modules=lambda: [layer])
+        self.assertEqual(len(linear_runtime(model, "fla")["layers"]), 1)
+        layer.causal_conv1d_fn = None
+        with self.assertRaisesRegex(ValueError, "not active"):
+            linear_runtime(model, "fla")
+        self.assertIsNone(
+            linear_runtime(model, "reference")["layers"][0]["causal_conv1d_fn"]
+        )
+        layer.causal_conv1d_fn = convolution
+        kernel.__module__ = "transformers.reference"
+        with self.assertRaisesRegex(ValueError, "not active"):
+            linear_runtime(model, "fla")
+        with self.assertRaisesRegex(ValueError, "not active"):
+            linear_runtime(SimpleNamespace(modules=list), "fla")
 
 
 class CharacterTokenizer:

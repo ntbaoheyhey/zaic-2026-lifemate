@@ -313,8 +313,37 @@ def summarize(records):
     return result
 
 
+def linear_runtime(model, requested):
+    """Record actual layer kernels and refuse a silently degraded FLA request."""
+    layers = []
+    for module in model.modules():
+        if type(module).__name__ != "Qwen3_5GatedDeltaNet":
+            continue
+        kernels = {
+            name: getattr(getattr(module, name, None), "__module__", None)
+            for name in ("causal_conv1d_fn", "chunk_gated_delta_rule")
+        }
+        layers.append(kernels)
+    if requested == "fla" and (
+        not layers
+        or any(
+            row["causal_conv1d_fn"] != "fla_conv_runtime"
+            or not (row["chunk_gated_delta_rule"] or "").startswith("fla.")
+            for row in layers
+        )
+    ):
+        raise ValueError("Requested FLA scoring kernels are not active on every layer")
+    return {"requested": requested, "layers": layers}
+
+
 def measure(
-    prepared, model_path, output, weights=None, batch_size=2, batch_tokens=16384
+    prepared,
+    model_path,
+    output,
+    weights=None,
+    batch_size=2,
+    batch_tokens=16384,
+    linear_kernels="reference",
 ):
     from lifemate.backends import TransformersBackend
 
@@ -338,9 +367,16 @@ def measure(
             raise ValueError("Pinned model file changed")
     output.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
+    if linear_kernels not in ("reference", "fla"):
+        raise ValueError("Unknown linear scoring runtime")
+    if linear_kernels == "fla":
+        from fla_conv_runtime import install_fla_convolution
+
+        install_fla_convolution()
     backend = TransformersBackend(
         model_path, precision="float16", cuda_attention="memory-efficient"
     )
+    runtime = linear_runtime(backend.model, linear_kernels)
     candidate = None
     if weights:
         from v18_s1_cuda_weights import apply_candidate, verified_plan
@@ -366,6 +402,7 @@ def measure(
             "batch_size": batch_size,
             "batch_tokens": batch_tokens,
             "context_limit": 16384,
+            "linear_runtime": runtime,
         },
     )
     results = []
@@ -398,6 +435,7 @@ def measure(
         {
             "summary": summarize(results),
             "load_seconds": load_seconds,
+            "linear_runtime": runtime,
             "scoring_seconds": time.monotonic() - inference_started,
             "total_seconds": time.monotonic() - started,
             "generation_calls": 0,
@@ -427,6 +465,9 @@ if __name__ == "__main__":
     scoring.add_argument("--weights", type=Path)
     scoring.add_argument("--batch-size", type=int, default=2)
     scoring.add_argument("--batch-tokens", type=int, default=16384)
+    scoring.add_argument(
+        "--linear-kernels", choices=("reference", "fla"), default="reference"
+    )
     args = parser.parse_args()
     if args.command == "prepare":
         prepare(args.parent, args.tokenizer, args.reference, args.output)
@@ -438,4 +479,5 @@ if __name__ == "__main__":
             args.weights,
             args.batch_size,
             args.batch_tokens,
+            args.linear_kernels,
         )

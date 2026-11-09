@@ -1,12 +1,12 @@
-V19 governs;BEST remains a035 public32.65/A15235.093463.
-GAP90 is complete;38/40 H150 failures are model errors.
-B1/B2 already tested complete aligned data;do not repeat.
-Approved F-C44 covers11 apps/all34 tools;44 CPU reference replays pass.
-F-C teacher notebook is ready;no teacher quality or training measured.
-Integrated1540 tests pass with25 skips;Ruff passes.
-Acc10 runs a025/a015 public634+A152;private/group Editor verified.
-Acc3 soup guard,acc7 a060 guard andacc9 S1v2 retry02 run at05:56VN.
-All4 GPU slots occupied;next status check06:16VN.
-Timeout diagnostic is ready on64 fixed IDs:13 hard+51 budget stops.
-S1v2 selection awaits public alpha ordering;no packaging before14Nov12:00.
-Next launch timeout after a free slot,then eligible S1/F-C work.
+V19 governs; BEST stays a035 public32.65/A15235.093463.
+A060 guard33.499896 fails; soup39.795322 remains public-disaster rejected.
+Acc10 low-alpha andacc9 S1v2 reference were running at06:23VN.
+Timeout diagnostic acc3 andapproved F-C44 acc7 are submitted privately.
+Both new notebooks have verified Zalo AI Challenge2026 Editor access.
+S1v2 reference429/604 takes3972 seconds; alpha selector is blocked.
+Pinned FLA convolution repair passes1541 tests and9 tiny-model checks.
+A12-trajectory CUDA runtime probe is being prepared for the next free slot.
+F-C teacher andlow-alpha public results remain pending.
+Dialogue-contrast andASR-number CPU audits do not justify new training.
+Next collect current jobs,then run the preregistered S1 runtime probe.
+No packaging before14Nov12:00; no long training before public gates.

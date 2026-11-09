@@ -36,8 +36,9 @@ class CandidateProvenanceTests(unittest.TestCase):
                 },
             }
             path = root / "plan.json"
-            path.write_text(json.dumps(plan))
-            self.assertEqual(verified_plan(path, main)["variant"], "a050")
+            for variant in ("a035", "a050", "a070"):
+                path.write_text(json.dumps({**plan, "variant": variant}))
+                self.assertEqual(verified_plan(path, main)["variant"], variant)
             for key, value in (
                 ("base_revision", "different"),
                 ("evaluation_only", False),

@@ -11,7 +11,8 @@ def verified_plan(path, main):
     export = json.loads((main / "run.json").read_text())
     if (
         plan.get("evaluation_only") is not True
-        or plan.get("variant") not in {"base", "a050", "a070", "a085", "soup", "t1"}
+        or plan.get("variant")
+        not in {"base", "a035", "a050", "a070", "a085", "soup", "t1"}
         or plan.get("main_export_sha256") != digest(main / "run.json")
         or plan.get("base_model") != export["base_model"]
         or plan.get("base_revision") != export["base_revision"]
