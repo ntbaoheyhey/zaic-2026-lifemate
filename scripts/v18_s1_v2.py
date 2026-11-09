@@ -174,6 +174,25 @@ def batches(records, max_batch_tokens=16384, max_batch_size=2):
         yield batch
 
 
+def read_trajectories(path):
+    """Read transcript records keyed by source and panel, not dataset row ID."""
+    records = [
+        json.loads(line) for line in path.read_text().splitlines() if line.strip()
+    ]
+    keys = []
+    for record in records:
+        source, panel = record.get("source_id"), record.get("panel")
+        if not isinstance(source, str) or not source or panel not in ("ORIG", "RN"):
+            raise ValueError("Invalid trajectory source or panel")
+        keys.append((source, panel))
+    if len(keys) != len(set(keys)):
+        raise ValueError("Duplicate trajectory source and panel")
+    panels = [{source for source, p in keys if p == panel} for panel in ("ORIG", "RN")]
+    if not panels[0] or panels[0] != panels[1]:
+        raise ValueError("Require matching ORIG/RN trajectory sources")
+    return records
+
+
 def score_batch(model, records, *, eos_ids, call_token, pad_token, head_chunk=64):
     """One transformer pass; chunk the vocabulary projection to bound memory."""
     import torch
@@ -306,7 +325,7 @@ def measure(
         or digest(prepared / "trajectories.jsonl") != manifest["trajectories_sha256"]
     ):
         raise ValueError("Private evaluation authorization or trajectory hash changed")
-    records = read_jsonl(prepared / "trajectories.jsonl")
+    records = read_trajectories(prepared / "trajectories.jsonl")
     if len(records) != 604 or any(
         sum(r["panel"] == p for r in records) != 302 for p in ("ORIG", "RN")
     ):

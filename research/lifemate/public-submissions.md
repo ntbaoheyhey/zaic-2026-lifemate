@@ -71,8 +71,14 @@ Người dùng xác nhận qua ảnh leaderboard: PIPELINE-01 đạt **22.59000*
 
 | v17-c19-partial-capability-01 | Handle each independent request clause with its available tools on C1; A152 33.847118 (+1.315789) | Validated 634/634; zero fills; user-reported submission; +0.13 vs prior public | `8d788f1ee4f7366d5238eded324591e6465459c87555aa6438c069a1bd6e35e8` | 29.81000 (user reported) |
 
-| v18-w1-a050-01 | Fixed weight interpolation; C1+C19+ASR2 unchanged | 634/634,zero fills; A152 pending | `71a24a6279abd8ce856e8d99de0f09b1d81b101e69637cc973e2051926cf4a04` | 31.51000 (user screenshot; a050 mapping explicitly confirmed) |
+| v18-w1-a050-01 | Fixed weight interpolation; C1+C19+ASR2 unchanged | 634/634,zero fills; A152 33.777673 | `71a24a6279abd8ce856e8d99de0f09b1d81b101e69637cc973e2051926cf4a04` | 31.51000 (user screenshot; a050 mapping explicitly confirmed) |
 
-| v18-w1-a085-01 | Fixed weight interpolation; C1+C19+ASR2 unchanged | 634/634,zero fills; A152 pending | `dd827a2b47d3bb6d06dac1267af39f281868ffcf84dcd34ea1403daa825c7f7c` | 30.10000 (user screenshot; a050 mapping explicitly confirmed) |
+| v18-w1-a085-01 | Fixed weight interpolation; C1+C19+ASR2 unchanged | 634/634,zero fills; A152 34.168755 | `dd827a2b47d3bb6d06dac1267af39f281868ffcf84dcd34ea1403daa825c7f7c` | 30.10000 (user screenshot; a050 mapping explicitly confirmed) |
 
-| v18-w1-a070-01 | Fixed weight interpolation; C1+C19+ASR2 unchanged | 634/634,zero fills; A152 pending | `4372eaa55f078b5afb5465d204dcb65b7aa63d9306de0f49bfe5775831b763b7` | 30.10000 (user screenshot; a050 mapping explicitly confirmed) |
+| v18-w1-a070-01 | Fixed weight interpolation; C1+C19+ASR2 unchanged | 634/634,zero fills; A152 33.960422 | `4372eaa55f078b5afb5465d204dcb65b7aa63d9306de0f49bfe5775831b763b7` | 30.10000 (user screenshot; a050 mapping explicitly confirmed) |
+
+10Nov2026: W1-a050 is promoted to BEST after its A152 guard scores33.777673 with16 empty,3 T4 timeouts and zero execution errors;7 sources improve and8 regress versus C19. Public31.51000 remains the previously user-reported score. New validated634-row zero-fill probes a035 and a060 await user upload and scores. A035 guard35.093463 passes;13 public T4 timeouts are disclosed under the explicit direct-public v18.2 authorization. A060 has6 public timeouts and its A152 guard is running. Soup is not for submission because125 public outputs are empty. No new portal score is inferred.
+
+| v18-w1-a035-01 | Fixed global interpolation; direct-public v18.2 probe | 634/634, zero fills; 13 T4 timeouts | `fac3e3e26674db9ffe8cdb082f3196f2a137428c3670f45fa2d70db176c3c066` | Pending user upload and score |
+
+| v18-w1-a060-01 | Fixed global interpolation; direct-public v18.2 probe | 634/634, zero fills; 6 T4 timeouts | `9e7f0ef018db49ec5347cf8462485663988124e4a086fe091a8d97e8d388afef` | Pending user upload and score |

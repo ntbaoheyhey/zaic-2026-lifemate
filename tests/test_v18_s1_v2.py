@@ -1,7 +1,9 @@
 """Causal transcript reuse and logit-only S1 metric contracts."""
 
 import copy
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
@@ -11,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from v18_s1_v2 import (
     batches,
     prepare_records,
+    read_trajectories,
     score_batch,
     summarize,
     validate_authorization,
@@ -63,6 +66,28 @@ def pairs():
 
 
 class TranscriptTests(unittest.TestCase):
+    def test_prepared_transcripts_round_trip_without_dataset_id(self):
+        original = pairs()
+        for row in original:
+            row["panel"] = "ORIG"
+            row["id"] += ":original"
+        records = prepare_records(original + pairs(), CharacterTokenizer())
+        self.assertTrue(all("id" not in row for row in records))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "trajectories.jsonl"
+
+            def write(rows):
+                path.write_text("\n".join(json.dumps(row) for row in rows) + "\n")
+
+            write(records)
+            self.assertEqual(read_trajectories(path), records)
+            write(records + [records[0]])
+            with self.assertRaisesRegex(ValueError, "Duplicate trajectory"):
+                read_trajectories(path)
+            write(records[:1])
+            with self.assertRaisesRegex(ValueError, "matching ORIG/RN"):
+                read_trajectories(path)
+
     def test_every_gold_prefix_is_exactly_reused(self):
         rows = pairs()
         record = prepare_records(rows, CharacterTokenizer())[0]
