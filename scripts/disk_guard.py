@@ -29,6 +29,8 @@ SUFFIXES = (
     ".zip",
 )
 BEST_BASES = (
+    # v18.1 retains every adapter and optimizer checkpoint until final submission.
+    "models/ckpt",
     "models/v7-b-asr2-8bit-01",
     "models/v7-b-asr2-fp16-01",
     "models/qwen3.5-4b-4bit",

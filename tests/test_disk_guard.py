@@ -47,6 +47,32 @@ class DiskGuardTests(unittest.TestCase):
         self.assertIn("NO_NEW", level(60))
         self.assertEqual(level(59.99), "STOP_MAC_JOBS")
 
+    def test_v181_checkpoints_remain_protected_after_candidate_rejection(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, _, source = self.fixture(Path(tmp), session="R")
+            folder = root / "models/ckpt/rejected-run/step-30"
+            folder.mkdir(parents=True)
+            for name in ("adapter_model.safetensors", "optimizer.pt"):
+                path = folder / name
+                path.write_bytes(b"a" * 2**20)
+                os.utime(path, (time.time() - 10000,) * 2)
+            (root / "outputs/handoff/candidates.json").write_text(
+                json.dumps(
+                    {"candidates": [{"status": "rejected", "path": "models/ckpt"}]}
+                )
+            )
+            rows = [
+                r
+                for r in inventory(root, "R")["files"]
+                if r["path"].startswith("models/ckpt/")
+            ]
+            self.assertEqual(len(rows), 2)
+            for row in rows:
+                self.assertIn("BEST-or-live-reference", row["blocked"])
+                with self.assertRaisesRegex(ValueError, "eligible"):
+                    apply_copy(root, "R", row["path"], source)
+                self.assertTrue((root / row["path"]).is_file())
+
     def test_default_dry_run_never_changes_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             root, _, _ = self.fixture(Path(tmp))

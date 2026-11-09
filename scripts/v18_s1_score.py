@@ -124,6 +124,8 @@ def combine(prepared, directories, output):
             )
         ):
             raise ValueError("S1 chunks changed model, scorer or runtime")
+        if plans and plan.get("weight_receipt") != plans[0].get("weight_receipt"):
+            raise ValueError("S1 chunks changed candidate weight provenance")
         chunk = plan["chunk_index"]
         if chunk in seen_chunks:
             raise ValueError("Duplicate S1 chunk")
@@ -157,6 +159,7 @@ def combine(prepared, directories, output):
         "local_only": True,
         "upload_allowed": False,
         "model_export_sha256": plans[0]["model_export_sha256"],
+        "weight_receipt": plans[0].get("weight_receipt"),
         "prepared_report_sha256": digest(prepared / "report.json"),
         "summary": summarize(list(records.values())),
         "chunks": [
@@ -176,6 +179,7 @@ def measure(
     first_decisions=False,
     chunk_index=0,
     chunk_count=1,
+    weight_plan=None,
 ):
     """The caller must hold the shared Mac model lock for this worker PID."""
     import mlx.core as mx
@@ -222,6 +226,12 @@ def measure(
     for name, sha in exported["files_sha256"].items():
         if digest(model_path / name) != sha:
             raise ValueError("Selected model file hash changed: " + name)
+    model, tokenizer = load(str(model_path))
+    weight_receipt = None
+    if weight_plan is not None:
+        from v18_s1_weights import apply_weights
+
+        weight_receipt = apply_weights(model, model_path, weight_plan)
     output.mkdir(parents=True)
     atomic_json(
         output / "plan.json",
@@ -230,6 +240,7 @@ def measure(
             "local_only": True,
             "upload_allowed": False,
             "model_export_sha256": digest(model_path / "run.json"),
+            "weight_receipt": weight_receipt,
             "prepared_report_sha256": digest(prepared / "report.json"),
             "precision": "MLX FP16, unquantized main200 tensors",
             "probability_normalization": "FP32 softmax over generator logprobs",
@@ -245,7 +256,6 @@ def measure(
             "limitations": "Apple MLX backend; E1 still requires the CUDA S2 and S3 gates",
         },
     )
-    model, tokenizer = load(str(model_path))
     from mlx.utils import tree_flatten
 
     dtypes = {str(v.dtype) for _, v in tree_flatten(model.parameters())}
@@ -389,6 +399,7 @@ if __name__ == "__main__":
     parser.add_argument("--first-decisions", action="store_true")
     parser.add_argument("--chunk-index", type=int, default=0)
     parser.add_argument("--chunk-count", type=int, default=1)
+    parser.add_argument("--weight-plan", type=Path)
     parser.add_argument("--combine", type=Path, nargs="+")
     args = parser.parse_args()
     if args.combine:
@@ -402,6 +413,7 @@ if __name__ == "__main__":
             args.first_decisions,
             args.chunk_index,
             args.chunk_count,
+            args.weight_plan,
         )
     else:
         parser.error("Measurement requires --model")

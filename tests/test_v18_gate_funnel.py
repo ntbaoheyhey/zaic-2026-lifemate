@@ -222,6 +222,14 @@ class GatesTest(unittest.TestCase):
             result = combine(prepared, folders[::-1], root / "aggregate.json")
             self.assertEqual(result["summary"]["RN"]["steps"], 3)
             self.assertEqual(result["summary"]["ORIG"]["tool_accuracy"], 100)
+            changed_plan = json.loads((folders[0] / "plan.json").read_text())
+            changed_plan["weight_receipt"] = {"variant": "a050"}
+            (folders[0] / "plan.json").write_text(json.dumps(changed_plan))
+            changed_report = json.loads((folders[0] / "report.json").read_text())
+            changed_report["plan_sha256"] = digest(folders[0] / "plan.json")
+            (folders[0] / "report.json").write_text(json.dumps(changed_report))
+            with self.assertRaisesRegex(ValueError, "candidate weight provenance"):
+                combine(prepared, folders, root / "mixed-weights.json")
             (folders[0] / "steps.jsonl").write_text("")
             with self.assertRaises(ValueError):
                 combine(prepared, folders, root / "tampered.json")
