@@ -160,11 +160,14 @@ class HardWatchdog:
             self.close()
             raise
 
-    def close(self):
+    def close(self, *, final=False):
         if self.process is not None:
             if self.process.is_alive():
                 self.process.kill()  # SIGKILL; independent of Python/GPU cooperation
-            self.process.join(timeout=1)
+            # A large killed model can take longer than one second to release
+            # its threads/mappings. Only final, post-output cleanup gets this
+            # extra reaping budget; sample timeout cleanup stays at one second.
+            self.process.join(timeout=30 if final else 1)
             if self.process.is_alive():
                 raise RuntimeError("Worker did not exit after SIGKILL; stop this run")
             self.process.close()
