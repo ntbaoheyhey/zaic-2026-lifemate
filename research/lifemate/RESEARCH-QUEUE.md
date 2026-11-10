@@ -102,9 +102,9 @@ B46 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | 102whole/118
 B47 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | 12of12supported,12fresh/archived exactcallhash,0errors;R2now19whole/16partial/52unreviewed,0knownflags;no subsetchange.
 U22 | U | >=10 multi-goal bucket, gain unmeasured | CPU | DONE | 234exactreceipts/225pairs;78terminalASK/156without;0structuralfailures,12of12manualwhole-goalreviews pass;no newtasks.
 U23 | U | >=3 state-grounding bucket, gain unmeasured | CPU | DONE | 677actionguards/0unknown;all9predicatefamilies one-sided;123internalchecks stayhidden;no newtasks orR2change.
-B48 | B | >=10 label-quality bucket, gain unmeasured | primary sources | OPEN | Research complete-trajectory semantic audits with explicit unknown-state handling;derive one bounded followup from B47, no target repairs or newGPU.
+B48 | B | >=10 label-quality bucket, gain unmeasured | primary sources | DONE | CLAMBER andToolSandbox paper/code;explicit visible premises/required effects/unknown categories;B49fixed12review completed.
 
 U24 | U | >=3 state-grounding bucket, gain unmeasured | CPU | OPEN | Compare frozen65U2parents with1452pool on observed predicate coverage;no newselection or taskgeneration.
-B49 | B | >=10 label-quality bucket, gain unmeasured | CPU | OPEN | After B48, freeze12remaining unreviewed R2gold originals and separate visible premises, required effects and unresolved premises;no target repair.
+B49 | B | >=10 label-quality bucket, gain unmeasured | CPU | DONE | 12/12wholegoals supported,12fresh/prior exactcallhash,0errors;R2gold31whole/16partial/40unreviewed;noR2change.
 U25 | U | >=3 clarification bucket, gain unmeasured | CPU | OPEN | Audit all existing ambiguous TRAIN lookup results for indistinguishable non-ID attributes;no newtasks orR2change.
 B50 | B | >=10 completion bucket, gain unmeasured | CPU | OPEN | Inventory visible-state conditional requests among remaining original gold reviews;distinguish omitted actions from unsupported premises before future scope.

@@ -70,3 +70,4 @@ B47 supports12additional frozenR2gold originals with fresh exact call/hash evide
 
 U22 verifies234compositions structurally and12whole-goal reviews;78have terminalASK after the independent first goal. No new tasks orR2change;U23will census observed guard coverage.
 U23 confirms677visible action guards with0unknown provenance, but all9predicate families are one-sided;123absence checks remain internal-only. No newtasks, R2change orGPU; manifest decision remains pending.
+B48 distinguishes unknown actor premises from evaluator-state matches;B49supports12/12frozenoriginals with20calls and0errors. R2gold31whole/16partial/40unreviewed;noR2change/GPU;manifest decision pending.

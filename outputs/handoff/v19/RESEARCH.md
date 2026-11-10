@@ -780,3 +780,16 @@ Successful execution confirms41prior-return and82duplicate-log checks internally
 The measured bucket is conditional action selection, potentially part of the >=3point grounding gap; no gain or model defect is established. Existing2000task authorization is exhausted, so no counterfactual task generation, frozenR2 edit or GPU launch follows.
 Next cheap test: compare observed predicate coverage in frozen65U2parents with the full1452pool, retaining raw/action-conditioned counts separately; never call subset equivalence from matching predicates alone.
 
+
+## B48 semantic uncertainty and full-goal audit design
+[CLAMBER](https://aclanthology.org/2024.acl-long.578/) separates recognizing ambiguity from generating a useful clarification. Its [released schema](https://github.com/zt991211/CLAMBER/blob/main/README.md) records context, clarification need and question separately; it does not define LifeMate native ASK labels or justify a blanket read-before-ask rule.
+[ToolSandbox](https://aclanthology.org/2025.findings-naacl.65/) evaluates state dependencies and intermediate milestones. Its [evaluator](https://github.com/apple-aiml-research/ToolSandbox/blob/main/tool_sandbox/common/evaluation.py) uses ordered milestone matching plus forbidden-state checks; any nonzero minefield match nullifies the combined score.
+Neither evaluator-visible state nor matched terminal state proves that an agent could know a premise from its visible inputs. B42's started-versus-completed uncertainty must stay distinct from B20's confirmed omitted reread, and U23's internal duplicate checks must stay distinct from visible entity grounding.
+Derived CPU experiment B49 freezes12 of52 remaining unreviewed frozenR2gold originals by SHA256(v193-b49:id), before inspection. Each judgment maps visible premises to required effects and separately records uncertainty;12/12 whole-goal support plus exact fresh/prior calls/hash is required, without replacement or target repair.
+This addresses the measured clarification/completion bucket with an unmeasured >=10point ceiling; research does not establish an expected gain or authorize a different training recipe. No external benchmark content is imported as training data.
+
+## B49 frozen R2 premises and effects
+All12 fixed originals pass whole-goal review and fresh/prior call/hash checks with0errors across20current calls. Supported cases include strict distance branching, date arithmetic, earlier-history co-reference, fresh cross-app results, user-resolved bill choice and missing destination/value asks.
+The door-lock request excludes two doors and conditions a message only on unresolved door-open alerts; a visible unresolved motion alert does not satisfy that condition. Starting a washer is correctly treated as completing a start request, not as completing the wash.
+The feedback request provides content but no class preference between two distinct notes; lookup therefore supports asking for destination. Historical10000steps similarly does not supply the smaller requested target value.
+No new uncertainty or defect is found in this fixed sample. R2gold review coverage is31whole/16partial/40without an original review; no corpus, gate, BEST or failed-run status changes.

@@ -6,7 +6,7 @@ R2 stays fixed at 480 decisions, 39 TRAIN families and 11 apps; BEST is a035 pub
 All 2000 unseen-app task slots are consumed; no new public file is eligible.
 U22 verifies234compositions and12whole-goal reviews;78ASKs follow the independent goal.
 U23 finds677grounded action guards but all9predicate families one-sided;123absence checks stayinternal.
-R2gold has19whole/16partial/52unreviewed original parents; prior flags are outside frozenR2.
+B49supports12/12originals;R2gold has31whole/16partial/40unreviewed and no newflags.
 Next 1: handle the pending manifest decision without a duplicate request or automatic retry.
-Next 2: finish B48 semantic uncertainty research and freeze its bounded original-source review.
-Next 3: compare U23guard coverage in frozenR2 and audit ambiguous lookup evidence; no newtasks orpackaging.
+Next 2: compare U23guard coverage in frozen65R2parents against the1452pool.
+Next 3: audit ambiguous lookup evidence and inventory conditional originalgoals;no newtasks orpackaging.
