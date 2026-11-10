@@ -14,5 +14,5 @@ A1 | A | 5-10 | source reading/CPU | OPEN | Estimate n-best ASR and number/date 
 
 U4 | U | >=10 | <=1GPUh+CPU | ACTIVE | Collect acc9paraphrases;all rejections,hash20audit>=18,review frozenR2parent variants;no retry.
 R2 | U+B | >=10 | CPU then <=4GPUh | ACTIVE | Builder/finalizer prepared;freeze actual corpus after paraphrase audits,then launch before22:00VN.
-B6 | B | >=10 | CPU | OPEN | TRAIN-history reconstruction census and20hash-selected replay candidates;0heldout/publicinputs;preserve completed calls.
+B6 | B | >=10 | CPU | DONE | 172history-ID candidates;20/20original andrenamed replays,22IDs/33calls;noR2change;reserve for separately registered later recipe.
 B7 | B | >=3 | CPU | OPEN | Census no-call/irrelevance versus missing-info targets in eligibleTRAIN;do not copy APIGen empty-answer convention.

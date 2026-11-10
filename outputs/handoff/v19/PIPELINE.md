@@ -19,3 +19,5 @@ U11-fam selector is disabled after firstsample hardtimeout;no retry,no ranking c
 acc9 bounded paraphrases RUNNING;R2 frozen subset87gold parents/19B1variants/65synthetic parents covers39TRAIN families;640planned decisions including one accepted paraphrase/parent;80updates.
 
 R2 builder/finalizer prepared;only epoch-complete/exact updates/no skips is eligible. Full869train/1560integrated tests and trackedRuff pass. Final corpus still waits for paraphrase semantic audits. Approx7870training seconds is a token-linear planning estimate,not measured throughput.
+
+B6TRAIN-history IDaugmentation passes20/20replays,22IDs/33calls with inverse observation/hash parity;reserve only,does not change frozenR2. R2cannot launch until audited paraphrases andcomplete corpus hashes exist;onlyacc9teacher+acc10low-alpha currently run.
