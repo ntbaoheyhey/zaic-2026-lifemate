@@ -114,3 +114,15 @@ Visible context is not unexplored: V16-L3-A152-02 scored28.474311, delta−2.083
 ## Remaining research queue
 
 R-2.8 now proceeds to the preregistered dependency pilot. R-2.4 and R-2.6 are decided above. R-2.3 is decided above; R-2.7 awaits its fresh wording pilot. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
+
+## Runtime update — G0-A03 and a prepared B recovery
+
+A03 completed 102 optimizer updates, ten normal dynamic-scaling skips, and 112 source attempts (one epoch plus 12 rows). All 249 LoRA B matrices have nonzero norms. The complete teacher panel reaches 191/501 = 38.12375%, below the fixed 95% gate. Its observed 99 rollout sources score 10.10101 with 25 watchdog timeouts and zero execution errors. Even a perfect missing source gives a full-panel upper bound of 11, below 85. The formal report remains INCOMPLETE because the required panels were not all collected; this does not authorize G1. Preserve the final remote adapter and all measured outputs.
+
+The measured full training rate is 225.32 tokens/s including setup, or 268.54 after the first 20 attempts. Applying these rates linearly to the existing 10,287,808-token G1 manifest gives 21.28–25.37 hours for two epochs, before evaluation. Different length distributions and warmup prevent a runtime guarantee, but these measurements do not support the existing 11-hour requirement. More data alone does not resolve this hardware limit.
+
+Prepared, but not authorized or launched: G0-B03 on Qwen3-4B-Instruct-2507 with the generic device repair, identical 100 sources, same 95%/85 gates, and a 1.35-hour cap. Prior B cost plus the reservation is 1.433253 hours, within its original 1.5-hour budget. CPU preflight executes the exact notebook bootstrap on normal and timeout paths and restores all 406 file pins. The dense base may be faster; no measured B throughput or quality is claimed. Section9.5 permits one ordinary retry, already used, so another B run requires an explicit user exception. Preparation has created no account claim or remote resource.
+
+Evidence: `outputs/handoff/v20/g0-a-03-diagnosis/report.json`, `kaggle/jobs/v20-g0-b-03/cpu-preflight.json`.
+
+→ Changes: reject long G1 training with the measured A recipe; prepare a bounded B recovery for user review. Does not change: gates, total GPU cap, clean held-outs, existing G1 manifest, ASR or BEST.
