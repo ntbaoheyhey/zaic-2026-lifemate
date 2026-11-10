@@ -35,3 +35,7 @@ B26ERROR and rejected:1/40outcomes,firsthardtimeout,0eligiblecandidates;no retry
 Scale8 terminal ERROR before training: stale nested config hash,0steps/0checkpoints,0.036644GPUh. No activeGPUjobs;corrected manifest passes82-fileCPUcheck and awaits one-attempt approval. A152 is blocked until a valid final checkpoint exists.
 
 U12 complete:15selected/268eligible ambiguous parents share identical-exceptID duplicates and marker suffix;all20missing requests explicit. GoldASKsupported,modelshortcutunmeasured. B31TRAINvisible-disambiguation census next;R2repair awaits userdecision.
+
+B31complete:931replays,56same-nameparents,20reviewed14ASK/6resolvedCALL;future original-source reserve only. R2manifestrepair remains awaitinguserapproval,noactiveGPU.
+
+B32exact-request contrast route closed:0pairs among931TRAINsources. B31controls remain unpaired originals. NoactiveGPU;pending manifestrepair decision unchanged.

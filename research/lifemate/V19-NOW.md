@@ -6,7 +6,7 @@ R2 fixed480decisions/39TRAINfamilies/11apps;60attempts/60updates and all quality
 BEST remains a035:public32.65,A15235.093463;no eligible new public files.
 Low-alpha rejected:a02532.200292,a01531.514202;alpha closed.
 OriginalR2 rejected4overflows;B26 rejected firstwatchdog;U11selector disabled.
-Next 1: await manifestrepair decision without launching;continue B31 TRAIN visible-disambiguation census.
-Next 2: if approved,launch exact manifestrepair underclaims lock;otherwise keepR2closed.
-Next 3: select next high-ceiling primary-source research;do not alter frozen R2 or reopen closed diagnostics.
+Next 1: await pending manifest-repair decision; no repeated approval request or automatic retry.
+Next 2: assess conditional R3 source/token/runtime feasibility from existing counts and failed-pilot timing.
+Next 3: audit B31 control supervision and marker-free future-control design;do not change frozen R2 or launch before approval.
 Checkpoint manifests remain remote;no packaging before14Nov12:00VN.
