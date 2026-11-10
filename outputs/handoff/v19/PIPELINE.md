@@ -18,3 +18,8 @@ B22fresh-env/watchdog CPU integration passes1580tests;B23local replay/state/sema
 B25/B27CPU pass20source semantic+62native token checks;B26bounded worker remains before anyrollout;R2fixed;acc9/acc10RUNNING17:04VN.
 B26rollout worker prepared:10CPU assembly checks/1584integrated tests;one-load40attempt pilot waitsR2terminal;noGPUlaunch.
 U10future candidate audit passes65/65;55wordings and-2.495percent tokens;activeR2unchanged. B28local rollout acceptance next.
+
+Terminal results 2026-11-10T17:32:08.874761+07:00
+Low-alpha has exact provenance,634 IDs per arm,zero fills and0errors. A025 A15232.200292 and a01531.514202 fail34.393463; a015 also fails S2 schema rejection13. No public files eligible; alpha closes; BEST unchanged.
+R2 completes480decisions/60updates but four overflows at cursor16 cause64attempts and fail no-skips;8304.732s wall,3checkpoints retained remotely. This is not a model-quality result. No evaluation/continuation/retry.
+B26 is a separate preregistered behaviour experiment (ceiling>=10,unmeasured), now past its R2-terminal dependency. Finish B28 then launch fixed20x2attempts within0.5GPUh.

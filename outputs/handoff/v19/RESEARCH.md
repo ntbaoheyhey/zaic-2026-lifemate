@@ -574,3 +574,8 @@ Distinct requests rise44to55while synthetic tokens fall234831to228972(-5859,-2.4
 All65source requests and current results were reviewed,including independent-goal completion before terminal asks,explicit quantity/date omissions,and ambiguity after reads. All65histories remain empty and compositions still have no cross-app dataflow.
 Controlled explicit-missing language and identical-name duplicates limit diversity;the audit does not establish generalization or model improvement. ActiveR2remains unchanged and no training corpus is exported;any later recipe requires its own prospective decision and gates.
 Evidence:u10-candidate-audit-v193-01/report.json,manual-audit.json.
+
+Terminal results 2026-11-10T17:32:08.874761+07:00
+Low-alpha has exact provenance,634 IDs per arm,zero fills and0errors. A025 A15232.200292 and a01531.514202 fail34.393463; a015 also fails S2 schema rejection13. No public files eligible; alpha closes; BEST unchanged.
+R2 completes480decisions/60updates but four overflows at cursor16 cause64attempts and fail no-skips;8304.732s wall,3checkpoints retained remotely. This is not a model-quality result. No evaluation/continuation/retry.
+B26 is a separate preregistered behaviour experiment (ceiling>=10,unmeasured), now past its R2-terminal dependency. Finish B28 then launch fixed20x2attempts within0.5GPUh.

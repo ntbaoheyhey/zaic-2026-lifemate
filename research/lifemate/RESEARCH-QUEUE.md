@@ -13,7 +13,7 @@ B4 | B | >=10 | depends on B2 | BLOCKED | No preference pilot before verified pa
 A1 | A | 5-10 | source reading/CPU | CLOSED | CurrentAPIreturns1;oldR6agent-1.25/C8A152-2.4452;no new alternatives or slot evidence,noGPU/retry.
 
 U4 | U | >=10 | <=1GPUh+CPU | REJECTED | Timeout;1586unique,manual14/20<18,pairedR2family12/39;no retry.
-R2 | U+B | >=10 | <=4GPUh | RUNNING | User YES original-only480decisions/39families;acc9 submitted15:05VN;complete-final/no-skips then A152/public;no automatic continuation.
+R2 | U+B | >=10 | <=4GPUh | REJECTED | Epoch complete/60updates but64attempts;4gradient overflows violate no-skips;no evaluation/auto retry;CPU repair evidence next.
 B6 | B | >=10 | CPU | DONE | 172history-ID candidates;20/20original andrenamed replays,22IDs/33calls;noR2change;reserve for separately registered later recipe.
 B7 | B | >=3 | CPU | DONE | TRAIN73no-call/115terminal asks;40/40replay+review;no-call includes5reasons;R2unchanged.
 
@@ -44,7 +44,7 @@ B19 | B | >=10 | CPU | DONE | All13frozenR2 candidates reviewed;12genuine depend
 B20 | B | >=3 | CPU | DONE | All15reviewed;4currentreads,1knownomission;11draft/future/echo;no targetrepair orR2change.
 B21 | B | >=10 | primary sources | DONE | ToolRL2A10080GB/contentreward isnotT4executionloop;keepB2fresh-env20x2afterR2,noGPU.
 U9 | U | >=10 | CPU | DONE | Fixed65parents/160decisions/all39family multiplicities permit optimal55unique vs44;59parents change;analysis only,no activeR2change.
-R2-EVAL | U+B | >=10 | CPU then <=2GPUh | PREPARED | In-memory entrypoint9contracts,1569tests,7assemblychecks;build final-pinned notebook only after terminal complete/no-skips receipt;A152 guard before public.
+R2-EVAL | U+B | >=10 | <=2GPUh | BLOCKED | Final R2 fails no-skips gate; worker remains prepared but cannot launch.
 
 B22 | B | >=10 | CPU | DONE | Fresh environment/watchdog boundary passes5CPU contracts,880train/1580integrated tests;noGPU.
 B23 | B | >=10 | CPU | DONE | Local acceptance defined:actual calls+replay/state+proxy1+whole-goal audit;official matcher unavailable;labels local.
@@ -52,7 +52,7 @@ U10 | U | >=3 | CPU | DONE | All65semantic/replay pass;55vs44requests,token-2.49
 B24 | B | >=10 | CPU | DONE | APIGen/ReSTEM and known gold omission show execution/reward insufficiency;preaudit sources and everyretained candidate,no targetrepair.
 
 B25 | B | >=10 | CPU | DONE | Frozen20TRAIN sources semantic20/20,priorreplay20/20;no replacement,targetrepair oractiveR2change.
-B26 | B | >=10 | <=0.5GPUh | PREPARED | 10assembly checks,1584integrated tests;frozen20x2a035one-load sampling;1770s cap;waitR2terminal before launch.
+B26 | B | >=10 | <=0.5GPUh | ELIGIBLE | R2 terminal;10assembly checks/1584tests;fixed20x2a035one-load sampling;1770s cap;finish B28 then claim/launch.
 B27 | B | >=3 | CPU | DONE | 62native decisions,max8294total/101targettokens;allparser parity;no truncation oractiveR2change.
 
 B28 | B | >=10 | CPU | OPEN | Implement local-only rollout acceptance:complete journals,independent actualcall/result/hash replay,separate referencehash and proxy1;allcandidate semantic gate;noGPU/upload/export.
