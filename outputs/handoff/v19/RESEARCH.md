@@ -793,3 +793,12 @@ All12 fixed originals pass whole-goal review and fresh/prior call/hash checks wi
 The door-lock request excludes two doors and conditions a message only on unresolved door-open alerts; a visible unresolved motion alert does not satisfy that condition. Starting a washer is correctly treated as completing a start request, not as completing the wash.
 The feedback request provides content but no class preference between two distinct notes; lookup therefore supports asking for destination. Historical10000steps similarly does not supply the smaller requested target value.
 No new uncertainty or defect is found in this fixed sample. R2gold review coverage is31whole/16partial/40without an original review; no corpus, gate, BEST or failed-run status changes.
+
+## U24 frozen versus pooled state guards
+Frozen65U2parents contain23action guards and preserve all nine observed predicate/outcome combinations in the1452source pool. Both scopes remain one-sided. Frozen numeric margins span fewer values, for example pantry5..7 versus pool3..8; no state/language diversity or training-equivalence conclusion follows.
+The missing failing branches originate in the existing generator pool, not solely in the frozen subset. No source replacements, extra tasks, changed R2recipe or model experiment are authorized by this census.
+
+## U25 lookup-shape check requires a candidate-group followup
+The literal two-row lookup check passes179of268 ambiguous components and flags89:45pantry and44habit, including4frozenR2sources. All268 retain correct archived receipts; no ASK-order or wrong-field failure appears.
+Inspection shows both list tools return an additional unrelated item alongside two identical requested-name entities. Four reviewed examples preserve the actual ambiguity: the unrelated item does not choose between the duplicate requested entities. This is a limitation of the check, not evidence of89wrong targets.
+Keep the original report and its failed structural gate intact. Pre-register U26 to group the earlier visible lookup by exact non-ID attributes, then require exactly one two-ID group whose name appears in the visible request and the correct terminal ASK. Count unrelated distractors separately; no target repair or frozenR2change.

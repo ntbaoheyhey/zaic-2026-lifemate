@@ -104,7 +104,8 @@ U22 | U | >=10 multi-goal bucket, gain unmeasured | CPU | DONE | 234exactreceipt
 U23 | U | >=3 state-grounding bucket, gain unmeasured | CPU | DONE | 677actionguards/0unknown;all9predicatefamilies one-sided;123internalchecks stayhidden;no newtasks orR2change.
 B48 | B | >=10 label-quality bucket, gain unmeasured | primary sources | DONE | CLAMBER andToolSandbox paper/code;explicit visible premises/required effects/unknown categories;B49fixed12review completed.
 
-U24 | U | >=3 state-grounding bucket, gain unmeasured | CPU | OPEN | Compare frozen65U2parents with1452pool on observed predicate coverage;no newselection or taskgeneration.
+U24 | U | >=3 state-grounding bucket, gain unmeasured | CPU | DONE | Frozen23guards preserve9observed outcomes;bothpool/subsetone-sided,noequivalence/R2change.
 B49 | B | >=10 label-quality bucket, gain unmeasured | CPU | DONE | 12/12wholegoals supported,12fresh/prior exactcallhash,0errors;R2gold31whole/16partial/40unreviewed;noR2change.
-U25 | U | >=3 clarification bucket, gain unmeasured | CPU | OPEN | Audit all existing ambiguous TRAIN lookup results for indistinguishable non-ID attributes;no newtasks orR2change.
+U25 | U | >=3 clarification bucket, gain unmeasured | CPU | CHECK NOT PASSED | 89of268listresults include unrelated thirdentity,4inR2;no demonstrated wrongASK;retain check,U26groups followup.
 B50 | B | >=10 completion bucket, gain unmeasured | CPU | OPEN | Inventory visible-state conditional requests among remaining original gold reviews;distinguish omitted actions from unsupported premises before future scope.
+U26 | U | >=3 clarification bucket, gain unmeasured | CPU | OPEN | Same268existing ambiguous components;count requested duplicate entity groups separately from unrelated distractors;no targetrepair/R2change.
