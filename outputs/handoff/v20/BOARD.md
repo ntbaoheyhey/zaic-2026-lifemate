@@ -7,6 +7,7 @@
 | G0-R | Original completed R2 gains from all-layer synthetic training | A152 alpha1/0.35; H50; public only after existing guard | 1.5 | RUNNING acc4 v20-g0-r-01; private group share verified; 60 updates/4 skips |
 | G1 | Full fit generalises beyond training | H150 >=60; A152 >=34.393463; zero execution errors; stated fallback | 12 | WAIT G0 |
 | G2 | Exact verified generation covers unseen apps | 5000–10000 verified tasks; per-batch audit >=18/20 | 0 | G2-a5095 unique verified tasks/56apps;498 frozen-family exclusions,357 duplicates removed; G2-b/c pending; not G3 frozen |
+| G2-teacher-pilot | Pinned AWQ MoE loads on T4x2 and yields verified rewrites/trajectories | Exact locks + manual>=18/20; state hash + no extra writes; pilot before scale | 0.5 within batch1 cap4 | PREPARED acc7 v20-g2-teacher-pilot-01;50 tasks/100 rewrite slots; copied kit replay50/50; 1603 tests/Ruff PASS; launching |
 | Track-A | Better Vietnamese ASR improves slot retention | CER <=9.9%; name/text and numbers no worse than ASR2 | 0 | 534clip FAIL: Zipformer12.2351%, PhoWhisper-small20.6803%, medium16.9718%, turbo20.1379%; retain ASR2 |
 | G3 | Full-data winning recipe improves public | G1 held-out pass; public promotion and S2; zero errors | 12 | WAIT G1 and G2 |
 
