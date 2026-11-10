@@ -136,3 +136,14 @@ Evidence: `outputs/handoff/v20/g0-a-03-diagnosis/report.json`, `kaggle/jobs/v20-
 The [upstream README](https://github.com/Dao-AILab/flash-attention/blob/c42f45c2b12c17b2c017d4e109408b22a95ec396/README.md) links a [separate Turing implementation](https://github.com/ssiu/flash-attention-turing/blob/9ef98fcb506bb1e2fe3cece50935e2935bf6b124/README.md). It supports forward/backward,GQA,varlen for head64/96/128;causal benchmarks claim up to1.95x forward/1.51x backward versus PyTorch attention,not whole-model speedup. It lacks KV cache and has a different API. A head256 is unsupported;B head128 is shape-compatible only. No LifeMate gain is measured.
 
 → Does not change:G1 whole trajectories,gates,B03 authorization,inference,ASR. Changes fallback assessment:packing has no demonstrated route around A runtime;Turing kernels are only a conditional B training option if measured throughput requires one. No kernel or latency-only launch. Evidence:`work/v20-packing-decision/decision.json`.
+
+
+## G2-c batch 2 — Scale the verified trajectory component
+
+**Decision: prepare a bounded 200-source trajectory-only batch using the accepted G2-c pilot.** The original combined pilot retained23 trajectories under exact state hash,replay and no-extra-write checks,although its62 rewrites failed the separate language audit. The accepted assembly contains15 distinct teacher rows after8 exact training duplicates were omitted. This is evidence for the trajectory component,not a passed wording recipe or a measured model gain. Sources remain r27-qwen2507-card,r27-vllm-batch-code and the local pilot verdict;Magnet/ToolACE-MT evidence in R-2.8 motivates multi-step supervision but does not predict LifeMate improvement.
+
+Select200 fresh verified program parents,100 train-app and100 unseen-app,with at least two reference calls;exclude all50 original teacher-pilot parents. Use the same pinned teacher,grounded prompt and solver. Omit the separately failed original rewrite stage. The prior700.15 solver seconds for38 tasks imply3685seconds for200 at that average,excluding setup. Multi-call selection changes the distribution,so this is not a runtime guarantee. Cap the new job at2GPU-hours within the originally authorized second G2-c batch cap4h;preserve partial outputs at deadline. One available account,at most4 jobs total,does not delay pending G0/G1.
+
+Acceptance remains the existing exact reference hash,clean execution/replay and no unrequested writes. No yield threshold or new gate is introduced. Only locally accepted trajectories enter a later assembly;original62 rewrites stay quarantined. Keep G1/G3 and B03 authorization unchanged.
+
+→ Changes:G2-c coverage through its already authorized second batch. Does not change:teacher model,solver prompt,acceptance gates,clean held-outs,ASR,BEST or any training-launch prerequisite.
