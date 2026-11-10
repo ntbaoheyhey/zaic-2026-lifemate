@@ -2,7 +2,7 @@
 
 | Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
 |---|---|---|---:|---|
-| G0-A | Whole-trajectory all-layer rank64 can fit Qwen3.5-4B | Train exact >=95%; train rollout >=85; H50 descriptive | 1.5 | INCOMPLETE after one retry; LoRA output-head device mismatch, zero updates; 0.17196h used; G0-BUG active, no G1 authorization |
+| G0-A | Whole-trajectory all-layer rank64 can fit Qwen3.5-4B | Train exact >=95%; train rollout >=85; H50 descriptive | 1.5 | G0-BUG post-fix A rerun SUBMITTED acc9 v20-g0-a-03; cap1.3h, aggregate1.47197h; whole-LoRA alignment tested CPU/MPS; fixed gates unchanged |
 | G0-B | Qwen3-4B-2507 fits and executes faster | Same G0 gate; choose H50 then speed within 2 points | 1.5 | INCOMPLETE after one retry; LoRA output-head device mismatch, zero updates; 0.08325h used; G0-BUG active, no G1 authorization |
 | G0-R | Original completed R2 gains from all-layer synthetic training | A152 alpha1/0.35; H50; public only after existing guard | 1.5 | INCOMPLETE after single retry; restored pinned adapter but package rejects fewshot_token_budget0; zero measurements; aggregate0.12621h; no extra R2 launch |
 | G1 | Full fit generalises beyond training | H150 >=60; A152 >=34.393463; zero execution errors; stated fallback | 12 | WAIT G0 verdict/throughput; CPU manifest3267 rows,980 masked; both templates fit16384;1605 tests/Ruff PASS |
