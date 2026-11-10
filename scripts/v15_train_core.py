@@ -7,6 +7,11 @@ import random
 
 
 def validate_config(config):
+    if config.get("recipe") == "v19-R2":
+        from v19_train_core import validate_config as validate_r2
+
+        validate_r2(config)
+        return
     if config.get("recipe") == "v18-T1":
         from v18_train_core import validate_config as validate_t1
 
@@ -43,6 +48,11 @@ def validate_config(config):
 
 
 def validate_rows(rows, config):
+    if config.get("recipe") == "v19-R2":
+        from v19_train_core import validate_rows as validate_r2_rows
+
+        validate_r2_rows(rows, config)
+        return
     validate_config(config)
     if len(rows) != config["expected_pairs"]:
         raise ValueError("Incomplete assistant-step census")
