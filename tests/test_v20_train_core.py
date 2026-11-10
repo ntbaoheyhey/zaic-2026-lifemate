@@ -4,6 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
+from v20_g0_cuda import exact_action, loss_positions, module_names
 from v20_train_core import cosine_lr, g0_verdict, ranked_sources, render_trajectory
 
 
@@ -26,6 +27,36 @@ class Tokenizer:
 
 
 class V20Tests(unittest.TestCase):
+    def test_disjoint_assistant_targets_keep_causal_alignment(self):
+        self.assertEqual(
+            loss_positions([-100, 11, 12, -100, 15]), ([0, 1, 3], [11, 12, 15])
+        )
+        with self.assertRaises(ValueError):
+            loss_positions([11, -100])
+
+    def test_exact_action_uses_native_parser_and_requires_end_token(self):
+        target = '<tool_call>{"name":"a.b","arguments":{"x":1}}</tool_call><|im_end|>'
+        spaced = (
+            '<tool_call> {"arguments": {"x": 1}, "name": "a.b"} </tool_call><|im_end|>'
+        )
+        self.assertTrue(exact_action(spaced, target, {}, "json"))
+        self.assertFalse(
+            exact_action(spaced.replace('"x": 1', '"x": 2'), target, {}, "json")
+        )
+        self.assertFalse(
+            exact_action(spaced.removesuffix("<|im_end|>"), target, {}, "json")
+        )
+
+    def test_all_language_linears_include_recurrent_and_output_projections(self):
+        names = [
+            "model.language_model.layers.0.linear_attn.in_proj_qkv",
+            "model.language_model.layers.31.mlp.down_proj",
+            "lm_head",
+            "model.visual.layers.0.q_proj",
+            "model.visual.merger",
+        ]
+        self.assertEqual(set(module_names(names)), set(names[:3]))
+
     def test_all_assistant_spans_exclude_observations_and_include_end(self):
         messages = [
             {"role": "system", "content": "schema"},

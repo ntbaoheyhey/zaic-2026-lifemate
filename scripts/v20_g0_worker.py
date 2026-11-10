@@ -1,0 +1,197 @@
+"""Prepare a private G0 input, train once, then measure both disjoint T4 shards."""
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True)
+    args = parser.parse_args()
+    plan = json.loads(args.plan.read_text())
+    started = time.monotonic()
+    stage = Path("/kaggle/temp") / plan["job"]
+    stage.mkdir(parents=True, exist_ok=False)
+    work = Path("/kaggle/working")
+    for name, value in plan["files"].items():
+        content = base64.b64decode(value)
+        if hashlib.sha256(content).hexdigest() != plan["pins"][name]:
+            raise ValueError("Embedded input changed")
+        path = stage / name
+        if not path.resolve().is_relative_to(stage):
+            raise ValueError("Input path escapes staging directory")
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    with (work / "install.log").open("x") as log:
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pip",
+                "uninstall",
+                "-y",
+                "torchao",
+                "causal-conv1d",
+            ],
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=True,
+            timeout=120,
+        )
+        subprocess.run(
+            [
+                sys.executable,
+                "-m",
+                "pip",
+                "install",
+                "--only-binary=:all:",
+                *[k + "==" + v for k, v in plan["packages"].items()],
+            ],
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=True,
+            timeout=900,
+        )
+    from huggingface_hub import snapshot_download
+    from transformers import AutoTokenizer
+
+    base = stage / "base"
+    snapshot_download(
+        plan["model"]["base_model"],
+        revision=plan["model"]["base_revision"],
+        local_dir=base,
+        allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
+    )
+    tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
+    if (
+        hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()
+        != plan["template_sha256"]
+    ):
+        raise ValueError("Pinned model native template differs from CPU preparation")
+    sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
+    from v20_train_core import render_trajectory
+
+    bundle = stage / "bundle"
+    rows = [
+        json.loads(line)
+        for line in (bundle / "messages.jsonl").read_text().splitlines()
+    ]
+    rendered = []
+    for row in rows:
+        tokens = render_trajectory(row["messages"], row["tools"], tokenizer)
+        rendered.append(
+            {
+                "id": row["id"],
+                "first_current_message": row["first_current_message"],
+                **{k: tokens[k] for k in ("input_ids", "labels", "spans")},
+            }
+        )
+    (bundle / "training.jsonl").write_text(
+        "".join(json.dumps(row) + "\n" for row in rendered)
+    )
+    (work / "input-provenance.json").write_text(
+        json.dumps(
+            {
+                "job": plan["job"],
+                "model": plan["model"],
+                "file_pins": plan["pins"],
+                "base_pins": {
+                    str(p.relative_to(base)): hashlib.sha256(p.read_bytes()).hexdigest()
+                    for p in base.iterdir()
+                    if p.is_file()
+                },
+                "plan_sha256": hashlib.sha256(args.plan.read_bytes()).hexdigest(),
+                "train_sources": len(rendered),
+                "max_tokens": max(len(r["input_ids"]) for r in rendered),
+                "evaluation_labels_uploaded": False,
+                "final_states_uploaded": False,
+                "speed_scope": "A152 gold text, LLM/controller only; audio end-to-end speed remains unmeasured",
+            },
+            indent=2,
+        )
+    )
+    env = dict(
+        os.environ,
+        PYTHONPATH=str(stage / "scripts") + os.pathsep + str(stage / "src"),
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        TOKENIZERS_PARALLELISM="false",
+        PYTHONDONTWRITEBYTECODE="1",
+    )
+    script = stage / "scripts/v20_g0_cuda.py"
+    training_seconds = min(3000, 5300 - (time.monotonic() - started) - 1800)
+    if training_seconds < 120:
+        raise RuntimeError("Setup consumed the bounded training budget")
+    with (work / "training.log").open("x") as log:
+        subprocess.run(
+            [
+                sys.executable,
+                str(script),
+                "train",
+                "--bundle",
+                str(bundle),
+                "--base",
+                str(base),
+                "--output",
+                str(work / "fit"),
+                "--seconds",
+                str(training_seconds),
+            ],
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=True,
+            timeout=training_seconds + 60,
+        )
+    processes, logs = [], []
+    try:
+        for shard in (0, 1):
+            log = (work / f"evaluation-{shard}.log").open("x")
+            logs.append(log)
+            processes.append(
+                subprocess.Popen(
+                    [
+                        sys.executable,
+                        str(script),
+                        "evaluate",
+                        "--bundle",
+                        str(bundle),
+                        "--base",
+                        str(base),
+                        "--adapter",
+                        str(work / "fit/adapter"),
+                        "--output",
+                        str(work / f"shard-{shard}"),
+                        "--shard",
+                        str(shard),
+                    ],
+                    env=dict(env, CUDA_VISIBLE_DEVICES=str(shard)),
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                )
+            )
+        codes = [
+            p.wait(timeout=max(1, 5300 - (time.monotonic() - started)))
+            for p in processes
+        ]
+        if any(codes):
+            raise RuntimeError(
+                "Evaluation incomplete; preserve all completed measurements"
+            )
+    finally:
+        for process in processes:
+            if process.poll() is None:
+                process.terminate()
+        for log in logs:
+            log.close()
+
+
+if __name__ == "__main__":
+    main()
