@@ -147,3 +147,16 @@ Select200 fresh verified program parents,100 train-app and100 unseen-app,with at
 Acceptance remains the existing exact reference hash,clean execution/replay and no unrequested writes. No yield threshold or new gate is introduced. Only locally accepted trajectories enter a later assembly;original62 rewrites stay quarantined. Keep G1/G3 and B03 authorization unchanged.
 
 → Changes:G2-c coverage through its already authorized second batch. Does not change:teacher model,solver prompt,acceptance gates,clean held-outs,ASR,BEST or any training-launch prerequisite.
+
+
+## R-2.7 addendum — Complete requests and request-side intent locks
+
+**Decision: quarantine all542 scaled candidates and preregister a distinct50-source wording pilot.** The scale run completed1000 inputs but its fixed20-row sample passed16,below18. The four failures were a missing complete second-app action,setting changed to maintaining,loss of explicit morning,and new reservation changed to ambiguous confirmation. Existing entity/number locks and the same-model critic admitted these errors. The prompt asks for "2 sentences",which can be interpreted as splitting a compound request;this is a source-level risk,not a proven sole cause.
+
+The new generator instruction requires two independent complete variants,each preserving every requested action. Extend the existing exact locked-values input with action verbs,negation,ordering/condition words and daypart qualifiers already present verbatim in the request. Use only request text for these additions;export no reference calls,labels or final hashes. Retain the existing count-based exact-lock validator,critic and hash-selected manual>=18/20 gate. This is a revised input-lock/prompt recipe,not a stricter numerical gate or an attempt to rescue the failed corpus. The stricter lexical constraints may reduce variety and yield,and cannot prove semantic equivalence.
+
+Primary support is the completed scale audit and generator/validator source. APIGen-MT section5.1/Table1 and ToolACE-MT Tables1/2 (sources r1-apigen-mt-v3,r28-toolacemt-v1,read above) support complete assistant/action supervision and verification;neither measures this lock technique or promises a Vietnamese gain. The pilot is needed precisely because their benchmark gains do not establish our semantics. Potential>=5-point agent ceiling remains a hypothesis.
+
+Select50 fresh hash-ranked verified parents,25 per app partition,excluding every previous teacher/wording parent and duplicate request. Same pinned MoE/backend;cap0.75GPUh charged to existing batch1,aggregate reserved2.864581389h<=4. One available account,at most4GPUjobs,does not consume the pending B03 slot. No new scale before pass;all542 scale candidates and original62 stay quarantined.
+
+→ Changes:G2-b generation input and one bounded pilot. Does not change:G0/G1/G3 gates,retry exception,teacher choice,ASR,BEST or any old accepted artifacts.
