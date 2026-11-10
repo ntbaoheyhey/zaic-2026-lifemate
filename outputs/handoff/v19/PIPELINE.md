@@ -45,3 +45,5 @@ B33controls25/56native decisions consumed,3/20whole sources;future complete-sour
 U14 complete:12paired controls/24fresh executions/12manual reviews pass;24typedIDs renamed,all inverse observations/hashes exact. Unseen-app generation cap is now2000/2000,zero remaining. This is a CPU reference-preservation result,not a model gain;R2 unchanged. NoactiveGPU;manifestrepair decision remains pending.
 
 B35 completes56original-source reserve:41ASK/14resolvedwrites/1conditionalread-only;all36newly reviewed whole goals supported. Reuses verified TRAIN replay receipts,0newtasks and noR2change. NoactiveGPU;manifestrepair approval still pending.
+
+B36threefixedscope scenarios do not pass slower20hplanning including125percent exposure+2hreserve. R3 remains blocked on validR2promotion/timing;no scope adopted. Audit existing request-group behavior before any future deduplication.

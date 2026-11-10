@@ -74,3 +74,5 @@ B34 | B | >=10 bucket,unmeasured gain | CPU | DONE | 21.023Mtokens;historical li
 U14 | U | >=3 bucket,unmeasured gain | CPU | DONE | 12/12pairs,24replays,12manualreviews,24IDs;referencepreserving only;2000/2000unseen-appcap exhausted,no model orR2change.
 
 B35 | B | >=10 bucket,unmeasured gain | CPU | DONE | All36supported:27ASK/8resolvedwrites/1conditionalread-only;combined56reserve includes41ASK/14writes/1read-only;no newtasks,R2change ormodelclaim.
+
+B36 | B | enables>=10 bucket | CPU | DONE | No3scope fits slower125percent+2hprojection;600gold+505U2 18.36-20.97h;no adoptedrecipe,next needs validR2timing/promotion.
