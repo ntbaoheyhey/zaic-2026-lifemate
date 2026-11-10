@@ -61,3 +61,5 @@ B42 fails the strict semantic-review conjunction: 11 supported originals and one
 B41/B43 define prospective exposure and explicit R3 routing requirements only; no code/weights/gates changed. U19 motivates a39family state-predicate audit before any compact selection. No active GPU; corrected-manifest decision remains pending, no duplicate request.
 
 B44 leaves one original completion premise uncertain and confirms the existing refresh omission; neither affects frozenR2. Preserve uncertainty separately from known defects, with no automatic repairs/exclusions.
+
+U20 classifies all39 existing family representatives and verifies1452 receipts. Preserve visible predicates and typed entity provenance before any proposed selection; no training-equivalence claim. Zero active GPU claims; corrected-manifest decision remains pending.

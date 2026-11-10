@@ -94,7 +94,7 @@ U19 | U | >=10 coverage bucket, gain unmeasured | primary sources | DONE | Deita
 B42 | B | >=10 complete-goal bucket, gain unmeasured | CPU | REVIEW NOT PASSED | 11/12 supported, 1 uncertain started-versus-completed vacuum premise; 12 exact archived replays, no target repair or exclusion; inspect existing completion evidence before any future scope.
 B43 | B | enables valid future expansion | CPU | DONE | Twelve independent R3 contracts derived from current routing/epoch/terminal/resume branches; implementation blocked on promoted R2 and frozen scope.
 B44 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | 20of24reviewed:18supported,1existinguncertainty,1knownomission;20exactreceipts;explicitdonecontrols do not resolve robot completion;noR2change.
-U20 | U | >=10 grounding bucket, gain unmeasured | CPU | OPEN | Review all39TRAIN family predicates over existing tasks; separate causal date/state effects from raw-string variation before any compact selection.
+U20 | U | >=10 grounding bucket, gain unmeasured | CPU | DONE | 39family representatives classified;1452exactreceipts;41sources/82habitcalls use today;no compact-selection equivalence.
 B45 | B | enables bounded R3 | CPU | BLOCKED | Compute exact token exposure only after valid R2 timing/promotion and semantic scope; no new budget or optimistic-rate adoption.
 U21 | U | >=3 grounding bucket, gain unmeasured | CPU | OPEN | After U20, audit representative typed-ID provenance against actual observations; no normalization-equivalence claim or new tasks.
 B46 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Census existing source semantic-review coverage and unresolved flags against prospective scopes; distinguish unsupported labels from unreviewed originals.
