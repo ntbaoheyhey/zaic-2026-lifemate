@@ -4,7 +4,7 @@ R2 scale8 failed before training with zero steps/checkpoints; the corrected 82-f
 No GPU claims are active; the existing request for one corrected attempt awaits the user, with no automatic retry.
 R2 stays fixed at 480 decisions, 39 TRAIN families and 11 apps; BEST is a035 with public 32.65 and A152 35.093463.
 All 2000 unseen-app task slots are consumed; no new public file is eligible.
-B42 supports 11 of 12 original whole goals; one vacuum completion premise is uncertain despite exact replay.
+B44 reviews20originals:18supported,1existing completion uncertainty and1known omission; neither flag affectsR2.
 B41/B43 define exposure-horizon and explicit R3 routing requirements; no curriculum, code or gate changes.
 B38/B40 expose R3 checkpoint and partial-batch requirements; the 480-decision R2 has no tail bias.
 Next 1: handle the pending manifest decision without a duplicate request or automatic retry.
