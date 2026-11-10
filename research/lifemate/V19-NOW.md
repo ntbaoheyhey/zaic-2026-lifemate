@@ -5,8 +5,8 @@ No GPU claims are active; existing corrected-attempt request awaits user, with n
 R2stays480decisions/39TRAINfamilies/11apps;BESTa035 public32.65 andA15235.093463.
 Unseen-app task budget is2000/2000; no new tasks authorized.
 U34-R2-DECISION.md separates exact construction, uncertainty and missing behavioral controls.
-B63supports27unsupported originals,alloutside R2; B64cannot resolve frozen library freshness.
+B65finds26scalar-action counterparts;10selected field reviews andfresh replays pass.
 No public file or model-quality result is produced by these CPUreviews.
 Next1: handle pending manifest decision without duplicate request or automatic retry.
-Next2: B65 inventory existing action counterparts for frozen implicit scalarASK tools.
-Next3: B66 existing capability-positive counterparts,thenU35coverage research andB67prefix comparison.
+Next2: B66 map27unsupported requests to existing positive native-capability originals.
+Next3: U35coverage andU36function-masking research; B67original/syntheticprefix comparison.

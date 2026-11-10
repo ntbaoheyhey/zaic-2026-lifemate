@@ -110,3 +110,5 @@ B63supports27unsupported native contracts,alloutside frozenR2; no task orsubsetc
 B64finds no matched same-title refresh control among13eligible library-history originals; B61uncertainty persists. U34decision synthesis next;0GPU,manifestdecision pending.
 
 U34decision table preserves the corrected480row pilot and all gates, with one explicit freshness uncertainty and missing capability/implicit-choice controls. No new launch authorization;0GPU,BESTunchanged. Continue B65/B66/U35/B67CPUresearch while the existing manifest request is pending.
+
+B65reviews10of26positive scalar counterparts,allfield-grounded with10fresh/prior call-hash matches/0errors. No newtask,R2edit ormodelclaim;0GPU,manifestrequest pending.
