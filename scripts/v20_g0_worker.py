@@ -17,6 +17,7 @@ def main():
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
     started = time.monotonic()
+    deadline = started + plan["hard_wall_seconds"] - 100
     stage = Path("/kaggle/temp") / plan["job"]
     stage.mkdir(parents=True, exist_ok=False)
     work = Path("/kaggle/working")
@@ -126,7 +127,7 @@ def main():
         PYTHONDONTWRITEBYTECODE="1",
     )
     script = stage / "scripts/v20_g0_cuda.py"
-    training_seconds = min(3000, 5300 - (time.monotonic() - started) - 1800)
+    training_seconds = min(3000, deadline - time.monotonic() - 1800)
     if training_seconds < 120:
         raise RuntimeError("Setup consumed the bounded training budget")
     with (work / "training.log").open("x") as log:
@@ -177,10 +178,7 @@ def main():
                     stderr=subprocess.STDOUT,
                 )
             )
-        codes = [
-            p.wait(timeout=max(1, 5300 - (time.monotonic() - started)))
-            for p in processes
-        ]
+        codes = [p.wait(timeout=max(1, deadline - time.monotonic())) for p in processes]
         if any(codes):
             raise RuntimeError(
                 "Evaluation incomplete; preserve all completed measurements"

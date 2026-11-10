@@ -6,7 +6,13 @@ from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from v20_g0_cuda import assistant_logits, exact_action, loss_positions, module_names
+from v20_g0_cuda import (
+    align_adapter_inputs,
+    assistant_logits,
+    exact_action,
+    loss_positions,
+    module_names,
+)
 from v20_train_core import cosine_lr, g0_verdict, ranked_sources, render_trajectory
 
 
@@ -29,6 +35,59 @@ class Tokenizer:
 
 
 class V20Tests(unittest.TestCase):
+    @unittest.skipUnless(
+        all(importlib.util.find_spec(name) for name in ("torch", "accelerate", "peft")),
+        "Optional torch/Accelerate/PEFT runtime",
+    )
+    def test_lora_shard_boundary_alignment_preserves_outputs_and_gradients(self):
+        import torch
+        from accelerate.hooks import AlignDevicesHook, add_hook_to_module
+        from peft import LoraConfig, get_peft_model
+
+        if torch.cuda.is_available():
+            remote = "cuda:0"
+        elif torch.backends.mps.is_available():
+            remote = "mps"
+        else:
+            self.skipTest("Requires a second device to reproduce the shard boundary")
+        torch.manual_seed(2026)
+        base = torch.nn.Linear(7, 11, bias=False)
+        base.weight.requires_grad_(False)
+        add_hook_to_module(base, AlignDevicesHook(execution_device="cpu"))
+        model = get_peft_model(
+            torch.nn.Sequential(base),
+            LoraConfig(
+                r=3,
+                lora_alpha=3,
+                target_modules=["0"],
+                init_lora_weights=False,
+            ),
+        )
+        layer = model.base_model.model[0]
+        data = torch.randn(4, 7)
+        remote_input = data.to(remote).requires_grad_()
+        with self.assertRaises(RuntimeError):
+            layer(remote_input)
+
+        align_adapter_inputs(layer)
+        actual = layer(remote_input)
+        actual.square().mean().backward()
+
+        reference_input = data.clone().requires_grad_()
+        a = layer.lora_A["default"].weight
+        b = layer.lora_B["default"].weight
+        expected = torch.nn.functional.linear(reference_input, base.weight)
+        expected = expected + torch.nn.functional.linear(
+            torch.nn.functional.linear(reference_input, a), b
+        ) * layer.scaling["default"]
+        grads = torch.autograd.grad(expected.square().mean(), (reference_input, a, b))
+        torch.testing.assert_close(actual, expected)
+        for observed, reference in zip(
+            (remote_input.grad.cpu(), a.grad, b.grad), grads, strict=True
+        ):
+            torch.testing.assert_close(observed, reference)
+        self.assertGreater(float(b.grad.norm()), 0)
+
     @unittest.skipUnless(importlib.util.find_spec("torch"), "Optional torch runtime")
     def test_sparse_assistant_logits_and_gradients_match_dense_causal_loss(self):
         import torch

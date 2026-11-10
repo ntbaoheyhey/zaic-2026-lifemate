@@ -1,12 +1,59 @@
+import base64
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from v20_score_g0 import collect_panel, fit_verdict, teacher_metric
+from v20_score_g0 import collect_panel, fit_verdict, score, teacher_metric
 
 
 class V20ScoreTests(unittest.TestCase):
+    def test_r2_retry_uses_r2_panels_and_preserves_missing_outputs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            repo = Path(folder)
+            job = "v20-g0-r-02"
+            plan = {
+                "r2_spec": {"evaluation_policy": "v20-g0-r"},
+                "file_pins": {},
+                "gold_files": {
+                    "config.json": base64.b64encode(
+                        json.dumps({"panels": {"h50": ["h-source"]}}).encode()
+                    ).decode()
+                },
+            }
+            path = repo / "kaggle/jobs" / job / "plan.local.json"
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(plan))
+            collected = repo / "collected"
+            collected.mkdir()
+            (collected / "input-provenance.json").write_text(
+                json.dumps(
+                    {
+                        "job": job,
+                        "plan_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                        "source_sha256": {},
+                    }
+                )
+            )
+            (repo / "outputs").mkdir()
+            (repo / "outputs/dev-ab.json").write_text(
+                json.dumps({"partitions": {"dev-A": ["a-source"]}})
+            )
+            with (
+                patch("v20_score_g0.read_jsonl", return_value=[]),
+                patch("v20_score_g0.load_runtime"),
+                patch("v20_score_g0.tools_from_catalog", return_value={}),
+            ):
+                result = score(job, collected, repo, repo / "verdict", repo)
+            self.assertEqual(result["status"], "INCOMPLETE")
+            self.assertEqual(
+                set(result["panels"]),
+                {"a100-a152", "a100-h50", "a035-a152", "a035-h50"},
+            )
+            self.assertFalse(result["promotion"])
+
     def test_failed_teacher_forward_stays_in_denominator(self):
         panel = {
             "complete": True,

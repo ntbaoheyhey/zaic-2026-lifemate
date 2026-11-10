@@ -144,7 +144,7 @@ def score(job, collected, root, output, repo):
     raw = {r["id"]: r for r in read_jsonl(root / "train/train.jsonl")}
     runtime, catalog = load_runtime(root, "train"), tools_from_catalog(root, "train")
     result = {"job": job, "plan_sha256": sha(plan_path), "panels": {}}
-    if job == "v20-g0-r-01":
+    if plan.get("r2_spec", {}).get("evaluation_policy") == "v20-g0-r":
         h50 = encoded_json(plan, "config.json", "gold_files")["panels"]["h50"]
         a152 = json.loads((repo / "outputs/dev-ab.json").read_text())["partitions"][
             "dev-A"
