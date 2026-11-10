@@ -41,7 +41,7 @@ B18 | B | >=3 | CPU | DONE | Planned source multiplier mass byask/nonask and dup
 U8 | U | >=10 | CPU | DONE | Largest repeated request7/65syntheticparents;massconcentration quantified;future recipe may balance wording subject to state/behaviorcoverage,activeR2unchanged.
 
 B19 | B | >=10 | CPU | OPEN | Review remaining cross-app candidates by dependency class before any later recipe;do not infer causality from159equalities or change activeR2.
-B20 | B | >=3 | CPU | OPEN | Explicit fresh-read request versus gold omissions:TRAIN-only semantic census;bucket incomplete actions;no target repair without a prospective recipe.
-B21 | B | >=10 | primary sources | OPEN | Execution-feedback small-model data:derive finite20parent rollout proposal afterR2,including whole-task correctness and rejected attempts;no GPU until cheap evidence.
+B20 | B | >=3 | CPU | DONE | All15reviewed;4currentreads,1knownomission;11draft/future/echo;no targetrepair orR2change.
+B21 | B | >=10 | primary sources | DONE | ToolRL2A10080GB/contentreward isnotT4executionloop;keepB2fresh-env20x2afterR2,noGPU.
 U9 | U | >=10 | CPU | OPEN | Draft later source-selection objective balancing language,39family coverage and dependency strata within existing1994task cap;freeze only afterR2results.
-R2-EVAL | U+B | >=10 | CPU | OPEN | Prepare in-memory original-base plus final-adapter WiSE evaluation;complete/no-skips and adapter pins first,A152beforepublic;no baked weights.
+R2-EVAL | U+B | >=10 | CPU | OPEN | In-memory A152entrypoint passes9contracts+1569fulltests;assemble/preflight Kaggleworker next;terminal complete checkpoint pins required,no bakedweights.

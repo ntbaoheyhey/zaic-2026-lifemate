@@ -485,3 +485,26 @@ The three remaining matches are independent explicit-value reuse,a current write
 Exact scalar matching misses embedded message text and arithmetic;it also matches unrelated enum values. Do not promote159candidates into a verified causal stratum automatically.
 Future complete-trajectory selection should combine dependency review with whole-request completeness,including required fresh reads. This attacks the measured incomplete/clarification bucket;>=10point ceiling is a hypothesis,not a measured gain. No new GPU or active-corpus edit follows this census.
 Evidence:b17-cross-app-v193-01/census.json,manual-audit.json;source IDs and full data remain in ignored local evidence only.
+
+## B21 ToolRL reward design and feasibility
+The primary ToolRL paper reports4000training examples,two A10080GB GPUs,4rollouts/query and15epochs in AppendixB. This does not establish T4 feasibility or gains under the native30second budget. Source:https://arxiv.org/html/2504.13958v1.
+The official reward module matches tool names,parameter keys andvalues against reference calls. Its default multiset matching ignores order and does not execute LifeMate environments;it cannot certify required reads or correct state transitions. Source:https://raw.githubusercontent.com/qiancheng0/ToolRL/main/verl/utils/reward_score/rlla.py.
+Do not import that reward or launch GRPO. Keep B2's prospective20TRAINparents x2attempts afterR2:isolated training-only sampling,fresh environment per attempt,complete actual-call replay,official outcome checks,whole-request semantic review,all rejected attempts preserved.
+The >=10point ceiling is the existing behavior hypothesis,not a literature-derived LifeMate gain. The isolated sampler is still absent;R2evaluation remains the critical path. No external examples or reasoning targets imported.
+
+## B20: requested refresh versus wording matches
+The frozen phrase census found 15 of 931 eligible TRAIN requests. Manual review covers all 15.
+Four ask for a current tool read: three gold sequences include it; one omits the explicitly repeated heater check already identified by B17.
+The other eleven are seven user draft reviews, three future personal reviews and one supplied-number echo.
+All fifteen inherit exact actual-call/final-hash replay with zero execution errors from B17; execution does not establish semantic completeness.
+This is a narrow phrase-selected census, not an estimate of global gold defect prevalence or model score.
+No target repair, frozen R2 change or GPU run; later source selection must keep explicit-goal completeness separate from execution validity.
+Evidence: outputs/handoff/v19/b20-refresh-v193-01/manual-audit.json.
+
+## R2 final-adapter evaluation readiness
+The new A152 entrypoint verifies the complete final training receipt and refuses skipped updates, changed base/adapter bytes, nonstandard LoRA and a different package model.
+It merges the adapter into the pinned original FP16 base in memory, checks every merged layer, then applies bounded FP32 WiSE arithmetic to the rounded FP16 endpoint. No merged checkpoint is written.
+The existing native live-audio runner retains actual ToolEnv calls, one environment per sample, offline input checks, context 16384 and the 30-second process watchdog; no demos are allowed.
+Nine CPU contracts pass, including real torch2.11.0/PEFT0.21.2 arithmetic on a tiny linear layer; local Transformers5.22.1 is not a full-model CUDA validation. The worker requires the actual training runtime versions.
+Full-data unittest:1569 tests,27optional skips;trackedRuff and changed-file formatting pass.
+Next: construct and preflight the Kaggle A152 measurement using the terminal complete checkpoint pins; only a local A152>=34.393463/zero-error result can authorize its public phase. No R2 quality claim yet.
