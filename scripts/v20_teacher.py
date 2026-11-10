@@ -98,13 +98,18 @@ class VllmTeacher:
         return reply.text
 
 
-def run(bundle, model, output):
+def run(bundle, model, output, trajectories_only=False):
     bundle, output = Path(bundle), Path(output)
     output.mkdir(parents=True, exist_ok=False)
     tasks = json.loads((bundle / "tasks.json").read_text())
-    rows = json.loads((bundle / "rewrite-requests.json").read_text())
-    if len(tasks) != len(rows) or [t["id"] for t in tasks] != [r["id"] for r in rows]:
-        raise ValueError("Fixed task/rewrite slots differ")
+    if trajectories_only:
+        rows = [None] * len(tasks)
+    else:
+        rows = json.loads((bundle / "rewrite-requests.json").read_text())
+        if len(tasks) != len(rows) or [t["id"] for t in tasks] != [
+            r["id"] for r in rows
+        ]:
+            raise ValueError("Fixed task/rewrite slots differ")
     for task in tasks:
         if set(task) != set(public_task(task)):
             raise ValueError("Oracle or unexpected field in teacher input")
@@ -122,10 +127,16 @@ def run(bundle, model, output):
                 task["id"], copy.deepcopy(task["initial_state"]), catalog
             )
             outcome = solve(task, catalog, env, backend, policy="grounded")
-            try:
-                rewrite = {"response": backend.complete(messages(row)), "error": None}
-            except (ValueError, RuntimeError) as error:
-                rewrite = {"response": None, "error": str(error)[:300]}
+            if trajectories_only:
+                rewrite = {"response": None, "error": None, "skipped": True}
+            else:
+                try:
+                    rewrite = {
+                        "response": backend.complete(messages(row)),
+                        "error": None,
+                    }
+                except (ValueError, RuntimeError) as error:
+                    rewrite = {"response": None, "error": str(error)[:300]}
             handle.write(
                 canonical({"id": task["id"], "trajectory": outcome, "rewrite": rewrite})
                 + "\n"
@@ -141,7 +152,9 @@ def run(bundle, model, output):
         {
             "attempted": len(tasks),
             "elapsed_seconds": time.monotonic() - started,
-            "verification": "pending local reference/replay and rewrite semantic audit",
+            "trajectories_only": trajectories_only,
+            "verification": "pending local reference/replay"
+            + ("" if trajectories_only else " and rewrite semantic audit"),
         },
     )
 
@@ -167,6 +180,9 @@ def collect(reference, attempts, bundle, output):
         runtime = runtime_at(bundle / panel / "zaic_tools", panel)
         check = verify_trajectory(task, record["trajectory"], catalog, runtime)
         outcomes.append({"id": task["id"], **check, "trajectory": record["trajectory"]})
+        if record["rewrite"].get("skipped") is True:
+            outcomes[-1]["rewrite_rejections"] = ["not_requested"]
+            continue
         accepted, rejected = validate_variants(
             rewrite_request(task), record["rewrite"]["response"]
         )
@@ -193,7 +209,9 @@ def collect(reference, attempts, bundle, output):
         "attempted": len(records),
         "verified_trajectories": sum(o["accepted"] for o in outcomes),
         "locked_rewrites_quarantined": len(rewrites),
-        "rewrite_manual_audit": "pending >=18/20; no rewrite training eligible",
+        "rewrite_manual_audit": "not requested; no rewrites generated"
+        if records and all(r["rewrite"].get("skipped") is True for r in records)
+        else "pending >=18/20; no rewrite training eligible",
         "missing": sorted(set(by_id) - set(ids)),
     }
     save(output / "report.json", report)
@@ -206,6 +224,7 @@ def main():
     p = sub.add_parser("run")
     for key in ("bundle", "model", "output"):
         p.add_argument("--" + key, required=True)
+    p.add_argument("--trajectories-only", action="store_true")
     p = sub.add_parser("collect")
     for key in ("reference", "attempts", "bundle", "output"):
         p.add_argument("--" + key, required=True)

@@ -2,10 +2,13 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import Mock, patch
 
 from v19_paraphrase import validate_variants
-from v20_teacher import public_task, rewrite_request
+from v20_teacher import collect, public_task, rewrite_request, run
 
 
 class V20TeacherTests(unittest.TestCase):
@@ -45,6 +48,56 @@ class V20TeacherTests(unittest.TestCase):
         changed = valid.replace("2 lần", "3 lần")
         kept, _ = validate_variants(row, json.dumps([changed, valid]))
         self.assertEqual(kept, [valid])
+
+    def test_trajectory_only_run_omits_rewrites_and_verifies_locally(self):
+        task = self.task()
+        outcome = {
+            "id": task["id"],
+            "completed": True,
+            "actual_calls": [],
+            "observations": [],
+            "state_hash": task["reference_hash"],
+        }
+        backend, runtime = Mock(), Mock()
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            bundle = root / "bundle"
+            (bundle / "train").mkdir(parents=True)
+            (bundle / "train/catalog.json").write_text('{"apps":[]}')
+            (bundle / "tasks.json").write_text(json.dumps([public_task(task)]))
+            (bundle / "teacher.json").write_text("{}")
+            with (
+                patch.dict(os.environ),
+                patch("v20_teacher.VllmTeacher", return_value=backend),
+                patch("v20_teacher.runtime_at", return_value=runtime),
+                patch("v20_teacher.solve", return_value=outcome) as solver,
+            ):
+                run(bundle, "unused-model", root / "run", trajectories_only=True)
+            backend.complete.assert_not_called()
+            self.assertEqual(solver.call_args.kwargs, {"policy": "grounded"})
+            self.assertFalse((bundle / "rewrite-requests.json").exists())
+            record = json.loads((root / "run/attempts.jsonl").read_text())
+            self.assertTrue(record["rewrite"]["skipped"])
+            reference = root / "reference.json"
+            reference.write_text(json.dumps([task]))
+            with (
+                patch("v20_teacher.runtime_at", return_value=runtime),
+                patch(
+                    "v20_teacher.verify_trajectory",
+                    return_value={"accepted": True, "reasons": []},
+                ) as verify,
+                patch("v20_teacher.validate_variants") as wording,
+            ):
+                report = collect(
+                    reference, root / "run/attempts.jsonl", bundle, root / "verdict"
+                )
+            verify.assert_called_once()
+            wording.assert_not_called()
+            self.assertEqual(report["verified_trajectories"], 1)
+            self.assertEqual(report["locked_rewrites_quarantined"], 0)
+            self.assertEqual(
+                report["rewrite_manual_audit"], "not requested; no rewrites generated"
+            )
 
     @unittest.skipUnless(os.environ.get("LIFEMATE_DATA_ROOT"), "official kit required")
     def test_both_runtime_registries_and_local_replay(self):
