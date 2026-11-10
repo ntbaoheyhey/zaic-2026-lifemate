@@ -94,3 +94,5 @@ B54supports action/ASK/terminal coverage,not a newEOSweight. B56frozen480CPUaudi
 B56 passes all 480 completion boundaries and 171 terminal sequences, with zero lost targets. Zero active GPU claims; the one-attempt scale8 approval and pending corrected-manifest request remain distinct. No launch, model evaluation or R2 change.
 
 B57, U30 and B58 finish frozen-data terminal coverage: four original no-call goals, 46 ASK rows and 19 conditional terminal paths. No corpus, loss or model change; zero active GPU claims. Corrected-manifest decision remains pending; no duplicate request.
+
+U31 confirms narrow cue correlation without model evidence; B59 rules out a blanket repeat-suppression inference. B60 existing no-call census is next. Zero active GPU claims; corrected-manifest approval still pending and frozen R2 unchanged.
