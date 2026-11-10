@@ -508,3 +508,16 @@ The existing native live-audio runner retains actual ToolEnv calls, one environm
 Nine CPU contracts pass, including real torch2.11.0/PEFT0.21.2 arithmetic on a tiny linear layer; local Transformers5.22.1 is not a full-model CUDA validation. The worker requires the actual training runtime versions.
 Full-data unittest:1569 tests,27optional skips;trackedRuff and changed-file formatting pass.
 Next: construct and preflight the Kaggle A152 measurement using the terminal complete checkpoint pins; only a local A152>=34.393463/zero-error result can authorize its public phase. No R2 quality claim yet.
+
+## B19 frozen R2 cross-app coverage
+Manual review of all13scalar-match candidates among the87frozen R2gold parents finds12genuine cross-app dependencies and1explicit-value echo;all13prior actual-call/final-hash replays pass without errors. No explicit requested-goal omission was identified in this selected subset.
+Dependencies include bill amounts,calendar destinations and derived times,latest-message phone extraction,history references,device-to-rule IDs,exchange arithmetic and contact resolution. These overlap;12is a parent count,not a count of equally difficult reasoning cases.
+The station-name match is explicit in the request and does not demonstrate information transfer. Phone substrings and exchange arithmetic illustrate dependencies missed by exact scalar matching.
+This is neither a census of all87gold parents nor a model-quality result. Keep the active480decision corpus frozen;later source selection must review semantic dependency and whole-goal completeness separately.
+Evidence: outputs/handoff/v19/b19-r2-cross-app-v193-01/manual-audit.json.
+
+## R2 A152 worker assembly
+Seven CPU checks pass: frozen expanded/archive input layouts,ambiguous-layout refusal,historical LLM exclusion,demo exclusion,62-source byte pins and isolated inference imports.
+The builder requires terminal complete training receipts and exact final adapter pins before producing a notebook;it cannot select an intermediate checkpoint. ASR and original base remain pinned,and evaluation labels remain local.
+The bounded worker will measure only152audio samples at alpha0.35,with no public phase or saved merged weights. This is inference preparation,not release packaging or CUDA validation.
+Evidence: outputs/handoff/v19/r2-a152-assembly-preflight.json; builder/worker/scorer scripts are retained beside it.

@@ -40,8 +40,8 @@ B17 | B | >=10 | CPU | DONE | 931replays;159equalitycandidates;SHA20manual17dire
 B18 | B | >=3 | CPU | DONE | Planned source multiplier mass byask/nonask and duplicateutterance recorded;not gradients/no reweighting.
 U8 | U | >=10 | CPU | DONE | Largest repeated request7/65syntheticparents;massconcentration quantified;future recipe may balance wording subject to state/behaviorcoverage,activeR2unchanged.
 
-B19 | B | >=10 | CPU | OPEN | Review remaining cross-app candidates by dependency class before any later recipe;do not infer causality from159equalities or change activeR2.
+B19 | B | >=10 | CPU | DONE | All13frozenR2 candidates reviewed;12genuine dependencies,1explicit echo;no activeR2change.
 B20 | B | >=3 | CPU | DONE | All15reviewed;4currentreads,1knownomission;11draft/future/echo;no targetrepair orR2change.
 B21 | B | >=10 | primary sources | DONE | ToolRL2A10080GB/contentreward isnotT4executionloop;keepB2fresh-env20x2afterR2,noGPU.
 U9 | U | >=10 | CPU | OPEN | Draft later source-selection objective balancing language,39family coverage and dependency strata within existing1994task cap;freeze only afterR2results.
-R2-EVAL | U+B | >=10 | CPU | OPEN | In-memory A152entrypoint passes9contracts+1569fulltests;assemble/preflight Kaggleworker next;terminal complete checkpoint pins required,no bakedweights.
+R2-EVAL | U+B | >=10 | CPU then <=2GPUh | PREPARED | In-memory entrypoint9contracts,1569tests,7assemblychecks;build final-pinned notebook only after terminal complete/no-skips receipt;A152 guard before public.
