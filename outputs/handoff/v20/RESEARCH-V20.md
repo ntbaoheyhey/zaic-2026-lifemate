@@ -126,3 +126,13 @@ Prepared, but not authorized or launched: G0-B03 on Qwen3-4B-Instruct-2507 with 
 Evidence: `outputs/handoff/v20/g0-a-03-diagnosis/report.json`, `kaggle/jobs/v20-g0-b-03/cpu-preflight.json`.
 
 → Changes: reject long G1 training with the measured A recipe; prepare a bounded B recovery for user review. Does not change: gates, total GPU cap, clean held-outs, existing G1 manifest, ASR or BEST.
+
+## R-2.1 addendum — Packing after measured G0-A03 throughput
+
+**Decision: retain whole trajectories without packing.** `assistant_logits` sends one full unpadded row per optimizer attempt. Padding removal saves zero input tokens. The existing two-epoch A projection needs a1.93–2.31x end-to-end improvement for11h; packing also changes effective batch size and update frequency. This is code/arithmetic evidence,not a data audit.
+
+[Packing with Flash Attention v6](https://arxiv.org/html/2407.09105v6), Table2, reports Llama2 FLAN throughput771→1455tokens/s with minibatch packing and validation loss1.266/1.262. Flattened packing reaches3222 but loss1.578. Section4 uses8A100-80GB GPUs,batch4;section4.1 warns that fewer updates hurt convergence. These padded,short-sequence baselines do not measure our batch1 hybrid. The [official PR31629](https://github.com/huggingface/transformers/pull/31629) adds position boundaries and first-label masking;naive concatenation is not equivalent.
+
+The [upstream README](https://github.com/Dao-AILab/flash-attention/blob/c42f45c2b12c17b2c017d4e109408b22a95ec396/README.md) links a [separate Turing implementation](https://github.com/ssiu/flash-attention-turing/blob/9ef98fcb506bb1e2fe3cece50935e2935bf6b124/README.md). It supports forward/backward,GQA,varlen for head64/96/128;causal benchmarks claim up to1.95x forward/1.51x backward versus PyTorch attention,not whole-model speedup. It lacks KV cache and has a different API. A head256 is unsupported;B head128 is shape-compatible only. No LifeMate gain is measured.
+
+→ Does not change:G1 whole trajectories,gates,B03 authorization,inference,ASR. Changes fallback assessment:packing has no demonstrated route around A runtime;Turing kernels are only a conditional B training option if measured throughput requires one. No kernel or latency-only launch. Evidence:`work/v20-packing-decision/decision.json`.
