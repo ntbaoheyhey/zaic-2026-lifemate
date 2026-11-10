@@ -70,3 +70,5 @@ B32 | B | >=10 bucket,unmeasured gain | CPU | CLOSED | 931sources/930unique requ
 B33 | B | >=10 bucket,unmeasured gain | CPU | DONE | 25/56decisions consumed;3whole/10partial/7absent;4/14terminalASKseen,5/6lastCALLseen;not a model-causality result.
 U13 | U | >=3 bucket,unmeasured gain | CPU/source reading | DONE | Hammerpaper/code support consistent mapping,not entity-IDcausality;future12paired controls need exacttask accounting;no generation orR2change.
 B34 | B | >=10 bucket,unmeasured gain | CPU | DONE | 21.023Mtokens;historical linear estimate22.03-25.55h exceeds20h before extra setup/eval;afterR2pass freeze a bounded whole-source recipe,not automaticfullpass.
+
+U14 | U | >=3 bucket,unmeasured gain | CPU | DONE | 12/12pairs,24replays,12manualreviews,24IDs;referencepreserving only;2000/2000unseen-appcap exhausted,no model orR2change.
