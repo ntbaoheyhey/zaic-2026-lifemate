@@ -25,6 +25,13 @@ CHECKS = (
     "no_added_details",
 )
 
+WORDING_SCHEMA = {
+    "type": "array",
+    "items": {"type": "string"},
+    "minItems": 2,
+    "maxItems": 2,
+}
+
 # Request-side strings only: never infer a tool name or copy an oracle action.
 # The existing exact-lock validator preserves their occurrence counts.
 INTENT_ANCHORS = re.compile(
@@ -138,16 +145,23 @@ def semantic_check(response):
 
 
 class WordingTeacher(VllmTeacher):
-    def batch(self, chats):
+    def batch(self, chats, *, json_schema=None):
         if not chats:
             return []
+        params = self.params
+        if json_schema is not None:
+            from vllm.sampling_params import StructuredOutputsParams
+
+            # Keep the review call's sampling contract independent of generation.
+            params = self.params.clone()
+            params.structured_outputs = StructuredOutputsParams(json=json_schema)
         prompts = [
             self.tokenizer.apply_chat_template(
                 chat, tokenize=False, add_generation_prompt=True, enable_thinking=False
             )
             for chat in chats
         ]
-        outputs = self.model.generate(prompts, self.params, use_tqdm=False)
+        outputs = self.model.generate(prompts, params, use_tqdm=False)
         if len(outputs) != len(chats):
             raise ValueError("Generation changed the fixed batch cardinality")
         results = []
@@ -180,7 +194,9 @@ def generate(rows, backend, output, batch_size=8):
         for offset in range(0, len(rows), batch_size):
             batch = rows[offset : offset + batch_size]
             began = time.monotonic()
-            replies = backend.batch([wording_messages(r) for r in batch])
+            replies = backend.batch(
+                [wording_messages(r) for r in batch], json_schema=WORDING_SCHEMA
+            )
             if len(replies) != len(batch):
                 raise ValueError("Missing fixed generation slot")
             records, candidates = [], []
