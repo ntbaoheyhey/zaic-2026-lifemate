@@ -73,6 +73,18 @@ For optional G2-d, the current clean 1,243-source G1 partition at K=4 requires 4
 
 → Does not change: G1/G3 recipe, fixed rewards or gate numbers. Confirms: no online RL investment now; G2-d retains its original base prerequisite and <=3h cap. The next decision depends on G0 and wording-pilot evidence.
 
+## R-2.4 — Inference constraints and actual-call accounting
+
+**Decision: retain inference and existing pre-call validation; no cloned-environment voting or new grammar/repair pilot now.** Section8 requires one ToolEnv per sample. The kit's train `zaic_tools/executor.py`, Session.call lines95–98, records every attempted call before dispatch, including rejections. Simulator.validate lines64–67 checks schema without execution. Our controller already validates at `native_agent.py:845` and returns actual environment calls and hash at line1029. Cloning environments and reporting only the winning branch conflicts with the supplied constraint; this is not a claim about unpublished competition rules.
+
+[XGrammar v1](https://arxiv.org/html/2411.15100v1), Table1, reports batch1 JSON-schema TPOT6.2ms unconstrained/6.3ms constrained on Llama3.1-8B/H100. Figure9's mask latency below40 microseconds uses RTX4090. Neither predicts Qwen3.5/T4 or A30 latency. The [pinned HF adapter](https://github.com/mlc-ai/xgrammar/blob/8f9a1279fdbed47739bd75b4099d1d059a1ce3e0/python/xgrammar/contrib/hf.py), lines35–38, requires a fresh processor per generation and warns of extra overhead. Our backend has a processor hook but no grammar. A future adapter must preserve native tool framing, final text and ASK; mandatory JSON would change the output contract.
+
+Counter-evidence: [JSONSchemaBench v2](https://arxiv.org/html/2501.10868v2), Table8, reports XGrammar GSM8K80.1→83.7 and last-letter50.7→51.2, not multi-turn state-match gains. Table6 records under-constrained failures in38 categories for its historical XGrammar release versus1 for Guidance. This does not measure the current version. The [official repository](https://github.com/guidance-ai/jsonschemabench/tree/9a94995b9279ae3af3aed4b2629172790b968d14) separates coverage and speed and documents unsatisfiable schemas. Retain kit validation: custom `x-one-of`, missing-value and date rules are not necessarily generic JSON Schema semantics.
+
+BEST A152 T4 median16.68094s/p9528.49324s leaves no demonstrated headroom for another generation. Duplicating that median yields33.36187s; this is illustrative serial duplication, not a forecast for shared ASR, batching or A30. No justified hardware multiplier exists. Historical controller-event H150 loss≤2.8225 points is not a grammar-specific causal ceiling. There is no evidence for prioritizing a >=3-point grammar pilot over unresolved G0 fitting/G2 wording. Do not re-audit frozen predictions to manufacture one.
+
+→ Does not change: inference, gates, GPU allocation or G1/G3 recipe. Keep nonexecuting schema validation and actual-call accounting. A30 timing awaits the final authorized system.
+
 ## Remaining research queue
 
-R-2.4 inference rule/latency constraints, R-2.6 further ASR evidence and R-2.8 additional high-ceiling ideas remain open. R-2.3 is decided above; R-2.7 awaits its fresh wording pilot. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
+R-2.6 further ASR evidence and R-2.8 additional high-ceiling ideas remain open. R-2.4 is decided above. R-2.3 is decided above; R-2.7 awaits its fresh wording pilot. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
