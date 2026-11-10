@@ -16,3 +16,4 @@ Promotion remains public>=33.25,A152>=34.393463,zeroerrors,S2limits and the froz
 U9 CPU feasibility:55distinct requests versus44 under all fixed structural counts;59changed parents require later review;activeR2unchanged.
 B22fresh-env/watchdog CPU integration passes1580tests;B23local replay/state/semantic gates fixed;B25source20 preaudit thenB26worker remain before anyrolloutGPU.
 B25/B27CPU pass20source semantic+62native token checks;B26bounded worker remains before anyrollout;R2fixed;acc9/acc10RUNNING17:04VN.
+B26rollout worker prepared:10CPU assembly checks/1584integrated tests;one-load40attempt pilot waitsR2terminal;noGPUlaunch.

@@ -557,3 +557,12 @@ All twenty pass whole-request semantic review and prior exact actual-call/final-
 All62native decisions preserve parser parity;maximum prompt8293,total8294,and target101tokens fit context16384/generation256 without truncation. These are oracle lengths,not a guarantee about sampled trajectories.
 This completes source and token gates only. The bounded worker still requires input/model/runtime pins,CPU integration and inclusive1800second cost control. ActiveR2remains480original decisions;no new model output or training export.
 Evidence:b25-rollout-source20-v193-01/selection.json,manual-audit.json,token-audit.json.
+
+## B26 bounded TRAIN rollout assembly
+The twenty preaudited parents have a frozen two-pass schedule at a035 with C1+C19 and no demonstrations;temperature0.7/top_p0.95/top_k40/seed193 gives independently seeded TRAIN-only sampling.
+The worker loads once and never reloads after a hard timeout or worker loss;all actual calls and explicit unattempted statuses survive. The outer1770second cap kills the entire descendant process group even after setup/child errors;planned attempts are written before installation.
+Ten CPU assembly checks cover130pinned files,visible row whitelists,exact20initial TRAIN fixtures,heldout exclusion,offline child setup,imports,and process cleanup. There are no reference calls,final states,evaluation labels or public inputs in the new payload.
+Full-data tests pass:884train/10optional skips and1584integrated/30optional skips;trackedRuff passes. Foundation model loading/CUDA throughput are untested.
+At historical mean,40attempts take497seconds plus setup;worst-case attempt time1200seconds leaves600for setup/load under the fixed1800second inclusive budget. The one-load rule avoids silently multiplying startup cost.
+This proposal waits for the existingR2terminal result as preregistered;no launch,expansion,currentR2change or training from assembly alone. Success requires all40attempts,ten successful parents,independent replay/state/proxy gates and semantic precision>=18/20over20candidate audits,with every candidate reviewed.
+Evidence:b26-assembly-preflight.json;outputs/kaggle/v193-b26-rollout20-01/preflight.json;full test logs.

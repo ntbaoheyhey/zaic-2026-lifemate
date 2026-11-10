@@ -52,5 +52,5 @@ U10 | U | >=3 | CPU | OPEN | Check55wording candidate against original token bud
 B24 | B | >=10 | CPU | DONE | APIGen/ReSTEM and known gold omission show execution/reward insufficiency;preaudit sources and everyretained candidate,no targetrepair.
 
 B25 | B | >=10 | CPU | DONE | Frozen20TRAIN sources semantic20/20,priorreplay20/20;no replacement,targetrepair oractiveR2change.
-B26 | B | >=10 | CPU | OPEN | Assemble20x2rollout worker with offline/model/runtime pins and no-label audit;total<=1800s,allattempts retained;launch only after source/integration gates.
+B26 | B | >=10 | <=0.5GPUh | PREPARED | 10assembly checks,1584integrated tests;frozen20x2a035one-load sampling;1770s cap;waitR2terminal before launch.
 B27 | B | >=3 | CPU | DONE | 62native decisions,max8294total/101targettokens;allparser parity;no truncation oractiveR2change.
