@@ -6,10 +6,38 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from v19_synthetic import APPS, canonical, invented_tasks, parse_reply, visible_messages
+from v19_synthetic import (
+    APPS,
+    canonical,
+    decode_teacher_completion,
+    invented_tasks,
+    parse_reply,
+    visible_messages,
+)
 
 
 class SyntheticPilotTests(unittest.TestCase):
+    def test_teacher_boundary_accepts_one_call_but_never_a_partial(self):
+        class Tokenizer:
+            eos_token_id = 0
+
+            def decode(self, ids, **kwargs):
+                return "".join(chr(i) for i in ids)
+
+        tokenizer = Tokenizer()
+        call = '<tool_call>{"name":"pantry.list_items","arguments":{}}</tool_call>'
+        tokens = list(map(ord, call))
+        self.assertEqual(
+            decode_teacher_completion(tokens, tokenizer, stop_at_call=True), call
+        )
+        self.assertEqual(decode_teacher_completion(tokens + [0], tokenizer), call)
+        self.assertEqual(decode_teacher_completion([ord("x"), 0], tokenizer), "x")
+        for malformed in (tokens[:-1], tokens * 2, [ord("x")] + tokens, []):
+            with self.assertRaises(ValueError):
+                decode_teacher_completion(malformed, tokenizer, stop_at_call=True)
+        with self.assertRaises(ValueError):
+            decode_teacher_completion(tokens, tokenizer)
+
     def test_protocol_rejects_truncated_parallel_and_structured_final(self):
         action = {"name": "pantry.list_items", "arguments": {}}
         reply = "<tool_call>" + canonical(action) + "</tool_call>"
@@ -39,9 +67,12 @@ class SyntheticPilotTests(unittest.TestCase):
             "initial_state": {"secret": "hidden-fixture-marker"},
             "reference_calls": [{"name": "secret-target-marker"}],
         }
-        text = canonical(visible_messages(task))
-        self.assertNotIn("hidden-fixture-marker", text)
-        self.assertNotIn("secret-target-marker", text)
+        for policy in ("original", "grounded"):
+            text = canonical(visible_messages(task, policy))
+            self.assertNotIn("hidden-fixture-marker", text)
+            self.assertNotIn("secret-target-marker", text)
+        with self.assertRaises(ValueError):
+            visible_messages(task, "unregistered")
         task["visible_input"]["context"]["installed_apps"]["pantry"]["state"] = {}
         with self.assertRaisesRegex(ValueError, "State"):
             visible_messages(task)
@@ -77,9 +108,10 @@ class Backend:
         assert 'initial_state' not in canonical(messages)
         return next(self.replies)
 for task in tasks:
-    env = runtime.Session(task['id'], task['initial_state'], catalog)
-    outcome = solve(task, catalog, env, Backend(task))
-    assert verify(task, outcome, catalog)['accepted'], (task['id'], outcome)
+    for policy in ('original', 'grounded'):
+        env = runtime.Session(task['id'], task['initial_state'], catalog)
+        outcome = solve(task, catalog, env, Backend(task), policy)
+        assert verify(task, outcome, catalog)['accepted'], (task['id'], outcome)
     broken = copy.deepcopy(outcome)
     broken['completed'] = False
     assert not verify(task, broken, catalog)['accepted']

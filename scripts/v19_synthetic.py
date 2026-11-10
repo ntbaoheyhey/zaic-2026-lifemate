@@ -41,6 +41,17 @@ obtained from the request, visible context or tools, use sys.ask_missing_info wi
 the exact missing schema parameter names. Inspect each result before dependent
 actions. Call one tool at a time using the JSON <tool_call> protocol. When finished,
 reply briefly without another tool. Do not expose reasoning or invent success."""
+POLICIES = ("original", "grounded")
+GROUNDING_POLICY = """
+Before requesting missing user information for a named existing record, use the
+available search or list tools to identify that record. Ask the user only for
+information that these tools cannot retrieve. Do not ask the user for internal IDs.
+Read-only requests do not authorize writes. Do not save, book, order or modify
+anything unless the user requested that action. Omit optional arguments whose
+values are not supplied or unambiguously implied by the request and visible
+context. Do not invent an optional time or other preference. Return one next tool
+call and wait for its actual result before choosing the following action.
+"""
 
 
 def canonical(value):
@@ -599,7 +610,9 @@ def invented_tasks(catalog):
     return tasks
 
 
-def visible_messages(task):
+def visible_messages(task, policy="original"):
+    if policy not in POLICIES:
+        raise ValueError("Unknown teacher policy")
     item = task["visible_input"]
     if set(item) != {"context", "history", "request"}:
         raise ValueError("Unexpected teacher input fields")
@@ -609,7 +622,10 @@ def visible_messages(task):
     if any(set(a) != {"tools"} for a in context["installed_apps"].values()):
         raise ValueError("State must not reach teacher")
     return [
-        {"role": "system", "content": SYSTEM},
+        {
+            "role": "system",
+            "content": SYSTEM + (GROUNDING_POLICY if policy == "grounded" else ""),
+        },
         {"role": "user", "content": canonical(item)},
     ]
 
@@ -778,8 +794,8 @@ def verify(task, outcome, catalog):
     return {"accepted": not reasons, "reasons": sorted(set(reasons))}
 
 
-def solve(task, catalog, env, backend):
-    messages = visible_messages(task)
+def solve(task, catalog, env, backend, policy="original"):
+    messages = visible_messages(task, policy)
     names = {
         name
         for app in task["visible_input"]["context"]["installed_apps"].values()
@@ -846,8 +862,32 @@ def solve(task, catalog, env, backend):
     }
 
 
+def decode_teacher_completion(tokens, tokenizer, *, stop_at_call=False):
+    """Accept EOS or the explicit call boundary, never a token-budget fragment."""
+    if not tokens:
+        raise ValueError("Empty teacher completion")
+    ended = tokens[-1] == tokenizer.eos_token_id
+    text = tokenizer.decode(
+        tokens[:-1] if ended else tokens, skip_special_tokens=False
+    )
+    if ended:
+        return text
+    # The decoder must stop on the first complete protocol record, without prose,
+    # another call, duplicate JSON wrapper or an incomplete call.
+    if (
+        stop_at_call
+        and text.rstrip().endswith("</tool_call>")
+        and parse_reply(text) is not None
+    ):
+        return text
+    raise ValueError("Truncated teacher completion")
+
+
 class CudaTeacher:
-    def __init__(self, model_path):
+    def __init__(self, model_path, policy="original"):
+        if policy not in POLICIES:
+            raise ValueError("Unknown teacher policy")
+        self.policy = policy
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
@@ -885,19 +925,25 @@ class CudaTeacher:
         if size + 512 > 16384:
             raise ValueError("Context budget; no truncation")
         with self.torch.inference_mode():
+            stopping = (
+                {"stop_strings": ["</tool_call>"], "tokenizer": self.tokenizer}
+                if self.policy == "grounded"
+                else {}
+            )
             output = self.model.generate(
                 **inputs,
                 max_new_tokens=512,
                 do_sample=False,
                 pad_token_id=self.tokenizer.eos_token_id,
+                **stopping,
             )
         tokens = output[0, size:].tolist()
-        if not tokens or tokens[-1] != self.tokenizer.eos_token_id:
-            raise ValueError("Truncated teacher completion")
-        return self.tokenizer.decode(tokens[:-1], skip_special_tokens=False)
+        return decode_teacher_completion(
+            tokens, self.tokenizer, stop_at_call=self.policy == "grounded"
+        )
 
 
-def run(bundle, model, output):
+def run(bundle, model, output, policy="original"):
     bundle, output = Path(bundle), Path(output)
     manifest = json.loads((bundle / "manifest.json").read_text())
     for rel, sha in manifest["files_sha256"].items():
@@ -914,7 +960,7 @@ def run(bundle, model, output):
     output.mkdir(parents=True, exist_ok=False)
     runtime = load_runtime(bundle / "zaic_tools")
     os.environ.update(HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1")
-    teacher = CudaTeacher(model)
+    teacher = CudaTeacher(model, policy)
     generated = output / "generated"
     (generated / "synthetic").mkdir(parents=True)
     save(generated / "synthetic/synthetic_tools_catalog.json", catalog)
@@ -926,7 +972,7 @@ def run(bundle, model, output):
         directory.mkdir(parents=True)
         save(directory / "state.json", task["initial_state"])
         env = runtime.ToolEnv("synthetic", task["id"], root=generated)
-        outcome = solve(task, catalog, env, teacher)
+        outcome = solve(task, catalog, env, teacher, policy)
         outcome["verification"] = verify(task, outcome, catalog)
         outcomes.append(outcome)
         with (output / "attempts.jsonl").open("a") as handle:
@@ -950,6 +996,7 @@ def run(bundle, model, output):
         "accepted_apps": sorted({o["app"] for o in accepted}),
         "teacher": TEACHER,
         "revision": REVISION,
+        "teacher_policy": policy,
         "elapsed_seconds": time.monotonic() - started,
         "development_gate": len(outcomes) == 44
         and len(accepted) >= 40
@@ -973,10 +1020,11 @@ if __name__ == "__main__":
     runner.add_argument("--bundle", type=Path, required=True)
     runner.add_argument("--model", type=Path, required=True)
     runner.add_argument("--output", type=Path, required=True)
+    runner.add_argument("--policy", choices=POLICIES, default="original")
     args = parser.parse_args()
     result = (
         prepare(args.catalog, args.runtime, args.output)
         if args.mode == "prepare"
-        else run(args.bundle, args.model, args.output)
+        else run(args.bundle, args.model, args.output, args.policy)
     )
     print(canonical(result))

@@ -111,3 +111,14 @@ If a rung would miss its date, skip it and keep the current BEST; never put the 
 ## 9. Reporting (Vietnamese, ≤ 8 lines, only when it matters)
 
 Report when: GAP-90 top 3 causes are ready; a public file is ready; BEST changes; a rule decision is needed (F-C); you are blocked; the 15/11 Solution #2 recommendation. Format: result/number first → what the user must do (exact path) → what runs next.
+
+## 10. Course correction (10/11 ~09:00 VN, after reviewing GAP-90 and BOARD) — this section wins over the rest
+
+GAP-90 is good work and its conclusion stands: the gap is model behaviour (incomplete multi-step tasks, clarifications, wrong tools) plus unseen-app coverage, not scorer or controller bugs. B1/B2 already showed that "all-layer + all train pairs + no demos" alone does not help. But since then the time went into **micro-diagnostics that cannot move the score**: S1 v2 kernel profiling (FLA/bmm probes), the NF4 export probe, contrast15 preference analyses. Stop these now.
+
+1. **Closed:** S1 v2 speed engineering (use S2 + public instead), NF4/export probes, contrast15 and similar first-token preference studies, further timeout micro-analysis beyond the one a035-vs-C19 diagnostic.
+2. **Two tracks only, in parallel:**
+   - **Track X (big bet, ceiling ≥ +10): F-C synthetic data.** Finish pilot44 today. If it passes its pre-registered gate, ask the user in one message for permission to scale (target 2,000–5,000 verified tasks over the train catalog + the 11 public-only schemas/code, generated states, Qwen3-14B teacher, execution + semantic verification, same exclusions). After a yes: generate on 3–4 accounts in parallel, then **one** training pilot ≤ 4 GPU-h on synthetic + train gold (complete trajectories, all layers), mix with base by α ∈ {0.35, 0.5}, run public634 directly. Pass → R3/R4 by the hard dates.
+   - **Track Y (cheap, inference/weight only):** collect the low-α run; if α < 0.35 wins, that is the new base for Track X mixing. Then F-E entity/number grounding from visible history/tool results (CPU replay first).
+3. **Anti-stop:** every turn must end with (a) at least one GPU job running for Track X or Y, or a written reason why none can run, and (b) the next 3 concrete actions in V19-NOW. If a turn would end only to wait, keep working on Track X code (generator, verifier, training data builder) instead.
+4. Report to the user only: pilot44 result + scale request, a public file ready, a new BEST, blocked.
