@@ -11,7 +11,9 @@ import argparse
 import copy
 import hashlib
 import json
+import re
 from collections import Counter
+from datetime import date, timedelta
 from pathlib import Path
 
 from v19_synthetic import (
@@ -138,14 +140,14 @@ def instantiate(template, purpose, index):
     sid = f"{purpose}-{index:04d}-{task['app']}"
     # Configured entity slots and opaque IDs are disjoint across the two sets.
     # Shared fixed constants remain a limitation, recorded in the report.
-    offset = 0 if purpose == "u2pilot" else 1
+    offset = 1 if purpose == "u11" else 0
     replacements = {
-        old: choices[(index // 50 + offset) % len(choices)]
+        old: choices[
+            0 if purpose == "u2scale" else (index // 50 + offset) % len(choices)
+        ]
         for old, choices in ENTITY_POOLS.items()
     }
     # Single-pass replacement avoids recursive entity collisions (e.g. bean names).
-    import re
-
     pattern = re.compile(
         "|".join(re.escape(s) for s in sorted(replacements, key=len, reverse=True))
     )
@@ -213,7 +215,113 @@ def instantiate(template, purpose, index):
     return task
 
 
-def build(catalog_path, runtime_path, output, purpose):
+def diversified(template, index):
+    """Vary requested values and invented dates consistently, before execution."""
+    task = instantiate(template, "u2scale", index)
+    block = index // 50
+    quantities = {}
+    for action in task["reference_calls"]:
+        for key, value in action["arguments"].items():
+            if key in {"quantity", "seats", "hours", "amount"} and type(value) is int:
+                quantities[value] = value + (block % 3 + 1) * (
+                    10000 if key == "amount" else 1
+                )
+    request = task["visible_input"]["request"]
+    if quantities:
+        number_pattern = re.compile(
+            r"(?<!\d)(?:" + "|".join(map(str, quantities)) + r")(?!\d)"
+        )
+        request = number_pattern.sub(lambda m: str(quantities[int(m.group())]), request)
+    task["visible_input"]["request"] = request
+    for action in task["reference_calls"]:
+        for key, value in list(action["arguments"].items()):
+            if key in {"quantity", "seats", "hours", "amount"} and type(value) is int:
+                action["arguments"][key] = quantities[value]
+    replacements = {"SYN": f"GEN{block:02d}"}
+    for day in range(17, 21):
+        new = date(2026, 5, 1) + timedelta(days=block + day - 18)
+        replacements[f"2026-08-{day}"] = new.isoformat()
+        replacements[f"{day}/8/2026"] = f"{new.day}/{new.month}/{new.year}"
+
+    def convert(value):
+        if isinstance(value, str):
+            for old, new in replacements.items():
+                value = value.replace(old, new)
+            return value
+        if isinstance(value, list):
+            return [convert(v) for v in value]
+        if isinstance(value, dict):
+            return {convert(k): convert(v) for k, v in value.items()}
+        return value
+
+    task = convert(task)
+    task["purpose"] = "verified_scale_candidate"
+    task["source_apps"] = [task["app"]]
+    return task
+
+
+def compose(first, second):
+    """Two independent app goals; preserve the sole terminal ask, if present."""
+    if (
+        first["app"] == second["app"]
+        or first["reference_calls"][-1]["name"] == "sys.ask_missing_info"
+    ):
+        raise ValueError("Composition needs different apps and a completed first goal")
+    task = copy.deepcopy(first)
+    task["template_id"] += "+" + second["template_id"]
+    task["source_apps"] += second["source_apps"]
+    task["visible_input"]["request"] += " Sau đó, " + second["visible_input"]["request"]
+    task["visible_input"]["context"]["installed_apps"].update(
+        second["visible_input"]["context"]["installed_apps"]
+    )
+    task["initial_state"].update(
+        {
+            k: copy.deepcopy(v)
+            for k, v in second["initial_state"].items()
+            if k != "_meta"
+        }
+    )
+    task["initial_state"]["_meta"]["tools"] += second["initial_state"]["_meta"]["tools"]
+    task["reference_calls"] += copy.deepcopy(second["reference_calls"])
+    if "clarification_contract" in second:
+        task["clarification_contract"] = copy.deepcopy(second["clarification_contract"])
+    return task
+
+
+def scenario_hash(task):
+    """Detect copied scenarios independent of generated task/record namespaces."""
+    value = canonical(
+        {k: task[k] for k in ("visible_input", "initial_state", "reference_calls")}
+    )
+    value = re.sub(r"u(?:2pilot|2scale|11)-\d{4}-[a-z_]+-fixture-", "fixture-", value)
+    for prefix in (
+        "Nhờ bạn giúp việc này: ",
+        "Giúp tôi nhé: ",
+        "Làm giúp mình việc sau: ",
+    ):
+        value = value.replace(prefix, "")
+    return hashlib.sha256(value.encode()).hexdigest()
+
+
+def build(catalog_path, runtime_path, output, purpose, *, heldout=None, count=None):
+    if purpose not in {"u2pilot", "u11", "u2scale"}:
+        raise ValueError("Unknown program-task purpose")
+    forbidden = set()
+    if purpose == "u2scale":
+        count = 1900 if count is None else count
+        if type(count) is not int or not 1 <= count <= 1900 or heldout is None:
+            raise ValueError(
+                "Scale requires a frozen heldout panel and at most1900 tasks"
+            )
+        heldout = Path(heldout)
+        frozen = json.loads((heldout / "freeze.json").read_text())
+        if digest(heldout / "tasks.json") != frozen["sha256"]["tasks.json"]:
+            raise ValueError("Heldout task manifest changed")
+        forbidden = {
+            scenario_hash(t) for t in json.loads((heldout / "tasks.json").read_text())
+        }
+    elif count is not None:
+        raise ValueError("Pilot and heldout counts are fixed")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     catalog = json.loads(Path(catalog_path).read_text())
@@ -225,11 +333,25 @@ def build(catalog_path, runtime_path, output, purpose):
         ]
     }
     runtime = load_runtime(runtime_path)
-    count = 50 if purpose == "u2pilot" else 120
+    if purpose != "u2scale":
+        count = 50 if purpose == "u2pilot" else 120
     templates = blueprints(catalog)
     tasks, outcomes = [], []
     for index in range(count):
-        task = instantiate(templates[index % 50], purpose, index)
+        if purpose == "u2scale":
+            task = diversified(templates[index % 50], index)
+            if (
+                index % 3 == 0
+                and task["reference_calls"][-1]["name"] != "sys.ask_missing_info"
+            ):
+                partner = (index * 7 + 13 + index // 50) % 50
+                while templates[partner]["app"] == task["app"]:
+                    partner = (partner + 1) % 50
+                task = compose(task, diversified(templates[partner], index))
+            if scenario_hash(task) in forbidden:
+                raise ValueError("Training scenario overlaps frozen U11")
+        else:
+            task = instantiate(templates[index % 50], purpose, index)
         visible_messages(task)
         env = runtime.Session(task["id"], copy.deepcopy(task["initial_state"]), catalog)
         observations = []
@@ -282,6 +404,10 @@ def build(catalog_path, runtime_path, output, purpose):
         ),
         "call_lengths": dict(Counter(len(t["reference_calls"]) for t in tasks)),
         "templates": len({t["template_id"] for t in tasks}),
+        "cross_app_tasks": sum(
+            len(t.get("source_apps", [t["app"]])) > 1 for t in tasks
+        ),
+        "scenario_hashes": len({scenario_hash(t) for t in tasks}),
         "input_policy": "catalog/code and program-invented fixtures only; no public examples",
         "catalog_sha256": digest(catalog_path),
         "runtime_sha256": {
@@ -303,9 +429,24 @@ def main():
     parser.add_argument("--catalog", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--purpose", choices=("u2pilot", "u11"), required=True)
+    parser.add_argument(
+        "--purpose", choices=("u2pilot", "u11", "u2scale"), required=True
+    )
+    parser.add_argument("--heldout", type=Path)
+    parser.add_argument("--count", type=int)
     args = parser.parse_args()
-    print(canonical(build(args.catalog, args.runtime, args.output, args.purpose)))
+    print(
+        canonical(
+            build(
+                args.catalog,
+                args.runtime,
+                args.output,
+                args.purpose,
+                heldout=args.heldout,
+                count=args.count,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":
