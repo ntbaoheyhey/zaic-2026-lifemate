@@ -8,5 +8,5 @@ U23all9synthetic guardfamilies one-sided;U24frozen65retain9outcomes in23guards.
 U26validates268ASKcandidate groups;89unrelateddistractors do not resolve identity.
 B51supports25wholegoals:19conditionals/18families;R2gold48whole/13partial/26unreviewed.
 Next1: handle pending manifest decision without duplicate request or automatic retry.
-Next2: preregister B52comparison of B51predicates with B50originalreserve.
-Next3: research retrievable missingstate versus userpreference under U27;no packaging before14Nov12:00VN.
+Next2: finish U27primary-source review and register existing-source retrievability audit.
+Next3: freeze B53next12of26unreviewed R2originals;no packaging before14Nov12:00VN.

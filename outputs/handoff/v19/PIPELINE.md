@@ -76,3 +76,5 @@ U26passes268/268requested duplicate groups andcorrectterminalASK;89unrelated dis
 B50finds315lexical candidates andsupports12fixedoriginals with34calls/0errors;8realconditionals/4othergoals. NoneinR2;its31whole/16partial/40unreviewed counts stay. B51preregistered toclassifyall25R2candidates.0activeGPU;manifestdecision pending.
 
 B51 completes25frozen lexical reviews:19real conditionals/18families,63calls/0errors. R2gold48whole/13partial/26unreviewed;no newdefect orrecipechange. Zero active GPU claims; corrected-manifest approval remains pending.
+
+B52maps27existing conditionals:reserve adds rain-false andtwo predicate domains,not matched taskpairs orproven transfer. Noautomatic expansion,R2change orGPU;manifestrequest stillpending.
