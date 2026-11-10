@@ -82,3 +82,5 @@ B52maps27existing conditionals:reserve adds rain-false andtwo predicate domains,
 U27separates missing choice,unresolved identity andretrievable state;U28will audit39existing representatives without newtasks orblanket read-before-ask. R2manifestdecision pending,0activeGPU.
 
 U28passes39visible classifications/15ASKfields/18typedreferences;9immediateASKfamilies allsignal missingness explicitly. No blanketreadrule orR2change;0activeGPU,manifestdecision pending.
+
+B53adds12whole-goal original reviews/21calls/0errors;R2gold60whole/13partial/14unreviewed. NoR2change orGPU;correctedmanifest request stays pending.
