@@ -1,6 +1,6 @@
 # v19 pipeline
 
-USER PAUSED at 2026-11-10T18:02:05+07:00. No work or automatic resume until explicit user instruction. All LifeMate schedules PAUSED; see research/lifemate/V19-HANDOFF.md. Historical running entries below are superseded by this handoff.
+USER RESUMED at 2026-11-10T18:57:03+07:00. The v19 heartbeat is ACTIVE every 15 minutes; 14 legacy schedules remain PAUSED. Current status is in V19-NOW; prior pause handoff is historical.
 
 v19.3 critical path governs; the existing v19 heartbeat resumes from NOW; legacy schedules stay paused.
 BEST remains a035, public32.65/A15235.093463; no packaging before14November12:00VN.
@@ -31,3 +31,7 @@ B26 launched acc7 version1,private/groupEditor verified;40frozen TRAIN attempts,
 User-approved scale8 R2 launched acc9 version1,private/groupEditor verified. Freshbase/480decisions,onlyinitialscale8;no-skips and quality gates unchanged;no automatic retry. B26acc7 also running;2totalGPUjobs.
 
 B26ERROR and rejected:1/40outcomes,firsthardtimeout,0eligiblecandidates;no retry/rollout training. Only active claim is acc9 R2scale8 QUEUED;await validfinal60/60 before evaluation.
+
+Scale8 terminal ERROR before training: stale nested config hash,0steps/0checkpoints,0.036644GPUh. No activeGPUjobs;corrected manifest passes82-fileCPUcheck and awaits one-attempt approval. A152 is blocked until a valid final checkpoint exists.
+
+U12 complete:15selected/268eligible ambiguous parents share identical-exceptID duplicates and marker suffix;all20missing requests explicit. GoldASKsupported,modelshortcutunmeasured. B31TRAINvisible-disambiguation census next;R2repair awaits userdecision.

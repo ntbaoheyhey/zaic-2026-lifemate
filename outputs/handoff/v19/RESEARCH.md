@@ -608,3 +608,17 @@ Only the first of40planned attempts produces an outcome:hardwatchdog30seconds,0a
 Source review,all130input pins,main/base weight hashes and private sharing match. Startup takes201.995seconds;total wall358.951seconds and account quota delta0.104389GPUhours.
 The all40completion gate fails before candidate/semantic gates;there are0eligiblecandidates and no training export. This is an execution-feasibility rejection,not a score or model-behavior estimate.
 B2sampling is closed for this recipe with no automatic retry/runtime micro-engineering. B30conversion/B4preference are blocked by absent verified rollout data. Continue the approved R2scale8 and CPU data research.
+
+## Scale8 startup failure and prospective manifest repair
+The scale8 preparation changed config bytes and outer pins but omitted the nested research-manifest config pin. The pinned trainer rejected inputs before model loading or optimizer work; this is an assembly failure, not evidence about scale8 numerical stability or quality. All82 outer pins and original base hashes match.
+The corrected bundle changes only research-manifest.json; config,480decisions,trainer and base remain exact. The frozen verifier reproduces the original failure and accepts the corrected complete bundle. An additional launcher check runs before dependency install/download.
+One approved attempt was used, consuming0.036644GPUh. A second<=4GPUh attempt is prepared, not launched, pending explicit user approval; all no-skips/A152/public/S2 gates remain fixed.
+
+## U12 visible ambiguity coverage
+The39TRAINfamily census and six family-level request/result reviews cover all15selected ambiguity parents. All15have duplicate records identical except ID, and all include a unique -ambiguous suffix. The same construction covers268of1452eligible TRAIN parents,with the suffix absent elsewhere. No differentiating-attribute same-name control exists in these ambiguity families.
+The gold ASK decision is supported by visible evidence for all six reviewed families;two selected composed tasks first complete an independent goal. All20visible-missing parents explicitly announce the missing choice. These are coverage and possible shortcut findings,not evidence of learned shortcut use or model regression. Keep R2 frozen.
+
+## B31 clarification through visible evidence
+Primary paper https://arxiv.org/html/2410.13788v2 studies simulated later-turn preferences for open-domain QA;section5.1 separates direct-answer choice from ambiguity judgment. It does not measure LifeMate execution or establish a +10point gain. Its one/two-turn setting differs from native terminal ask.
+Official code https://raw.githubusercontent.com/mikejqzhang/clarifying_questions/main/README.md separates SFT,DPO,clarification generation,simulated answers and preference labeling. Do not import its QA targets or add imaginary user turns to LifeMate.
+Method implication:preserve the distinction between evidence-resolved choice and genuinely missing user intent. Existing10/40GAP-90clarification failures motivate the bucket,but recoverable points are unmeasured. Cheapest test is a read-only TRAIN census/review of same-name alternatives resolved or left ambiguous by visible history/current results;no GPU or new corpus.

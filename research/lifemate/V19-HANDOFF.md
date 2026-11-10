@@ -1,5 +1,7 @@
 # LifeMate v19 pause handoff
 
+Resumed by explicit user instruction at 2026-11-10T18:57:03+07:00; the pause below is historical. Follow V19-NOW for current state.
+
 User requested stop and save handoff at 2026-11-10T18:02:05+07:00. Work is PAUSED until the user explicitly resumes. This overrides earlier no-stop and heartbeat instructions. All 15 LifeMate automations are verified PAUSED, including the current v19 heartbeat. No Kaggle job was cancelled and no research or remote job refresh was performed after the stop request.
 
 ## Outstanding remote job

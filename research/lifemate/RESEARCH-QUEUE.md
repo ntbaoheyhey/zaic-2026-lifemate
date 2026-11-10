@@ -1,6 +1,6 @@
 # v19.2 research queue
 
-USER PAUSED at 2026-11-10T18:02:05+07:00. No work or automatic resume until explicit user instruction. All LifeMate schedules PAUSED; see research/lifemate/V19-HANDOFF.md. Historical running entries below are superseded by this handoff.
+USER RESUMED at 2026-11-10T18:57:03+07:00. The v19 heartbeat is ACTIVE every 15 minutes; 14 legacy schedules remain PAUSED. Current status is in V19-NOW; prior pause handoff is historical.
 
 U2 | U | >=10 | CPU | DONE | Pilot50 and expansion1900 each audit20/20;expansion5170native decisions,max2955tokens,719unique requests;no more unseen-app generation within1994/2000used.
 U3 | U | >=10 | CPU then <=0.5 GPU-h | CLOSED | CLOSED as selector:1/360outcomes,firstsample hardtimeout;no calibration rank,no retry;R2 uses A152+public.
@@ -60,6 +60,8 @@ B27 | B | >=3 | CPU | DONE | 62native decisions,max8294total/101targettokens;all
 B28 | B | >=10 | CPU | DONE | Sixlocal acceptance contracts/1590integrated tests;reference state separate from proxy1;mandatory semantic review;no upload/export.
 B29 | B | >=10 | CPU | DONE | Exacthistoricalpins:15/20sources present,22/62native decisions consumed;4whole/7partial sources;49targets seen elsewhere;B26notgeneralization,no pilot change.
 B30 | B | >=10 | CPU | BLOCKED | B26has0acceptedcandidates;no rollout conversion/export or preference recipe can advance.
-U12 | U | >=3 | CPU/source reading | OPEN | Analyze identical-name ambiguity fixtures versus discriminating visible attributes;existing39TRAINfamilies only,no newtasks orcurrentR2change.
+U12 | U | >=3 | CPU/source reading | DONE | 39families/6reviews;15selected/268eligible ambiguityparents identicalexceptIDwithmarker;0attributecontrols;20explicitmissing;noR2change.
 
-R2-SCALE8 | U+B | >=10 | <=4GPUh | RUNNING | acc9 freshbase/init_scale8only;extraattempt userapproved;monitor no-skips and collect terminal before evaluation.
+R2-SCALE8 | U+B | >=10 | <=4GPUh | ERROR | Startup nestedconfig hash mismatch;0trainingsteps;CPU manifestrepair passes82files;extraattempt awaits userapproval,no automaticretry.
+
+B31 | B | >=10 bucket,unmeasured gain | CPU | OPEN | TRAIN931visible same-name alternatives census;SHA20semantic review;no newtasks,predictions orR2change.
