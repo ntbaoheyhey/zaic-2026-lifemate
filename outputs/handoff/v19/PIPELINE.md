@@ -98,3 +98,5 @@ B57, U30 and B58 finish frozen-data terminal coverage: four original no-call goa
 U31 confirms narrow cue correlation without model evidence; B59 rules out a blanket repeat-suppression inference. B60 existing no-call census is next. Zero active GPU claims; corrected-manifest approval still pending and frozen R2 unchanged.
 
 B60 completes73 original no-call classifications, retaining one new semantic uncertainty outside frozenR2. No exclusion or targetrepair. Zero active GPU claims; corrected-manifest request remains pending.
+
+U32/U33 finish40 read-only controls and44 independent ASK prefixes;14/14 and12/12 request reviews supported. No corpus/model change; zero active GPU claims, corrected-manifest request still pending.
