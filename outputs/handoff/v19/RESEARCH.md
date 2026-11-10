@@ -449,3 +449,17 @@ Separate original-only proposal retains87gold/19B1/65U2parents:480decisions,60up
 Evidence:paraphrase-v193-01/terminal-audit.json,manual-audit.json;r2-mix-v193-01/manual-selection.json;r2-original-proposal-v193-01/cpu-audit.json.
 
 User decision at2026-11-10T15:07:00.076248+07:00:YES to original-only R2. CPU-ready480decision corpus frozen as7b54c0422bc53fdc;configafc650217bccf316;notebook15c56b319fe4a733. Submitted acc9 within4GPUh;no paraphrase included. This changes the tested data recipe prospectively under explicit approval,not the prior paraphrase acceptance gate.
+
+## B12 temporal dependencies: equality is not causality
+186eligibleTRAINparents have ISO temporal arguments;186/186fresh replay matches current calls and final hashes with0errors.28have an exact time match in prior visible observations:17current-result,11history-result,17cross-app,16end-value matches;frozenR2has1of28.
+SHA20manual review finds8direct historical restoration/cross-app/explicit-end references,2derived-and-shared targets,3parallel argument echoes,5arithmetic coincidences and2matches to unrelated entities. Thus28is a candidate count,not28causal dependencies;16is not16end-time-reuse tasks.
+A one-hour reschedule can equal the old event end by coincidence. Transferring an end-time copying rule would corrupt arithmetic cases. Independently authorized actions may also share an explicit user timestamp without one output being necessary for the other.
+No automatic augmentation or R2change. The next CPU step is semantic strata for future recipes,including direct temporal transfer,arithmetic controls and independent shared values;preserve whole TRAINparents and no heldout ancestry. Estimated behavior ceiling>=10remains a hypothesis from prior incomplete/clarification buckets,not a measured gain.
+Evidence:b12-temporal-v193-01/census.json,manual-audit.json,manual-observations.json.
+
+## B14 prerequisite structure before prompt scaffolds
+ToolSandbox separates dependency order from surface call order using state milestones and prohibited events. Its ReAct ablation changes scores only+0.6,+0.1,+0.9,-0.1 across four large models;this does not justify a high-ceiling inference prompt run for our4B/30s budget. Source:https://arxiv.org/html/2408.04682v2,AppendixD.1.
+The official README specifies a partial milestone order:independent prerequisites can happen in either order,but both must precede the final write. This supports annotating necessary information/effects rather than blindly matching argument values. Source:https://github.com/apple-aiml-research/ToolSandbox/blob/main/README.md.
+ToolTalk attributes errors to premature actions,faulty planning and incorrect invocations;it explicitly includes omitted prerequisite reads and failures to finish all requested actions. Its historical large-model scores are not predictions forLifeMate. Source:https://arxiv.org/html/2311.10775v1,section4.2.
+Measured local bucket:10/40clarification and9/40incompletion failures;B12shows equality-based chains mislabel echoes and arithmetic. Cheap next test:B15annotate all65frozenU2originals by actual prerequisite versus independent-goal structure,using existing reference executions;do not modify currentR2.
+Possible future recipe should stratify whole TRAINparents by genuine dependencies and clarification controls before training,with frozen replay/manual gates. No new scaffold,thinking mode,GPU or benchmark data import. Ceiling>=10is a data-coverage hypothesis only.

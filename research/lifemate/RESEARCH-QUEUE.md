@@ -28,4 +28,10 @@ U6 | U | >=3 | CPU | DONE | Hash20audit14/20;order/polarity/scope/intent defects
 
 B11 | B | >=10 | CPU | DONE | Nineexact-ISO history sources replay9/9,manual9/9;7implicit-clock requests muststillCALL;no naiveASKaugmentation orR2change.
 
-B12 | B | >=10 | CPU | OPEN | Review later complete-trajectory strata for temporal transfer across apps and event-end reuse;hold until R2corpus finalization,prospective recipe only.
+B12 | B | >=10 | CPU | DONE | 186/186temporalreplays;28exactmatches;manual20finds10direct/derived,10echo/arithmetic/unrelated;no automaticcausal strata orR2change.
+
+B13 | B | >=10 | CPU | OPEN | Annotate causal temporal strata across28TRAINmatch candidates;separate direct transfer,arithmetic and echoes before later recipe;no currentR2change.
+B14 | B | >=10 | CPU/source reading | DONE | ToolSandbox/ToolTalk support dependency annotation;ReAct<=+0.9on4large models,no scaffoldGPU;nextB15actual65U2dependencies.
+B15 | B | >=10 | CPU | OPEN | Audit independent-goal versus prerequisite-chain mix among frozenU2multi-call tasks;counts of3calls alone do not establish reasoning depth.
+U7 | U | >=10 | CPU | OPEN | Quantify lexical diversity and slot combinations in original-onlyR2 versus eligibleU2pool;no new tasks,teacher retry or currentcorpus change.
+B16 | B | >=3 | CPU | OPEN | Check known-value/implicit-value/unknown-value coverage of frozenask-vs-act tasks;avoid teaching unnecessary asks.

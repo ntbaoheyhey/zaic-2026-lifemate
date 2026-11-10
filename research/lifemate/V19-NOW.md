@@ -9,4 +9,4 @@ U11 selector DISABLED:no retry;acc9paraphrase ERROR:1586unique,manual14/20<18;ba
 R2original acc9 RUNNING submitted15:06VN;userYES;480decisions/60updates/39families;hardETA19:05VN;next15:26VN.
 Next 1: collect acc10when terminal;634IDs/zero fills/A152guard;prepare2publicfiles ifeligible.
 Next 2: check R2acc9next15:26VN;retain checkpoints;only completefinal/no-skips can enter A152/public.
-Next 3: B12TRAINtemporal-transfer CPUcensus;R2frozen;disk207GiB;no packaging before14Nov12:00.
+Next 3: B15frozen65U2dependency/independent-goal audit andU7lexicalcensus;R2frozen;disk207GiB;no packaging before14Nov12:00.
