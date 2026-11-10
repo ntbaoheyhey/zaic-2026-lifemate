@@ -17,3 +17,4 @@ U9 CPU feasibility:55distinct requests versus44 under all fixed structural count
 B22fresh-env/watchdog CPU integration passes1580tests;B23local replay/state/semantic gates fixed;B25source20 preaudit thenB26worker remain before anyrolloutGPU.
 B25/B27CPU pass20source semantic+62native token checks;B26bounded worker remains before anyrollout;R2fixed;acc9/acc10RUNNING17:04VN.
 B26rollout worker prepared:10CPU assembly checks/1584integrated tests;one-load40attempt pilot waitsR2terminal;noGPUlaunch.
+U10future candidate audit passes65/65;55wordings and-2.495percent tokens;activeR2unchanged. B28local rollout acceptance next.

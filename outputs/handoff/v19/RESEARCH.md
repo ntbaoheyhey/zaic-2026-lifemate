@@ -566,3 +566,11 @@ Full-data tests pass:884train/10optional skips and1584integrated/30optional skip
 At historical mean,40attempts take497seconds plus setup;worst-case attempt time1200seconds leaves600for setup/load under the fixed1800second inclusive budget. The one-load rule avoids silently multiplying startup cost.
 This proposal waits for the existingR2terminal result as preregistered;no launch,expansion,currentR2change or training from assembly alone. Success requires all40attempts,ten successful parents,independent replay/state/proxy gates and semantic precision>=18/20over20candidate audits,with every candidate reviewed.
 Evidence:b26-assembly-preflight.json;outputs/kaggle/v193-b26-rollout20-01/preflight.json;full test logs.
+
+## U10 candidate token and complete-source review
+All65U9candidate parents pass fresh actual-call/observation/hash replay,zero errors,and whole-request semantic review. The union of candidate and baseline is124freshly replayed sources;no generated replacement task or heldout family enters.
+The candidate preserves160native decisions,35terminal asks,all39TRAINfamily multiplicities,and all U9structural counts. All native targets round-trip;max2385total/90completion tokens fits without truncation.
+Distinct requests rise44to55while synthetic tokens fall234831to228972(-5859,-2.495percent);hypothetical complete-mix tokens would be1845164versus1851023. This is a token count,not measured GPU time.
+All65source requests and current results were reviewed,including independent-goal completion before terminal asks,explicit quantity/date omissions,and ambiguity after reads. All65histories remain empty and compositions still have no cross-app dataflow.
+Controlled explicit-missing language and identical-name duplicates limit diversity;the audit does not establish generalization or model improvement. ActiveR2remains unchanged and no training corpus is exported;any later recipe requires its own prospective decision and gates.
+Evidence:u10-candidate-audit-v193-01/report.json,manual-audit.json.

@@ -9,4 +9,4 @@ U11 selector DISABLED:no retry;acc9paraphrase ERROR:1586unique,manual14/20<18;ba
 R2original acc9 RUNNING checked17:04VN;userYES;480decisions/60updates/39families;hardETA19:06VN;next17:24VN.
 Next 1: collect acc10when terminal;634IDs/zero fills/A152guard;prepare2publicfiles ifeligible.
 Next 2: collect R2 terminal receipts;only complete60updates/no-skips final is eligible;A152worker7assemblychecks pass.
-Next 3: U10candidate wording/token review;B26worker10assemblychecks/1584tests pass,launch only afterR2terminal.
+Next 3: B28local rollout acceptance,thenB29overlap;U10all65pass/55wordings/token-2.495percent;B26waitR2terminal.

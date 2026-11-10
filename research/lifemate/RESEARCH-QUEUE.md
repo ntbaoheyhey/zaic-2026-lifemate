@@ -48,9 +48,14 @@ R2-EVAL | U+B | >=10 | CPU then <=2GPUh | PREPARED | In-memory entrypoint9contra
 
 B22 | B | >=10 | CPU | DONE | Fresh environment/watchdog boundary passes5CPU contracts,880train/1580integrated tests;noGPU.
 B23 | B | >=10 | CPU | DONE | Local acceptance defined:actual calls+replay/state+proxy1+whole-goal audit;official matcher unavailable;labels local.
-U10 | U | >=3 | CPU | OPEN | Check55wording candidate against original token budget and complete-source semantics before any later recipe;candidate IDs are analysis-only,current R2 fixed.
+U10 | U | >=3 | CPU | DONE | All65semantic/replay pass;55vs44requests,token-2.495percent;39families/160decisions;future-only,noR2change.
 B24 | B | >=10 | CPU | DONE | APIGen/ReSTEM and known gold omission show execution/reward insufficiency;preaudit sources and everyretained candidate,no targetrepair.
 
 B25 | B | >=10 | CPU | DONE | Frozen20TRAIN sources semantic20/20,priorreplay20/20;no replacement,targetrepair oractiveR2change.
 B26 | B | >=10 | <=0.5GPUh | PREPARED | 10assembly checks,1584integrated tests;frozen20x2a035one-load sampling;1770s cap;waitR2terminal before launch.
 B27 | B | >=3 | CPU | DONE | 62native decisions,max8294total/101targettokens;allparser parity;no truncation oractiveR2change.
+
+B28 | B | >=10 | CPU | OPEN | Implement local-only rollout acceptance:complete journals,independent actualcall/result/hash replay,separate referencehash and proxy1;allcandidate semantic gate;noGPU/upload/export.
+B29 | B | >=10 | CPU | OPEN | Check frozen20rollout source overlap with main200 training and gold duplicates;quantify whether accepted targets add decisions or only ordering,without changingfrozenpilot.
+B30 | B | >=10 | CPU | OPEN | Prepare whole-source native conversion and parent-balanced retention for later accepted rollout candidates;noexport before allgates,activeR2unchanged.
+U12 | U | >=3 | CPU/source reading | OPEN | Analyze identical-name ambiguity fixtures versus discriminating visible attributes;existing39TRAINfamilies only,no newtasks orcurrentR2change.
