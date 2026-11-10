@@ -2,10 +2,10 @@
 
 | Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
 |---|---|---|---:|---|
-| G0-A | Whole-trajectory all-layer rank64 can fit Qwen3.5-4B | Train exact >=95%; train rollout >=85; H50 descriptive | 1.5 | G0-BUG post-fix A rerun SUBMITTED acc9 v20-g0-a-03; cap1.3h, aggregate1.47197h; whole-LoRA alignment tested CPU/MPS; fixed gates unchanged |
+| G0-A | Whole-trajectory all-layer rank64 can fit Qwen3.5-4B | Train exact >=95%; train rollout >=85; H50 descriptive | 1.5 | COLLECTED A03;TF191/501=38.12375% fails95;train rollout99/100;H50 1/50;INCOMPLETE;102 updates/10 skips;aggregate1.452223h;reruns exhausted;G1 closed |
 | G0-B | Qwen3-4B-2507 fits and executes faster | Same G0 gate; choose H50 then speed within 2 points | 1.5 | INCOMPLETE after one retry; LoRA output-head device mismatch, zero updates; 0.08325h used; G0-BUG active, no G1 authorization |
 | G0-R | Original completed R2 gains from all-layer synthetic training | A152 alpha1/0.35; H50; public only after existing guard | 1.5 | INCOMPLETE after single retry; restored pinned adapter but package rejects fewshot_token_budget0; zero measurements; aggregate0.12621h; no extra R2 launch |
-| G1 | Full fit generalises beyond training | H150 >=60; A152 >=34.393463; zero execution errors; stated fallback | 12 | WAIT G0 verdict/throughput; CPU manifest3267 rows,980 masked; both templates fit16384;1605 tests/Ruff PASS |
+| G1 | Full fit generalises beyond training | H150 >=60; A152 >=34.393463; zero execution errors; stated fallback | 12 | BLOCKED: G0-A measured TF38.12375% below95;B incomplete;throughput diagnosis next; CPU manifest3267 rows,980 masked; both templates fit16384;1605 tests/Ruff PASS |
 | G2 | Exact verified generation covers unseen apps | 5000–10000 verified tasks; per-batch audit >=18/20 | 0 | G2-a5145 unique verified tasks/56apps;498 frozen-family exclusions,357 duplicates removed; G2-b/c pending; not G3 frozen |
 | G2-teacher-pilot | Pinned AWQ MoE loads on T4x2 and yields verified rewrites/trajectories | Exact locks + manual>=18/20; state hash + no extra writes; pilot before scale | 0.5 within batch1 cap4 | COLLECTED budget timeout;38/50 attempts,23 verified trajectories; rewrite audit15/20 FAIL;all62 quarantined; aggregate0.47957h; retry exhausted |
 | G2-wording-01 | Revised by R-1: user-voice contract and semantic review; microbatch8; r27-qwen2507-card/r27-vllm-batch-code; potential>=5-point ceiling unmeasured | Exact locks + hash-selected manual>=18/20; fresh50 sources; no scale before pass | 1 within G2-c batch1 cap4 | PASS18/20;collected50/50;37 eligible,2 known bad excluded;actual0.24276h,parent0.72233h;old62 remain quarantined |
@@ -20,5 +20,5 @@ G0-BUG static evidence: outputs/handoff/v20/g0-bug-static-01 (three decoded sour
 3. template: Identical shared renderer and system prompt. Qwen3.5 empty think scaffold is input; historical template omits it consistently. Qwen3-2507 has none.
 4. eos: Tool closing tag followed by im_end; trailing template newline is excluded. Native XML/JSON parser agrees.
 5. precision: FP16 plus unmerged adapter chosen. NF4/merged/MLX comparison pending a completed checkpoint; no equivalence claim.
-6. optimizer: Runtime effective LR/grad_norm/skips/adapter norms instrumented; results pending.
+6. optimizer: A03 completed102 updates/10 normal scaling skips;all249 LoRA B matrices nonzero;effective LR and finite successful-step gradients recorded.
 7. tools: Training allowed_specs and native controller both sort the same names and retain name/description/parameters/returns.
