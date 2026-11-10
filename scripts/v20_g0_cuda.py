@@ -69,6 +69,27 @@ def module_names(named_modules):
     )
 
 
+def align_adapter_inputs(model):
+    """Route the entire LoRA branch with its base layer after adapter injection.
+
+    A pre-existing Accelerate hook on base_layer only moves that branch's input.
+    At a shard boundary, LoRA otherwise consumes the original remote tensor.
+    Keep the existing base hooks and align the new enclosing layer as well.
+    """
+    from accelerate.hooks import AlignDevicesHook, add_hook_to_module
+    from peft.tuners.lora.layer import LoraLayer
+
+    aligned = []
+    for name, layer in model.named_modules():
+        if isinstance(layer, LoraLayer):
+            device = layer.get_base_layer().weight.device
+            add_hook_to_module(
+                layer, AlignDevicesHook(execution_device=device), append=True
+            )
+            aligned.append(name)
+    return aligned
+
+
 def train(bundle, base, output, seconds):
     import torch
     from p2_train_lora_cuda import layer_device_map
@@ -135,6 +156,7 @@ def train(bundle, base, output, seconds):
             bias="none",
         ),
     )
+    aligned = align_adapter_inputs(model)
     trained = {n: p for n, p in model.named_parameters() if p.requires_grad}
     if any(p.dtype != torch.float32 for p in trained.values()):
         raise ValueError("Dynamic scaling requires FP32 trainable adapters")
@@ -214,6 +236,7 @@ def train(bundle, base, output, seconds):
         "skipped_steps": skips,
         "attempts": attempts,
         "modules": modules,
+        "adapter_input_alignment": aligned,
         "adapter_norms": norms,
         "seconds": time.monotonic() - started,
         "base_precision": "FP16",
@@ -238,6 +261,7 @@ class FittedGoldSample(CudaSubmissionSample):
         from peft import PeftModel
 
         model = PeftModel.from_pretrained(self.backend.model, settings["adapter"])
+        align_adapter_inputs(model)
         self.backend.model = model.eval()
         self.backend.model.config.use_cache = True
         self.tensor_count = sum(p.numel() for p in self.backend.model.parameters())
