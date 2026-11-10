@@ -7,6 +7,6 @@ BEST remains a035:public32.65,A15235.093463;alpha and failed R2/B26/U11 tracks r
 U14passes12pairs/24executions/12reviews;2000of2000unseen-app slots consumed;no model orR2change.
 R3 fullpool21.023Mtokens projects22.03-25.55GPUh;20hfull-pass unsupported andR2promotion required.
 Next 1: await pending manifest-repair decision; no repeated approval request or automatic retry.
-Next 2: audit remaining36B31TRAIN same-name candidates for whole-goal support,without newtasks.
-Next 3: prospectively derive bounded complete-source R3 options only after candidate evidence;no launch.
+Next 2: B35 completes56original-source reserve;prospectively compare bounded whole-source R3 options.
+Next 3: verify recipe-selection limits and loss-balance feasibility for future R3;no launch beforeR2pass.
 Checkpoint manifests remain remote;no packaging before14Nov12:00VN.

@@ -43,3 +43,5 @@ B32exact-request contrast route closed:0pairs among931TRAINsources. B31controls 
 B33controls25/56native decisions consumed,3/20whole sources;future complete-source coverage only. B34fullpool21.023Mtokens projects22.03-25.55h,so a20hfull-pass promise lacks evidence. NoR3untilR2promotion;pending manifestrepair approval,noactiveGPU.
 
 U14 complete:12paired controls/24fresh executions/12manual reviews pass;24typedIDs renamed,all inverse observations/hashes exact. Unseen-app generation cap is now2000/2000,zero remaining. This is a CPU reference-preservation result,not a model gain;R2 unchanged. NoactiveGPU;manifestrepair decision remains pending.
+
+B35 completes56original-source reserve:41ASK/14resolvedwrites/1conditionalread-only;all36newly reviewed whole goals supported. Reuses verified TRAIN replay receipts,0newtasks and noR2change. NoactiveGPU;manifestrepair approval still pending.

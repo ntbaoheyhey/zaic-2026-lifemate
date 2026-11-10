@@ -72,3 +72,5 @@ U13 | U | >=3 bucket,unmeasured gain | CPU/source reading | DONE | Hammerpaper/c
 B34 | B | >=10 bucket,unmeasured gain | CPU | DONE | 21.023Mtokens;historical linear estimate22.03-25.55h exceeds20h before extra setup/eval;afterR2pass freeze a bounded whole-source recipe,not automaticfullpass.
 
 U14 | U | >=3 bucket,unmeasured gain | CPU | DONE | 12/12pairs,24replays,12manualreviews,24IDs;referencepreserving only;2000/2000unseen-appcap exhausted,no model orR2change.
+
+B35 | B | >=10 bucket,unmeasured gain | CPU | DONE | All36supported:27ASK/8resolvedwrites/1conditionalread-only;combined56reserve includes41ASK/14writes/1read-only;no newtasks,R2change ormodelclaim.
