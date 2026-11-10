@@ -68,5 +68,5 @@ B31 | B | >=10 bucket,unmeasured gain | CPU | DONE | 931replays;56same-nameparen
 
 B32 | B | >=10 bucket,unmeasured gain | CPU | CLOSED | 931sources/930unique requests,one duplicate group,0ASK-CALL pairs;no fuzzy broadening,newlabels orR2change.
 B33 | B | >=10 bucket,unmeasured gain | CPU | DONE | 25/56decisions consumed;3whole/10partial/7absent;4/14terminalASKseen,5/6lastCALLseen;not a model-causality result.
-U13 | U | >=3 bucket,unmeasured gain | CPU/source reading | OPEN | Future marker-free ID and result-order control protocol from Hammer paper/code;no new tasks or currentR2changes.
+U13 | U | >=3 bucket,unmeasured gain | CPU/source reading | DONE | Hammerpaper/code support consistent mapping,not entity-IDcausality;future12paired controls need exacttask accounting;no generation orR2change.
 B34 | B | >=10 bucket,unmeasured gain | CPU | DONE | 21.023Mtokens;historical linear estimate22.03-25.55h exceeds20h before extra setup/eval;afterR2pass freeze a bounded whole-source recipe,not automaticfullpass.
