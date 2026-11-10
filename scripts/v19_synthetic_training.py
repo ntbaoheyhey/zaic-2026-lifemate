@@ -7,6 +7,7 @@ datasets, generate tasks, export a corpus or authorize a training run.
 from __future__ import annotations
 
 import copy
+from collections import Counter
 
 from build_trajectories import step_examples
 from v15_coverage import reachable_pairs, trim_post_eos
@@ -101,3 +102,62 @@ def render_complete(trajectory, catalog, tokenizer, eos_ids):
         row["input_mode"] = "verified_synthetic"
         rendered.append(row)
     return rendered
+
+
+def build_training_rows(
+    tasks, outcomes, catalog, env_factory, tokenizer, eos_ids, *, forbidden_ids
+):
+    """Build complete sources in memory and report every rejected attempt.
+
+    The caller supplies the approved task manifest and the complete run, including
+    failures. This never generates replacement tasks, pools attempts, writes a
+    corpus or grants approval. Existing competition IDs must be excluded before
+    mixing synthetic sources into a separately registered training recipe.
+    """
+    task_ids = [task["id"] for task in tasks]
+    outcome_ids = [outcome["id"] for outcome in outcomes]
+    if (
+        not task_ids
+        or len(set(task_ids)) != len(task_ids)
+        or len(set(outcome_ids)) != len(outcome_ids)
+        or set(task_ids) != set(outcome_ids)
+    ):
+        raise ValueError("Require exactly one outcome per approved synthetic task")
+    if set(task_ids) & set(forbidden_ids):
+        raise ValueError("Synthetic source collides with a competition source")
+    by_id = {outcome["id"]: outcome for outcome in outcomes}
+    flat = {tool["name"]: tool for app in catalog["apps"] for tool in app["tools"]}
+    rows, attempts = [], []
+    attempted_apps, retained_apps = Counter(), Counter()
+    for task in tasks:
+        attempted_apps[task["app"]] += 1
+        outcome = by_id[task["id"]]
+        result = verify(task, outcome, catalog)
+        reasons = result["reasons"]
+        if result["accepted"]:
+            try:
+                trajectory = verified_trajectory(task, outcome, catalog, env_factory)
+                complete = render_complete(trajectory, flat, tokenizer, eos_ids)
+            except ValueError as error:
+                reasons = [str(error)]
+            else:
+                rows.extend(complete)
+                retained_apps[task["app"]] += 1
+        attempts.append(
+            {
+                "id": task["id"],
+                "app": task["app"],
+                "retained": not reasons,
+                "reasons": reasons,
+            }
+        )
+    retained = sum(attempt["retained"] for attempt in attempts)
+    return rows, {
+        "attempted_sources": len(tasks),
+        "retained_sources": retained,
+        "rejected_sources": len(tasks) - retained,
+        "decisions": len(rows),
+        "attempted_by_app": dict(attempted_apps),
+        "retained_by_app": dict(retained_apps),
+        "attempts": attempts,
+    }

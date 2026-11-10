@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from v19_synthetic_training import render_complete
+from v19_synthetic_training import build_training_rows, render_complete
 
 
 class SyntheticTrainingTests(unittest.TestCase):
@@ -33,6 +33,72 @@ class SyntheticTrainingTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "context limit"),
             ):
                 render_complete({"steps": []}, {}, Tokenizer(), {0})
+
+    def test_batch_refuses_missing_extra_duplicate_and_existing_sources(self):
+        tasks = [{"id": "synthetic-1", "app": "pantry"}]
+        for candidates, outcomes, forbidden in (
+            (tasks, [], set()),
+            (tasks, [{"id": "synthetic-2"}], set()),
+            (tasks, [{"id": "synthetic-1"}] * 2, set()),
+            (tasks * 2, [{"id": "synthetic-1"}], set()),
+            (tasks, [{"id": "synthetic-1"}], {"synthetic-1"}),
+        ):
+            with (
+                self.subTest(outcomes=outcomes, forbidden=forbidden),
+                self.assertRaises(ValueError),
+            ):
+                build_training_rows(
+                    candidates,
+                    outcomes,
+                    {},
+                    None,
+                    None,
+                    {0},
+                    forbidden_ids=forbidden,
+                )
+
+    def test_batch_retains_complete_sources_and_accounts_for_all_rejections(self):
+        tasks = [
+            {"id": sid, "app": app}
+            for sid, app in (("good", "pantry"), ("bad", "pantry"), ("long", "recipes"))
+        ]
+        outcomes = list(reversed(tasks))
+        complete = [{"id": "good:0"}, {"id": "good:1"}]
+
+        def verification(task, *_):
+            reasons = ["incomplete"] if task["id"] == "bad" else []
+            return {"accepted": not reasons, "reasons": reasons}
+
+        with (
+            patch("v19_synthetic_training.verify", side_effect=verification),
+            patch(
+                "v19_synthetic_training.verified_trajectory",
+                side_effect=lambda task, *a: task,
+            ),
+            patch(
+                "v19_synthetic_training.render_complete",
+                side_effect=[complete, ValueError("context limit")],
+            ),
+        ):
+            rows, report = build_training_rows(
+                tasks,
+                outcomes,
+                {"apps": []},
+                None,
+                None,
+                {0},
+                forbidden_ids={"heldout"},
+            )
+        self.assertEqual(rows, complete)
+        self.assertEqual(report["retained_sources"], 1)
+        self.assertEqual(report["rejected_sources"], 2)
+        self.assertEqual(report["decisions"], 2)
+        self.assertEqual(report["attempted_by_app"], {"pantry": 2, "recipes": 1})
+        self.assertEqual(report["retained_by_app"], {"pantry": 1})
+        self.assertEqual(
+            [x["reasons"] for x in report["attempts"]],
+            [[], ["incomplete"], ["context limit"]],
+        )
 
     @unittest.skipUnless(
         os.environ.get("LIFEMATE_DATA_ROOT"), "official runtime required"
