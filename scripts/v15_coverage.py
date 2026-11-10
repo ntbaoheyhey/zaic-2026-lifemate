@@ -9,8 +9,6 @@ from collections import Counter
 from pathlib import Path
 
 from build_trajectories import step_examples
-from p11_mmr_quota import MMRQuotaBank
-from render_fewshot_training import render_source
 
 from lifemate.data import make_input, read_jsonl, tools_from_catalog
 from lifemate.run_io import atomic_json
@@ -64,6 +62,9 @@ def trim_post_eos(pair, tokenizer, eos_ids):
 
 
 def main():
+    from p11_mmr_quota import MMRQuotaBank
+    from render_fewshot_training import render_source
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--model", type=Path, required=True)
