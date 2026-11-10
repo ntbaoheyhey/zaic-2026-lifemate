@@ -8,8 +8,10 @@ from unittest.mock import Mock
 from v20_wording import (
     CHECKS,
     WordingTeacher,
+    candidate_rows,
     collect,
     generate,
+    intent_locked_request,
     load_requests,
     semantic_check,
 )
@@ -20,6 +22,65 @@ def review(**changes):
 
 
 class WordingTests(unittest.TestCase):
+    def test_intent_locks_preserve_unvalued_second_action(self):
+        original = {
+            "id": "compound",
+            "request": "Tìm sách Mây. Sau đó, xem vé rồi hủy vé duy nhất.",
+            "locked_values": ["Mây"],
+        }
+        locked = intent_locked_request(original)
+        kept, rejected = candidate_rows(
+            locked,
+            json.dumps(
+                [
+                    "Tìm sách Mây giúp tôi.",
+                    "Tìm sách Mây giúp tôi. Sau đó, xem vé rồi hủy vé duy nhất.",
+                ]
+            ),
+        )
+        self.assertEqual(len(kept), 1)
+        self.assertEqual(rejected, ["0:changed_slot"])
+        self.assertEqual(original["locked_values"], ["Mây"])
+        self.assertTrue(all(v in original["request"] for v in locked["locked_values"]))
+
+    def test_intent_locks_preserve_write_and_daypart(self):
+        for original, bad, good in (
+            (
+                "Đặt âm lượng thành 42.",
+                "Giữ nguyên âm lượng ở 42.",
+                "Đặt giúp tôi âm lượng thành 42.",
+            ),
+            (
+                "Đặt lịch 9 giờ sáng; tôi chưa chọn ngày.",
+                "Đặt lịch 9 giờ; tôi chưa chọn ngày.",
+                "Đặt giúp tôi lịch 9 giờ sáng; tôi chưa chọn ngày.",
+            ),
+        ):
+            with self.subTest(original=original):
+                row = intent_locked_request(
+                    {"id": "intent", "request": original, "locked_values": []}
+                )
+                kept, rejected = candidate_rows(row, json.dumps([bad, good]))
+                self.assertEqual([r["request"] for r in kept], [good])
+                self.assertEqual(rejected, ["0:changed_slot"])
+
+    def test_intent_locks_preserve_repeated_actions_and_negation(self):
+        row = intent_locked_request(
+            {
+                "id": "order",
+                "request": "Xem vé rồi Xem lịch; không hủy.",
+                "locked_values": [],
+            }
+        )
+        kept, rejected = candidate_rows(
+            row,
+            json.dumps(
+                ["Xem vé rồi đọc lịch; không hủy.", "Xem vé rồi Xem lịch; hãy hủy."]
+            ),
+        )
+        self.assertEqual(kept, [])
+        self.assertEqual(rejected, ["0:changed_slot", "1:changed_slot"])
+
     def test_review_fails_closed_for_drift_and_invalid_types(self):
         self.assertTrue(semantic_check(review()))
         for key in CHECKS:

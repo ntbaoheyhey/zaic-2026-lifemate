@@ -9,6 +9,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import time
 from pathlib import Path
 
@@ -23,6 +24,27 @@ CHECKS = (
     "same_missing_information",
     "no_added_details",
 )
+
+# Request-side strings only: never infer a tool name or copy an oracle action.
+# The existing exact-lock validator preserves their occurrence counts.
+INTENT_ANCHORS = re.compile(
+    r"\b(?:quy đổi|tra cứu|ghi nhận|cập nhật|kiểm tra|thanh toán|gia hạn|"
+    r"xác nhận|tắt tiếng|sau đó|chỉ khi|duy nhất|"
+    r"xuất|nhắc|tạo|thêm|xóa|bật|tắt|tìm|xem|đặt|chuyển|hủy|gọi|gửi|"
+    r"soạn|lưu|ghi|mở|đóng|tính|tải|đổi|sửa|rút|nạp|mua|bán|"
+    r"nếu|khi|trước|rồi|không|chưa|nháp|đã|sáng|trưa|chiều|tối|đêm)\b",
+    re.IGNORECASE,
+)
+
+
+def intent_locked_request(row):
+    """Prepare a new recipe's request without changing archived requests."""
+    locks = set(row["locked_values"])
+    locks.update(match.group() for match in INTENT_ANCHORS.finditer(row["request"]))
+    return {
+        **row,
+        "locked_values": sorted(locks, key=lambda value: (-len(value), value)),
+    }
 
 
 def load_requests(path):
@@ -49,12 +71,19 @@ def wording_messages(row):
         {
             "role": "system",
             "content": (
-                "Viết lại thành 2 câu yêu cầu tự nhiên của NGƯỜI DÙNG gửi trợ lý. "
+                "Viết đúng 2 PHIÊN BẢN ĐỘC LẬP của TOÀN BỘ yêu cầu người dùng. "
+                "Mỗi chuỗi phải chứa đủ mọi hành động của câu gốc; không chia "
+                "các hành động thành hai phần tử JSON. Một phiên bản có thể "
+                "gồm nhiều câu. Giữ vai NGƯỜI DÙNG yêu cầu trợ lý. "
                 "Giữ đúng hành động, thứ tự, điều kiện và chi tiết còn thiếu. "
-                "Giữ nguyên mọi chuỗi khóa và số. Không trả lời hay hỏi với vai "
+                "Giữ nguyên cách viết và số lần xuất hiện của mọi chuỗi khóa, "
+                "kể cả động từ, phủ định, từ chỉ thứ tự và buổi trong ngày. "
+                "Giữ nguyên số. Không trả lời hay hỏi với vai "
                 "trợ lý; không nói hành động đã hoàn tất. Soạn nháp không phải "
                 "gửi; yêu cầu ghi nhận không phải thông báo đã ghi nhận. "
                 "Không thêm thời gian hay yêu cầu mới, không bỏ động từ yêu cầu. "
+                "Đặt một giá trị không phải giữ nguyên giá trị; đặt chỗ mới "
+                "không phải xác nhận chỗ đã đặt. Không thêm giả định đã làm xong. "
                 "Chỉ xuất JSON array đúng 2 chuỗi khác câu gốc."
             ),
         },
