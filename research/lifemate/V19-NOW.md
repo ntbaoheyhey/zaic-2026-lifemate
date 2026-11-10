@@ -6,7 +6,7 @@ The probe must meet unchanged logits,1500s and14GiB gates.
 S1 selector and alpha-rank launches remain blocked on these gates.
 F-C completed31/44 across11apps; fixed40/44 gate fails.
 No F-C expansion/training; original44 attempts and replays preserved.
-Train-only contrasts have15 candidates across10sources and3 SFT controls.
+Exact cross-source prefix reuse saves at most21.57percent of S1 tokens.
 Fresh831-source replay matches1845 observations and1580 history results.
 Next collect the bounded kernel probe and due inference results.
 No packaging before14November12:00 and no ungated long training.
