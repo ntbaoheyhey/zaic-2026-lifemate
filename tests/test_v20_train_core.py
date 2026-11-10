@@ -1,10 +1,12 @@
+import importlib.util
 import sys
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 
-from v20_g0_cuda import exact_action, loss_positions, module_names
+from v20_g0_cuda import assistant_logits, exact_action, loss_positions, module_names
 from v20_train_core import cosine_lr, g0_verdict, ranked_sources, render_trajectory
 
 
@@ -27,6 +29,44 @@ class Tokenizer:
 
 
 class V20Tests(unittest.TestCase):
+    @unittest.skipUnless(importlib.util.find_spec("torch"), "Optional torch runtime")
+    def test_sparse_assistant_logits_and_gradients_match_dense_causal_loss(self):
+        import torch
+        from accelerate.utils import send_to_device
+
+        class TinyModel(torch.nn.Module):
+            def __init__(self):
+                super().__init__()
+                self.embedding = torch.nn.Embedding(17, 7)
+                self.head = torch.nn.Linear(7, 17)
+
+            def get_input_embeddings(self):
+                return self.embedding
+
+            def forward(self, input_ids, logits_to_keep, use_cache):
+                # Model-parallel hooks move tensors to the embedding device.
+                # Python indices must remain usable on the final hidden device.
+                routed = send_to_device(logits_to_keep, "meta")
+                hidden = self.embedding(input_ids)
+                return SimpleNamespace(logits=self.head(hidden[:, routed, :]))
+
+        torch.manual_seed(2026)
+        model = TinyModel()
+        row = {"input_ids": [2, 4, 6, 8, 10], "labels": [-100, 4, 6, -100, 10]}
+        sparse, targets = assistant_logits(model, row)
+        sparse_loss = torch.nn.functional.cross_entropy(sparse, targets)
+        sparse_loss.backward()
+        sparse_grads = [p.grad.clone() for p in model.parameters()]
+        model.zero_grad()
+        dense = model.head(model.embedding(torch.tensor(row["input_ids"][:-1])))
+        dense_loss = torch.nn.functional.cross_entropy(
+            dense, torch.tensor(row["labels"][1:]), ignore_index=-100
+        )
+        dense_loss.backward()
+        torch.testing.assert_close(sparse_loss, dense_loss)
+        for expected, p in zip(sparse_grads, model.parameters()):
+            torch.testing.assert_close(expected, p.grad)
+
     def test_disjoint_assistant_targets_keep_causal_alignment(self):
         self.assertEqual(
             loss_positions([-100, 11, 12, -100, 15]), ([0, 1, 3], [11, 12, 15])
