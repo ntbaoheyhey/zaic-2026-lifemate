@@ -117,6 +117,19 @@ def original_assets(source, package, meta, files, file_pins):
     return original
 
 
+def evaluation_metadata(original, overrides):
+    """Disable demonstrations through metadata while retaining valid limits."""
+    metadata = {**original, **overrides}
+    metadata.pop("fewshot", None)
+    metadata.pop("retrieval_arms", None)
+    metadata["merged_checkpoints"] = {
+        k: v for k, v in original.get("merged_checkpoints", {}).items() if k != "model"
+    }
+    metadata["config"] = dict(original["config"])
+    metadata["requires_model_download"] = False
+    return metadata
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--plan", type=Path, required=True)
@@ -214,15 +227,7 @@ def main():
                 shutil.copyfile(matches[0], target)
         if sha(target) != expected:
             raise ValueError("ASR artifact changed")
-    metadata = dict(original)
-    metadata.update(plan["metadata"])
-    metadata.pop("fewshot", None)
-    metadata.pop("retrieval_arms", None)
-    metadata["merged_checkpoints"] = {
-        k: v for k, v in original.get("merged_checkpoints", {}).items() if k != "model"
-    }
-    metadata["config"] = dict(original["config"], fewshot_token_budget=0)
-    metadata["requires_model_download"] = False
+    metadata = evaluation_metadata(original, plan["metadata"])
     metadata["files_sha256"] = {
         str(p.relative_to(package)): sha(p)
         for p in sorted(package.rglob("*"))
