@@ -8,7 +8,7 @@ B3 | B | >=10 | CPU | OPEN | CPU census:R2synthetic35/65asks,18immediate/17after
 B5 | B | >=10 | CPU | OPEN | R2has15/65synthetic>=3call goals,13cross-app,0history;retain final calls;next TRAIN-history replay viaB6.
 E2 | U | enables>=10 | CPU/source reading | DONE | Exact04Nov rule snapshot and user-authorized catalog/code scope recorded;public examples remain excluded.
 E1 | U | >=10 | source reading | DONE | No universal45->90size target;keep>=3000unique request aim/39TRAIN families/currentcap;historycoverage next.
-B2 | B | >=10 | CPU implementation then <=0.5GPUh | DEFERRED | Research/cost done;production deterministic,isolated sampler absent;proposal20parentsx2attempts only after R2critical path;no scale from literature.
+B2 | B | >=10 | CPU implementation then <=0.5GPUh | CPU READY | Isolated sampler merged;1575tests+6realTorch contracts;B22fresh env andB23acceptance still required;noGPU.
 B4 | B | >=10 | depends on B2 | BLOCKED | No preference pilot before verified paired rollouts exist.
 A1 | A | 5-10 | source reading/CPU | CLOSED | CurrentAPIreturns1;oldR6agent-1.25/C8A152-2.4452;no new alternatives or slot evidence,noGPU/retry.
 
@@ -46,7 +46,11 @@ B21 | B | >=10 | primary sources | DONE | ToolRL2A10080GB/contentreward isnotT4e
 U9 | U | >=10 | CPU | DONE | Fixed65parents/160decisions/all39family multiplicities permit optimal55unique vs44;59parents change;analysis only,no activeR2change.
 R2-EVAL | U+B | >=10 | CPU then <=2GPUh | PREPARED | In-memory entrypoint9contracts,1569tests,7assemblychecks;build final-pinned notebook only after terminal complete/no-skips receipt;A152 guard before public.
 
-B22 | B | >=10 | CPU | OPEN | Integrate isolated sampler with one fresh TRAIN ToolEnv per attempt and watchdog30;CPU scripted backend checks first,no GPU eligibility from sampler alone.
-B23 | B | >=10 | CPU | OPEN | Define local-only rollout acceptance using actual calls,independent replay/final hash and official full-score criteria;semantic goal audit remains mandatory,no evaluation labels sent remote.
+B22 | B | >=10 | CPU | DONE | Fresh environment/watchdog boundary passes5CPU contracts,880train/1580integrated tests;noGPU.
+B23 | B | >=10 | CPU | DONE | Local acceptance defined:actual calls+replay/state+proxy1+whole-goal audit;official matcher unavailable;labels local.
 U10 | U | >=3 | CPU | OPEN | Check55wording candidate against original token budget and complete-source semantics before any later recipe;candidate IDs are analysis-only,current R2 fixed.
-B24 | B | >=3 | CPU/source reading | OPEN | Assess how gold-reference omissions can bias rejection sampling;use known TRAIN quality flags and primary execution-verification evidence,not public outcomes.
+B24 | B | >=10 | CPU | DONE | APIGen/ReSTEM and known gold omission show execution/reward insufficiency;preaudit sources and everyretained candidate,no targetrepair.
+
+B25 | B | >=10 | CPU | OPEN | Freeze20TRAIN parents:5immediateask/5laterask/10nonask>=3calls;exclude known quality flags before SHA ranking;whole-source semantic20/20 and prior931replays before anyB2job.
+B26 | B | >=10 | CPU | OPEN | Assemble20x2rollout worker with offline/model/runtime pins and no-label audit;total<=1800s,allattempts retained;launch only after source/integration gates.
+B27 | B | >=3 | CPU | OPEN | Check selected20complete native prompt/target lengths and convertibility including terminal asks;no truncation oractiveR2change.

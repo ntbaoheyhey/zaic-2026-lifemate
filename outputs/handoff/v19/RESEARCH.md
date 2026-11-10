@@ -529,3 +529,24 @@ The optimal candidate has55unique requests versus44in activeR2;59parents differ.
 This is a feasibility result,not a better model or an approved replacement corpus. Changed parents still need complete-trajectory semantic review,token-length/loss parity and separate prospective registration before a later recipe.
 The existing templates still supply0cross-app data dependencies. Gold/history strata must address that separate behavior gap;wording optimization cannot create it. The active480decision R2 stays unchanged.
 Evidence: outputs/handoff/v19/u9-selection-feasibility-v193-01/preregistration.json,summary.json,candidate-ids.json. No training corpus was exported.
+
+## B2 isolated TRAIN sampling
+The opt-in sampler now has explicit TRAIN/heldout sets and source/attempt/step RNG streams. It restores RNG,model wrapper and deterministic backend on both success and errors.
+Six real-Torch CPU contracts include a tiny native Transformers generation path;1575full-data tests pass with30optional skips. No foundation model was loaded and no GPU job was launched.
+Sampling alone does not establish independent trajectories. B22 now preregisters fresh initial-state-pinned ToolEnv instances inside the existing hard process watchdog; B23 will require local execution and semantic acceptance.
+The existing20parent x2attempt proposal remains ineligible until these boundaries and source review pass;active R2 stays fixed.
+
+## B22 fresh TRAIN attempt boundary
+The native handler keeps frozen visible inputs and requires a new initial-state-pinned ToolEnv per attempt. The existing hard watchdog keeps every actual call on success,error and noncooperative timeout;unknown in-flight state remains unknown.
+Duplicate attempts,heldout sources,changed initial state and a reused environment are refused. Labels are stripped before rendering;historical calls are not executed again. Five CPU contracts include the actual supplied ToolEnv and a killed process followed by a fresh successful attempt.
+Full-data tests pass:880train/10optional skips and1580integrated/30optional skips;tracked Ruff passes. No model rollout,GPU job or quality claim. B23/B25/B26 remain required before the20x2proposal can run.
+
+## B23/B24 local acceptance and imperfect references
+The official kit README defines actual-call replay,final-state equality and call F1,but does not ship the full official call matcher. Our score1 is a TRAIN proxy,not certified official success.
+For each frozen attempt require final_text or terminal ask,zero execution errors/schema rejections/timeouts,no pending call,and complete generation/call journals. Reject partial/budget-stopped prefixes as whole attempts. Keep all40attempt journals and all labels local.
+Replay actual calls in order on a fresh initial-state-pinned environment;require equal calls,observations and final hash,then separately require reference-state equality and proxy score exactly1. The empty-reference score_calls branch returns1even withfalse state flag,so score1alone is insufficient.
+Before sampling,review all20frozen TRAIN sources for complete visible intent and correct references;exclude already flagged sources before ranking. Never repair gold after model predictions or silently replace failed sources.
+Review every retained candidate against the whole request and visible history/results,including grounding,clarification,and unrequested writes. Exact call matching can still copy incomplete gold:the known heater-refresh omission replays exactly withzero errors.
+Keep the existing20parents x2attempt proposal,at least10parents withcomplete verified successes,and hash-selected20candidate audit>=18/20before considering expansion. If fewer than20candidates exist,the precision gate is unmeasured. Passing never changes activeR2 or authorizes training by itself.
+APIGen section3.2 separates execution from semantic goal alignment;ReST-EM section6 requires a reward function and vigilance against overfitting. Neither provides a LifeMate completeness oracle or promises a4B score gain.
+Evidence:b23-b24-acceptance-evidence.json;kit README/executor/validate/utils;https://arxiv.org/html/2406.18518v1#S3.SS2 and https://arxiv.org/html/2312.06585v4#S6 . Next:B25source preaudit and B26bounded worker;noGPUyet.
