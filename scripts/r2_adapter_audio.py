@@ -76,7 +76,12 @@ def verify_source(training, base, spec):
     config = run["provenance"]["config"]
     if config_digest(config) != spec["config_digest"]:
         raise ValueError("R2 recipe changed")
-    validate_completion(run, config)
+    if spec.get("evaluation_policy") == "v20-g0-r":
+        from v20_train_core import validate_completed_r2
+
+        validate_completed_r2(run, config)
+    else:
+        validate_completion(run, config)
     name = run["checkpoint"]
     if name != spec["checkpoint"] or not re.fullmatch(r"checkpoint-\d{6}-\d{6}", name):
         raise ValueError("Final checkpoint selection changed")
@@ -155,7 +160,12 @@ class R2AudioSample(CudaAudioSample):
             settings["r2_training"], settings["r2_base"], spec
         )
         alpha = spec["alpha"]
-        if alpha not in (0.0, 0.15, 0.25, 0.35):
+        allowed = (
+            (0.35, 1.0)
+            if spec.get("evaluation_policy") == "v20-g0-r"
+            else (0.0, 0.15, 0.25, 0.35)
+        )
+        if alpha not in allowed:
             raise ValueError("Unregistered R2 interpolation")
         if settings.get("fewshot") or config["retrieval"] != "none":
             raise ValueError("R2 evaluation preserves native no-demo training")

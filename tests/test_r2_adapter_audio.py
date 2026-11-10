@@ -113,6 +113,23 @@ class R2SourceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "tensor inventory"):
             self.verify()
 
+    def test_v20_evaluates_completed_checkpoint_with_skips(self):
+        self.run["progress"]["attempts"] += 4
+        self.saved["progress"] = self.run["progress"]
+        self.write(self.training / "run.json", self.run)
+        self.write(self.checkpoint / "progress.json", self.saved)
+        self.spec.update(
+            evaluation_policy="v20-g0-r",
+            training_run_sha256=digest(self.training / "run.json"),
+            progress_sha256=digest(self.checkpoint / "progress.json"),
+        )
+        self.assertEqual(self.verify()[0], self.checkpoint)
+        self.run["progress"]["cursor"] = 1
+        self.write(self.training / "run.json", self.run)
+        self.spec["training_run_sha256"] = digest(self.training / "run.json")
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            self.verify()
+
     def test_rejects_other_checkpoint_and_changed_progress(self):
         self.spec["checkpoint"] = "../checkpoint-000001-000001"
         with self.assertRaisesRegex(ValueError, "selection changed"):
