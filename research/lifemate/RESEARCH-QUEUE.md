@@ -8,7 +8,7 @@ B3 | B | >=10 | CPU | OPEN | CPU census:R2synthetic35/65asks,18immediate/17after
 B5 | B | >=10 | CPU | OPEN | R2has15/65synthetic>=3call goals,13cross-app,0history;retain final calls;next TRAIN-history replay viaB6.
 E2 | U | enables>=10 | CPU/source reading | DONE | Exact04Nov rule snapshot and user-authorized catalog/code scope recorded;public examples remain excluded.
 E1 | U | >=10 | source reading | DONE | No universal45->90size target;keep>=3000unique request aim/39TRAIN families/currentcap;historycoverage next.
-B2 | B | >=10 | source reading then cost estimate | OPEN | Estimate verified rejection-sampling cost after U2/U11 are frozen.
+B2 | B | >=10 | CPU implementation then <=0.5GPUh | DEFERRED | Research/cost done;production deterministic,isolated sampler absent;proposal20parentsx2attempts only after R2critical path;no scale from literature.
 B4 | B | >=10 | depends on B2 | BLOCKED | No preference pilot before verified paired rollouts exist.
 A1 | A | 5-10 | source reading/CPU | OPEN | Estimate n-best ASR and number/date normalization after higher-ceiling data work.
 
