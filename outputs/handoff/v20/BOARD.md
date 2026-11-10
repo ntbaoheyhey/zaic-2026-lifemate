@@ -14,7 +14,7 @@
 | G2-trajectories-01 | Scale verified G2-c component:200fresh multi-call parents;prior23accepted/15distinct | Existing state hash,replay,no-unrequested-writes;only accepted rows | 2 within batch2 cap4 | COMPLETE VERIFIED200/200;119accepted/81rejected by unchanged state/replay/write checks;106pinsPASS;actual1.648221h<=2;all119 added to accepted assembly02 |
 | G2-dependency50 | Revised by R-1: observation-linked cross-app arguments; r28-magnet-v1/r28-toolacemt-v1; potential>=5 unmeasured | Existing execution/replay/family checks; manual>=18/20 | 0 | PASS50/50 execute/replay;manual20/20;five conditional writes/five no-writes;code1620tests/Ruff PASS;retain50 |
 | Track-A | Better Vietnamese ASR improves slot retention | CER <=9.9%; name/text and numbers no worse than ASR2 | 0 | 534clip FAIL: Zipformer12.2351%, PhoWhisper-small20.6803%, medium16.9718%, turbo20.1379%; retain ASR2 |
-| G3 | Full-data winning recipe improves public | G1 held-out pass; public promotion and S2; zero errors | 12 | LOCAL candidate6781 rows/gold1545;2034masked;both renders PASS;A17.54M/B16.77Mtokens;G1 pass and final G2 required;no freeze/launch |
+| G3 | Full-data winning recipe improves public | G1 held-out pass; public promotion and S2; zero errors | 12 | LOCAL candidate02=6900 rows/gold1545;2070masked;both renders PASS via6775cached+125changed rows;A17.751M/B16.965Mtokens;G1 pass required;no freeze/launch |
 
 G0-BUG static evidence: outputs/handoff/v20/g0-bug-static-01 (three decoded sources per base).
 1. loss_mask: All decoded assistant targets and im_end supervised; prompt and observations masked.
