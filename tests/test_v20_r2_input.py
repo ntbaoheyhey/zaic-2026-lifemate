@@ -5,10 +5,27 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from v20_g0_r_worker import restore_flat_r2
+from submission_entrypoint import runtime_config
+from v20_g0_r_worker import evaluation_metadata, restore_flat_r2
 
 
 class R2InputTests(unittest.TestCase):
+    def test_no_demo_package_passes_real_runtime_config_validation(self):
+        original = {
+            "config": {"fewshot_token_budget": 1024, "timeout": 30},
+            "fewshot": {"directory": "demos"},
+            "retrieval_arms": {"demo": "previous"},
+            "merged_checkpoints": {"model": "old-model", "asr": "asr2"},
+        }
+        metadata = evaluation_metadata(original, {"variant": "G0-R"})
+        self.assertEqual(runtime_config(metadata["config"])["timeout"], 30)
+        self.assertNotIn("fewshot", metadata)
+        self.assertNotIn("retrieval_arms", metadata)
+        self.assertEqual(metadata["merged_checkpoints"], {"asr": "asr2"})
+        self.assertIn("fewshot", original)
+        metadata["config"]["timeout"] = 1
+        self.assertEqual(original["config"]["timeout"], 30)
+
     def fixture(self, root):
         source = root / "input" / "selected-r2"
         source.mkdir(parents=True)
