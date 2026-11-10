@@ -14,3 +14,6 @@ Public promotion remains>=33.25,A152>=34.393463,zeroerrors and S2limits;replicat
 U2 expansion1900executes and passes20/20manual audit;418cross-app,719unique requests,5170native decisions,max2955tokens,total7.658Mtokens;no training export.
 Budget used1994/2000includingpilot50andlegacy44;do not generate another unseen-app batch.
 Separate v19 R2 trainer is integrated;20/20token/mask parity checks pass,complete-source cap800decisions,source-balanced loss,10800training seconds and14400wall seconds.
+
+U11-fam selector is disabled after firstsample hardtimeout;no retry,no ranking claim. R2 now uses A152+public gates.
+acc9 bounded paraphrases RUNNING;R2 frozen subset87gold parents/19B1variants/65synthetic parents covers39TRAIN families;640planned decisions including one accepted paraphrase/parent;80updates.
