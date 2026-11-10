@@ -73,3 +73,4 @@ U23 confirms677visible action guards with0unknown provenance, but all9predicate 
 B48 distinguishes unknown actor premises from evaluator-state matches;B49supports12/12frozenoriginals with20calls and0errors. R2gold31whole/16partial/40unreviewed;noR2change/GPU;manifest decision pending.
 U24preserves9one-sided observed predicates in23frozen actions. U25literal two-row check flags89/268 due to an extra unrelated pantry/habit entity;4inR2. No demonstrated wrongtarget;U26candidate-group followup registered, noR2change orGPU.
 U26passes268/268requested duplicate groups andcorrectterminalASK;89unrelated distractors explain allU25flags. Frozen15parents include4distractors;no demonstrated wronglabel,targetrepair orR2change.
+B50finds315lexical candidates andsupports12fixedoriginals with34calls/0errors;8realconditionals/4othergoals. NoneinR2;its31whole/16partial/40unreviewed counts stay. B51preregistered toclassifyall25R2candidates.0activeGPU;manifestdecision pending.
