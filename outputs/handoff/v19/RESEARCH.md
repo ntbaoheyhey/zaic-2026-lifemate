@@ -670,3 +670,15 @@ The full pool is21.023Mtokens; all931gold+19B1+505representatives is18.245M; a f
 Including illustrative125percent checkpoint exposure and a two-hour reserve, historical estimates are29.54-33.94hours,25.90-29.72hours and18.36-20.97hours. None meets the preregistered slower-rate20hour planning criterion. Do not reinterpret the favorable end as a passed budget.
 The exposure multiplier and reserve are planning assumptions, not measured bounds. A valid scale8 pilot and exact checkpoint/throughput accounting are required before any adopted R3 scope, with the existing R2 quality gates unchanged. No data export, recipe adoption or GPU launch occurred.
 A useful remaining CPU question is whether request-only representatives lose distinct evidence-conditioned behavior; audit existing sources before treating505as a replacement corpus.
+
+## U15 request equivalence is not behavior equivalence
+ToolSandbox (arXiv2408.04682v1, stateful design and scenario sections) makes world state and observation-dependent prerequisites part of a task. Identical requests alone do not define equivalent execution. This supports a coverage audit, not a LifeMate score forecast.
+The official insufficient_information_scenarios.py combines the request, tool availability and forbidden calls; accessible information can change permissible actions. Its conversational evaluation differs from native terminal ASK and supplies no training targets here.
+Compare1452existing TRAIN-U2 sources with505frozen request representatives by within-request ordered calls and native ASK contract. A structural pass cannot establish value/state equivalence. All data remain local and unchanged; zero new tasks.
+
+## U15 structural coverage failure
+Four of484exact-request groups contain two distinct action structures; all four lose their action structure in the505request-only representatives while retaining native ASK. They concern event booking, parking reservation, ecommerce checkout and pantry consumption.
+Manual review supports each retained ambiguous original and each omitted unique-entity action. These are existing validated tasks, not new examples; some contexts also differ in date, so they are not isolated causal ID controls.
+The candidate loses four of488request/structure combinations. Exact request/argument signatures fall from783to485; those differences include fixture IDs and grounded values and are not automatically independent behaviors.
+Global coverage of39families and11apps does not preserve every evidence-conditioned action for an identical request. B36token estimates remain size calculations, but the505representative option fails this coverage gate and must not be adopted as equivalent training.
+Next prospective selection must preserve each request/action contract while retaining frozen pilot parents, then separately examine value/state diversity. No target repair, generated task, training export, model run or R2 change occurred.

@@ -76,3 +76,5 @@ U14 | U | >=3 bucket,unmeasured gain | CPU | DONE | 12/12pairs,24replays,12manua
 B35 | B | >=10 bucket,unmeasured gain | CPU | DONE | All36supported:27ASK/8resolvedwrites/1conditionalread-only;combined56reserve includes41ASK/14writes/1read-only;no newtasks,R2change ormodelclaim.
 
 B36 | B | enables>=10 bucket | CPU | DONE | No3scope fits slower125percent+2hprojection;600gold+505U2 18.36-20.97h;no adoptedrecipe,next needs validR2timing/promotion.
+
+U15 | U | >=10coverage bucket,unmeasured gain | CPU | REJECTED | Request-only505drops4actioncontracts while keepingASK;4manualgroups supported;no trainingequivalence orR2change.

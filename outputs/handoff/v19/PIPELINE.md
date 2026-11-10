@@ -47,3 +47,5 @@ U14 complete:12paired controls/24fresh executions/12manual reviews pass;24typedI
 B35 completes56original-source reserve:41ASK/14resolvedwrites/1conditionalread-only;all36newly reviewed whole goals supported. Reuses verified TRAIN replay receipts,0newtasks and noR2change. NoactiveGPU;manifestrepair approval still pending.
 
 B36threefixedscope scenarios do not pass slower20hplanning including125percent exposure+2hreserve. R3 remains blocked on validR2promotion/timing;no scope adopted. Audit existing request-group behavior before any future deduplication.
+
+U15rejects request-only505scope:4actioncontracts lost whileASKretained despite39families. B36size estimates remain historical planning only. Any future selection must retain evidence-conditioned contracts;R2 unchanged,0newtasks,0activeGPU.
