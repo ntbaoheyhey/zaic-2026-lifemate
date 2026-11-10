@@ -579,3 +579,10 @@ Terminal results 2026-11-10T17:32:08.874761+07:00
 Low-alpha has exact provenance,634 IDs per arm,zero fills and0errors. A025 A15232.200292 and a01531.514202 fail34.393463; a015 also fails S2 schema rejection13. No public files eligible; alpha closes; BEST unchanged.
 R2 completes480decisions/60updates but four overflows at cursor16 cause64attempts and fail no-skips;8304.732s wall,3checkpoints retained remotely. This is not a model-quality result. No evaluation/continuation/retry.
 B26 is a separate preregistered behaviour experiment (ceiling>=10,unmeasured), now past its R2-terminal dependency. Finish B28 then launch fixed20x2attempts within0.5GPUh.
+
+B28 local acceptance — 2026-11-10T17:37:05.524548+07:00
+Six CPU contracts pass, including a native-controller attempt under the real process watchdog and independent replay.
+Configuration,initial state,RNG,complete actual-call journal,generation completion,observations,reference hash and proxy1 are checked separately.
+890training and1590integrated tests pass;Ruff passes. Labels/reference states remain local.
+Passing these checks authorizes mandatory whole-goal semantic review only; no corpus export or model-quality claim.
+B26 fixed pilot is now ready after the terminal R2 dependency.
