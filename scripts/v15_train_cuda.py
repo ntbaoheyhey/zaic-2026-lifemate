@@ -96,6 +96,7 @@ def save_checkpoint(model, optimizer, scaler, output, progress, provenance):
 
 
 def train(args):
+    invocation_started = time.monotonic()
     import torch
     from peft import LoraConfig, TaskType, get_peft_model, set_peft_model_state_dict
     from safetensors.torch import load_file
@@ -110,6 +111,15 @@ def train(args):
     config = json.loads((args.bundle / "config.json").read_text())
     rows = read_jsonl(args.bundle / "pairs.jsonl")
     validate_rows(rows, config)
+    r2 = config.get("recipe") == "v19-R2"
+    weights = [1.0] * len(rows)
+    if r2:
+        from v19_train_core import source_weights, training_deadline
+
+        if args.resume:
+            raise ValueError("R2 pilot is one bounded invocation; no budget reset")
+        training_deadline(config, invocation_started, invocation_started, args.seconds)
+        weights = source_weights(rows, config)
     if args.output.exists() or not 1 <= args.through_epoch <= config["epochs"]:
         raise ValueError("Fresh invocation output and valid epoch boundary required")
     if not 60 <= args.seconds <= 36000:
@@ -248,11 +258,18 @@ def train(args):
         "modules": modules,
         "progress": progress,
         "quality_claim": False,
-        "epoch_gate_required": config.get("recipe") != "v18-T1",
+        "epoch_gate_required": config.get("recipe") not in {"v18-T1", "v19-R2"},
         "input_files": len(manifest["files_sha256"]),
     }
     atomic_json(args.output / "run.json", record)
     started = time.monotonic()
+    deadline = (
+        training_deadline(config, invocation_started, started, args.seconds)
+        if r2
+        else started + args.seconds
+    )
+    if time.monotonic() >= deadline:
+        raise ValueError("Setup exhausted the R2 training budget")
     protected_checkpoints = bool(config.get("checkpoint_policy"))
     previous_seconds = progress.get("training_seconds", 0.0)
     if protected_checkpoints:
@@ -306,7 +323,7 @@ def train(args):
             progress["epoch"] < args.through_epoch
             and progress["optimizer_updates"] < total
         ):
-            if time.monotonic() - started >= args.seconds:
+            if time.monotonic() >= deadline:
                 break
             order = epoch_order(len(examples), config["seed"], progress["epoch"])
             begin = progress["cursor"]
@@ -323,13 +340,18 @@ def train(args):
             tick = time.monotonic()
             losses = []
             for index in order[begin:end]:
+                if r2 and time.monotonic() >= deadline:
+                    break
                 tokens, offset = examples[index]
                 with torch.autocast("cuda", dtype=torch.float16):
                     loss, _ = completion_loss(
                         model, torch.tensor(tokens, device="cuda:0"), offset
                     )
-                scaler.scale(loss / (end - begin)).backward()
+                scaler.scale(loss * weights[index] / (end - begin)).backward()
                 losses.append(float(loss.detach()))
+            if len(losses) != end - begin:
+                optimizer.zero_grad(set_to_none=True)
+                break  # Never advance a partially accumulated optimizer boundary.
             scaler.unscale_(optimizer)
             if any(p.grad is None for p in trained.values()):
                 raise ValueError("A requested adapter tensor has no gradient")
@@ -411,6 +433,8 @@ def train(args):
     finally:
         record["progress"] = progress
         record["elapsed_seconds"] = time.monotonic() - started
+        if r2:
+            record["invocation_seconds"] = time.monotonic() - invocation_started
         atomic_json(args.output / "run.json", record)
     return record
 
