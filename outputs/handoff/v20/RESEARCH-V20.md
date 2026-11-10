@@ -183,3 +183,14 @@ The [official model card](https://huggingface.co/Bingguang/FunReason-MT) declare
 [BUTTON](https://arxiv.org/html/2410.12952), Table1, motivates goal-oriented compositions with implicit lookups. Table3 reports Tool-Query success5.0 to35.0 for8B but23.3 to28.3 for7B; Table4 shows4k and6k samples both at30.0. AppendixC.2 trains assistant-only loss with packed rows,LR2e-5,batch64 and five epochs at7/8B. The [official README](https://github.com/PKU-Baichuan-MLSystemLab/BUTTON) uses a thought/function-text format. Neither source demonstrates an eligible native30second checkpoint. Existing dependency50 already resolves downstream arguments from real observations; this evidence supports the active200-source trajectory batch without a frozen-data census or duplicate pilot.
 
 → Does not change: G1/G3 recipes,base,ASR,inference,gates or pending B03 exception. Changes evidence assessment: strong4B multi-turn learning is demonstrated elsewhere, but generalization and runtime transfer remain unmeasured; prioritize current verified G2 outputs. Evidence:`work/v20-r29/decision.json`.
+
+
+## R-2.1 addendum — Granite recipe and small-base evidence
+
+**Decision: retain pending B recovery; no Granite pilot now.** The [Granite function-calling paper v1](https://arxiv.org/html/2407.00121v1), Table4, reports84.71 overall on the2024 BFCL1700-instance suite for20B. Section4.2 uses142K examples,QLoRA rank8/alpha32,LR5e-5,three epochs on8A10080GB. This supports multi-task supervision but neither establishes sub5B multi-turn quality nor two-T4 throughput.
+
+The [official3.3-2B card](https://huggingface.co/ibm-granite/granite-3.3-2b-instruct) lists an April16,2025 Apache2 release;metadata counts2,533,539,840 parameters. Its tool marker is unsupported by our native detector. The [official4.0-Micro card](https://huggingface.co/ibm-granite/granite-4.0-micro), unnumbered BFCLv3 evaluation row, reports59.98 overall for Micro Dense,not an isolated multi-turn score. October2,2025 release,Apache2,3,402,836,480 parameters satisfy the LLM size constraint. Its pinned config contains40attention layers despite the hybrid class name. Its pinned template passes our JSON protocol detector,not full runtime validation. Both cards omit Vietnamese from their12-language support list;uncertainty,not proof of failure.
+
+Counter-evidence: the [official4.0 repository](https://github.com/ibm-granite/granite-4.0-language-models) supplies usage and prompt documentation but no comparable LifeMate/T4 fitting measurement. Aggregate accuracy and smaller parameter count alone do not establish a>=5-point ceiling or runtime recovery. No weights downloaded.
+
+→ Does not change:G1/G3 recipe,base,ASR,inference,gates or pending B03 exception. Closes:the named Granite primary-source question. Evidence:`work/v20-granite-decision/decision.json`.
