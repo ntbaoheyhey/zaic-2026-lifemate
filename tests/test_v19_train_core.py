@@ -2,7 +2,12 @@ import copy
 import unittest
 
 from v15_train_core import validate_rows as route_rows
-from v19_train_core import source_weights, training_deadline, validate_rows
+from v19_train_core import (
+    source_weights,
+    training_deadline,
+    validate_completion,
+    validate_rows,
+)
 
 
 def fixture():
@@ -139,6 +144,32 @@ class V19TrainingTests(unittest.TestCase):
         for seconds in (59, 10801, 14400):
             with self.assertRaises(ValueError):
                 training_deadline(config, 0, 0, seconds)
+
+    def test_only_the_complete_unskipped_single_pass_is_evaluation_eligible(self):
+        _, config = fixture()
+        record = {
+            "provenance": {"config": config},
+            "status": "epoch-complete",
+            "progress": {
+                "epoch": 1,
+                "cursor": 0,
+                "optimizer_updates": 1,
+                "attempts": 1,
+            },
+        }
+        validate_completion(record, config)
+        for field, value in [("epoch", 0), ("cursor", 4), ("attempts", 2)]:
+            bad = copy.deepcopy(record)
+            bad["progress"][field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                validate_completion(bad, config)
+        for status in ("failed", "time-boundary", "running", "complete"):
+            with self.subTest(status=status), self.assertRaises(ValueError):
+                validate_completion({**record, "status": status}, config)
+        changed = copy.deepcopy(record)
+        changed["provenance"]["config"]["seed"] = 1
+        with self.assertRaises(ValueError):
+            validate_completion(changed, config)
 
 
 if __name__ == "__main__":

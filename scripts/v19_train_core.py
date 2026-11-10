@@ -175,3 +175,18 @@ def training_deadline(config, invocation_started, training_started, seconds):
         + config["wall_budget_seconds"]
         - config["save_reserve_seconds"],
     )
+
+
+def validate_completion(record, config):
+    """Require the exact, complete single pass before any R2 evaluation."""
+    validate_config(config)
+    progress = record.get("progress", {})
+    if (
+        record.get("provenance", {}).get("config") != config
+        or record.get("status") != "epoch-complete"
+        or progress.get("epoch") != 1
+        or progress.get("cursor") != 0
+        or progress.get("optimizer_updates") != config["optimizer_updates"]
+        or progress.get("attempts") != config["optimizer_updates"]
+    ):
+        raise ValueError("R2 requires one complete pass with no skipped updates")
