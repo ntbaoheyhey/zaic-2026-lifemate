@@ -88,3 +88,5 @@ B53adds12whole-goal original reviews/21calls/0errors;R2gold60whole/13partial/14u
 B55 completes all87frozen original R2whole-goal reviews:27additional parents,57calls,0errors,0newflags. No model/gate/recipe change; corrected-manifest attempt still awaits the existing user decision,0activeGPUclaims.
 
 U29classifies45ASKparents:gold10implicit,synthetic20explicit/15implicit. Four original scalar-choice examples are the only implicit scalar cases in this frozen comparison; no text/recipe changes,0activeGPU.
+
+B54supports action/ASK/terminal coverage,not a newEOSweight. B56frozen480CPUaudit next;0activeGPU,manifestdecision pending.

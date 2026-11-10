@@ -8,5 +8,5 @@ U23all9synthetic guardfamilies one-sided;U24frozen65retain9outcomes in23guards.
 U29gold10ASKimplicit;synthetic20explicit/15implicit,0implicit scalar omissions.
 B55supports27remaining originals/57calls/0errors;all87R2gold whole-goal reviewed.
 Next1: handle pending manifest decision without duplicate request or automatic retry.
-Next2: B54finish primary-source research on conditional terminal supervision.
-Next3: B56audit frozen480terminal targets and masks;no packaging before14Nov12:00VN.
+Next2: B56audit frozen480terminal targets andloss masks using pinned trainer.
+Next3: B57classify frozen no-call goals;no packaging before14Nov12:00VN.

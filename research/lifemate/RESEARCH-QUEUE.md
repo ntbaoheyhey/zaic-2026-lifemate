@@ -115,8 +115,15 @@ U27 | U | >=3 clarification bucket, gain unmeasured | primary sources | DONE | W
 
 B53 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | 12wholegoal reviews/21calls/0errors;R2gold60whole/13partial/14unreviewed;noR2change.
 U28 | U | >=3 clarification bucket, gain unmeasured | CPU | DONE | 39classifications/15ASKfields;7choices+2privatefacts and6ambiguouslookups;18typedreferences;noR2change.
-B54 | B | >=3 conditional completion bucket, gain unmeasured | primary sources | OPEN | Research preservation of negative branches and terminal decisions in complete-trajectory SFT;derive a bounded existing-data check without reopening first-token diagnostics.
+B54 | B | >=3 conditional completion bucket, gain unmeasured | primary sources | DONE | ToolACE+ToolSandbox distinguish actiontypes/forbiddenevents;B56frozen480CPUcheck,noEOSweight evidence.
 
 U29 | U+B | >=3 implicit clarification bucket, gain unmeasured | CPU | DONE | All45ASKparents classified:gold10implicit,synthetic20explicit/15implicit;no synthetic implicit scalar omissions,no rewrites orR2change.
 
 B55 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | Census27remaining originals passes57calls/0errors;all87frozen originals reviewed,no newflags orR2change.
+
+B56 | B | >=3 terminal-completion bucket, gain unmeasured | CPU | OPEN | Audit all480frozen native decision boundaries,supervised finalEOS andsource sequences;no model orlossweight edits.
+B57 | B | >=3 premature-stop bucket, gain unmeasured | CPU | OPEN | Classify every reviewed frozen empty-current-call target aswithdrawal,fulfilledhistory orother;separate fresh-check requests without targetrepair.
+B58 | B | >=3 conditional-completion bucket, gain unmeasured | CPU | OPEN | Map19B51conditionals to required/forbidden downstream writes andfinal native decision;no alternate trajectories generated.
+U30 | U+B | >=3 clarification-coverage bucket, gain unmeasured | CPU | OPEN | Quantify fixed source/variant scalar lossmass for45ASKparents by explicit/implicit categories including19B1variants;no weight adoption ortraining.
+U31 | U | >=3 cue-confounding bucket, gain unmeasured | CPU | OPEN | Compare existing1452TRAIN tasks for nonASKuses of explicit uncertainty phrases;no rewrites ormodelclaims.
+B59 | B | >=3 task-completion bucket, gain unmeasured | primary sources | OPEN | Research idempotent repeatedgoals versus explicit refresh requests;derive bounded existingTRAINcheck,keep unknowns separate.
