@@ -872,11 +872,14 @@ def decode_teacher_completion(tokens, tokenizer, *, stop_at_call=False):
     )
     if ended:
         return text
-    if stop_at_call and text.rstrip().endswith("</tool_call>"):
-        # The decoder must have stopped on the first complete protocol record.
-        # No prose, extra call, duplicate JSON wrapper or incomplete call is kept.
-        if parse_reply(text) is not None:
-            return text
+    # The decoder must stop on the first complete protocol record, without prose,
+    # another call, duplicate JSON wrapper or an incomplete call.
+    if (
+        stop_at_call
+        and text.rstrip().endswith("</tool_call>")
+        and parse_reply(text) is not None
+    ):
+        return text
     raise ValueError("Truncated teacher completion")
 
 
