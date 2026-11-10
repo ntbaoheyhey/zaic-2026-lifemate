@@ -34,6 +34,19 @@ The [official training script](https://github.com/MadeAgents/Hammer/blob/ff415d9
 
 → Does not change: G1 masking share or gates. G2 priority remains varied wording and verified semantics. The current full-U2 G1 mix overlaps the U11 family partition, so U11 results cannot be presented as clean held-out generalization. A152/H150 remain the fixed clean gates; reuse the existing family holdout only with a disjoint corpus.
 
+## R-2.2 — Hybrid coverage, precision and runtime evidence
+
+The [Qwen3.5-4B card](https://huggingface.co/Qwen/Qwen3.5-4B), Model Overview, specifies 32 language layers: 24 Gated DeltaNet and eight full-attention layers, plus tied input/output embeddings. Existing all-linear G0 selection covers recurrent in_proj_qkv, in_proj_z, in_proj_b, in_proj_a and out_proj, alongside MLP/full-attention projections. This confirms coverage, not a measured advantage over a smaller adapter. Preserve the unmerged output-head adapter to avoid changing tied input embeddings through a merge.
+
+The active G0 plan pins Transformers 5.13.0; the Mac has 5.22.1. In [the pinned implementation](https://github.com/huggingface/transformers/blob/v5.13.0/src/transformers/models/qwen3_5/modeling_qwen3_5.py), lines 219–221 combine four optional functions into a generic fast-path warning, while lines 421–424 select convolution and delta kernels independently. The A-02 installation log confirms FLA 0.6.0 installed and causal-conv1d absent. The warning alone therefore does not establish that all delta operations used PyTorch, or that T4 has no usable accelerated path. Use measured throughput before assigning the bottleneck; no latency-only rerun.
+
+The pinned code casts gate exponentiation to float32 at line 522 and fallback operands at lines 264–266 and 336–338. These safeguards do not prove numerical parity under autocast. [FLA 0.6.0](https://github.com/fla-org/flash-linear-attention/blob/v0.6.0/fla/ops/gated_delta_rule/chunk.py) is a separate kernel path. Keep dynamic scaling and evaluate saved adapters despite skipped updates; a warning does not measure a precision gap.
+
+Counter-evidence: [Gated Delta Networks v1](https://arxiv.org/html/2412.06464v1), Figure 3, measures 1.3B training on one H100. Its throughput paragraph reports delta variants 2–3K tokens/s slower than Mamba2 there, not an absolute T4 rate. Table 5 LongBench averages, 17.8 for H1 and 18.4 for H2, concern different models/tasks. Neither source supplies a controlled rank64 LoRA ablation or a LifeMate forecast.
+
+→ Does not change: G0/G1 recipe or gates. Changes interpretation: use exact pinned code and completed-run throughput, not the generic warning. Precision comparison awaits a completed checkpoint.
+
+
 ## Remaining research queue
 
-R-2.2 hybrid training/precision, R-2.3 feasible verifiable-reward learning, R-2.4 inference rule/latency constraints, R-2.6 further ASR evidence, R-2.7 teacher selection and R-2.8 additional high-ceiling ideas remain open. Current primary model/source pins for the teacher are already in SOURCES and work/v20. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
+R-2.3 feasible verifiable-reward learning, R-2.4 inference rule/latency constraints, R-2.6 further ASR evidence, R-2.7 teacher selection and R-2.8 additional high-ceiling ideas remain open. Current primary model/source pins for the teacher are already in SOURCES and work/v20. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
