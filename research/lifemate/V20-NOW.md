@@ -7,6 +7,6 @@ Kaggle check PASS: acc1/2/3/4 authenticated; GPU quota 2.42/2.69/2.28/5.73 hours
 Disk check PASS: 161 GiB free before ASR restore; protected artifacts preserved.
 Running GPU: G0-R acc4, G0-A acc9, G0-B acc10; 1.5-hour caps; private/group verified.
 Schedule check PASS: one current-chat v20 heartbeat every 15 minutes; 14 others paused.
-Next: restore pinned ASR weights and screen534; poll G0-R at 23:47, A/B at 23:55 VN.
-G0 input: 100 clean sources; FP16 base/unmerged LoRA avoids tied-head merge drift.
+Next: collect G0 terminal outputs when due; ASR pinned restore is active; prepare G2 CPU extension.
+G0 static checklist: 3 decoded sources/base pass masks/template/EOS/tools/truncation; GPU items pending.
 Waiting on user: nothing.

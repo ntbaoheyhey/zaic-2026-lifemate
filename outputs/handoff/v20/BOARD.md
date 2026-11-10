@@ -1,0 +1,20 @@
+# V20 gate board
+
+| Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
+|---|---|---|---:|---|
+| G0-A | Whole-trajectory all-layer rank64 can fit Qwen3.5-4B | Train exact >=95%; train rollout >=85; H50 descriptive | 1.5 | RUNNING acc9 v20-g0-a-01; FP16/all-linear64, unmerged inference; private group verified |
+| G0-B | Qwen3-4B-2507 fits and executes faster | Same G0 gate; choose H50 then speed within 2 points | 1.5 | RUNNING acc10 v20-g0-b-01; native JSON, FP16/unmerged; private group verified |
+| G0-R | Original completed R2 gains from all-layer synthetic training | A152 alpha1/0.35; H50; public only after existing guard | 1.5 | RUNNING acc4 v20-g0-r-01; private group share verified; 60 updates/4 skips |
+| G1 | Full fit generalises beyond training | H150 >=60; A152 >=34.393463; zero execution errors; stated fallback | 12 | WAIT G0 |
+| G2 | Exact verified generation covers unseen apps | 5000–10000 verified tasks; per-batch audit >=18/20 | 0 | WAIT G1 parallel start; reuse existing assets |
+| Track-A | Better Vietnamese ASR improves slot retention | CER <=9.9%; name/text and numbers no worse than ASR2 | 0 | Mac screen preparation |
+| G3 | Full-data winning recipe improves public | G1 held-out pass; public promotion and S2; zero errors | 12 | WAIT G1 and G2 |
+
+G0-BUG static evidence: outputs/handoff/v20/g0-bug-static-01 (three decoded sources per base).
+1. loss_mask: All decoded assistant targets and im_end supervised; prompt and observations masked.
+2. truncation: No truncation; full rows 2601 to 7689 tokens; global cap 16384.
+3. template: Identical shared renderer and system prompt. Qwen3.5 empty think scaffold is input; historical template omits it consistently. Qwen3-2507 has none.
+4. eos: Tool closing tag followed by im_end; trailing template newline is excluded. Native XML/JSON parser agrees.
+5. precision: FP16 plus unmerged adapter chosen. NF4/merged/MLX comparison pending a completed checkpoint; no equivalence claim.
+6. optimizer: Runtime effective LR/grad_norm/skips/adapter norms instrumented; results pending.
+7. tools: Training allowed_specs and native controller both sort the same names and retain name/description/parameters/returns.
