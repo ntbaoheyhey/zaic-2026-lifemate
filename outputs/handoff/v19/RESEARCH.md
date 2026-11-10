@@ -703,3 +703,18 @@ This is a census of lost target signatures,not all943omitted sources orproof of 
 The documented heater-refresh omission is present in both931gold B36scenarios and absent from the600gold scenario and frozenR2. It is traced to the prior whole-goal review and explicit reread audit,not to model predictions.
 The B1transformed role mismatch and four B8withdrawal-register failures are augmentation defects;they do not justify marking their original labels defective. No targets orscope lists are edited,and no exclusion is silently adopted.
 Absence of this one known flag does not certify unreviewed gold. Any later full-gold recipe must resolve the known omission prospectively,retain whole sources,and still pass R2promotion and the budget ladder.
+
+## B38 exact checkpoint exposure and the R3 boundary
+The four frozen size scenarios use6716,4588,3528and3541decisions. At accumulation8,100percent means840,574,441and443updates;ceil-rounded125percent means1050,718,552and554. Hypothetical extra-epoch traversal consumes8396,5740,4416and4429decisions,not exactly1.25times each corpus.
+Canonical(source,step) ordering and pinned seed2026 give exact decision/source exposure,not future token cost. At the first50percent checkpoint the600gold+U16scenario has187complete,759partial and182unseen sources. A checkpoint percentage alone does not guarantee complete-source exposure.
+All four local code hashes match the frozen scale8 payload. Current R2validates one epoch and at most100updates,so125percent is unreachable;R3also needs explicit source-weight routing and partial-epoch stopping. No long recipe is adopted orimplemented and all R2promotion requirements remain.
+
+## B40 source loss normalization and partial batches
+The existing equalgroup/parent/variant formula gives total raw mass N and equal gold/synthetic mass for every prospective scenario. The trainer divides each accumulated decision loss by the actual batch size;tails of4,4and5produce2,2and1.6times the full-batch per-row coefficient.
+For the canonical600gold+U16order,the five tail-affected parents have at most1.3times their complete-pass coefficient;aggregate synthetic fraction is50.0143percent. These are scalar coefficient sums,not gradients or an observed quality effect. The request-only3528scenario has no tail but already failed behavioral coverage.
+The frozen480decision R2has60fullbatches and equal30/30group coefficients,so this finding does not change its objective orjustify another knob. Any future expansion needs an explicit batch-boundary contract;renaming a config does not activate R2source weights because routing is recipe-specific.
+
+## U18 complete omitted-source visible coverage
+All1452archived actual-call,observation andreference-hash receipts match. After consistent fixtureID role normalization,the pool has514request/call signatures and the509selected sources retain488;the26lost signatures are habit dates derived from today.
+Among943omitted sources,649retain exact calls and917retain normalized calls. All943lose a full visible-input/call/observation signature because currentdate differs;88alsochange observed habit last_logged and26change targetdates. No hidden initial state enters a model input.
+These counts measure exposure diversity,not independent behaviors orscore loss. They neither prove that every date is necessary norjustify claiming the509source corpus equivalent. Keep the current R2fixed and research prospective state-aware selection before any newscope adoption.

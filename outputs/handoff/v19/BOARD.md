@@ -1,8 +1,8 @@
 # v19 BOARD
 
-USER RESUMED at 2026-11-10T18:57:03+07:00. The v19 heartbeat is ACTIVE every 15 minutes; 14 legacy schedules remain PAUSED. Current status is in V19-NOW; prior pause handoff is historical.
+USER RESUMED at 2026-11-10T18:57:03+07:00. The v19 heartbeat is ACTIVE hourly under the latest user AGENTS.md; 14 legacy schedules remain PAUSED. Current status is in V19-NOW; prior pause handoff is historical.
 
-Session RESUMED by explicit v19.2b user instruction on 10 November. The single v19 schedule is active every 15 minutes in the current chat; 14 legacy schedules remain paused.
+Session RESUMED by explicit v19.2b user instruction on 10 November. The single v19 schedule is active hourly in the current chat under the latest user AGENTS.md; 14 legacy schedules remain paused.
 
 
 Promotion is fixed before runs: public >=33.25, A152 >=34.393463, zero execution errors and S2 disaster limits against a035. Gains +0.6 to +1.2 need independent confirmation; gains >+1.2 promote directly. Public usage: two preregistered alpha files on 10 November; no new alpha tries after these without new evidence.
@@ -126,3 +126,9 @@ Promotion is fixed before runs: public >=33.25, A152 >=34.393463, zero execution
 | U17-value-state-coverage | U16 preserves structure but loses294exact request/argument signatures;grounded values and state may differ | CPU only:existing1452TRAINsources versus509U16;within-contract deterministic comparisons,separate prior-result-grounded typedIDs from other arguments;review up to20categories,no equivalence without value/state coverage;0newtasks,noR2change | COMPLETE294lost signatures:268ID-only,26habit today-date;11/11category reviews;state/context differs,not training-equivalent;0newtasks |
 
 | B37-known-gold-defects | Exact rendering does not establish whole-request label correctness;known original omissions must not enter an adopted expansion | CPU only:compare B36scopes with documented original TRAIN flags,trace source reviews,exclude augmentation-only failures;no targetrepair orR2change | COMPLETEone known original omission in both931gold scenarios,absent600gold/frozenR2;augmentation defects kept separate;no targetrepair oradoptedscope |
+
+| B38-checkpoint-exposure | Illustrative125percent token multiplier ignores integer checkpoints and trainer epoch stop | CPU only:3B36scopes plus600gold+U16,canonical metadata order/seed2026;exact ceil50/75/100/125steps,decision and whole-source exposure;no R3recipe orGPU | COMPLETE100percent840/574/441/443steps;125percent1050/718/552/554;one-epoch R2cannot reach125percent;no R3recipe orruntime guarantee |
+
+| B40-loss-normalization | Equal raw source weights may differ from optimizer coefficients when final accumulation is short | CPU only:same4prospective scopes and frozen480pilot;equalgroup/parent/variant raw mass,exact pinned batch divisors and seed;report tail effects,no newweight knob orR2change | COMPLETErawmass equal;three tails4/4/5cause rowcoefficients2/2/1.6relative to fullbatch;480pilot unaffected;not gradients,no objective change |
+
+| U18-visible-state-coverage | U17examines294lost targets but943sources are omitted;equal targets may conceal different visible evidence | CPU only:all1452versus509,typed-ID-normalized request/call and full visible trajectory signatures;exact archivedreceipts,deterministic same-contract comparators,no state erasure,newtasks orR2change | COMPLETE1452exactreceipts;943lost visible signatures/allcurrentdate,88habit history,26habit targetdates;514normalizedcall contracts reduce to488;no trainingequivalence |

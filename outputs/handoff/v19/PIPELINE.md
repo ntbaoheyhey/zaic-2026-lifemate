@@ -53,3 +53,5 @@ U15rejects request-only505scope:4actioncontracts lost whileASKretained despite39
 U16 structural selection passes509archived receipts and preserves488request/actioncontracts. It preserves only489of783exactargument signatures;not adopted fortraining. R3scope still lacks conservative20hfit and validR2promotion. NoactiveGPU;pendingmanifestdecision unchanged.
 
 B39fullgold render parity passes2850decisions;B37known omission affects931gold scenarios only. U17lost268groundedID/26habit-date signatures,11category reviews;U16stillnottraining-equivalent. NoactiveGPU;pendingmanifestapproval and frozenR2 unchanged.
+
+B38/B40derive checkpoint exposure andtail coefficients;frozen480R2unaffected. U18shows943lost visible signatures in509selection,so equivalence remains unproven. R3needs promotedR2plusconcrete boundedrecipe. Existing heartbeat is nowhourly underlatestAGENTS;14legacy schedulespaused;0GPUclaims.

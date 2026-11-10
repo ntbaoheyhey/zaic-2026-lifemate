@@ -1,6 +1,6 @@
 # v19.2 research queue
 
-USER RESUMED at 2026-11-10T18:57:03+07:00. The v19 heartbeat is ACTIVE every 15 minutes; 14 legacy schedules remain PAUSED. Current status is in V19-NOW; prior pause handoff is historical.
+USER RESUMED at 2026-11-10T18:57:03+07:00. The v19 heartbeat is ACTIVE hourly under the latest user AGENTS.md; 14 legacy schedules remain PAUSED. Current status is in V19-NOW; prior pause handoff is historical.
 
 U2 | U | >=10 | CPU | DONE | Pilot50 and expansion1900 each audit20/20;expansion5170native decisions,max2955tokens,719unique requests;no more unseen-app generation within1994/2000used.
 U3 | U | >=10 | CPU then <=0.5 GPU-h | CLOSED | CLOSED as selector:1/360outcomes,firstsample hardtimeout;no calibration rank,no retry;R2 uses A152+public.
@@ -84,6 +84,12 @@ U16 | U | >=10coverage bucket,unmeasured gain | CPU | DONE | 509sources preserve
 R2-MANIFEST | U+B | enables approved pilot | <=4 GPU-h | BLOCKED ON USER | Existing request for one corrected-manifest attempt remains pending; do not ask twice or launch automatically.
 U17 | U | >=10 coverage bucket, gain unmeasured | CPU | DONE | 294lost signatures:268groundedIDs,26habit today-date;11categories reviewed,no value/state equivalence;all omitted-state census next.
 B37 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | Known original omission in both931gold scopes,absent600gold/frozenR2;augmentation-only failures separated;no repair orfull semantic certificate.
-B38 | B | enables bounded R3 | CPU, then valid timing | OPEN | Inspect pinned trainer traversal and checkpoint rounding for 50/75/100/125 percent; derive exact exposure before applying a future valid throughput estimate.
+B38 | B | enables bounded R3 | CPU | DONE | Exact canonical-scope checkpoint decision exposure;125percent unreachable with current one-epochR2;futureR3needs explicit validator/routing/stopping contracts afterpromotion.
 B39 | B | enables aligned complete-source training | CPU | DONE | All931sources/2850decisions byte-exact,2850parser checks,max9602tokens;semantic correctness remains separate.
-B40 | B | enables unchanged training objective | CPU | OPEN | Verify group/parent/variant loss normalization for a prospective whole-source expansion using the existing formula; no new weight knob or active R2 change.
+B40 | B | enables unchanged training objective | CPU | DONE | Rawmass equal;tails4/4/5boost rowcoefficients2/2/1.6;480pilot fullbatches unaffected. No trainer orobjective edits.
+
+U18 | U | >=10 coverage bucket, gain unmeasured | CPU | DONE | 943lost normalizedvisible signatures;allcurrentdate,88habit history,26targetdates;1452exactreceipts;not trainingequivalent.
+B41 | B | enables bounded R3 | CPU | OPEN | Write a prospective complete-source curriculum contract that preserves source loss mass across partial epochs;compare fixed step versus complete-source exposure without changing R2.
+U19 | U | >=10 coverage bucket, gain unmeasured | primary sources | OPEN | Research state-conditioned data selection that preserves grounding and temporal variation under a token budget;two primary sources before any new selection.
+B42 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Freeze a hash-ranked original TRAIN whole-goal audit from unreviewed prospective sources;no augmentation,heldout labels,target repair or model predictions.
+B43 | B | enables valid future expansion | CPU | OPEN | Define minimum R3-only validator/terminal-step/source-weight contracts from B38/B40;implementation only when a promoted R2 and scope make the change concrete.
