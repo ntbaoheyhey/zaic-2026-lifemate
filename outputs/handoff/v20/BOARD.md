@@ -8,6 +8,7 @@
 | G1 | Full fit generalises beyond training | H150 >=60; A152 >=34.393463; zero execution errors; stated fallback | 12 | WAIT G0 verdict/throughput; CPU manifest3267 rows,980 masked; both templates fit16384;1605 tests/Ruff PASS |
 | G2 | Exact verified generation covers unseen apps | 5000–10000 verified tasks; per-batch audit >=18/20 | 0 | G2-a5095 unique verified tasks/56apps;498 frozen-family exclusions,357 duplicates removed; G2-b/c pending; not G3 frozen |
 | G2-teacher-pilot | Pinned AWQ MoE loads on T4x2 and yields verified rewrites/trajectories | Exact locks + manual>=18/20; state hash + no extra writes; pilot before scale | 0.5 within batch1 cap4 | COLLECTED budget timeout;38/50 attempts,23 verified trajectories; rewrite audit15/20 FAIL;all62 quarantined; aggregate0.47957h; retry exhausted |
+| G2-wording-01 | Revised by R-1: user-voice contract and semantic review; microbatch8; r27-qwen2507-card/r27-vllm-batch-code; potential>=5-point ceiling unmeasured | Exact locks + hash-selected manual>=18/20; fresh50 sources; no scale before pass | 1 within G2-c batch1 cap4 | SUBMITTED acc7 v20-g2-wording-01; fresh50,1h cap; aggregate<=1.47957h;1617 tests/Ruff/bootstrap PASS |
 | Track-A | Better Vietnamese ASR improves slot retention | CER <=9.9%; name/text and numbers no worse than ASR2 | 0 | 534clip FAIL: Zipformer12.2351%, PhoWhisper-small20.6803%, medium16.9718%, turbo20.1379%; retain ASR2 |
 | G3 | Full-data winning recipe improves public | G1 held-out pass; public promotion and S2; zero errors | 12 | WAIT G1 and G2 |
 

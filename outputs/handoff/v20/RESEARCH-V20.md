@@ -47,6 +47,18 @@ Counter-evidence: [Gated Delta Networks v1](https://arxiv.org/html/2412.06464v1)
 → Does not change: G0/G1 recipe or gates. Changes interpretation: use exact pinned code and completed-run throughput, not the generic warning. Precision comparison awaits a completed checkpoint.
 
 
+## R-2.7 — Teacher viability and request semantics
+
+**Decision: keep the loaded MoE; revise G2-b wording with unchanged acceptance rules.** The finished pilot will not be retried. Its 38 completed slots yield 23 locally verified trajectories; model load took 207.54 seconds on two T4s. A hard deadline ended the worker after 1688.05 seconds. Both attempts consumed 0.479571667 GPU-hours. Dense fallback is not justified because MoE loading succeeded.
+
+The official [Qwen3-30B-A3B-2507 card](https://huggingface.co/Qwen/Qwen3-30B-A3B-Instruct-2507), unnumbered Performance table, reports BFCL-v3 65.1 versus 58.6 for the earlier non-thinking model. Counter-evidence is TAU2-Telecom 12.3 versus 18.4 in that table. Neither predicts Vietnamese paraphrase accuracy. Apache-2.0 and the July 2025 revision are pinned in the original receipt. Our 15/20 semantic audit is decisive: entity/number locks did not preserve composing versus sending, requesting a write versus saying it already happened, or user versus assistant voice. All 62 pilot rewrites remain quarantined.
+
+The exact [vLLM 0.33.0 implementation](https://github.com/vllm-project/vllm/blob/v0.33.0/vllm/entrypoints/llm.py), generate docstring lines 430–458, batches prompts and returns outputs in input order. This is an API contract, not a speed benchmark. Our teacher calls generate with one prompt despite max_num_seqs=8. Completed trajectory solves consumed 700.15 seconds total. Separating wording from those solves and batching independent prompts may improve useful throughput; no speedup is measured yet.
+
+**New pilot G2-wording-01, revised by R-1:** select 50 fresh hash-ranked synthetic sources, 25 train-app and 25 unseen-app, excluding all original pilot sources and preserving existing family exclusions. Use a short user-voice/action-preservation contract, exact locks and a separate semantic review completion for each candidate. Reject uncertain or malformed reviews. This is a candidate filter; the existing hash-selected manual >=18/20 audit remains the acceptance gate. Keep the pinned MoE and offline inference. Batch at most eight prompts and persist completed microbatches. Cap this distinct pilot at 1 GPU-hour, charged to the existing G2-c batch1 cap4h; aggregate maximum 1.479571667h. Original outputs are never regenerated or rescued by reselection. No scale-up before the audit passes. Potential >=5 agent-score points is a hypothesis about the language/generalization gap, not a forecast; G1/G3 decide actual quality. Preserve G0 priority and the calendar.
+
+→ Changes: G2-b data recipe and pilot only. Does not change: numerical gates, account cap, teacher model, G0/G1 recipe, ASR, inference or BEST. R-2.3 remains queued after this repair.
+
 ## Remaining research queue
 
 R-2.3 feasible verifiable-reward learning, R-2.4 inference rule/latency constraints, R-2.6 further ASR evidence, R-2.7 teacher selection and R-2.8 additional high-ceiling ideas remain open. Current primary model/source pins for the teacher are already in SOURCES and work/v20. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
