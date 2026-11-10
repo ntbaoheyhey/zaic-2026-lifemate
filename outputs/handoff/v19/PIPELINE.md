@@ -1,0 +1,16 @@
+# v19 pipeline
+
+v19.3 critical path governs; one v19 heartbeat every15minutes;14legacy schedules paused.
+BEST a035 public32.65/A15235.093463;no packaging before14November12:00VN.
+Track Y acc10 low-alpha RUNNING at13:10VN;ETA15:19is the original estimate. Collect both public files after provenance,634IDs,zero-fill and A152guard checks.
+acc9 S1 is COMPLETE and permanently excluded from selection;no output collection or relaunch.
+U2 passes50executions/11apps/20manual audits;scale is authorized up to2000 under the recorded E2 scope.
+U1 revised audit leaves35usable sources on10apps;fails the11-app scale gate and has no teacher retry.
+U11-fam freezes120never-trained tasks from11heldout primitive families;1452U2TRAIN sources remain. Strict3-arm calibration is next,hard cap1800seconds. Old U11 is seen-family only.
+The native training converter refuses heldout_never_train sources and preserves complete verified trajectories.
+Prepare bounded U11 calibration and paraphrases now;R2 needs the diversified corpus and frozen complete-source subset.
+Public promotion remains>=33.25,A152>=34.393463,zeroerrors and S2limits;replication rule unchanged.
+
+U2 expansion1900executes and passes20/20manual audit;418cross-app,719unique requests,5170native decisions,max2955tokens,total7.658Mtokens;no training export.
+Budget used1994/2000includingpilot50andlegacy44;do not generate another unseen-app batch.
+Separate v19 R2 trainer is integrated;20/20token/mask parity checks pass,complete-source cap800decisions,source-balanced loss,10800training seconds and14400wall seconds.
