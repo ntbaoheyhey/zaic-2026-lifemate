@@ -3,10 +3,11 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from v20_wording import (
     CHECKS,
+    WORDING_SCHEMA,
     WordingTeacher,
     candidate_rows,
     collect,
@@ -22,6 +23,36 @@ def review(**changes):
 
 
 class WordingTests(unittest.TestCase):
+    def test_generation_shape_does_not_leak_into_review(self):
+        teacher = object.__new__(WordingTeacher)
+        teacher.tokenizer = Mock()
+        teacher.tokenizer.apply_chat_template.return_value = "prompt"
+        teacher.params = Mock(structured_outputs=None)
+        teacher.model = Mock()
+        teacher.model.generate.return_value = [
+            SimpleNamespace(
+                outputs=[SimpleNamespace(text="[]", finish_reason="stop", token_ids=[])]
+            )
+        ]
+        module = SimpleNamespace(StructuredOutputsParams=SimpleNamespace)
+        with patch.dict("sys.modules", {"vllm.sampling_params": module}):
+            teacher.batch([[{"role": "user"}]], json_schema=WORDING_SCHEMA)
+        constrained = teacher.model.generate.call_args.args[1]
+        self.assertIsNot(constrained, teacher.params)
+        self.assertEqual(constrained.structured_outputs.json, WORDING_SCHEMA)
+        self.assertIsNone(teacher.params.structured_outputs)
+        teacher.batch([[{"role": "user"}]])
+        self.assertIs(teacher.model.generate.call_args.args[1], teacher.params)
+
+    def test_malformed_object_outputs_remain_ineligible(self):
+        row = {"id": "buy", "request": "Mua 2 vé.", "locked_values": ["2"]}
+        kept, rejected = candidate_rows(
+            row,
+            json.dumps([{"action": "Hãy mua 2 vé."}, {"action": "Xin mua 2 vé."}]),
+        )
+        self.assertEqual(kept, [])
+        self.assertEqual(rejected, ["0:invalid_string", "1:invalid_string"])
+
     def test_intent_locks_preserve_unvalued_second_action(self):
         original = {
             "id": "compound",
