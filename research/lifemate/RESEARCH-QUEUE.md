@@ -100,6 +100,6 @@ U21 | U | >=3 grounding bucket, gain unmeasured | CPU | DONE | All767typed ID ar
 B46 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | 102whole/118partial/709unreviewed/2flagged originalgold;R2=7whole/16partial/64unreviewed,0flags;49augmentation-only receipts excluded.
 
 B47 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | 12of12supported,12fresh/archived exactcallhash,0errors;R2now19whole/16partial/52unreviewed,0knownflags;no subsetchange.
-U22 | U | >=10 multi-goal bucket, gain unmeasured | CPU | OPEN | Census234existing composed TRAINtasks for terminalASK ordering and independent-goal coverage;reuse existing tasks only, no new generation.
+U22 | U | >=10 multi-goal bucket, gain unmeasured | CPU | DONE | 234exactreceipts/225pairs;78terminalASK/156without;0structuralfailures,12of12manualwhole-goalreviews pass;no newtasks.
 U23 | U | >=3 state-grounding bucket, gain unmeasured | CPU | OPEN | After U20, census observed capacity/status/streak predicate values;report missing branches without generating tasks or treating them as a model defect.
 B48 | B | >=10 label-quality bucket, gain unmeasured | primary sources | OPEN | Research complete-trajectory semantic audits with explicit unknown-state handling;derive one bounded followup from B47, no target repairs or newGPU.
