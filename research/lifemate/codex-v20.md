@@ -83,6 +83,23 @@ Everything that matters must be **in files, not in the chat's memory**.
 8. **The schedule text stays short.** It says only: "read research/lifemate/V20-NOW.md and research/lifemate/codex-v20.md §0.3, then continue". No details live in the schedule.
 9. **Every 2 hours,** check yourself in one line in V20-NOW: "on track with §4 calendar? yes/no + reason". If no, act on it (the decision-value rule in §2).
 
+### 0.6 v20.2 no-stop rules
+
+This addition does not change the plan, gates, calendar, GPU budget or safety rules.
+
+You are not done until the section4 calendar is finished: the14/11 12:00 freeze, then the Solution #2 package. Until then, every turn ends with work, not a report.
+
+1. A report is not the end of a turn. After any user message (gate verdict, public file, BEST change, blocker), immediately take the next section6 item in the same turn.
+2. Never end a turn while anything is runnable. Before ending, write in V20-NOW: "Nothing runnable because: ...", naming each section6 item and why it is blocked, plus the next job-check time. Without a concrete reason for every item, ending is not allowed.
+3. Waiting for Kaggle is not a reason to stop. Work the section6 queue. If truly nothing is runnable, sleep at most8 minutes, check jobs and continue; never end just to wait.
+4. Do not ask permission for work already authorized by v20: launches within the4-job cap and preregistered gates; synthetic tasks up to10000; G0/G1/G2/G3 runs that passed their gate; ASR screening; public file preparation. Decide, record in BOARD and act. Ask only for matters outside v20, including spending, portal submission, sharing, rule questions or work not covered by a gate.
+5. Fix errors yourself first. Diagnose, fix and retry once within the same GPU cap; record one V20-FINDINGS line. Escalate only if the second attempt fails and the needed decision is outside v20. An error never stops the whole session; switch to another runnable item.
+6. The15-minute schedule is a safety net, not a pace. It restarts an ended turn; it does not mean work1 minute then wait14.
+7. Collect and evaluate finished jobs within30 minutes of completion; never leave a completed run unread.
+8. Every2 hours write a V20-NOW self-check: "On track with section4? Runnable items left? What did I finish since the last check?" If nothing finished in2 hours, do only the highest-value runnable item until it produces a file.
+
+Only allowed stops: the user explicitly says stop/pause; a section8 safety rule blocks every remaining item and is recorded in V20-NOW; or all section4 work and the Solution #2 package checklist after14/11 12:00 are done. In every other case, continue.
+
 ---
 
 **First actions, in order:**
