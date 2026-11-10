@@ -78,3 +78,5 @@ B50finds315lexical candidates andsupports12fixedoriginals with34calls/0errors;8r
 B51 completes25frozen lexical reviews:19real conditionals/18families,63calls/0errors. R2gold48whole/13partial/26unreviewed;no newdefect orrecipechange. Zero active GPU claims; corrected-manifest approval remains pending.
 
 B52maps27existing conditionals:reserve adds rain-false andtwo predicate domains,not matched taskpairs orproven transfer. Noautomatic expansion,R2change orGPU;manifestrequest stillpending.
+
+U27separates missing choice,unresolved identity andretrievable state;U28will audit39existing representatives without newtasks orblanket read-before-ask. R2manifestdecision pending,0activeGPU.

@@ -111,7 +111,7 @@ B50 | B | >=10 completion bucket, gain unmeasured | CPU | DONE | 315lexical/25R2
 U26 | U | >=3 clarification bucket, gain unmeasured | CPU | DONE | 268/268requested duplicate groups/0violations;89unrelated distractors explainU25flags;originalreportpreserved,noR2change.
 B51 | B | >=10 completion bucket, gain unmeasured | CPU | DONE | 25whole reviews;19conditional/18families,63calls/0errors;R2gold48whole/13partial/26unreviewed;noR2change.
 B52 | B | >=3 conditional data coverage, gain unmeasured | CPU | DONE | 27mappings;2reserve-only domains andrain-false,0matched taskpairs;noR2change.
-U27 | U | >=3 clarification bucket, gain unmeasured | primary sources | OPEN | Research distinction between irretrievable user preference and retrievable missing worldstate;derive existing-source check only,no newpromptrule orGPU.
+U27 | U | >=3 clarification bucket, gain unmeasured | primary sources | DONE | When2Call+ToolSandbox paper/code distinguish choice,identity andworldstate;U28fixed39review;no blanketreadrule orGPU.
 
 B53 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Freeze12SHA-ranked originals among26still unreviewed R2gold;whole visible goal plus fresh/prior replay,unknown separate from wrong;no targetrepair orR2change.
 U28 | U | >=3 clarification bucket, gain unmeasured | CPU | OPEN | AfterU27,freeze existing family representatives and annotate whether missing values are user choices,unresolved identity or retrievable state;no newtasks orprompt rule.
