@@ -550,3 +550,10 @@ Review every retained candidate against the whole request and visible history/re
 Keep the existing20parents x2attempt proposal,at least10parents withcomplete verified successes,and hash-selected20candidate audit>=18/20before considering expansion. If fewer than20candidates exist,the precision gate is unmeasured. Passing never changes activeR2 or authorizes training by itself.
 APIGen section3.2 separates execution from semantic goal alignment;ReST-EM section6 requires a reward function and vigilance against overfitting. Neither provides a LifeMate completeness oracle or promises a4B score gain.
 Evidence:b23-b24-acceptance-evidence.json;kit README/executor/validate/utils;https://arxiv.org/html/2406.18518v1#S3.SS2 and https://arxiv.org/html/2312.06585v4#S6 . Next:B25source preaudit and B26bounded worker;noGPUyet.
+
+## B25/B27 frozen rollout sources and length audit
+The frozen twenty TRAIN parents retain five immediate asks,five later asks,and ten non-asking sources with at least three current calls;known quality flags were excluded before SHA ranking.
+All twenty pass whole-request semantic review and prior exact actual-call/final-state replays,including independent work before clarification,withdrawals,history grounding,and conditional multi-step tasks. No source replacement or target repair occurred.
+All62native decisions preserve parser parity;maximum prompt8293,total8294,and target101tokens fit context16384/generation256 without truncation. These are oracle lengths,not a guarantee about sampled trajectories.
+This completes source and token gates only. The bounded worker still requires input/model/runtime pins,CPU integration and inclusive1800second cost control. ActiveR2remains480original decisions;no new model output or training export.
+Evidence:b25-rollout-source20-v193-01/selection.json,manual-audit.json,token-audit.json.

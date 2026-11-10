@@ -6,6 +6,7 @@ import time
 import unittest
 from pathlib import Path
 from types import SimpleNamespace
+from unittest.mock import patch
 
 from submission_runtime import HardWatchdog
 from v19_rollout_execution import (
@@ -89,6 +90,52 @@ class ScriptedFactory:
 
 
 class TrainingRolloutTests(unittest.TestCase):
+    def test_explicit_controller_flags_preserved_and_hidden_state_options_refused(self):
+        flags = {
+            "normalize_arguments": False,
+            "block_repeated_calls": True,
+            "min_generation_seconds": 3.0,
+            "contact_ambiguity_guard": True,
+            "partial_capability_prompt": True,
+        }
+        sampler = ScriptedSampler()
+        handler = TrainingRolloutSample(
+            sampler,
+            [ROW],
+            CATALOG,
+            lambda source: SyntheticEnv(sampler),
+            {"source": "state-0"},
+            controller_options=flags,
+        )
+        flags["normalize_arguments"] = True
+        with patch("v19_rollout_execution.run_agent") as run:
+            run.return_value = (
+                {"tool_calls": [], "state_hash": "state-0"},
+                {"stop_reason": "final_text"},
+            )
+            result = handler({"id": "source", "attempt": 0}, lambda x: None)
+        self.assertFalse(run.call_args.kwargs["normalize_arguments"])
+        self.assertTrue(run.call_args.kwargs["contact_ambiguity_guard"])
+        self.assertTrue(run.call_args.kwargs["partial_capability_prompt"])
+        self.assertEqual(
+            result["trace"]["controller_options"], handler.controller_options
+        )
+        for options in (
+            {"argument_repair_rules": {}},
+            {"timeout": 31},
+            {"normalize_arguments": 1},
+            {"min_generation_seconds": float("nan")},
+        ):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                TrainingRolloutSample(
+                    sampler,
+                    [ROW],
+                    CATALOG,
+                    lambda source: None,
+                    {"source": "state-0"},
+                    controller_options=options,
+                )
+
     def make_handler(self, factory=None, row=None, hashes=None):
         sampler = ScriptedSampler()
         envs = []

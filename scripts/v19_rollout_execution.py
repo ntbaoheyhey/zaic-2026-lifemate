@@ -33,7 +33,15 @@ class TrainingRolloutSample:
     """
 
     def __init__(
-        self, sampler, rows, catalog, env_factory, initial_hashes, *, attempts=2
+        self,
+        sampler,
+        rows,
+        catalog,
+        env_factory,
+        initial_hashes,
+        *,
+        attempts=2,
+        controller_options=None,
     ):
         if not isinstance(sampler, TrainingSampler):
             raise TypeError("An isolated TrainingSampler is required")
@@ -54,6 +62,26 @@ class TrainingRolloutSample:
         self.env_factory = env_factory
         self.initial_hashes = dict(initial_hashes)
         self.attempts = attempts
+        self.controller_options = copy.deepcopy(controller_options or {})
+        safe_flags = {
+            "normalize_arguments",
+            "block_repeated_calls",
+            "contact_ambiguity_guard",
+            "partial_capability_prompt",
+        }
+        if not self.controller_options.keys() <= safe_flags | {
+            "min_generation_seconds"
+        }:
+            raise ValueError("Unapproved TRAIN controller option")
+        if any(
+            type(v) is not bool
+            for k, v in self.controller_options.items()
+            if k in safe_flags
+        ):
+            raise ValueError("Controller flags must be explicit booleans")
+        minimum = self.controller_options.get("min_generation_seconds", 0)
+        if type(minimum) not in {int, float} or not 0 <= minimum <= 30:
+            raise ValueError("Invalid minimum generation budget")
         self.seen = set()
         self.environments = weakref.WeakSet()
 
@@ -88,13 +116,14 @@ class TrainingRolloutSample:
                 max_steps=10,
                 max_calls=10,
                 max_tokens=256,
-                normalize_arguments=True,
                 soft_deadline=started + 27.5,
+                **self.controller_options,
             )
             recorded.snapshot()
             trace["sampling"] = copy.deepcopy(receipt)
             trace["initial_state_hash"] = self.initial_hashes[source]
             trace["training_rollout_only"] = True
+            trace["controller_options"] = copy.deepcopy(self.controller_options)
             trace["execution_error"] = trace["stop_reason"] in {
                 "backend_error",
                 "tool_error",

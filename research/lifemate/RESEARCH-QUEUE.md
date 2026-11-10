@@ -51,6 +51,6 @@ B23 | B | >=10 | CPU | DONE | Local acceptance defined:actual calls+replay/state
 U10 | U | >=3 | CPU | OPEN | Check55wording candidate against original token budget and complete-source semantics before any later recipe;candidate IDs are analysis-only,current R2 fixed.
 B24 | B | >=10 | CPU | DONE | APIGen/ReSTEM and known gold omission show execution/reward insufficiency;preaudit sources and everyretained candidate,no targetrepair.
 
-B25 | B | >=10 | CPU | OPEN | Freeze20TRAIN parents:5immediateask/5laterask/10nonask>=3calls;exclude known quality flags before SHA ranking;whole-source semantic20/20 and prior931replays before anyB2job.
+B25 | B | >=10 | CPU | DONE | Frozen20TRAIN sources semantic20/20,priorreplay20/20;no replacement,targetrepair oractiveR2change.
 B26 | B | >=10 | CPU | OPEN | Assemble20x2rollout worker with offline/model/runtime pins and no-label audit;total<=1800s,allattempts retained;launch only after source/integration gates.
-B27 | B | >=3 | CPU | OPEN | Check selected20complete native prompt/target lengths and convertibility including terminal asks;no truncation oractiveR2change.
+B27 | B | >=3 | CPU | DONE | 62native decisions,max8294total/101targettokens;allparser parity;no truncation oractiveR2change.
