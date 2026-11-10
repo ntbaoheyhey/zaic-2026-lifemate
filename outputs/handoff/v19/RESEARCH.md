@@ -635,3 +635,12 @@ Cheapest test: freeze exact normalized TRAIN request groups, then audit groups w
 
 ## B32 exact-request result
 All931eligible TRAIN sources have930normalized requests;the sole repeated request group has no mixed ASK/action outcome. The preregistered filter yields0pairs, so the natural exact-request contrast route is closed. Prior931exact-call/final-hash receipts and source hash match;no manual pair review is applicable. Do not broaden to fuzzy matching after this negative result. B31 still supplies unpaired original evidence controls,which must not be described as counterfactual pairs.
+
+## B33 historical control supervision
+The exact five historical source/code pins and main200 cursor1600/seed2026 reproduce consumption for the20fixed B31controls. Only25/56native decisions match consumed same-source/same-step targets:3whole sources,10partial,7absent.
+Four of14required terminalASKs were consumed;five of6resolved final actions were consumed. The historical E5 prompts differ from native no-demo prompts. These coverage counts neither explain an observed model error nor prove learned shortcuts;they motivate complete-source controls in a separately registered future recipe. No model run,labels or R2changes.
+
+## B34 conditional R3 capacity
+The pinned native corpus has931gold sources/2850decisions/15.172Mtokens;19B1variants add0.303Mtokens. Tokenizing the1452TRAIN-only U2sources gives3805decisions/5.547Mtokens,excluding498heldout-family sources. Total21,022,811tokens;259gold and160synthetic pilot decisions match byte-for-byte,all931gold source counts match native reachability.
+At the original pilot effective228.55tokens/s the one-pass size scenario is25.55h;the earlier comparable265.03tokens/s gives22.03h. Both exceed20h before new setup/evaluation. These are extrapolations:the failed pilot includes overflow repeats/checkpoints and shorter synthetic sequences may differ. Do not treat this as a measured scale8 speed or hard impossibility proof.
+R3still requires a promoted R2 and launch by12November12:00VN. If eligible later,freeze complete sources and steps within20h with headroom before launch;do not silently use the entire available pool or extend thecap. No recipe,training export,checkpoint selection orR2change occurred.

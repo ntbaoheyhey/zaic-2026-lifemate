@@ -67,6 +67,6 @@ R2-SCALE8 | U+B | >=10 | <=4GPUh | ERROR | Startup nestedconfig hash mismatch;0t
 B31 | B | >=10 bucket,unmeasured gain | CPU | DONE | 931replays;56same-nameparents;SHA20review14ASK/6resolvedCALL;4inR2;future-onlyoriginalsourcecoverage.
 
 B32 | B | >=10 bucket,unmeasured gain | CPU | CLOSED | 931sources/930unique requests,one duplicate group,0ASK-CALL pairs;no fuzzy broadening,newlabels orR2change.
-B33 | B | >=10 bucket,unmeasured gain | CPU | OPEN | Complete-source historical supervision of B31 controls;reuse historical pins,no model outputs.
+B33 | B | >=10 bucket,unmeasured gain | CPU | DONE | 25/56decisions consumed;3whole/10partial/7absent;4/14terminalASKseen,5/6lastCALLseen;not a model-causality result.
 U13 | U | >=3 bucket,unmeasured gain | CPU/source reading | OPEN | Future marker-free ID and result-order control protocol from Hammer paper/code;no new tasks or currentR2changes.
-B34 | B | >=10 bucket,unmeasured gain | CPU | OPEN | Conditional R3 source/token/runtime feasibility using exact counts and pilot timings;no launch or budget change beforeR2passes.
+B34 | B | >=10 bucket,unmeasured gain | CPU | DONE | 21.023Mtokens;historical linear estimate22.03-25.55h exceeds20h before extra setup/eval;afterR2pass freeze a bounded whole-source recipe,not automaticfullpass.

@@ -39,3 +39,5 @@ U12 complete:15selected/268eligible ambiguous parents share identical-exceptID d
 B31complete:931replays,56same-nameparents,20reviewed14ASK/6resolvedCALL;future original-source reserve only. R2manifestrepair remains awaitinguserapproval,noactiveGPU.
 
 B32exact-request contrast route closed:0pairs among931TRAINsources. B31controls remain unpaired originals. NoactiveGPU;pending manifestrepair decision unchanged.
+
+B33controls25/56native decisions consumed,3/20whole sources;future complete-source coverage only. B34fullpool21.023Mtokens projects22.03-25.55h,so a20hfull-pass promise lacks evidence. NoR3untilR2promotion;pending manifestrepair approval,noactiveGPU.
