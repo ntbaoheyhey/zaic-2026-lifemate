@@ -69,3 +69,4 @@ U21 passes767typed provenance checks;B46 exposes64R2gold parents with no origina
 B47 supports12additional frozenR2gold originals with fresh exact call/hash evidence;no new flags.19of87now have explicit whole-goal review,16partial and52without one. R2 unchanged;manifest approval pending,0activeGPU.
 
 U22 verifies234compositions structurally and12whole-goal reviews;78have terminalASK after the independent first goal. No new tasks orR2change;U23will census observed guard coverage.
+U23 confirms677visible action guards with0unknown provenance, but all9predicate families are one-sided;123absence checks remain internal-only. No newtasks, R2change orGPU; manifest decision remains pending.

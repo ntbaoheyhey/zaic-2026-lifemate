@@ -771,3 +771,12 @@ No uncertainty or new original defect is found in this fixed sample. This adds12
 All234 existing TRAIN compositions preserve two disjoint app components and their complete primitive action signatures;225 family pairs appear. All234 archived actual-call/observation/final-hash receipts match.78 sources end in one terminal ASK and156 complete without ASK; none acts after ASK.
 The fixed12 whole-request reviews pass: every earlier independent goal is completed before clarification of the second goal, including read-only prefixes and state-changing prefixes. Missing user choices and indistinguishable entity results stay distinct reasons to ask.
 This supports these generated independent conjunctions only. It does not add cross-app value dependencies, certify every composed label semantically, or establish a learned completeness gain. Existing R2 remains frozen, and the2000task cap remains exhausted.
+
+## U23 observed stock, capacity, status and date branches
+All1452 existing TRAIN sources retain exact archived call/result/final-hash receipts. At677 selected actions, every preregistered visible predicate has prior typed observation evidence; unknown provenance is0.
+The nine action predicates are one-sided:169in-stock additions;131pantry,87event,41trip and39sell actions all have excess capacity;45parking reservations have spots;42cancellations are shipping;41returns are delivered;82habit logs follow yesterday. Exact-capacity and failing-capacity branches are absent.
+Even all returned lookup entities show fixed positive values: stock9, event20, parking8, trip12 and holdings300. Order lookups expose both shipping and delivered, but each action selects only its allowed status. Returned habit date variation does not add same-day/backfill action branches.
+Successful execution confirms41prior-return and82duplicate-log checks internally; their absence was not visible beforehand. This is not mislabeled as unknown typed provenance or a requirement to ask when the API does not expose that state.
+The measured bucket is conditional action selection, potentially part of the >=3point grounding gap; no gain or model defect is established. Existing2000task authorization is exhausted, so no counterfactual task generation, frozenR2 edit or GPU launch follows.
+Next cheap test: compare observed predicate coverage in frozen65U2parents with the full1452pool, retaining raw/action-conditioned counts separately; never call subset equivalence from matching predicates alone.
+
