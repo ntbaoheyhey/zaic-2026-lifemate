@@ -432,3 +432,9 @@ The complete eligible TRAIN/no-history/single-call census for alarm,reminders,un
 Original gold replays9/9with exact final hashes;9missing-value variants execute native terminal ask only,with no state writes. Manual review9/9finds the remaining intent intact and the target value absent from all visible inputs;no hidden-state inference is allowed.
 The9parents cover4tools and8unique request pairs;three reminders still share the same intent. This is a narrow data feasibility result,not evidence of model improvement or9independent behavior families.
 Keep as a separately audited reserve for a later prospective recipe. FrozenR2,loss weights,640decision plan andGPU eligibility remain unchanged. Evidence:b10-required-value9-v193-01/report.json andmanual-audit.json.
+
+## B11 history-grounded time is not missing information
+Among580eligible TRAIN sources with history,9have required ISO time values exactly present in prior tool calls/results. This literal census is a lower bound;spoken and relative-time evidence is not counted.
+All9original trajectories replay correctly,16current calls,0past calls resubmitted. Manual review9/9confirms the historical reference:7current requests omit the explicit clock,while3targets reuse an event end rather than start.
+These are positive CALL controls for B3,not candidates for automatic missing-time asks. Deleting only the current utterance time would not erase available historical evidence. State-linked tool results and assistant paraphrases must remain consistent in any future counterfactual.
+FrozenR2contains0ofthese9exact-history-time parents;its other49history parents may still cover nonliteral time reasoning,so this is not a full absence claim. Do not change the fixed subset. Reserve a later prospective history/time stratum only if R2model results warrant another recipe. Evidence:b11-history-time-v193-01/census.json,outcomes.json,manual-audit.json.

@@ -26,4 +26,6 @@ U5 | U | >=10 | CPU | OPEN | Count TRAIN-family lexical/slot/paraphrase rejectio
 B10 | B | >=10 | CPU | DONE | All9no-history eligible parents,18/18replays,9/9manual;4tools/8unique pairs,reserve only,noR2change.
 U6 | U | >=3 | CPU | OPEN | After teacher terminal,audit polarity/action-order preservation and near-duplicates;no new unseen-app tasks.
 
-B11 | B | >=10 | CPU | OPEN | Test whether clarification depends on visible history: paired deletion must remove every grounding occurrence,otherwise preserve CALL;derive candidates from eligibleTRAIN only,after R2critical path.
+B11 | B | >=10 | CPU | DONE | Nineexact-ISO history sources replay9/9,manual9/9;7implicit-clock requests muststillCALL;no naiveASKaugmentation orR2change.
+
+B12 | B | >=10 | CPU | OPEN | Review later complete-trajectory strata for temporal transfer across apps and event-end reuse;hold until R2corpus finalization,prospective recipe only.

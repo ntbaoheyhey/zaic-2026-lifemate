@@ -31,3 +31,5 @@ B9confirms35TRAINparents with effectful goals before terminalask;frozenR2include
 A1ranked-ASR closes with noGPU:wrappers supply noalternatives;historical R6/C8 fail agent quality. Next independent CPU work is B10TRAIN ask/act pairs;frozenR2unchanged.
 
 B10CPU reserve passes18/18replays and9/9manual required-value contrasts,4tools/8unique pairs. No frozenR2change or modelquality claim.
+
+B11preserves CALL for9history-time controls,9/9replayandmanual,16currentcalls. No naive missing-time augmentation andno frozenR2change.
