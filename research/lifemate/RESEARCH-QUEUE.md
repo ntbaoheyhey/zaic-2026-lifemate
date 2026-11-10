@@ -96,5 +96,10 @@ B43 | B | enables valid future expansion | CPU | DONE | Twelve independent R3 co
 B44 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | 20of24reviewed:18supported,1existinguncertainty,1knownomission;20exactreceipts;explicitdonecontrols do not resolve robot completion;noR2change.
 U20 | U | >=10 grounding bucket, gain unmeasured | CPU | DONE | 39family representatives classified;1452exactreceipts;41sources/82habitcalls use today;no compact-selection equivalence.
 B45 | B | enables bounded R3 | CPU | BLOCKED | Compute exact token exposure only after valid R2 timing/promotion and semantic scope; no new budget or optimistic-rate adoption.
-U21 | U | >=3 grounding bucket, gain unmeasured | CPU | OPEN | After U20, audit representative typed-ID provenance against actual observations; no normalization-equivalence claim or new tasks.
-B46 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Census existing source semantic-review coverage and unresolved flags against prospective scopes; distinguish unsupported labels from unreviewed originals.
+U21 | U | >=3 grounding bucket, gain unmeasured | CPU | DONE | All767typed ID arguments grounded in correctly typed prior results across550sources;no model ornormalization-equivalence claim.
+B46 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | 102whole/118partial/709unreviewed/2flagged originalgold;R2=7whole/16partial/64unreviewed,0flags;49augmentation-only receipts excluded.
+
+B47 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Review12frozen SHA-ranked unreviewed R2gold parents;allvisible evidence,exactreplay,uncertainty separate,no subsetchange.
+U22 | U | >=10 multi-goal bucket, gain unmeasured | CPU | OPEN | Census234existing composed TRAINtasks for terminalASK ordering and independent-goal coverage;reuse existing tasks only, no new generation.
+U23 | U | >=3 state-grounding bucket, gain unmeasured | CPU | OPEN | After U20, census observed capacity/status/streak predicate values;report missing branches without generating tasks or treating them as a model defect.
+B48 | B | >=10 label-quality bucket, gain unmeasured | primary sources | OPEN | Research complete-trajectory semantic audits with explicit unknown-state handling;derive one bounded followup from B47, no target repairs or newGPU.

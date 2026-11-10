@@ -63,3 +63,5 @@ B41/B43 define prospective exposure and explicit R3 routing requirements only; n
 B44 leaves one original completion premise uncertain and confirms the existing refresh omission; neither affects frozenR2. Preserve uncertainty separately from known defects, with no automatic repairs/exclusions.
 
 U20 classifies all39 existing family representatives and verifies1452 receipts. Preserve visible predicates and typed entity provenance before any proposed selection; no training-equivalence claim. Zero active GPU claims; corrected-manifest decision remains pending.
+
+U21 passes767typed provenance checks;B46 exposes64R2gold parents with no original semantic review. B47 audits12existing parents without changing frozenR2 or its gates.0activeGPU;manifest decision pending.

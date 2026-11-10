@@ -5,8 +5,8 @@ No GPU claims are active; the existing corrected-attempt request awaits the user
 R2 stays fixed at 480 decisions, 39 TRAIN families and 11 apps; BEST is a035 public 32.65 and A152 35.093463.
 All 2000 unseen-app task slots are consumed; no new public file is eligible.
 U20 reviewed 39 family representatives and verified 1452 archived receipts; no training-equivalence claim.
-U20 found 41 sources with 82 habit calls deriving dates from visible today; hidden prerequisites remain distinct.
+U21 passes767typed ID checks; B46 finds64R2gold parents without original semantic review, with no known flags.
 Original completion uncertainty and one known omission do not affect frozen R2; no targets or gates changed.
 Next 1: handle the pending manifest decision without a duplicate request or automatic retry.
-Next 2: audit typed-ID provenance over existing TRAIN synthetic tasks and original semantic-review coverage.
-Next 3: use that coverage to choose a bounded existing-source review; R3 awaits promoted R2 and no packaging before14Nov12:00VN.
+Next 2: review12SHA-ranked unreviewed R2gold parents with fresh exact call/hash evidence.
+Next 3: census234existing composed TRAIN tasks; R3 awaits promoted R2 and no packaging before14Nov12:00VN.

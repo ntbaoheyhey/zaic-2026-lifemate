@@ -751,3 +751,13 @@ All39 frozen representatives are supported:14 resolved writes,6 ambiguous lookup
 The code distinguishes stock, ticket capacity, parking availability, cancellable/delivered status, sufficient holdings and habit-log history. These successful fixtures do not establish coverage of the opposite branches. Prior-return absence and symbol existence for a direct alert are internal execution checks, not invented visible observations.
 Only the habit-log family derives call dates from visible today:41 existing sources and82 calls including compositions. Parking and trip dates are explicit in requests. Other current-date differences do not prove distinct action branches; returned habit dates can still vary. This is an observed predicate audit, not a counterfactual or training-equivalence result.
 Next, check every typed entity argument against an earlier observation of the correct app and collection; string equality and hidden initial state cannot certify provenance. No new tasks, compact corpus, model run or frozenR2 change.
+
+## U21 typed entity provenance
+All767 typed-ID arguments in550of1452 existing TRAIN synthetic sources match an earlier actual observation from the correct app and entity collection. The12 tool/parameter bindings use actual result paths and call indices, excluding hidden state and future observations.
+The39 U20 manual representatives account for18 typed arguments; their entity intent was reviewed separately. Exact typed provenance is necessary grounding, not proof that a trained model uses it or that omitted tasks are equivalent. No new tasks, normalized training corpus or R2 change.
+
+## B46 original semantic-review coverage
+Sixteen explicit B-series review files provide273 original review receipts for222 distinct eligible parents. Whole-goal fields certify102 originals;118 have only narrower history/clarification/dependency reviews;709 have no original semantic receipt. One completion premise remains uncertain and one refresh omission is known.
+The prospective600gold scope has79whole-supported,83partial,437unreviewed and1uncertain. FrozenR2's87gold parents have7whole-supported,16partial and64unreviewed, with no known flags. These counts describe review coverage, not correctness rates.
+Forty-nine judgments on changed B1/B8/B10 variants are excluded from original certification. No conflict between positive whole-goal reviews and known flags appears. Full-corpus replay and native-render parity remain separate mechanical evidence.
+Next: freeze12 SHA-ranked unreviewed original R2parents and review all visible goals with fresh call/hash evidence. Keep the approved R2 configuration and historical failures unchanged; never repair targets or replace a failed review silently.
