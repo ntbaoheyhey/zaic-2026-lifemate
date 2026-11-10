@@ -32,6 +32,10 @@ B12 | B | >=10 | CPU | DONE | 186/186temporalreplays;28exactmatches;manual20find
 
 B13 | B | >=10 | CPU | OPEN | Annotate causal temporal strata across28TRAINmatch candidates;separate direct transfer,arithmetic and echoes before later recipe;no currentR2change.
 B14 | B | >=10 | CPU/source reading | DONE | ToolSandbox/ToolTalk support dependency annotation;ReAct<=+0.9on4large models,no scaffoldGPU;nextB15actual65U2dependencies.
-B15 | B | >=10 | CPU | OPEN | Audit independent-goal versus prerequisite-chain mix among frozenU2multi-call tasks;counts of3calls alone do not establish reasoning depth.
-U7 | U | >=10 | CPU | OPEN | Quantify lexical diversity and slot combinations in original-onlyR2 versus eligibleU2pool;no new tasks,teacher retry or currentcorpus change.
-B16 | B | >=3 | CPU | OPEN | Check known-value/implicit-value/unknown-value coverage of frozenask-vs-act tasks;avoid teaching unnecessary asks.
+B15 | B | >=10 | CPU | DONE | Manual39families/65parents;13compositionsallindependent,0cross-appdataflow;futureTRAINstrata needed;R2unchanged.
+U7 | U | >=10 | CPU | DONE | 44unique/65selectedrequests;484/1452eligiblepool;max7duplicates;no newtasks or teacherretry.
+B16 | B | >=3 | CPU | DONE | 35terminalasks/18immediate;20missing-choice+15ambiguitycomponents,0history;future known-history controls needed.
+
+B17 | B | >=10 | CPU | OPEN | Count eligibleTRAINcross-app ID/result dependencies with semantic audit,not string equality;reserve for later separately registered recipe.
+B18 | B | >=3 | CPU | OPEN | Compare parent-balanced loss mass across known-value/unknown-value/history strata of original-onlyR2;descriptive,no reweighting.
+U8 | U | >=10 | CPU | OPEN | Assess loss of unique utterance coverage under equal-parent sampling;prospective selection alternatives only,no activeR2change.

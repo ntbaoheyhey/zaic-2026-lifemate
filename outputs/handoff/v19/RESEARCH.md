@@ -463,3 +463,11 @@ The official README specifies a partial milestone order:independent prerequisite
 ToolTalk attributes errors to premature actions,faulty planning and incorrect invocations;it explicitly includes omitted prerequisite reads and failures to finish all requested actions. Its historical large-model scores are not predictions forLifeMate. Source:https://arxiv.org/html/2311.10775v1,section4.2.
 Measured local bucket:10/40clarification and9/40incompletion failures;B12shows equality-based chains mislabel echoes and arithmetic. Cheap next test:B15annotate all65frozenU2originals by actual prerequisite versus independent-goal structure,using existing reference executions;do not modify currentR2.
 Possible future recipe should stratify whole TRAINparents by genuine dependencies and clarification controls before training,with frozen replay/manual gates. No new scaffold,thinking mode,GPU or benchmark data import. Ceiling>=10is a data-coverage hypothesis only.
+
+## B15/U7/B16 frozen U2 coverage
+Manual review covers all39TRAINfamilies and65selected originals.13two-component compositions,15sources with>=3calls,and0cross-app data dependencies:each component uses explicit slots or its own app lookup. Compound requests test completing independent goals,not transferring results across apps.
+Lookup/cart/checkout families encode state prerequisites;ID-lookup families ground later writes;portfolio/quote and transit reads share user-given arguments without information transfer. Adjacent calls are not necessarily dependency chains.
+35of65sources end in asks,18immediately;family occurrences include20missing-choice and15lookup-ambiguity components. All65have0history. Ask counts do not cover resolving implicit historical values.
+65requests contain44distinct strings,21extra duplicate parents,max7identical requests. The1452eligibleTRAIN-family pool contains484distinct requests;ID/state variation does not imply language diversity.
+Keep runningR2frozen. A later prospective recipe can retain verified independent goals while adding reviewed TRAINhistory/cross-app dependencies and known/unknown-value controls;no new unseen tasks or teacher retry from this census.
+Evidence:b15-u2-structure-v193-01/summary.json,family-manual-review.json,parent-structure.json.
