@@ -6,8 +6,8 @@
 | G0-B | Qwen3-4B-2507 fits and executes faster | Same G0 gate; choose H50 then speed within 2 points | 1.5 | RUNNING acc10 v20-g0-b-01; native JSON, FP16/unmerged; private group verified |
 | G0-R | Original completed R2 gains from all-layer synthetic training | A152 alpha1/0.35; H50; public only after existing guard | 1.5 | RUNNING acc4 v20-g0-r-01; private group share verified; 60 updates/4 skips |
 | G1 | Full fit generalises beyond training | H150 >=60; A152 >=34.393463; zero execution errors; stated fallback | 12 | WAIT G0 |
-| G2 | Exact verified generation covers unseen apps | 5000–10000 verified tasks; per-batch audit >=18/20 | 0 | WAIT G1 parallel start; reuse existing assets |
-| Track-A | Better Vietnamese ASR improves slot retention | CER <=9.9%; name/text and numbers no worse than ASR2 | 0 | Mac screen preparation |
+| G2 | Exact verified generation covers unseen apps | 5000–10000 verified tasks; per-batch audit >=18/20 | 0 | CPU verified1000 new train45 tasks; replay1000/1000, audit20/20; unseen11 next; G1 waits G0 |
+| Track-A | Better Vietnamese ASR improves slot retention | CER <=9.9%; name/text and numbers no worse than ASR2 | 0 | Zipformer534 FAIL CER12.2351%; PhoWhisper-small ready; other pinned restores active |
 | G3 | Full-data winning recipe improves public | G1 held-out pass; public promotion and S2; zero errors | 12 | WAIT G1 and G2 |
 
 G0-BUG static evidence: outputs/handoff/v20/g0-bug-static-01 (three decoded sources per base).
