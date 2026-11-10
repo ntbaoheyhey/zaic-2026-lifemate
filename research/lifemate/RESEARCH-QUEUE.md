@@ -17,4 +17,6 @@ R2 | U+B | >=10 | CPU then <=4GPUh | ACTIVE | Builder/finalizer prepared;freeze 
 B6 | B | >=10 | CPU | DONE | 172history-ID candidates;20/20original andrenamed replays,22IDs/33calls;noR2change;reserve for separately registered later recipe.
 B7 | B | >=3 | CPU | DONE | TRAIN73no-call/115terminal asks;40/40replay+review;no-call includes5reasons;R2unchanged.
 
-B8 | B | >=3 | CPU | OPEN | TRAIN-only conditional/no-call pairs grounded in visible history;20whole-source reconstructions before any later recipe;no R2change.
+B8 | B | >=3 | CPU | REJECTED | Withdrawal20pairs replay40/40but naturalness16/20<18;explicit speaker-pronoun suffix defect;no training/R2change;revision needs separate preregistration.
+
+B9 | B | >=10 | CPU | OPEN | Census complete independent subgoals before terminal asks in eligible TRAIN;preserve their order in future paired clarification augmentations.

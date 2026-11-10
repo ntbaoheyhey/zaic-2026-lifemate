@@ -404,3 +404,10 @@ Historical main200 T100 has50/100full successes;mean12.422s per task and187.582s
 Current CUDA backend hardcodes do_sample=False;repeating k times does not test independent rejection sampling. An isolated training-only sampler plus clean per-attempt ToolEnv/replay would be required;deployment decoding must stay deterministic.
 Retain only complete actual-call traces with exact replay hash,score1,zero errors and semantic audit;schema success or final-state match alone misses read/ask intent. Preserve rejected attempts and parent balance. No gold-answer conditioning in agent inputs.
 Ceiling hypothesis>=10 for incomplete/wrong-tool behavior;future proposal20TRAINparents x2attempts,<=0.5GPUh inclusive,>=10parents with a verified complete trajectory and>=18/20semantic audit before expansion. Not GPU-eligible now:isolated sampler absent and R2 critical path has priority;B4 remains blocked on verified pairs.
+
+## B8 paired withdrawal augmentation
+B7observed6withdrawals among20reviewed no-call sources. Fixed20SHA-ranked eligible TRAIN action parents were paired with5predeclared whole-request withdrawal suffixes;history/context unchanged.
+All40original/withdrawn trajectories match actual calls and expected final hashes,zero errors. Semantic review20/20confirms full withdrawal;naturalness/convention16/20fails the frozen18/20gate because four suffixes change the established first-person register to toi.
+Reject the batch for training;do not silently keep16as a passed experiment. No new public-catalog task,no R2change,no model claim. This small>=3point coverage hypothesis stays unproven.
+New cheap evidence is a specific linguistic generator defect,not an execution issue. A future CPU-only revision may remove explicit speaker pronouns and must record a separate preregistration/audit;it cannot replace this failed result. Critical-path paraphrase/R2 collection takes precedence.
+Evidence:b8-withdrawal20-v193-01/report.json,manual-audit.json.

@@ -9,4 +9,4 @@ U11 selector DISABLED:no retry;acc9 paraphrases RUNNING checked14:21VN;ETA14:53V
 B1 passes20/20executions,19/20manual;19complete sources retained;R2 trainer20/20token-mask parity.
 Next 1: collect acc9paraphrases when terminal;check provenance/slots,20manual audits and frozen65parent variants.
 Next 2: finalize R2corpus and launch<=4GPUh;builder/finalizer ready,completion gate repaired;640planned decisions,80updates.
-Next 3: B2rejection-sampling cost research,then B8TRAINconditional pairs;B7passes40/40;disk135GiB;no packaging before14Nov12:00.
+Next 3: B9TRAINindependent-goals-before-ask census;B7passes40/40,B8rejected16/20naturalness;disk214GiB;no packaging before14Nov12:00.
