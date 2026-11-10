@@ -411,3 +411,10 @@ All40original/withdrawn trajectories match actual calls and expected final hashe
 Reject the batch for training;do not silently keep16as a passed experiment. No new public-catalog task,no R2change,no model claim. This small>=3point coverage hypothesis stays unproven.
 New cheap evidence is a specific linguistic generator defect,not an execution issue. A future CPU-only revision may remove explicit speaker pronouns and must record a separate preregistration/audit;it cannot replace this failed result. Critical-path paraphrase/R2 collection takes precedence.
 Evidence:b8-withdrawal20-v193-01/report.json,manual-audit.json.
+
+## B9 independent goals before terminal asks
+All115eligible TRAIN asking sources replay exactly with zero errors;35sources execute39state-changing calls before asking. A fixed20source intent review confirms20independently authorized subgoals must finish before clarification.
+Frozen R2has this behavior in1/10gold asking parents and2/35synthetic asking parents. Four selected synthetic asking tasks are cross-app,only2have state-changing prefixes;read-only goals explain the other2. Corpus-level ask frequency therefore overstates coverage of partial multi-goal completion.
+The generator already composes a complete first goal before the sole terminal ask,and the renderer preserves all reachable decisions. No controller bug or missing-target fix is supported;no change to frozenR2.
+Ceiling hypothesis>=10 remains the combined incomplete-task/clarification bucket,not a measured gain from these35sources. If R2does not generalize,prospectively stratify a later recipe by effectful-before-ask parents and test on A152/public;do not rebalance after seeing model predictions.
+Evidence:b9-before-ask-v193-01/report.json,manual-audit.json,r2-synthetic-coverage.json. Next CPU question is linguistic diversity within existing audited TRAIN-family sources;current teacher collection remains first priority.

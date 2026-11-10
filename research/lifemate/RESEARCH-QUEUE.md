@@ -19,4 +19,6 @@ B7 | B | >=3 | CPU | DONE | TRAIN73no-call/115terminal asks;40/40replay+review;n
 
 B8 | B | >=3 | CPU | REJECTED | Withdrawal20pairs replay40/40but naturalness16/20<18;explicit speaker-pronoun suffix defect;no training/R2change;revision needs separate preregistration.
 
-B9 | B | >=10 | CPU | OPEN | Census complete independent subgoals before terminal asks in eligible TRAIN;preserve their order in future paired clarification augmentations.
+B9 | B | >=10 | CPU | DONE | 115/115ask replays;35effectful-prefix parents;20/20manual independent-goal review;R2has1gold+2synthetic;later recipe needs prospective strata.
+
+U5 | U | >=10 | CPU | OPEN | Count TRAIN-family lexical/slot/paraphrase rejection diversity after teacher terminal;do not increase1994/2000task budget.

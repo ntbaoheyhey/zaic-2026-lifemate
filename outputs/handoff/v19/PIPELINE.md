@@ -25,3 +25,5 @@ B6TRAIN-history IDaugmentation passes20/20replays,22IDs/33calls with inverse obs
 B7census complete:TRAIN73no-call/115terminal asks;40/40replay+manual convention checks. Keep native asks for missing information and no-call for unsupported/withdrawn/social/alreadydone/falseconditions;no R2corpus or loss change. acc9+acc10 RUNNING verified14:21VN.
 
 B8withdrawal augmentation rejected at16/20naturalness despite40/40execution;no training export or R2change. CPU corpus audits cannot stand in for model-quality evidence.
+
+B9confirms35TRAINparents with effectful goals before terminalask;frozenR2includes1gold+2synthetic such parents,all targets preserved. Keep current recipe;any future stratum change must be prospective.
