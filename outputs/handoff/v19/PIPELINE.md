@@ -49,3 +49,5 @@ B35 completes56original-source reserve:41ASK/14resolvedwrites/1conditionalread-o
 B36threefixedscope scenarios do not pass slower20hplanning including125percent exposure+2hreserve. R3 remains blocked on validR2promotion/timing;no scope adopted. Audit existing request-group behavior before any future deduplication.
 
 U15rejects request-only505scope:4actioncontracts lost whileASKretained despite39families. B36size estimates remain historical planning only. Any future selection must retain evidence-conditioned contracts;R2 unchanged,0newtasks,0activeGPU.
+
+U16 structural selection passes509archived receipts and preserves488request/actioncontracts. It preserves only489of783exactargument signatures;not adopted fortraining. R3scope still lacks conservative20hfit and validR2promotion. NoactiveGPU;pendingmanifestdecision unchanged.

@@ -78,3 +78,12 @@ B35 | B | >=10 bucket,unmeasured gain | CPU | DONE | All36supported:27ASK/8resol
 B36 | B | enables>=10 bucket | CPU | DONE | No3scope fits slower125percent+2hprojection;600gold+505U2 18.36-20.97h;no adoptedrecipe,next needs validR2timing/promotion.
 
 U15 | U | >=10coverage bucket,unmeasured gain | CPU | REJECTED | Request-only505drops4actioncontracts while keepingASK;4manualgroups supported;no trainingequivalence orR2change.
+
+U16 | U | >=10coverage bucket,unmeasured gain | CPU | DONE | 509sources preserve488contracts/39families/11apps,509exact archived receipts;489of783argument signatures only,no value/state equivalence.
+
+R2-MANIFEST | U+B | enables approved pilot | <=4 GPU-h | BLOCKED ON USER | Existing request for one corrected-manifest attempt remains pending; do not ask twice or launch automatically.
+U17 | U | >=10 coverage bucket, gain unmeasured | CPU | OPEN | Census grounded value and state variants lost by U16; distinguish fixture-ID differences from behavioral differences using existing tasks only.
+B37 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Compare prospective B36 gold source lists with previously documented original-label defects; exclude augmentation-only failures from this audit and never edit targets.
+B38 | B | enables bounded R3 | CPU, then valid timing | OPEN | Inspect pinned trainer traversal and checkpoint rounding for 50/75/100/125 percent; derive exact exposure before applying a future valid throughput estimate.
+B39 | B | enables aligned complete-source training | CPU | OPEN | Check full eligible gold native rendering against the pinned historical corpus; B34 verified only259overlapping byte-identical decisions and all source counts.
+B40 | B | enables unchanged training objective | CPU | OPEN | Verify group/parent/variant loss normalization for a prospective whole-source expansion using the existing formula; no new weight knob or active R2 change.

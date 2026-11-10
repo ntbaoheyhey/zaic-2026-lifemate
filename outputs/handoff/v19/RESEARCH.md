@@ -682,3 +682,10 @@ Manual review supports each retained ambiguous original and each omitted unique-
 The candidate loses four of488request/structure combinations. Exact request/argument signatures fall from783to485; those differences include fixture IDs and grounded values and are not automatically independent behaviors.
 Global coverage of39families and11apps does not preserve every evidence-conditioned action for an identical request. B36token estimates remain size calculations, but the505representative option fails this coverage gate and must not be adopted as equivalent training.
 Next prospective selection must preserve each request/action contract while retaining frozen pilot parents, then separately examine value/state diversity. No target repair, generated task, training export, model run or R2 change occurred.
+
+## U16 prospective structural representatives
+The separately preregistered selection keeps all sixty-five frozen pilot parents and adds SHA-ranked existing sources for absent request/action contracts. It selects509sources spanning488contracts,484requests,39TRAIN families and11apps.
+All509archived actual-call, observation and reference-state-hash receipts match, with no execution failures. No environment is rerun and no new task or training corpus is produced.
+The selected complete trajectories contain1690native decisions and2,787,496tokens. Exact request/argument signatures cover489of783, so full value and state diversity is not preserved and no quality equivalence is claimed.
+Combined with the unchanged B36six-hundred-gold scenario and19B1variants, the illustrative125percent-plus-two-hour estimate remains18.38-21.00hours. It still fails the slower twenty-hour planning condition.
+Future scope decisions require valid R2 timing and promotion, as well as value/state coverage and known-defect checks. The current R2 data, gates and pending manifest-repair decision are unchanged.
