@@ -194,3 +194,12 @@ The [official3.3-2B card](https://huggingface.co/ibm-granite/granite-3.3-2b-inst
 Counter-evidence: the [official4.0 repository](https://github.com/ibm-granite/granite-4.0-language-models) supplies usage and prompt documentation but no comparable LifeMate/T4 fitting measurement. Aggregate accuracy and smaller parameter count alone do not establish a>=5-point ceiling or runtime recovery. No weights downloaded.
 
 → Does not change:G1/G3 recipe,base,ASR,inference,gates or pending B03 exception. Closes:the named Granite primary-source question. Evidence:`work/v20-granite-decision/decision.json`.
+
+
+## R-2.1 addendum — Phi-4-mini benchmark specificity
+
+**Decision: keep the prior Phi-4-mini rejection; no third-base pilot.** This closes a missing comparator detail. [The technical report v1](https://arxiv.org/html/2503.01743v1), Table7, gives BFCL70.3 versus74.2 for Qwen2.5-3B and78.6 for Llama3.2-3B. Multilingual-MMLU49.3 trails Qwen2.5-3B55.9. The table identifies no BFCL version or isolated multi-turn score. Section3.1.2 omits a reproducible tool-specific LR/rank/epoch recipe.
+
+The [pinned official card](https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/cfbefacb99257ffa30c83adab238a50856ac3083/README.md) documents a system-message tool format and omits Vietnamese from its supported languages. Reuse prior v6/W12 evidence: MIT,February2025 release,3,836,021,760 stored parameters,and generic-renderer incompatibility. No recount,template test or weight download. Neither source establishes Vietnamese state-match quality or T4 speed.
+
+→ Does not change:G1/G3 base or recipe,G0 gates,ASR,BEST or pending B03 exception. Evidence:work/v20-phi4-decision/decision.json.

@@ -9,4 +9,4 @@ BEST W1-a035 public32.65/A15235.09 unchanged.
 On track with section4? at risk:G0 unmet;A two-epoch G1 projects21.28-25.37h>11;B recovery awaits reply.
 Nothing runnable:1trajectorypending;2G0retriesexhausted/B03approval;3G2programdone/wordingclosed;4ASRclosed;5manifestsdone;6researchdecided.
 Schedule verified:1 current-chat15-minute heartbeat ACTIVE;14 legacy schedules PAUSED.
-Updated 2026-11-11T05:18:52.771173+07:00;resume:work/v20-resume-0517/resume.json.
+Updated 2026-11-11T05:24:11.027735+07:00;Phi decision:work/v20-phi4-decision/decision.json;trajectory next05:33VN.
