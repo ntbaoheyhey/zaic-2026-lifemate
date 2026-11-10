@@ -12,8 +12,8 @@ B2 | B | >=10 | CPU implementation then <=0.5GPUh | DEFERRED | Research/cost don
 B4 | B | >=10 | depends on B2 | BLOCKED | No preference pilot before verified paired rollouts exist.
 A1 | A | 5-10 | source reading/CPU | CLOSED | CurrentAPIreturns1;oldR6agent-1.25/C8A152-2.4452;no new alternatives or slot evidence,noGPU/retry.
 
-U4 | U | >=10 | <=1GPUh+CPU | ACTIVE | Collect acc9paraphrases;all rejections,hash20audit>=18,review frozenR2parent variants;no retry.
-R2 | U+B | >=10 | CPU then <=4GPUh | ACTIVE | Builder/finalizer prepared;freeze actual corpus after paraphrase audits,then launch before22:00VN.
+U4 | U | >=10 | <=1GPUh+CPU | REJECTED | Timeout;1586unique,manual14/20<18,pairedR2family12/39;no retry.
+R2 | U+B | >=10 | CPU then <=4GPUh | BLOCKED | Paired corpus failed;original-only480decision/39family proposal CPU-verified,user decision pending;no launch.
 B6 | B | >=10 | CPU | DONE | 172history-ID candidates;20/20original andrenamed replays,22IDs/33calls;noR2change;reserve for separately registered later recipe.
 B7 | B | >=3 | CPU | DONE | TRAIN73no-call/115terminal asks;40/40replay+review;no-call includes5reasons;R2unchanged.
 
@@ -21,10 +21,10 @@ B8 | B | >=3 | CPU | REJECTED | Withdrawal20pairs replay40/40but naturalness16/2
 
 B9 | B | >=10 | CPU | DONE | 115/115ask replays;35effectful-prefix parents;20/20manual independent-goal review;R2has1gold+2synthetic;later recipe needs prospective strata.
 
-U5 | U | >=10 | CPU | OPEN | Count TRAIN-family lexical/slot/paraphrase rejection diversity after teacher terminal;do not increase1994/2000task budget.
+U5 | U | >=10 | CPU | DONE | 872attempts,804parents/1527lexical variants;1586unique including484originals;exactslots alone insufficient.
 
 B10 | B | >=10 | CPU | DONE | All9no-history eligible parents,18/18replays,9/9manual;4tools/8unique pairs,reserve only,noR2change.
-U6 | U | >=3 | CPU | OPEN | After teacher terminal,audit polarity/action-order preservation and near-duplicates;no new unseen-app tasks.
+U6 | U | >=3 | CPU | DONE | Hash20audit14/20;order/polarity/scope/intent defects;frozen24/39candidates valid,12families;batchrejected.
 
 B11 | B | >=10 | CPU | DONE | Nineexact-ISO history sources replay9/9,manual9/9;7implicit-clock requests muststillCALL;no naiveASKaugmentation orR2change.
 

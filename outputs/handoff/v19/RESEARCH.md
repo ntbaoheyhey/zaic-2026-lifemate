@@ -438,3 +438,12 @@ Among580eligible TRAIN sources with history,9have required ISO time values exact
 All9original trajectories replay correctly,16current calls,0past calls resubmitted. Manual review9/9confirms the historical reference:7current requests omit the explicit clock,while3targets reuse an event end rather than start.
 These are positive CALL controls for B3,not candidates for automatic missing-time asks. Deleting only the current utterance time would not erase available historical evidence. State-linked tool results and assistant paraphrases must remain consistent in any future counterfactual.
 FrozenR2contains0ofthese9exact-history-time parents;its other49history parents may still cover nonliteral time reasoning,so this is not a full absence claim. Do not change the fixed subset. Reserve a later prospective history/time stratum only if R2model results warrant another recipe. Evidence:b11-history-time-v193-01/census.json,outcomes.json,manual-audit.json.
+
+## U4/U5/U6 terminal paraphrase audit
+The bounded Qwen3-14B run timed out after3500.558seconds,0.977689GPUh. Input and teacher hashes match;872of1452parents attempted,580not attempted. Saved progress and872attempts agree.
+Lexical checks accept1527variants over804parents but yield1586unique requests including484originals,below3000target. Exact slots do not establish semantic equivalence.
+Preregistered SHA20manual audit conservatively passes14/20;failures include omitted recording intent,changed booking polarity,reversed order and unnatural/scope-changing requests. This is manual judgment,not a model score.
+Of65frozenR2parents,39have lexical candidates and24pass first-candidate review;12/39families remain. Even before semantic exclusions,available candidates cover only20/39families. No replacement parents or second candidates selected.
+Reject batch and block paired R2. No retry,training launch or quality claim. Preserve all attempts and reviews.
+Separate original-only proposal retains87gold/19B1/65U2parents:480decisions,60updates,1.851Mtokens,39TRAIN families/11apps. All480token counts and equal240/240loss mass verified;zero heldout overlap. User decision requested before any launch;failed recipe unchanged.
+Evidence:paraphrase-v193-01/terminal-audit.json,manual-audit.json;r2-mix-v193-01/manual-selection.json;r2-original-proposal-v193-01/cpu-audit.json.

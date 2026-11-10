@@ -33,3 +33,5 @@ A1ranked-ASR closes with noGPU:wrappers supply noalternatives;historical R6/C8 f
 B10CPU reserve passes18/18replays and9/9manual required-value contrasts,4tools/8unique pairs. No frozenR2change or modelquality claim.
 
 B11preserves CALL for9history-time controls,9/9replayandmanual,16currentcalls. No naive missing-time augmentation andno frozenR2change.
+
+Paired R2 blocked:paraphrase manual14/20<18 and familycoverage12/39. Finalizer/launcher must not run. Separate original-only480decision candidate passes CPU checks but awaits user decision. acc10 RUNNING checked14:58VN;ETA15:19original estimate.
