@@ -761,3 +761,8 @@ Sixteen explicit B-series review files provide273 original review receipts for22
 The prospective600gold scope has79whole-supported,83partial,437unreviewed and1uncertain. FrozenR2's87gold parents have7whole-supported,16partial and64unreviewed, with no known flags. These counts describe review coverage, not correctness rates.
 Forty-nine judgments on changed B1/B8/B10 variants are excluded from original certification. No conflict between positive whole-goal reviews and known flags appears. Full-corpus replay and native-render parity remain separate mechanical evidence.
 Next: freeze12 SHA-ranked unreviewed original R2parents and review all visible goals with fresh call/hash evidence. Keep the approved R2 configuration and historical failures unchanged; never repair targets or replace a failed review silently.
+
+## B47 frozen R2 original whole goals
+All12 SHA-ranked previously unreviewed originals pass whole-request/history/current-observation review;12fresh and archived call/hash receipts match, with zero errors. The sample includes temporal arithmetic, conditional bill filtering, unique entity selection, history-resolved location, explicit volume clarification and independent goals.
+The TV mute response retains its numeric volume while the state sets muted=true; this is a response-field distinction, not a failed effect. A relative volume request has no numeric value or relative-control operation, so the native volume ASK is supported.
+No uncertainty or new original defect is found in this fixed sample. This adds12 full reviews to the7 previously certified R2gold parents; it does not certify all87 or alter the approved subset, training gates or failed runs. No new GPU or task generation.

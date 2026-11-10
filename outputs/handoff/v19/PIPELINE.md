@@ -65,3 +65,5 @@ B44 leaves one original completion premise uncertain and confirms the existing r
 U20 classifies all39 existing family representatives and verifies1452 receipts. Preserve visible predicates and typed entity provenance before any proposed selection; no training-equivalence claim. Zero active GPU claims; corrected-manifest decision remains pending.
 
 U21 passes767typed provenance checks;B46 exposes64R2gold parents with no original semantic review. B47 audits12existing parents without changing frozenR2 or its gates.0activeGPU;manifest decision pending.
+
+B47 supports12additional frozenR2gold originals with fresh exact call/hash evidence;no new flags.19of87now have explicit whole-goal review,16partial and52without one. R2 unchanged;manifest approval pending,0activeGPU.
