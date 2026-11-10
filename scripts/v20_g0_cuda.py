@@ -49,7 +49,9 @@ def assistant_logits(model, row):
     ids = torch.tensor(row["input_ids"], device=device)[None, :-1]
     output = model(
         input_ids=ids,
-        logits_to_keep=torch.tensor(positions, device=device),
+        # A Python index list stays device-neutral through Accelerate hooks.
+        # The final hidden states can be on a different GPU from embeddings.
+        logits_to_keep=positions,
         use_cache=False,
     )
     logits = output.logits[0]
