@@ -521,3 +521,11 @@ Seven CPU checks pass: frozen expanded/archive input layouts,ambiguous-layout re
 The builder requires terminal complete training receipts and exact final adapter pins before producing a notebook;it cannot select an intermediate checkpoint. ASR and original base remain pinned,and evaluation labels remain local.
 The bounded worker will measure only152audio samples at alpha0.35,with no public phase or saved merged weights. This is inference preparation,not release packaging or CUDA validation.
 Evidence: outputs/handoff/v19/r2-a152-assembly-preflight.json; builder/worker/scorer scripts are retained beside it.
+
+## U9: wording diversity with the current behavior mix fixed
+A bounded integer-program feasibility check uses only the existing1452TRAIN-family U2parents and their484unique requests. No new task,model output or heldout source enters the analysis.
+Constraints preserve exactly65parents,160native decisions,35terminal asks,18immediate asks,15three-plus-call sources,13composed sources and the multiplicity of every one of the39primitive TRAIN families.
+The optimal candidate has55unique requests versus44in activeR2;59parents differ. At most55are attainable under these exact constraints in this pool;state variation alone cannot reach65distinct requests while holding this mix fixed.
+This is a feasibility result,not a better model or an approved replacement corpus. Changed parents still need complete-trajectory semantic review,token-length/loss parity and separate prospective registration before a later recipe.
+The existing templates still supply0cross-app data dependencies. Gold/history strata must address that separate behavior gap;wording optimization cannot create it. The active480decision R2 stays unchanged.
+Evidence: outputs/handoff/v19/u9-selection-feasibility-v193-01/preregistration.json,summary.json,candidate-ids.json. No training corpus was exported.

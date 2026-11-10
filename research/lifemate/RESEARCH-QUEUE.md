@@ -43,5 +43,10 @@ U8 | U | >=10 | CPU | DONE | Largest repeated request7/65syntheticparents;massco
 B19 | B | >=10 | CPU | DONE | All13frozenR2 candidates reviewed;12genuine dependencies,1explicit echo;no activeR2change.
 B20 | B | >=3 | CPU | DONE | All15reviewed;4currentreads,1knownomission;11draft/future/echo;no targetrepair orR2change.
 B21 | B | >=10 | primary sources | DONE | ToolRL2A10080GB/contentreward isnotT4executionloop;keepB2fresh-env20x2afterR2,noGPU.
-U9 | U | >=10 | CPU | OPEN | Draft later source-selection objective balancing language,39family coverage and dependency strata within existing1994task cap;freeze only afterR2results.
+U9 | U | >=10 | CPU | DONE | Fixed65parents/160decisions/all39family multiplicities permit optimal55unique vs44;59parents change;analysis only,no activeR2change.
 R2-EVAL | U+B | >=10 | CPU then <=2GPUh | PREPARED | In-memory entrypoint9contracts,1569tests,7assemblychecks;build final-pinned notebook only after terminal complete/no-skips receipt;A152 guard before public.
+
+B22 | B | >=10 | CPU | OPEN | Integrate isolated sampler with one fresh TRAIN ToolEnv per attempt and watchdog30;CPU scripted backend checks first,no GPU eligibility from sampler alone.
+B23 | B | >=10 | CPU | OPEN | Define local-only rollout acceptance using actual calls,independent replay/final hash and official full-score criteria;semantic goal audit remains mandatory,no evaluation labels sent remote.
+U10 | U | >=3 | CPU | OPEN | Check55wording candidate against original token budget and complete-source semantics before any later recipe;candidate IDs are analysis-only,current R2 fixed.
+B24 | B | >=3 | CPU/source reading | OPEN | Assess how gold-reference omissions can bias rejection sampling;use known TRAIN quality flags and primary execution-verification evidence,not public outcomes.
