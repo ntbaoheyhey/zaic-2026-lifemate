@@ -1,13 +1,18 @@
 # v19.2 research queue
 
 U2 | U | >=10 | CPU | DONE | Pilot50 and expansion1900 each audit20/20;expansion5170native decisions,max2955tokens,719unique requests;no more unseen-app generation within1994/2000used.
-U3 | U | >=10 | CPU then <=0.5 GPU-h | OPEN | CLOSED as selector:1/360outcomes,firstsample hardtimeout;no calibration rank,no retry;R2 uses A152+public.
+U3 | U | >=10 | CPU then <=0.5 GPU-h | CLOSED | CLOSED as selector:1/360outcomes,firstsample hardtimeout;no calibration rank,no retry;R2 uses A152+public.
 U1 | U | >=10 | CPU then bounded teacher only if needed | BLOCKED | Reaudit39/44,18/20;known fixture exclusions leave35on10apps;no scale/teacher retry;use U2 as main source.
-B1 | B | >=10 | CPU | ACTIVE | DONE20/20replays,19/20manual;19whole sources retained after one role mismatch;prepare source-balanced R2 corpus with gold/U2/paraphrases.
-B3 | B | >=10 | CPU | OPEN | Add explicit ask-versus-act pairs based on known versus retrieval-dependent missing values to U2.
-B5 | B | >=10 | CPU | OPEN | Add complete multi-step typed U2 goals; inspect missing last-write and terminal-ask coverage.
+B1 | B | >=10 | CPU | DONE | DONE20/20replays,19/20manual;19whole sources retained after one role mismatch;prepare source-balanced R2 corpus with gold/U2/paraphrases.
+B3 | B | >=10 | CPU | OPEN | CPU census:R2synthetic35/65asks,18immediate/17aftercalls;no loss-weight knob;inspect known-versus-missing pairs within existingTRAIN.
+B5 | B | >=10 | CPU | OPEN | R2has15/65synthetic>=3call goals,13cross-app,0history;retain final calls;next TRAIN-history replay viaB6.
 E2 | U | enables>=10 | CPU/source reading | DONE | Exact04Nov rule snapshot and user-authorized catalog/code scope recorded;public examples remain excluded.
-E1 | U | >=10 | source reading | OPEN | Compare APIGen/ToolACE/Hammer data sizes; set diversity target rather than copy benchmark claims.
+E1 | U | >=10 | source reading | DONE | No universal45->90size target;keep>=3000unique request aim/39TRAIN families/currentcap;historycoverage next.
 B2 | B | >=10 | source reading then cost estimate | OPEN | Estimate verified rejection-sampling cost after U2/U11 are frozen.
 B4 | B | >=10 | depends on B2 | BLOCKED | No preference pilot before verified paired rollouts exist.
 A1 | A | 5-10 | source reading/CPU | OPEN | Estimate n-best ASR and number/date normalization after higher-ceiling data work.
+
+U4 | U | >=10 | <=1GPUh+CPU | ACTIVE | Collect acc9paraphrases;all rejections,hash20audit>=18,review frozenR2parent variants;no retry.
+R2 | U+B | >=10 | CPU then <=4GPUh | ACTIVE | Builder/finalizer prepared;freeze actual corpus after paraphrase audits,then launch before22:00VN.
+B6 | B | >=10 | CPU | OPEN | TRAIN-history reconstruction census and20hash-selected replay candidates;0heldout/publicinputs;preserve completed calls.
+B7 | B | >=3 | CPU | OPEN | Census no-call/irrelevance versus missing-info targets in eligibleTRAIN;do not copy APIGen empty-answer convention.

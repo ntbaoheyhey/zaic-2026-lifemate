@@ -7,6 +7,6 @@ acc9 S1 reference is COMPLETE and permanently ineligible for selection; v19.2a i
 U2 passes50/50 pilot and1900/1900 expansion;both audits20/20;418cross-app tasks,719unique expansion requests;E2 recorded.
 U11 selector DISABLED:acc7 firstsample hardtimeout,1/360outcomes,no retry;acc9 paraphrases RUNNING,check14:14VN.
 B1 passes20/20executions,19/20manual;19complete sources retained;R2 trainer20/20token-mask parity.
-Next 1: complete R2 job builder around frozen87gold/19B1/65U2parents,640planned decisions,80updates;paraphrases pending.
-Next 2: collect acc9paraphrases;verify pins/slots,20manual audits;add one accepted variant per frozen parent,then freeze R2bundle.
-Next 3: launch R2<=4GPUh before22:00VN;collect acc10when complete;disk136GiB;no packaging before14Nov12:00.
+Next 1: collect acc9paraphrases when terminal;check provenance/slots,20manual audits and frozen65parent variants.
+Next 2: finalize R2corpus and launch<=4GPUh;builder/finalizer ready,completion gate repaired;640planned decisions,80updates.
+Next 3: collect acc10when complete;otherwise B6TRAIN-history CPU replay;disk135GiB;no packaging before14Nov12:00.

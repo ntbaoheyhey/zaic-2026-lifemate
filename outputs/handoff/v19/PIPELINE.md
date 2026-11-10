@@ -17,3 +17,5 @@ Separate v19 R2 trainer is integrated;20/20token/mask parity checks pass,complet
 
 U11-fam selector is disabled after firstsample hardtimeout;no retry,no ranking claim. R2 now uses A152+public gates.
 acc9 bounded paraphrases RUNNING;R2 frozen subset87gold parents/19B1variants/65synthetic parents covers39TRAIN families;640planned decisions including one accepted paraphrase/parent;80updates.
+
+R2 builder/finalizer prepared;only epoch-complete/exact updates/no skips is eligible. Full869train/1560integrated tests and trackedRuff pass. Final corpus still waits for paraphrase semantic audits. Approx7870training seconds is a token-linear planning estimate,not measured throughput.
