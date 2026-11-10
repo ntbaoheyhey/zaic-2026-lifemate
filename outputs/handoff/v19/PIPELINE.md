@@ -100,3 +100,9 @@ U31 confirms narrow cue correlation without model evidence; B59 rules out a blan
 B60 completes73 original no-call classifications, retaining one new semantic uncertainty outside frozenR2. No exclusion or targetrepair. Zero active GPU claims; corrected-manifest request remains pending.
 
 U32/U33 finish40 read-only controls and44 independent ASK prefixes;14/14 and12/12 request reviews supported. No corpus/model change; zero active GPU claims, corrected-manifest request still pending.
+
+B61makes the existing frozen library freshness caveat explicit:2of3prior-fulfillment contracts supported unconditionally,1uncertain. No deterministic defect,targetrepair orR2change; zero activeGPU,existing manifest decision pending.
+
+B62research supports a native capability/parameter distinction; B63existing-source schema check next. FrozenR2unchanged,0GPU,manifestdecision pending.
+
+B63supports27unsupported native contracts,alloutside frozenR2; no task orsubsetchange. B61freshness uncertainty retained;0activeGPU,existing corrected-manifest request pending.
