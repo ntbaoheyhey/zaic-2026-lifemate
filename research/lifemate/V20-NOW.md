@@ -1,12 +1,12 @@
-v20.1 anti-forget rules active (codex-v20.md §0.5)
-v20.2 no-stop rules active
-Gate G0: A/B/R queued; G1 manifest3267 rendered both bases (1605 tests PASS). G2-a5095 verified; teacher pilot active.
-GPU acc4 zaic26-v20-g0-r-01: QUEUED; ETA scheduler pending; check00:33 VN.
-GPU acc9 zaic26-v20-g0-a-01: QUEUED; ETA scheduler pending; check00:40 VN.
-GPU acc10 zaic26-v20-g0-b-01: QUEUED; ETA scheduler pending; check00:31 VN.
-GPU acc7 zaic26-v20-g2-teacher-pilot-01: submitted; cap0.5h; ETA00:51; check00:36 VN. Mac A complete: retain ASR2.
-Next: check acc10 zaic26-v20-g0-b-01 at00:31 VN; expected outputs/kaggle/v20-g0-b-01/status-*.json; collect if terminal.
-Nothing runnable because: §6.1 GPU outputs pending; .2 dynamic checks need checkpoint; .3 G2-a5095 done; .4 ASR screens done; .5 manifest done, speed needs G0; .6 no new decision before GPU evidence. User: nothing.
+v20.4 merged prompt active; resumed 2026-11-11T00:43:30.025209+07:00
+Gate G0: A ERROR observed00:43; B last QUEUED; R ERROR collected; repair pending.
+GPU acc9 zaic26-v20-g0-a-01: ERROR collected; index-device fix pending;0.07948h used.
+GPU acc10 zaic26-v20-g0-b-01: last QUEUED; ETA scheduler pending; check00:46 VN.
+GPU acc7 zaic26-v20-g2-teacher-pilot-01: QUEUED00:43; cap0.5h; ETA scheduler pending; check00:58 VN.
+G2-a5095 verified; G1 manifest3267 ready; Track A complete: retain ASR2.
+Next: fix G0-A index routing and diagnose G0-R pinned input; outputs work/v20/resume-204.json.
+Waiting on user: nothing; one diagnosed G0-R retry remains to be checked against artifacts.
 BEST W1-a035: public32.65; A15235.09; unchanged.
-On track with §4? yes. Runnable items left? waiting only. Finished: G1 manifest,1605 tests, G0/teacher collection recipes.
-Updated 2026-11-11T00:27:07.019543+07:00
+On track with section4? yes; R-1 due09:00; G0 decision10:00; runnable: R repair and primary research.
+Schedule: exactly one15-minute current-chat heartbeat ACTIVE;14 older LifeMate heartbeats PAUSED.
+Updated 2026-11-11T00:47:26.663134+07:00

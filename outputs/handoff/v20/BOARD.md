@@ -2,9 +2,9 @@
 
 | Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
 |---|---|---|---:|---|
-| G0-A | Whole-trajectory all-layer rank64 can fit Qwen3.5-4B | Train exact >=95%; train rollout >=85; H50 descriptive | 1.5 | RUNNING acc9 v20-g0-a-01; FP16/all-linear64, unmerged inference; private group verified |
+| G0-A | Whole-trajectory all-layer rank64 can fit Qwen3.5-4B | Train exact >=95%; train rollout >=85; H50 descriptive | 1.5 | ERROR collected; first forward index GPU mismatch; one fix pending;0.07948h used, <=1.42052h retry |
 | G0-B | Qwen3-4B-2507 fits and executes faster | Same G0 gate; choose H50 then speed within 2 points | 1.5 | RUNNING acc10 v20-g0-b-01; native JSON, FP16/unmerged; private group verified |
-| G0-R | Original completed R2 gains from all-layer synthetic training | A152 alpha1/0.35; H50; public only after existing guard | 1.5 | RUNNING acc4 v20-g0-r-01; private group share verified; 60 updates/4 skips |
+| G0-R | Original completed R2 gains from all-layer synthetic training | A152 alpha1/0.35; H50; public only after existing guard | 1.5 | ERROR collected; pinned run lookup failed; one fix pending;0.02557h used, <=1.47443h retry |
 | G1 | Full fit generalises beyond training | H150 >=60; A152 >=34.393463; zero execution errors; stated fallback | 12 | WAIT G0 verdict/throughput; CPU manifest3267 rows,980 masked; both templates fit16384;1605 tests/Ruff PASS |
 | G2 | Exact verified generation covers unseen apps | 5000–10000 verified tasks; per-batch audit >=18/20 | 0 | G2-a5095 unique verified tasks/56apps;498 frozen-family exclusions,357 duplicates removed; G2-b/c pending; not G3 frozen |
 | G2-teacher-pilot | Pinned AWQ MoE loads on T4x2 and yields verified rewrites/trajectories | Exact locks + manual>=18/20; state hash + no extra writes; pilot before scale | 0.5 within batch1 cap4 | RUNNING acc7 v20-g2-teacher-pilot-01;50 tasks/100 rewrite slots;private;0.5h charged to batch1;1603 tests/Ruff PASS |
