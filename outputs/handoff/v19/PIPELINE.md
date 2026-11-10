@@ -92,3 +92,5 @@ U29classifies45ASKparents:gold10implicit,synthetic20explicit/15implicit. Four or
 B54supports action/ASK/terminal coverage,not a newEOSweight. B56frozen480CPUaudit next;0activeGPU,manifestdecision pending.
 
 B56 passes all 480 completion boundaries and 171 terminal sequences, with zero lost targets. Zero active GPU claims; the one-attempt scale8 approval and pending corrected-manifest request remain distinct. No launch, model evaluation or R2 change.
+
+B57, U30 and B58 finish frozen-data terminal coverage: four original no-call goals, 46 ASK rows and 19 conditional terminal paths. No corpus, loss or model change; zero active GPU claims. Corrected-manifest decision remains pending; no duplicate request.
