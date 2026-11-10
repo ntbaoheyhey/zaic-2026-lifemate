@@ -121,7 +121,7 @@ U29 | U+B | >=3 implicit clarification bucket, gain unmeasured | CPU | DONE | Al
 
 B55 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | Census27remaining originals passes57calls/0errors;all87frozen originals reviewed,no newflags orR2change.
 
-B56 | B | >=3 terminal-completion bucket, gain unmeasured | CPU | OPEN | Audit all480frozen native decision boundaries,supervised finalEOS andsource sequences;no model orlossweight edits.
+B56 | B | >=3 terminal-completion bucket, gain unmeasured | CPU | DONE | 480 exact boundaries, 309 CALL/46 ASK/125 STOP, 171 complete terminals, zero label leaks/drops; no model or loss change.
 B57 | B | >=3 premature-stop bucket, gain unmeasured | CPU | OPEN | Classify every reviewed frozen empty-current-call target aswithdrawal,fulfilledhistory orother;separate fresh-check requests without targetrepair.
 B58 | B | >=3 conditional-completion bucket, gain unmeasured | CPU | OPEN | Map19B51conditionals to required/forbidden downstream writes andfinal native decision;no alternate trajectories generated.
 U30 | U+B | >=3 clarification-coverage bucket, gain unmeasured | CPU | OPEN | Quantify fixed source/variant scalar lossmass for45ASKparents by explicit/implicit categories including19B1variants;no weight adoption ortraining.
