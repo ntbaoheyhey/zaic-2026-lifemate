@@ -4,9 +4,9 @@ G0-R retry collected INCOMPLETE: no-demo config rejected before inference; no fu
 GPU acc7 zaic26-v20-g2-teacher-pilot-02: RUNNING01:22; cap0.48h; nextcheck01:37 VN; ETA01:39.
 G0-A aggregate reserved1.47197h; G0-B incomplete0.08325h; ordinary retries exhausted; single post-fix A rerun launched.
 G2-a5095 verified; G1 manifest3267 ready; Track A closed: retain ASR2.
-Next: R-1 direction memo using existing measurements + primary sources; output outputs/handoff/v20/RESEARCH-V20.md; check jobs01:37 VN.
+Next: repair R2 no-demo config locally (no relaunch), then R-2.2/teacher readiness; check acc7/acc9 at01:37 VN.
 Waiting on user: nothing; no extra B launch; BEST W1-a035 public32.65/A15235.09 unchanged.
 On track with section4? at risk until training starts; G0 decision10:00; G1 deadline14:00 VN.
-R-1 due09:00; active now: compute90-point requirements, rank causes and preserve fixed gates/caps.
+R-1 COMPLETE before09:00; retain fixed plan; G2 priority wording/semantics, no further count expansion yet.
 Schedule: one15-minute heartbeat ACTIVE;14 older schedules PAUSED.
-Updated 2026-11-11T01:27:02.530539+07:00; free disk150GiB; full1611 tests/targeted8/Ruff passed.
+Updated 2026-11-11T01:32:24.107113+07:00; free disk150GiB; R-1 evidence saved; no G1 authorization.

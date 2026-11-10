@@ -1,0 +1,39 @@
+# R-1 Direction memo — 11 November 2026
+
+**Decision: retain G0 → G3 and every numerical gate. The immediate bottleneck is an unmeasured training pipeline; the largest measured quality gap is agent behavior.** G0-A/B have not completed an optimizer update. The tested device repair is now in the single G0-BUG A rerun. Its outcome must precede a base decision or long training. BEST remains public 32.65, A152 35.09.
+
+**What 90 requires.** Gold-text 95 is a planning target, not a theorem: a 95-point text agent can lose only 5 score points to audio to reach 90, equivalent to retaining 94.74% of its text score in a multiplicative approximation. Historical H150 is 43.7317, a 51.27-point gap to that target; T100 is 56.1591. These are older gold controls, not a paired audio/text measurement of current BEST.
+
+For nonempty gold call lists the local score is `state_match × call_F1`. Including no-call tasks, the exact decomposition is `S = q*z + (1-q)*p*f`: no-call prevalence q, no-call accuracy z, nonempty-task state-match rate p, and conditional call F1 f. H150 has q=4/150. Even assuming perfect no-call handling, 90 requires p*f≥0.89726; balanced p and f are 94.72% each. At p=95%, f must be ≥94.45%. Historical whole-panel state match is only 56% on H150 and 72% on T100. Fixing state-changing decisions therefore has much more headroom than parser cosmetics.
+
+There is **no identifiable CER threshold for 90** from these observations: CER does not distinguish harmless spelling from a wrong amount or entity. Keep the fixed swap gate CER≤9.9% plus slot retention. All four measured alternatives failed; retain ASR2 at 12.92% CER. The prompt's 0.53→0.09 one-to-five-call claim lacks a named source and is not reproduced by the saved gold panels: H150 is 0.298→0.387 (n=19/29), T100 0.706→0.955 (n=34/2). Difficulty and sample size confound length. As an illustration only, independent five-call success of 90% would require 97.91% success per call; this is not an observed per-call F1.
+
+**Ranked explanations of stronger systems.** (1) Correct optimization and full coverage of assistant decisions: our old T100 failures include 43/50 without a fully optimized gold trajectory. (2) Diverse, verified requests with clarification, conditions, history IDs and unseen schemas; 5,095 program tasks meet a count target but do not establish natural-language generalization. (3) A base/runtime that can actually finish fitting and rollouts within the budget. (4) Better entity/number transcription. Full fine-tuning, alternative tool models and RL are plausible methods, not evidence about the teams above 90. The measured H150 controller-event ceiling is only 2.82 points, so controller tweaks cannot justify a 57-point recovery claim.
+
+**Structural limits and plan.** Preserve the repaired device routing, complete assistant loss masks, shared no-demo renderer, 16,384 cap and unmerged FP16 stack. The static checks passed; optimizer change and precision parity still need a completed checkpoint. Per-decision rows are not inherently defective: APIGen-MT successfully trains them while preserving assistant-response coverage. Do not attribute our old failures to row shape alone. Existing B1/B2 underperformance also prevents treating all-layer rank64 as a demonstrated solution.
+
+Keep the prepared 3,267-row G1 mix, 30% masking and two/three-epoch rule; do not rebuild it. Require its existing throughput projection (about 502–779 tokens/s depending on base/epochs) and fixed G0/G1 gates. Do not launch another B or R2 retry. Prioritize G2-b/c wording and semantic validation of the existing pool over another numerical expansion; preserve exact locks, replay, no-extra-write checks and 18/20 audits. Keep ASR2. No extra base, full fine-tune or online RL run is justified yet. Checkpoint evidence, then collect/score every completed run. No new acceptance gate, budget or calendar change.
+
+## Evidence and derivations
+
+Local sources: `src/lifemate/evaluate.py`, `outputs/handoff/v19/GAP-90.md`, `outputs/handoff/v19/A3-A4-census.json`, `work/v20-r1/requirements.json`, the existing G0 static/device reports and G1/G2 manifests. The new requirements file summarizes existing outcomes; it contains no new inference, replay or frozen-data verification. The unproven monotonic call-count claim is not used to allocate training data.
+
+## R-2.1 — Multi-turn SFT recipe and counter-evidence
+
+[APIGen-MT v3](https://arxiv.org/html/2504.03601v3), §5.1, uses assistant-response splits with other tokens masked, full fine-tuning, BF16, ZeRO-3 and at most three epochs on H200. Table 1 reports xLAM-2-3B at 56.00% BFCL multi-turn; Table 2 reports 38.2% overall on tau-bench. Neither transfers as a LifeMate score or a two-T4 throughput promise. This supports coverage and verified trajectories, and contradicts the claim that split rows necessarily prevent strong tool use.
+
+The [official ActionStudio full-training example](https://github.com/SalesforceAIResearch/xLAM/blob/a88aa3aeddbc2d7d6aa7a87687d1a085c34e2aec/actionstudio/examples/trainings/sft_bf16_single_pods.sh) sets LR 5e-6 and ZeRO-3; its [LoRA example](https://github.com/SalesforceAIResearch/xLAM/blob/a88aa3aeddbc2d7d6aa7a87687d1a085c34e2aec/actionstudio/examples/trainings/sft_lora_bf16_single_pods.sh) sets LR 5e-5 and attention projections. These are examples, not proof of the exact published model recipe or an optimal LR for our adapters. The [3B model card](https://huggingface.co/Salesforce/xLAM-2-3b-fc-r) lists CC-BY-NC-4.0; repository Apache-2.0 does not establish unrestricted model eligibility. No new model is downloaded or selected.
+
+→ Does not change: G1 recipe. Changes interpretation: complete coverage and measured optimization matter; row shape and epoch count alone do not establish fit.
+
+## R-2.5 — Schema generalization and masking
+
+[Hammer v1](https://arxiv.org/html/2410.04587v1), Table 2, reports 76.05% BFCL overall for 4B; Table 5 reports academic function-plus-argument F1 42.25→71.35 against its base. Figure 5 describes a masking tradeoff: more masking helps cross-task generalization but slows same-task learning. These are different benchmarks and do not predict a LifeMate gain.
+
+The [official training script](https://github.com/MadeAgents/Hammer/blob/ff415d9998180b5a68bbfdda3309ec04b472fb49/scripts/train.sh) uses all-target LoRA rank32, LR 5e-5 and one epoch. The [data processor](https://github.com/MadeAgents/Hammer/blob/ff415d9998180b5a68bbfdda3309ec04b472fb49/train/data_processing.py) repeats data three times and masks approximately two thirds. Consequently, “one epoch” does not mean one exposure per original example. Our 30% share is a conservative project choice, not Hammer's documented optimum.
+
+→ Does not change: G1 masking share or gates. G2 priority remains varied wording and verified semantics. The current full-U2 G1 mix overlaps the U11 family partition, so U11 results cannot be presented as clean held-out generalization. A152/H150 remain the fixed clean gates; reuse the existing family holdout only with a disjoint corpus.
+
+## Remaining research queue
+
+R-2.2 hybrid training/precision, R-2.3 feasible verifiable-reward learning, R-2.4 inference rule/latency constraints, R-2.6 further ASR evidence, R-2.7 teacher selection and R-2.8 additional high-ceiling ideas remain open. Current primary model/source pins for the teacher are already in SOURCES and work/v20. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
