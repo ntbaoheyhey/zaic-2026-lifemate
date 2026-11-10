@@ -689,3 +689,17 @@ All509archived actual-call, observation and reference-state-hash receipts match,
 The selected complete trajectories contain1690native decisions and2,787,496tokens. Exact request/argument signatures cover489of783, so full value and state diversity is not preserved and no quality equivalence is claimed.
 Combined with the unchanged B36six-hundred-gold scenario and19B1variants, the illustrative125percent-plus-two-hour estimate remains18.38-21.00hours. It still fails the slower twenty-hour planning condition.
 Future scope decisions require valid R2 timing and promotion, as well as value/state coverage and known-defect checks. The current R2 data, gates and pending manifest-repair decision are unchanged.
+
+## B39 full native gold rendering
+All931eligible gold sources and2850decisions re-render byte-exact to the pinned historical no-demo corpus,including prompt,target,token counts,source,step and terminal fields. Every target passes the real native parser;maximum context is9602tokens with no truncation orheldout overlap. Archived verified observations are reused;no model is loaded ornew corpus exported.
+The first local setup stopped on an absent optional generation-config file;the pinned tokenizer im_end EOS used by current conversion reproduces every stored target. This closes the render-parity uncertainty in B34,but does not establish whole-goal semantic correctness.
+
+## U17 grounded values lost by structural reduction
+The294missing exact request/argument signatures include268whose only call differences are typed entity IDs observed in earlier actual results. The remaining26change two habit-log dates derived from visible current_time;these are today-date targets,not booking dates.
+Eleven deterministic difference categories are manually reviewed;both original tasks in each category have supported whole goals and arguments. Current date differs in all294comparisons;habit last_logged and backing transit trip dates also vary in their groups.
+This is a census of lost target signatures,not all943omitted sources orproof of state equivalence. ID normalization describes reference roles but does not demonstrate model invariance. U16cannot be adopted as equivalent training on these results alone;no tasks,targets orR2inputs change.
+
+## B37 known original-label defects
+The documented heater-refresh omission is present in both931gold B36scenarios and absent from the600gold scenario and frozenR2. It is traced to the prior whole-goal review and explicit reread audit,not to model predictions.
+The B1transformed role mismatch and four B8withdrawal-register failures are augmentation defects;they do not justify marking their original labels defective. No targets orscope lists are edited,and no exclusion is silently adopted.
+Absence of this one known flag does not certify unreviewed gold. Any later full-gold recipe must resolve the known omission prospectively,retain whole sources,and still pass R2promotion and the budget ladder.

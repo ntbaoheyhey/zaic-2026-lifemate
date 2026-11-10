@@ -51,3 +51,5 @@ B36threefixedscope scenarios do not pass slower20hplanning including125percent e
 U15rejects request-only505scope:4actioncontracts lost whileASKretained despite39families. B36size estimates remain historical planning only. Any future selection must retain evidence-conditioned contracts;R2 unchanged,0newtasks,0activeGPU.
 
 U16 structural selection passes509archived receipts and preserves488request/actioncontracts. It preserves only489of783exactargument signatures;not adopted fortraining. R3scope still lacks conservative20hfit and validR2promotion. NoactiveGPU;pendingmanifestdecision unchanged.
+
+B39fullgold render parity passes2850decisions;B37known omission affects931gold scenarios only. U17lost268groundedID/26habit-date signatures,11category reviews;U16stillnottraining-equivalent. NoactiveGPU;pendingmanifestapproval and frozenR2 unchanged.

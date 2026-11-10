@@ -82,8 +82,8 @@ U15 | U | >=10coverage bucket,unmeasured gain | CPU | REJECTED | Request-only505
 U16 | U | >=10coverage bucket,unmeasured gain | CPU | DONE | 509sources preserve488contracts/39families/11apps,509exact archived receipts;489of783argument signatures only,no value/state equivalence.
 
 R2-MANIFEST | U+B | enables approved pilot | <=4 GPU-h | BLOCKED ON USER | Existing request for one corrected-manifest attempt remains pending; do not ask twice or launch automatically.
-U17 | U | >=10 coverage bucket, gain unmeasured | CPU | OPEN | Census grounded value and state variants lost by U16; distinguish fixture-ID differences from behavioral differences using existing tasks only.
-B37 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Compare prospective B36 gold source lists with previously documented original-label defects; exclude augmentation-only failures from this audit and never edit targets.
+U17 | U | >=10 coverage bucket, gain unmeasured | CPU | DONE | 294lost signatures:268groundedIDs,26habit today-date;11categories reviewed,no value/state equivalence;all omitted-state census next.
+B37 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | Known original omission in both931gold scopes,absent600gold/frozenR2;augmentation-only failures separated;no repair orfull semantic certificate.
 B38 | B | enables bounded R3 | CPU, then valid timing | OPEN | Inspect pinned trainer traversal and checkpoint rounding for 50/75/100/125 percent; derive exact exposure before applying a future valid throughput estimate.
-B39 | B | enables aligned complete-source training | CPU | OPEN | Check full eligible gold native rendering against the pinned historical corpus; B34 verified only259overlapping byte-identical decisions and all source counts.
+B39 | B | enables aligned complete-source training | CPU | DONE | All931sources/2850decisions byte-exact,2850parser checks,max9602tokens;semantic correctness remains separate.
 B40 | B | enables unchanged training objective | CPU | OPEN | Verify group/parent/variant loss normalization for a prospective whole-source expansion using the existing formula; no new weight knob or active R2 change.
