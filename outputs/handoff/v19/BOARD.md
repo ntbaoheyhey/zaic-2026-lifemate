@@ -1,6 +1,6 @@
 # v19 BOARD
 
-Session remains PAUSED outside the user-authorized v19.2a status/collection task. All LifeMate schedules remain paused. Stop after the v19.2a report.
+Session RESUMED by explicit v19.2b user instruction on 10 November. The single v19 schedule is active every 15 minutes in the current chat; 14 legacy schedules remain paused.
 
 
 Promotion is fixed before runs: public >=33.25, A152 >=34.393463, zero execution errors and S2 disaster limits against a035. Gains +0.6 to +1.2 need independent confirmation; gains >+1.2 promote directly. Public usage: two preregistered alpha files on 10 November; no new alpha tries after these without new evidence.
@@ -38,3 +38,7 @@ Promotion is fixed before runs: public >=33.25, A152 >=34.393463, zero execution
 | F-C44-grounded | Original31/44 includes3 multi-call protocol failures,6 missing retrieval steps and4 invented values/writes;enforce one-call boundary and visible grounding in development teacher | Exactly original44 tasks and verifier;>=40/44 accepted,all11 apps,0 forbidden inputs;<=1GPUh hard cap and totalpilot<=4GPUh;no task replacement or training;pass permits asking for scale approval only | COMPLETE REJECTED34/44<40;all11apps;44independent call/hash replays;0protocol failures;6missing reads,2invented times,2unrequested writes;0.392119GPUh;no scale/training or further teacher retry without new evidence |
 
 | F-E-visible-grounding | Existing a035 replay changes0/337calls;two prior history candidates | R0 requires a demonstrated general value-repair opportunity before GPU | NO ELIGIBLE GPU:quantity and room name already correct;second room omitted;0/2 value repairs;no wider thresholds or per-ID rules |
+
+| U2-program-pilot50 | Train data lack 11 public-only apps; typed generated tasks avoid teacher-yield failures; train-gold clarification convention must be derived first | Exactly50 tasks;50/50 successful reference executions;11/11 apps;20 accepted trajectories selected by SHA256(id),manual naturalness/intent/arguments/clarification audit >=18/20;no public sample inputs;scale only after E2 text and existing user approval | PRE-REGISTERED; CPU only; no training/public run |
+| U1-convention-audit44 | Planner v19.1 correction prioritizes accepted-set precision over raw teacher yield; v19.2b removes unsupported blanket read-before-ask | Harden existing verifier using train-gold convention;reverify unchanged44;hash-select20 accepted;precision>=18/20,yield>=60%,11/11apps;exact writes and effects;no invented values or unrequested writes | PRE-REGISTERED before re-verification; CPU only; no teacher retry |
+| U3-U11-calibration120 | Independent invented unseen-app panel may screen coverage cheaply | Freeze120 tasks never used in training;require strict score a100<a050<a035,0 execution errors;<=0.5 GPU-h total only if cheap throughput evidence supports full calibration;failure means panel cannot select models | PRE-REGISTERED CPU build; GPU NOT YET ELIGIBLE |
