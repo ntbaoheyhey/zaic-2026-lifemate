@@ -86,3 +86,5 @@ U28passes39visible classifications/15ASKfields/18typedreferences;9immediateASKfa
 B53adds12whole-goal original reviews/21calls/0errors;R2gold60whole/13partial/14unreviewed. NoR2change orGPU;correctedmanifest request stays pending.
 
 B55 completes all87frozen original R2whole-goal reviews:27additional parents,57calls,0errors,0newflags. No model/gate/recipe change; corrected-manifest attempt still awaits the existing user decision,0activeGPUclaims.
+
+U29classifies45ASKparents:gold10implicit,synthetic20explicit/15implicit. Four original scalar-choice examples are the only implicit scalar cases in this frozen comparison; no text/recipe changes,0activeGPU.

@@ -117,6 +117,6 @@ B53 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | 12wholegoal 
 U28 | U | >=3 clarification bucket, gain unmeasured | CPU | DONE | 39classifications/15ASKfields;7choices+2privatefacts and6ambiguouslookups;18typedreferences;noR2change.
 B54 | B | >=3 conditional completion bucket, gain unmeasured | primary sources | OPEN | Research preservation of negative branches and terminal decisions in complete-trajectory SFT;derive a bounded existing-data check without reopening first-token diagnostics.
 
-U29 | U+B | >=3 implicit clarification bucket, gain unmeasured | CPU | OPEN | Compare explicit missingness cues in existing synthetic ASK and reviewed original R2ASK; use fixed existing records only,no utterance rewrites or modelrun.
+U29 | U+B | >=3 implicit clarification bucket, gain unmeasured | CPU | DONE | All45ASKparents classified:gold10implicit,synthetic20explicit/15implicit;no synthetic implicit scalar omissions,no rewrites orR2change.
 
 B55 | B | >=10 complete-goal bucket, gain unmeasured | CPU | DONE | Census27remaining originals passes57calls/0errors;all87frozen originals reviewed,no newflags orR2change.
