@@ -6,6 +6,9 @@ from v19_rollout_sampling import SamplingConfig, TrainingSampler, generation_see
 
 try:
     import torch
+
+    if not hasattr(torch, "Tensor") or not hasattr(torch, "random"):
+        torch = None  # Another CPU-only suite may have installed a torch stub.
 except ImportError:
     torch = None
 
