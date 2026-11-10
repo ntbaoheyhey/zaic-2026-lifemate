@@ -13,7 +13,7 @@ B4 | B | >=10 | depends on B2 | BLOCKED | No preference pilot before verified pa
 A1 | A | 5-10 | source reading/CPU | CLOSED | CurrentAPIreturns1;oldR6agent-1.25/C8A152-2.4452;no new alternatives or slot evidence,noGPU/retry.
 
 U4 | U | >=10 | <=1GPUh+CPU | REJECTED | Timeout;1586unique,manual14/20<18,pairedR2family12/39;no retry.
-R2 | U+B | >=10 | CPU then <=4GPUh | BLOCKED | Paired corpus failed;original-only480decision/39family proposal CPU-verified,user decision pending;no launch.
+R2 | U+B | >=10 | <=4GPUh | RUNNING | User YES original-only480decisions/39families;acc9 submitted15:05VN;complete-final/no-skips then A152/public;no automatic continuation.
 B6 | B | >=10 | CPU | DONE | 172history-ID candidates;20/20original andrenamed replays,22IDs/33calls;noR2change;reserve for separately registered later recipe.
 B7 | B | >=3 | CPU | DONE | TRAIN73no-call/115terminal asks;40/40replay+review;no-call includes5reasons;R2unchanged.
 

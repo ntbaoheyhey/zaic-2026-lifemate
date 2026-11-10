@@ -35,3 +35,5 @@ B10CPU reserve passes18/18replays and9/9manual required-value contrasts,4tools/8
 B11preserves CALL for9history-time controls,9/9replayandmanual,16currentcalls. No naive missing-time augmentation andno frozenR2change.
 
 Paired R2 blocked:paraphrase manual14/20<18 and familycoverage12/39. Finalizer/launcher must not run. Separate original-only480decision candidate passes CPU checks but awaits user decision. acc10 RUNNING checked14:58VN;ETA15:19original estimate.
+
+User explicitly approved original-only R2;acc9 v193-r2-original-pilot-01 launched version1,private and shared with team. Frozen480decisions/60updates,39families/11apps;all-layer rank64,10800training/14400total seconds. No automatic continuation;retain every checkpoint remotely;only complete final/no-skips eligible for A152 then public. Failed paired recipe remains rejected.

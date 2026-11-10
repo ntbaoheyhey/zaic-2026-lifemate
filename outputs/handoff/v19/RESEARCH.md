@@ -447,3 +447,5 @@ Of65frozenR2parents,39have lexical candidates and24pass first-candidate review;1
 Reject batch and block paired R2. No retry,training launch or quality claim. Preserve all attempts and reviews.
 Separate original-only proposal retains87gold/19B1/65U2parents:480decisions,60updates,1.851Mtokens,39TRAIN families/11apps. All480token counts and equal240/240loss mass verified;zero heldout overlap. User decision requested before any launch;failed recipe unchanged.
 Evidence:paraphrase-v193-01/terminal-audit.json,manual-audit.json;r2-mix-v193-01/manual-selection.json;r2-original-proposal-v193-01/cpu-audit.json.
+
+User decision at2026-11-10T15:07:00.076248+07:00:YES to original-only R2. CPU-ready480decision corpus frozen as7b54c0422bc53fdc;configafc650217bccf316;notebook15c56b319fe4a733. Submitted acc9 within4GPUh;no paraphrase included. This changes the tested data recipe prospectively under explicit approval,not the prior paraphrase acceptance gate.
