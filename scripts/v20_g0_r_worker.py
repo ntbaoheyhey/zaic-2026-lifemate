@@ -17,6 +17,44 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
+def restore_flat_r2(inputs, stage, spec):
+    """Restore an explicitly transferred final adapter with unchanged byte pins."""
+    runs = [
+        p
+        for p in Path(inputs).rglob("r2-run.json")
+        if sha(p) == spec["training_run_sha256"]
+    ]
+    if len(runs) != 1:
+        raise ValueError(f"Require one pinned flat R2 source; found {len(runs)}")
+    source = runs[0].parent
+    checkpoint = spec["checkpoint"]
+    import re
+
+    if not re.fullmatch(r"checkpoint-\d{6}-\d{6}", checkpoint):
+        raise ValueError("Invalid pinned R2 checkpoint name")
+    files = {
+        "r2-run.json": ("run.json", spec["training_run_sha256"]),
+        "r2-progress.json": (checkpoint + "/progress.json", spec["progress_sha256"]),
+        **{
+            name: (checkpoint + "/" + name, spec["adapter_sha256"][name])
+            for name in ("adapter_config.json", "adapter_model.safetensors")
+        },
+    }
+    for name, (_, expected) in files.items():
+        if not (source / name).is_file() or sha(source / name) != expected:
+            raise ValueError("Transferred R2 artifact changed: " + name)
+    training = Path(stage) / "restored-r2-training"
+    training.mkdir()
+    for name, (relative, _) in files.items():
+        target = training / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            os.link(source / name, target)
+        except OSError:
+            shutil.copyfile(source / name, target)
+    return training
+
+
 def resolve_input(inputs, stage, panel_pin, release_pin, archive_pin):
     candidates = [
         p.parent.parent
@@ -96,14 +134,17 @@ def main():
         source, package, plan["metadata"], plan["files"], plan["file_pins"]
     )
     spec = plan["r2_spec"]
-    runs = [
-        p
-        for p in inputs.rglob("run.json")
-        if p.parent.name == "training" and sha(p) == spec["training_run_sha256"]
-    ]
-    if len(runs) != 1:
-        raise ValueError("Require one pinned complete R2 training run")
-    training = runs[0].parent
+    if plan.get("r2_flat_input"):
+        training = restore_flat_r2(inputs, stage, spec)
+    else:
+        runs = [
+            p
+            for p in inputs.rglob("run.json")
+            if p.parent.name == "training" and sha(p) == spec["training_run_sha256"]
+        ]
+        if len(runs) != 1:
+            raise ValueError("Require one pinned complete R2 training run")
+        training = runs[0].parent
     # Install in setup; model inference is offline in the child process.
     pins = plan["runtime_packages"]
     with (work / "install.log").open("x") as log:
