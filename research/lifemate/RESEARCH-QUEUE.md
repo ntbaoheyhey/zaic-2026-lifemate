@@ -108,4 +108,4 @@ U24 | U | >=3 state-grounding bucket, gain unmeasured | CPU | DONE | Frozen23gua
 B49 | B | >=10 label-quality bucket, gain unmeasured | CPU | DONE | 12/12wholegoals supported,12fresh/prior exactcallhash,0errors;R2gold31whole/16partial/40unreviewed;noR2change.
 U25 | U | >=3 clarification bucket, gain unmeasured | CPU | CHECK NOT PASSED | 89of268listresults include unrelated thirdentity,4inR2;no demonstrated wrongASK;retain check,U26groups followup.
 B50 | B | >=10 completion bucket, gain unmeasured | CPU | OPEN | Inventory visible-state conditional requests among remaining original gold reviews;distinguish omitted actions from unsupported premises before future scope.
-U26 | U | >=3 clarification bucket, gain unmeasured | CPU | OPEN | Same268existing ambiguous components;count requested duplicate entity groups separately from unrelated distractors;no targetrepair/R2change.
+U26 | U | >=3 clarification bucket, gain unmeasured | CPU | DONE | 268/268requested duplicate groups/0violations;89unrelated distractors explainU25flags;originalreportpreserved,noR2change.

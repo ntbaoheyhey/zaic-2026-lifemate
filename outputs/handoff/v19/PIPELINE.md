@@ -72,3 +72,4 @@ U22 verifies234compositions structurally and12whole-goal reviews;78have terminal
 U23 confirms677visible action guards with0unknown provenance, but all9predicate families are one-sided;123absence checks remain internal-only. No newtasks, R2change orGPU; manifest decision remains pending.
 B48 distinguishes unknown actor premises from evaluator-state matches;B49supports12/12frozenoriginals with20calls and0errors. R2gold31whole/16partial/40unreviewed;noR2change/GPU;manifest decision pending.
 U24preserves9one-sided observed predicates in23frozen actions. U25literal two-row check flags89/268 due to an extra unrelated pantry/habit entity;4inR2. No demonstrated wrongtarget;U26candidate-group followup registered, noR2change orGPU.
+U26passes268/268requested duplicate groups andcorrectterminalASK;89unrelated distractors explain allU25flags. Frozen15parents include4distractors;no demonstrated wronglabel,targetrepair orR2change.

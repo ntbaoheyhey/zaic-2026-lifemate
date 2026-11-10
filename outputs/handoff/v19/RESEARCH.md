@@ -802,3 +802,8 @@ The missing failing branches originate in the existing generator pool, not solel
 The literal two-row lookup check passes179of268 ambiguous components and flags89:45pantry and44habit, including4frozenR2sources. All268 retain correct archived receipts; no ASK-order or wrong-field failure appears.
 Inspection shows both list tools return an additional unrelated item alongside two identical requested-name entities. Four reviewed examples preserve the actual ambiguity: the unrelated item does not choose between the duplicate requested entities. This is a limitation of the check, not evidence of89wrong targets.
 Keep the original report and its failed structural gate intact. Pre-register U26 to group the earlier visible lookup by exact non-ID attributes, then require exactly one two-ID group whose name appears in the visible request and the correct terminal ASK. Count unrelated distractors separately; no target repair or frozenR2change.
+
+## U26 requested candidate groups versus unrelated lookup entities
+All268existing ambiguous components contain exactly one pair of distinct IDs with identical non-ID attributes and a shared name present in the visible request. Every pair precedes the correct terminal ASK; no later component write occurs.
+179lookups return only the pair;89return the pair plus an unrelated item. Fifteen frozenR2sources are included, four with a distractor. The extra pantry/habit rows account for every U25flag; no observed incorrect ASK or source change follows.
+U25's original check/result remains preserved, and U26's separately registered grouping criterion passes. These structural checks and the six existing family reviews do not certify every utterance or a learned clarification gain.
