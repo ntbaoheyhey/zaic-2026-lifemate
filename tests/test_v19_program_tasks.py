@@ -49,7 +49,7 @@ class ClarificationContractTests(unittest.TestCase):
 import copy, json, sys
 from pathlib import Path
 from v19_program_tasks import build
-from v19_synthetic import load_runtime, verify
+from v19_synthetic import digest, load_runtime, verify
 root, out = map(Path, sys.argv[1:])
 report = build(root/'public_test_tools_catalog.json', root/'zaic_tools', out/'pilot', 'u2pilot')
 assert report['execution_pass'] == 50 and len(report['apps']) == 11
@@ -88,6 +88,29 @@ assert all(t['purpose'] == 'heldout_never_train' for t in h)
 assert not {t['id'] for t in tasks} & {t['id'] for t in h}
 assert not {t['visible_input']['request'] for t in tasks} & {t['visible_input']['request'] for t in h}
 assert len({t['visible_input']['request'] for t in h}) >= 100
+(out/'held/freeze.json').write_text(json.dumps({'sha256':{'tasks.json':digest(out/'held/tasks.json')}}))
+scaled = build(root/'public_test_tools_catalog.json', root/'zaic_tools', out/'scale', 'u2scale', heldout=out/'held', count=50)
+assert scaled['execution_pass'] == 50 and scaled['cross_app_tasks'] > 0
+assert scaled['scenario_hashes'] == 50
+s = json.loads((out/'scale/tasks.json').read_text())
+assert s[0]['reference_calls'][1]['arguments']['quantity'] == 3
+assert '3 hộp' in s[0]['visible_input']['request']
+assert len(s[0]['visible_input']['context']['installed_apps']) == 2
+assert all(t['purpose'] != 'heldout_never_train' for t in s)
+for count in (0,1901,True):
+    try:
+        build(root/'public_test_tools_catalog.json',root/'zaic_tools',out/'bad','u2scale',heldout=out/'held',count=count)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('Unbounded scale accepted')
+(out/'held/tasks.json').write_text('[]')
+try:
+    build(root/'public_test_tools_catalog.json',root/'zaic_tools',out/'changed','u2scale',heldout=out/'held',count=1)
+except ValueError:
+    pass
+else:
+    raise AssertionError('Changed heldout manifest accepted')
 """
         with tempfile.TemporaryDirectory() as temp:
             result = subprocess.run(
