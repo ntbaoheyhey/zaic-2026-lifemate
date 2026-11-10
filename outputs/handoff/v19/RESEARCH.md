@@ -418,3 +418,11 @@ Frozen R2has this behavior in1/10gold asking parents and2/35synthetic asking par
 The generator already composes a complete first goal before the sole terminal ask,and the renderer preserves all reachable decisions. No controller bug or missing-target fix is supported;no change to frozenR2.
 Ceiling hypothesis>=10 remains the combined incomplete-task/clarification bucket,not a measured gain from these35sources. If R2does not generalize,prospectively stratify a later recipe by effectful-before-ask parents and test on A152/public;do not rebalance after seeing model predictions.
 Evidence:b9-before-ask-v193-01/report.json,manual-audit.json,r2-synthetic-coverage.json. Next CPU question is linguistic diversity within existing audited TRAIN-family sources;current teacher collection remains first priority.
+
+## A1 ranked ASR alternatives: no new launch evidence
+Ma et al. (arXiv2409.09554v1, sectionsIII/VI) distinguish constrained selection from unconstrained correction; domain-dependent improvements do not forecast Vietnamese tool accuracy. The official Qwen3-ASR wrapper exposes one transcription and selects the first vLLM output. Our Transformers backend likewise decodes only output[0], even with two beams; it does not expose a ranked n-best list.
+Existing R6 TRAIN16 produced13distinct sampled alternatives,3better/10worse transcripts and4oracle-recovered word errors. Actual paired agent score fell29.1667->27.9167,0wins/1loss;the gate failed. Do not relaunch this recipe.
+Existing C8 changed61/149completed request transcripts and improved CER12.4801->11.5127percent,but A152 fell2.4452points versus C1. Do not select speech decoding from CER or repeat C8.
+The5-10point ASR ceiling remains a hypothesis. New ranked-list support would require measured T4 cost under the live30second watchdog; older Mac timings cannot establish it. No new code or GPU is justified.
+Close this cycle. Reopening requires distinct TRAIN-only task-critical slot recovery from ranked alternatives, then a preregistered actual-call quality gate; it cannot delay R2.
+Evidence:a1-nbest-feasibility-v193.json;outputs/v11-r6-agent-train16-01/report.json;outputs/handoff/v17/c8-asr-diagnostic.json;outputs/kaggle/v17-c8-current-asr-beams-a152-01/results/a152-gate.json.

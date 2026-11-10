@@ -10,7 +10,7 @@ E2 | U | enables>=10 | CPU/source reading | DONE | Exact04Nov rule snapshot and 
 E1 | U | >=10 | source reading | DONE | No universal45->90size target;keep>=3000unique request aim/39TRAIN families/currentcap;historycoverage next.
 B2 | B | >=10 | CPU implementation then <=0.5GPUh | DEFERRED | Research/cost done;production deterministic,isolated sampler absent;proposal20parentsx2attempts only after R2critical path;no scale from literature.
 B4 | B | >=10 | depends on B2 | BLOCKED | No preference pilot before verified paired rollouts exist.
-A1 | A | 5-10 | source reading/CPU | OPEN | Estimate n-best ASR and number/date normalization after higher-ceiling data work.
+A1 | A | 5-10 | source reading/CPU | CLOSED | CurrentAPIreturns1;oldR6agent-1.25/C8A152-2.4452;no new alternatives or slot evidence,noGPU/retry.
 
 U4 | U | >=10 | <=1GPUh+CPU | ACTIVE | Collect acc9paraphrases;all rejections,hash20audit>=18,review frozenR2parent variants;no retry.
 R2 | U+B | >=10 | CPU then <=4GPUh | ACTIVE | Builder/finalizer prepared;freeze actual corpus after paraphrase audits,then launch before22:00VN.
@@ -22,3 +22,6 @@ B8 | B | >=3 | CPU | REJECTED | Withdrawal20pairs replay40/40but naturalness16/2
 B9 | B | >=10 | CPU | DONE | 115/115ask replays;35effectful-prefix parents;20/20manual independent-goal review;R2has1gold+2synthetic;later recipe needs prospective strata.
 
 U5 | U | >=10 | CPU | OPEN | Count TRAIN-family lexical/slot/paraphrase rejection diversity after teacher terminal;do not increase1994/2000task budget.
+
+B10 | B | >=10 | CPU | OPEN | TRAIN-only known-versus-missing pairs: identify unambiguous required-value deletions,preregister20whole-parent audit before generation;reserve after frozenR2.
+U6 | U | >=3 | CPU | OPEN | After teacher terminal,audit polarity/action-order preservation and near-duplicates;no new unseen-app tasks.

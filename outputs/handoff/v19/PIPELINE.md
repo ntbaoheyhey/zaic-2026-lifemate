@@ -27,3 +27,5 @@ B7census complete:TRAIN73no-call/115terminal asks;40/40replay+manual convention 
 B8withdrawal augmentation rejected at16/20naturalness despite40/40execution;no training export or R2change. CPU corpus audits cannot stand in for model-quality evidence.
 
 B9confirms35TRAINparents with effectful goals before terminalask;frozenR2includes1gold+2synthetic such parents,all targets preserved. Keep current recipe;any future stratum change must be prospective.
+
+A1ranked-ASR closes with noGPU:wrappers supply noalternatives;historical R6/C8 fail agent quality. Next independent CPU work is B10TRAIN ask/act pairs;frozenR2unchanged.
