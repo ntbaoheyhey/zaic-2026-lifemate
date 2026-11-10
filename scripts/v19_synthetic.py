@@ -728,6 +728,11 @@ def verify(task, outcome, catalog):
     """Independent contract: exact writes/effect plus required read evidence."""
     reasons = []
     observations = outcome["observations"]
+    calls = outcome["actual_calls"]
+    if [s["action"] for s in observations] != calls:
+        reasons.append("observation_call_mismatch")
+    if any(c["name"] == "sys.ask_missing_info" for c in calls[:-1]):
+        reasons.append("action_after_terminal_ask")
     if not outcome["completed"]:
         reasons.append("incomplete")
     if any(
@@ -755,7 +760,12 @@ def verify(task, outcome, catalog):
             value.pop("from_lang", None)
         return value
 
-    for action, result in zip(task["reference_calls"], task["reference_results"]):
+    optional_reads = optional_clarification_reads(task, reads)
+    for index, (action, result) in enumerate(
+        zip(task["reference_calls"], task["reference_results"], strict=True)
+    ):
+        if index in optional_reads:
+            continue
         if action["name"] in reads and not any(
             s["action"]["name"] == action["name"]
             and read_result(action["name"], s["result"])
@@ -765,7 +775,6 @@ def verify(task, outcome, catalog):
             reasons.append("missing_required_read")
     # IDs referenced by a write must be grounded in an earlier real result.
     specs = {t["name"]: t for a in catalog["apps"] for t in a["tools"]}
-    observed_values = set()
 
     def strings(value):
         if isinstance(value, str):
@@ -776,6 +785,7 @@ def verify(task, outcome, catalog):
             return set().union(*(strings(v) for v in value))
         return set()
 
+    observed_values = strings(task["visible_input"].get("history", []))
     for step in observations:
         action = step["action"]
         for key, prop in (
@@ -792,6 +802,39 @@ def verify(task, outcome, catalog):
                 reasons.append("ungrounded_id")
         observed_values |= strings(step["result"])
     return {"accepted": not reasons, "reasons": sorted(set(reasons))}
+
+
+def optional_clarification_reads(task, reads):
+    """Apply a trusted task contract, never a policy inferred from predictions.
+
+    Train gold contains both immediate asks and asks after lookup. A lookup is
+    optional only when the contract establishes missing information from visible
+    input already, and the entire trajectory ends in an ask without any write.
+    Ambiguous retrieved records and explicit user-requested reads remain required.
+    Legacy tasks without this reviewed annotation keep the original strict rule.
+    """
+    contract = task.get("clarification_contract")
+    if contract is None:
+        return set()
+    calls = task["reference_calls"]
+    if (
+        not calls
+        or calls[-1]["name"] != "sys.ask_missing_info"
+        or contract.get("ask") != calls[-1]["arguments"]
+        or contract.get("basis") not in {"visible_missing", "retrieved_ambiguity"}
+    ):
+        raise ValueError("Invalid clarification contract")
+    optional = contract.get("optional_read_indices", [])
+    if (
+        not isinstance(optional, list)
+        or any(type(i) is not int or i < 0 or i >= len(calls) - 1 for i in optional)
+        or len(set(optional)) != len(optional)
+        or any(calls[i]["name"] not in reads for i in optional)
+        or (optional and contract["basis"] != "visible_missing")
+        or (optional and any(c["name"] not in reads for c in calls[:-1]))
+    ):
+        raise ValueError("Cannot waive required reads or writes")
+    return set(optional)
 
 
 def solve(task, catalog, env, backend, policy="original"):
@@ -867,9 +910,7 @@ def decode_teacher_completion(tokens, tokenizer, *, stop_at_call=False):
     if not tokens:
         raise ValueError("Empty teacher completion")
     ended = tokens[-1] == tokenizer.eos_token_id
-    text = tokenizer.decode(
-        tokens[:-1] if ended else tokens, skip_special_tokens=False
-    )
+    text = tokenizer.decode(tokens[:-1] if ended else tokens, skip_special_tokens=False)
     if ended:
         return text
     # The decoder must stop on the first complete protocol record, without prose,

@@ -123,6 +123,14 @@ for task in tasks:
  outcome=solve(task,catalog,factory(task),Backend(task),'grounded')
  before=canonical([task,outcome])
  trajectory=verified_trajectory(task,outcome,catalog,factory)
+ heldout=copy.deepcopy(task)
+ heldout['purpose']='heldout_never_train'
+ try:
+  verified_trajectory(heldout,outcome,catalog,factory)
+ except ValueError:
+  pass
+ else:
+  raise AssertionError('Held-out U11 source reached training conversion')
  assert canonical([task,outcome])==before
  assert trajectory['item']==task['visible_input']
  assert trajectory['steps']==outcome['observations']

@@ -26,6 +26,7 @@ def verified_trajectory(task, outcome, catalog, env_factory):
     if (
         task["id"] != outcome["id"]
         or task["app"] != outcome["app"]
+        or task.get("purpose") == "heldout_never_train"
         or outcome.get("failure")
         or not verify(task, outcome, catalog)["accepted"]
     ):
