@@ -59,6 +59,20 @@ The exact [vLLM 0.33.0 implementation](https://github.com/vllm-project/vllm/blob
 
 → Changes: G2-b data recipe and pilot only. Does not change: numerical gates, account cap, teacher model, G0/G1 recipe, ASR, inference or BEST. R-2.3 remains queued after this repair.
 
+## R-2.3 — Verifiable rewards within the actual budget
+
+**Decision: do not start an online RL stack for G3. Preserve conditional offline G2-d; it remains inactive because Qwen3-2507 has not passed G0.** A state-hash reward is useful supervision, but it does not establish that online optimization fits two T4s and a four-hour pilot.
+
+[ToolRL v1](https://arxiv.org/html/2504.13958v1), Table 1, improves Qwen2.5-3B BFCL overall 33.04 to 52.98, while multi-turn accuracy remains 3.75%. Table 8 and Appendix B specify two A100-80GB GPUs, batch512, four rollouts, LR1e-6 and 15 epochs. The [pinned official script](https://github.com/qiancheng0/ToolRL/blob/8cee13ec0ca72f0461da372a93a6fd8140dbb840/examples/grpo_trainer/run_grpo.sh) agrees on these settings. Counter-evidence: the large overall gain is mostly not multi-turn capability, and that hardware/recipe does not demonstrate a <=4h T4 implementation.
+
+[Tool-N1 v1](https://arxiv.org/html/2505.00024v1), section 5.1, reports 32 H100-80GB GPUs. Table 3 prefers binary reward over its partial-credit variants, unlike a universal claim that denser rewards must help. Its [official launcher](https://github.com/NVlabs/Tool-N1/blob/f9b48492c7894dcdfeb0431def8bda24249a4e9c/qwen_rl.sh) specifies eight GPUs, batch1024, LR1e-6 and seven epochs; this example is not the same as the published cluster. Neither is a measured 4B/two-T4 result. Keep our full state/call verification rather than inventing partial-credit gates.
+
+The directly relevant [IRC v1](https://arxiv.org/html/2604.02869v1), Table 5, reports Qwen3.5-4B airline pass rate 63.8 to 66.7 (+2.9), using eight H20-96GB GPUs (section 5.2). Counter-evidence in Table 6: naive dense rewards reduce it to57.3; later variants also change LR, matching and prompts, so isolate no universal reward effect. Table 6's68.0 endpoint differs from Table5's66.7 summary. The fetched paper and targeted search did not identify a direct official implementation URL. These results support reward caution, not a LifeMate gain or a short-budget reproduction.
+
+For optional G2-d, the current clean 1,243-source G1 partition at K=4 requires 4,972 completed rollouts. Even ignoring setup and SFT, a three-hour cap requires effective throughput >=0.46037 rollouts/s (2.172s amortized per rollout, including any batching). This is a necessary arithmetic condition, not an added gate or a prediction from the slower MoE teacher. A152/H150 ancestry must remain excluded while G1 is the clean gate. Measure throughput only from an already authorized completed stack; do not start a latency-only run. Existing teacher G2-c and verified program data supply the currently runnable alternative.
+
+→ Does not change: G1/G3 recipe, fixed rewards or gate numbers. Confirms: no online RL investment now; G2-d retains its original base prerequisite and <=3h cap. The next decision depends on G0 and wording-pilot evidence.
+
 ## Remaining research queue
 
-R-2.3 feasible verifiable-reward learning, R-2.4 inference rule/latency constraints, R-2.6 further ASR evidence, R-2.7 teacher selection and R-2.8 additional high-ceiling ideas remain open. Current primary model/source pins for the teacher are already in SOURCES and work/v20. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
+R-2.4 inference rule/latency constraints, R-2.6 further ASR evidence and R-2.8 additional high-ceiling ideas remain open. R-2.3 is decided above; R-2.7 awaits its fresh wording pilot. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
