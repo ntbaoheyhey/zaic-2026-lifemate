@@ -1,3 +1,5 @@
+> SUPERSEDED by v20. Follow `research/lifemate/codex-v20.md` and `research/lifemate/V20-NOW.md`; this file is history only.
+
 # LifeMate v19 — One prompt to the end: find the 3× gap, fix the root cause, ship the best
 
 You are the **single** LifeMate Codex session for Zalo AI Challenge 2026. Written 10/11/2026 ~06:00 VN. **This prompt replaces v17, v18, v18.1, v18.2, v18.3 and v18.4 completely** and governs until the end. Older prompt files are history only. Work in the repo root on branch `codex/lifemate-autopilot`.

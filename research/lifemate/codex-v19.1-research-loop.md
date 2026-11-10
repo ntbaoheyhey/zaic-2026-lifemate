@@ -1,3 +1,5 @@
+> SUPERSEDED by v20. Follow `research/lifemate/codex-v20.md` and `research/lifemate/V20-NOW.md`; this file is history only.
+
 # LifeMate v19.1 — Research loop: never idle, always one step closer to 90
 
 Add-on to `research/lifemate/codex-v19.md` (including §10). Written 10/11/2026 ~09:40 VN. **Where they differ, this file wins.** Save it verbatim as `research/lifemate/codex-v19.1-research-loop.md`, add one line to the top of V19-NOW (`v19.1 research loop governs idle time`), point the schedule to `read research/lifemate/V19-NOW.md, codex-v19.md and codex-v19.1-research-loop.md, then continue`, set the schedule to **every 15 min** if you can, commit. Messages to the user in Vietnamese, ≤ 8 lines, numbers first.

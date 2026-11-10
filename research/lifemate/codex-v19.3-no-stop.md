@@ -1,3 +1,5 @@
+> SUPERSEDED by v20. Follow `research/lifemate/codex-v20.md` and `research/lifemate/V20-NOW.md`; this file is history only.
+
 # LifeMate v19.3 — no-stop fix + critical path to R2
 
 Add-on to codex-v19.2b-main.md (+ v19.1 loop). Written 10/11 13:25 VN. Where they differ, this file wins. Save as `research/lifemate/codex-v19.3-no-stop.md`, add it to the schedule's read list and one line at the top of V19-NOW, commit. Messages to the user: Vietnamese, ≤ 6 lines.

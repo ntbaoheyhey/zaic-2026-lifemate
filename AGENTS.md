@@ -1,14 +1,15 @@
-# LifeMate — v19 single session
-- Follow `research/lifemate/codex-v19.md` and `research/lifemate/CHONG-QUEN-CONTEXT.md`. v19 supersedes v17 through v18.4 completely. Preserve unchanged safety rules.
-- Work in the main repo on `codex/lifemate-autopilot`. Edit training code in `.worktrees/train` on `codex/lifemate-train`, commit there, then merge its remote branch into autopilot.
-- Start each turn and after compaction with `research/lifemate/V19-NOW.md`, `outputs/handoff/v19/BOARD.md`, `outputs/handoff/kaggle-claims.json` and the relevant v19 section. Keep NOW at most 12 plain-sentence lines and append FINDINGS after results.
-- Maintain the v19 BOARD, one RESULTS journal line per run, RESEARCH, PIPELINE and SOURCES. Follow the v19 preregistered promotion rule and mandatory primary-source research.
-- Follow GAP-90 Phase A, then ranked F-A through F-F tracks and the v19 gate ladder. No packaging before14Nov12:00 VN. Public aggregate tuning is authorized within preregistered budgets. Never use public predictions as training data or demos, and never tune per ID.
+# LifeMate — v20 single session
+- Follow `research/lifemate/codex-v20.md`; v20 completely supersedes v19 and every v19 amendment. Never launch the superseded scale8 rerun.
+- Work on `codex/lifemate-autopilot`. Edit training code in `.worktrees/train` on `codex/lifemate-train`, commit there, then merge into autopilot.
+- At every turn and after compaction read codex-v20, V20-NOW, the v20 BOARD, shared Kaggle claims, and the last 20 v20 RESULTS/FINDINGS lines in that order.
+- Keep V20-NOW at most 12 short plain lines. One BOARD row per variant, one RESULTS line per run, and one commit per real result.
+- Follow G0 through G3 and the v20 decision-value rule; do not add gates. Evaluate completed checkpoints despite skipped fp16 steps.
+- Exactly one current-chat v20 schedule every 15 minutes; every other LifeMate schedule stays paused. Continue the runnable queue while GPUs work.
+- No packaging before 14 November 2026 at 12:00 VN. Never use public predictions for training or demos or tune per public ID.
 - At most four GPU jobs total, each preregistered with cheap evidence, and one job per account under the shared Kaggle claim lock; one Mac model under `outputs/handoff/mac-model.lockdir`. Leave legacy T053 alone and never use its result. Never cancel or overwrite jobs not started here.
 - Keep Kaggle resources private and remind the user to share with Zalo AI Challenge 2026. No evaluation labels or final states uploaded.
 - Inference is offline with one ToolEnv per sample, actual calls, 30-second watchdog, context at most 16384, LLM below 5B and total below 6B. Verify eligible release date and licence.
 - Keep at least 60 GiB free and preserve protected/BEST artifacts under `research/lifemate/disk-policy.md`; no local intermediate checkpoints.
-- Exactly one hourly v19 schedule in the current chat; all older LifeMate schedules paused. Record every running job before ending a turn. Continue runnable CPU/research work and launch eligible preregistered jobs within the four-job cap before ending. Continue authorized work.
 - No helpers/subagents, browser control, merge to main, force-push, spending, Drive upload or portal submission. The user uploads and submits.
 - Before every code commit run full unittest with LIFEMATE_DATA_ROOT and Ruff. Do not commit data, audio, weights, predictions, secrets, account identities or absolute paths.
 - English prose artifacts; Vietnamese user updates, at most 8 lines for ready ship items, A152 results, BEST changes, missed calendar dates or blockers.

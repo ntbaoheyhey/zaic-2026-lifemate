@@ -1,3 +1,5 @@
+> SUPERSEDED by v20. Follow `research/lifemate/codex-v20.md` and `research/lifemate/V20-NOW.md`; this file is history only.
+
 Session resumed on 10 November; v19.3 and the v19.1 research loop govern.
 One current-chat v19 heartbeat is active hourly; all14legacy schedules remain paused.
 R2scale8 failed before training; corrected82file manifest passes CPU checks.

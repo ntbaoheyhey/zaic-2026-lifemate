@@ -1,3 +1,5 @@
+> SUPERSEDED by v20. Follow `research/lifemate/codex-v20.md` and `research/lifemate/V20-NOW.md`; this file is history only.
+
 # LifeMate v19.2b — main prompt (paste after v19.2a is done)
 
 Add-on to `research/lifemate/codex-v19.md` (+ §10) and `codex-v19.1-research-loop.md`. Written 10/11/2026 ~12:40 VN after an independent audit. **Where they differ, this file wins.** This message is the user's explicit "continue": the 09:37 pause is lifted. v19.2a (job refresh, acc9 S1 cancel, low-alpha collection, a000 conditional row in BOARD) is already done; do not redo it. Save this file verbatim as `research/lifemate/codex-v19.2b-main.md`, also commit `codex-v19.1-research-loop.md` (it is still untracked), put one line at the top of V19-NOW (`v19.2 resume governs; v19.1 research loop governs idle time`), re-enable ONLY the single v19 schedule (every 15 min if possible; keep the 14 legacy schedules paused), point it to `read V19-NOW.md, codex-v19.md, codex-v19.1-research-loop.md, codex-v19.2b-main.md, then continue`. Messages to the user: Vietnamese, ≤ 8 lines, numbers first.
