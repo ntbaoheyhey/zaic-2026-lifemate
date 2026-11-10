@@ -52,10 +52,12 @@ U10 | U | >=3 | CPU | DONE | All65semantic/replay pass;55vs44requests,token-2.49
 B24 | B | >=10 | CPU | DONE | APIGen/ReSTEM and known gold omission show execution/reward insufficiency;preaudit sources and everyretained candidate,no targetrepair.
 
 B25 | B | >=10 | CPU | DONE | Frozen20TRAIN sources semantic20/20,priorreplay20/20;no replacement,targetrepair oractiveR2change.
-B26 | B | >=10 | <=0.5GPUh | ELIGIBLE | R2 terminal;10assembly checks/1584tests;fixed20x2a035one-load sampling;1770s cap;finish B28 then claim/launch.
+B26 | B | >=10 | <=0.5GPUh | RUNNING | acc7 version1;fixed20x2a035one-load sampling;1770s cap;private/groupEditor verified;collect then local replay and semantic gates.
 B27 | B | >=3 | CPU | DONE | 62native decisions,max8294total/101targettokens;allparser parity;no truncation oractiveR2change.
 
 B28 | B | >=10 | CPU | DONE | Sixlocal acceptance contracts/1590integrated tests;reference state separate from proxy1;mandatory semantic review;no upload/export.
 B29 | B | >=10 | CPU | OPEN | Check frozen20rollout source overlap with main200 training and gold duplicates;quantify whether accepted targets add decisions or only ordering,without changingfrozenpilot.
 B30 | B | >=10 | CPU | OPEN | Prepare whole-source native conversion and parent-balanced retention for later accepted rollout candidates;noexport before allgates,activeR2unchanged.
 U12 | U | >=3 | CPU/source reading | OPEN | Analyze identical-name ambiguity fixtures versus discriminating visible attributes;existing39TRAINfamilies only,no newtasks orcurrentR2change.
+
+R2-SCALE8 | U+B | >=10 | <=4GPUh | RUNNING | acc9 freshbase/init_scale8only;extraattempt userapproved;monitor no-skips and collect terminal before evaluation.

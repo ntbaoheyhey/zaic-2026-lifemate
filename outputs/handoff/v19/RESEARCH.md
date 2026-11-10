@@ -586,3 +586,11 @@ Configuration,initial state,RNG,complete actual-call journal,generation completi
 890training and1590integrated tests pass;Ruff passes. Labels/reference states remain local.
 Passing these checks authorizes mandatory whole-goal semantic review only; no corpus export or model-quality claim.
 B26 fixed pilot is now ready after the terminal R2 dependency.
+
+## R2 numerical repair proposal
+The original pilot remains rejected: four skipped optimizer attempts at cursor16 and60successful updates in64attempts. All58updates after that boundary use scale8 without further skips;the failed attempts consume593.495seconds.
+Pinned PyTorch2.11 GradScaler skips nonfinite gradients,backs off scale by0.5,and unscales before optimizer/clipping. Mixed Precision Training section3.2 explains numerical-range loss scaling;this changes numerical scaling rather than the intended objective.
+A separately approved one-attempt repair changes initial_loss_scale128to8,restarts from identical base,and keeps code,pairs,source balancing and seed pinned. CPU rows/config/mass checks pass;only config bytes differ in the prepared payload.
+No numerical equivalence is asserted: failed original attempts consume dropout RNG,and lower scale can change finite-precision rounding.58stable later updates do not prove restart stability or generalization.
+The original one-pilot approval is exhausted;the user explicitly approved up to4additional GPU-hours for this separate attempt. All no-skips/A152/public/S2gates stay fixed;no failed checkpoint is rescued.
+Evidence:r2-scale8-proposal-v193-01/cpu-audit.json,user-approval.json,prepared notebook/preflight. Scale8 repair has no independent points claim;it enables the already-preregistered >=10point coverage/behavior hypothesis.
