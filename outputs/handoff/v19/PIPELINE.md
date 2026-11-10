@@ -106,3 +106,7 @@ B61makes the existing frozen library freshness caveat explicit:2of3prior-fulfill
 B62research supports a native capability/parameter distinction; B63existing-source schema check next. FrozenR2unchanged,0GPU,manifestdecision pending.
 
 B63supports27unsupported native contracts,alloutside frozenR2; no task orsubsetchange. B61freshness uncertainty retained;0activeGPU,existing corrected-manifest request pending.
+
+B64finds no matched same-title refresh control among13eligible library-history originals; B61uncertainty persists. U34decision synthesis next;0GPU,manifestdecision pending.
+
+U34decision table preserves the corrected480row pilot and all gates, with one explicit freshness uncertainty and missing capability/implicit-choice controls. No new launch authorization;0GPU,BESTunchanged. Continue B65/B66/U35/B67CPUresearch while the existing manifest request is pending.

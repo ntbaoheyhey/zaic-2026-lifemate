@@ -4,9 +4,9 @@ R2scale8 failed before training; corrected82file manifest passes CPU checks.
 No GPU claims are active; existing corrected-attempt request awaits user, with no automatic retry.
 R2stays480decisions/39TRAINfamilies/11apps;BESTa035 public32.65 andA15235.093463.
 Unseen-app task budget is2000/2000; no new tasks authorized.
-B63supports27unsupported-capability originals; all27are outside frozenR2.
-U33verifies44independent prefixes/88calls beforeASK;12of12reviews supported.
-B61makes one existing frozen library freshness caveat explicit; no confirmed defect or edit.
+U34-R2-DECISION.md separates exact construction, uncertainty and missing behavioral controls.
+B63supports27unsupported originals,alloutside R2; B64cannot resolve frozen library freshness.
+No public file or model-quality result is produced by these CPUreviews.
 Next1: handle pending manifest decision without duplicate request or automatic retry.
-Next2: U34 synthesize frozenR2coverage and unchanged launch gates.
-Next3: B64 inspect existing TRAIN current-read controls for library freshness.
+Next2: B65 inventory existing action counterparts for frozen implicit scalarASK tools.
+Next3: B66 existing capability-positive counterparts,thenU35coverage research andB67prefix comparison.
