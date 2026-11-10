@@ -1,5 +1,7 @@
 # v19.2 research queue
 
+USER PAUSED at 2026-11-10T18:02:05+07:00. No work or automatic resume until explicit user instruction. All LifeMate schedules PAUSED; see research/lifemate/V19-HANDOFF.md. Historical running entries below are superseded by this handoff.
+
 U2 | U | >=10 | CPU | DONE | Pilot50 and expansion1900 each audit20/20;expansion5170native decisions,max2955tokens,719unique requests;no more unseen-app generation within1994/2000used.
 U3 | U | >=10 | CPU then <=0.5 GPU-h | CLOSED | CLOSED as selector:1/360outcomes,firstsample hardtimeout;no calibration rank,no retry;R2 uses A152+public.
 U1 | U | >=10 | CPU then bounded teacher only if needed | BLOCKED | Reaudit39/44,18/20;known fixture exclusions leave35on10apps;no scale/teacher retry;use U2 as main source.
@@ -8,7 +10,7 @@ B3 | B | >=10 | CPU | OPEN | CPU census:R2synthetic35/65asks,18immediate/17after
 B5 | B | >=10 | CPU | OPEN | R2has15/65synthetic>=3call goals,13cross-app,0history;retain final calls;next TRAIN-history replay viaB6.
 E2 | U | enables>=10 | CPU/source reading | DONE | Exact04Nov rule snapshot and user-authorized catalog/code scope recorded;public examples remain excluded.
 E1 | U | >=10 | source reading | DONE | No universal45->90size target;keep>=3000unique request aim/39TRAIN families/currentcap;historycoverage next.
-B2 | B | >=10 | CPU implementation then <=0.5GPUh | CPU READY | Isolated sampler merged;1575tests+6realTorch contracts;B22fresh env andB23acceptance still required;noGPU.
+B2 | B | >=10 | CPU implementation then <=0.5GPUh | CLOSED | B26firsthardtimeout/all40completionfails;0acceptedrollouts,no retry or scale-up.
 B4 | B | >=10 | depends on B2 | BLOCKED | No preference pilot before verified paired rollouts exist.
 A1 | A | 5-10 | source reading/CPU | CLOSED | CurrentAPIreturns1;oldR6agent-1.25/C8A152-2.4452;no new alternatives or slot evidence,noGPU/retry.
 
@@ -52,12 +54,12 @@ U10 | U | >=3 | CPU | DONE | All65semantic/replay pass;55vs44requests,token-2.49
 B24 | B | >=10 | CPU | DONE | APIGen/ReSTEM and known gold omission show execution/reward insufficiency;preaudit sources and everyretained candidate,no targetrepair.
 
 B25 | B | >=10 | CPU | DONE | Frozen20TRAIN sources semantic20/20,priorreplay20/20;no replacement,targetrepair oractiveR2change.
-B26 | B | >=10 | <=0.5GPUh | RUNNING | acc7 version1;fixed20x2a035one-load sampling;1770s cap;private/groupEditor verified;collect then local replay and semantic gates.
+B26 | B | >=10 | <=0.5GPUh | REJECTED | Firsthardtimeout,1/40outcomes,39unattempted,0candidates;0.104389GPUh;no reload/retry ortraining.
 B27 | B | >=3 | CPU | DONE | 62native decisions,max8294total/101targettokens;allparser parity;no truncation oractiveR2change.
 
 B28 | B | >=10 | CPU | DONE | Sixlocal acceptance contracts/1590integrated tests;reference state separate from proxy1;mandatory semantic review;no upload/export.
-B29 | B | >=10 | CPU | OPEN | Check frozen20rollout source overlap with main200 training and gold duplicates;quantify whether accepted targets add decisions or only ordering,without changingfrozenpilot.
-B30 | B | >=10 | CPU | OPEN | Prepare whole-source native conversion and parent-balanced retention for later accepted rollout candidates;noexport before allgates,activeR2unchanged.
+B29 | B | >=10 | CPU | DONE | Exacthistoricalpins:15/20sources present,22/62native decisions consumed;4whole/7partial sources;49targets seen elsewhere;B26notgeneralization,no pilot change.
+B30 | B | >=10 | CPU | BLOCKED | B26has0acceptedcandidates;no rollout conversion/export or preference recipe can advance.
 U12 | U | >=3 | CPU/source reading | OPEN | Analyze identical-name ambiguity fixtures versus discriminating visible attributes;existing39TRAINfamilies only,no newtasks orcurrentR2change.
 
 R2-SCALE8 | U+B | >=10 | <=4GPUh | RUNNING | acc9 freshbase/init_scale8only;extraattempt userapproved;monitor no-skips and collect terminal before evaluation.

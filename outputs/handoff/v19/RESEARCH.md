@@ -594,3 +594,17 @@ A separately approved one-attempt repair changes initial_loss_scale128to8,restar
 No numerical equivalence is asserted: failed original attempts consume dropout RNG,and lower scale can change finite-precision rounding.58stable later updates do not prove restart stability or generalization.
 The original one-pilot approval is exhausted;the user explicitly approved up to4additional GPU-hours for this separate attempt. All no-skips/A152/public/S2gates stay fixed;no failed checkpoint is rescued.
 Evidence:r2-scale8-proposal-v193-01/cpu-audit.json,user-approval.json,prepared notebook/preflight. Scale8 repair has no independent points claim;it enables the already-preregistered >=10point coverage/behavior hypothesis.
+
+## B29 main200 source overlap
+Five historical source pins match checkpoint200 provenance,including the2450-row training corpus and trainer/dataset code. The8072token cap drops0rows;seed2026 shuffle and cursor1600 reconstruct the consumed prefix without model loading.
+15of20B26parents appear in that corpus;13have some consumed row. Only4sources have all current native decisions consumed,7have some,and9have none;two additional parents consumed only unreachable old post-ask targets.
+22of62native decisions have their exact historical source/step consumed.36canonical same-source targets match the historical corpus,and49of62canonical targets occur somewhere in the consumed prefix.
+Raw completion-string comparisons would incorrectly report0matches because historical targets keep a newline after EOS. Canonical actions/emptyterminal decisions are counted separately;17of62native target strings duplicate another current target.
+B26therefore tests a mixture of seen and unseen TRAIN decisions with different no-demo contexts. Neither successful rollouts nor gold-match rates establish unseen-app generalization;all40attempt and semantic gates remain unchanged.
+Next:ifB26passes,compare candidate actual-call order,observation-conditioned native prefixes and complete-source novelty against this frozen record. No corpus or pilot change was made.
+
+## B26 terminal gate failure
+Only the first of40planned attempts produces an outcome:hardwatchdog30seconds,0actual calls,and initialstate hash unchanged. The one-load policy stops after that worker is killed;39attempts remain unattempted.
+Source review,all130input pins,main/base weight hashes and private sharing match. Startup takes201.995seconds;total wall358.951seconds and account quota delta0.104389GPUhours.
+The all40completion gate fails before candidate/semantic gates;there are0eligiblecandidates and no training export. This is an execution-feasibility rejection,not a score or model-behavior estimate.
+B2sampling is closed for this recipe with no automatic retry/runtime micro-engineering. B30conversion/B4preference are blocked by absent verified rollout data. Continue the approved R2scale8 and CPU data research.
