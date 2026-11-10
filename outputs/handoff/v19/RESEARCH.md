@@ -426,3 +426,9 @@ Existing C8 changed61/149completed request transcripts and improved CER12.4801->
 The5-10point ASR ceiling remains a hypothesis. New ranked-list support would require measured T4 cost under the live30second watchdog; older Mac timings cannot establish it. No new code or GPU is justified.
 Close this cycle. Reopening requires distinct TRAIN-only task-critical slot recovery from ranked alternatives, then a preregistered actual-call quality gate; it cannot delay R2.
 Evidence:a1-nbest-feasibility-v193.json;outputs/v11-r6-agent-train16-01/report.json;outputs/handoff/v17/c8-asr-diagnostic.json;outputs/kaggle/v17-c8-current-asr-beams-a152-01/results/a152-gate.json.
+
+## B10 controlled missing-required-value pairs
+The complete eligible TRAIN/no-history/single-call census for alarm,reminders,unit conversion andenergy alerts yields9parents;all were frozen before edits. Omit only time or numeric quantity,with grammatical cleanup and original speaker register.
+Original gold replays9/9with exact final hashes;9missing-value variants execute native terminal ask only,with no state writes. Manual review9/9finds the remaining intent intact and the target value absent from all visible inputs;no hidden-state inference is allowed.
+The9parents cover4tools and8unique request pairs;three reminders still share the same intent. This is a narrow data feasibility result,not evidence of model improvement or9independent behavior families.
+Keep as a separately audited reserve for a later prospective recipe. FrozenR2,loss weights,640decision plan andGPU eligibility remain unchanged. Evidence:b10-required-value9-v193-01/report.json andmanual-audit.json.

@@ -23,5 +23,7 @@ B9 | B | >=10 | CPU | DONE | 115/115ask replays;35effectful-prefix parents;20/20
 
 U5 | U | >=10 | CPU | OPEN | Count TRAIN-family lexical/slot/paraphrase rejection diversity after teacher terminal;do not increase1994/2000task budget.
 
-B10 | B | >=10 | CPU | OPEN | TRAIN-only known-versus-missing pairs: identify unambiguous required-value deletions,preregister20whole-parent audit before generation;reserve after frozenR2.
+B10 | B | >=10 | CPU | DONE | All9no-history eligible parents,18/18replays,9/9manual;4tools/8unique pairs,reserve only,noR2change.
 U6 | U | >=3 | CPU | OPEN | After teacher terminal,audit polarity/action-order preservation and near-duplicates;no new unseen-app tasks.
+
+B11 | B | >=10 | CPU | OPEN | Test whether clarification depends on visible history: paired deletion must remove every grounding occurrence,otherwise preserve CALL;derive candidates from eligibleTRAIN only,after R2critical path.

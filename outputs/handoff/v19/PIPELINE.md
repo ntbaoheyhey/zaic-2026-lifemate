@@ -29,3 +29,5 @@ B8withdrawal augmentation rejected at16/20naturalness despite40/40execution;no t
 B9confirms35TRAINparents with effectful goals before terminalask;frozenR2includes1gold+2synthetic such parents,all targets preserved. Keep current recipe;any future stratum change must be prospective.
 
 A1ranked-ASR closes with noGPU:wrappers supply noalternatives;historical R6/C8 fail agent quality. Next independent CPU work is B10TRAIN ask/act pairs;frozenR2unchanged.
+
+B10CPU reserve passes18/18replays and9/9manual required-value contrasts,4tools/8unique pairs. No frozenR2change or modelquality claim.
