@@ -89,7 +89,12 @@ B39 | B | enables aligned complete-source training | CPU | DONE | All931sources/
 B40 | B | enables unchanged training objective | CPU | DONE | Rawmass equal;tails4/4/5boost rowcoefficients2/2/1.6;480pilot fullbatches unaffected. No trainer orobjective edits.
 
 U18 | U | >=10 coverage bucket, gain unmeasured | CPU | DONE | 943lost normalizedvisible signatures;allcurrentdate,88habit history,26targetdates;1452exactreceipts;not trainingequivalent.
-B41 | B | enables bounded R3 | CPU | OPEN | Write a prospective complete-source curriculum contract that preserves source loss mass across partial epochs;compare fixed step versus complete-source exposure without changing R2.
-U19 | U | >=10 coverage bucket, gain unmeasured | primary sources | OPEN | Research state-conditioned data selection that preserves grounding and temporal variation under a token budget;two primary sources before any new selection.
+B41 | B | enables bounded R3 | CPU | DONE | Four scopes: source-complete order still leaves unseen sources at50percent and unequal1to2exposure at125percent; define objective horizon, no curriculum adopted.
+U19 | U | >=10 coverage bucket, gain unmeasured | primary sources | DONE | Deita paper/code and ToolSandbox support state-predicate coverage before token-budget selection;39family CPU audit next, no model.
 B42 | B | >=10 complete-goal bucket, gain unmeasured | CPU | REVIEW NOT PASSED | 11/12 supported, 1 uncertain started-versus-completed vacuum premise; 12 exact archived replays, no target repair or exclusion; inspect existing completion evidence before any future scope.
-B43 | B | enables valid future expansion | CPU | OPEN | Define minimum R3-only validator/terminal-step/source-weight contracts from B38/B40;implementation only when a promoted R2 and scope make the change concrete.
+B43 | B | enables valid future expansion | CPU | DONE | Twelve independent R3 contracts derived from current routing/epoch/terminal/resume branches; implementation blocked on promoted R2 and frozen scope.
+B44 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Audit existing original vacuum requests and code for start-versus-complete evidence; no new targets, repairs or R2 changes.
+U20 | U | >=10 grounding bucket, gain unmeasured | CPU | OPEN | Review all39TRAIN family predicates over existing tasks; separate causal date/state effects from raw-string variation before any compact selection.
+B45 | B | enables bounded R3 | CPU | BLOCKED | Compute exact token exposure only after valid R2 timing/promotion and semantic scope; no new budget or optimistic-rate adoption.
+U21 | U | >=3 grounding bucket, gain unmeasured | CPU | OPEN | After U20, audit representative typed-ID provenance against actual observations; no normalization-equivalence claim or new tasks.
+B46 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Census existing source semantic-review coverage and unresolved flags against prospective scopes; distinguish unsupported labels from unreviewed originals.
