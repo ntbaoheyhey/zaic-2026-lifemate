@@ -85,6 +85,20 @@ BEST A152 T4 median16.68094s/p9528.49324s leaves no demonstrated headroom for an
 
 → Does not change: inference, gates, GPU allocation or G1/G3 recipe. Keep nonexecuting schema validation and actual-call accounting. A30 timing awaits the final authorized system.
 
+## R-2.6 — ASR transfer and the actual parameter budget
+
+**Decision: retain ASR2 and the completed Track A verdict. Do not screen Qwen3-ASR-1.7B or repeat visible-context biasing.** This preserves the existing CER≤9.9% and slot-retention gates. All four approved alternatives have already been measured on the same534 clips; their results outrank unrelated leaderboards. None passed.
+
+[Qwen3-ASR v1](https://arxiv.org/html/2601.21337v1), Table5, reports Fleurs-dagger WER10.37 for0.6B versus6.62 for1.7B over eight additional languages including Vietnamese. It is not a Vietnamese-only score or CER on LifeMate. Section2.2 describes learned context biasing, not a measured improvement on our visible-state names. The [official repository](https://github.com/QwenLM/Qwen3-ASR) records the29 January2026 release and Apache-2.0 licensing, consistent with the [pinned1.7B model card](https://huggingface.co/Qwen/Qwen3-ASR-1.7B/tree/7278e1e70fe206f11671096ffdd38061171dd6e5).
+
+Crucially, branding is not the full parameter count. Reusing the existing header inventory, not recounting weights: ASR1.7B stores2,349,217,408 parameters; the earlier tied-head-adjusted lower bound is2,038,052,480. Qwen3-2507 stores4,022,468,096, so even that favorable ASR lower bound gives6,060,520,576, above the strict6B limit before adapters. With the declared Qwen3.5 checkpoint the analogous total is6,697,917,568. Quantization cannot repair this eligibility issue. Source: `model-inventory.json` and the already completed `model-research-v6.md` header analysis. No model download or new count audit.
+
+[PhoWhisper v1](https://arxiv.org/html/2406.02555v1), Table2, reports medium WER4.97 on VIVOS and26.85 on VLSP Task2. Table1 gives843.79 training hours; section2 uses about five epochs and eight A100s. The [official repository](https://github.com/VinAIResearch/PhoWhisper) provides the same results and BSD-3-Clause licence. Counter-evidence is our completed medium CER16.9718%, with worse number retention; small CER20.6803% also fails. WER from read/news benchmarks does not predict task entity retention. These papers do not justify repeating either screen.
+
+Visible context is not unexplored: V16-L3-A152-02 scored28.474311, delta−2.083333 with CI crossing zero; the147 paired complete traces had CER13.176547→13.437857 and broad text-slot recall16/24→15/24. Coverage differs between runs, so these are descriptive, not a fresh causal estimate. No new evidence here reverses that rejection. Preserve all historical outputs and do not re-audit them.
+
+→ Does not change: ASR, G1/G3 recipe or promotion gates. Closes the remaining1.7B eligibility question for both current bases; retains prior context rejection. Other ASR families require distinct evidence and an eligible cheap pilot, not a rerun justified by model names.
+
 ## Remaining research queue
 
-R-2.6 further ASR evidence and R-2.8 additional high-ceiling ideas remain open. R-2.4 is decided above. R-2.3 is decided above; R-2.7 awaits its fresh wording pilot. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
+R-2.8 additional high-ceiling ideas remains open. R-2.4 and R-2.6 are decided above. R-2.3 is decided above; R-2.7 awaits its fresh wording pilot. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
