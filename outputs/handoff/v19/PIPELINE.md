@@ -37,3 +37,7 @@ B11preserves CALL for9history-time controls,9/9replayandmanual,16currentcalls. N
 Paired R2 blocked:paraphrase manual14/20<18 and familycoverage12/39. Finalizer/launcher must not run. Separate original-only480decision candidate passes CPU checks but awaits user decision. acc10 RUNNING checked14:58VN;ETA15:19original estimate.
 
 User explicitly approved original-only R2;acc9 v193-r2-original-pilot-01 launched version1,private and shared with team. Frozen480decisions/60updates,39families/11apps;all-layer rank64,10800training/14400total seconds. No automatic continuation;retain every checkpoint remotely;only complete final/no-skips eligible for A152 then public. Failed paired recipe remains rejected.
+
+R2 terminal tools prepared and syntax checked:PYTHONPATH=scripts:src .venv/bin/python outputs/handoff/v19/collect_r2_original_v193.py,then audit_r2_original_v193.py. Collector enforces terminal claim/version1 and downloads logs/manifests only;retained checkpoints stay remote. Audit checks original corpus/code/base pins and exact60updates/epoch1/cursor0/no-skips;adapter bytes still need verification on evaluation worker before inference. No terminal R2 outputs collected while running.
+
+B17replays931TRAINparents and finds159cross-app equality candidates;manual20has17direct/16whole-supported plus1goldrefreshomission. Keep currentR2frozen;future strata require semantic completeness,not equality alone.

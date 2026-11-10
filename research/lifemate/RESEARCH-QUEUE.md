@@ -30,12 +30,18 @@ B11 | B | >=10 | CPU | DONE | Nineexact-ISO history sources replay9/9,manual9/9;
 
 B12 | B | >=10 | CPU | DONE | 186/186temporalreplays;28exactmatches;manual20finds10direct/derived,10echo/arithmetic/unrelated;no automaticcausal strata orR2change.
 
-B13 | B | >=10 | CPU | OPEN | Annotate causal temporal strata across28TRAINmatch candidates;separate direct transfer,arithmetic and echoes before later recipe;no currentR2change.
+B13 | B | >=10 | CPU | DONE | All28semanticstrata:13direct,2derivedshared,3echo,7arithmetic,2unrelated,1other-slot;R2one directrestore;future reserve only.
 B14 | B | >=10 | CPU/source reading | DONE | ToolSandbox/ToolTalk support dependency annotation;ReAct<=+0.9on4large models,no scaffoldGPU;nextB15actual65U2dependencies.
 B15 | B | >=10 | CPU | DONE | Manual39families/65parents;13compositionsallindependent,0cross-appdataflow;futureTRAINstrata needed;R2unchanged.
 U7 | U | >=10 | CPU | DONE | 44unique/65selectedrequests;484/1452eligiblepool;max7duplicates;no newtasks or teacherretry.
 B16 | B | >=3 | CPU | DONE | 35terminalasks/18immediate;20missing-choice+15ambiguitycomponents,0history;future known-history controls needed.
 
-B17 | B | >=10 | CPU | OPEN | Count eligibleTRAINcross-app ID/result dependencies with semantic audit,not string equality;reserve for later separately registered recipe.
-B18 | B | >=3 | CPU | OPEN | Compare parent-balanced loss mass across known-value/unknown-value/history strata of original-onlyR2;descriptive,no reweighting.
-U8 | U | >=10 | CPU | OPEN | Assess loss of unique utterance coverage under equal-parent sampling;prospective selection alternatives only,no activeR2change.
+B17 | B | >=10 | CPU | DONE | 931replays;159equalitycandidates;SHA20manual17direct/16whole-supported,1goldrefreshomission;noR2change.
+B18 | B | >=3 | CPU | DONE | Planned source multiplier mass byask/nonask and duplicateutterance recorded;not gradients/no reweighting.
+U8 | U | >=10 | CPU | DONE | Largest repeated request7/65syntheticparents;massconcentration quantified;future recipe may balance wording subject to state/behaviorcoverage,activeR2unchanged.
+
+B19 | B | >=10 | CPU | OPEN | Review remaining cross-app candidates by dependency class before any later recipe;do not infer causality from159equalities or change activeR2.
+B20 | B | >=3 | CPU | OPEN | Explicit fresh-read request versus gold omissions:TRAIN-only semantic census;bucket incomplete actions;no target repair without a prospective recipe.
+B21 | B | >=10 | primary sources | OPEN | Execution-feedback small-model data:derive finite20parent rollout proposal afterR2,including whole-task correctness and rejected attempts;no GPU until cheap evidence.
+U9 | U | >=10 | CPU | OPEN | Draft later source-selection objective balancing language,39family coverage and dependency strata within existing1994task cap;freeze only afterR2results.
+R2-EVAL | U+B | >=10 | CPU | OPEN | Prepare in-memory original-base plus final-adapter WiSE evaluation;complete/no-skips and adapter pins first,A152beforepublic;no baked weights.

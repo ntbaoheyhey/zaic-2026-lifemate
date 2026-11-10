@@ -471,3 +471,17 @@ Lookup/cart/checkout families encode state prerequisites;ID-lookup families grou
 65requests contain44distinct strings,21extra duplicate parents,max7identical requests. The1452eligibleTRAIN-family pool contains484distinct requests;ID/state variation does not imply language diversity.
 Keep runningR2frozen. A later prospective recipe can retain verified independent goals while adding reviewed TRAINhistory/cross-app dependencies and known/unknown-value controls;no new unseen tasks or teacher retry from this census.
 Evidence:b15-u2-structure-v193-01/summary.json,family-manual-review.json,parent-structure.json.
+
+## B13/B18 semantic strata and planned loss mass
+All28exact-time-match TRAINcandidates are now reviewed:13direct restoration/cross-app/end references,2derivedshared,3parallel echoes,7arithmetic coincidences,2unrelated matches,1explicitclock whose other slot needs lookup. Only1directrestore parent is in the frozen87gold subset. This is not a census of every temporal task.
+Preserve these semantic annotations for a prospectively registered later recipe. No rule should copy old event endpoints when the requested operation is arithmetic. No currentR2source,weight or target changed.
+B18records source-multiplier mass by ask/non-ask parent and repeated synthetic wording. These planned multipliers do not measure gradient influence or token contribution;use them to describe coverage,not justify post-launch reweighting.
+Evidence:b12-temporal-v193-01/full28-semantic-strata.json;b18-r2-loss-mass.json.
+
+## B17 cross-app dependencies and whole-trajectory quality
+All931eligible TRAINparents replay exactly,with0execution errors and matching final hashes.159have cross-app exact typed scalar matches;125from current results,41from history,46source-target app pairs;13candidate parents are in frozenR2. These overlap counts are not causal-task counts.
+SHA20manual review identifies17parents with a direct matched dependency;16also have a semantically supported whole trajectory. One gold sequence omits an explicitly requested heater refresh while checking only vacuum status; retain this quality flag for future source screening,without changing activeR2.
+The three remaining matches are independent explicit-value reuse,a current write echo whose true source is historical chat text,and a derived time shared by two outputs. Contact IDs,selected bill amounts,calendar locations and historical titles are genuine cross-app transfers in the reviewed subset.
+Exact scalar matching misses embedded message text and arithmetic;it also matches unrelated enum values. Do not promote159candidates into a verified causal stratum automatically.
+Future complete-trajectory selection should combine dependency review with whole-request completeness,including required fresh reads. This attacks the measured incomplete/clarification bucket;>=10point ceiling is a hypothesis,not a measured gain. No new GPU or active-corpus edit follows this census.
+Evidence:b17-cross-app-v193-01/census.json,manual-audit.json;source IDs and full data remain in ignored local evidence only.
