@@ -99,6 +99,18 @@ Visible context is not unexplored: V16-L3-A152-02 scored28.474311, delta−2.083
 
 → Does not change: ASR, G1/G3 recipe or promotion gates. Closes the remaining1.7B eligibility question for both current bases; retains prior context rejection. Other ASR families require distinct evidence and an eligible cheap pilot, not a rerun justified by model names.
 
+## R-2.8 — Observation-dependent cross-app supervision
+
+**Decision: add a CPU-only 50-task G2-a pilot, retaining all existing acceptance rules.** Current `v20_program_tasks.compose` concatenates independently specified actions across disjoint apps. Existing same-app ID reads, history grounding and the battery branch remain useful. Source inspection does not measure the assembled corpus's dependency coverage; no frozen-data census is justified.
+
+[Magnet v1](https://arxiv.org/html/2503.07826v1), Table4, reports BFCL multi-turn12.75 for its initial graph,29.25 with merge/insert and33.38 for full14B SFT. This supports output-to-input links and varied interaction structure, not a predicted4B gain. Counter-evidence: its7B SFT comparison is26.50 against Hammer23.50; the34K-trajectory recipe differs from our hardware and data. No dedicated official implementation was identified in the paper or targeted search; do not substitute an unofficial reproduction.
+
+[ToolACE-MT v1](https://arxiv.org/html/2508.12685v1), Table1, compares equal8000-instance datasets on Llama3.1-8B: multi-turn31.38 with simulation versus40.25 with refinement/verification; removing verification yields32.50. Table2 is cautionary: end-to-end agent accuracy is only8.4 despite34.0 process accuracy. More complex traces do not guarantee state success. The [official2.5 model card](https://huggingface.co/Team-ACE/ToolACE-2.5-Llama-3.1-8B) associates the model with multiple ToolACE techniques and shows a different call format. It neither isolates this paper's checkpoint nor justifies replacing our eligible base or renderer.
+
+**Pilot G2-dependency50, revised by R-1:** five families connect contacts to phone/SMS/notes and calculator outputs to notes, including both outcomes of a conditional write. Resolve later arguments from actual kit results, using invented fixtures and train-app schemas only. Preserve the existing executor, replay hash, family exclusions and hash-selected20-row manual audit>=18/20. Native action/observation supervision only; no latent plans or thinking tokens. CPU cap45minutes,GPU0h. Potential>=5 score points is a hypothesis; only G1/G3 can establish improvement. No expansion before the pilot passes; preserve5095 accepted tasks, G0 priority and the10000-task limit.
+
+→ Changes: G2-a family design and one CPU pilot. Does not change: G0/G1 gates, G1 manifest, inference, ASR, BEST or GPU allocation.
+
 ## Remaining research queue
 
-R-2.8 additional high-ceiling ideas remains open. R-2.4 and R-2.6 are decided above. R-2.3 is decided above; R-2.7 awaits its fresh wording pilot. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
+R-2.8 now proceeds to the preregistered dependency pilot. R-2.4 and R-2.6 are decided above. R-2.3 is decided above; R-2.7 awaits its fresh wording pilot. Research must produce a concrete recipe/data/shipping decision; none authorizes a speculative long run.
