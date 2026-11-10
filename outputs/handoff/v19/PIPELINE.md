@@ -80,3 +80,5 @@ B51 completes25frozen lexical reviews:19real conditionals/18families,63calls/0er
 B52maps27existing conditionals:reserve adds rain-false andtwo predicate domains,not matched taskpairs orproven transfer. Noautomatic expansion,R2change orGPU;manifestrequest stillpending.
 
 U27separates missing choice,unresolved identity andretrievable state;U28will audit39existing representatives without newtasks orblanket read-before-ask. R2manifestdecision pending,0activeGPU.
+
+U28passes39visible classifications/15ASKfields/18typedreferences;9immediateASKfamilies allsignal missingness explicitly. No blanketreadrule orR2change;0activeGPU,manifestdecision pending.

@@ -114,5 +114,7 @@ B52 | B | >=3 conditional data coverage, gain unmeasured | CPU | DONE | 27mappin
 U27 | U | >=3 clarification bucket, gain unmeasured | primary sources | DONE | When2Call+ToolSandbox paper/code distinguish choice,identity andworldstate;U28fixed39review;no blanketreadrule orGPU.
 
 B53 | B | >=10 complete-goal bucket, gain unmeasured | CPU | OPEN | Freeze12SHA-ranked originals among26still unreviewed R2gold;whole visible goal plus fresh/prior replay,unknown separate from wrong;no targetrepair orR2change.
-U28 | U | >=3 clarification bucket, gain unmeasured | CPU | OPEN | AfterU27,freeze existing family representatives and annotate whether missing values are user choices,unresolved identity or retrievable state;no newtasks orprompt rule.
+U28 | U | >=3 clarification bucket, gain unmeasured | CPU | DONE | 39classifications/15ASKfields;7choices+2privatefacts and6ambiguouslookups;18typedreferences;noR2change.
 B54 | B | >=3 conditional completion bucket, gain unmeasured | primary sources | OPEN | Research preservation of negative branches and terminal decisions in complete-trajectory SFT;derive a bounded existing-data check without reopening first-token diagnostics.
+
+U29 | U+B | >=3 implicit clarification bucket, gain unmeasured | CPU | OPEN | Compare explicit missingness cues in existing synthetic ASK and reviewed original R2ASK; use fixed existing records only,no utterance rewrites or modelrun.
