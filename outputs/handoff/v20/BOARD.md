@@ -330,3 +330,5 @@ DECIDED v20.5: restore all69 measured source files directly from the sealed G1 e
 DECIDED v20.5: G1 public runtime is CPU-ready after1722tests/35skips,Ruff and isolated74-file import;training4b50209 merged. Restore measured69-source snapshot,then require actual PASS/FALLBACK_PUBLIC before opaque input staging/private two317sample jobs<=4h each. No public input read,launch,score or promotion. Evidence:work/v208-public/readiness.json.
 
 This can change decision next full-fit recipe: inspect the existing function/parameter masking contract and its focused fixtures because masking is introduced for30% of G1 but absent from the passed G0 fit. Test only a concrete code-level mismatch if found;do not repeat a frozen-data census or launch an unmasked arm without evidence. Preserve running G1/I13.
+
+DECIDED v20.5: retain17accounts because the latest supplied token exactly matches acc17;live authentication00:29VN confirms29.9919975h/0reserved. Preserve passed CUDA/private-group readiness without another registration or GPU probe. Evidence:work/v208-resume-0030/account.json.
