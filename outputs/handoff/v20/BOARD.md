@@ -536,3 +536,5 @@ I18 LAUNCHED privately onacc16 after live source/quota/inventory/claim checks. S
 | I21 ASR-noise continuation | Matched noisy versus clean agent training may improve audio | CPU64clean noisy sources/manual>=18of20;paired A152+3 and>=34.393463,H50>=59.866667,zero errors,no extra timeouts | 0 CPU;conditional2h per arm | FAIL manual10/20<18;127screened candidates all quarantined;0training rows/0GPU;no scale |
 
 DECIDED v20.10: close I21 after fixed semantic audit10/20;numeric-digit and literal filters miss spoken-number loss and corrupted historical user requests. All-turn targets cannot safely be retained. Preserve all artifacts;no GPU,filter relaxation or replacement audit. Evidence:work/v2010-asr-noise/audit-verdict.json.
+
+This can change decision S3 full-epoch evaluation and possible second-epoch launch: bind the already-tested20-output reuse path to exact commands and the remaining8h budget. Reuse all existing CPU/runtime evidence;do not prepare or launch an evaluation before actual epoch CONTINUE,rerun tests,or start an epoch that the measured remaining budget cannot support.
