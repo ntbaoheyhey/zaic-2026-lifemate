@@ -51,3 +51,23 @@ class CacheProbeTests(unittest.TestCase):
         self.panels["cached"].update(complete=True, score=float("nan"))
         with self.assertRaises(ValueError):
             cache_verdict(self.ids, self.panels, self.traces)
+
+    def test_interaction_uses_the_selected_merged_baseline(self):
+        self.panels["merged"] = self.panels.pop("unmerged")
+        self.traces["merged"] = self.traces.pop("unmerged")
+        # Passing against the slower unmerged arm must not pass against I08.
+        for row in self.traces["merged"]:
+            row["elapsed_seconds"] = 9.0
+        with self.assertRaises(ValueError):
+            cache_verdict(self.ids, self.panels, self.traces)
+        result = cache_verdict(
+            self.ids, self.panels, self.traces, baseline="merged"
+        )
+        self.assertEqual(result["status"], "FAIL_CACHE_PILOT")
+        self.assertEqual(result["baseline"], "merged")
+        for row in self.traces["cached"]:
+            row["elapsed_seconds"] = 8.0
+        self.assertEqual(
+            cache_verdict(self.ids, self.panels, self.traces, baseline="merged")["status"],
+            "PASS_CACHE_PILOT",
+        )

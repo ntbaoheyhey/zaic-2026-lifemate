@@ -10,6 +10,7 @@ from pathlib import Path
 
 from submission_runtime import HardWatchdog, run_guarded_samples
 from v20_g0_cuda import FittedGoldSample
+from v208_merge_probe import MergeProbeSample
 
 from lifemate.cuda_cache import CudaPrefixCache
 from lifemate.data import read_jsonl
@@ -24,12 +25,24 @@ class CachedProbeSample(FittedGoldSample):
             raise ValueError("Actual LLM tensors must remain below 5B")
 
 
-def cache_verdict(ids, panels, traces):
+class MergedCachedProbeSample(MergeProbeSample):
+    def __init__(self, settings):
+        if settings.get("merge") is not True:
+            raise ValueError("The interaction arm requires the measured I08 merge")
+        super().__init__(settings)
+        self.backend.prefix_cache = CudaPrefixCache(exact_boundary=True)
+
+
+def cache_verdict(ids, panels, traces, *, baseline="unmerged"):
     """Local quality scoring is required; faster wrong answers cannot pass."""
     if len(ids) != 20 or len(set(ids)) != 20:
         raise ValueError("Require the original twenty unique train sources")
+    if baseline not in ("unmerged", "merged"):
+        raise ValueError("Require a retained I08 baseline")
+    if set(panels) != set(traces) or set(panels) != {baseline, "cached"}:
+        raise ValueError("Evidence must contain exactly the selected pair")
     medians, errors, timeouts = {}, {}, {}
-    for arm in ("unmerged", "cached"):
+    for arm in (baseline, "cached"):
         rows, panel = traces[arm], panels[arm]
         if [row["id"] for row in rows] != ids:
             raise ValueError("Incomplete or reordered paired evidence")
@@ -45,7 +58,7 @@ def cache_verdict(ids, panels, traces):
         medians[arm] = statistics.median(durations)
         errors[arm] = sum(bool(row.get("execution_error")) for row in rows)
         timeouts[arm] = sum(bool(row.get("timed_out")) for row in rows)
-    if medians["unmerged"] <= 0:
+    if medians[baseline] <= 0:
         raise ValueError("Invalid baseline duration")
     cached_samples = sum(
         any(event.get("cached_prompt_tokens", 0) for event in row.get("trace", []))
@@ -53,12 +66,13 @@ def cache_verdict(ids, panels, traces):
     )
     passed = (
         not errors["cached"]
-        and panels["cached"]["score"] >= panels["unmerged"]["score"]
-        and medians["cached"] <= 0.9 * medians["unmerged"]
-        and timeouts["cached"] <= timeouts["unmerged"]
+        and panels["cached"]["score"] >= panels[baseline]["score"]
+        and medians["cached"] <= 0.9 * medians[baseline]
+        and timeouts["cached"] <= timeouts[baseline]
     )
     return {
         "status": "PASS_CACHE_PILOT" if passed else "FAIL_CACHE_PILOT",
+        "baseline": baseline,
         "samples_per_arm": 20,
         "train20_score": {arm: panels[arm]["score"] for arm in panels},
         "median_seconds": medians,
@@ -76,7 +90,7 @@ def run(bundle, base, adapter, output):
     eval_config = json.loads((evaluation / "config.json").read_text())
     ids = config["probe_ids"]
     if not (
-        config["initiative"] == "I09"
+        config["initiative"] in ("I09", "I10")
         and config["training"] is False
         and len(ids) == len(set(ids)) == 20
         and set(ids) <= set(eval_config["panels"]["train100"])
@@ -107,7 +121,17 @@ def run(bundle, base, adapter, output):
         "cuda_attention": "memory-efficient",
         "cuda_dtype": "float16",
     }
-    watchdog = HardWatchdog(CachedProbeSample, settings, startup=600)
+    merged = config["initiative"] == "I10"
+    if merged:
+        settings.update(
+            merge=True,
+            startup_receipt=str(output / "cached-startup.jsonl"),
+        )
+    watchdog = HardWatchdog(
+        MergedCachedProbeSample if merged else CachedProbeSample,
+        settings,
+        startup=600,
+    )
     with RunStore(
         output / "cached.jsonl",
         {
@@ -115,6 +139,7 @@ def run(bundle, base, adapter, output):
             "arm": "cached",
             "status": "running",
             "cache": {"exact_boundary": True, "chunk_size": 512},
+            "inference_transform": "untied-merge-i08" if merged else "unmerged",
         },
         ids,
         resume=False,

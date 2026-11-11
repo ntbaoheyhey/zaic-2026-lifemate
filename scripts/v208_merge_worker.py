@@ -39,6 +39,7 @@ def main():
     probes = {
         "I08": (2700, "v208_merge_probe.py"),
         "I09": (1800, "v208_cache_probe.py"),
+        "I10": (1800, "v208_cache_probe.py"),
     }
     cap, probe = probes.get(plan.get("initiative"), (0, ""))
     if (
