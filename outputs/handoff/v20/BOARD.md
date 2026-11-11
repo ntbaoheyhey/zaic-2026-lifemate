@@ -136,9 +136,9 @@ USER-APPROVED v20.8 (2026-11-11T13:54:42.628040+07:00): supersede lifetime-budge
 
 | Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
 |---|---|---|---:|---|
-| F1 real fit | Ten epochs can test the still-rising B03 fit curve | TF>=95% and train100>=85; TF every epoch, rollout/H50 at4/7/final | 6 | USER-APPROVED v20.8; PREPARING; same100/all-turn/standardJSON; singleGPU |
-| F2 LR sweep | LR4e-4 fits faster than B03 LR2e-4 | Same fit metrics asF1; compare epoch3 and5 | 4 | USER-APPROVED v20.8; PREPARING;5epochs; singleGPU |
-| G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; PREPARING;30%masking; target3epochs within budget; singleGPU |
+| F1 real fit | Ten epochs can test the still-rising B03 fit curve | TF>=95% and train100>=85; TF every epoch, rollout/H50 at4/7/final | 6 | USER-APPROVED v20.8; RUNNING acc12 v20-f1-b-01; same100/all-turn/standardJSON; singleGPU |
+| F2 LR sweep | LR4e-4 fits faster than B03 LR2e-4 | Same fit metrics asF1; compare epoch3 and5 | 4 | USER-APPROVED v20.8; RUNNING acc10 v20-f2-b-01;5epochs; singleGPU |
+| G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; RUNNING acc11 v20-g1-b-01;30%masking; target3epochs within budget; singleGPU |
 
 DECIDED v20.8: reuse existing G0/G1 manifests, clean inference-only evaluation inputs and tested native scoring; implement only epoch fit reporting and the authorized early-stop gate. This can change the G1 continuation and LR decisions; do not rebuild accepted data or repeat completed runs.
 
@@ -151,3 +151,7 @@ LAUNCHED v20.8: F1 v20-f1-b-01 on acc12; live RUNNING 2026-11-11T14:22:13.521471
 LAUNCHED v20.8: F2 v20-f2-b-01 on acc10; live RUNNING 2026-11-11T14:22:13.521471+07:00; private/group Editor verified; cap 4.0h; one visible GPU/process; next status14:35VN. Evidence: outputs/kaggle/v20-f2-b-01/launch/privacy.json.
 
 LAUNCHED v20.8: G1-B v20-g1-b-01 on acc11; live RUNNING 2026-11-11T14:22:13.521471+07:00; private/group Editor verified; cap 12.0h; one visible GPU/process; next status14:35VN. Evidence: outputs/kaggle/v20-g1-b-01/launch/privacy.json.
+
+This can change decision G1 continuation: prepare the local epoch-one scorer and remote-only resumable handoff while the three approved jobs run; preserve exact H15045/A152-zero-error early stop, the original12h attempt cap, and all promotion gates. No inference labels or intermediate weights leave their approved locations.
+
+DECIDED v20.8: use the completed local curve/epoch-one scorer (76fb5b0;1665tests/33skips,Ruff PASS) as soon as light remote evidence is available. CONTINUE at H150>=45 with zero A152 errors is separate from unchanged final G1/public gates; charge continuation to the same12h attempt. Actual startup/training progress remains unmeasured because live logs return404 and running output listings are empty. Evidence:work/v208/scoring-readiness.json.
