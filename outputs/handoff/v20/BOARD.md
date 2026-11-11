@@ -460,3 +460,9 @@ DECIDED v20.10: conditional I18 runtime ready after1776tests/40skips,Ruff and ex
 This can change decision whether constrained tool decoding merits a quality pilot: compare primary-source small-model structural-versus-semantic evidence and existing F1 train residual diagnosis;do not rerun inference or audit frozen data. Reject the idea if existing evidence supports only syntax repair with little local headroom.
 
 DECIDED v20.10: keep native inference after new small-model constraint literature;no grammar pilot without a demonstrated local structural failure mechanism. Existing residual diagnosis reused,0GPU/no repeated audit. Prioritize running S3/I15/I17 and conditional I18. Evidence:work/v2010-decoding/decision.json.
+
+This can change decision I18 full-gate/public readiness: inspect the existing epoch/public handoff against the retained-prefix completion contract. CPU fixtures only if a concrete missing binding is found;do not rebuild prepared inputs or bypass S3/quality gates.
+
+DECIDED v20.10: bind the saved epoch guard and cumulative budget before the generic public-reference helper consumes its inner quality report. Add a local-only preparation bridge; do not change sealed I18 training inputs, inference, numerical gates or the S3 launch condition. Evidence:work/v2010-i18/epoch-public-gap.json.
+
+DECIDED v20.10: use the tested local epoch-public bridge after a measured guarded S/I18 epoch;1779tests/40skips,Ruff PASS,training0f05000 merged. Exact prepared I18 source pins remain unchanged;no runtime rebuild or GPU. Evidence:work/v2010-i18/epoch-public-readiness.json.
