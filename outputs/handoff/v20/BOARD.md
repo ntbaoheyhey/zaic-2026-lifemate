@@ -136,7 +136,7 @@ USER-APPROVED v20.8 (2026-11-11T13:54:42.628040+07:00): supersede lifetime-budge
 
 | Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
 |---|---|---|---:|---|
-| F1 real fit | Ten epochs can test the still-rising B03 fit curve | TF>=95% and train100>=85; TF every epoch, rollout/H50 at4/7/final | 6 | USER-APPROVED v20.8; RUNNING acc12 v20-f1-b-01; same100/all-turn/standardJSON; singleGPU |
+| F1 real fit | Ten epochs can test the still-rising B03 fit curve | TF>=95% and train100>=85; TF every epoch, rollout/H50 at4/7/final | 6 | USER-APPROVED v20.8;COLLECTED FAIL:epoch6 TF95.00998 passes95,train10078.57576<85 with12timeouts;H5026.63333/22timeouts,0errors;loss0.032539;4.927038h<=6;I10 recovery next |
 | F2 LR sweep | LR4e-4 fits faster than B03 LR2e-4 | Same fit metrics asF1; compare epoch3 and5 | 4 | USER-APPROVED v20.8; COLLECTED FAIL:4full epochs,TF89.82036%/train10069.66667<95/85;H509.8;12/23timeouts,0errors;3.135927h<=4;LR winner awaits matched F1;no plateau |
 | G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; B01 CUDA OOM collected0.629645h; B02 RUNNING acc11 from15:35VN;fresh12h cap;input-autocast memory repair;30%masking/singleGPU retained |
 
@@ -234,3 +234,9 @@ DECIDED v20.5: select the passed I10 transform for the next full G1 evaluation;1
 DECIDED v20.5: repair ASR mounted-file verification before G1 evaluation. Code inspection finds stage_asr creates verified read-only symlinks,while verify_files rejects every resolved target outside staging;active evaluate_g1 still uses a cross-device hardlink. Preserve default containment for models/adapters and permit only pinned ASR links under the explicit Kaggle input root;add an end-to-end staging/verification test. This can change decision G1 epoch-one evaluation readiness;do not alter active jobs.
 
 DECIDED v20.5: ASR staging repair is complete in training7ebe548/mergedffafe97 with1685tests/34skips,Ruff and5targeted tests PASS. Preserve active G1-B02;use the prepared standalone evaluator on its retained checkpoint if old embedded ASR staging fails. Hash pins and explicit input-root containment remain enforced. Evidence:work/v208-resume-1918/asr-link-readiness.json.
+
+DECIDED v20.5: test I11 norm/MLP-only training fusion because F2 exposure remains budget-limited and the calendar requires more full-data fitting. Source review rejects default fused-head replacement: it could bypass lm_head LoRA and our assistant-position loss. Preserve active jobs;CPU contract then <=0.75h paired single-T4 gradient/runtime diagnostic on original clean G0 sources;no long run from numerical evidence alone. Evidence:v208-i11-liger-paper/code and work/v208-liger/source-pins.json.
+
+| I11 fused training blocks | More fitting within wall caps without changed objective | six paired losses/gradients finite,loss<=0.001,relativeL2<=0.01,median>=10%faster,memory no higher | 0.75 | USER PRE-APPROVED v20.6;CPU preparation started;no CUDA result |
+
+DECIDED v20.5: F1 reaches95%TF at epoch6 but rollout fails85 with12timeouts. Keep G1 LR2e-4:matched epoch3TF and epoch4rollout/H50 do not establish4e-4 as the better recipe. Evaluate the retained F1 checkpoint with already-passed I10 merge/cache before spending on more training;pause I11 implementation for this higher-value gate recovery. Preserve original F1 verdict and all numerical gates. Evidence:f1-b-01-verdict/report.json and f2-b-01-verdict/report.json.

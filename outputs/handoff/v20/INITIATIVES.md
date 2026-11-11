@@ -81,3 +81,11 @@ Ceiling: +5–15 points versus unmerged inference is speculative;increment over 
 Cheapest test: CPU merged+cache logit/greedy/embedding parity,then only the combined arm on identical20B03train inputs against retained I08 merged evidence.
 Pass rule: complete20,score>=merged66.785714,zero execution errors,no additional timeouts,median>=10%faster than merged9.815577s. Full G1/public thresholds unchanged;no control rerun.
 GPU-h: CPU0;single combined arm<=0.5h,one GPU/process;no model weights on Mac;USER PRE-APPROVED v20.6.
+
+## I11 — Fused normalization and MLP training kernels
+Idea: reduce forward/backward overhead while retaining all assistant targets, native JSON, FP32 LoRA parameters and the learned head.
+Evidence: v208-i11-liger-paper Figure5 shows Qwen2 throughput+25.5% on4A100 BF16;v208-i11-liger-code supports separate norm/MLP kernels;F2 reaches only4epochs and89.82%TF inside3.14h. No T4 gain established.
+Ceiling: indirect+5–15points is uncertain from additional fitting inside existing budgets;rank below F1/G1;SwiGLU alone may yield no speed gain.
+Cheapest test: CPU contract/rollback checks,then six paired forward/backward measurements on length-stratified clean G0 rows using B03;one GPU,no optimizer update,no new checkpoint.
+Pass rule: complete all6pairs,finite loss/gradients,absolute loss difference<=0.001,aggregate gradient relativeL2<=0.01,and median forward/backward time>=10%lower with peak allocated memory no higher. Pass permits a short fit-quality pilot only;G1/G3/public gates remain.
+GPU-h: CPU0;paired CUDA diagnostic<=0.75h including setup;USER PRE-APPROVED v20.6.
