@@ -63,4 +63,6 @@ DECIDED v20.5: reject I03 for G1;measured1.12459x optimization speed is accompan
 
 DECIDED v20.5: reopen the previously deferred FunReason-MT transfer question because completed A/B/I01/I03 fail G0;the earlier deferral awaited B evidence. I05 measures a distinct pretrained tool specialist while I04 runs,using unchanged native256-token/30s limits and no extra reasoning prefix. Reuse r29 eligibility records;CPU compatibility first,then<=0.75h H50. No G0/G1 bypass.
 
-| I05 specialist transfer | Already-trained multi-turn behavior may transfer better than the failed generic-base recipes | Complete H50>=60,0execution errors;unchanged runtime;G0 still required before G1 | 0.75 | USER PRE-APPROVED v20.6;CPU compatibility started;no GPU claim |
+| I05 specialist transfer | Already-trained multi-turn behavior may transfer better than the failed generic-base recipes | Complete H50>=60,0execution errors;unchanged runtime;G0 still required before G1 | 0.75 | USER PRE-APPROVED v20.6;CPU native501/501 prefix call parsing PASS;max8637tokens;whole-trajectory fit renderer differs due empty-think placement;quality unmeasured;H50 probe assembly;no GPU claim |
+
+DECIDED v20.5: continue I05 inference-only after501/501 native-prefix parsing checks;the specialist template fails whole-trajectory fitting parity because empty-think placement depends on the final assistant position. Do not train it using the existing renderer. Preserve native generation prefix,256tokens/30s and cache-enabled inference as in G0. Evidence:work/v206-i05/cpu-readiness.json.
