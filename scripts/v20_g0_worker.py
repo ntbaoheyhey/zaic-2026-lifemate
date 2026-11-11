@@ -56,6 +56,10 @@ def main():
                 for line in (stage / "bundle/messages.jsonl").read_text().splitlines()
             ],
         )
+        if phase == "G3" and config.get("authorization") == "USER-APPROVED v20.10":
+            from v2010_g3 import validate_start
+
+            validate_start(plan, config)
     with (work / "install.log").open("x") as log:
         subprocess.run(
             [
@@ -180,15 +184,15 @@ def main():
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
+    if config.get("authorization") == "USER-APPROVED v20.10":
+        from v2010_runtime import run
+
+        run(stage, work, plan, deadline, env)
+        return
     if phase == "G3":
         from v208_g3_fit import run
 
         (work / "approved-plan.json").write_bytes(args.plan.read_bytes())
-        run(stage, work, plan, deadline, env)
-        return
-    if config.get("authorization") == "USER-APPROVED v20.10":
-        from v2010_runtime import run
-
         run(stage, work, plan, deadline, env)
         return
     if config.get("initiative") == "I13":

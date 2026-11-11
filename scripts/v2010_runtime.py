@@ -6,23 +6,23 @@ import sys
 import time
 from pathlib import Path
 
-from v2010_stable import CAPS, fingerprint, recipe, sha
+from v2010_stable import budget, evaluation_reserve, fingerprint, recipe, sha
 
 from lifemate.data import read_jsonl
 from lifemate.run_io import RunStore, atomic_json
 
 
 def locate_parent(input_root, contract, config):
+    if config.get("variant") == "G3" and contract["next_position"]["epoch"] >= 1:
+        raise ValueError("The full G3 epoch must not run again")
     if contract["next_position"]["epoch"] >= 1 and (
         contract.get("epoch_one_gate") != "CONTINUE"
         or len(contract.get("epoch_gate_sha256", "")) != 64
     ):
         raise ValueError("Epoch two requires its full local held-out gate")
-    if (
-        config["hard_wall_seconds"] > contract["remaining_seconds"]
-        or config["hard_wall_seconds"] + contract["charged_seconds"]
-        > CAPS[config["fit_arm"]]
-    ):
+    if config["hard_wall_seconds"] > contract["remaining_seconds"] or config[
+        "hard_wall_seconds"
+    ] + contract["charged_seconds"] > budget(config) - evaluation_reserve(config):
         raise ValueError("Continuation exceeds the cumulative arm cap")
     matches = []
     for record in Path(input_root).rglob("resume-receipt.json"):
@@ -53,7 +53,15 @@ def run(stage, work, plan, deadline, env):
         cfg["resume_directory"] = str(
             locate_parent("/kaggle/input", plan["continuation"], cfg)
         )
-        (bundle / "config.json").write_text(json.dumps(cfg))
+    elif cfg.get("variant") == "G3":
+        from v208_g1_eval_worker import locate_training
+
+        spec = cfg["g1_support"]["spec"]
+        training = locate_training(
+            "/kaggle/input", spec, flat_destination=stage / "warm-start"
+        )
+        cfg["warm_start_directory"] = str(training / spec["adapter_directory"])
+    (bundle / "config.json").write_text(json.dumps(cfg))
     env = dict(
         env,
         CUDA_VISIBLE_DEVICES="0",
@@ -118,12 +126,13 @@ def evaluate(bundle, base, adapter, output):
     evaluation = bundle / "evaluation"
     ec = json.loads((evaluation / "config.json").read_text())
     ids = ec["panels"]["h20"]
-    if (
-        len(ids) != len(set(ids))
-        or len(ids) != 20
-        or not set(ids) <= set(config["excluded_ancestry"])
-    ):
-        raise ValueError("Require20 clean fixed H50 probe sources")
+    probe_scope = (
+        config["probe_ids"]
+        if config.get("variant") == "G3"
+        else config["excluded_ancestry"]
+    )
+    if len(ids) != len(set(ids)) or len(ids) != 20 or not set(ids) <= set(probe_scope):
+        raise ValueError("Require20 fixed H50 probe sources in the registered scope")
     indexed = {r["id"]: r for r in read_jsonl(evaluation / "data/train/train.jsonl")}
     rows = [indexed[sid] for sid in ids]
     if any(set(r) - {"id", "context", "history", "audio_text"} for r in rows):

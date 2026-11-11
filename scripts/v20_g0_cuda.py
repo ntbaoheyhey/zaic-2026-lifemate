@@ -91,6 +91,20 @@ def align_adapter_inputs(model):
     return aligned
 
 
+def restore_adapter(model, directory):
+    """Reject partial or wrong LoRA states before a resume or warm start."""
+    from peft import get_peft_model_state_dict, set_peft_model_state_dict
+    from safetensors.torch import load_file
+
+    saved = load_file(Path(directory) / "adapter_model.safetensors")
+    expected = get_peft_model_state_dict(model)
+    if set(saved) != set(expected) or any(
+        saved[name].shape != expected[name].shape for name in saved
+    ):
+        raise ValueError("Retained adapter does not cover the complete training model")
+    set_peft_model_state_dict(model, saved)
+
+
 def train(bundle, base, output, seconds):
     import torch
     from p2_train_lora_cuda import layer_device_map
@@ -173,13 +187,14 @@ def train(bundle, base, output, seconds):
         ),
     )
     resume = Path(cfg["resume_directory"]) if cfg.get("resume_directory") else None
-    if resume is not None:
-        from peft import set_peft_model_state_dict
-        from safetensors.torch import load_file
-
-        set_peft_model_state_dict(
-            model, load_file(resume / "adapter/adapter_model.safetensors")
-        )
+    warm_start = (
+        Path(cfg["warm_start_directory"]) if cfg.get("warm_start_directory") else None
+    )
+    if resume is not None and warm_start is not None:
+        raise ValueError("Use either a segment resume or a fresh G3 warm start")
+    if resume is not None or warm_start is not None:
+        adapter = resume / "adapter" if resume is not None else warm_start
+        restore_adapter(model, adapter)
     aligned = align_adapter_inputs(model)
     trained = {n: p for n, p in model.named_parameters() if p.requires_grad}
     if any(p.dtype != torch.float32 for p in trained.values()):

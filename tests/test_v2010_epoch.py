@@ -139,6 +139,7 @@ class EpochGateTests(unittest.TestCase):
                 "v208_merge_probe.py",
                 "v208_g1_eval_worker.py",
                 "v2010_runtime.py",
+                "v2010_stable.py",
             ):
                 target = root / "scripts" / name
                 target.parent.mkdir(exist_ok=True)
