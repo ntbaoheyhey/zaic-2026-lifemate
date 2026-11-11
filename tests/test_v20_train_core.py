@@ -13,7 +13,14 @@ from v20_g0_cuda import (
     loss_positions,
     module_names,
 )
-from v20_train_core import cosine_lr, g0_verdict, ranked_sources, render_trajectory
+from v20_train_core import (
+    all_assistant_labels,
+    compact_json_template,
+    cosine_lr,
+    g0_verdict,
+    ranked_sources,
+    render_trajectory,
+)
 
 
 class Tokenizer:
@@ -35,6 +42,52 @@ class Tokenizer:
 
 
 class V20Tests(unittest.TestCase):
+    def test_current_objective_keeps_context_causal_targets_and_fixed_teacher_metric(self):
+        messages = [
+            {"role": "user", "content": "past request"},
+            {"role": "assistant", "content": "past reply"},
+            {"role": "user", "content": "current request"},
+            {"role": "assistant", "content": "call"},
+            {"role": "tool", "content": "observation"},
+            {"role": "assistant", "content": ""},
+        ]
+        original = render_trajectory(messages, [], Tokenizer())
+        current = render_trajectory(messages, [], Tokenizer(), supervision="current")
+        self.assertEqual(original["input_ids"], current["input_ids"])
+        self.assertEqual(original["spans"], current["spans"])
+        self.assertEqual(original["text"], current["text"])
+        for span in current["spans"]:
+            start, end = span["start"], span["end"]
+            expected = (
+                [-100] * (end - start)
+                if span["message_index"] < 2
+                else original["labels"][start:end]
+            )
+            self.assertEqual(current["labels"][start:end], expected)
+        self.assertEqual(all_assistant_labels(current), original["labels"])
+        self.assertEqual(
+            "".join(chr(x) for x in current["labels"] if x != -100), "call~~"
+        )
+        with self.assertRaisesRegex(ValueError, "objective"):
+            render_trajectory(messages, [], Tokenizer(), supervision="typo")
+
+    def test_compact_json_retains_unicode_strings_and_nested_schema_semantics(self):
+        import json
+
+        from transformers.utils.chat_template_utils import _compile_jinja_template
+
+        template = "{{ tool | tojson }}"
+        value = {
+            "description": "Tên và khoảng trắng vẫn giữ nguyên",
+            "parameters": {"enum": ["a b", "c, d"], "required": ["x"]},
+        }
+        compact = compact_json_template(template)
+        output = _compile_jinja_template(compact).render(tool=value)
+        self.assertEqual(json.loads(output), value)
+        self.assertLess(len(output), len(json.dumps(value, ensure_ascii=False)))
+        with self.assertRaisesRegex(ValueError, "uncompacted"):
+            compact_json_template(compact)
+
     @unittest.skipUnless(
         all(importlib.util.find_spec(name) for name in ("torch", "accelerate", "peft")),
         "Optional torch/Accelerate/PEFT runtime",

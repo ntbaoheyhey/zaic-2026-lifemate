@@ -98,16 +98,31 @@ def main():
     ):
         raise ValueError("Pinned model native template differs from CPU preparation")
     sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
-    from v20_train_core import render_trajectory
+    from v20_train_core import compact_json_template, render_trajectory
 
     bundle = stage / "bundle"
+    config = json.loads((bundle / "config.json").read_text())
+    if config.get("compact_json", False):
+        tokenizer.chat_template = compact_json_template(tokenizer.chat_template)
+        if (
+            hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()
+            != config["effective_template_sha256"]
+        ):
+            raise ValueError("Compacted native template differs from CPU preparation")
+        # All later training/evaluation processes load this same pinned template.
+        tokenizer.save_pretrained(base)
     rows = [
         json.loads(line)
         for line in (bundle / "messages.jsonl").read_text().splitlines()
     ]
     rendered = []
     for row in rows:
-        tokens = render_trajectory(row["messages"], row["tools"], tokenizer)
+        tokens = render_trajectory(
+            row["messages"],
+            row["tools"],
+            tokenizer,
+            supervision=config.get("supervision", "all"),
+        )
         rendered.append(
             {
                 "id": row["id"],
@@ -133,6 +148,10 @@ def main():
                 "plan_sha256": hashlib.sha256(args.plan.read_bytes()).hexdigest(),
                 "train_sources": len(rendered),
                 "max_tokens": max(len(r["input_ids"]) for r in rendered),
+                "supervision": config.get("supervision", "all"),
+                "effective_template_sha256": hashlib.sha256(
+                    tokenizer.chat_template.encode()
+                ).hexdigest(),
                 "evaluation_labels_uploaded": False,
                 "final_states_uploaded": False,
                 "speed_scope": (

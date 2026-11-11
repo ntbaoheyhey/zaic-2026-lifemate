@@ -17,12 +17,42 @@ def ranked_sources(ids, excluded, count=100, seed="v20-g0"):
     )[:count]
 
 
-def render_trajectory(messages, tools, tokenizer, context_limit=16384):
+def compact_json_template(template):
+    """Compact the pinned Qwen native JSON without deleting schema content."""
+    marker = "| tojson"
+    if marker not in template or marker + "(" in template:
+        raise ValueError("Require an uncompacted pinned Qwen JSON template")
+    return template.replace(marker, "| tojson(separators=(',', ':'))")
+
+
+def all_assistant_labels(row):
+    """Restore all-span teacher measurement independently of the training mask."""
+    labels = [-100] * len(row["input_ids"])
+    for span in row["spans"]:
+        start, end = span["start"], span["end"]
+        if not 0 < start < end <= len(labels) or any(
+            value != -100 for value in labels[start:end]
+        ):
+            raise ValueError("Invalid teacher measurement span")
+        labels[start:end] = row["input_ids"][start:end]
+    if not any(value != -100 for value in labels):
+        raise ValueError("No teacher measurement targets")
+    return labels
+
+
+def render_trajectory(
+    messages, tools, tokenizer, context_limit=16384, *, supervision="all"
+):
     """Use inference prefixes to label every complete assistant turn, including EOS.
 
     User/system/observation tokens and generation-prompt scaffolding have no loss.
-    Historical assistant turns are supervised too. No sequence is truncated.
+    Historical turns are context in both modes, and supervised in the default
+    all-turn mode. Spans always retain every assistant target for fixed teacher
+    measurement, including when current-turn training masks historical labels.
+    No sequence is truncated.
     """
+    if supervision not in {"all", "current"}:
+        raise ValueError("Unknown assistant supervision objective")
     text = render_chat(tokenizer, messages, tools=tools, add_generation_prompt=False)
     tokens = tokenizer.encode(text, add_special_tokens=False)
     if not tokens or len(tokens) > context_limit:
@@ -51,7 +81,8 @@ def render_trajectory(messages, tools, tokenizer, context_limit=16384):
             # user query exists. Supervise the history exactly as inference sees it.
             start = serialized_start[index]
             end = tokens.index(eos, start) + 1
-            labels[start:end] = tokens[start:end]
+            if supervision == "all":
+                labels[start:end] = tokens[start:end]
             spans.append({"message_index": index, "start": start, "end": end})
             continue
         prefix = render_chat(tokenizer, messages[:index], tools=tools)
@@ -78,7 +109,7 @@ def render_trajectory(messages, tools, tokenizer, context_limit=16384):
             raise ValueError("Invalid or overlapping assistant loss spans")
         labels[start:end] = tokens[start:end]
         spans.append({"message_index": index, "start": start, "end": end})
-    if not spans:
+    if not spans or not any(value != -100 for value in labels):
         raise ValueError("No assistant supervision")
     return {"text": text, "input_ids": tokens, "labels": labels, "spans": spans}
 
