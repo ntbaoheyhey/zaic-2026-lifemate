@@ -83,6 +83,19 @@ class G1SpecTests(unittest.TestCase):
             self.assertEqual(spec["base_sha256"], provenance["base_pins"])
             self.assertEqual(spec["adapter_directory"], "fit/epoch-002")
             self.assertFalse((folder / "adapter_model.safetensors").exists())
+            self.assertNotIn("inference_transform", spec)
+            merged = prepare(
+                root, plan_path, "epoch-002", bundle, asr, 0.75,
+                root / "merged-spec.json", inference_transform="untied-merge-i08",
+            )
+            self.assertEqual(merged.pop("inference_transform"), "untied-merge-i08")
+            self.assertEqual(merged, spec)
+            self.assertNotEqual(sha(root / "spec.json"), sha(root / "merged-spec.json"))
+            with self.assertRaisesRegex(ValueError, "Unregistered"):
+                prepare(
+                    root, plan_path, "epoch-002", bundle, asr, 0.75,
+                    root / "unknown.json", inference_transform="naive-tied-merge",
+                )
             with self.assertRaisesRegex(ValueError, "overwrite"):
                 prepare(
                     root, plan_path, "epoch-002", bundle, asr, 0.75, root / "spec.json"

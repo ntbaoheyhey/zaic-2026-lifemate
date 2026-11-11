@@ -9,13 +9,17 @@ import re
 from pathlib import Path
 
 from submission_entrypoint import runtime_config
-from v20_g1_evaluate import sha
+from v20_g1_evaluate import inference_stack, sha
 from v20_train_core import fit_recipe
 
 from lifemate.run_io import atomic_json
 
 
-def prepare(collected, plan_path, checkpoint, bundle, asr_manifest, alpha, output):
+def prepare(
+    collected, plan_path, checkpoint, bundle, asr_manifest, alpha, output,
+    *, inference_transform="unmerged",
+):
+    inference_stack({"inference_transform": inference_transform})
     collected, plan_path, bundle, asr_manifest, output = map(
         Path, (collected, plan_path, bundle, asr_manifest, output)
     )
@@ -75,6 +79,8 @@ def prepare(collected, plan_path, checkpoint, bundle, asr_manifest, alpha, outpu
         "checkpoint_complete": record.get("complete", False),
         "skipped_steps": record["skipped_steps"],
     }
+    if inference_transform != "unmerged":
+        spec["inference_transform"] = inference_transform
     atomic_json(output, spec)
     return spec
 
@@ -85,9 +91,15 @@ def main():
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--checkpoint", required=True)
     p.add_argument("--alpha", type=float, choices=(0.5, 0.75, 1.0), required=True)
+    p.add_argument(
+        "--inference-transform",
+        choices=("unmerged", "untied-merge-i08"),
+        default="unmerged",
+    )
     a = p.parse_args()
     result = prepare(
-        a.collected, a.plan, a.checkpoint, a.bundle, a.asr_manifest, a.alpha, a.output
+        a.collected, a.plan, a.checkpoint, a.bundle, a.asr_manifest, a.alpha, a.output,
+        inference_transform=a.inference_transform,
     )
     print(
         json.dumps(
