@@ -138,7 +138,7 @@ USER-APPROVED v20.8 (2026-11-11T13:54:42.628040+07:00): supersede lifetime-budge
 |---|---|---|---:|---|
 | F1 real fit | Ten epochs can test the still-rising B03 fit curve | TF>=95% and train100>=85; TF every epoch, rollout/H50 at4/7/final | 6 | USER-APPROVED v20.8; RUNNING acc12 v20-f1-b-01; same100/all-turn/standardJSON; singleGPU |
 | F2 LR sweep | LR4e-4 fits faster than B03 LR2e-4 | Same fit metrics asF1; compare epoch3 and5 | 4 | USER-APPROVED v20.8; RUNNING acc10 v20-f2-b-01;5epochs; singleGPU |
-| G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; RUNNING acc11 v20-g1-b-01;30%masking; target3epochs within budget; singleGPU |
+| G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; COLLECTED CUDA OOM B01;0.629645GPUh;no epoch1 or checkpoint;diagnose FP32 input-cast allocation before fresh B02;30%masking/singleGPU retained |
 
 DECIDED v20.8: reuse existing G0/G1 manifests, clean inference-only evaluation inputs and tested native scoring; implement only epoch fit reporting and the authorized early-stop gate. This can change the G1 continuation and LR decisions; do not rebuild accepted data or repeat completed runs.
 
@@ -161,3 +161,7 @@ This can change decision inference stack for the running B fit jobs: test whethe
 | I08 untied merge | Preserve embedding function while removing adapter runtime overhead | Tiny fp32 logits<=1e-5 and exact embeddings;20train actions identical and faster median,no new errors | 0.75 | USER PRE-APPROVED v20.6; CPU PASS:5.36442e-7 max logit error,exact greedy/embeddings;naive tied merge changes embeddings and greedy;prepare inference-only B03 paired20 pilot;no running stack change |
 
 DECIDED v20.5: prepare I08 paired20 inference pilot after CPU PASS; PEFT0.21.2 naive safe_merge changes the shared embedding Parameter, while explicit head detachment preserves fp32 logits. Use B03 remote adapter and hash-selected train sources; cap0.75h,one GPU/process; retain existing F1/F2/G1-B gates. Evidence:work/v208-i08/cpu-report.json.
+
+DECIDED v20.5: I08 preflight found acc9 lacks private B03 source access (HTTP403),before claim or GPU push. Grant scoped Viewer from the B03 owner to the authorized acc9 and preserve/verify competition-group Editor,then retry the same unlaunched probe. Evidence:work/v208-i08/launch.log.
+
+DECIDED v20.8: G1-B01 OOM is a diagnosed runtime memory cause,not an H150 gate failure. Test disabling redundant LoRA input upcasts inside autocast and enabling expandable allocator segments; keep FP32 trainable adapters,exact rows/loss/schedule,one GPU/process and30s inference. A repaired fresh attempt is authorized; no budget exhaustion stop. Evidence:outputs/kaggle/v20-g1-b-01/collected/training-001.log.
