@@ -127,6 +127,40 @@ class G1RunTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "messages changed"):
             self.prepare()
 
+    def change_pilot(self, **changes):
+        config = json.loads(base64.b64decode(self.plan["files"]["bundle/config.json"]))
+        config.update(changes)
+        self.plan["files"]["bundle/config.json"] = base64.b64encode(
+            json.dumps(config).encode()
+        ).decode()
+        raw = json.dumps(self.plan).encode()
+        (self.pilot / "plan.local.json").write_bytes(raw)
+        self.verdict["plan_sha256"] = hashlib.sha256(raw).hexdigest()
+
+    def test_two_replicas_preserve_measured_recipe_and_epoch_coverage(self):
+        self.change_pilot(parallelism="ddp2")
+        (self.root / "scripts/v20_ddp_cuda.py").write_text("# two-replica fixture\n")
+        with self.assertRaisesRegex(ValueError, "pilot parallelism"):
+            self.prepare()
+        self.projection["parallelism"] = "ddp2"
+        result = self.prepare()
+        self.assertEqual(result["global_batch_size"], 2)
+        plan = json.loads((self.root / "g1-b-01/input/g1-plan.json").read_text())
+        config = json.loads(base64.b64decode(plan["files"]["bundle/config.json"]))
+        self.assertEqual(config["parallelism"], "ddp2")
+        self.assertEqual(config["source_ids"], ["gold", "synthetic"])
+        self.assertEqual(config["epochs"], 3)
+        self.assertIn("scripts/v20_ddp_cuda.py", plan["files"])
+        self.assertNotIn("bundle/evaluation/data.json", plan["files"])
+
+    def test_changed_objective_or_template_cannot_silently_revert(self):
+        for changes in ({"supervision": "current"}, {"compact_json": True}):
+            self.change_pilot(supervision="all", compact_json=False)
+            self.change_pilot(**changes)
+            with self.assertRaisesRegex(ValueError, "explicit G1 support"):
+                self.prepare()
+            self.assertFalse((self.root / "g1-b-01").exists())
+
 
 if __name__ == "__main__":
     unittest.main()
