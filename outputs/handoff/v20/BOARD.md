@@ -171,3 +171,10 @@ LAUNCHED I08: v20-i08-merge-b-01 on acc9 at15:13VN;cap0.75h,private/group Editor
 DECIDED v20.8: B02 repairs the diagnosed G1 LoRA input-cast OOM with PEFT disable_input_dtype_casting spanning both autocast forward and checkpointed backward,plus expandable allocator segments. Tiny fp16 CPU tests preserve logits/loss/FP32 gradients exactly and remove29 redundant allocations. Preserve all3267 rows,order,rank64,LR2e-4,epoch schedule and G1 epoch-one gate; fresh12h attempt on acc11 after tests. Do not infer full-size CUDA memory pass from CPU parity. Evidence:work/v208-g1-memory/cpu-parity.json.
 
 LAUNCHED v20.8: G1-B02 on acc11 at15:35VN,live RUNNING15:37VN,private/group Editor verified;fresh12h cap. Same3267 trajectories,order,loss,LR and gates;1669tests/33skips,Ruff and exact CPU forward/backward parity passed. First dataset status403 cleared on a later read of the same reference;no duplicate create/push. CUDA memory pass remains unmeasured. Evidence:work/v208-g1-memory/live-status.json and outputs/kaggle/v20-g1-b-02/launch/privacy.json.
+
+USER-APPROVED current chat: add acc14 and acc15; authenticated15unique accounts,remaining24.030896944h and29.171181389h. DECIDED v20.5: verify both with private no-data/no-model CUDA/Internet probes,0.1GPUh each,180s code watchdog and360s kernel cap;live idle/quota check and claim required,external jobs preserved. Evidence:work/v208-accounts-14-15/quota.json.
+
+| v20-acc14-gpu-smoke-01 | Newly authorized account can execute on T4 | CUDA operation/Internet,private/group Editor | 0.1 | PASS,COLLECTED;actual0.007044722h;remaining24.023852h |
+| v20-acc15-gpu-smoke-01 | Newly authorized account can execute on T4 | CUDA operation/Internet,private/group Editor | 0.1 | PASS,COLLECTED;actual0.006859444h;remaining29.164322h |
+
+DECIDED v20.5: admit acc14/15 to the ready pool after2/2CUDA/private-group PASS and1669tests/33skips,RuffPASS. Acc14 inventory had one ancient no-ref placeholder dated2010-04-01;skip only that exact non-resource sentinel,check every real kernel and preserve external jobs. Combined53.188174h remain;no new training without preregistration.

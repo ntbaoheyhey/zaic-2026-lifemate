@@ -1,3 +1,9 @@
+# Kaggle account pool — acc14/acc15 authorized, 11 November 2026
+
+The user added two accounts in the current chat. The pool is now acc1–acc15 with15distinct authenticated identities. Acc14 and acc15 pass private T4x2/CUDA/Internet probes, with competition-group Editor verified. At15:50VN the remaining quotas are24.023852h and29.164322h (53.188174h combined); probes used0.013904h total,each below0.1h. Credentials stay outside the repository in0700directories/0600files;the ignored account map and shared selector/poller are integrated. Full1669tests/33skips and tracked-file Ruff pass;training9c1adbc is merged.
+
+One job per account, fresh live inventory/quota and per-source access checks remain required. Private training inputs may be shared with the authorized accounts only as needed; CUDA readiness does not establish every source permission. No global job-count cap. Evidence:work/v208-accounts-14-15/quota.json,status.json and the two collected probe receipts.
+
 # Kaggle account pool — v20.6 update, 11 November 2026
 
 The user authorized acc11–acc13 in the current chat. All three authenticate as distinct accounts and each has 30.00 GPU hours remaining at 12:42 VN (90.00 added hours). The authorized pool is acc1–acc13. Credentials remain outside the repository with 0700 directories and 0600 token files; the ignored account map is updated.
