@@ -32,13 +32,20 @@ def sha(path):
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def verify_files(directory, pins):
+def verify_files(directory, pins, *, linked_root=None):
     root = Path(directory).resolve()
+    linked_root = Path(linked_root).resolve() if linked_root is not None else None
     if not pins:
         raise ValueError("Empty artifact pins")
     for name, expected in pins.items():
-        path = (root / name).resolve()
-        if not path.is_relative_to(root) or not path.is_file() or sha(path) != expected:
+        relative = Path(name)
+        if relative.is_absolute() or ".." in relative.parts:
+            raise ValueError("Pinned evaluation artifact path escapes: " + name)
+        path = (root / relative).resolve()
+        contained = path.is_relative_to(root) or (
+            linked_root is not None and path.is_relative_to(linked_root)
+        )
+        if not contained or not path.is_file() or sha(path) != expected:
             raise ValueError("Pinned evaluation artifact changed: " + name)
 
 
@@ -203,7 +210,7 @@ def main():
     if args.mode == "audio":
         if args.asr_model is None:
             raise ValueError("A152 requires the pinned ASR2 checkpoint")
-        verify_files(args.asr_model, spec["asr_sha256"])
+        verify_files(args.asr_model, spec["asr_sha256"], linked_root="/kaggle/input")
         settings["asr_model"] = str(args.asr_model)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     metadata = {

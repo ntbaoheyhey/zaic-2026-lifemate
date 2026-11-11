@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import subprocess
 import sys
 import time
@@ -259,8 +258,8 @@ def evaluate_g1(stage, work, plan, deadline, env, complete, epoch=1):
         if not candidates:
             raise ValueError("Missing pinned ASR2 artifact: " + name)
         target.parent.mkdir(parents=True, exist_ok=True)
-        os.link(candidates[0], target)
-    verify_files(asr, asr_config["files_sha256"])
+        target.symlink_to(candidates[0].resolve())
+    verify_files(asr, asr_config["files_sha256"], linked_root="/kaggle/input")
     plan_path = stage / "approved-plan.json"
     # Preserve original serialized plan bytes for the provenance check.
     plan_path.write_bytes((work / "approved-plan.json").read_bytes())

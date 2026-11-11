@@ -163,7 +163,7 @@ def prepare(repo, collected, parent_plan, verdict, resume_receipt, output):
     config = json.loads(base64.b64decode(plan["files"]["bundle/config.json"]))
     config.update(job=output.name, hard_wall_seconds=contract["remaining_seconds"])
     changes = {"bundle/config.json": json.dumps(config).encode()}
-    for name in ("v208_fit.py", "v208_continue.py"):
+    for name in ("v208_fit.py", "v208_continue.py", "v20_g1_evaluate.py"):
         changes["scripts/" + name] = (repo / "scripts" / name).read_bytes()
     for name, content in changes.items():
         plan["files"][name] = base64.b64encode(content).decode()
