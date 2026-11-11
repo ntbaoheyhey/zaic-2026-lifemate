@@ -31,7 +31,7 @@ DECIDED v20.6: launch I01/I02/I03 cheapest CPU screens now; their cards rank cei
 
 | Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
 |---|---|---|---:|---|
-| I01 current-turn objective | Historical responses consume 62.3965% of B supervision; preserve full context, focus current calls | CPU PASS; quality current exact/train rollout >=B03+10pp,H50 within2pp,no new errors; G0 unchanged | 1.35 | DECIDED v20.5: launch paired B recipe with current-turn loss; CPU100 sources preserve all context and319 current spans; USER PRE-APPROVED v20.6; COLLECTED11:00VN remoteCOMPLETE;actual1.075173h<=1.35;fixed/paired scoring next;first attempt;not a B03 retry |
+| I01 current-turn objective | Historical responses consume 62.3965% of B supervision; preserve full context, focus current calls | CPU PASS; quality current exact/train rollout >=B03+10pp,H50 within2pp,no new errors; G0 unchanged | 1.35 | DECIDED v20.5: launch paired B recipe with current-turn loss; CPU100 sources preserve all context and319 current spans; USER PRE-APPROVED v20.6; FAIL fixedG0:TF17.76447%/current27.89969%/train4.0/H504.0;all panels complete,0timeouts/errors;213updates;actual1.075173h<=1.35;paired H50 comparator incomplete;zero-call cause pending |
 | I02 specialist base | Specialist tool transfer may improve fitting | Documented permissive licence/release/size, then H50 quality | 0 | CPU SCREEN CLOSED: three Hammer candidates lack the registered permissive licence evidence; no download or quality claim; choose runnable I01/I03 |
 | I03 lossless compaction | Smaller native JSON may fit more updates per wall budget | CPU>=10% fewer tokens with identical schemas/actions; quality rollout noninferiority and measured throughput gain | 1.35 | DECIDED v20.5: prepare compact-only B recipe; CPU15.3903% B/14.9529% A token saving,100 schemas/501 actions retained; USER PRE-APPROVED v20.6; SUBMITTED acc7 09:50VN;private/group Editor verified;cap1.35h;no quality pass yet |
 
@@ -50,3 +50,5 @@ DECIDED v20.5: start I04 CPU implementation/parity now because completed B03 est
 | I04 two-replica fit | Parallel complete trajectories may fit enough epochs within the cap | Unchanged G0>=95%/85; full H50 descriptive; G1 projection<=11h | 2.5 | USER PRE-APPROVED v20.6; CPU gradient/odd-tail parity and407pins PASS;1646tests/33skips,Ruff PASS;de74fb2 merged;SUBMITTED acc10 11:00VN;private/group Editor verified;cap2.5h;ETA13:31VN;check11:16VN |
 
 DECIDED v20.5: I04 reserves2400s for teacher/train100/H50 evaluation instead of B03's1800s; defer optional A152-gold speed panel to preserve complete fixed quality evidence. GPU cap2.5h remains unchanged; no model-load or inference gain is presumed.
+
+This can change decision I01 recovery and G0 pipeline: diagnose low training loss with immediate-stop rollouts using saved train-only predictions and renderer code; no repeat inference or public input.
