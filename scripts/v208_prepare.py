@@ -16,7 +16,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def prepare(repo, arm, output):
+def prepare(repo, arm, output, *, lora_input_autocast=False):
     repo, output = Path(repo), Path(output)
     if output.exists():
         raise ValueError("Never overwrite prepared or launched inputs")
@@ -34,6 +34,8 @@ def prepare(repo, arm, output):
         learning_rate=4e-4 if arm == "F2" else 2e-4,
         hard_wall_seconds=cap,
     )
+    if lora_input_autocast:
+        cfg["lora_input_autocast"] = True
     files = {name: base64.b64decode(value) for name, value in old["files"].items()}
     # Existing source tree is the reviewed implementation; retain all input pins.
     for name in list(files):
@@ -179,6 +181,7 @@ if code:raise RuntimeError('Preserve fit checkpoints and partial evidence')
         "embedded": embedded,
         "file_pins": len(files),
         "single_gpu_per_process": True,
+        "lora_input_autocast": lora_input_autocast,
         "evaluation_labels_uploaded": False,
         "final_states_uploaded": False,
         "heldout_overlap": 0,
@@ -192,8 +195,18 @@ def main():
     p.add_argument("--repo", type=Path, required=True)
     p.add_argument("--arm", choices=["F1", "F2", "G1-B"], required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument("--lora-input-autocast", action="store_true")
     a = p.parse_args()
-    print(json.dumps(prepare(a.repo, a.arm, a.output)))
+    print(
+        json.dumps(
+            prepare(
+                a.repo,
+                a.arm,
+                a.output,
+                lora_input_autocast=a.lora_input_autocast,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":
