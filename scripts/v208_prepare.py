@@ -195,6 +195,17 @@ if code:raise RuntimeError('Preserve fit checkpoints and partial evidence')
         "final_states_uploaded": False,
         "heldout_overlap": 0,
     }
+    if arm == "G3":
+        report.update(
+            heldout_overlap=len(
+                set(cfg["source_ids"])
+                & set(cfg["g1_support"]["config"]["excluded_ancestry"])
+            ),
+            heldout_reused_for_final_training=True,
+            clean_heldout_evaluation_available=False,
+            executed_epochs=1,
+            public_acceptance_pending=True,
+        )
     (output / "preflight.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
 

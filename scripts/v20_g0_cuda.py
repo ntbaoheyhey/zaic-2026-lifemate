@@ -105,8 +105,8 @@ def train(bundle, base, output, seconds):
     recipe = fit_recipe(cfg, rows)
     if output.exists() or seconds <= 0:
         raise ValueError("Require fresh output and a positive training budget")
-    if cfg["variant"] == "G1" and seconds > cfg["hard_wall_seconds"]:
-        raise ValueError("Training budget exceeds registered G1 wall cap")
+    if cfg["variant"] in {"G1", "G3"} and seconds > cfg["hard_wall_seconds"]:
+        raise ValueError("Training budget exceeds registered fit wall cap")
     single = cfg.get("authorization") == "USER-APPROVED v20.8" or (
         cfg.get("initiative") == "I13"
         and cfg.get("authorization") == "USER PRE-APPROVED v20.6"

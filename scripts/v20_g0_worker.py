@@ -17,12 +17,12 @@ def main():
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
     phase = plan.get("phase", "G0")
-    if phase not in {"G0", "G1"}:
+    if phase not in {"G0", "G1", "G3"}:
         raise ValueError("Unknown fit phase")
-    if phase == "G1" and not (
+    if phase in {"G1", "G3"} and not (
         0 < plan["hard_wall_seconds"] <= 43200 and 0 < plan["training_seconds"] <= 39600
     ):
-        raise ValueError("G1 exceeds the registered training or wall budget")
+        raise ValueError("Fit exceeds the registered training or wall budget")
     started = time.monotonic()
     deadline = started + plan["hard_wall_seconds"] - 100
     stage = Path("/kaggle/temp") / plan["job"]
@@ -37,13 +37,13 @@ def main():
             raise ValueError("Input path escapes staging directory")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-    if phase == "G1" or plan.get("initiative") == "I13":
+    if phase in {"G1", "G3"} or plan.get("initiative") == "I13":
         sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
         from v20_train_core import fit_recipe
 
         config = json.loads((stage / "bundle/config.json").read_text())
-        if phase == "G1" and config["variant"] != "G1":
-            raise ValueError("G1 worker requires a G1 fit configuration")
+        if phase in {"G1", "G3"} and config["variant"] != phase:
+            raise ValueError("Worker phase and fit configuration differ")
         if plan.get("initiative") == "I13" and (
             config.get("initiative") != "I13"
             or plan["hard_wall_seconds"] != config["hard_wall_seconds"]
@@ -132,7 +132,11 @@ def main():
             {
                 "id": row["id"],
                 "first_current_message": row["first_current_message"],
-                **{k: row[k] for k in ("parent_id", "kind") if k in row},
+                **{
+                    k: row[k]
+                    for k in ("parent_id", "kind", "function_masked")
+                    if k in row
+                },
                 **{k: tokens[k] for k in ("input_ids", "labels", "spans")},
             }
         )
@@ -160,7 +164,9 @@ def main():
                 "evaluation_labels_uploaded": False,
                 "final_states_uploaded": False,
                 "speed_scope": (
-                    "Training only; every G1 epoch still needs H150/A152 evaluation"
+                    "Final G3 training; H150/A152 are included, public acceptance pending"
+                    if phase == "G3"
+                    else "Training only; every G1 epoch still needs H150/A152 evaluation"
                     if phase == "G1"
                     else "A152 gold text, LLM/controller only; audio end-to-end speed remains unmeasured"
                 ),
@@ -176,6 +182,12 @@ def main():
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
+    if phase == "G3":
+        from v208_g3_fit import run
+
+        (work / "approved-plan.json").write_bytes(args.plan.read_bytes())
+        run(stage, work, plan, deadline, env)
+        return
     if config.get("initiative") == "I13":
         from v208_lr_pilot import run_pilot
 
