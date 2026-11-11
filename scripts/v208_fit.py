@@ -272,6 +272,9 @@ def evaluate_g1(stage, work, plan, deadline, env, complete, epoch=1):
         stage / "bundle/asr-manifest.json",
         1.0,
         spec,
+        inference_transform=plan.get("continuation", {}).get(
+            "inference_transform", "unmerged"
+        ),
     )
     for mode, panel in (("gold", "H150"), ("audio", "A152")):
         bounded(

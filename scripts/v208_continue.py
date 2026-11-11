@@ -57,7 +57,24 @@ def continuation_contract(collected, parent_plan, verdict, resume_receipt):
     plan, config = verified_plan(parent_plan, collected)
     decision = json.loads((verdict / "report.json").read_text())
     quality_path = verdict / "quality/report.json"
-    spec_path = collected / "epoch-001-spec.json"
+    if "recovery_context_sha256" in decision:
+        from v208_recover_gate import recovered_context
+
+        if decision["recovery_context_sha256"] != sha(
+            verdict / "recovery-context.json"
+        ):
+            raise ValueError("Recovered continuation context changed")
+        boundary, spec, wall = recovered_context(collected, parent_plan, verdict)
+        spec_path = verdict / "epoch-001-spec.json"
+        actual = None  # Recovered wall already charges both measured jobs.
+    else:
+        spec_path = collected / "epoch-001-spec.json"
+        spec = json.loads(spec_path.read_text())
+        boundary = json.loads((collected / "continuation-required.json").read_text())
+        wall = json.loads((collected / "wall-result.json").read_text())
+        actual = json.loads((collected / "collection.json").read_text())[
+            "gpu_hours_actual"
+        ]
     if (
         decision["job"] != plan["job"]
         or decision["plan_sha256"] != sha(parent_plan)
@@ -65,14 +82,13 @@ def continuation_contract(collected, parent_plan, verdict, resume_receipt):
         or decision["quality_report_sha256"] != sha(quality_path)
     ):
         raise ValueError("Continuation decision does not match saved evidence")
-    spec = json.loads(spec_path.read_text())
     expected = continuation_decision(
         json.loads(quality_path.read_text()),
-        json.loads((collected / "continuation-required.json").read_text()),
+        boundary,
         spec,
-        json.loads((collected / "wall-result.json").read_text()),
+        wall,
         config,
-        json.loads((collected / "collection.json").read_text())["gpu_hours_actual"],
+        actual,
     )
     if any(decision.get(k) != v for k, v in expected.items()):
         raise ValueError("Stored continuation decision changed")
@@ -121,6 +137,7 @@ def continuation_contract(collected, parent_plan, verdict, resume_receipt):
         "prior_charged_seconds": expected["charged_seconds"],
         "remaining_seconds": expected["remaining_seconds"],
         "epoch_one_gate": "CONTINUE",
+        "inference_transform": spec.get("inference_transform", "unmerged"),
     }
 
 
@@ -163,7 +180,13 @@ def prepare(repo, collected, parent_plan, verdict, resume_receipt, output):
     config = json.loads(base64.b64decode(plan["files"]["bundle/config.json"]))
     config.update(job=output.name, hard_wall_seconds=contract["remaining_seconds"])
     changes = {"bundle/config.json": json.dumps(config).encode()}
-    for name in ("v208_fit.py", "v208_continue.py", "v20_g1_evaluate.py"):
+    for name in (
+        "v208_fit.py",
+        "v208_continue.py",
+        "v20_g1_evaluate.py",
+        "v20_prepare_g1_eval_spec.py",
+        "v208_merge_probe.py",
+    ):
         changes["scripts/" + name] = (repo / "scripts" / name).read_bytes()
     for name, content in changes.items():
         plan["files"][name] = base64.b64encode(content).decode()

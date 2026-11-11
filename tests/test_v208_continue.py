@@ -16,6 +16,7 @@ from v208_continue import (
     sha,
 )
 from v208_fit import run_epochs
+from v208_recover_gate import PARENT_FILES, score_recovered
 from v208_score import continuation_decision
 
 
@@ -99,7 +100,10 @@ class G1ContinuationTests(unittest.TestCase):
         self.write(self.parent / "continuation-required.json", self.boundary)
         self.wall = {"elapsed_seconds": 18000, "hard_budget_seconds": 43200}
         self.write(self.parent / "wall-result.json", self.wall)
-        self.write(self.parent / "collection.json", {"gpu_hours_actual": 5})
+        self.write(
+            self.parent / "collection.json",
+            {"job": "parent-job", "gpu_hours_actual": 5},
+        )
         self.quality = {
             "status": "RETURN_G0_BUG",
             "g3_recipe_eligible": False,
@@ -192,7 +196,9 @@ class G1ContinuationTests(unittest.TestCase):
         self.assertFalse(report["launch_authorized"])
         self.assertEqual(
             base64.b64decode(sealed["files"]["scripts/v20_g1_evaluate.py"]),
-            (Path(__file__).resolve().parents[1] / "scripts/v20_g1_evaluate.py").read_bytes(),
+            (
+                Path(__file__).resolve().parents[1] / "scripts/v20_g1_evaluate.py"
+            ).read_bytes(),
         )
         self.assertEqual(
             zlib.decompress((output / "input/fit-plan.zlib").read_bytes()),
@@ -281,6 +287,154 @@ class G1ContinuationTests(unittest.TestCase):
                 "epoch_complete"
             ]
         )
+
+    def recover(self, *, h150=45, errors=0, hours=1.2, changed_adapter=False):
+        # The original worker can fail during ASR staging before either file exists.
+        (self.parent / "epoch-001-spec.json").unlink()
+        (self.parent / "continuation-required.json").unlink()
+        progress_path = self.parent / "fit/epoch-001/progress.json"
+        self.write(
+            progress_path,
+            {
+                "epoch": 1,
+                "complete": True,
+                "adapter_sha256": self.pins,
+            },
+        )
+        self.spec.update(
+            job="parent-job",
+            checkpoint_record="fit/epoch-001/progress.json",
+            checkpoint_record_sha256=sha(progress_path),
+            training_provenance_sha256=sha(self.parent / "input-provenance.json"),
+            inference_transform="untied-merge-cache-i10",
+        )
+        if changed_adapter:
+            self.spec["adapter_sha256"] = dict(
+                self.pins, **{"adapter_model.safetensors": "0" * 64}
+            )
+        evaluation = self.root / "standalone-evaluation"
+        self.write(evaluation / "g1-spec.json", self.spec)
+        eval_plan_path = self.root / "eval-plan.json"
+        raw_spec = (evaluation / "g1-spec.json").read_bytes()
+        self.write(
+            eval_plan_path,
+            {
+                "job": "eval-job",
+                "parent_job": "parent-job",
+                "authorization": "USER-APPROVED v20.8",
+                "training": False,
+                "evaluation_labels_uploaded": False,
+                "final_states_uploaded": False,
+                "panels": {"H150": 150, "A152": 152},
+                "hard_wall_seconds": 10800,
+                "files": {"spec.json": base64.b64encode(raw_spec).decode()},
+                "pins": {"spec.json": sha(evaluation / "g1-spec.json")},
+            },
+        )
+        plan = json.loads(eval_plan_path.read_text())
+        self.write(
+            evaluation / "input-provenance.json",
+            {
+                "job": "eval-job",
+                "parent_job": "parent-job",
+                "plan_sha256": sha(eval_plan_path),
+                "file_pins": plan["pins"],
+                "spec_sha256": sha(evaluation / "g1-spec.json"),
+                "training": False,
+                "evaluation_labels_uploaded": False,
+                "final_states_uploaded": False,
+                "single_gpu_per_process": True,
+            },
+        )
+        self.write(
+            evaluation / "wall-result.json",
+            {
+                "elapsed_seconds": 3600,
+                "hard_budget_seconds": 10800,
+            },
+        )
+        self.write(
+            evaluation / "collection.json",
+            {"job": "eval-job", "gpu_hours_actual": hours},
+        )
+        self.quality["panels"]["H150"]["score"] = h150
+        self.quality["panels"]["A152"]["execution_errors"] = errors
+        self.recovered = self.root / "recovered"
+        before = {name: sha(self.parent / name) for name in PARENT_FILES}
+
+        def scored(*args):
+            self.write(Path(args[-1]) / "report.json", self.quality)
+            return self.quality
+
+        with (
+            patch("v208_recover_gate.prepare_spec", return_value=self.spec),
+            patch("v208_recover_gate.score_g1", side_effect=scored),
+        ):
+            result = score_recovered(
+                self.root,
+                self.parent,
+                self.root,
+                self.plan_path,
+                evaluation,
+                eval_plan_path,
+                self.recovered,
+            )
+        self.assertEqual(before, {n: sha(self.parent / n) for n in PARENT_FILES})
+        self.assertFalse((self.parent / "epoch-001-spec.json").exists())
+        self.assertFalse((self.parent / "continuation-required.json").exists())
+        return result
+
+    def recovered_contract(self):
+        return continuation_contract(
+            self.parent, self.plan_path, self.recovered, self.receipt_path
+        )
+
+    def test_recovery_charges_both_jobs_and_keeps_raw_parent_untouched(self):
+        decision = self.recover()
+        self.assertEqual(decision["charged_seconds"], 22320)
+        self.assertEqual(decision["remaining_seconds"], 20880)
+        self.assertTrue(decision["continuation_eligible"])
+        contract = self.recovered_contract()
+        self.assertEqual(contract["inference_transform"], "untied-merge-cache-i10")
+        self.assertEqual(contract["remaining_seconds"], 20880)
+        output = self.root / "recovered-continuation"
+        prepare(
+            Path(__file__).resolve().parents[1],
+            self.parent,
+            self.plan_path,
+            self.recovered,
+            self.receipt_path,
+            output,
+        )
+        sealed = json.loads((output / "plan.local.json").read_text())
+        self.assertEqual(sealed["hard_wall_seconds"], 20880)
+        self.assertIn("scripts/v208_merge_probe.py", sealed["files"])
+
+    def test_recovery_never_bypasses_failed_early_quality(self):
+        decision = self.recover(h150=44.99)
+        self.assertFalse(decision["continuation_eligible"])
+        with self.assertRaisesRegex(ValueError, "forbids continuation"):
+            self.recovered_contract()
+
+    def test_recovery_never_bypasses_audio_execution_errors(self):
+        self.assertFalse(self.recover(errors=1)["continuation_eligible"])
+
+    def test_recovery_does_not_reset_exhausted_total_budget(self):
+        self.wall["elapsed_seconds"] = 40000
+        self.write(self.parent / "wall-result.json", self.wall)
+        self.assertEqual(self.recover()["remaining_seconds"], 0)
+        with self.assertRaisesRegex(ValueError, "forbids continuation"):
+            self.recovered_contract()
+
+    def test_recovery_rejects_another_checkpoint_and_changed_saved_evidence(self):
+        with self.assertRaisesRegex(ValueError, "same complete epoch-one"):
+            self.recover(changed_adapter=True)
+
+    def test_recovered_parent_budget_changes_are_detected(self):
+        self.recover()
+        self.write(self.parent / "collection.json", {"gpu_hours_actual": 0})
+        with self.assertRaisesRegex(ValueError, "parent evidence changed"):
+            self.recovered_contract()
 
 
 if __name__ == "__main__":
