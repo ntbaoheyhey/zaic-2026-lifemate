@@ -1,4 +1,5 @@
 # LifeMate — v20 single session
+- Apply `research/lifemate/codex-v20.5-full-quyen.md`: user-approved B03 and operational autonomy replace v20 section9 rules4/5; preserve fixed gates, original total job budgets and all safety limits.
 - Follow `research/lifemate/codex-v20.md`; v20 completely supersedes v19 and every v19 amendment. Never launch the superseded scale8 rerun.
 - Work on `codex/lifemate-autopilot`. Edit training code in `.worktrees/train` on `codex/lifemate-train`, commit there, then merge into autopilot.
 - At every turn and after compaction read codex-v20, V20-NOW, the v20 BOARD, shared Kaggle claims, and the last 20 v20 RESULTS/FINDINGS lines in that order.

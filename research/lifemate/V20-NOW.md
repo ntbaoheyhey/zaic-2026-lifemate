@@ -1,12 +1,12 @@
-v20.4 merged prompt active; resumed 2026-11-11T07:13:55+07:00
-G0: A TF38.12375%<95, rollout10.10101 on99/100; incomplete; G1 blocked; B03 awaits retry exception.
-GPU: all14 v20 jobs terminal and collected; trajectory200 accepted119/rejected81;actual1.648221h<=2.
-G2 assembly02:5316 rows=5145 programs+37 wording+134 teacher;prior5197 byte-preserved;wording closed.
-G3 candidate02:6900 rows,2070 masks;both renders PASS;A17.751M/B16.965M tokens;not frozen/authorized.
-Next: await the already-requested B03 exception; on approval recheck quota/input pins,claim acc10 and launch prepared1.35h job.
-Waiting on user: one extra B03 run beyond exhausted retry;same100 sources/95%+85 gates;no claim/push before reply.
+v20.5 full autonomy active
+G0: A TF38.12375%/rollout10.10101 fails fixed gates; B03 USER-APPROVED v20.5; G1 waits for G0 pass.
+GPU: all14 prior v20 jobs terminal/collected; planned acc10 zaic26-v20-g0-b-03 cap1.35h, total B1.433253h<=1.5.
+G2 assembly02:5316 rows=5145 programs+37 wording+134 teacher; previous rows preserved.
+G3 candidate02:6900 rows/2070 masks;both renders PASS;not frozen;G1 pass required.
+Next: recheck B03 immutable inputs and acc10 quota/idle;claim and push prepared notebook; output outputs/kaggle/v20-g0-b-03/launch/.
+Waiting on user:none;up to3 diagnosed attempts per job under original GPU cap;fixed gates unchanged.
 BEST W1-a035 public32.65/A15235.09 unchanged.
-On track with section4? At risk:G0 unmet;A two-epoch G1 projects21.28-25.37h>11;B recovery awaits reply.
-Nothing runnable because:1all jobs collected;2G0 retry exhausted;3G2 complete/wording closed;4ASR closed;5manifests done;6research decisions recorded.
-One current-chat15-minute heartbeat previously verified ACTIVE;14legacy PAUSED;all14 remote statuses rechecked terminal.
-Updated 2026-11-11T07:13:55+07:00;next readiness/user-input check07:22VN;no active job needs polling;no gate or BEST change.
+On track with section4? At risk:G0 unmet;B03 authorized now;A two-epoch G1 projects21.28-25.37h>11.
+Runnable:B03 launch first;then collection/evaluation readiness and next G1 inputs;Direction memo already complete.
+v20.4 base remains active with saved v20.5 amendment;one15-minute heartbeat active;legacy schedules paused.
+Updated 2026-11-11T08:32:50+07:00; next check 08:47VN; approval checkpoint before launch.
