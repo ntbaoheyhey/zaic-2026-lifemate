@@ -172,3 +172,6 @@ Ceiling: speculative+10points through broad schema/argument transfer;other APIGe
 Cheapest test: CPU licence/date/tokenizer/merge contract,then one inference-only H50 run with pinned base+66MB adapter,no demos or in-domain training;reuse retained I13 control metrics without new baseline inference.
 Pass rule: complete50/50,H50>=64.866667(retained I13+3),zero execution errors,at most1timeout,within1GPUh. Subsequent full clean H150>=60/A152>=34.393463 and original public/S2 rules remain required;no G3 authority.
 GPU-h:<=1 including setup/merge/evaluation. Native256output tokens,16384context,30s watchdog;projection-only safe merge preserves unadapted embeddings/head and existing prefix cache. USER PRE-APPROVED v20.6.
+
+### I18 scheduling revision — 12 November2026
+DECIDED v20.5/v20.6: after the measured S3 first guard,allow the independent I18 pilot on a separately idle account while S3 continues. This supersedes only the agent-created requirement that S3 must fail first. Existing4h pilot/12h total,800-source guard,recipe,data,full G1/public thresholds and I13 INCOMPLETE stay unchanged. No completed computation is repeated;reuse the sealed CPU plan and refresh only its launch validator. Evidence:work/v2010-i18/parallel-decision.json.

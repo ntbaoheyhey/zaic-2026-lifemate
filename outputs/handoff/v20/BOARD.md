@@ -520,3 +520,7 @@ DECIDED v20.10: I20 runtime ready after1790tests/41optional skips,4CPU Torch pro
 This can change decision I18 scheduling: compare the actual passing S3 first guard with retained I13 initialization and inspect the prepared launch condition. The first S3 H20 is35.666667 while the same retained I13 subset is63.166667;both have1timeout. Determine whether a parallel bounded continuation can measure a distinct useful candidate sooner without delaying S3 or changing any numerical guard. Do not recast S3 CONTINUE or I13 INCOMPLETE.
 
 DECIDED v20.10: close I19 H50=38.761905/8timeouts. Repair I20 early import path and test the actual isolated worker before distinct retry;retain fixed1h/H50 gates. Evidence:outputs/handoff/v20/i19-demo-h50-01-verdict/report.json and I20 collection/log.
+
+DECIDED v20.5/v20.6: replace the agent-created I18 wait-for-S3-failure condition with a distinct parallel4h pilot on releasedacc16 after actual S3 CONTINUE. Preserve S3 priority/8h,I13 INCOMPLETE,immutable1721-source tail,fixed800-source/loss/H20 guard and12h total. Refresh only the launch validator;no input regeneration or model rerun. Evidence:work/v2010-i18/parallel-decision.json.
+
+DECIDED v20.10: launch diagnosed I20 attempt02 onacc17 after1791tests/41skips,Ruff and actual sealed-worker import PASS. Refresh only worker path plus job identity;retain original failed attempt,183pins,50inputs,1h cap and all quality gates. Evidence:work/v2010-resume-0619/i20-retry-readiness.json.
