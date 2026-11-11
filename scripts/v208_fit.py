@@ -93,18 +93,40 @@ def run_epochs(stage, work, plan, deadline, env):
     script = stage / "scripts/v20_g0_cuda.py"
     curve = []
     previous = None
-    for epoch in range(1, (1 if arm == "G1-B" else cfg["epochs"]) + 1):
+    start_epoch = 1
+    last_epoch = 1 if arm == "G1-B" else cfg["epochs"]
+    if "continuation" in plan:
+        from v208_continue import locate_parent
+
+        if arm != "G1-B":
+            raise ValueError("Only G1 supports the epoch-one continuation contract")
+        provenance = json.loads((work / "input-provenance.json").read_text())
+        if provenance["base_pins"] != plan["continuation"]["base_sha256"]:
+            raise ValueError("Continuation base differs from the evaluated parent")
+        previous = locate_parent(Path("/kaggle/input"), plan)
+        start_epoch = 2
+        last_epoch = cfg["epochs"]
+    for epoch in range(start_epoch, last_epoch + 1):
         # Reserve the full 30-second watchdog for all final rollout inputs,
         # plus model startup/serialization. Training never consumes this reserve.
         reserve = 10800 if arm == "G1-B" else 5400
         seconds = deadline - time.monotonic() - reserve
         if seconds < 120:
+            if arm == "G1-B" and epoch > start_epoch:
+                atomic_json(
+                    work / "continuation-finished.json",
+                    {"last_epoch": epoch - 1, "reason": "remaining-budget"},
+                )
+                return
             raise RuntimeError("Setup left insufficient training and evaluation time")
         cfg.pop("resume_directory", None)
         if previous is not None:
             cfg["resume_directory"] = str(previous)
         (bundle / "config.json").write_text(json.dumps(cfg))
-        fit = work / "fit" if arm == "G1-B" else work / f"epoch-{epoch:03d}" / "fit"
+        epoch_work = work if epoch == 1 else work / f"epoch-{epoch:03d}"
+        fit = (
+            epoch_work / "fit" if arm == "G1-B" else work / f"epoch-{epoch:03d}" / "fit"
+        )
         fit.parent.mkdir(parents=True, exist_ok=True)
         bounded(
             [
@@ -128,7 +150,23 @@ def run_epochs(stage, work, plan, deadline, env):
         info = record["epochs"][-1]
         complete = info["sources"] == len(cfg["source_ids"])
         if arm == "G1-B":
-            evaluate_g1(stage, work, plan, deadline, env, complete)
+            if epoch_work != work:
+                for name in ("approved-plan.json", "input-provenance.json"):
+                    (epoch_work / name).write_bytes((work / name).read_bytes())
+            evaluate_g1(stage, epoch_work, plan, deadline, env, complete, epoch)
+            if epoch > 1:
+                atomic_json(
+                    epoch_work / "epoch-result.json",
+                    {
+                        "epoch": epoch,
+                        "epoch_complete": complete,
+                        "locally_scored": False,
+                    },
+                )
+                if not complete:
+                    return
+                previous = fit
+                continue
             atomic_json(
                 work / "continuation-required.json",
                 {
@@ -202,7 +240,7 @@ def summarize_teacher(path):
     }
 
 
-def evaluate_g1(stage, work, plan, deadline, env, complete):
+def evaluate_g1(stage, work, plan, deadline, env, complete, epoch=1):
     from v20_g1_evaluate import sha, verify_files
     from v20_prepare_g1_eval_spec import prepare
 
@@ -226,11 +264,11 @@ def evaluate_g1(stage, work, plan, deadline, env, complete):
     plan_path = stage / "approved-plan.json"
     # Preserve original serialized plan bytes for the provenance check.
     plan_path.write_bytes((work / "approved-plan.json").read_bytes())
-    spec = work / "epoch-001-spec.json"
+    spec = work / f"epoch-{epoch:03d}-spec.json"
     prepare(
         work,
         plan_path,
-        "epoch-001" if complete else "adapter",
+        f"epoch-{epoch:03d}" if complete else "adapter",
         stage / "g1-evaluation",
         stage / "bundle/asr-manifest.json",
         1.0,

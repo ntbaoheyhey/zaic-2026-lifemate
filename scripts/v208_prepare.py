@@ -103,6 +103,16 @@ def prepare(repo, arm, output, *, lora_input_autocast=False):
         pins={k: digest(v) for k, v in files.items()},
     )
     worker = (repo / "scripts/v20_g0_worker.py").read_bytes()
+    return seal(plan, worker, output, embedded=arm != "G1-B")
+
+
+def seal(plan, worker, output, *, embedded=False):
+    """Serialize one immutable plan and its exact bounded notebook wrapper."""
+    output = Path(output)
+    if output.exists():
+        raise ValueError("Never overwrite prepared or launched inputs")
+    cfg = json.loads(base64.b64decode(plan["files"]["bundle/config.json"]))
+    arm, cap = cfg["fit_arm"], plan["hard_wall_seconds"]
     plan_bytes = json.dumps(plan).encode()
     output.mkdir(parents=True)
     (output / "kernel").mkdir()
@@ -112,7 +122,6 @@ def prepare(repo, arm, output, *, lora_input_autocast=False):
     (output / "input/fit-plan.zlib").write_bytes(packed)
     (output / "input/fit-worker.py").write_bytes(worker)
     # Small F1/F2 are embedded; G1 uses the same bytes in a private input dataset.
-    embedded = arm != "G1-B"
     setup = (
         f"packed=base64.b64decode({base64.b64encode(packed).decode()!r})\n"
         f"worker_bytes=base64.b64decode({base64.b64encode(worker).decode()!r})\n"
@@ -169,7 +178,7 @@ if code:raise RuntimeError('Preserve fit checkpoints and partial evidence')
         "authorization": AUTHORIZATION,
         "job": output.name,
         "arm": arm,
-        "sources": len(rows),
+        "sources": len(cfg["source_ids"]),
         "epochs": cfg["epochs"],
         "learning_rate": cfg["learning_rate"],
         "hard_wall_seconds": cap,
@@ -179,9 +188,9 @@ if code:raise RuntimeError('Preserve fit checkpoints and partial evidence')
         "worker_sha256": digest(worker),
         "packed_sha256": digest(packed),
         "embedded": embedded,
-        "file_pins": len(files),
+        "file_pins": len(plan["files"]),
         "single_gpu_per_process": True,
-        "lora_input_autocast": lora_input_autocast,
+        "lora_input_autocast": cfg.get("lora_input_autocast", False),
         "evaluation_labels_uploaded": False,
         "final_states_uploaded": False,
         "heldout_overlap": 0,
