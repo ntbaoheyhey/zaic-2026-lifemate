@@ -207,10 +207,12 @@ This can change decision G1 inference recovery: quantify repeated prefill in com
 
 DECIDED v20.5: register I09 and start CPU parity now; F2 train-only telemetry confirms repeated uncached prefill consumes32.35% of sample wall time and the B fitted path omits the sample-local cache already used by BEST. This is a distinct quality-recovery hypothesis,not a rerun of a frozen latency benchmark; preserve running F1/G1/I08 and every gate. Evidence:work/v208-prefill/analysis.json and scripts/wiseft_audio.py versus scripts/v20_g0_cuda.py.
 
-| I09 sample-local cache | Restore prefix reuse for multi-call B rollouts | CPU parity;train20 noninferior,0errors,>=10% faster median,no extra timeouts | 0.5 | USER PRE-APPROVED v20.6;CPU PASS5.96e-8 logits/exact greedy/reset;1678tests33skips,RuffPASS;LAUNCHED acc9<=0.5h,liveRUNNING |
+| I09 sample-local cache | Restore prefix reuse for multi-call B rollouts | CPU parity;train20 noninferior,0errors,>=10% faster median,no extra timeouts | 0.5 | USER PRE-APPROVED v20.6;CPU PASS5.96e-8 logits/exact greedy/reset;1678tests33skips,RuffPASS;COMPLETE PASS:train20+10,timeouts2->0,errors0,median13.29%faster,17/20cache reuse;0.105770278h |
 
 DECIDED v20.5: preserve I08 strict FAIL and allow a subsequent full quality evaluation despite the self-created no-baseline-timeout/parity sub-gate. The only differing source was previously timed out;18/18 completed predictions are identical,train20 improves+10points,timeouts2->0,median21.05%faster,errors0 and embedding hashes exact. This is measured timeout recovery,not evidence of numerical action drift on completed sources; G1/public/S2 thresholds remain unchanged.
 
 DECIDED v20.5: choose newly-idle acc9 for I09 because its exact private B03 dataset mount/hashes are verified and8.851014h remain;acc14 source read403 adds avoidable permission work. Launch only after code commit,exact notebook preflight,fresh idle/quota and claim lock;CPU parity and full1678tests/33skips,Ruff passed.
 
 DECIDED v20.5: launch I09 now onacc9,cap0.5h;CPU parity,1678tests/33skips,Ruff and exact sealed-notebook preflight PASS. Reuse I08 unmerged20 predictions as the pinned baseline,not a duplicate control;same adapter/base/inputs and cache-only inference change. Evidence:kaggle/jobs/v20-i09-cache-b-01/cpu-preflight.json;trainingfac518a merged.
+
+DECIDED v20.5: I09 passes its registered train20 quality/runtime pilot;test joint I08+I09 on the same20train sources against retained successful I08 merged evidence before full held-out deployment. Both repairs recover+10points and remove2timeouts,so overlap may eliminate extra benefit;cap0.5h,no baseline rerun. Preserve running F1/G1-B02. Evidence:i09-cache-b-01-verdict/report.json and i08-merge-b-02-verdict/report.json.
