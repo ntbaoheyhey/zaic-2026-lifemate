@@ -138,7 +138,7 @@ USER-APPROVED v20.8 (2026-11-11T13:54:42.628040+07:00): supersede lifetime-budge
 |---|---|---|---:|---|
 | F1 real fit | Ten epochs can test the still-rising B03 fit curve | TF>=95% and train100>=85; TF every epoch, rollout/H50 at4/7/final | 6 | USER-APPROVED v20.8; RUNNING acc12 v20-f1-b-01; same100/all-turn/standardJSON; singleGPU |
 | F2 LR sweep | LR4e-4 fits faster than B03 LR2e-4 | Same fit metrics asF1; compare epoch3 and5 | 4 | USER-APPROVED v20.8; RUNNING acc10 v20-f2-b-01;5epochs; singleGPU |
-| G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; COLLECTED CUDA OOM B01;0.629645GPUh;no epoch1 or checkpoint;diagnose FP32 input-cast allocation before fresh B02;30%masking/singleGPU retained |
+| G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; B01 CUDA OOM collected0.629645h; B02 RUNNING acc11 from15:35VN;fresh12h cap;input-autocast memory repair;30%masking/singleGPU retained |
 
 DECIDED v20.8: reuse existing G0/G1 manifests, clean inference-only evaluation inputs and tested native scoring; implement only epoch fit reporting and the authorized early-stop gate. This can change the G1 continuation and LR decisions; do not rebuild accepted data or repeat completed runs.
 
@@ -158,7 +158,7 @@ DECIDED v20.8: use the completed local curve/epoch-one scorer (76fb5b0;1665tests
 
 This can change decision inference stack for the running B fit jobs: test whether tying the output-head base to input embeddings prevents a function-preserving LoRA merge. B configuration ties the151936x2560 matrix and the current all-linear recipe adapts lm_head;19/100 B03 rollouts timed out. Investigate a faster merged stack without mutating input embeddings; preserve all running jobs and exact30s watchdog.
 
-| I08 untied merge | Preserve embedding function while removing adapter runtime overhead | Tiny fp32 logits<=1e-5 and exact embeddings;20train actions identical and faster median,no new errors | 0.75 | USER PRE-APPROVED v20.6; CPU PASS:5.36442e-7 max logit error,exact greedy/embeddings;naive tied merge changes embeddings and greedy;prepare inference-only B03 paired20 pilot;no running stack change |
+| I08 untied merge | Preserve embedding function while removing adapter runtime overhead | Tiny fp32 logits<=1e-5 and exact embeddings;20train actions identical and faster median,no new errors | 0.75 | USER PRE-APPROVED v20.6; CPU PASS:5.36442e-7 max logit error,exact greedy/embeddings;naive tied merge changes embeddings and greedy;I08-01 collected ERROR before model load:adapter discovery failed;0.004770556h;diagnose before repaired pilot;no running stack change |
 
 DECIDED v20.5: prepare I08 paired20 inference pilot after CPU PASS; PEFT0.21.2 naive safe_merge changes the shared embedding Parameter, while explicit head detachment preserves fp32 logits. Use B03 remote adapter and hash-selected train sources; cap0.75h,one GPU/process; retain existing F1/F2/G1-B gates. Evidence:work/v208-i08/cpu-report.json.
 
@@ -167,3 +167,7 @@ DECIDED v20.5: I08 preflight found acc9 lacks private B03 source access (HTTP403
 DECIDED v20.8: G1-B01 OOM is a diagnosed runtime memory cause,not an H150 gate failure. Test disabling redundant LoRA input upcasts inside autocast and enabling expandable allocator segments; keep FP32 trainable adapters,exact rows/loss/schedule,one GPU/process and30s inference. A repaired fresh attempt is authorized; no budget exhaustion stop. Evidence:outputs/kaggle/v20-g1-b-01/collected/training-001.log.
 
 LAUNCHED I08: v20-i08-merge-b-01 on acc9 at15:13VN;cap0.75h,private/group Editor verified;source B03 scoped Viewer and small-file hash verified;single GPU/process. CPU algebraic parity is not a CUDA/quality result. Evidence:outputs/kaggle/v20-i08-merge-b-01/launch/privacy.json.
+
+DECIDED v20.8: B02 repairs the diagnosed G1 LoRA input-cast OOM with PEFT disable_input_dtype_casting spanning both autocast forward and checkpointed backward,plus expandable allocator segments. Tiny fp16 CPU tests preserve logits/loss/FP32 gradients exactly and remove29 redundant allocations. Preserve all3267 rows,order,rank64,LR2e-4,epoch schedule and G1 epoch-one gate; fresh12h attempt on acc11 after tests. Do not infer full-size CUDA memory pass from CPU parity. Evidence:work/v208-g1-memory/cpu-parity.json.
+
+LAUNCHED v20.8: G1-B02 on acc11 at15:35VN,live RUNNING15:37VN,private/group Editor verified;fresh12h cap. Same3267 trajectories,order,loss,LR and gates;1669tests/33skips,Ruff and exact CPU forward/backward parity passed. First dataset status403 cleared on a later read of the same reference;no duplicate create/push. CUDA memory pass remains unmeasured. Evidence:work/v208-g1-memory/live-status.json and outputs/kaggle/v20-g1-b-02/launch/privacy.json.
