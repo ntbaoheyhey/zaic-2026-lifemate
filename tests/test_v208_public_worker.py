@@ -1,0 +1,163 @@
+import base64
+import copy
+import hashlib
+import io
+import json
+import tarfile
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from v208_prepare_public import freeze_source, seal
+from v208_public_worker import extract_input, validate_plan
+
+
+class PublicWorkerTests(unittest.TestCase):
+    def test_freeze_restores_measured_code_after_training_source_advances(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo = root / "repo"
+            (repo / "scripts").mkdir(parents=True)
+            for name in (
+                "v208_public.py",
+                "v208_public_worker.py",
+                "v208_g1_eval_worker.py",
+                "v20_score_g1.py",
+                "v20_score_g0.py",
+            ):
+                (repo / "scripts" / name).write_bytes(b"# new public helper\n")
+            key = "scripts/v20_g1_evaluate.py"
+            (repo / key).write_bytes(b"# later training revision\n")
+            measured = b"# actual measured inference\n"
+            plan = root / "plan.json"
+            plan.write_text(
+                json.dumps(
+                    {
+                        "files": {
+                            key: base64.b64encode(measured).decode(),
+                            "g1-evaluation/audio.jsonl": "NOT_SOURCE",
+                        },
+                        "pins": {
+                            key: hashlib.sha256(measured).hexdigest(),
+                            "g1-evaluation/audio.jsonl": "ignored-data-pin",
+                        },
+                    }
+                )
+            )
+            output = root / "snapshot"
+            pins = freeze_source(plan, repo, output)
+            self.assertEqual((output / key).read_bytes(), measured)
+            self.assertNotEqual((repo / key).read_bytes(), measured)
+            self.assertEqual(len(pins), 6)
+            self.assertFalse((output / "g1-evaluation").exists())
+            with self.assertRaisesRegex(ValueError, "overwrite"):
+                freeze_source(plan, repo, output)
+
+    def plan(self):
+        files = {
+            name: b"{}"
+            for name in ("spec.json", "reference.json", "scripts/v208_public.py")
+        }
+        return {
+            "job": "synthetic-public-shard",
+            "authorization": "USER-APPROVED v20.8",
+            "training": False,
+            "promotion": False,
+            "mode": "public-audio",
+            "hard_wall_seconds": 14400,
+            "samples": 317,
+            "index": 0,
+            "files": {
+                name: base64.b64encode(data).decode() for name, data in files.items()
+            },
+            "pins": {
+                name: hashlib.sha256(data).hexdigest() for name, data in files.items()
+            },
+        }
+
+    def test_notebook_runs_only_the_exact_private_plan_and_worker_under_cap(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            job = root / "job"
+            worker = b"# synthetic worker\n"
+            plan = self.plan()
+            report = seal(plan, worker, job)
+            working = root / "working"
+            working.mkdir()
+            notebook = json.loads((job / "kernel/notebook.ipynb").read_text())
+            code = "".join(notebook["cells"][0]["source"])
+            code = code.replace("/kaggle/input", str(job / "input")).replace(
+                "/kaggle/working", str(working)
+            )
+            with patch("subprocess.Popen") as launch:
+                launch.return_value.wait.return_value = 0
+                exec(compile(code, "public-test-bootstrap", "exec"), {})  # noqa: S102 -- authored sealed fixture
+                self.assertTrue(launch.call_args.kwargs["start_new_session"])
+                self.assertLessEqual(
+                    launch.return_value.wait.call_args.kwargs["timeout"], 14360
+                )
+            self.assertEqual(
+                json.loads((working / "public-plan.json").read_text()), plan
+            )
+            self.assertEqual((working / "public-worker.py").read_bytes(), worker)
+            self.assertEqual(report["estimate_hours"], 4)
+            (job / "input/public-worker.py").write_bytes(b"changed worker")
+            with patch("subprocess.Popen") as launch:
+                with self.assertRaisesRegex(ValueError, "worker changed"):
+                    exec(compile(code, "public-test-bootstrap", "exec"), {})  # noqa: S102 -- authored sealed fixture
+                launch.assert_not_called()
+
+    def test_training_data_mutation_and_over_budget_plans_are_rejected(self):
+        for key, value in (
+            ("training", True),
+            ("hard_wall_seconds", 14401),
+            ("index", 2),
+            ("samples", 634),
+        ):
+            plan = self.plan()
+            plan[key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_plan(plan)
+        plan = copy.deepcopy(self.plan())
+        plan["files"]["messages.jsonl"] = base64.b64encode(b"training").decode()
+        plan["pins"]["messages.jsonl"] = hashlib.sha256(b"training").hexdigest()
+        with self.assertRaisesRegex(ValueError, "contains data"):
+            validate_plan(plan)
+        plan = self.plan()
+        plan["files"]["spec.json"] = base64.b64encode(b"changed spec").decode()
+        with self.assertRaisesRegex(ValueError, "changed"):
+            validate_plan(plan)
+
+    def test_archive_extracts_exact_files_and_rejects_escape_before_writing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+
+            def archive(name, members):
+                path = root / name
+                with tarfile.open(path, "w:gz") as stream:
+                    for target, content in members:
+                        info = tarfile.TarInfo(target)
+                        info.size = len(content)
+                        stream.addfile(info, io.BytesIO(content))
+                return path
+
+            valid = archive(
+                "valid.tgz",
+                [
+                    ("manifest.json", b"{}"),
+                    ("data/public_test/input.jsonl", b"fixture\n"),
+                ],
+            )
+            extract_input(valid, root / "output")
+            self.assertEqual(
+                (root / "output/data/public_test/input.jsonl").read_bytes(),
+                b"fixture\n",
+            )
+            for i, bad in enumerate(("../escape", "/absolute")):
+                invalid = archive(
+                    f"bad-{i}.tgz", [("manifest.json", b"{}"), (bad, b"bad")]
+                )
+                with self.assertRaisesRegex(ValueError, "Unsafe"):
+                    extract_input(invalid, root / f"bad-output-{i}")
+                self.assertFalse((root / f"bad-output-{i}").exists())
