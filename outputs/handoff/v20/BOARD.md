@@ -407,3 +407,9 @@ DECIDED v20.10: F1 A152 input01 omitted382historical user WAVs for110samples;all
 DECIDED v20.10: conditional G3 public handoff is ready after1761tests/37skips,Ruff and isolated import. Preserve clean source-arm PASS,complete guarded final training and total12h including public;no actual G3 preparation before eligibility. Evidence:work/v2010-guard/g3-public-readiness.json.
 
 This can change decision retaining an earlier lower-rate checkpoint as an inference-only candidate: inspect the already-collected I13 checkpoint and its H50=61.866667 evidence for full H150/A152 evaluation. Preserve INCOMPLETE1546/1600 pilot verdict and prescribed S2 accumulation16;no continuation training or G3 eligibility inferred.
+
+| I15 retained I13 checkpoint | Lower-rate early checkpoint may already generalize | Reuse50exact H50;fullH150>=60/A152>=34.393463/zero errors;no G3 | 3 | CPU parity preparation;no training or public launch |
+
+DECIDED v20.6: test retained I13 inference quality without rerunning training or its50completed gold predictions. Only100new gold+152audio after CPU parity;preserve I13 INCOMPLETE and S2 batch16. No G3 eligibility from this initiative. Evidence:I15 card and i13-lr-b-01-verdict.
+
+DECIDED v20.10: I15 sealed inference-only runtime ready after1766tests/37skips,Ruff and30focused tests;trainingdd65430 merged. Preserve50exact prior gold predictions;100new gold+152audio<=3h. Complete scoped source read and live account/claim checks before launch onacc11;I13 remains INCOMPLETE and G3-ineligible. Evidence:work/v2010-i15/readiness.json.

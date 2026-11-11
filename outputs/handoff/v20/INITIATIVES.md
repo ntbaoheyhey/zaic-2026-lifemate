@@ -114,3 +114,11 @@ Ceiling: +10points speculative through learning failure distinctions;rank below 
 Cheapest test: CPU inspect immutable I12 acceptance receipts and traces;count clean parents with both full-correct and complete incorrect outcomes,excluding timeout/execution/incomplete/replay failures;no new rollout.
 Pass rule: >=30distinct eligible paired parents under the existing I12 clean-source boundary before implementing a GPU preference pilot;otherwise close reuse-only scaling. A later pilot must still pass H50>=50,zero errors and unchanged G1/public gates.
 GPU-h:0for feasibility;no new GPU budget until diversity and runtime are demonstrated;USER PRE-APPROVED v20.6.
+
+## I15 — Evaluate the retained lower-rate checkpoint without retraining
+Idea: keep I13's unfinished training verdict, but test its already-saved checkpoint as an inference-only fallback while S1–S4 run.
+Evidence: I13 trained1546/1600sources and scored61.866667 on the exact same clean H50 where F1 scores45.56;complete adapter hashes and source receipts are retained. Completed checkpoint evaluation is required by section2.5;this is not evidence that I13 passed its training pilot.
+Ceiling: +5–15public points is speculative from the stronger clean text score;audio and unseen schemas may erase it. Rank below current S arms and F1 audio.
+Cheapest test: CPU verify identical H50 visible inputs/checkpoint/controller/I10 and clean ancestry,then reuse all50saved predictions and evaluate only the remaining100H150 gold inputs plus152A152 audio.
+Pass rule: full combined H150>=60,A152>=34.393463,zero execution errors,exact provenance and no duplicate inference;public still requires unchanged promotion/replication/S2 rules. I13 stays INCOMPLETE;I15 never authorizes continuation training or G3.
+GPU-h: CPU0;conditional inference-only pilot<=3h on a free account,one GPU/process;USER PRE-APPROVED v20.6.
