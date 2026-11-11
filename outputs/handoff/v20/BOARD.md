@@ -374,8 +374,10 @@ DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch
 
 | F1-audio-startup | Merge F1 epoch6 before ASR2 avoids the measured merge OOM | Complete initialization with I10/cache,LLM<5B,total<6B,no sample input | 0.25 | LAUNCHED acc12/zaic26-v20-f1-audio-startup-02;segment cap0.25h;private/group/input read verified;fixed gates unchanged |
 
-| S4 | Ten-percent masking checks sensitivity versus S1 | Same fixed v20.9 collapse/epoch/G1 gates | 12 | PREPARING acc14;3267rows/327masked,quota24.023852h;S1/S3 launch first |
+| S4 | Ten-percent masking checks sensitivity versus S1 | Same fixed v20.9 collapse/epoch/G1 gates | 12 | LAUNCHED acc14/zaic26-v20-s4-seg01-dlfix;segment cap3.5h;private/group/input read verified;fixed gates unchanged |
 
 DECIDED v20.10: repair observed HF429 with bounded Retry-After waits before S1/S3 new attempts;unchanged recipes/caps/guard,0sources previously trained. Repair audio source access under standing scoped-Viewer authorization before its first GPU attempt. Defer S4 until common downloader is fixed. This can change decision launch readiness.
 
 This can change decision first Qwen3-2507 public eligibility: prepare an A152-only entrypoint for retained F1-I10 epoch6 while startup CUDA is pending. Reuse the fixed audio bundle, checkpoint hashes and G1AudioSample; require actual startup PASS before preparation and A152>=34.393463/zero errors before public. Do not rerun existing F1 gold panels.
+
+This can change decision S-arm epoch-one continuation: the tested mid-epoch guard resume deliberately refuses completed epochs;add the missing full H150/A152 receipt and budget binding before allowing epoch2. CPU fixture work only;fixed45/zero-errors early gate and60/34.393463 full G1 thresholds remain.
