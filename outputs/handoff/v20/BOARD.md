@@ -307,6 +307,10 @@ DECIDED v20.5: acc17 CUDA/Internet T4x2 PASS23:00VN,private/groupEditor verified
 
 DECIDED v20.5: preregister I13 lower-LR matched-prefix pilot because saved G1 loss jumps around source1400 across gold/U2;CPU exact1600-source order/pin/exclusion contract passes,projected training2.954h plus50x30s evaluation and setup fits4h. Keep pending G1 evaluation;develop one5e-5 arm without a control rerun,then unchanged G1/public gates. Evidence:work/v208-i13-lr/prefix-contract.json;USER PRE-APPROVED v20.6.
 
-| I13 matched-prefix LR | Test optimization stability after the source1400 loss rise | all1600 sources;tail200 loss<=2.31955228;H50>=50;0errors | 4 | CPU order/exclusion/sealed180pins PASS;1711tests35skips/Ruff PASS;ready on acc16;no GPU result yet |
+| I13 matched-prefix LR | Test optimization stability after the source1400 loss rise | all1600 sources;tail200 loss<=2.31955228;H50>=50;0errors | 4 | CPU order/exclusion/sealed180pins PASS;1711tests35skips/Ruff PASS;LAUNCHED acc16;private/groupEditor/input read verified;4h cap;no result yet |
 
 DECIDED v20.5: launch I13 on idle acc16 after fresh inventory/quota and private input checks. It has the highest CUDA-verified live quota29.992638h;preserve acc11 G1 evaluation and reuse saved baseline logs. One single-T4 process,1600-source prefix,LR5e-5,original9801-update schedule,H50 with I10,4h outer cap. Evidence:work/v208-i13-lr/readiness.json;trainingebaf87f merged.
+
+DECIDED v20.5: I13 acc16 dataset creation succeeded but immediate GetDatasetStatus returned403 before any GPU claim/push. Subsequent authenticated metadata/files/status confirm the same private dataset ready with its two expected files;resume the existing launch and share/read it,without recreating the input or retrying a GPU run. Evidence:work/v208-i13-lr/dataset-diagnosis.json.
+
+DECIDED v20.5: I13 first GPU attempt is submitted onacc16 after authenticated input read and private/groupEditor verification. The initial dataset-status403 resolved on the same dataset;no duplicate create or push. Exact1600-source prefix/5e-5/9801schedule/H50/I10,4h cap;G1 evaluation remains higher priority. Evidence:outputs/kaggle/v20-i13-lr-b-01/launch/privacy.json.
