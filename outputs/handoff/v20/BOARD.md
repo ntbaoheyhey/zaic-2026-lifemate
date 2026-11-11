@@ -86,6 +86,8 @@ This can change decision G2 observation coverage: inspect kit-only search/clarif
 
 DECIDED v20.5: start I07 CPU post-read clarification pilot to cover a missing branch in accepted dependency data;kit defines read results and state-free ASK. Preserve I06 and both running GPU jobs;no model-quality or long-run inference from data acceptance.
 
-| I07 post-read ambiguity | Read results decide write versus ASK with same request | Existing G2 execution/replay/exclusion/manual>=18/20 plus paired contrast | 0 | USER PRE-APPROVED v20.6;CPU implementation started;25pairs/50tasks;quality unmeasured |
+| I07 post-read ambiguity | Read results decide write versus ASK with same request | Existing G2 execution/replay/exclusion/manual>=18/20 plus paired contrast | 0 | USER PRE-APPROVED v20.6;PASS data eligibility50/50 execute/replay,manual20/20,50negative controls;30new rows+20existingI06anchors;0GPU;quality unmeasured |
 
 DECIDED v20.5: reject I05 native specialist transfer at the fixed H50 gate;all50 rows time out. Inspect collected outputs/runtime only to decide whether a diagnosed repair fits the remaining original cap;no blind retry or G0/G1 bypass. Evidence:i05-specialist-h50-01-verdict.
+
+DECIDED v20.5: retain I07 paired anchors by reference and admit only30new tasks;20 unique-match sides exactly match accepted I06 semantics. This avoids duplicate weighting without changing data gates. Evidence:g2-ambiguity50-01/existing-anchors.json.
