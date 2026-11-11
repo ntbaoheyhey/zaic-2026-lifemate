@@ -286,3 +286,11 @@ The actual3267-source G1 epoch took5.96534training hours. Joining every logged s
 The unchanged6980-row G3 candidate projects9.99689training hours for one epoch and19.98849h for two,leaving2.00311h in a12h attempt before setup/staging/evaluation. There are97rows outside G1 length support,so preserve a safety margin. Earlier F1-only token scaling overestimated full G1 cost and is superseded for scheduling;no previous measured result is changed.
 
 Decision: one complete G3 epoch is plausible only with an explicit train/save budget and separately budgeted final inference. The generic G1 three-hour evaluation reserve would stop training early. Do not freeze,launch,or reuse held-outs as clean evaluation before G1 actually passes. Evidence:work/v208-g3-exposure/observed-projection.json;0GPU.
+
+## R-2.3 addendum — I14 same-policy preferences,12November01:20VN
+
+I12 rejected273of400rollouts while127accepted trajectories duplicated gold. Negatives might still teach a preference. SimPO uses average response log probability with a margin and no reference model;its official trainer masks labels and offers an SFT term. Table14 reports LC53.7to41.4 after adding SFT. Its7/8B,H100 experiments establish no T4 tool-use gain. Sources:v208-i14-simpo-v2/code.
+
+Environment Tuning Table1 reports Qwen2.5-7B BFCL7.00to36.92 and ToolACE-2 37.99to47.18;directToolRL degraded the latter to33.75. This motivates feedback research,not an untested onlineRL launch. Models exceed our size limit and linked official code returned404. Source:v208-i14-envtuning-v2.
+
+Decision: I14 CPU finds26always-successful parents,64always-failing,and10with both outcomes. Those10remain after runtime/replay filtering,below the registered30-parent minimum. Close reuse-only training at0GPU;retain G1/I13. Gold-versus-failure or new rollouts would be separate hypotheses. Evidence:work/v208-i14-preference/report.json.

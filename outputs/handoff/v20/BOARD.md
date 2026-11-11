@@ -350,3 +350,7 @@ DECIDED v20.5: use collected G1 timing to schedule G3:unchanged6980rows predict9
 This can change decision whether I12 has useful preference signal despite0novel accepted trajectories: inspect same-policy success/failure pairs on existing clean training parents,excluding timeout/execution-failure artifacts. Register CPU feasibility first;no new rollout,training or public data.
 
 DECIDED v20.5: run I14 CPU paired-preference feasibility now;I12 zero novel accepted paths does not by itself exclude useful negatives. Require30distinct clean same-policy success/failure parents before development,no additional rollouts or optimizer change while G1/I13 run. Evidence:I14 card and existing I12 acceptance receipt;USER PRE-APPROVED v20.6.
+
+| I14 reuse-only preferences | I12 success/failure distinctions may teach without new rollouts | >=30clean same-policy paired parents before GPU development | 0 | FAIL_CPU_DIVERSITY:10paired parents;26all-success/64all-failure;400rollouts preserved;no GPU or quality claim |
+
+DECIDED v20.5: close I14 reuse-only scaling after10eligible paired parents<30. Gold-vs-failure or fresh sampling would be different hypotheses,not a waived data gate. Keep G1/I13 and candidate04. Evidence:work/v208-i14-preference/report.json.
