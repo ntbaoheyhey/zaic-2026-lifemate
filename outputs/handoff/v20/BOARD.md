@@ -97,3 +97,7 @@ This can change decision G3 mixture readiness: extend candidate03 with30accepted
 This can change decision I05 retry: inspect pinned template and saved timing evidence for a concrete inference-contract defect;all50native rows timed out before a committed call. Original0.75h total cap remains,unused0.387431h.
 
 DECIDED v20.5: repair I05 ignored enable_thinking=False with a pinned empty-think suffix, then one same-H50 attempt capped0.38h;prior0.362569h+reserved0.38h=0.742569h<original0.75h. CPU501/501 prefixes preserve every input and add only4tokens. This diagnoses a rendering-contract defect, not the timeout cause; bounded token telemetry will distinguish prefill from generation. Preserve30s/256tokens and fixedH50>=60/zeroerror gate;no training. Evidence:work/v206-i05-timeout/diagnosis.json.
+
+This can change decision G1 immediate launch: check live account GPU quota and existing private input path while I04 is running;training and evaluation code already tested,so do not repeat runtime audits or prepare gated inputs before fixedG0 pass.
+
+DECIDED v20.5: prepare a smaller G1 hard cap because live12:29 quotas leave no account with12h (acc10 current10.492h while I04 running;acc9 current9.380h while I05 running). Choose2or3 complete epochs from measured I04 throughput within both fixed11h projection and available cap;waive the self-created3h cushion if needed,retain setup/save allowance. No partial-coverage workaround or launch before fixedG0 pass. Evidence:work/v206-g1-launch-readiness/decision.json.
