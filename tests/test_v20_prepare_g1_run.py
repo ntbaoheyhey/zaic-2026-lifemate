@@ -80,7 +80,7 @@ class G1RunTests(unittest.TestCase):
             )
         )
 
-    def prepare(self, name="g1-b-01"):
+    def prepare(self, name="g1-b-01", **options):
         return prepare(
             self.root,
             self.pilot,
@@ -88,7 +88,39 @@ class G1RunTests(unittest.TestCase):
             self.projection,
             self.manifest,
             self.root / name,
+            **options,
         )
+
+    def test_smaller_quota_preserves_complete_epochs_and_actual_process_cap(self):
+        result = self.prepare(hard_wall_seconds=32400)
+        self.assertEqual(result["epochs"], 2)
+        self.assertEqual(result["estimate_hours"], 9)
+        self.assertEqual(result["training_seconds"], 28800)
+        self.assertEqual(result["setup_reserve_seconds"], 3600)
+        plan = json.loads((self.root / "g1-b-01/input/g1-plan.json").read_text())
+        config = json.loads(base64.b64decode(plan["files"]["bundle/config.json"]))
+        self.assertEqual(config["source_ids"], ["gold", "synthetic"])
+        self.assertEqual(config["hard_wall_seconds"], 32400)
+        self.assertEqual(plan["hard_wall_seconds"], 32400)
+        self.assertEqual(plan["training_seconds"], 28800)
+        notebook = json.loads((self.root / "g1-b-01/kernel/notebook.ipynb").read_text())
+        source = "".join(notebook["cells"][0]["source"])
+        self.assertIn("32360-(time.monotonic()-started)", source)
+        self.assertIn("'hard_budget_seconds':32400", source)
+        self.assertNotIn("43160", source)
+
+    def test_small_cap_cannot_buy_partial_coverage_or_bypass_g0(self):
+        for cap in (True, 3600, 43201, float("inf")):
+            with self.assertRaisesRegex(ValueError, "G1 cap"):
+                self.prepare(hard_wall_seconds=cap)
+            self.assertFalse((self.root / "g1-b-01").exists())
+        with self.assertRaisesRegex(ValueError, "capped budget"):
+            self.prepare(hard_wall_seconds=29000)
+        self.assertFalse((self.root / "g1-b-01").exists())
+        self.verdict["teacher_forced"]["exact_action_percent"] = 94.9
+        with self.assertRaisesRegex(ValueError, "G0 pass"):
+            self.prepare(hard_wall_seconds=32400)
+        self.assertFalse((self.root / "g1-b-01").exists())
 
     def test_full_input_and_epoch_choice_preserve_privacy_and_binding(self):
         result = self.prepare()

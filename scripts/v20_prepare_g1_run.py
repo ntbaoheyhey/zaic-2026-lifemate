@@ -15,12 +15,24 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def prepare(repo, pilot_job, verdict, projection, manifest_dir, output):
+def prepare(
+    repo,
+    pilot_job,
+    verdict,
+    projection,
+    manifest_dir,
+    output,
+    *,
+    hard_wall_seconds=43200,
+):
     repo, pilot_job, manifest_dir, output = map(
         Path, (repo, pilot_job, manifest_dir, output)
     )
     if output.exists():
         raise ValueError("Never overwrite an existing run preparation")
+    if type(hard_wall_seconds) is not int or not 3600 < hard_wall_seconds <= 43200:
+        raise ValueError("G1 cap must leave setup time and remain at most 12 hours")
+    training_seconds = min(39600, hard_wall_seconds - 3600)
     load = lambda p: json.loads(Path(p).read_text())
     old = load(pilot_job / "plan.local.json")
     old_config = json.loads(base64.b64decode(old["files"]["bundle/config.json"]))
@@ -49,12 +61,14 @@ def prepare(repo, pilot_job, verdict, projection, manifest_dir, output):
             n
             for n in (3, 2)
             if projection["projected_train_seconds"].get(str(n)) is not None
-            and 0 < projection["projected_train_seconds"][str(n)] <= 39600
+            and 0 < projection["projected_train_seconds"][str(n)] <= training_seconds
         ),
         None,
     )
     if epochs is None:
-        raise ValueError("Neither two nor three full epochs fits the 11-hour gate")
+        raise ValueError(
+            "Neither two nor three full epochs fits the 11-hour gate and capped budget"
+        )
     manifest = load(manifest_dir / "manifest.json")
     render_report = load(manifest_dir / "report.json")
     messages = (manifest_dir / "messages.jsonl").read_bytes()
@@ -76,7 +90,7 @@ def prepare(repo, pilot_job, verdict, projection, manifest_dir, output):
         "controller": old_config["controller"],
         "epochs": epochs,
         "projected_train_seconds": projection["projected_train_seconds"][str(epochs)],
-        "hard_wall_seconds": 43200,
+        "hard_wall_seconds": hard_wall_seconds,
         "parallelism": parallelism,
         "global_batch_size": 2 if parallelism == "ddp2" else 1,
         "supervision": "all",
@@ -110,8 +124,8 @@ def prepare(repo, pilot_job, verdict, projection, manifest_dir, output):
     plan.update(
         job=job,
         phase="G1",
-        hard_wall_seconds=43200,
-        training_seconds=39600,
+        hard_wall_seconds=hard_wall_seconds,
+        training_seconds=training_seconds,
         files=files,
         pins={k: sha(base64.b64decode(v)) for k, v in files.items()},
     )
@@ -126,13 +140,13 @@ if len(matches)!=1:raise ValueError('Require one exact private G1 input')
 plan=matches[0];worker=plan.parent/'g1-worker.py'
 if hashlib.sha256(worker.read_bytes()).hexdigest()!={sha(worker)!r}:raise ValueError('G1 worker changed')
 process=subprocess.Popen([sys.executable,str(worker),'--plan',str(plan)],start_new_session=True)
-try:code=process.wait(timeout=max(1,43160-(time.monotonic()-started)))
+try:code=process.wait(timeout=max(1,{hard_wall_seconds - 40}-(time.monotonic()-started)))
 except subprocess.TimeoutExpired:
  os.killpg(process.pid,signal.SIGTERM)
  try:process.wait(timeout=5)
  except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait()
  code=124
-Path('/kaggle/working/wall-result.json').write_text(json.dumps({{'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':43200}}))
+Path('/kaggle/working/wall-result.json').write_text(json.dumps({{'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':{hard_wall_seconds}}}))
 if code:raise RuntimeError('Preserve every completed epoch and partial checkpoint')
 """
     compile(outer, "g1-notebook", "exec")
@@ -172,8 +186,10 @@ if code:raise RuntimeError('Preserve every completed epoch and partial checkpoin
         "parallelism": parallelism,
         "global_batch_size": config["global_batch_size"],
         "projected_train_seconds": config["projected_train_seconds"],
-        "estimate_hours": 12,
-        "hard_wall_seconds": 43200,
+        "estimate_hours": hard_wall_seconds / 3600,
+        "hard_wall_seconds": hard_wall_seconds,
+        "training_seconds": training_seconds,
+        "setup_reserve_seconds": hard_wall_seconds - training_seconds,
         "messages_sha256": manifest["messages_sha256"],
         "plan_sha256": sha(plan_bytes),
         "worker_sha256": sha(worker),
@@ -192,6 +208,7 @@ def main():
     p.add_argument("--repo", type=Path, default=Path("."))
     for name in ("pilot-job", "verdict", "projection", "manifest-dir", "output"):
         p.add_argument("--" + name, type=Path, required=True)
+    p.add_argument("--hard-wall-seconds", type=int, default=43200)
     a = p.parse_args()
     print(
         json.dumps(
@@ -202,6 +219,7 @@ def main():
                 json.loads(a.projection.read_text()),
                 a.manifest_dir,
                 a.output,
+                hard_wall_seconds=a.hard_wall_seconds,
             )
         )
     )
