@@ -538,3 +538,5 @@ I18 LAUNCHED privately onacc16 after live source/quota/inventory/claim checks. S
 DECIDED v20.10: close I21 after fixed semantic audit10/20;numeric-digit and literal filters miss spoken-number loss and corrupted historical user requests. All-turn targets cannot safely be retained. Preserve all artifacts;no GPU,filter relaxation or replacement audit. Evidence:work/v2010-asr-noise/audit-verdict.json.
 
 This can change decision S3 full-epoch evaluation and possible second-epoch launch: bind the already-tested20-output reuse path to exact commands and the remaining8h budget. Reuse all existing CPU/runtime evidence;do not prepare or launch an evaluation before actual epoch CONTINUE,rerun tests,or start an epoch that the measured remaining budget cannot support.
+
+DECIDED v20.10: S3 full clean epoch evaluation takes priority over another epoch. Reuse the existing tested20prediction contract and prepare130new gold/152audio only after actual complete CONTINUE. Retained-cost forecast exceeds remaining8h budget for a second complete epoch;reassess using actual segment/evaluation costs,without a numerical gate change. Evidence:work/v2010-s3-epoch/actual-handoff.json.
