@@ -472,3 +472,7 @@ This can change decision G3 feasibility within12GPUh: check whether two independ
 DECIDED v20.10: no separate dual-inference latency pilot. Reuse existing G0 independent-GPU implementation if a passing G1 throughput forecast needs it;ideal public halving alone still forecasts13.78-13.85h>12. No GPU/public input/quality claim. Evidence:work/v2010-parallel-inference/decision.json.
 
 DECIDED v20.10: close I15 public preparation after complete H15058.214286/A15229.142126 fails both registered thresholds. Preserve retained checkpoint,exact fifty-row reuse,I13 INCOMPLETE and active S3/I17. I18 remains conditional on the S3 guard,not on I15 quality. Evidence:outputs/handoff/v20/i15-heldout-01-verdict/report.json.
+
+This can change decision whether I15 has a distinct runtime-recovery pilot: inspect only the nine newly collected A152 timeout traces and their existing scoring outcomes. Compute the maximum recoverable score before considering a change;no new inference,public inputs or frozen-data audit. Close if runtime recovery cannot meet the unchanged audio gate or lacks a concrete mechanism.
+
+DECIDED v20.10: no I15 runtime-recovery pilot from empty timeout traces;the unchanged audio threshold requires8of9perfect recoveries without any other regression. Preserve native inference,30s watchdog,I15 FAIL and current S3/I17/I18 gates. Evidence:work/v2010-i15-timeout/decision.json.
