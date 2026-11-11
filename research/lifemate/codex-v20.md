@@ -214,7 +214,7 @@ These were closed in v18/v19. The evidence above now justifies reopening them:
 1. **Research → direction → short experiment → develop only after every gate passes.** Long training happens only after a cheap pilot has shown the direction works. Never burn GPU just because accounts are free.
 2. **Never sit waiting for Kaggle.** While jobs run, work the runnable queue (§6). Check jobs every 15 minutes. **A status report is not the end of a turn.** End a turn only when nothing in §6 is runnable, and record every running job first.
 3. **GPU discipline:**
-   - At most **4 GPU jobs at once**, one job per account, under the shared claim lock `outputs/handoff/kaggle-claims.json`.
+   - **No global or per-session GPU job-count cap** (user update, 11 November 2026). Keep one job per account under the shared claim lock `outputs/handoff/kaggle-claims.json`; verify the chosen account is idle in live inventory and has sufficient quota before every push. Per-job GPU-hour budgets and pilot gates remain unchanged.
    - Each launch gets a one-line pre-registration in BOARD: hypothesis, gate, GPU-h cap.
    - Only one Mac model at a time, under `outputs/handoff/mac-model.lockdir`.
 4. **Decision-value rule (new; it fixes the v19 drift):**
@@ -347,7 +347,7 @@ The goal is **5,000–10,000 verified tasks** (user-approved). Only verified tas
 - Keep those that match the reference state hash and score full F1.
 - Add them to G3 data. ≤ 3 GPU-h.
 
-**Track A, ASR swap (Mac, parallel with everything, does not count towards the 4 GPU jobs).**
+**Track A, ASR swap (Mac, parallel with Kaggle work, under the one-Mac-model lock).**
 - Screen ASR2, PhoWhisper-small, PhoWhisper-medium, whisper-large-v3-turbo and **Zipformer-30M-RNNT-6000h** (sherpa-onnx; check licence and release date) on the same **534 matched clips**.
 - Measure CER, normalized CER, and name/text and number slot retention (ASR2 baseline: 12.92% CER, name/text loss 9/26, numbers 3/17).
 - **Pass:** CER ≤ 9.9% (≥ 3 pp better than ASR2) **and** name/text and number retention no worse than ASR2.
@@ -436,7 +436,7 @@ After the message, **keep working**.
    If you cannot fill in a concrete reason for every item, you are not allowed to end the turn.
 3. **Waiting for Kaggle is not a reason to stop.** While jobs run, do §6 work: G0-BUG checklist, the G2-a generator, the Track A ASR screen, manifests, eval assembly, and decision-changing research (§10). If truly nothing is runnable, `sleep` for at most 8 minutes, check the jobs, and continue. Never end a turn just to wait.
 4. **Do not ask the user for permission for things v20 already authorises.** That covers:
-   - launches within the 4-job cap and the pre-registered gates;
+   - launches on idle accounts within their quota, per-job GPU-hour budgets and the pre-registered gates;
    - synthetic tasks up to 10,000;
    - G0/G1/G2/G3 runs that passed their gate;
    - ASR screening;
@@ -488,7 +488,7 @@ Write a 1-page **Direction memo** at the top of `outputs/handoff/v20/RESEARCH-V2
 
 You **may revise** G1/G2/G3 recipes (data mix, epochs, rank, LR, base, masking share, teacher choice, packing) **without asking the user**, if:
 - the memo gives the evidence;
-- the change keeps the gate numbers, the GPU caps (≤ 4 jobs, a pilot ≤ 4 GPU-h before any long run, long runs ≤ 12 GPU-h) and the calendar.
+- the change keeps the gate numbers, one job per account, the GPU-hour caps (a pilot ≤ 4 GPU-h before any long run, long runs ≤ 12 GPU-h) and the calendar. There is no global or per-session GPU job-count cap.
 
 Record each revision as a BOARD row with "revised by R-1: reason".
 
@@ -531,7 +531,7 @@ A new idea from your research enters BOARD as a **pre-registered pilot** with:
 - a fixed pass rule.
 
 Rules for pilots:
-- You may launch it without asking the user if it fits inside the 4-job cap and does not delay G0/G1/G3.
+- You may launch it without asking the user on an idle account with sufficient quota, within its GPU-hour budget, if it does not delay G0/G1/G3. There is no global or per-session GPU job-count cap.
 - Long training (> 4 GPU-h) only follows a passed pilot.
 - Priority is by ceiling: ≥ +10 first, then ≥ +3. Small knob tweaks only when nothing bigger is runnable.
 - Never use public predictions, utterances, audio or states for training, demos or tuning, and never tune per ID.

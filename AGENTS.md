@@ -1,4 +1,5 @@
 # LifeMate — v20 single session
+- Apply `research/lifemate/codex-v20.7-bo-tran-gpu.md`: the user removed the global and per-session GPU job-count cap; keep one job per account, live inventory/quota checks, per-job budgets and all gates.
 - Apply `research/lifemate/codex-v20.6-sang-kien.md`: original initiatives and evidence-based replacements of G0-G3 are pre-approved; register and test them under the unchanged promotion, GPU, calendar and safety limits.
 - Apply `research/lifemate/codex-v20.5-full-quyen.md`: user-approved B03 and operational autonomy replace v20 section9 rules4/5; preserve fixed gates, original total job budgets and all safety limits.
 - Follow `research/lifemate/codex-v20.md`; v20 completely supersedes v19 and every v19 amendment. Never launch the superseded scale8 rerun.
@@ -8,7 +9,7 @@
 - Follow G0 through G3 and the v20 decision-value rule; do not add gates. Evaluate completed checkpoints despite skipped fp16 steps.
 - Exactly one current-chat v20 schedule every 15 minutes; every other LifeMate schedule stays paused. Continue the runnable queue while GPUs work.
 - No packaging before 14 November 2026 at 12:00 VN. Never use public predictions for training or demos or tune per public ID.
-- At most four GPU jobs total, each preregistered with cheap evidence, and one job per account under the shared Kaggle claim lock; one Mac model under `outputs/handoff/mac-model.lockdir`. Leave legacy T053 alone and never use its result. Never cancel or overwrite jobs not started here.
+- User update 11 November 2026: no global or per-session GPU job-count cap. Each job needs preregistration with cheap evidence; keep one job per account under the shared Kaggle claim lock and fresh live inventory/quota checks. Per-job GPU-hour budgets and pilot gates remain; one Mac model under `outputs/handoff/mac-model.lockdir`. Leave legacy T053 alone and never use its result. Never cancel or overwrite jobs not started here.
 - Keep Kaggle resources private and remind the user to share with Zalo AI Challenge 2026. No evaluation labels or final states uploaded.
 - Inference is offline with one ToolEnv per sample, actual calls, 30-second watchdog, context at most 16384, LLM below 5B and total below 6B. Verify eligible release date and licence.
 - Keep at least 60 GiB free and preserve protected/BEST artifacts under `research/lifemate/disk-policy.md`; no local intermediate checkpoints.

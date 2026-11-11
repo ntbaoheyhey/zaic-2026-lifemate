@@ -28,7 +28,7 @@ The only limits are these:
 |---|---|
 | Promotion gate (unchanged) | public ≥ 33.25 (BEST + 0.6, replication rule for +0.6..+1.2), A152 ≥ 34.393463, zero execution errors, S2 disaster limits |
 | G-gates (unchanged) | G0 pass rule, G1 H150 gold ≥ 60, G3 acceptance rule |
-| GPU | ≤ 4 jobs at once, one per account; pilots ≤ 4 GPU-h; a long run ≤ 12 GPU-h only after a passed pilot; total retries for one job ≤ its original GPU cap |
+| GPU | User update 11 November 2026: no global or per-session job-count cap; one per account with live idle/quota checks under the shared claim lock; pilots ≤ 4 GPU-h; a long run ≤ 12 GPU-h only after a passed pilot; total retries for one job ≤ its original GPU cap |
 | Calendar | §4 dates; freeze 14/11 12:00 VN |
 | Safety (§8) | private Kaggle resources, no test data or labels in training, LLM < 5B and total < 6B, 30 s watchdog, disk ≥ 60 GiB, no spending, no portal submission, no force-push or merge to main, no deleting user data |
 

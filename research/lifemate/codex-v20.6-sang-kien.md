@@ -43,6 +43,6 @@ Generate ideas actively. Aim for at least **3 new initiative cards per day**, ra
 
 - **Research → direction → short test → develop only after the gate passes.** Long training (> 4 GPU-h) only after a passed pilot. Never burn GPU just because accounts are free.
 - Promotion of anything to BEST still needs public ≥ 33.25 (the replication rule for +0.6..+1.2), A152 ≥ 34.393463, zero execution errors and the S2 limits.
-- ≤ 4 GPU jobs at once, one per account. The §4 calendar and the 14/11 12:00 freeze.
+- User update 11 November 2026: no global or per-session GPU job-count cap; one job per account with live idle/quota checks under the shared claim lock. Per-job GPU-hour budgets, the §4 calendar and the 14/11 12:00 freeze remain unchanged.
 - Safety (§8): never train, tune or build demos on public or private test inputs, predictions or states, and never tune per ID; LLM < 5B and total < 6B; 30 s watchdog; private Kaggle resources; no spending, portal submission, force-push or merge to main; disk ≥ 60 GiB.
 - Ask the user only if an idea needs to break one of these limits or raises a competition-rule question.
