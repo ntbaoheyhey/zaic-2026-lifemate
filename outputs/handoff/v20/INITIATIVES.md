@@ -130,3 +130,11 @@ Ceiling: speculative+10points from reducing complete-trajectory failures; rank a
 Cheapest test: CPU<=45minutes, reuse saved replay outcomes and existing gold messages; serialize complete canonical trajectories with identical prompts/tools and all assistant turns; do not infer step-level negatives, rerun rollouts or re-audit frozen gold.
 Pass rule: at least30clean distinct parents with exact source/observation/terminal provenance, all sequences<=16384, and hash-selected manual>=18/20 before any GPU development. Runtime artifacts or unverifiable histories are excluded.
 GPU-h:0for this feasibility step; register a separate<=2h comparison only if data and gradient/runtime prerequisites pass. No long training or G3 claim. USER PRE-APPROVED v20.6.
+
+## I17 — Preferences with a concrete action-error witness
+Idea: retain a gold/failed pair only when the retained replay has a different final state and the calls show a missing/extra write or a changed typed argument, entity ID, enum or timestamp.
+Evidence: I16 manual16/20 exposed four equivalent-output negatives; I12 already pins exact replay. Existing v208-i14-simpo-v2/code supports preference optimization, but neither establishes a small-model tool-use gain.
+Ceiling: speculative +10 points from learning actual omitted, invented or misparameterized writes; below active S arms and I15. No score gain is measured.
+Cheapest test: CPU <=45 minutes, reuse the142 canonical I16 pairs without rerendering or new replay; compare write multisets and schema-typed arguments. Exclude all same-final-state cases and free-text-only differences before a new fixed hash audit.
+Pass rule: >=30 clean distinct parents, exact inherited source/observation/tokenizer pins and manual>=18/20. Preserve I16 FAIL and its quarantined pool; no per-step negative labels or threshold changes.
+GPU-h:0 for this separate data screen; a later objective/runtime/quality pilot needs its own registration. USER PRE-APPROVED v20.6.

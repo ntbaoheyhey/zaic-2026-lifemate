@@ -419,3 +419,9 @@ This can change decision a distinct preference-learning pilot: assess gold-versu
 | I16 gold-failure preferences | Verified whole-trajectory contrasts may learn from all-failure parents | >=30clean parents,exact native serialization,manual>=18/20 before GPU | 0 CPU | FAIL manual16/20<18;142 pairs/69 clean parents;four ambiguous negatives;all quarantined;no GPU |
 
 DECIDED v20.10: close I16 gold-versus-failed scaling after manual16/20. Equivalent message/reminder wording, merchant aliases and commutative arithmetic are not reliable failure preferences despite exact scorer rejection. Preserve all142 pairs and prior I12 results;no training. Evidence:work/v2010-i16/audit-verdict.json.
+
+This can change decision a preference-training pilot: test I17 structural witnesses after I16 identified semantically equivalent negatives. Reuse exact saved trajectories;no resampling of the failed I16 audit or new rollout.
+
+| I17 concrete error preferences | A changed state plus a concrete write/typed-argument discrepancy removes ambiguous failure labels | >=30 clean parents;manual>=18/20;unchanged G1/public gates | 0 CPU | PASS data88pairs/45parents;manual20/20;9336max tokens;0GPU;objective/runtime gate pending |
+
+DECIDED v20.10: I17 data passes20/20 after excluding35same-state and19free-text/no-witness pairs. Retain88pairs on45clean parents with exact saved observations and typed/write discrepancy;no new rollout or replay. Compare a bounded preference continuation against positive-only SFT before attributing any gain to preferences;fixed G1/public gates remain. Evidence:work/v2010-i17/audit-verdict.json.
