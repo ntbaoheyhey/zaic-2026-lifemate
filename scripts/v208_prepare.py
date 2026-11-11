@@ -108,6 +108,11 @@ def prepare(repo, arm, output, *, lora_input_autocast=False):
 
 def seal(plan, worker, output, *, embedded=False):
     """Serialize one immutable plan and its exact bounded notebook wrapper."""
+    if b"from v20_model_download import download_model" in worker:
+        name = "scripts/v20_model_download.py"
+        data = Path(__file__).with_name("v20_model_download.py").read_bytes()
+        plan["files"][name] = base64.b64encode(data).decode()
+        plan["pins"][name] = digest(data)
     output = Path(output)
     if output.exists():
         raise ValueError("Never overwrite prepared or launched inputs")
