@@ -454,3 +454,5 @@ DECIDED v20.10: G3 remains conditional after total forecast15.18-15.25h exceeds1
 DECIDED v20.5: prepare and CPU-test only the I18 pilot runtime after its exact coverage contract passes;the condition on S2/S3 applies to the GPU launch,not reversible runtime preparation. Use a single1721-source tail epoch from retained I13 weights,fresh optimizer,unchanged800-source/loss/H20guard,then full clean H150/A152. No epoch2 or G3 launch is implied. Evidence:work/v2010-i18/coverage.json.
 
 DECIDED v20.10: retain S2 STOP because its6timeouts and28.7632percent loss rise fail the unchanged guard despite H20=34.0. Finish conditional I18 CPU runtime while S3/I15/I17 run;do not launch I18 until both S2/S3 first guards are noncontinuable. Evidence:outputs/handoff/v20/s2-seg01-verdict/report.json.
+
+DECIDED v20.10: conditional I18 runtime ready after1776tests/40skips,Ruff and exact154pin notebook/import preflight;training5a5def8 merged. Reuse completed tests,retain800-source guard and all numerical gates. S3/I15/I17-P/S remain RUNNING04:39VN;I18 GPU still waits for noncontinuable S3. Evidence:work/v2010-i18/runtime-readiness.json.
