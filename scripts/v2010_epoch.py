@@ -83,7 +83,7 @@ def decision(quality, context, collection, wall):
     }
 
 
-def prepare(repo, parent_plan, collected, guard, output):
+def prepare(repo, parent_plan, collected, guard, output, *, evaluation_bundle=None):
     from v208_prepare_g1_eval import prepare as prepare_evaluation
 
     repo, parent_plan, collected, guard, output = map(
@@ -127,6 +127,7 @@ def prepare(repo, parent_plan, collected, guard, output):
         "untied-merge-cache-i10",
         output,
         hard_wall_seconds=cap,
+        evaluation_bundle=evaluation_bundle,
     )
     report.update(
         authorization="USER-APPROVED v20.10",
@@ -140,7 +141,16 @@ def prepare(repo, parent_plan, collected, guard, output):
     return report
 
 
-def score(parent_plan, guard, evaluation_job, collected, root, output):
+def score(
+    parent_plan,
+    guard,
+    evaluation_job,
+    collected,
+    root,
+    output,
+    *,
+    evaluation_bundle=None,
+):
     from v20_score_g0 import encoded_json
     from v20_score_g1 import score as score_quality
 
@@ -175,7 +185,11 @@ def score(parent_plan, guard, evaluation_job, collected, root, output):
     config = encoded_json(load(parent_plan), "bundle/config.json")
     if config["fit_arm"] != context["arm"]:
         raise ValueError("Wrong stability arm")
-    bundle = parent_plan.parents[3] / "outputs/handoff/v20/g1-evaluation-input-01"
+    bundle = (
+        Path(evaluation_bundle)
+        if evaluation_bundle is not None
+        else parent_plan.parents[3] / "outputs/handoff/v20/g1-evaluation-input-01"
+    )
     quality = score_quality(
         collected, bundle, root, collected / "g1-spec.json", output / "quality"
     )

@@ -10,6 +10,7 @@ from pathlib import Path
 
 from v20_g1_evaluate import sha
 
+from lifemate.asr import audio_path, audio_references
 from lifemate.data import load_runtime, read_jsonl
 from lifemate.run_io import atomic_json
 
@@ -37,13 +38,11 @@ def export_bundle(root, panels, output):
             "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in visible)
         )
         if mode == "audio":
-            for row in visible:
-                relative = Path(row["audio"])
-                source = (root / "train" / relative).resolve()
-                if relative.is_absolute() or not source.is_relative_to(
-                    (root / "train").resolve()
-                ):
-                    raise ValueError("Audio path escapes the input tree")
+            references = sorted(
+                {ref for row in visible for ref in audio_references(row)}
+            )
+            for relative in references:
+                source = audio_path(root, "train", relative)
                 target = destination / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(source, target)

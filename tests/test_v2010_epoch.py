@@ -214,7 +214,7 @@ class EpochGateTests(unittest.TestCase):
                     "next_position": {"epoch": 1, "cursor": 0},
                 },
             )
-            bundle = root / "outputs/handoff/v20/g1-evaluation-input-01"
+            bundle = root / "outputs/handoff/v20/g1-evaluation-input-02"
             self.write(bundle / "manifest.json", {"files_sha256": {}})
             asr = root / "models/v7-b-asr2-fp16-01"
             self.write(asr / "config.json", {})
@@ -245,7 +245,14 @@ class EpochGateTests(unittest.TestCase):
             self.write(guard / "report.json", boundary)
             evaluation = root / "kaggle/jobs/eval"
             with patch("v208_prepare_g1_eval.evaluation_rows"):
-                preflight = prepare(root, parent, retained, guard, evaluation)
+                preflight = prepare(
+                    root,
+                    parent,
+                    retained,
+                    guard,
+                    evaluation,
+                    evaluation_bundle=bundle,
+                )
             eval_plan = json.loads((evaluation / "plan.local.json").read_text())
             self.assertEqual(preflight["authorization"], eval_plan["authorization"])
             self.assertEqual(eval_plan["authorization"], "USER-APPROVED v20.10")
@@ -274,11 +281,20 @@ class EpochGateTests(unittest.TestCase):
             verdict = root / "epoch-verdict"
 
             def measured_quality(*args):
+                self.assertEqual(args[1], bundle)
                 self.write(args[-1] / "report.json", quality)
                 return quality
 
             with patch("v20_score_g1.score", measured_quality):
-                result = score(parent, guard, evaluation, measured, root, verdict)
+                result = score(
+                    parent,
+                    guard,
+                    evaluation,
+                    measured,
+                    root,
+                    verdict,
+                    evaluation_bundle=bundle,
+                )
             self.assertTrue(result["continuation_eligible"])
             with self.assertRaisesRegex(ValueError, "epoch gate"):
                 prepare_resume(root, parent, guard, root / "forbidden")
