@@ -5,7 +5,12 @@ import unittest
 from v2010_epoch import decision
 from v2010_score import boundary
 from v2010_stable import GUARD, fingerprint, recipe, source_order
-from v2010_tail import require_launch_verdicts, validate_parent, validate_start
+from v2010_tail import (
+    PARALLEL_LAUNCH,
+    require_launch_verdicts,
+    validate_parent,
+    validate_start,
+)
 
 
 class RetainedTailTests(unittest.TestCase):
@@ -153,6 +158,63 @@ class RetainedTailTests(unittest.TestCase):
                 )
                 self.assertEqual(result["continuation_eligible"], eligible)
                 self.assertFalse(result["g1_pass"])
+
+    def test_explicit_parallel_policy_preserves_measured_guard_verdicts(self):
+        cfg, _ = self.fixture()
+        stopped = {
+            "arm": "S2",
+            "epoch": 1,
+            "epoch_complete": False,
+            "guard_status": "STOP",
+            "continuation_eligible": False,
+        }
+        continuing = {
+            **stopped,
+            "arm": "S3",
+            "guard_status": "CONTINUE",
+            "continuation_eligible": True,
+            "sources_seen": 800,
+            "loss_guard_stop": False,
+            "h20": {
+                "complete": True,
+                "score": 35.666667,
+                "timeouts": 1,
+                "execution_errors": 0,
+            },
+        }
+        plan = {
+            "initiative": "I18",
+            "hard_wall_seconds": 14400,
+            "i18_launch_policy": PARALLEL_LAUNCH,
+            "i18_launch_guards": {"S2": stopped, "S3": continuing},
+        }
+        before = copy.deepcopy(plan)
+        validate_start(plan, cfg)
+        self.assertEqual(plan, before)
+        with self.assertRaisesRegex(ValueError, "waits"):
+            require_launch_verdicts(stopped, continuing)
+        for changed in (
+            {"sources_seen": 799},
+            {"guard_status": "STOP"},
+            {"continuation_eligible": False},
+            {"loss_guard_stop": True},
+            {"h20": {**continuing["h20"], "complete": False}},
+            {"h20": {**continuing["h20"], "timeouts": 5}},
+            {"h20": {**continuing["h20"], "score": 29.99}},
+            {"h20": {**continuing["h20"], "execution_errors": 1}},
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                require_launch_verdicts(
+                    stopped, {**continuing, **changed}, policy=PARALLEL_LAUNCH
+                )
+        with self.assertRaises(ValueError):
+            require_launch_verdicts(stopped, continuing, policy="unregistered")
+        with self.assertRaises(ValueError):
+            require_launch_verdicts(
+                {**stopped, "continuation_eligible": True},
+                continuing,
+                policy=PARALLEL_LAUNCH,
+            )
 
     def test_full_clean_gate_does_not_authorize_a_second_tail_epoch(self):
         quality = {
