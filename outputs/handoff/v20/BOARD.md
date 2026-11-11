@@ -237,11 +237,11 @@ DECIDED v20.5: ASR staging repair is complete in training7ebe548/mergedffafe97 w
 
 DECIDED v20.5: test I11 norm/MLP-only training fusion because F2 exposure remains budget-limited and the calendar requires more full-data fitting. Source review rejects default fused-head replacement: it could bypass lm_head LoRA and our assistant-position loss. Preserve active jobs;CPU contract then <=0.75h paired single-T4 gradient/runtime diagnostic on original clean G0 sources;no long run from numerical evidence alone. Evidence:v208-i11-liger-paper/code and work/v208-liger/source-pins.json.
 
-| I11 fused training blocks | More fitting within wall caps without changed objective | six paired losses/gradients finite,loss<=0.001,relativeL2<=0.01,median>=10%faster,memory no higher | 0.75 | USER PRE-APPROVED v20.6;CPU contract/LoRA head-gradient/rollback PASS;1692tests35skips,Ruff and51pin exactnotebook PASS;282KB transport repair,exact wheel hash retained;LAUNCHED20:04VN acc9 cap0.75h,version1/private/group Editor verified;no CUDA result |
+| I11 fused training blocks | More fitting within wall caps without changed objective | six paired losses/gradients finite,loss<=0.001,relativeL2<=0.01,median>=10%faster,memory no higher | 0.75 | COMPLETE FAIL:all6gradient relativeL2=3.14%-13.19%>1%;loss max0.00051874,median10.72%faster,memory lower;0.125904h;no training adoption |
 
 DECIDED v20.5: F1 reaches95%TF at epoch6 but rollout fails85 with12timeouts. Keep G1 LR2e-4:matched epoch3TF and epoch4rollout/H50 do not establish4e-4 as the better recipe. Evaluate the retained F1 checkpoint with already-passed I10 merge/cache before spending on more training;pause I11 implementation for this higher-value gate recovery. Preserve original F1 verdict and all numerical gates. Evidence:f1-b-01-verdict/report.json and f2-b-01-verdict/report.json.
 
-| F1-I10 epoch6 | Recover measured timeout losses without further fitting | Same TF>=95% and train100>=85;full H50 descriptive;30swatchdog | 2.5 | LAUNCHED19:34VN acc12 v20-f1-i10-eval-01;RUNNING19:41VN;412sealedpins/1687tests34skips/Ruff/exactnotebook PASS;actual source hash/private/group Editor verified;quality pending |
+| F1-I10 epoch6 | Recover measured timeout losses without further fitting | Same TF>=95% and train100>=85;full H50 descriptive;30s watchdog | 2.5 | COMPLETE PASS:TF476/501=95.00998%;train10088.66667,0timeouts/0errors;H5045.55873,2timeouts/0errors;0.706396h;no extra training,no BEST promotion |
 
 DECIDED v20.5: launch retained F1 epoch6 evaluation on now-idle owning acc12 using passed I10;recompute all501TF targets on the same merged stack plus full train100/H50. No original result overwritten,no training,new2.5h attempt. SourceCOMPLETE and actual adapter-config hash read required before claim;private/group access verified after push. Trainingc5a51cd merged.
 
@@ -256,3 +256,5 @@ DECIDED v20.5: I11 no-run API diagnosis confirms source must be <1MB;the1.471MB 
 DECIDED v20.5: preserve existing acc14/15 registration after20:18VN reauthentication;53.188174GPUh combined and0reserved. Prepare local I11 paired-result verification while F1-I10/G1 continue;no duplicate account or GPU readiness run. Evidence:work/v208-resume-2019/accounts.json.
 
 This can change decision F1 rollout recovery after I10: decompose the completed train100 residual by timeout, state mismatch, call budget and output truncation using only existing training traces; no held-out/public tuning and no new inference.
+
+DECIDED v20.5: F1-I10 passes the original fixed95%/85fit gate on retained epoch6 with unchangedTF and no additional training. Keep G1-B02 running and evaluate its actual checkpoint with measured I10;G1/public/S2 thresholds remain unchanged. Preserve I11 numerical FAIL;do not adopt fused training from runtime alone. Evidence:f1-i10-eval-01-verdict/report.json and i11-liger-b-01-verdict/report.json.
