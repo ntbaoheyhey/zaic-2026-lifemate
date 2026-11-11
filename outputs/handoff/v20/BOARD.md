@@ -445,7 +445,7 @@ DECIDED v20.10: close F1 diagnostic public preparation after corrected A15224.84
 
 This can change decision the conditional I18 continuation pilot: bind the retained I13 adapter and actual1546-source prefix to the untouched3267-source G1 manifest,derive the complementary1721sources and verify clean ancestry without new replay. CPU only while S2/S3 verdicts are pending;never relax a failed guard.
 
-| I18 retained-prefix completion | Learned I13 initialization plus new remaining coverage may avoid weak initial tool behavior | Existing guard,then fixed full G1/A152 gates;exact clean3267 coverage | 0 CPU;conditional4h pilot | CPU PASS1546+1721=3267,0repeats/held-out overlap;retained H20subset63.166667/1timeout;GPU waits for S2/S3 first verdicts;I13 remains INCOMPLETE |
+| I18 retained-prefix completion | Learned I13 initialization plus new remaining coverage may avoid weak initial tool behavior | Existing guard,then fixed full G1/A152 gates;exact clean3267 coverage | 0 CPU;conditional4h pilot | READY parallel4h pilot acc16;1792tests/154pins;actual S2 STOP/S3 CONTINUE bound;1721tail inputs unchanged;I13 INCOMPLETE |
 
 This can change decision G3 feasibility within12GPUh: combine the already-measured full-data training projection with now-completed guard segment overhead and corrected F1 audio throughput. Produce a bounded forecast,not a quality claim;do not rerender data or run a latency-only job. A launch still requires actual G1 PASS and feasible total training/guard/public budget.
 
@@ -526,3 +526,5 @@ DECIDED v20.5/v20.6: replace the agent-created I18 wait-for-S3-failure condition
 DECIDED v20.10: launch diagnosed I20 attempt02 onacc17 after1791tests/41skips,Ruff and actual sealed-worker import PASS. Refresh only worker path plus job identity;retain original failed attempt,183pins,50inputs,1h cap and all quality gates. Evidence:work/v2010-resume-0619/i20-retry-readiness.json.
 
 I20 attempt02 LAUNCHED privately onacc17 with fixed1h cap and unchanged H50 gate. Evidence:outputs/kaggle/v20-i20-tool-h50-02/launch/privacy.json.
+
+DECIDED v20.10: I18 parallel launch ready after1792tests/41skips,Ruff and exact154-pin preflight. Launch acc16/v20-i18-seg01<=4h with12h total quota required,unchanged800-source guard;S3 continues independently. Evidence:work/v2010-i18/parallel-readiness.json.
