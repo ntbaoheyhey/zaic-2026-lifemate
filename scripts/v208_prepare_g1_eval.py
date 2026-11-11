@@ -21,6 +21,11 @@ def digest(data):
 
 def seal(plan, worker, output):
     """The notebook must bind and bound exactly the reviewed input bytes."""
+    if b"from v20_model_download import download_model" in worker:
+        name = "scripts/v20_model_download.py"
+        data = Path(__file__).with_name("v20_model_download.py").read_bytes()
+        plan["files"][name] = base64.b64encode(data).decode()
+        plan["pins"][name] = digest(data)
     validate_plan(plan)
     output = Path(output)
     if output.exists():
@@ -149,6 +154,14 @@ def prepare(
     for name, encoded in parent["files"].items():
         if name.startswith("asr/"):
             files[name] = base64.b64decode(encoded)
+    # Guarded S arms intentionally stage only H20 during training.
+    # Restore ASR2 configs from the same hash-pinned local export for full audio.
+    for name, expected in spec["asr_sha256"].items():
+        if Path(name).suffix in {".json", ".jinja"}:
+            path = repo / "models/v7-b-asr2-fp16-01" / name
+            if sha(path) != expected:
+                raise ValueError("Pinned ASR2 configuration changed")
+            files["asr/" + name] = path.read_bytes()
     plan = {key: parent[key] for key in ("model", "packages", "template_sha256")}
     plan.update(
         job=output.name,

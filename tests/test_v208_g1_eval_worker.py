@@ -10,6 +10,7 @@ from unittest.mock import patch
 
 from v20_g1_evaluate import verify_files
 from v208_g1_eval_worker import (
+    evaluation_modes,
     locate_training,
     sha,
     stage_asr,
@@ -20,6 +21,41 @@ from v208_prepare_g1_eval import seal
 
 
 class HeldoutWorkerTests(unittest.TestCase):
+    def test_f1_audio_mode_does_not_repeat_gold_or_accept_another_checkpoint(self):
+        plan = self.plan()
+        plan.update(
+            audio_only=True,
+            authorization="USER-APPROVED v20.10",
+            parent_job="v20-f1-b-01",
+            panels={"A152": 152},
+        )
+        spec = {
+            "job": "v20-f1-b-01",
+            "adapter_directory": "epoch-006/fit/adapter",
+            "checkpoint_record": "epoch-006/fit/training.json",
+            "alpha": 1.0,
+            "inference_transform": "untied-merge-cache-i10",
+        }
+        self.assertEqual(evaluation_modes(plan, spec), (("audio", "A152"),))
+        for key, value in (
+            ("alpha", 0.5),
+            ("inference_transform", "unmerged"),
+            ("adapter_directory", "epoch-005/fit/adapter"),
+        ):
+            with self.subTest(key=key), self.assertRaisesRegex(ValueError, "epoch6"):
+                evaluation_modes(plan, {**spec, key: value})
+        for key, value in (
+            ("parent_job", "other"),
+            ("authorization", "USER-APPROVED v20.8"),
+            ("audio_only", 1),
+            ("panels", {"H150": 150, "A152": 152}),
+        ):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_plan({**plan, key: value})
+        self.assertEqual(
+            evaluation_modes(self.plan(), {}), (("gold", "H150"), ("audio", "A152"))
+        )
+
     def plan(self):
         data = b"visible input"
         return {
