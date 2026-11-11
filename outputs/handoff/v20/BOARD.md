@@ -188,3 +188,7 @@ DECIDED v20.5: I08 failed because Kaggle rejected its B03 kernel source (invalid
 DECIDED v20.5: explicit B03 version1 binding is also rejected (1 invalid source,0 attached,private no-run,0GPUh). I08 will use a completed attachable F1/F2 checkpoint; do not repeat B03 mounts or change G1-B02. Evidence:outputs/kaggle/v20-i08-bind-v1-01/launch/binding.json.
 
 DECIDED v20.5: preserve already-complete acc14/15 registration and CUDA probes; current15/15 distinct identities authenticate,acc14/15 retain53.188174h combined at16:16VN. No duplicate accounts or probes. Prepare G1 continuation while F1/F2/G1 run,retaining the exact local epoch-one gate and original attempt budget. Evidence:work/v208-resume-1618/quota.json.
+
+DECIDED v20.8: G1 continuation implementation ready after1675tests/33skips and Ruff;training0648ad6 merged. It checks the saved local epoch-one decision,identical evaluated adapter,remote optimizer hash/base pins and original12h remaining budget,then resumes epochs2/3 without replaying epoch1. No GPU/quality result or continuation launch;wait for real parent evidence. Evidence:work/v208-resume-1618/continuation-readiness.json.
+
+DECIDED v20.5: verify scoped private ASR2 read access for ready acc15 while F1/F2/G1 run;this prepares the user-approved optional G1-B2 arm if F2 wins. Keep all inputs private and preserve existing group/owner permissions. No training launch before measured LR evidence.
