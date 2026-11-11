@@ -115,3 +115,15 @@ DECIDED v20.5: acc11-13 integration complete after1656tests/33skips and Ruff645P
 DECIDED v20.5: close I05 after no-thinking repair fails fullH50 at0.0 with47timeouts;remaining0.043396h cannot complete another H50 panel. Preserve all outputs;do not reset the0.75h budget. Provenance verified against exact bootstrap JSON bytes,all input pins and model match. Evidence:outputs/handoff/v20/i05-specialist-h50-02-verdict/report.json.
 
 USER-APPROVED v20.7: remove the global four-job cap and legacy per-session count caps at 2026-11-11T13:16:16.159068+07:00; retain one job per account, live inventory/quota/source checks, original per-job GPU-hour budgets, all fixed gates/calendar/safety limits and external jobs. This supersedes the earlier live-total<4 launch deferral; acc11-13 CUDA probes may proceed on idle accounts. Evidence: explicit user instruction in the current chat; research/lifemate/codex-v20.7-bo-tran-gpu.md.
+
+DECIDED v20.7: use the removed concurrency cap to complete the previously blocked CUDA readiness checks for acc11-13; all three already have verified private-source reads and 30h quota. Each private no-data/no-model probe has a 180s code watchdog, 360s kernel limit and 0.1 GPU-h cap; recheck live idle state/quota and claim before push. External jobs remain untouched.
+
+| Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
+|---|---|---|---:|---|
+| v20-acc11-gpu-smoke-01 | Newly authorized acc11 can execute on T4x2 | CUDA tensor operation, two T4s and Internet; private/group Editor verified | 0.1 | PASS T4x2/CUDA/Internet; private/group Editor verified; actual0.00773444h; quota29.992266h; COLLECTED |
+| v20-acc12-gpu-smoke-01 | Newly authorized acc12 can execute on T4x2 | CUDA tensor operation, two T4s and Internet; private/group Editor verified | 0.1 | PASS T4x2/CUDA/Internet; private/group Editor verified; actual0.00743111h; quota29.992569h; COLLECTED |
+| v20-acc13-gpu-smoke-01 | Newly authorized acc13 can execute on T4x2 | CUDA tensor operation, two T4s and Internet; private/group Editor verified | 0.1 | ERROR COLLECTED: nvidia-smi absent before CUDA detection;0GPUh;30h quota;private preserved;group sharing HTTP403;CUDA unavailable until diagnosed,no blind retry |
+
+DECIDED v20.5: acc13 has two external CPU-only kernels, verified enableGpu=false and zero reserved GPU quota; they do not occupy its one-GPU-job allowance. Preserve both, correct the smoke preflight to distinguish CPU from GPU inventory, and launch the preregistered0.1h probe. Earlier stop occurred before claim/push and consumed0GPU. Evidence:work/v207-gpu-readiness/acc13-live.json.
+
+DECIDED v20.5: use CUDA-verified acc11/12 for future gated work; acc13 remains unverified after the smoke fails before CUDA detection and owner IAM403. Preserve its two external CPU kernels and private probe. Quota alone is not GPU readiness; do not infer a phone-verification cause or retry without evidence. Evidence:work/v207-gpu-readiness/acc13-diagnosis.json.

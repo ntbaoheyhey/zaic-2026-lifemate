@@ -2,11 +2,13 @@
 
 The user authorized acc11–acc13 in the current chat. All three authenticate as distinct accounts and each has 30.00 GPU hours remaining at 12:42 VN (90.00 added hours). The authorized pool is acc1–acc13. Credentials remain outside the repository with 0700 directories and 0600 token files; the ignored account map is updated.
 
-GPU runtime readiness for these three accounts is pending. The user's 11 November 2026 update removes the global and per-session GPU job-count cap. Existing external GPU jobs do not block launches on other idle accounts. Keep one new job per account, verify live inventory and quota under the shared claim lock, and retain every per-job GPU-hour budget and pilot gate. Preserve external jobs, including the two previously observed on acc5; that account remains ineligible for another launch while busy. Quota is not proof of a free GPU slot or private input access.
+Acc11 and acc12 pass private T4x2/CUDA/Internet probes (combined 0.01516556 GPU-h), leaving 29.992266h and29.992569h. Acc13 still has 30h quota but its probe failed before CUDA detection (nvidia-smi absent; 0 GPU-h; notebook metadata still requests GPU) and owner group sharing returned HTTP403. Its GPU readiness and group Editor access remain unverified; preserve its two external CPU kernels and private probe. Account allocation/permission cause is not yet established; no blind retry. The user's 11 November 2026 update removes the global and per-session GPU job-count cap. Existing external GPU jobs do not block launches on other idle accounts. Keep one new job per account, verify live inventory and quota under the shared claim lock, and retain every per-job GPU-hour budget and pilot gate. Preserve external jobs, including the two previously observed on acc5; that account remains ineligible for another launch while busy. Quota is not proof of a free GPU slot or private input access.
 
 Keep inputs private. User-authorized accounts outside the competition group can receive scoped Viewer access to required resources, followed by an actual read check; preserve existing principals and the competition group Editor permission. Verify every job's inputs separately. Recent v20 notebooks also carry sealed, approved train-only bundles directly, so group membership is not intrinsically required for that input path.
 
-Evidence: `work/v206-accounts-11-13/quota.json`, `inventory.json`, `active-details.json`, and `access.json`. No account identity or token belongs in tracked artifacts.
+Readiness evidence: `work/v207-gpu-readiness/status.json`, `work/v207-gpu-readiness/acc13-diagnosis.json`, and the three collected probe receipts.
+
+Original registration evidence: `work/v206-accounts-11-13/quota.json`, `inventory.json`, `active-details.json`, and `access.json`. No account identity or token belongs in tracked artifacts.
 
 # Kaggle account pool — current v18.1 status
 
