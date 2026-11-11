@@ -1,4 +1,4 @@
-"""Run a bounded inference probe against the retained remote B03 adapter."""
+"""Run bounded, no-update probes against a hash-pinned remote adapter."""
 
 import argparse
 import base64
@@ -31,24 +31,36 @@ def locate_adapter(input_root, pins):
     return matches[0]
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--plan", type=Path, required=True)
-    args = parser.parse_args()
-    plan = json.loads(args.plan.read_text())
+def probe_spec(plan):
     probes = {
         "I08": (2700, "v208_merge_probe.py"),
         "I09": (1800, "v208_cache_probe.py"),
         "I10": (1800, "v208_cache_probe.py"),
         "F1-I10": (9000, "v208_fit_recheck.py"),
+        "I11": (2700, "v208_liger_probe.py"),
     }
     cap, probe = probes.get(plan.get("initiative"), (0, ""))
     if (
-        plan["authorization"] != "USER PRE-APPROVED v20.6"
-        or not 0 < plan["hard_wall_seconds"] <= cap
-        or plan["training"] is not False
+        plan.get("authorization") != "USER PRE-APPROVED v20.6"
+        or not 0 < plan.get("hard_wall_seconds", 0) <= cap
+        or plan.get("training") is not False
     ):
-        raise ValueError("Not an approved bounded inference-only probe")
+        raise ValueError("Not an approved bounded no-update probe")
+    if plan["initiative"] == "I11" and (
+        plan.get("optimizer_updates") != 0
+        or plan.get("backward_only") is not True
+        or plan.get("packages", {}).get("liger-kernel") != "0.8.5"
+    ):
+        raise ValueError("I11 requires the pinned backward-only diagnostic")
+    return cap, probe
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True)
+    args = parser.parse_args()
+    plan = json.loads(args.plan.read_text())
+    _, probe = probe_spec(plan)
     deadline = time.monotonic() + plan["hard_wall_seconds"] - 100
     stage = Path("/kaggle/temp") / plan["job"]
     stage.mkdir(parents=True, exist_ok=False)
@@ -65,6 +77,16 @@ def main():
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
     adapter = locate_adapter(Path("/kaggle/input"), plan["adapter_sha256"])
+    packages = [key + "==" + value for key, value in plan["packages"].items()]
+    if plan["initiative"] == "I11":
+        wheel = stage / "vendor/liger_kernel-0.8.5-py3-none-any.whl"
+        if (
+            sha(wheel)
+            != "60789cd576af073ab9b192b570d2597fd0cdad489cd62fb44fb16256d43754c9"
+        ):
+            raise ValueError("I11 Liger wheel differs from the reviewed release")
+        packages.remove("liger-kernel==0.8.5")
+        packages.append(str(wheel))
     with (work / "install.log").open("x") as log:
         for command, limit in (
             (
@@ -86,7 +108,7 @@ def main():
                     "pip",
                     "install",
                     "--only-binary=:all:",
-                    *[key + "==" + value for key, value in plan["packages"].items()],
+                    *packages,
                 ],
                 900,
             ),
@@ -118,7 +140,7 @@ def main():
         sha(base / name) != expected for name, expected in plan["base_pins"].items()
     ):
         raise ValueError("Inference base differs from the trained B03 base")
-    if plan["initiative"] == "F1-I10":
+    if plan["initiative"] in {"F1-I10", "I11"}:
         sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
         from v20_train_core import render_trajectory
 
@@ -151,6 +173,8 @@ def main():
         "adapter_sha256": plan["adapter_sha256"],
         "base_pins": plan["base_pins"],
         "training": False,
+        "backward_only": plan["initiative"] == "I11",
+        "optimizer_updates": 0,
         "evaluation_labels_uploaded": False,
         "final_states_uploaded": False,
         "single_gpu_per_process": True,
@@ -165,6 +189,8 @@ def main():
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
+    if plan["initiative"] == "I11":
+        env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
     if deadline - time.monotonic() < 120:
         raise RuntimeError("Setup consumed the inference probe budget")
     with (work / "probe.log").open("x") as log:
