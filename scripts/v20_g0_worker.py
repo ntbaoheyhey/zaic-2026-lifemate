@@ -37,13 +37,18 @@ def main():
             raise ValueError("Input path escapes staging directory")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-    if phase == "G1":
+    if phase == "G1" or plan.get("initiative") == "I13":
         sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
         from v20_train_core import fit_recipe
 
         config = json.loads((stage / "bundle/config.json").read_text())
-        if config["variant"] != "G1":
+        if phase == "G1" and config["variant"] != "G1":
             raise ValueError("G1 worker requires a G1 fit configuration")
+        if plan.get("initiative") == "I13" and (
+            config.get("initiative") != "I13"
+            or plan["hard_wall_seconds"] != config["hard_wall_seconds"]
+        ):
+            raise ValueError("I13 plan and registered budget differ")
         fit_recipe(
             config,
             [
@@ -171,6 +176,11 @@ def main():
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
+    if config.get("initiative") == "I13":
+        from v208_lr_pilot import run_pilot
+
+        run_pilot(stage, work, plan, deadline, env)
+        return
     if config.get("authorization") == "USER-APPROVED v20.8":
         from v208_fit import run_epochs
 

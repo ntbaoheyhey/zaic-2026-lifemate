@@ -107,7 +107,10 @@ def train(bundle, base, output, seconds):
         raise ValueError("Require fresh output and a positive training budget")
     if cfg["variant"] == "G1" and seconds > cfg["hard_wall_seconds"]:
         raise ValueError("Training budget exceeds registered G1 wall cap")
-    single = cfg.get("authorization") == "USER-APPROVED v20.8"
+    single = cfg.get("authorization") == "USER-APPROVED v20.8" or (
+        cfg.get("initiative") == "I13"
+        and cfg.get("authorization") == "USER PRE-APPROVED v20.6"
+    )
     if torch.cuda.device_count() != (1 if single else 2):
         raise ValueError("GPU visibility differs from the registered training layout")
     random.seed(2026)
@@ -210,6 +213,9 @@ def train(bundle, base, output, seconds):
     for epoch in range(start_epoch, end_epoch):
         order = list(range(len(rows)))
         random.Random(2026 + epoch).shuffle(order)
+        if "ordered_source_ids" in recipe:
+            by_id = {row["id"]: index for index, row in enumerate(rows)}
+            order = [by_id[sid] for sid in recipe["ordered_source_ids"]]
         losses = []
         for index in order:
             if time.monotonic() - started >= seconds - 90:
@@ -218,7 +224,7 @@ def train(bundle, base, output, seconds):
             row = rows[index]
             lr = cosine_lr(
                 updates,
-                len(rows) * recipe["epochs"],
+                recipe.get("schedule_total_updates", len(rows) * recipe["epochs"]),
                 peak=cfg.get("learning_rate", 2e-4),
             )
             for group in optimizer.param_groups:
