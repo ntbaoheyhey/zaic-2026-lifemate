@@ -346,3 +346,7 @@ This can change decision G3 one-epoch feasibility: update the existing21:42proje
 DECIDED v20.5: retain17accounts after latest user token matches acc17 exactly;live authentication01:08VN confirms29.9919975h/0reserved. Preserve existing CUDA/private-group evidence and external credentials;no repeated registration/probe. Evidence:work/v208-resume-0058/account.json.
 
 DECIDED v20.5: use collected G1 timing to schedule G3:unchanged6980rows predict9.9969h for one epoch,19.9885h for two;held-back aggregate timing error<=0.502percent. A G1-style3h evaluation reserve cannot fit12h. Keep G3 conditional on real G1 PASS;design a G3-specific train/save boundary and budget final inference before launch,without silently truncating training or waiving numerical gates. Evidence:work/v208-g3-exposure/observed-projection.json.
+
+This can change decision whether I12 has useful preference signal despite0novel accepted trajectories: inspect same-policy success/failure pairs on existing clean training parents,excluding timeout/execution-failure artifacts. Register CPU feasibility first;no new rollout,training or public data.
+
+DECIDED v20.5: run I14 CPU paired-preference feasibility now;I12 zero novel accepted paths does not by itself exclude useful negatives. Require30distinct clean same-policy success/failure parents before development,no additional rollouts or optimizer change while G1/I13 run. Evidence:I14 card and existing I12 acceptance receipt;USER PRE-APPROVED v20.6.

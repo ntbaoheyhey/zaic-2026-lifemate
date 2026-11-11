@@ -106,3 +106,11 @@ Ceiling: +10–25points is speculative from recovering learned behavior before t
 Cheapest test: CPU exact-prefix/hash/held-out exclusion contract,then one single-T4 matched-prefix fit plus retained fixed H50 evaluation using I10;compare with saved baseline logs without rerunning the control.
 Pass rule: complete all1600sources;last200 mean loss<=50% of paired baseline4.6391;full H50>=50 with zero execution errors under30s. Pass only authorizes the normal bounded full-fit attempt;G1>=60/A152>=34.393463 and promotion unchanged.
 GPU-h: CPU0;conditional pilot<=4h including setup/training/H50;no intermediate weights on Mac;USER PRE-APPROVED v20.6.
+
+## I14 — Recover preference signal from I12 policy samples
+Idea: reuse the already-collected success/failure trajectories as on-policy preference or group-relative supervision instead of duplicating accepted gold paths.
+Evidence: I12 has400rollouts/127accepted/36successful parents but0novel accepted paths;v208-i14-simpo-v2 and v208-i14-envtuning-v2 support preference/progress learning,not a LifeMate gain.
+Ceiling: +10points speculative through learning failure distinctions;rank below the running G1/I13 quality decisions because sample diversity may be inadequate.
+Cheapest test: CPU inspect immutable I12 acceptance receipts and traces;count clean parents with both full-correct and complete incorrect outcomes,excluding timeout/execution/incomplete/replay failures;no new rollout.
+Pass rule: >=30distinct eligible paired parents under the existing I12 clean-source boundary before implementing a GPU preference pilot;otherwise close reuse-only scaling. A later pilot must still pass H50>=50,zero errors and unchanged G1/public gates.
+GPU-h:0for feasibility;no new GPU budget until diversity and runtime are demonstrated;USER PRE-APPROVED v20.6.
