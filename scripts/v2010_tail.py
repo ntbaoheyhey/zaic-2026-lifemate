@@ -10,6 +10,8 @@ import math
 import random
 from pathlib import Path
 
+PARALLEL_LAUNCH = "DECIDED v20.5/v20.6: independent pilot after S3 CONTINUE"
+
 
 def coverage(config):
     support = config["prefix_support"]
@@ -107,15 +109,33 @@ def validate_parent(config, training):
         raise ValueError("The mounted I13 source differs from the approved tail")
 
 
-def require_launch_verdicts(s2, s3):
-    """A prepared CPU runtime is not authority to race a viable current arm."""
+def require_launch_verdicts(s2, s3, *, policy=None):
+    """Require measured first guards and the explicit scheduling decision."""
+    if policy not in (None, PARALLEL_LAUNCH):
+        raise ValueError("Unknown I18 launch scheduling policy")
     for report, arm in ((s2, "S2"), (s3, "S3")):
         if (
             report.get("arm") != arm
             or report.get("epoch") != 1
             or report.get("epoch_complete") is not False
-            or report.get("guard_status")
-            not in {"STOP", "INCOMPLETE_STOP", "BUDGET_STOP"}
+        ):
+            raise ValueError("I18 requires the measured first guards")
+        if arm == "S3" and policy == PARALLEL_LAUNCH:
+            probe = report.get("h20", {})
+            if (
+                report.get("guard_status") != "CONTINUE"
+                or report.get("continuation_eligible") is not True
+                or report.get("sources_seen", 0) < 800
+                or report.get("loss_guard_stop") is not False
+                or probe.get("complete") is not True
+                or not math.isfinite(probe.get("score", float("nan")))
+                or probe["score"] < 30
+                or not 0 <= probe.get("timeouts", 21) <= 4
+                or probe.get("execution_errors") != 0
+            ):
+                raise ValueError("Parallel I18 requires the actual passing S3 guard")
+        elif (
+            report.get("guard_status") not in {"STOP", "INCOMPLETE_STOP", "BUDGET_STOP"}
             or report.get("continuation_eligible") is not False
         ):
             raise ValueError(
@@ -130,7 +150,9 @@ def validate_start(plan, config):
     approvals = plan.get("i18_launch_guards", {})
     if set(approvals) != {"S2", "S3"}:
         raise ValueError("I18 GPU launch waits for both noncontinuable first guards")
-    require_launch_verdicts(approvals["S2"], approvals["S3"])
+    require_launch_verdicts(
+        approvals["S2"], approvals["S3"], policy=plan.get("i18_launch_policy")
+    )
     if plan["hard_wall_seconds"] != config["hard_wall_seconds"]:
         raise ValueError("I18 segment budget differs from its sealed configuration")
 
@@ -223,12 +245,14 @@ def prepare(repo, output, *, source_repo=None):
     return seal(plan, (source_repo / "scripts/v20_g0_worker.py").read_bytes(), output)
 
 
-def authorize(repo, prepared, guards, output):
-    """Bind actual local terminal guards without rebuilding training inputs."""
+def authorize(repo, prepared, guards, output, *, parallel=False):
+    """Bind actual guards; a scheduling revision refreshes only this validator."""
     from v208_prepare import seal
     from v2010_stable import sha
 
     repo, prepared, output = Path(repo), Path(prepared), Path(output)
+    if output.exists():
+        raise ValueError("Never overwrite an authorized I18 plan")
     plan = json.loads((prepared / "plan.local.json").read_text())
     approvals = {}
     for arm in ("S2", "S3"):
@@ -249,14 +273,21 @@ def authorize(repo, prepared, guards, output):
         ):
             raise ValueError("I18 launch support differs from the saved first guard")
         approvals[arm] = report
-    require_launch_verdicts(approvals["S2"], approvals["S3"])
+    policy = PARALLEL_LAUNCH if parallel else None
+    require_launch_verdicts(approvals["S2"], approvals["S3"], policy=policy)
     config = json.loads(base64.b64decode(plan["files"]["bundle/config.json"]))
     config["job"] = output.name
     data = json.dumps(config).encode()
     plan["job"] = output.name
     plan["i18_launch_guards"] = approvals
+    if parallel:
+        plan["i18_launch_policy"] = policy
+        name = "scripts/v2010_tail.py"
+        source = Path(__file__).read_bytes()
+        plan["files"][name] = base64.b64encode(source).decode()
+        plan["pins"][name] = hashlib.sha256(source).hexdigest()
     plan["files"]["bundle/config.json"] = base64.b64encode(data).decode()
     plan["pins"]["bundle/config.json"] = hashlib.sha256(data).hexdigest()
     validate_start(plan, config)
-    # Preserve the already-tested source, wrapper and messages exactly.
+    # Keep all trainer/inference source, wrapper and messages unchanged.
     return seal(plan, (prepared / "input/fit-worker.py").read_bytes(), output)
