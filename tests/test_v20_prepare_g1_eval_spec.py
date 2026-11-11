@@ -22,7 +22,7 @@ class G1SpecTests(unittest.TestCase):
                 "hard_wall_seconds": 43200,
                 "source_ids": ["clean"],
                 "excluded_ancestry": ["heldout"],
-                "controller": {"timeout": 30},
+                "controller": {"timeout": 30, "fewshot_token_budget": 0},
                 "pilot_verdict": {
                     "status": "PASS",
                     "teacher_forced": {
@@ -80,6 +80,7 @@ class G1SpecTests(unittest.TestCase):
                 root, plan_path, "epoch-002", bundle, asr, 0.75, root / "spec.json"
             )
             self.assertEqual(spec["skipped_steps"], 4)
+            self.assertEqual(spec["controller"]["fewshot_token_budget"], 0)
             self.assertEqual(spec["base_sha256"], provenance["base_pins"])
             self.assertEqual(spec["adapter_directory"], "fit/epoch-002")
             self.assertFalse((folder / "adapter_model.safetensors").exists())
