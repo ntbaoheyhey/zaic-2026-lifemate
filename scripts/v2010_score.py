@@ -10,7 +10,15 @@ import math
 from pathlib import Path
 
 from v20_score_g0 import collect_panel, encoded_json, rollout_metric
-from v2010_stable import CAPS, fingerprint, guard_verdict, recipe, sha, source_order
+from v2010_stable import (
+    budget,
+    evaluation_reserve,
+    fingerprint,
+    guard_verdict,
+    recipe,
+    sha,
+    source_order,
+)
 
 from lifemate.data import load_runtime, read_jsonl, tools_from_catalog
 from lifemate.run_io import atomic_json
@@ -20,6 +28,7 @@ def boundary(plan, config, training, steps, quality, collection, wall):
     """Bind exact source coverage and cumulative cost before permitting more work."""
     saved = dict(training["source_config"])
     saved.pop("resume_directory", None)
+    saved.pop("warm_start_directory", None)
     if saved != config or collection["job"] != plan["job"]:
         raise ValueError("Collected training or account charge differs from the plan")
     prior = plan.get("continuation", {})
@@ -62,9 +71,14 @@ def boundary(plan, config, training, steps, quality, collection, wall):
     if wall["hard_budget_seconds"] != plan["hard_wall_seconds"]:
         raise ValueError("Segment wall cap changed")
     charged = max(costs[:2]) + costs[2]
-    remaining = max(0, math.floor(CAPS[config["fit_arm"]] - charged))
+    remaining = max(0, math.floor(budget(config) - charged))
+    reserved = evaluation_reserve(config)
     verdict = guard_verdict({**quality, "samples": quality["expected"]}, state)
-    if max(costs[:2]) > plan["hard_wall_seconds"] or not remaining:
+    if (
+        max(costs[:2]) > plan["hard_wall_seconds"]
+        or remaining < reserved
+        or not remaining
+    ):
         verdict = "BUDGET_STOP"
     return {
         "job": plan["job"],
@@ -77,9 +91,9 @@ def boundary(plan, config, training, steps, quality, collection, wall):
         "segment_sources": len(steps),
         "charged_seconds": charged,
         "remaining_seconds": remaining,
-        "requires_epoch_gate": complete and next_position["epoch"] < 2,
+        "requires_epoch_gate": complete and next_position["epoch"] < config["epochs"],
         "continuation_eligible": verdict == "CONTINUE"
-        and remaining > 1800
+        and remaining > reserved + 1800
         and not complete,
         "last200_mean_loss": state.get("last200_mean_loss"),
         "loss_running_minimum": state.get("loss_running_minimum"),
@@ -89,6 +103,13 @@ def boundary(plan, config, training, steps, quality, collection, wall):
             for k in ("complete", "score", "timeouts", "execution_errors")
         },
         "g1_pass": False,
+        "g3_training_complete": config.get("variant") == "G3"
+        and complete
+        and verdict == "CONTINUE",
+        "public_evaluation_reserved_seconds": reserved,
+        "probe_scope": "training_diagnostic"
+        if config.get("variant") == "G3"
+        else "clean_heldout",
         "promotion": False,
     }
 
@@ -188,7 +209,9 @@ def prepare_resume(repo, parent_plan, verdict, output, *, epoch_verdict=None):
         if key in plan.get("continuation", {})
     }
     config = encoded_json(plan, "bundle/config.json")
-    cap = min(12600, report["remaining_seconds"])
+    cap = min(
+        12600, math.floor(report["remaining_seconds"] - evaluation_reserve(config))
+    )
     config.update(job=output.name, hard_wall_seconds=cap)
     content = json.dumps(config).encode()
     import hashlib
@@ -222,7 +245,10 @@ def prepare_resume(repo, parent_plan, verdict, output, *, epoch_verdict=None):
             if key in ("epoch_one_gate", "epoch_gate_sha256")
         }
     )
-    for name in ("scripts/v2010_runtime.py",):
+    updated = ["scripts/v2010_runtime.py", "scripts/v2010_stable.py"]
+    if config.get("variant") == "G3":
+        updated.append("scripts/v2010_g3.py")
+    for name in updated:
         content = (repo / name).read_bytes()
         plan["files"][name] = base64.b64encode(content).decode()
         plan["pins"][name] = hashlib.sha256(content).hexdigest()

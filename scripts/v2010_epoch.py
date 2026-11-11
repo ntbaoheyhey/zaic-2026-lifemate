@@ -6,7 +6,6 @@ import json
 import math
 from pathlib import Path
 
-from v20_score_g0 import encoded_json
 from v2010_stable import CAPS, sha
 
 from lifemate.run_io import atomic_json
@@ -142,6 +141,7 @@ def prepare(repo, parent_plan, collected, guard, output):
 
 
 def score(parent_plan, guard, evaluation_job, collected, root, output):
+    from v20_score_g0 import encoded_json
     from v20_score_g1 import score as score_quality
 
     parent_plan, guard, evaluation_job, collected, root, output = map(

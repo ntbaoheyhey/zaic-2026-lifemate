@@ -25,6 +25,18 @@ GUARD = {
 }
 
 
+def budget(config):
+    return 43200 if config.get("variant") == "G3" else CAPS[config["fit_arm"]]
+
+
+def evaluation_reserve(config):
+    return (
+        config["g3_projection"]["public_evaluation_seconds"]
+        if config.get("variant") == "G3"
+        else 0
+    )
+
+
 def sha(path):
     digest = hashlib.sha256()
     with Path(path).open("rb") as stream:
@@ -49,12 +61,28 @@ def fingerprint(config):
         "collapse_guard",
         "rank",
     )
-    return hashlib.sha256(
-        json.dumps({k: config[k] for k in keys}, sort_keys=True).encode()
-    ).hexdigest()
+    payload = {k: config[k] for k in keys}
+    if config.get("variant") == "G3":
+        payload.update(
+            {
+                k: config[k]
+                for k in (
+                    "g1_support",
+                    "probe_ids",
+                    "g3_manifest",
+                    "g3_projection",
+                    "launch_cutoff",
+                )
+            }
+        )
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
 
 
 def recipe(config, rows):
+    if config.get("variant") == "G3":
+        from v2010_g3 import recipe as g3_recipe
+
+        return g3_recipe(config, rows)
     arm = config.get("fit_arm")
     if arm not in CAPS or config.get("authorization") != AUTHORIZATION:
         raise ValueError("Require the current authorized stability arm")
@@ -183,7 +211,7 @@ def train_segment(
         torch.set_rng_state(saved["cpu_rng"])
         torch.cuda.set_rng_state_all(saved["cuda_rng"])
         del saved
-    if state["epoch"] >= 2:
+    if state["epoch"] >= config["epochs"]:
         raise ValueError("The complete arm must not run again")
     epoch = state["epoch"]
     order = source_order(len(rows), epoch)
