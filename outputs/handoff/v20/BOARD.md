@@ -240,3 +240,9 @@ DECIDED v20.5: test I11 norm/MLP-only training fusion because F2 exposure remain
 | I11 fused training blocks | More fitting within wall caps without changed objective | six paired losses/gradients finite,loss<=0.001,relativeL2<=0.01,median>=10%faster,memory no higher | 0.75 | USER PRE-APPROVED v20.6;CPU preparation started;no CUDA result |
 
 DECIDED v20.5: F1 reaches95%TF at epoch6 but rollout fails85 with12timeouts. Keep G1 LR2e-4:matched epoch3TF and epoch4rollout/H50 do not establish4e-4 as the better recipe. Evaluate the retained F1 checkpoint with already-passed I10 merge/cache before spending on more training;pause I11 implementation for this higher-value gate recovery. Preserve original F1 verdict and all numerical gates. Evidence:f1-b-01-verdict/report.json and f2-b-01-verdict/report.json.
+
+| F1-I10 epoch6 | Recover measured timeout losses without further fitting | Same TF>=95% and train100>=85;full H50 descriptive;30swatchdog | 2.5 | LAUNCHED19:34VN acc12 v20-f1-i10-eval-01;RUNNING19:41VN;412sealedpins/1687tests34skips/Ruff/exactnotebook PASS;actual source hash/private/group Editor verified;quality pending |
+
+DECIDED v20.5: launch retained F1 epoch6 evaluation on now-idle owning acc12 using passed I10;recompute all501TF targets on the same merged stack plus full train100/H50. No original result overwritten,no training,new2.5h attempt. SourceCOMPLETE and actual adapter-config hash read required before claim;private/group access verified after push. Trainingc5a51cd merged.
+
+DECIDED v20.5: reconcile the successful F1-I10 launch receipt instead of launching again;G1-B02 and F1-I10 are RUNNING19:41VN. Resume I11 CPU preparation while both quality jobs run. Acc14/15 remain registered and authenticated with53.188174h;no new account or GPU probe needed. Evidence:work/v208-resume-1942/status.json and accounts.json.
