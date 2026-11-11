@@ -466,3 +466,7 @@ This can change decision I18 full-gate/public readiness: inspect the existing ep
 DECIDED v20.10: bind the saved epoch guard and cumulative budget before the generic public-reference helper consumes its inner quality report. Add a local-only preparation bridge; do not change sealed I18 training inputs, inference, numerical gates or the S3 launch condition. Evidence:work/v2010-i18/epoch-public-gap.json.
 
 DECIDED v20.10: use the tested local epoch-public bridge after a measured guarded S/I18 epoch;1779tests/40skips,Ruff PASS,training0f05000 merged. Exact prepared I18 source pins remain unchanged;no runtime rebuild or GPU. Evidence:work/v2010-i18/epoch-public-readiness.json.
+
+This can change decision G3 feasibility within12GPUh: check whether two independent inference processes on the already allocated T4 pair reduce charged public evaluation time without DDP,extra predictions or changed sample behavior. Reuse existing quota/runtime receipts;do not launch a latency-only rerun or public inference before its quality gate.
+
+DECIDED v20.10: no separate dual-inference latency pilot. Reuse existing G0 independent-GPU implementation if a passing G1 throughput forecast needs it;ideal public halving alone still forecasts13.78-13.85h>12. No GPU/public input/quality claim. Evidence:work/v2010-parallel-inference/decision.json.
