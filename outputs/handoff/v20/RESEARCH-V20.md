@@ -1,5 +1,7 @@
 # R-1 Direction memo — 11 November 2026
 
+**v20.5 operational update (08:55 VN):** The original memo below predates the user's new authorization. B03 is running under USER-APPROVED v20.5, and R03 is running after the diagnosed metadata repair under DECIDED v20.5. The prior no-more-retries sentence no longer applies. A03 has now failed its fixed fit gates; the base decision awaits B03. G1 runtime preparation now reuses the tested optimizer with full-manifest coverage and epoch checkpoints; no G0/G1 numerical gate or GPU cap changes.
+
 **Decision: retain G0 → G3 and every numerical gate. The immediate bottleneck is an unmeasured training pipeline; the largest measured quality gap is agent behavior.** G0-A/B have not completed an optimizer update. The tested device repair is now in the single G0-BUG A rerun. Its outcome must precede a base decision or long training. BEST remains public 32.65, A152 35.09.
 
 **What 90 requires.** Gold-text 95 is a planning target, not a theorem: a 95-point text agent can lose only 5 score points to audio to reach 90, equivalent to retaining 94.74% of its text score in a multiplicative approximation. Historical H150 is 43.7317, a 51.27-point gap to that target; T100 is 56.1591. These are older gold controls, not a paired audio/text measurement of current BEST.
