@@ -1,12 +1,33 @@
 import copy
 import importlib.util
+import io
+import tempfile
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
 from v208_liger_probe import fused_blocks, select_rows, verdict
-from v208_merge_worker import probe_spec
+from v208_merge_worker import LIGER_WHEEL, liger_wheel, probe_spec
 
 
 class LigerProbeTests(unittest.TestCase):
+    def test_unreviewed_dependency_bytes_never_reach_install(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp) / "vendor" / LIGER_WHEEL
+            with patch(
+                "urllib.request.urlopen", return_value=io.BytesIO(b"changed")
+            ) as network:
+                with self.assertRaisesRegex(ValueError, "reviewed release"):
+                    liger_wheel(tmp)
+                self.assertFalse(target.exists())
+                self.assertEqual(network.call_args.kwargs["timeout"], 60)
+            target.parent.mkdir()
+            target.write_bytes(b"changed cache")
+            with patch("urllib.request.urlopen") as network:
+                with self.assertRaisesRegex(ValueError, "staged"):
+                    liger_wheel(tmp)
+                network.assert_not_called()
+
     def records(self):
         return [
             {

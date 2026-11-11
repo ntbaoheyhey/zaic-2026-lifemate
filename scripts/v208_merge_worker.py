@@ -10,6 +10,31 @@ import sys
 import time
 from pathlib import Path
 
+LIGER_WHEEL = "liger_kernel-0.8.5-py3-none-any.whl"
+LIGER_SHA256 = "60789cd576af073ab9b192b570d2597fd0cdad489cd62fb44fb16256d43754c9"
+
+
+def liger_wheel(stage):
+    """Fetch only the reviewed public wheel; never unpin a binary for transport."""
+    from urllib.request import urlopen
+
+    target = Path(stage) / "vendor" / LIGER_WHEEL
+    if not target.exists():
+        url = (
+            "https://files.pythonhosted.org/packages/8f/73/"
+            "9667e4a05457e99ec921380df8d279fbcb8f8e8bd76b033ee0c82bb1d3a0/"
+            + LIGER_WHEEL
+        )
+        with urlopen(url, timeout=60) as response:
+            content = response.read(2_000_001)
+        if hashlib.sha256(content).hexdigest() != LIGER_SHA256:
+            raise ValueError("I11 Liger wheel differs from the reviewed release")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    if sha(target) != LIGER_SHA256:
+        raise ValueError("I11 staged Liger wheel changed")
+    return target
+
 
 def sha(path):
     with Path(path).open("rb") as stream:
@@ -79,14 +104,8 @@ def main():
     adapter = locate_adapter(Path("/kaggle/input"), plan["adapter_sha256"])
     packages = [key + "==" + value for key, value in plan["packages"].items()]
     if plan["initiative"] == "I11":
-        wheel = stage / "vendor/liger_kernel-0.8.5-py3-none-any.whl"
-        if (
-            sha(wheel)
-            != "60789cd576af073ab9b192b570d2597fd0cdad489cd62fb44fb16256d43754c9"
-        ):
-            raise ValueError("I11 Liger wheel differs from the reviewed release")
         packages.remove("liger-kernel==0.8.5")
-        packages.append(str(wheel))
+        packages.append(str(liger_wheel(stage)))
     with (work / "install.log").open("x") as log:
         for command, limit in (
             (
@@ -175,6 +194,7 @@ def main():
         "training": False,
         "backward_only": plan["initiative"] == "I11",
         "optimizer_updates": 0,
+        "liger_wheel_sha256": LIGER_SHA256 if plan["initiative"] == "I11" else None,
         "evaluation_labels_uploaded": False,
         "final_states_uploaded": False,
         "single_gpu_per_process": True,
