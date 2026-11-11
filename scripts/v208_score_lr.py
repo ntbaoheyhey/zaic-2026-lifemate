@@ -16,6 +16,13 @@ from lifemate.data import load_runtime, read_jsonl, tools_from_catalog
 from lifemate.run_io import atomic_json
 
 
+def read_steps(path):
+    """Training logs identify an attempt by source, epoch and attempt, not id."""
+    return [
+        json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()
+    ]
+
+
 def pilot_verdict(ids, steps, baseline, panel, hours, wall_seconds):
     expected = ids[: len(steps)]
     if len(ids) != 1600 or len(set(ids)) != 1600 or len(baseline) < 1600:
@@ -80,7 +87,9 @@ def score(repo, plan_path, collected, root, output):
     config = encoded_json(plan, "bundle/config.json")
     messages = [
         json.loads(line)
-        for line in base64.b64decode(plan["files"]["bundle/messages.jsonl"]).splitlines()
+        for line in base64.b64decode(
+            plan["files"]["bundle/messages.jsonl"]
+        ).splitlines()
     ]
     recipe(config, messages)
     provenance = json.loads((collected / "input-provenance.json").read_text())
@@ -99,8 +108,8 @@ def score(repo, plan_path, collected, root, output):
     parent_provenance = json.loads((parent / "input-provenance.json").read_text())
     if provenance["base_pins"] != parent_provenance["base_pins"]:
         raise ValueError("Pilot base differs from the matched baseline")
-    baseline = read_jsonl(parent / "fit/steps.jsonl")
-    steps = read_jsonl(collected / "fit/steps.jsonl")
+    baseline = read_steps(parent / "fit/steps.jsonl")
+    steps = read_steps(collected / "fit/steps.jsonl")
     training = json.loads((collected / "fit/training.json").read_text())
     if training["source_config"] != config or training["attempts"] != len(steps):
         raise ValueError("Pilot training receipt changed")
