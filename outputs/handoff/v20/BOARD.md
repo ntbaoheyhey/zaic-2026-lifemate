@@ -137,7 +137,7 @@ USER-APPROVED v20.8 (2026-11-11T13:54:42.628040+07:00): supersede lifetime-budge
 | Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
 |---|---|---|---:|---|
 | F1 real fit | Ten epochs can test the still-rising B03 fit curve | TF>=95% and train100>=85; TF every epoch, rollout/H50 at4/7/final | 6 | USER-APPROVED v20.8; RUNNING acc12 v20-f1-b-01; same100/all-turn/standardJSON; singleGPU |
-| F2 LR sweep | LR4e-4 fits faster than B03 LR2e-4 | Same fit metrics asF1; compare epoch3 and5 | 4 | USER-APPROVED v20.8; RUNNING acc10 v20-f2-b-01;5epochs; singleGPU |
+| F2 LR sweep | LR4e-4 fits faster than B03 LR2e-4 | Same fit metrics asF1; compare epoch3 and5 | 4 | USER-APPROVED v20.8; COLLECTED FAIL:4full epochs,TF89.82036%/train10069.66667<95/85;H509.8;12/23timeouts,0errors;3.135927h<=4;LR winner awaits matched F1;no plateau |
 | G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; B01 CUDA OOM collected0.629645h; B02 RUNNING acc11 from15:35VN;fresh12h cap;input-autocast memory repair;30%masking/singleGPU retained |
 
 DECIDED v20.8: reuse existing G0/G1 manifests, clean inference-only evaluation inputs and tested native scoring; implement only epoch fit reporting and the authorized early-stop gate. This can change the G1 continuation and LR decisions; do not rebuild accepted data or repeat completed runs.
@@ -196,3 +196,5 @@ DECIDED v20.5: verify scoped private ASR2 read access for ready acc15 while F1/F
 DECIDED v20.5: recover I08 now by streaming exactly the three hash-pinned B03 adapter files from authorized kernel output into a private acc9 dataset; no intermediate checkpoint on Mac disk, no evaluation labels/states. Official blob upload plus private dataset APIs avoid the rejected kernel-source binding. Verify hashes, group Editor and actual server attachment before the repaired <=0.75h paired20 GPU probe. Evidence: work/v208-i08/b03-adapter-inventory.json and prior invalidKernelSources receipts.
 
 DECIDED v20.5: private B03 adapter transfer PASS,all three hashes match;launch acc9 CPU-only dataset mount/hash verification,0GPUh,180s code/360s kernel cap. Repaired I08-02 retains the same20inputs,worker,base and adapter;exact CPU notebook preflight PASS. Evidence:work/v208-i08/dataset-transfer/transfer.json and kaggle/jobs/v20-i08-merge-b-02/cpu-preflight.json.
+
+DECIDED v20.5: F2 final fit gate FAIL while TF rises74.05->89.82 at epoch4;keep F1 and G1-B02 running,do not extrapolate convergence or select LR4e-4 from unmatched curves. Prioritize I08 because final F2 has12train/23H50timeouts under the fixed30s watchdog. Evidence:outputs/handoff/v20/f2-b-01-verdict/report.json.
