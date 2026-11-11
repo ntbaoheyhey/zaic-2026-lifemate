@@ -228,3 +228,5 @@ This can change decision G3 full-data epoch feasibility: inspect the active sing
 DECIDED v20.5: standalone G1 H150/A152 worker ready after1684tests/33skips and Ruff;use actual checkpoint receipts and source access before preparing/launching its3h evaluation. The trainer already selects only supervised logits and restores global optimizer/LR counters,so those two proposed causes do not justify changing active F1/G1. Evidence:work/v208-i10/g1-eval-readiness.json and trainer-review.json.
 
 DECIDED v20.5: I10 passes its preregistered train-only interaction gate;bind the measured merged+cached transform into the future G1 evaluator and receipts. Keep all H150/A152/public gates unchanged;do not modify or relaunch running F1/G1. Evidence:outputs/handoff/v20/i10-merge-cache-b-01-verdict/report.json.
+
+DECIDED v20.5: select the passed I10 transform for the next full G1 evaluation;1685tests/34skips,Ruff and an additional real tiny-model alpha/cache isolation test pass,training92bc66e merged. The early gate remains H150>=45/zero A152 errors;promotion and full G1 numbers unchanged. Actual G1 checkpoint still pending.
