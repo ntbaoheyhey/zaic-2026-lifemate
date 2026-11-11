@@ -493,7 +493,7 @@ DECIDED v20.10: retain ASR2 after new context-quality evidence; the current visi
 
 This can change decision a new inference-quality pilot on the retained Qwen3-2507 checkpoint: assess training-only retrieved demonstrations using existing native support and primary small-model tool-use evidence. This is distinct from closed per-demo filters and old Qwen3.5 selectors;require clean ancestry,existing30s/context limits and a fixed paired quality gate before GPU. No public inputs or repeated training.
 
-| I19 | Existing clean MMR examples transfer to retained Qwen3-2507 | H50>=64.866667,complete50,0errors,no extra timeouts;CPU provenance first | 1 | CPU PASS530clean demos/0held-out overlap;50H50 with3demos,max10183tokens,exact tokenizer pins;runtime preparation next |
+| I19 | Existing clean MMR examples transfer to retained Qwen3-2507 | H50>=64.866667,complete50,0errors,no extra timeouts;CPU provenance first | 1 | LAUNCHED acc16/zaic26-v20-i19-demo-h50-01;segment cap1.0h;private/group/input read verified;fixed gates unchanged |
 
 DECIDED v20.10: S3 first800-source guard CONTINUE:H20=35.666667/1timeout/0errors,loss+2.497percent,2.958151GPUh. Resume exact retained state within8h;I18 remains conditional. Evidence:outputs/handoff/v20/s3-seg01-r02-verdict/report.json.
 
@@ -504,3 +504,9 @@ S3 seg02 LAUNCHED acc15;482remaining sources in epoch1;3.5h segment/8h aggregate
 This can change decision a distinct pretrained tool-transfer pilot: inspect primary-source evidence for native non-thinking Qwen3-2507 descendants below5B that already received broad tool training. Prior I05 fails under thinking-template/time limits;do not repeat it,change the fixed output budget,download weights or launch without exact licence/template/size evidence and a distinct measured mechanism.
 
 DECIDED v20.10: I19 runtime ready after1782tests/40skips,Ruff,184pins and50initial-state parity checks. Launch acc16/v20-i19-demo-h50-01 under1h cap after actual private I13 read/live inventory/quota claim;no control inference repeated.
+
+This can change decision S3 full-epoch evaluation cost and no-repeat compliance: inspect whether the final guarded H20 uses the exact epoch checkpoint and full-evaluation renderer. If identical, reuse those20 saved predictions and execute only the remaining130gold plus152audio;preserve complete H150,all fixed gates and cumulative8h cap. No new model inference or frozen-data audit.
+
+DECIDED v20.10: twenty S3 probe inputs/initial states match fixed H150 exactly;the changed v20_g0_cuda file retains identical FittedGoldSample/align_adapter_inputs. Add a sealed reuse contract before actual epoch evaluation,retaining measured checkpoint/guard/input/source identity and all150gold/152audio outcomes. No source training/runtime rerun;S3 continues unchanged. Evidence:work/v2010-s3-epoch/decision.json.
+
+DECIDED v20.10: exact final-H20 reuse is ready after1786tests/40skips,Ruff,format and77-pin sealed fixture;training9b7a88e merged. Preserve20measured outcomes and run only130new gold plus152audio after actual epoch CONTINUE. No repeated tests/inference or relaxed gates. Evidence:work/v2010-s3-epoch/runtime-readiness.json.
