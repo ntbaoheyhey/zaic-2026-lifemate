@@ -171,6 +171,12 @@ def main():
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
+    if config.get("authorization") == "USER-APPROVED v20.8":
+        from v208_fit import run_epochs
+
+        (work / "approved-plan.json").write_bytes(args.plan.read_bytes())
+        run_epochs(stage, work, plan, deadline, env)
+        return
     script = stage / "scripts/v20_g0_cuda.py"
     ddp = config.get("parallelism") == "ddp2"
     if ddp and not (
