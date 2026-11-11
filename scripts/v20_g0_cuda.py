@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from submission_runtime import CudaSubmissionSample, HardWatchdog
-from v20_train_core import cosine_lr, fit_recipe
+from v20_train_core import all_assistant_labels, cosine_lr, fit_recipe
 
 from lifemate.data import read_jsonl
 from lifemate.run_io import RunStore, atomic_json
@@ -344,6 +344,11 @@ def evaluate(bundle, base, adapter, output, shard):
         r["id"]: r for r in read_jsonl(bundle / "evaluation/data/train/train.jsonl")
     }
     train_rows = read_jsonl(bundle / "training.jsonl")
+    # The initiative may mask history during training, never in the fixed G0
+    # teacher metric. Keep the original complete assistant denominator.
+    train_rows = [
+        {**row, "labels": all_assistant_labels(row)} for row in train_rows
+    ]
     eval_cfg = json.loads((bundle / "evaluation/config.json").read_text())
     settings = {
         "root": str(bundle / "evaluation/data"),
