@@ -47,7 +47,7 @@ This can change decision G0 recovery: inspect the completed B03 fit curve and th
 
 DECIDED v20.5: start I04 CPU implementation/parity now because completed B03 establishes both underfitting and an over-budget G1 projection; DDP changes optimization and placement, not a fourth B03 retry. Pilot<=2.5h and original numerical G0/G1 gates remain; no long run before pass.
 
-| I04 two-replica fit | Parallel complete trajectories may fit enough epochs within the cap | Unchanged G0>=95%/85; full H50 descriptive; G1 projection<=11h | 2.5 | USER PRE-APPROVED v20.6; CPU gradient/odd-tail parity and407pins PASS;1646tests/33skips,Ruff PASS;de74fb2 merged;SUBMITTED acc10 11:00VN;private/group Editor verified;cap2.5h;ETA13:31VN;check11:16VN |
+| I04 two-replica fit | Parallel complete trajectories may fit enough epochs within the cap | Unchanged G0>=95%/85; full H50 descriptive; G1 projection<=11h | 2.5 | USER PRE-APPROVED v20.6; CPU gradient/odd-tail parity and407pins PASS;1646tests/33skips,Ruff PASS;de74fb2 merged;COLLECTED ERROR/INCOMPLETE:actual1.344767h;outer killed4820s despite9000s metadata;no saved final/evaluation;remaining1.155233h;diagnose before retry |
 
 DECIDED v20.5: I04 reserves2400s for teacher/train100/H50 evaluation instead of B03's1800s; defer optional A152-gold speed panel to preserve complete fixed quality evidence. GPU cap2.5h remains unchanged; no model-load or inference gain is presumed.
 
