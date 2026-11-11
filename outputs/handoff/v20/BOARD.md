@@ -367,7 +367,11 @@ DECIDED v20.10: resume the merged user plan; preserve completed jobs and substan
 
 DECIDED v20.10: implement the mandatory collapse guard as resumable segments of at most800 sources, with optimizer/scaler/RNG/cursor retained remotely. Run the fixed20 H50 visible inputs with I10 before ending each segment; score only on the Mac, then require score>=30/timeouts<=4 and last200 loss<=1.25x running minimum before continuation. This preserves the no-evaluation-label upload rule. All segments and epoch evaluation count against the arm8h/12h cap; no source replay or schedule reset.
 
-| S1 | Batch16 stabilizes full G1 | Fixed v20.9 collapse/epoch/G1 gates | 12 | PREPARING;LR1e-4,accum16,clip1,warmup5percent,2epochs |
+| S1 | Batch16 stabilizes full G1 | Fixed v20.9 collapse/epoch/G1 gates | 12 | LAUNCHED acc17/zaic26-v20-s1-seg01;segment cap3.5h;private/group/input read verified;fixed gates unchanged |
 | S3 | Gold+B1/B6 without masking isolates synthetic exposure | Same fixed gates | 8 | PREPARING;LR1e-4,accum16,clip1,warmup5percent,2epochs |
 
 DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch tests and Ruff. Exact model/AdamW save-reload parity PASS. Seal S1 onacc17 and S3 onacc15; both have full-arm quota. Reserve acc12 for the<=0.25h F1-I10+ASR2 no-sample startup probe. Evidence:work/v2010-guard/readiness.json and work/v2010-resume/quota.json.
+
+| F1-audio-startup | Merge F1 epoch6 before ASR2 avoids the measured merge OOM | Complete initialization with I10/cache,LLM<5B,total<6B,no sample input | 0.25 | PREPARED acc12;CPU startup ordering and parameter limits PASS;first CUDA attempt only |
+
+| S4 | Ten-percent masking checks sensitivity versus S1 | Same fixed v20.9 collapse/epoch/G1 gates | 12 | PREPARING acc14;3267rows/327masked,quota24.023852h;S1/S3 launch first |
