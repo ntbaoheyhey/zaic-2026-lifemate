@@ -399,3 +399,7 @@ This can change decision G3 public readiness: the existing public reference requ
 DECIDED v20.10: I13 terminal INCOMPLETE does not meet its unchanged all1600-source gate;prepare S2 atLR5e-5+accumulation16 on now-idle acc16,12h arm cap with800-source guard,using the user-prescribed nonpass branch. Retain its measuredH50 and checkpoint;no unchanged rerun.
 
 This can change decision F1 audio recovery and S-arm epoch evaluation: inspect the110input_error traces from the completed F1 A152 run and repair an identified input contract before any new GPU attempt. Preserve checkpoint,all outputs and numeric gates.
+
+| S2 | Lower LR with batch16 after I13 incomplete prefix | Same fixed v20.9 collapse/epoch/G1 gates | 12 | LAUNCHED acc16/v20-s2-seg01;3.5h segment;LR5e-5,accum16;private/group/input reads verified;I13 source gate not waived |
+
+DECIDED v20.10: F1 A152 input01 omitted382historical user WAVs for110samples;all110errors match exactly. Repair exporter and pre-GPU coverage check,retain every old artifact,create input02 with all511old files unchanged plus382missing WAVs,and rerun the same F1 checkpoint on the full fixed152panel. Two-hour diagnosed retry;no public,training or gate change. Use explicit input02 for future S-arm epoch prepare/score. Evidence:work/v2010-guard/audio-history-diagnosis.json,history-input-readiness.json.
