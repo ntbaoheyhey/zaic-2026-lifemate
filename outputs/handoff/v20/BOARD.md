@@ -368,7 +368,7 @@ DECIDED v20.10: resume the merged user plan; preserve completed jobs and substan
 DECIDED v20.10: implement the mandatory collapse guard as resumable segments of at most800 sources, with optimizer/scaler/RNG/cursor retained remotely. Run the fixed20 H50 visible inputs with I10 before ending each segment; score only on the Mac, then require score>=30/timeouts<=4 and last200 loss<=1.25x running minimum before continuation. This preserves the no-evaluation-label upload rule. All segments and epoch evaluation count against the arm8h/12h cap; no source replay or schedule reset.
 
 | S1 | Batch16 stabilizes full G1 | Fixed v20.9 collapse/epoch/G1 gates | 12 | STOP guard576sources: H20=25.25/6timeouts/0errors;loss200+30.51percent;1.3531375GPUh;no continuation or unchanged retry |
-| S3 | Gold+B1/B6 without masking isolates synthetic exposure | Same fixed gates | 8 | LAUNCHED acc15/zaic26-v20-s3-seg01-r02;segment cap3.5h;private/group/input read verified;fixed gates unchanged |
+| S3 | Gold+B1/B6 without masking isolates synthetic exposure | Same fixed gates | 8 | First guard PASS800sources/H20=35.666667/1timeout/0errors/loss+2.497percent;2.958151h;seg02 RUNNING acc15 to finish1282-source epoch1;G1 pending |
 
 DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch tests and Ruff. Exact model/AdamW save-reload parity PASS. Seal S1 onacc17 and S3 onacc15; both have full-arm quota. Reserve acc12 for the<=0.25h F1-I10+ASR2 no-sample startup probe. Evidence:work/v2010-guard/readiness.json and work/v2010-resume/quota.json.
 
@@ -500,3 +500,7 @@ DECIDED v20.10: S3 first800-source guard CONTINUE:H20=35.666667/1timeout/0errors
 DECIDED v20.10: resume S3 onacc15 as v20-s3-seg02 from800/1282sources after actual CONTINUE;sealed152pin/source-import/bootstrap preflight PASS. Segment<=3.5h,aggregate8h,full epoch H150/A152 next;no I18 launch.
 
 S3 seg02 LAUNCHED acc15;482remaining sources in epoch1;3.5h segment/8h aggregate;private/group/access verified. Evidence:outputs/kaggle/v20-s3-seg02/launch/privacy.json.
+
+This can change decision a distinct pretrained tool-transfer pilot: inspect primary-source evidence for native non-thinking Qwen3-2507 descendants below5B that already received broad tool training. Prior I05 fails under thinking-template/time limits;do not repeat it,change the fixed output budget,download weights or launch without exact licence/template/size evidence and a distinct measured mechanism.
+
+DECIDED v20.10: I19 runtime ready after1782tests/40skips,Ruff,184pins and50initial-state parity checks. Launch acc16/v20-i19-demo-h50-01 under1h cap after actual private I13 read/live inventory/quota claim;no control inference repeated.
