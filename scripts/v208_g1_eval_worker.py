@@ -131,18 +131,40 @@ def stage_asr(input_root, destination, pins):
 
 
 def validate_plan(plan):
+    audio_only = plan.get("audio_only", False)
+    expected = {"A152": 152} if audio_only else {"H150": 150, "A152": 152}
+    authorization = "USER-APPROVED v20.10" if audio_only else "USER-APPROVED v20.8"
     if (
-        plan.get("authorization") != "USER-APPROVED v20.8"
+        type(audio_only) is not bool
+        or plan.get("authorization") != authorization
         or plan.get("training") is not False
         or plan.get("evaluation_labels_uploaded") is not False
         or plan.get("final_states_uploaded") is not False
-        or plan.get("panels") != {"H150": 150, "A152": 152}
+        or plan.get("panels") != expected
+        or (audio_only and plan.get("parent_job") != "v20-f1-b-01")
         or type(plan.get("hard_wall_seconds")) is not int
         or not 0 < plan["hard_wall_seconds"] <= 14400
     ):
         raise ValueError("Require a bounded full-panel inference-only G1 plan")
     if any(name.endswith("messages.jsonl") for name in plan["files"]):
         raise ValueError("Training trajectories do not belong in this evaluation")
+
+
+def evaluation_modes(plan, spec):
+    validate_plan(plan)
+    if plan.get("audio_only"):
+        if (
+            spec.get("job") != "v20-f1-b-01"
+            or spec.get("adapter_directory") != "epoch-006/fit/adapter"
+            or spec.get("checkpoint_record") != "epoch-006/fit/training.json"
+            or spec.get("alpha") != 1
+            or spec.get("inference_transform") != "untied-merge-cache-i10"
+        ):
+            raise ValueError(
+                "F1 diagnostic requires the retained epoch6 I10 checkpoint"
+            )
+        return (("audio", "A152"),)
+    return (("gold", "H150"), ("audio", "A152"))
 
 
 def main():
@@ -157,6 +179,7 @@ def main():
     stage.mkdir(parents=True, exist_ok=False)
     stage_files(plan, stage)
     spec = json.loads((stage / "spec.json").read_text())
+    modes = evaluation_modes(plan, spec)
     training = locate_training(
         Path("/kaggle/input"), spec, flat_destination=stage / "retained-training"
     )
@@ -189,16 +212,12 @@ def main():
                 stderr=subprocess.STDOUT,
                 timeout=min(cap, max(1, deadline - time.monotonic())),
             )
-    from huggingface_hub import snapshot_download
+    sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
     from transformers import AutoTokenizer
+    from v20_model_download import download_model
 
     base = stage / "base"
-    snapshot_download(
-        plan["model"]["base_model"],
-        revision=plan["model"]["base_revision"],
-        local_dir=base,
-        allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
-    )
+    download_model(plan["model"], base, min(deadline - 1200, time.monotonic() + 900))
     tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
     if (
         hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()
@@ -210,7 +229,7 @@ def main():
 
     verify_fit_checkpoint(training, base, spec)
     verify_files(asr, spec["asr_sha256"], linked_root="/kaggle/input")
-    for mode in ("gold", "audio"):
+    for mode, _ in modes:
         evaluation_rows(stage / "g1-evaluation", mode, spec)
     (work / "g1-spec.json").write_bytes((stage / "spec.json").read_bytes())
     (work / "input-provenance.json").write_text(
@@ -238,7 +257,7 @@ def main():
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
-    for mode, panel in (("gold", "H150"), ("audio", "A152")):
+    for mode, panel in modes:
         with (work / (panel + ".log")).open("x") as log:
             subprocess.run(
                 [
