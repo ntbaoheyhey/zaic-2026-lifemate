@@ -458,3 +458,5 @@ DECIDED v20.10: retain S2 STOP because its6timeouts and28.7632percent loss rise 
 DECIDED v20.10: conditional I18 runtime ready after1776tests/40skips,Ruff and exact154pin notebook/import preflight;training5a5def8 merged. Reuse completed tests,retain800-source guard and all numerical gates. S3/I15/I17-P/S remain RUNNING04:39VN;I18 GPU still waits for noncontinuable S3. Evidence:work/v2010-i18/runtime-readiness.json.
 
 This can change decision whether constrained tool decoding merits a quality pilot: compare primary-source small-model structural-versus-semantic evidence and existing F1 train residual diagnosis;do not rerun inference or audit frozen data. Reject the idea if existing evidence supports only syntax repair with little local headroom.
+
+DECIDED v20.10: keep native inference after new small-model constraint literature;no grammar pilot without a demonstrated local structural failure mechanism. Existing residual diagnosis reused,0GPU/no repeated audit. Prioritize running S3/I15/I17 and conditional I18. Evidence:work/v2010-decoding/decision.json.

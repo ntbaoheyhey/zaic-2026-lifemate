@@ -314,3 +314,11 @@ The saved two-window decomposition contains67then79gold rows (of200);U2 decrease
 The prior length-aware one-epoch training forecast is9.9969h. Nine800-source segments at the observed S1/S4 outside-training cost add2.3808-2.4539h. Applying F1 corrected A152 mean15.8884seconds to634public samples adds2.7981h without public load/transfer. The planning total is15.1758-15.2489h;it is not a measured G3 result or a guaranteed lower bound. A passing model may change probe/public timing;batch/throughput can differ. The fixed12h cap remains.
 
 → Changes:there is currently no demonstrated feasible G3 budget. Require a new forecast from the actual passing G1 arm before launch;prioritize its public evaluation and retain fallback. Do not silently reduce accepted data,assume a speedup or increase budget. Evidence:`work/v2010-g3-budget/forecast.json`.
+
+## R-2.4 addendum — Small-model constraint evidence,12November
+
+Tables5-6 of [the small-model study](https://arxiv.org/html/2609.23742v1) give Qwen3-4B schema validity100percent under all three decoders and content1.000/0.999/1.000 for native/Outlines/XGrammar. Its14tasks and function-choice/parameter-presence metric do not test our multi-turn state accuracy. Table6 of [the abstention study](https://arxiv.org/html/2608.13959v1) separates enum masking from a changed stop condition:Qwen3-4B tool selection gains5.9English/13.5Korean points from masking,while abstention changes-8.8/+2.0. This is routing without argument/state scoring and all gold tools are first;it neither establishes nor excludes a Vietnamese gain. Preserve no-call,ASK and native framing if a future grammar is tested.
+
+Reuse the existing F1 train-only residual diagnosis;do not repeat it or claim a current grammar-specific ceiling. It identified timeouts and wrong states,with completed generations ending normally. I10 already addresses the measured timeout mechanism. No new local evidence now justifies diverting a GPU from semantic training candidates.
+
+→ Does not change:inference,G1/G3 recipes or gates. Close this literature follow-up with0GPU;prioritize S3/I15/I17 and conditional I18. Sources:v2010-cd-small-v1,v2010-cd-abstention-v1;receipt:work/v2010-decoding/decision.json.
