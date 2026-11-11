@@ -175,7 +175,7 @@ if code:raise RuntimeError('Preserve fit checkpoints and partial evidence')
     nb = (json.dumps(notebook, indent=2) + "\n").encode()
     (output / "kernel/notebook.ipynb").write_bytes(nb)
     report = {
-        "authorization": AUTHORIZATION,
+        "authorization": cfg["authorization"],
         "job": output.name,
         "arm": arm,
         "sources": len(cfg["source_ids"]),
