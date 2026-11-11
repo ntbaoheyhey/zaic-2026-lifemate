@@ -1,4 +1,4 @@
-"""Run an inference-only I08 pair against the retained remote B03 adapter."""
+"""Run a bounded inference probe against the retained remote B03 adapter."""
 
 import argparse
 import base64
@@ -36,13 +36,17 @@ def main():
     parser.add_argument("--plan", type=Path, required=True)
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
+    probes = {
+        "I08": (2700, "v208_merge_probe.py"),
+        "I09": (1800, "v208_cache_probe.py"),
+    }
+    cap, probe = probes.get(plan.get("initiative"), (0, ""))
     if (
         plan["authorization"] != "USER PRE-APPROVED v20.6"
-        or plan["initiative"] != "I08"
-        or not 0 < plan["hard_wall_seconds"] <= 2700
+        or not 0 < plan["hard_wall_seconds"] <= cap
         or plan["training"] is not False
     ):
-        raise ValueError("Not the bounded, inference-only I08 pilot")
+        raise ValueError("Not an approved bounded inference-only probe")
     deadline = time.monotonic() + plan["hard_wall_seconds"] - 100
     stage = Path("/kaggle/temp") / plan["job"]
     stage.mkdir(parents=True, exist_ok=False)
@@ -140,7 +144,7 @@ def main():
         subprocess.run(
             [
                 sys.executable,
-                str(stage / "scripts/v208_merge_probe.py"),
+                str(stage / "scripts" / probe),
                 "--bundle",
                 str(stage / "bundle"),
                 "--base",
