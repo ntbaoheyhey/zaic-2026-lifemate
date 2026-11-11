@@ -431,7 +431,7 @@ DECIDED v20.10: retain the exact S1 guard STOP after576sources;all three fixed l
 This can change decision I17 objective and GPU feasibility: validate exact memory-bounded sequential gradients for positive all-turn SFT plus current-trajectory preferences. Keep the unchanged positive-only arm as the control,all88fixed pairs,observations masked and EOS supervised;no new replay or manual audit.
 
 | I17-P | Witnessed-error preference plus matched all-turn SFT | Joint pilot:P H50>=50/S+3,train45>=S+5;zero errors,no extra H50timeouts;complete88pairs | 2 | LAUNCHED acc17/zaic26-v20-i17-p-01;segment cap2.0h;private/group/input read verified;fixed gates unchanged |
-| I17-S | Matched positive-only SFT control for I17-P | Same88pairs/22attempts/F1epoch6/45train+50H50;comparison required | 2 | LAUNCHED acc10/zaic26-v20-i17-s-01;segment cap2.0h;private/group/input read verified;fixed gates unchanged |
+| I17-S | Matched positive-only SFT control for I17-P | Same88pairs/22attempts/F1epoch6/45train+50H50;comparison required | 2 | COMPLETE control:train45=28.703704/H50=50.939683;0errors,0/2timeouts;19updates/3skips;0.846674GPUh;await I17-P |
 
 DECIDED v20.10: I17-P/S CPU runtime passes1771tests/40skips,Ruff and both sealed imports;traininga130506 merged. Launch matched88pair/22attempt arms from F1epoch6 on acc17/acc10 only after actual private source reads and live inventory/quota claims;2h each. Existing five jobs preserved. Evidence:work/v2010-i17/runtime-readiness.json.
 
@@ -482,3 +482,5 @@ This can change decision G3 training feasibility: inspect the pinned Qwen3 SDPA 
 DECIDED v20.10: reject the SDPA math-fallback hypothesis against current sealed custom attention;the proposed repair is already implemented. No runtime change or GPU;keep G3 feasibility conditional on measured winning-arm throughput. Evidence:work/v2010-attention-dispatch/decision.json.
 
 DECIDED v20.10: conditional S3 resume preflight must compare against its resulting sealed source snapshot,not newer unrelated training files. Existing prepare_resume/freeze_source/preflight helpers suffice;no code change or actual resume before S3 CONTINUE. Evidence:work/v2010-s3-continuation/handoff.json.
+
+DECIDED v20.10: retain completed I17-S despite3normal scaling skips;all88pairs/22attempts and95rollouts are complete. Evaluate the still-running preference arm before attributing a gain or authorizing development. Evidence:outputs/handoff/v20/i17-s-01-verdict/report.json.
