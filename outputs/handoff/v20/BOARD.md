@@ -381,3 +381,7 @@ DECIDED v20.10: repair observed HF429 with bounded Retry-After waits before S1/S
 This can change decision first Qwen3-2507 public eligibility: prepare an A152-only entrypoint for retained F1-I10 epoch6 while startup CUDA is pending. Reuse the fixed audio bundle, checkpoint hashes and G1AudioSample; require actual startup PASS before preparation and A152>=34.393463/zero errors before public. Do not rerun existing F1 gold panels.
 
 This can change decision S-arm epoch-one continuation: the tested mid-epoch guard resume deliberately refuses completed epochs;add the missing full H150/A152 receipt and budget binding before allowing epoch2. CPU fixture work only;fixed45/zero-errors early gate and60/34.393463 full G1 thresholds remain.
+
+This can change decision S-arm epoch-two continuation: complete the saved guard-to-H150/A152-to-resume binding and a sealed CPU roundtrip before any epoch transition;preserve all existing GPU runs and fixed thresholds.
+
+This can change decision F1 diagnostic public readiness: bind A152-only scoring and the public reference to the retained epoch6 fit PASS under v20.9 section3. Do not require a nonexistent F1 H150 result or treat this diagnostic as a G1/G3 pass;unchanged A152 and promotion thresholds apply.
