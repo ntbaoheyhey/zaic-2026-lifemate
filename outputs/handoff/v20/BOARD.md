@@ -408,7 +408,7 @@ DECIDED v20.10: conditional G3 public handoff is ready after1761tests/37skips,Ru
 
 This can change decision retaining an earlier lower-rate checkpoint as an inference-only candidate: inspect the already-collected I13 checkpoint and its H50=61.866667 evidence for full H150/A152 evaluation. Preserve INCOMPLETE1546/1600 pilot verdict and prescribed S2 accumulation16;no continuation training or G3 eligibility inferred.
 
-| I15 retained I13 checkpoint | Lower-rate early checkpoint may already generalize | Reuse50exact H50;fullH150>=60/A152>=34.393463/zero errors;no G3 | 3 | LAUNCHED acc11/zaic26-v20-i15-heldout-01;100new gold+152audio;private/group/source reads verified |
+| I15 retained I13 checkpoint | Lower-rate early checkpoint may already generalize | Reuse50exact H50;fullH150>=60/A152>=34.393463/zero errors;no G3 | 3 | FAIL full H15058.214286/A15229.142126;6/9timeouts,0errors;1.498984GPUh;no public or unchanged retry |
 
 DECIDED v20.6: test retained I13 inference quality without rerunning training or its50completed gold predictions. Only100new gold+152audio after CPU parity;preserve I13 INCOMPLETE and S2 batch16. No G3 eligibility from this initiative. Evidence:I15 card and i13-lr-b-01-verdict.
 
@@ -470,3 +470,5 @@ DECIDED v20.10: use the tested local epoch-public bridge after a measured guarde
 This can change decision G3 feasibility within12GPUh: check whether two independent inference processes on the already allocated T4 pair reduce charged public evaluation time without DDP,extra predictions or changed sample behavior. Reuse existing quota/runtime receipts;do not launch a latency-only rerun or public inference before its quality gate.
 
 DECIDED v20.10: no separate dual-inference latency pilot. Reuse existing G0 independent-GPU implementation if a passing G1 throughput forecast needs it;ideal public halving alone still forecasts13.78-13.85h>12. No GPU/public input/quality claim. Evidence:work/v2010-parallel-inference/decision.json.
+
+DECIDED v20.10: close I15 public preparation after complete H15058.214286/A15229.142126 fails both registered thresholds. Preserve retained checkpoint,exact fifty-row reuse,I13 INCOMPLETE and active S3/I17. I18 remains conditional on the S3 guard,not on I15 quality. Evidence:outputs/handoff/v20/i15-heldout-01-verdict/report.json.
