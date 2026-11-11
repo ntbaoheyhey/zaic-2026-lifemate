@@ -372,7 +372,7 @@ DECIDED v20.10: implement the mandatory collapse guard as resumable segments of 
 
 DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch tests and Ruff. Exact model/AdamW save-reload parity PASS. Seal S1 onacc17 and S3 onacc15; both have full-arm quota. Reserve acc12 for the<=0.25h F1-I10+ASR2 no-sample startup probe. Evidence:work/v2010-guard/readiness.json and work/v2010-resume/quota.json.
 
-| F1-audio-startup | Merge F1 epoch6 before ASR2 avoids the measured merge OOM | Complete initialization with I10/cache,LLM<5B,total<6B,no sample input | 0.25 | PREPARED acc12;CPU startup ordering and parameter limits PASS;first CUDA attempt only |
+| F1-audio-startup | Merge F1 epoch6 before ASR2 avoids the measured merge OOM | Complete initialization with I10/cache,LLM<5B,total<6B,no sample input | 0.25 | LAUNCHED acc12/zaic26-v20-f1-audio-startup-02;segment cap0.25h;private/group/input read verified;fixed gates unchanged |
 
 | S4 | Ten-percent masking checks sensitivity versus S1 | Same fixed v20.9 collapse/epoch/G1 gates | 12 | PREPARING acc14;3267rows/327masked,quota24.023852h;S1/S3 launch first |
 
