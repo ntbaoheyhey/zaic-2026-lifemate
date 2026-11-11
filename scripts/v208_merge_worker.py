@@ -63,6 +63,7 @@ def probe_spec(plan):
         "I10": (1800, "v208_cache_probe.py"),
         "F1-I10": (9000, "v208_fit_recheck.py"),
         "I11": (2700, "v208_liger_probe.py"),
+        "I12": (10800, "v208_rejection.py"),
     }
     cap, probe = probes.get(plan.get("initiative"), (0, ""))
     if (
