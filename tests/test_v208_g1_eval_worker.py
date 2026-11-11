@@ -7,6 +7,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from v20_g1_evaluate import verify_files
 from v208_g1_eval_worker import (
     locate_training,
     sha,
@@ -93,7 +94,20 @@ class HeldoutWorkerTests(unittest.TestCase):
             target = stage_asr(source, root / "stage", pins) / weight.name
             self.assertTrue(target.is_symlink())
             self.assertEqual(target.resolve(), weight.resolve())
+            verify_files(target.parent, pins, linked_root=source)
+            # Default model/adapter verification still forbids external links.
+            with self.assertRaisesRegex(ValueError, "changed"):
+                verify_files(target.parent, pins)
+            with self.assertRaisesRegex(ValueError, "changed"):
+                verify_files(target.parent, pins, linked_root=root / "unrelated")
+            with self.assertRaisesRegex(ValueError, "escapes"):
+                verify_files(
+                    target.parent, {"../input/model.safetensors": sha(weight)},
+                    linked_root=source,
+                )
             weight.write_bytes(b"wrong weights")
+            with self.assertRaisesRegex(ValueError, "changed"):
+                verify_files(target.parent, pins, linked_root=source)
             with self.assertRaisesRegex(ValueError, "changed"):
                 stage_asr(source, root / "stage", pins)
 

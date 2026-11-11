@@ -191,6 +191,10 @@ class G1ContinuationTests(unittest.TestCase):
         self.assertEqual(sealed["continuation"]["prior_charged_seconds"], 18000)
         self.assertFalse(report["launch_authorized"])
         self.assertEqual(
+            base64.b64decode(sealed["files"]["scripts/v20_g1_evaluate.py"]),
+            (Path(__file__).resolve().parents[1] / "scripts/v20_g1_evaluate.py").read_bytes(),
+        )
+        self.assertEqual(
             zlib.decompress((output / "input/fit-plan.zlib").read_bytes()),
             (output / "plan.local.json").read_bytes(),
         )

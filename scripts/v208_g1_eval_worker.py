@@ -170,7 +170,7 @@ def main():
     from v20_g1_evaluate import evaluation_rows, verify_files, verify_fit_checkpoint
 
     verify_fit_checkpoint(training, base, spec)
-    verify_files(asr, spec["asr_sha256"])
+    verify_files(asr, spec["asr_sha256"], linked_root="/kaggle/input")
     for mode in ("gold", "audio"):
         evaluation_rows(stage / "g1-evaluation", mode, spec)
     (work / "g1-spec.json").write_bytes((stage / "spec.json").read_bytes())
