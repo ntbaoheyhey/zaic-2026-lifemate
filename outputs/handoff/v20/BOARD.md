@@ -216,3 +216,7 @@ DECIDED v20.5: choose newly-idle acc9 for I09 because its exact private B03 data
 DECIDED v20.5: launch I09 now onacc9,cap0.5h;CPU parity,1678tests/33skips,Ruff and exact sealed-notebook preflight PASS. Reuse I08 unmerged20 predictions as the pinned baseline,not a duplicate control;same adapter/base/inputs and cache-only inference change. Evidence:kaggle/jobs/v20-i09-cache-b-01/cpu-preflight.json;trainingfac518a merged.
 
 DECIDED v20.5: I09 passes its registered train20 quality/runtime pilot;test joint I08+I09 on the same20train sources against retained successful I08 merged evidence before full held-out deployment. Both repairs recover+10points and remove2timeouts,so overlap may eliminate extra benefit;cap0.5h,no baseline rerun. Preserve running F1/G1-B02. Evidence:i09-cache-b-01-verdict/report.json and i08-merge-b-02-verdict/report.json.
+
+| I10 merge plus cache | Different measured overhead reductions may compose | train20>=66.785714,0errors/no extra timeouts,median>=10%faster than merged9.815577s | 0.5 | USER PRE-APPROVED v20.6;CPU PASS8.94e-8/exact greedy/embeddings/reset;sealed126pins PASS;1679tests/33skips,Ruff PASS;ready to launch acc9 |
+
+DECIDED v20.5: launch I10 combined merge/cache onacc9 after CPU exact greedy/embedding/cache-reset parity,1679tests/33skips,Ruff and exact126pin notebook preflight. Compare only against retained merged20;cap0.5h. Input sources already pass actual mount/hash;fresh idle/quota claim still required. Evidence:work/v208-i10/cpu-parity.json and kaggle/jobs/v20-i10-merge-cache-b-01/cpu-preflight.json.

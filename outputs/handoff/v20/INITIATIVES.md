@@ -73,3 +73,11 @@ Ceiling: +5–12 points is speculative from recovered multi-call completions;ran
 Cheapest test: tiny random CPU Qwen3+LoRA cache versus uncached logits/generation,reset and mismatched-prefix checks;then one cached arm on the original20 I08 train sources using the same B03 adapter and retained uncached evidence.
 Pass rule: CPU fp32 max logit error<=1e-5 and identical greedy tokens;full train20,zero execution errors,score no lower than uncached,median latency at least10% lower,no extra timeouts. No held-out/public changes before this pilot passes.
 GPU-h: CPU0;single cached arm<=0.5h including setup;one GPU/process,no intermediate weights on Mac;USER PRE-APPROVED v20.6.
+
+## I10 — Combine measured merge and sample-local cache
+Idea: combine I08 untied LoRA merge with I09 sample-local prefix reuse to recover multi-call completions before full held-out evaluation.
+Evidence: I08 removes2/20timeouts and cuts median21.05%;I09 independently removes the same2timeouts and cuts13.29%,both preserve or improve train20 score. Different overhead mechanisms may compose;overlapping recoveries may yield no additional gain.
+Ceiling: +5–15 points versus unmerged inference is speculative;increment over I08 is unknown and may be zero. Rank after full-fit F1/G1,alongside I08/I09.
+Cheapest test: CPU merged+cache logit/greedy/embedding parity,then only the combined arm on identical20B03train inputs against retained I08 merged evidence.
+Pass rule: complete20,score>=merged66.785714,zero execution errors,no additional timeouts,median>=10%faster than merged9.815577s. Full G1/public thresholds unchanged;no control rerun.
+GPU-h: CPU0;single combined arm<=0.5h,one GPU/process;no model weights on Mac;USER PRE-APPROVED v20.6.
