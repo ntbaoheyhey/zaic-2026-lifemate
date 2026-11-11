@@ -151,7 +151,7 @@ def main():
 
     base = stage / "base"
     if plan["initiative"] == "I20":
-        sys.path.insert(0, str(stage / "scripts"))
+        sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
         from v20_model_download import download_model
         from v2010_tool_transfer import validate_source
 
