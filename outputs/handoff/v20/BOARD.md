@@ -385,3 +385,5 @@ This can change decision S-arm epoch-one continuation: the tested mid-epoch guar
 This can change decision S-arm epoch-two continuation: complete the saved guard-to-H150/A152-to-resume binding and a sealed CPU roundtrip before any epoch transition;preserve all existing GPU runs and fixed thresholds.
 
 This can change decision F1 diagnostic public readiness: bind A152-only scoring and the public reference to the retained epoch6 fit PASS under v20.9 section3. Do not require a nonexistent F1 H150 result or treat this diagnostic as a G1/G3 pass;unchanged A152 and promotion thresholds apply.
+
+DECIDED v20.10: guarded epoch continuation is CPU-ready after1749tests/36skips and Ruff;training25ded6c merged. Retain sealed adapter/provenance and charge full held-out evaluation before epoch2. Next prepare F1 diagnostic scoring/public reference while five jobs run. Evidence:work/v2010-guard/epoch-readiness.json.
