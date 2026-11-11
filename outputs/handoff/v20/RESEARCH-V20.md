@@ -294,3 +294,11 @@ I12 rejected273of400rollouts while127accepted trajectories duplicated gold. Nega
 Environment Tuning Table1 reports Qwen2.5-7B BFCL7.00to36.92 and ToolACE-2 37.99to47.18;directToolRL degraded the latter to33.75. This motivates feedback research,not an untested onlineRL launch. Models exceed our size limit and linked official code returned404. Source:v208-i14-envtuning-v2.
 
 Decision: I14 CPU finds26always-successful parents,64always-failing,and10with both outcomes. Those10remain after runtime/replay filtering,below the registered30-parent minimum. Close reuse-only training at0GPU;retain G1/I13. Gold-versus-failure or new rollouts would be separate hypotheses. Evidence:work/v208-i14-preference/report.json.
+
+## R-2.9 — Accumulation and the first guarded checkpoint
+
+The exact first576source IDs are shared by S1 and I13. S1 has36updates; I13 has571. Mean loss in sources201–400 is0.216734/0.203641 and sources377–576 is0.282855/0.268977 for S1/I13. The fixed loss rule applied retrospectively in16-row groups would stop I13 at416sources; its later clean H50 is61.866667. This is a retained-log diagnostic,not a rerun or a contemporaneous I13 probe. Source difficulty,optimization dose and numerical behavior remain confounded. S1 independently fails score25.25 and6timeouts,so its STOP remains conclusive under the fixed guard.
+
+F1 required595successful updates across600source exposures to pass fitting. Accumulation16 gives only50updates per800-source guard. This suggests testing a previously fitted clean initialization and a smaller effective batch if current arms fail;it does not authorize relaxing the guard or continuing S1/I13. I17 already tests a small matched warm-start continuation.
+
+→ Changes:interpretation and the next conditional recipe hypothesis. Does not change:running arms,guard thresholds,S1 STOP,I13 INCOMPLETE,G1/G3/public eligibility. Evidence:`work/v2010-stability-diagnosis/matched-s1-i13.json`,retained S1/I13 steps and F1 fit receipts.
