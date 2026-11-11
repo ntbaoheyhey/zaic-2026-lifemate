@@ -114,6 +114,7 @@ def prepare(
     *,
     hard_wall_seconds=10800,
     evaluation_bundle=None,
+    epoch_guard=None,
 ):
     repo, parent_plan, collected, output = map(
         Path, (repo, parent_plan, collected, output)
@@ -138,15 +139,29 @@ def prepare(
             spec_path,
             inference_transform=transform,
         )
+        if epoch_guard is not None:
+            from v2010_epoch_reuse import contract
+
+            spec["epoch_guard_reuse"] = contract(
+                parent_plan, collected, epoch_guard, bundle, spec
+            )
+            spec_path.write_text(json.dumps(spec, indent=2) + "\n")
         spec_bytes = spec_path.read_bytes()
     for mode in ("gold", "audio"):
         evaluation_rows(bundle, mode, spec)
     files = {
-        name: (repo / name).read_bytes()
+        name: base64.b64decode(parent["files"][name])
+        if epoch_guard is not None
+        else (repo / name).read_bytes()
         for name in parent["files"]
         if name.startswith(("scripts/", "src/"))
     }
-    for name in ("v20_g1_evaluate.py", "v208_merge_probe.py"):
+    refreshed = (
+        ("v20_g1_evaluate.py", "v2010_epoch_reuse.py")
+        if epoch_guard is not None
+        else ("v20_g1_evaluate.py", "v208_merge_probe.py")
+    )
+    for name in refreshed:
         files["scripts/" + name] = (repo / "scripts" / name).read_bytes()
     manifest = json.loads((bundle / "manifest.json").read_text())
     for name, expected in manifest["files_sha256"].items():
@@ -184,6 +199,8 @@ def prepare(
         files={name: base64.b64encode(value).decode() for name, value in files.items()},
         pins={name: digest(value) for name, value in files.items()},
     )
+    if epoch_guard is not None:
+        plan.update(epoch_guard_reuse=True, panels={"H150": 130, "A152": 152})
     return seal(plan, (repo / "scripts/v208_g1_eval_worker.py").read_bytes(), output)
 
 

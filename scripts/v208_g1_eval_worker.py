@@ -133,6 +133,15 @@ def stage_asr(input_root, destination, pins):
 def validate_plan(plan):
     audio_only = plan.get("audio_only", False)
     expected = {"A152": 152} if audio_only else {"H150": 150, "A152": 152}
+    if "epoch_guard_reuse" in plan:
+        if (
+            plan["epoch_guard_reuse"] is not True
+            or audio_only
+            or plan.get("diagnostic")
+            or plan.get("authorization") != "USER-APPROVED v20.10"
+        ):
+            raise ValueError("Epoch reuse requires its measured guarded source")
+        expected = {"H150": 130, "A152": 152}
     if plan.get("diagnostic") == "I15-I13":
         expected = {"H150": 100, "A152": 152}
         if (
@@ -165,6 +174,8 @@ def validate_plan(plan):
 
 def evaluation_modes(plan, spec):
     validate_plan(plan)
+    if plan.get("epoch_guard_reuse", False) != ("epoch_guard_reuse" in spec):
+        raise ValueError("Epoch reuse selection differs from its sealed plan")
     if (plan.get("diagnostic") == "I15-I13") != (spec.get("diagnostic") == "I15-I13"):
         raise ValueError("I15 selection differs from the sealed plan")
     if plan.get("audio_only"):
