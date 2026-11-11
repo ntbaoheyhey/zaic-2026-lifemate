@@ -92,6 +92,9 @@ def recipe(config, rows):
         "resume_directory",
         "warm_start_directory",
         "launch_cutoff",
+        "initiative",
+        "prefix_support",
+        "warm_start_spec",
     }
     if {k: v for k, v in config.items() if k not in changed} != {
         k: v for k, v in parent.items() if k not in changed
@@ -99,7 +102,7 @@ def recipe(config, rows):
         raise ValueError("G3 must keep the winning S-arm training recipe")
     ids = [r["id"] for r in rows]
     manifest, forecast = config["g3_manifest"], config["g3_projection"]
-    share = {"S1": 0.3, "S2": 0.3, "S3": 0.0, "S4": 0.1}[parent["fit_arm"]]
+    share = {"S1": 0.3, "S2": 0.3, "S3": 0.0, "S4": 0.1, "I18": 0.3}[parent["fit_arm"]]
     if (
         config.get("authorization") != AUTHORIZATION
         or config.get("variant") != "G3"
@@ -111,6 +114,7 @@ def recipe(config, rows):
         or config.get("excluded_ancestry") != []
         or config.get("launch_cutoff") != CUTOFF
         or "epoch_one_gate" in config
+        or any(k in config for k in ("initiative", "prefix_support", "warm_start_spec"))
         or not ids
         or len(set(ids)) != len(ids)
         or ids != config["source_ids"]
@@ -166,7 +170,7 @@ def final_rows(rows, arm):
     """Retain every accepted row; only adjust the winning masking share."""
     from v2010_prepare import unmask
 
-    if arm in ("S1", "S2"):
+    if arm in ("S1", "S2", "I18"):
         return copy.deepcopy(rows)
     masked = sorted(
         (r["id"] for r in rows if r.get("function_masked")),
@@ -321,7 +325,7 @@ def prepare(
         path = (repo / name).resolve()
         if not path.is_relative_to(repo.resolve()) or sha(path) != expected:
             raise ValueError("Measured throughput projection inputs changed")
-    share = {"S1": 0.3, "S2": 0.3, "S3": 0.0, "S4": 0.1}[cfg["fit_arm"]]
+    share = {"S1": 0.3, "S2": 0.3, "S3": 0.0, "S4": 0.1, "I18": 0.3}[cfg["fit_arm"]]
     frozen = dict(
         manifest, messages_sha256=message_pin, masked_fraction=share, g3_frozen=True
     )
@@ -347,6 +351,8 @@ def prepare(
         launch_cutoff=CUTOFF,
     )
     cfg.pop("epoch_one_gate", None)
+    for name in ("initiative", "prefix_support", "warm_start_spec"):
+        cfg.pop(name, None)
     recipe(cfg, rows)
     # Only aggregate gate evidence and visible H20 inputs travel with training.
     for name in list(files):

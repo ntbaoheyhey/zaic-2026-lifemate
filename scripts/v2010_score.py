@@ -94,7 +94,11 @@ def boundary(plan, config, training, steps, quality, collection, wall):
         "requires_epoch_gate": complete and next_position["epoch"] < config["epochs"],
         "continuation_eligible": verdict == "CONTINUE"
         and remaining > reserved + 1800
-        and not complete,
+        and not complete
+        and (
+            config.get("initiative") != "I18"
+            or (state["sources_seen"] >= 800 and quality.get("execution_errors") == 0)
+        ),
         "last200_mean_loss": state.get("last200_mean_loss"),
         "loss_running_minimum": state.get("loss_running_minimum"),
         "loss_guard_stop": state["loss_guard_stop"],
@@ -248,6 +252,8 @@ def prepare_resume(repo, parent_plan, verdict, output, *, epoch_verdict=None):
     updated = ["scripts/v2010_runtime.py", "scripts/v2010_stable.py"]
     if config.get("variant") == "G3":
         updated.append("scripts/v2010_g3.py")
+    if config.get("initiative") == "I18":
+        updated.append("scripts/v2010_tail.py")
     for name in updated:
         content = (repo / name).read_bytes()
         plan["files"][name] = base64.b64encode(content).decode()

@@ -16,6 +16,30 @@ from v2010_stable import GUARD, fingerprint, sha, source_order
 
 
 class WarmStartTests(unittest.TestCase):
+    def test_passing_retained_tail_initializes_g3_from_its_final_checkpoint(self):
+        from test_v2010_tail import RetainedTailTests
+
+        cfg, rows, _ = self.fixture()
+        parent, _ = RetainedTailTests().fixture()
+        parent.update(job="fit", excluded_ancestry=cfg["probe_ids"])
+        support = cfg["g1_support"]
+        support["config"] = parent
+        support["parent_sources"] = [{"id": sid} for sid in parent["source_ids"]]
+        support["checkpoint"]["sources"] = 1721
+        support["context"]["arm"] = "I18"
+        support["verdict"] = decision(
+            support["quality"],
+            support["context"],
+            support["collection"],
+            support["wall"],
+        )
+        support["verdict"]["spec_sha256"] = support["spec_sha256"]
+        cfg.update(gradient_accumulation=4, learning_rate=1.25e-5)
+        cfg["g3_projection"]["parent_fingerprint"] = fingerprint(parent)
+        self.assertEqual(recipe(cfg, rows)["schedule_total_updates"], 387)
+        with self.assertRaisesRegex(ValueError, "full G3 epoch"):
+            recipe({**cfg, "initiative": "I18"}, rows)
+
     def test_actual_lora_warm_start_restores_every_tensor_and_rejects_partial_state(
         self,
     ):
