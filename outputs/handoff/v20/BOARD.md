@@ -182,3 +182,5 @@ DECIDED v20.5: admit acc14/15 to the ready pool after2/2CUDA/private-group PASS 
 DECIDED v20.5: diagnose I08 with one private CPU-only mount probe on idle acc9,0GPUh,180s alarm/360s kernel cap. Source API lists exactly one B03 adapter and its config/README hashes match;the failed worker found no unique pinned directory without recording candidates. Test actual mounted paths/symlinks and all three file hashes before another GPU attempt;no training,model load or output-weight download. Evidence:work/v208-i08/b03-adapter-inventory.json and adapter-metadata-check.json.
 
 LAUNCHED I08 diagnostic: acc9 v20-i08-mount-cpu-01,private/group Editor verified,CPU-only0GPUh;preserve F1/F2/G1-B02.
+
+DECIDED v20.5: I08 failed because Kaggle rejected its B03 kernel source (invalidKernelSources),not because hashes or symlinks differ. Test an explicit version1 binding with a private no-run save before any GPU retry;0GPUh. Preserve G1-B02 because its ASR source is present in server metadata and has no rejected sources. B03 terminalERROR may explain binding refusal but is not yet causal evidence.
