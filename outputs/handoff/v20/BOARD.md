@@ -237,7 +237,7 @@ DECIDED v20.5: ASR staging repair is complete in training7ebe548/mergedffafe97 w
 
 DECIDED v20.5: test I11 norm/MLP-only training fusion because F2 exposure remains budget-limited and the calendar requires more full-data fitting. Source review rejects default fused-head replacement: it could bypass lm_head LoRA and our assistant-position loss. Preserve active jobs;CPU contract then <=0.75h paired single-T4 gradient/runtime diagnostic on original clean G0 sources;no long run from numerical evidence alone. Evidence:v208-i11-liger-paper/code and work/v208-liger/source-pins.json.
 
-| I11 fused training blocks | More fitting within wall caps without changed objective | six paired losses/gradients finite,loss<=0.001,relativeL2<=0.01,median>=10%faster,memory no higher | 0.75 | USER PRE-APPROVED v20.6;CPU preparation started;no CUDA result |
+| I11 fused training blocks | More fitting within wall caps without changed objective | six paired losses/gradients finite,loss<=0.001,relativeL2<=0.01,median>=10%faster,memory no higher | 0.75 | USER PRE-APPROVED v20.6;CPU contract/LoRA head-gradient/rollback PASS;1691tests35skips,Ruff and52pin exactnotebook PASS;ready acc9 cap0.75h;no CUDA result |
 
 DECIDED v20.5: F1 reaches95%TF at epoch6 but rollout fails85 with12timeouts. Keep G1 LR2e-4:matched epoch3TF and epoch4rollout/H50 do not establish4e-4 as the better recipe. Evaluate the retained F1 checkpoint with already-passed I10 merge/cache before spending on more training;pause I11 implementation for this higher-value gate recovery. Preserve original F1 verdict and all numerical gates. Evidence:f1-b-01-verdict/report.json and f2-b-01-verdict/report.json.
 
@@ -246,3 +246,5 @@ DECIDED v20.5: F1 reaches95%TF at epoch6 but rollout fails85 with12timeouts. Kee
 DECIDED v20.5: launch retained F1 epoch6 evaluation on now-idle owning acc12 using passed I10;recompute all501TF targets on the same merged stack plus full train100/H50. No original result overwritten,no training,new2.5h attempt. SourceCOMPLETE and actual adapter-config hash read required before claim;private/group access verified after push. Trainingc5a51cd merged.
 
 DECIDED v20.5: reconcile the successful F1-I10 launch receipt instead of launching again;G1-B02 and F1-I10 are RUNNING19:41VN. Resume I11 CPU preparation while both quality jobs run. Acc14/15 remain registered and authenticated with53.188174h;no new account or GPU probe needed. Evidence:work/v208-resume-1942/status.json and accounts.json.
+
+DECIDED v20.5: launch I11 on acc9 after final1691tests/35skips,Ruff,4real-model/contract tests and exact52pin notebook preflight. Reuse the verified private B03 dataset;paired backward only,no optimizer or checkpoint. Warm both implementations at all three lengths,keep FP32 LoRA/head gradients and default attention/loss;cap0.75h. PASS would authorize only a short fit-quality pilot. Evidence:work/v208-i11/readiness.json.
