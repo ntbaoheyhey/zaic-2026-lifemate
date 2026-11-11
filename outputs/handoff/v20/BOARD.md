@@ -56,3 +56,5 @@ This can change decision I01 recovery and G0 pipeline: diagnose low training los
 DECIDED v20.5: retain all-turn objective after I01 fails;230/230 tool starts collapse toEOS,body-only131/230exact;loss weighting is unproven as cause. Do not spend remaining I01 budget on an undiagnosed fix. Evidence:work/v206-initiatives/i01-first-token-diagnosis.json.
 
 DECIDED v20.5: prepare conditional G1 two-replica runtime while I04 runs;the existing builder would silently drop pilot parallelism. Preserve the measured recipe and unchanged G0/11h prerequisites before any long-run launch. This can change decision G1 readiness,not its numerical gates.
+
+DECIDED v20.5: conditional G1 DDP path is ready after1648tests/33skips and Ruff;globalbatch2 and matched throughput persist,unsupported objective/template changes fail explicitly. No G1 launch before actual fixed G0 pass and<=11h projection. Evidence:work/v206-i04/g1-worker-readiness.json.
