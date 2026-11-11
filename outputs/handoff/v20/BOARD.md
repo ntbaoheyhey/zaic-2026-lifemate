@@ -141,3 +141,7 @@ USER-APPROVED v20.8 (2026-11-11T13:54:42.628040+07:00): supersede lifetime-budge
 | G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; PREPARING;30%masking; target3epochs within budget; singleGPU |
 
 DECIDED v20.8: reuse existing G0/G1 manifests, clean inference-only evaluation inputs and tested native scoring; implement only epoch fit reporting and the authorized early-stop gate. This can change the G1 continuation and LR decisions; do not rebuild accepted data or repeat completed runs.
+
+DECIDED v20.8: G1-B uses a resumable epoch-one job boundary because H150/A152 labels remain local. Save adapter, optimizer, scaler, RNG and schedule; emit inference-only predictions, score on the Mac, and continue only if H150>=45 and A152 execution errors=0. Charge any continuation to this same 12h attempt. Evidence: scripts/v208_fit.py; 1661 tests/33 skips and tracked-file Ruff pass.
+
+DECIDED v20.8: launch F1 on acc12 (6h), F2 on acc10 (4h), G1-B on acc11 (12h); fresh quotas at14:01VN are29.992569/10.492254/29.992266h. Acc11 ASR2 scoped private read verified. Use full native JSON, one visible GPU/process and exact outer deadlines; final rollout time reserved within each cap.
