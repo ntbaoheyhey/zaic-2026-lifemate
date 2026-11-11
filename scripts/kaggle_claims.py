@@ -8,7 +8,7 @@ from pathlib import Path
 
 from autopilot_state import atomic_write, now
 
-ACCOUNTS = {f"acc{i}" for i in range(1, 14)}
+ACCOUNTS = {f"acc{i}" for i in range(1, 16)}
 BUSY = {"claimed", "running"}
 
 
