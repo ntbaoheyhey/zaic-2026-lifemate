@@ -493,4 +493,6 @@ DECIDED v20.10: retain ASR2 after new context-quality evidence; the current visi
 
 This can change decision a new inference-quality pilot on the retained Qwen3-2507 checkpoint: assess training-only retrieved demonstrations using existing native support and primary small-model tool-use evidence. This is distinct from closed per-demo filters and old Qwen3.5 selectors;require clean ancestry,existing30s/context limits and a fixed paired quality gate before GPU. No public inputs or repeated training.
 
-| I19 | Existing clean MMR examples transfer to retained Qwen3-2507 | H50>=64.866667,complete50,0errors,no extra timeouts;CPU provenance first | 1 | CPU feasibility registered;no GPU or quality result |
+| I19 | Existing clean MMR examples transfer to retained Qwen3-2507 | H50>=64.866667,complete50,0errors,no extra timeouts;CPU provenance first | 1 | CPU PASS530clean demos/0held-out overlap;50H50 with3demos,max10183tokens,exact tokenizer pins;runtime preparation next |
+
+DECIDED v20.10: S3 first800-source guard CONTINUE:H20=35.666667/1timeout/0errors,loss+2.497percent,2.958151GPUh. Resume exact retained state within8h;I18 remains conditional. Evidence:outputs/handoff/v20/s3-seg01-r02-verdict/report.json.
