@@ -219,3 +219,9 @@ The earlier DDP deferral explicitly awaited B evidence; that evidence now justif
 The pilot cap is2.5 GPU-h, with2400s reserved for teacher/train100/H50. Optional A152-gold timing is deferred. The original95%/85 G0 pass and subsequent H150/A152 G1 gates are unchanged. I01/I03 continue independently; their incomplete B03 comparator cannot produce a full H50 noninferiority claim. The initial specialist licence rejection and completed ASR screens remain closed.
 
 → Changes: one pre-approved two-replica fit pilot and evaluation scheduling. Does not change: G0/G1/G3 numerical gates, promotion, public-data exclusion, ASR, BEST, or the14November freeze.
+
+## I01 result — Current-turn objective rejected (11 November, 11:06 VN)
+
+I01 achieves only17.7645% all-target exact,27.8997% current exact,and4.0 train100/H50 despite loss0.1862 after the second full epoch. Every230 current tool-start token becomesEOS;all89 terminalEOS targets remain exact. B03 gets229 tool starts right. The otherwise-token-exact tool bodies drop164to131,so this is not evidence that forcing a tool token would recover quality. Per-source loss weighting changes,but its EOS/tool-start ratio decreases;that simple ratio cannot explain the collapse. No CPU measurement establishes a causal repair.
+
+→ Changes: reject current-only objective;retain all-turn supervision in I04 and any later G1. Does not change:G0/G1/promotion gates;no blind retry or EOS threshold experiment. Evidence:work/v206-initiatives/i01-first-token-diagnosis.json.

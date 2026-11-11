@@ -52,3 +52,7 @@ DECIDED v20.5: start I04 CPU implementation/parity now because completed B03 est
 DECIDED v20.5: I04 reserves2400s for teacher/train100/H50 evaluation instead of B03's1800s; defer optional A152-gold speed panel to preserve complete fixed quality evidence. GPU cap2.5h remains unchanged; no model-load or inference gain is presumed.
 
 This can change decision I01 recovery and G0 pipeline: diagnose low training loss with immediate-stop rollouts using saved train-only predictions and renderer code; no repeat inference or public input.
+
+DECIDED v20.5: retain all-turn objective after I01 fails;230/230 tool starts collapse toEOS,body-only131/230exact;loss weighting is unproven as cause. Do not spend remaining I01 budget on an undiagnosed fix. Evidence:work/v206-initiatives/i01-first-token-diagnosis.json.
+
+DECIDED v20.5: prepare conditional G1 two-replica runtime while I04 runs;the existing builder would silently drop pilot parallelism. Preserve the measured recipe and unchanged G0/11h prerequisites before any long-run launch. This can change decision G1 readiness,not its numerical gates.
