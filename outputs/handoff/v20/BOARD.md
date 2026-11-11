@@ -66,3 +66,12 @@ DECIDED v20.5: reopen the previously deferred FunReason-MT transfer question bec
 | I05 specialist transfer | Already-trained multi-turn behavior may transfer better than the failed generic-base recipes | Complete H50>=60,0execution errors;unchanged runtime;G0 still required before G1 | 0.75 | USER PRE-APPROVED v20.6;CPU native501/501 prefix call parsing PASS;max8637tokens;whole-trajectory fit renderer differs due empty-think placement;quality unmeasured;147pins/exactCPUworker PASS;1648tests/33skips,Ruff640 PASS;SUBMITTED acc9 11:29VN<=0.75h;private/group Editor verified;ETA12:14VN;nextcheck11:44VN |
 
 DECIDED v20.5: continue I05 inference-only after501/501 native-prefix parsing checks;the specialist template fails whole-trajectory fitting parity because empty-think placement depends on the final assistant position. Do not train it using the existing renderer. Preserve native generation prefix,256tokens/30s and cache-enabled inference as in G0. Evidence:work/v206-i05/cpu-readiness.json.
+
+This can change decision G2 language/data: investigate whether same-request counterfactual observation pairs remove a shortcut left by independently phrased program tasks. Reuse accepted dependency50 evidence;do not census/re-audit frozen data. Primary research must select a concrete new data pilot or close the idea.
+
+
+DECIDED v20.5: start I06 paired-state CPU pilot because generator code leaves request-only shortcuts untested; literature supports grounded supervision, not a LifeMate gain. Preserve prior data, fixed gates and I04/I05. Evidence:R-2.8 addendum and initiative card.
+
+| I06 paired observed facts | Same request requires different observed arguments or write/no-write | Existing G2 acceptance plus registered pair experiment | 0 | USER PRE-APPROVED v20.6; PASS data eligibility:25pairs/50tasks execute/replay,50full-state negatives,30canonical mismatches;manual20/20;0GPU;no quality or training-launch claim |
+
+DECIDED v20.5: I06 negative controls compare full simulator state as well as canonical hash; kit canon deliberately omits free-text content/title, so hash-only controls cannot test contact-to-note or note-to-SMS. This repairs our experiment assertion before data acceptance; fixed G2 execution/replay/manual gates unchanged. Evidence: train kit utils.canon and the pair10 unit fixture.

@@ -41,3 +41,11 @@ Ceiling: +5–20 points is speculative; English training, long reasoning and wea
 Cheapest test: CPU native-template/parser compatibility using missing tokenizer/config files only, then H50 gold with existing30s watchdog,16384context,256output tokens and no extra thinking prefix; no test/public inputs or model weights on the Mac.
 Pass rule: complete H50>=60 and zero execution errors within existing runtime limits; this only selects a candidate for bounded G0 fitting. G1 still requires the unchanged95%/85 G0 pass and measured<=11h projection; no promotion from H50.
 GPU-h: CPU0; conditional native H50 pilot<=0.75h including setup,maximum3 diagnosed attempts within that same cap; USER PRE-APPROVED v20.6.
+
+## I06 — Same request, different observed facts
+Idea: paired invented worlds with identical requests require different next calls or no write after a tool returns.
+Evidence: dependency50 passes50/50 but requests differ; v206-i06-disentqa Table4 and v206-i06-trajectory2task Table3 support grounded supervision, not this paired effect.
+Ceiling: +5–10 points is speculative; narrow templates may not generalize. Ranked below I04/I05 by current expected value.
+Cheapest test: CPU25pairs/50tasks across five train-app families; identical pre-read visible input, one changed fixture fact, actual execution/replay and swapped-followup negative control.
+Pass rule: all25 pairs change observation and required follow-up, swapped follow-up changes full reference state, with canonical-hash collisions reported separately (BOARD diagnosis); existing clean execution/replay/family exclusion and manual>=18/20. Data eligibility only; G1/G3 establish quality.
+GPU-h:0; CPU<=45minutes; no expansion/training before accepted data; USER PRE-APPROVED v20.6.

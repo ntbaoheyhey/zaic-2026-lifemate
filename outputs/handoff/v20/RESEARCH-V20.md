@@ -227,3 +227,16 @@ The pilot cap is2.5 GPU-h, with2400s reserved for teacher/train100/H50. Optional
 I01 achieves only17.7645% all-target exact,27.8997% current exact,and4.0 train100/H50 despite loss0.1862 after the second full epoch. Every230 current tool-start token becomesEOS;all89 terminalEOS targets remain exact. B03 gets229 tool starts right. The otherwise-token-exact tool bodies drop164to131,so this is not evidence that forcing a tool token would recover quality. Per-source loss weighting changes,but its EOS/tool-start ratio decreases;that simple ratio cannot explain the collapse. No CPU measurement establishes a causal repair.
 
 → Changes: reject current-only objective;retain all-turn supervision in I04 and any later G1. Does not change:G0/G1/promotion gates;no blind retry or EOS threshold experiment. Evidence:work/v206-initiatives/i01-first-token-diagnosis.json.
+
+
+## R-2.8 addendum — Same-request counterfactual observations (I06)
+
+**Decision: run one CPU-only 50-task paired-state pilot.** Dependency50 binds observed values correctly but its requests differ. Identical visible requests with changed fixtures and different required follow-ups make a request-only policy insufficient. This follows generator code, not a frozen-data census.
+
+[DisentQA](https://aclanthology.org/2023.acl-long.559.pdf), Table4, reports counterfactual accuracy66.81 to79.63 with augmentation and84.98 with answerability; combined augmentation reduces ordinary factual79.34 to78.32. These are T5-11B QA results. The [official preparation code](https://github.com/ellaneeman/disent_qa/blob/main/prepare_data.py) keeps contextual targets separate; we borrow only the pairing principle.
+
+[Trajectory2Task v2](https://arxiv.org/html/2601.20144v2), section4.2/Table3, trains Qwen3-4B on2872 trajectories for3epochs at1e-5. Retail Pass1 rises.363 to.532, unseen airline.187 to.313. No paired-state ablation is supplied, and the English simulator differs. No official code was identified in the paper/targeted search; no external dataset/code imported.
+
+I06 creates25 pairs across contact-to-phone/SMS/note, note-to-SMS and conditional robot cleaning. Invented train-app fixtures only; fixed visible input and read action per pair. Existing execution/replay, family exclusions and hash-selected20-row audit>=18/20 remain. Swapping follow-ups must change the reference state: an experiment assertion, not a G-gate. CPU<=45minutes,GPU0. Accepted data may enter a fresh G2 assembly preserving prior rows; no model-quality claim or G1 change.
+
+→ Changes: one G2 data pilot. Unchanged: G0/G1/promotion thresholds, launch prerequisites, ASR, BEST and freeze. Sources:v206-i06-disentqa,v206-i06-disentqa-code,v206-i06-trajectory2task.
