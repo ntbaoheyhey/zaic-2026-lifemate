@@ -198,3 +198,5 @@ DECIDED v20.5: recover I08 now by streaming exactly the three hash-pinned B03 ad
 DECIDED v20.5: private B03 adapter transfer PASS,all three hashes match;launch acc9 CPU-only dataset mount/hash verification,0GPUh,180s code/360s kernel cap. Repaired I08-02 retains the same20inputs,worker,base and adapter;exact CPU notebook preflight PASS. Evidence:work/v208-i08/dataset-transfer/transfer.json and kaggle/jobs/v20-i08-merge-b-02/cpu-preflight.json.
 
 DECIDED v20.5: F2 final fit gate FAIL while TF rises74.05->89.82 at epoch4;keep F1 and G1-B02 running,do not extrapolate convergence or select LR4e-4 from unmatched curves. Prioritize I08 because final F2 has12train/23H50timeouts under the fixed30s watchdog. Evidence:outputs/handoff/v20/f2-b-01-verdict/report.json.
+
+DECIDED v20.8: repaired I08-02 on acc9 is now launchable:private dataset runtime mount and all3B03hashes PASS at17:37VN;fresh0.75h attempt fixes rejected kernel attachment,not a repeated unchanged run. Keep original20sources,strict paired gate,worker/base/adapter,30s watchdog and running F1/G1. Evidence:outputs/kaggle/v20-i08-mount-dataset-02/collected/collection.json.
