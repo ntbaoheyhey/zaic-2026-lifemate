@@ -532,3 +532,7 @@ DECIDED v20.10: I18 parallel launch ready after1792tests/41skips,Ruff and exact1
 This can change decision a distinct audio-domain adaptation pilot: inspect primary-source evidence and existing train-only ASR2 transcript assets for teaching the LLM to interpret ASR noise. This differs from closed ASR-model continuation and contextual-ASR inference. Exclude all A152/H150 ancestry,public/private inputs and semantically ambiguous substitutions;do not load a model or regenerate transcripts. First establish whether an eligible paired corpus already exists and whether gold/audio differences are actually measured on matching IDs.
 
 I18 LAUNCHED privately onacc16 after live source/quota/inventory/claim checks. S3 preserved;4h pilot and12h total. Evidence:outputs/kaggle/v20-i18-seg01/launch/privacy.json.
+
+| I21 ASR-noise continuation | Matched noisy versus clean agent training may improve audio | CPU64clean noisy sources/manual>=18of20;paired A152+3 and>=34.393463,H50>=59.866667,zero errors,no extra timeouts | 0 CPU;conditional2h per arm | FAIL manual10/20<18;127screened candidates all quarantined;0training rows/0GPU;no scale |
+
+DECIDED v20.10: close I21 after fixed semantic audit10/20;numeric-digit and literal filters miss spoken-number loss and corrupted historical user requests. All-turn targets cannot safely be retained. Preserve all artifacts;no GPU,filter relaxation or replacement audit. Evidence:work/v2010-asr-noise/audit-verdict.json.

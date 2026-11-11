@@ -175,3 +175,12 @@ GPU-h:<=1 including setup/merge/evaluation. Native256output tokens,16384context,
 
 ### I18 scheduling revision — 12 November2026
 DECIDED v20.5/v20.6: after the measured S3 first guard,allow the independent I18 pilot on a separately idle account while S3 continues. This supersedes only the agent-created requirement that S3 must fail first. Existing4h pilot/12h total,800-source guard,recipe,data,full G1/public thresholds and I13 INCOMPLETE stay unchanged. No completed computation is repeated;reuse the sealed CPU plan and refresh only its launch validator. Evidence:work/v2010-i18/parallel-decision.json.
+
+## I21 — Matched agent continuation on real ASR2 noise
+Idea: teach the retained Qwen3-2507 agent to use realistic ASR2 inputs while preserving the gold actions; compare to the same extra training on clean inputs.
+Evidence: v2010-asr-noise-sun2024/Table5 and v2010-asr-noise-wang2020/Tables1-2 are mixed;retainedT1 has731clips/294sources;I15 A15229.142126 is measured,but its different H150 IDs are not a paired ASR gap.
+Ceiling: speculative+5audio points;no ASR model or inference change. Lower priority than S3/I18.
+Cheapest test: CPU<=45minutes, reuse exact cached ASR2 and unmasked gold trajectories;exclude every A152/H150 ancestor;require>=64distinct materially noisy sources with preserved action/slot semantics,complete native all-turn serialization and hash-selected manual>=18/20. Keep all outcomes;do not relax filtering to fill the quota.
+Conditional GPU: two matched arms from retainedI13,64sources/twoepochs,LR2e-5/accum4/clip1/warmup5percent/cosine,identical source order/targets;one uses noisy user/history text,the other gold. All-turn loss,standardJSON/I10;no new baseline inference.
+Pass rule: complete both schedules and full A152+H50;noisy A152>=34.393463 and>=gold-control+3;H50>=59.866667 (retainedI13 minus2),zero execution errors and no extra timeouts versus control. Full cleanH150>=60 and original public/S2 rules remain before promotion;noG3 authority.
+GPU-h:CPU0now;conditional<=2per arm/4total including setup/train/eval. USER PRE-APPROVED v20.6.
