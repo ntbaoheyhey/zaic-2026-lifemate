@@ -150,6 +150,10 @@ def g0_verdict(exact_percent, rollout_score):
 
 def fit_recipe(config, rows):
     """Keep G0 unchanged; admit full G1 coverage only after its existing gates."""
+    if config.get("variant") == "G3":
+        from v208_g3_fit import recipe
+
+        return recipe(config, rows)
     if config.get("initiative") == "I13":
         from v208_lr_pilot import recipe
 
