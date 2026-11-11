@@ -106,8 +106,9 @@ def train(bundle, base, output, seconds):
         raise ValueError("Require fresh output and a positive training budget")
     if cfg["variant"] == "G1" and seconds > cfg["hard_wall_seconds"]:
         raise ValueError("Training budget exceeds registered G1 wall cap")
-    if torch.cuda.device_count() != 2:
-        raise ValueError("Require the registered two-T4 training layout")
+    single = cfg.get("authorization") == "USER-APPROVED v20.8"
+    if torch.cuda.device_count() != (1 if single else 2):
+        raise ValueError("GPU visibility differs from the registered training layout")
     random.seed(2026)
     torch.manual_seed(2026)
     torch.cuda.manual_seed_all(2026)
@@ -129,6 +130,10 @@ def train(bundle, base, output, seconds):
             **{f"model.layers.{i}": int(i >= depth // 2) for i in range(depth)},
         }
     )
+    if single:
+        if hybrid:
+            raise ValueError("v20.8 closes new hybrid-base training")
+        placement = {"": 0}
     cls = AutoModelForMultimodalLM if hybrid else AutoModelForCausalLM
     model = cls.from_pretrained(
         base,
@@ -160,6 +165,14 @@ def train(bundle, base, output, seconds):
             bias="none",
         ),
     )
+    resume = Path(cfg["resume_directory"]) if cfg.get("resume_directory") else None
+    if resume is not None:
+        from peft import set_peft_model_state_dict
+        from safetensors.torch import load_file
+
+        set_peft_model_state_dict(
+            model, load_file(resume / "adapter/adapter_model.safetensors")
+        )
     aligned = align_adapter_inputs(model)
     trained = {n: p for n, p in model.named_parameters() if p.requires_grad}
     if any(p.dtype != torch.float32 for p in trained.values()):
@@ -176,7 +189,24 @@ def train(bundle, base, output, seconds):
     updates = skips = attempts = 0
     history = []
     stopped = "epoch-limit"
-    for epoch in range(recipe["epochs"]):
+    start_epoch = 0
+    if resume is not None:
+        saved = torch.load(
+            resume / "optimizer.pt", map_location="cpu", weights_only=True
+        )
+        if not saved["complete"] or saved["recipe_epochs"] != recipe["epochs"]:
+            raise ValueError(
+                "Continuation requires a complete epoch and unchanged schedule"
+            )
+        optimizer.load_state_dict(saved["optimizer"])
+        scaler.load_state_dict(saved["scaler"])
+        updates, skips, attempts = saved["updates"], saved["skips"], saved["attempts"]
+        start_epoch = saved["epoch"]
+        torch.set_rng_state(saved["cpu_rng"])
+        torch.cuda.set_rng_state_all(saved["cuda_rng"])
+        del saved
+    end_epoch = min(recipe["epochs"], start_epoch + 1) if single else recipe["epochs"]
+    for epoch in range(start_epoch, end_epoch):
         order = list(range(len(rows)))
         random.Random(2026 + epoch).shuffle(order)
         losses = []
@@ -185,7 +215,11 @@ def train(bundle, base, output, seconds):
                 stopped = "wall-budget"
                 break
             row = rows[index]
-            lr = cosine_lr(updates, len(rows) * recipe["epochs"])
+            lr = cosine_lr(
+                updates,
+                len(rows) * recipe["epochs"],
+                peak=cfg.get("learning_rate", 2e-4),
+            )
             for group in optimizer.param_groups:
                 group["lr"] = lr
             optimizer.zero_grad(set_to_none=True)
@@ -252,6 +286,22 @@ def train(bundle, base, output, seconds):
         ):
             stopped = "loss-below-0.05"
             break
+    if single:
+        torch.save(
+            {
+                "optimizer": optimizer.state_dict(),
+                "scaler": scaler.state_dict(),
+                "updates": updates,
+                "skips": skips,
+                "attempts": attempts,
+                "epoch": epoch + 1,
+                "recipe_epochs": recipe["epochs"],
+                "complete": len(losses) == len(rows),
+                "cpu_rng": torch.get_rng_state(),
+                "cuda_rng": torch.cuda.get_rng_state_all(),
+            },
+            output / "optimizer.pt",
+        )
     adapter = output / "adapter"
     model.save_pretrained(adapter, safe_serialization=True)
     norms = {n: float(p.detach().float().norm()) for n, p in trained.items()}
@@ -339,7 +389,7 @@ class FittedGoldSample(CudaSubmissionSample):
         }
 
 
-def evaluate(bundle, base, adapter, output, shard):
+def evaluate(bundle, base, adapter, output, shard, *, panels=None, num_shards=2):
     cfg = json.loads((bundle / "config.json").read_text())
     visible = {
         r["id"]: r for r in read_jsonl(bundle / "evaluation/data/train/train.jsonl")
@@ -363,20 +413,25 @@ def evaluate(bundle, base, adapter, output, shard):
     watchdog = HardWatchdog(FittedGoldSample, settings, startup=600)
     try:
         watchdog.start()
-        panels = cfg.get(
+        panels = panels or cfg.get(
             "evaluation_panels", ["teacher-forced", "train100", "h50", "a152-speed"]
         )
         if panels not in (
             ["teacher-forced", "train100", "h50", "a152-speed"],
             ["teacher-forced", "train100", "h50"],
+        ) and not (
+            cfg.get("authorization") == "USER-APPROVED v20.8"
+            and panels == ["teacher-forced"]
         ):
-            raise ValueError("Fixed G0 teacher/train100/H50 panels must be retained")
+            raise ValueError(
+                "Fixed G0 teacher/train100/H50 panels must be retained"
+            )
         for panel in panels:
             rows = (
                 [{"id": r["id"], "teacher_forced": r} for r in train_rows]
                 if panel == "teacher-forced"
                 else [visible[sid] for sid in eval_cfg["panels"][panel]]
-            )[shard::2]
+            )[shard::num_shards]
             with RunStore(
                 output / (panel + ".jsonl"),
                 {

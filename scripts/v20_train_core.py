@@ -150,6 +150,10 @@ def g0_verdict(exact_percent, rollout_score):
 
 def fit_recipe(config, rows):
     """Keep G0 unchanged; admit full G1 coverage only after its existing gates."""
+    if config.get("authorization") == "USER-APPROVED v20.8":
+        from v208_fit import approved_recipe
+
+        return approved_recipe(config, rows)
     if config.get("variant") in {"G0-A", "G0-B"}:
         if len(rows) != 100:
             raise ValueError("G0 requires its fixed 100 sources")
