@@ -145,6 +145,7 @@ class SubmissionEntrypointTests(unittest.TestCase):
             self.assertFalse((root / "result").exists())
 
     def test_runtime_configuration_rejects_unpackaged_flags_and_unsafe_limits(self):
+        self.assertEqual(runtime_config({"fewshot_token_budget": 0})["fewshot_token_budget"], 0)
         self.assertTrue(
             runtime_config({"block_repeated_calls": True})["block_repeated_calls"]
         )
@@ -153,6 +154,9 @@ class SubmissionEntrypointTests(unittest.TestCase):
             {"timeout": 31},
             {"context_limit": 16385},
             {"max_tokens": 16384},
+            {"fewshot_token_budget": -1},
+            {"fewshot_token_budget": 0.5},
+            {"fewshot_token_budget": False},
             {"block_repeated_calls": "true"},
             {"soft_stop_seconds": float("nan")},
             {"controller": "baseline", "block_repeated_calls": True},

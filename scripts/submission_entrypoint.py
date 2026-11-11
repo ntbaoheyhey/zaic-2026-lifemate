@@ -145,10 +145,11 @@ def runtime_config(config):
                 "max_steps",
                 "max_tokens",
                 "context_limit",
-                "fewshot_token_budget",
             )
         )
         or not result["max_tokens"] < result["context_limit"] <= 16384
+        or type(result["fewshot_token_budget"]) is not int
+        or result["fewshot_token_budget"] < 0
     ):
         raise ValueError("Invalid context or generation limits")
     if any(type(result[k]) is not bool for k in BOOLEAN_FLAGS):
