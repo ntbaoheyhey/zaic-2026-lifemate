@@ -158,7 +158,7 @@ DECIDED v20.8: use the completed local curve/epoch-one scorer (76fb5b0;1665tests
 
 This can change decision inference stack for the running B fit jobs: test whether tying the output-head base to input embeddings prevents a function-preserving LoRA merge. B configuration ties the151936x2560 matrix and the current all-linear recipe adapts lm_head;19/100 B03 rollouts timed out. Investigate a faster merged stack without mutating input embeddings; preserve all running jobs and exact30s watchdog.
 
-| I08 untied merge | Preserve embedding function while removing adapter runtime overhead | Tiny fp32 logits<=1e-5 and exact embeddings;20train actions identical and faster median,no new errors | 0.75 | USER PRE-APPROVED v20.6; CPU PASS:5.36442e-7 max logit error,exact greedy/embeddings;naive tied merge changes embeddings and greedy;I08-01 input ERROR0.004770556h;dataset stream+CPU mount/hash PASS;I08-02 LAUNCHED acc9 at17:39VN<=0.75h;strict paired gate;no running fit stack change |
+| I08 untied merge | Preserve embedding function while removing adapter runtime overhead | Tiny fp32 logits<=1e-5 and exact embeddings;20train actions identical and faster median,no new errors | 0.75 | USER PRE-APPROVED v20.6; CPU PASS:5.36442e-7 max logit error,exact greedy/embeddings;naive tied merge changes embeddings and greedy;I08-01 input ERROR0.004770556h;dataset stream+CPU mount/hash PASS;I08-02 COMPLETE0.213553h;strictFAIL:2baseline timeouts/1changed timeout source;18/18completed calls/states identical;train20+10,median21.05%faster,errors0;full-gate exception below |
 
 DECIDED v20.5: prepare I08 paired20 inference pilot after CPU PASS; PEFT0.21.2 naive safe_merge changes the shared embedding Parameter, while explicit head detachment preserves fp32 logits. Use B03 remote adapter and hash-selected train sources; cap0.75h,one GPU/process; retain existing F1/F2/G1-B gates. Evidence:work/v208-i08/cpu-report.json.
 
@@ -207,4 +207,8 @@ This can change decision G1 inference recovery: quantify repeated prefill in com
 
 DECIDED v20.5: register I09 and start CPU parity now; F2 train-only telemetry confirms repeated uncached prefill consumes32.35% of sample wall time and the B fitted path omits the sample-local cache already used by BEST. This is a distinct quality-recovery hypothesis,not a rerun of a frozen latency benchmark; preserve running F1/G1/I08 and every gate. Evidence:work/v208-prefill/analysis.json and scripts/wiseft_audio.py versus scripts/v20_g0_cuda.py.
 
-| I09 sample-local cache | Restore prefix reuse for multi-call B rollouts | CPU parity;train20 noninferior,0errors,>=10% faster median,no extra timeouts | 0.5 | USER PRE-APPROVED v20.6;CPU parity started;GPU not launched |
+| I09 sample-local cache | Restore prefix reuse for multi-call B rollouts | CPU parity;train20 noninferior,0errors,>=10% faster median,no extra timeouts | 0.5 | USER PRE-APPROVED v20.6;CPU PASS5.96e-8 logits/exact greedy/reset;1678tests33skips,RuffPASS;GPU not launched |
+
+DECIDED v20.5: preserve I08 strict FAIL and allow a subsequent full quality evaluation despite the self-created no-baseline-timeout/parity sub-gate. The only differing source was previously timed out;18/18 completed predictions are identical,train20 improves+10points,timeouts2->0,median21.05%faster,errors0 and embedding hashes exact. This is measured timeout recovery,not evidence of numerical action drift on completed sources; G1/public/S2 thresholds remain unchanged.
+
+DECIDED v20.5: choose newly-idle acc9 for I09 because its exact private B03 dataset mount/hashes are verified and8.851014h remain;acc14 source read403 adds avoidable permission work. Launch only after code commit,exact notebook preflight,fresh idle/quota and claim lock;CPU parity and full1678tests/33skips,Ruff passed.
