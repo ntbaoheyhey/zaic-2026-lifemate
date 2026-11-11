@@ -165,3 +165,5 @@ DECIDED v20.5: prepare I08 paired20 inference pilot after CPU PASS; PEFT0.21.2 n
 DECIDED v20.5: I08 preflight found acc9 lacks private B03 source access (HTTP403),before claim or GPU push. Grant scoped Viewer from the B03 owner to the authorized acc9 and preserve/verify competition-group Editor,then retry the same unlaunched probe. Evidence:work/v208-i08/launch.log.
 
 DECIDED v20.8: G1-B01 OOM is a diagnosed runtime memory cause,not an H150 gate failure. Test disabling redundant LoRA input upcasts inside autocast and enabling expandable allocator segments; keep FP32 trainable adapters,exact rows/loss/schedule,one GPU/process and30s inference. A repaired fresh attempt is authorized; no budget exhaustion stop. Evidence:outputs/kaggle/v20-g1-b-01/collected/training-001.log.
+
+LAUNCHED I08: v20-i08-merge-b-01 on acc9 at15:13VN;cap0.75h,private/group Editor verified;source B03 scoped Viewer and small-file hash verified;single GPU/process. CPU algebraic parity is not a CUDA/quality result. Evidence:outputs/kaggle/v20-i08-merge-b-01/launch/privacy.json.
