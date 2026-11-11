@@ -367,7 +367,7 @@ DECIDED v20.10: resume the merged user plan; preserve completed jobs and substan
 
 DECIDED v20.10: implement the mandatory collapse guard as resumable segments of at most800 sources, with optimizer/scaler/RNG/cursor retained remotely. Run the fixed20 H50 visible inputs with I10 before ending each segment; score only on the Mac, then require score>=30/timeouts<=4 and last200 loss<=1.25x running minimum before continuation. This preserves the no-evaluation-label upload rule. All segments and epoch evaluation count against the arm8h/12h cap; no source replay or schedule reset.
 
-| S1 | Batch16 stabilizes full G1 | Fixed v20.9 collapse/epoch/G1 gates | 12 | LAUNCHED acc17/zaic26-v20-s1-seg01-r02;segment cap3.5h;private/group/input read verified;fixed gates unchanged |
+| S1 | Batch16 stabilizes full G1 | Fixed v20.9 collapse/epoch/G1 gates | 12 | STOP guard576sources: H20=25.25/6timeouts/0errors;loss200+30.51percent;1.3531375GPUh;no continuation or unchanged retry |
 | S3 | Gold+B1/B6 without masking isolates synthetic exposure | Same fixed gates | 8 | LAUNCHED acc15/zaic26-v20-s3-seg01-r02;segment cap3.5h;private/group/input read verified;fixed gates unchanged |
 
 DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch tests and Ruff. Exact model/AdamW save-reload parity PASS. Seal S1 onacc17 and S3 onacc15; both have full-arm quota. Reserve acc12 for the<=0.25h F1-I10+ASR2 no-sample startup probe. Evidence:work/v2010-guard/readiness.json and work/v2010-resume/quota.json.
@@ -425,3 +425,5 @@ This can change decision a preference-training pilot: test I17 structural witnes
 | I17 concrete error preferences | A changed state plus a concrete write/typed-argument discrepancy removes ambiguous failure labels | >=30 clean parents;manual>=18/20;unchanged G1/public gates | 0 CPU | PASS data88pairs/45parents;manual20/20;9336max tokens;0GPU;objective/runtime gate pending |
 
 DECIDED v20.10: I17 data passes20/20 after excluding35same-state and19free-text/no-witness pairs. Retain88pairs on45clean parents with exact saved observations and typed/write discrepancy;no new rollout or replay. Compare a bounded preference continuation against positive-only SFT before attributing any gain to preferences;fixed G1/public gates remain. Evidence:work/v2010-i17/audit-verdict.json.
+
+DECIDED v20.10: retain the exact S1 guard STOP after576sources;all three fixed limits fail. Do not relax the guard or replay this recipe. Keep active S2/S3/S4 and I15;use the released account only for a distinct registered pilot after its CPU contract. Evidence:outputs/handoff/v20/s1-seg01-r02-verdict/report.json.
