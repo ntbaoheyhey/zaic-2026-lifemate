@@ -1,0 +1,162 @@
+"""Run an inference-only I08 pair against the retained remote B03 adapter."""
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+
+def sha(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def locate_adapter(input_root, pins):
+    if not {"adapter_config.json", "adapter_model.safetensors"} <= set(pins):
+        raise ValueError("The original B03 adapter identity is incomplete")
+    matches = []
+    for config in Path(input_root).rglob("adapter_config.json"):
+        if all(
+            (config.parent / name).is_file() and sha(config.parent / name) == expected
+            for name, expected in pins.items()
+        ):
+            matches.append(config.parent)
+    if len(matches) != 1:
+        raise ValueError("Require exactly one hash-pinned remote B03 adapter")
+    return matches[0]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--plan", type=Path, required=True)
+    args = parser.parse_args()
+    plan = json.loads(args.plan.read_text())
+    if (
+        plan["authorization"] != "USER PRE-APPROVED v20.6"
+        or plan["initiative"] != "I08"
+        or not 0 < plan["hard_wall_seconds"] <= 2700
+        or plan["training"] is not False
+    ):
+        raise ValueError("Not the bounded, inference-only I08 pilot")
+    deadline = time.monotonic() + plan["hard_wall_seconds"] - 100
+    stage = Path("/kaggle/temp") / plan["job"]
+    stage.mkdir(parents=True, exist_ok=False)
+    work = Path("/kaggle/working")
+    if set(plan["files"]) != set(plan["pins"]):
+        raise ValueError("Input pin inventory changed")
+    for name, encoded in plan["files"].items():
+        content = base64.b64decode(encoded)
+        target = (stage / name).resolve()
+        if not target.is_relative_to(stage.resolve()):
+            raise ValueError("Input path escapes staging")
+        if hashlib.sha256(content).hexdigest() != plan["pins"][name]:
+            raise ValueError("Sealed input changed")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(content)
+    adapter = locate_adapter(Path("/kaggle/input"), plan["adapter_sha256"])
+    with (work / "install.log").open("x") as log:
+        for command, limit in (
+            (
+                [
+                    sys.executable,
+                    "-m",
+                    "pip",
+                    "uninstall",
+                    "-y",
+                    "torchao",
+                    "causal-conv1d",
+                ],
+                120,
+            ),
+            (
+                [
+                    sys.executable,
+                    "-m",
+                    "pip",
+                    "install",
+                    "--only-binary=:all:",
+                    *[key + "==" + value for key, value in plan["packages"].items()],
+                ],
+                900,
+            ),
+        ):
+            subprocess.run(
+                command,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                check=True,
+                timeout=min(limit, max(1, deadline - time.monotonic())),
+            )
+    from huggingface_hub import snapshot_download
+    from transformers import AutoTokenizer
+
+    base = stage / "base"
+    snapshot_download(
+        plan["model"]["base_model"],
+        revision=plan["model"]["base_revision"],
+        local_dir=base,
+        allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
+    )
+    tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
+    if (
+        hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()
+        != plan["template_sha256"]
+    ):
+        raise ValueError("Native template differs from the frozen B03 recipe")
+    if any(
+        sha(base / name) != expected for name, expected in plan["base_pins"].items()
+    ):
+        raise ValueError("Inference base differs from the trained B03 base")
+    receipt = {
+        "job": plan["job"],
+        "model": plan["model"],
+        "file_pins": plan["pins"],
+        "plan_sha256": sha(args.plan),
+        "adapter_sha256": plan["adapter_sha256"],
+        "base_pins": plan["base_pins"],
+        "training": False,
+        "evaluation_labels_uploaded": False,
+        "final_states_uploaded": False,
+        "single_gpu_per_process": True,
+    }
+    (work / "input-provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    env = dict(
+        os.environ,
+        CUDA_VISIBLE_DEVICES="0",
+        PYTHONPATH=str(stage / "scripts") + os.pathsep + str(stage / "src"),
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        TOKENIZERS_PARALLELISM="false",
+        PYTHONDONTWRITEBYTECODE="1",
+    )
+    if deadline - time.monotonic() < 120:
+        raise RuntimeError("Setup consumed the inference probe budget")
+    with (work / "probe.log").open("x") as log:
+        subprocess.run(
+            [
+                sys.executable,
+                str(stage / "scripts/v208_merge_probe.py"),
+                "--bundle",
+                str(stage / "bundle"),
+                "--base",
+                str(base),
+                "--adapter",
+                str(adapter),
+                "--output",
+                str(work / "probe"),
+            ],
+            env=env,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            check=True,
+            timeout=max(1, deadline - time.monotonic()),
+        )
+
+
+if __name__ == "__main__":
+    main()
