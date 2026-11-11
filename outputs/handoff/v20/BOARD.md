@@ -63,7 +63,7 @@ DECIDED v20.5: reject I03 for G1;measured1.12459x optimization speed is accompan
 
 DECIDED v20.5: reopen the previously deferred FunReason-MT transfer question because completed A/B/I01/I03 fail G0;the earlier deferral awaited B evidence. I05 measures a distinct pretrained tool specialist while I04 runs,using unchanged native256-token/30s limits and no extra reasoning prefix. Reuse r29 eligibility records;CPU compatibility first,then<=0.75h H50. No G0/G1 bypass.
 
-| I05 specialist transfer | Already-trained multi-turn behavior may transfer better than the failed generic-base recipes | Complete H50>=60,0execution errors;unchanged runtime;G0 still required before G1 | 0.75 | USER PRE-APPROVED v20.6;CPU native501/501 prefix call parsing PASS;max8637tokens;whole-trajectory fit renderer differs due empty-think placement;quality unmeasured;147pins/exactCPUworker PASS;1648tests/33skips,Ruff640 PASS;SUBMITTED acc9 11:29VN<=0.75h;private/group Editor verified;ETA12:14VN;nextcheck11:44VN |
+| I05 specialist transfer | Already-trained multi-turn behavior may transfer better than the failed generic-base recipes | Complete H50>=60,0execution errors;unchanged runtime;G0 still required before G1 | 0.75 | USER PRE-APPROVED v20.6;FAIL H50 complete50/50,score0.0,50timeouts,0execution errors;median30.27346s;actual0.362569167h<=0.75;no specialist training;diagnose runtime before any retry |
 
 DECIDED v20.5: continue I05 inference-only after501/501 native-prefix parsing checks;the specialist template fails whole-trajectory fitting parity because empty-think placement depends on the final assistant position. Do not train it using the existing renderer. Preserve native generation prefix,256tokens/30s and cache-enabled inference as in G0. Evidence:work/v206-i05/cpu-readiness.json.
 
@@ -83,3 +83,9 @@ This can change decision G1 recovery: determine whether source-normalized sparse
 DECIDED v20.5: retain all-turn source-mean objective after CPU loss-weight experiment;8.688x terminal coefficient difference is not a causal or quality result. Evaluate I04 before any new objective pilot;no I01 budget reset. Evidence:work/v206-loss-research/decision.json.
 
 This can change decision G2 observation coverage: inspect kit-only search/clarification contracts for paired ambiguous and unambiguous entities. Existing I06 covers copying and threshold branches but not post-read clarification.
+
+DECIDED v20.5: start I07 CPU post-read clarification pilot to cover a missing branch in accepted dependency data;kit defines read results and state-free ASK. Preserve I06 and both running GPU jobs;no model-quality or long-run inference from data acceptance.
+
+| I07 post-read ambiguity | Read results decide write versus ASK with same request | Existing G2 execution/replay/exclusion/manual>=18/20 plus paired contrast | 0 | USER PRE-APPROVED v20.6;CPU implementation started;25pairs/50tasks;quality unmeasured |
+
+DECIDED v20.5: reject I05 native specialist transfer at the fixed H50 gate;all50 rows time out. Inspect collected outputs/runtime only to decide whether a diagnosed repair fits the remaining original cap;no blind retry or G0/G1 bypass. Evidence:i05-specialist-h50-01-verdict.

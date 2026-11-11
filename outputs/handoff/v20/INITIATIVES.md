@@ -49,3 +49,11 @@ Ceiling: +5–10 points is speculative; narrow templates may not generalize. Ran
 Cheapest test: CPU25pairs/50tasks across five train-app families; identical pre-read visible input, one changed fixture fact, actual execution/replay and swapped-followup negative control.
 Pass rule: all25 pairs change observation and required follow-up, swapped follow-up changes full reference state, with canonical-hash collisions reported separately (BOARD diagnosis); existing clean execution/replay/family exclusion and manual>=18/20. Data eligibility only; G1/G3 establish quality.
 GPU-h:0; CPU<=45minutes; no expansion/training before accepted data; USER PRE-APPROVED v20.6.
+
+## I07 — Ask after an ambiguous read instead of guessing an entity
+Idea: identical requests in paired invented worlds require a write for one unique match and clarification for zero or two matches.
+Evidence: kit contacts.search/list methods return matching entities;sys.ask_missing_info records a call without state mutation. I06 only tests resolved-copy/threshold branches;r28-toolacemt-v1 and r28-magnet-v1 motivate dependency coverage,not an ambiguity-specific gain.
+Ceiling: +5–10 points is speculative from avoiding wrong-entity writes on private tasks;rank below fitting and specialist transfer.
+Cheapest test: CPU25pairs/50tasks in five train-app families,reference execution/replay,frozen-family exclusion,and swapped-followup controls;no existing tasks regenerated.
+Pass rule: existing G2 execution/replay/no-family-collision and hash-selected manual>=18/20;every pair has identical pre-read input and different observations/next actions. Data eligibility does not establish model gain.
+GPU-h:0;only accepted rows may enter the candidate mix;G0/G1/G3 unchanged;USER PRE-APPROVED v20.6.
