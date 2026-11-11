@@ -24,4 +24,4 @@ Evidence: native templates call `tojson` for each tool; G1 B is9.93M tokens and 
 Ceiling: direct gain unknown, likely0–3; possible indirect benefit only if extra fitting fits the existing wall budget.
 Cheapest test: CPU100-source tokenizer comparison with JSON roundtrip, target-action equivalence and no truncation; do not rebuild G1 or alter running jobs.
 Pass rule: >=10% total token reduction with identical tool schemas and parsed assistant actions, every current target retained; otherwise close with0GPU. A pass only permits a short training-quality pilot.
-GPU-h: CPU0; conditional quality pilot<=0.75h with rollout noninferiority and measured speedup; USER PRE-APPROVED v20.6.
+GPU-h: CPU0; conditional quality pilot<=1.35h with rollout noninferiority and measured speedup (revised before first launch to match B03 wall exposure; BOARD evidence); USER PRE-APPROVED v20.6.
