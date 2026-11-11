@@ -2,6 +2,7 @@ import base64
 import copy
 import hashlib
 import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
@@ -71,8 +72,6 @@ class HeldoutWorkerTests(unittest.TestCase):
                 locate_training(root, changed)
 
     def test_duplicate_sources_and_path_escape_are_rejected(self):
-        import shutil
-
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             source, spec = self.fixture(root)
@@ -82,6 +81,73 @@ class HeldoutWorkerTests(unittest.TestCase):
             spec["adapter_directory"] = "../outside"
             with self.assertRaisesRegex(ValueError, "escapes"):
                 locate_training(root, spec)
+
+    def flatten(self, root):
+        source, spec = self.fixture(root)
+        flat = root / "input/flat"
+        flat.mkdir(parents=True)
+        for path in source.rglob("*"):
+            if path.is_file():
+                shutil.copyfile(path, flat / path.name)
+        return flat, spec
+
+    def test_flat_dataset_reconstructs_exact_tree_without_external_links(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            flat, spec = self.flatten(root)
+            with self.assertRaisesRegex(ValueError, "one complete"):
+                locate_training(root / "input", spec)
+            target = locate_training(
+                root / "input", spec, flat_destination=root / "stage"
+            )
+            self.assertEqual(target, (root / "stage").resolve())
+            verify_files(target / spec["adapter_directory"], spec["adapter_sha256"])
+            self.assertEqual(
+                sha(target / spec["checkpoint_record"]),
+                spec["checkpoint_record_sha256"],
+            )
+            for path in target.rglob("*"):
+                if path.is_file():
+                    self.assertFalse(path.is_symlink())
+                    self.assertEqual(path.read_bytes(), (flat / path.name).read_bytes())
+            with self.assertRaises(FileExistsError):
+                locate_training(root / "input", spec, flat_destination=target)
+
+    def test_flat_recovery_rejects_corruption_and_duplicate_mounts_before_copy(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            flat, spec = self.flatten(root)
+            shutil.copytree(flat, flat.parent / "duplicate")
+            with self.assertRaisesRegex(ValueError, "one complete"):
+                locate_training(root / "input", spec, flat_destination=root / "stage")
+            self.assertFalse((root / "stage").exists())
+            weight = flat / "adapter_model.safetensors"
+            weight.write_bytes(b"different checkpoint")
+            (flat.parent / "duplicate/adapter_model.safetensors").write_bytes(b"bad")
+            with self.assertRaisesRegex(ValueError, "one complete"):
+                locate_training(root / "input", spec, flat_destination=root / "stage")
+            self.assertFalse((root / "stage").exists())
+
+    def test_flat_recovery_preserves_input_and_containment_guards(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            flat, spec = self.flatten(root)
+            with self.assertRaisesRegex(ValueError, "immutable inputs"):
+                locate_training(root / "input", spec, flat_destination=flat / "stage")
+            for key in ("checkpoint_record", "adapter_directory"):
+                changed = dict(spec, **{key: "../outside"})
+                with self.assertRaisesRegex(ValueError, "escapes"):
+                    locate_training(
+                        root / "input", changed, flat_destination=root / "stage"
+                    )
+            with (
+                patch(
+                    "v208_g1_eval_worker.shutil.copyfile",
+                    lambda src, dst: Path(dst).write_bytes(b"changed"),
+                ),
+                self.assertRaisesRegex(ValueError, "changed during"),
+            ):
+                locate_training(root / "input", spec, flat_destination=root / "stage")
 
     def test_asr_links_only_matching_tensors_and_rechecks_existing_files(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -102,7 +168,8 @@ class HeldoutWorkerTests(unittest.TestCase):
                 verify_files(target.parent, pins, linked_root=root / "unrelated")
             with self.assertRaisesRegex(ValueError, "escapes"):
                 verify_files(
-                    target.parent, {"../input/model.safetensors": sha(weight)},
+                    target.parent,
+                    {"../input/model.safetensors": sha(weight)},
                     linked_root=source,
                 )
             weight.write_bytes(b"wrong weights")

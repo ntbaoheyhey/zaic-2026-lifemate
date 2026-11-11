@@ -7,6 +7,7 @@ import base64
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -33,8 +34,8 @@ def stage_files(plan, stage):
         target.write_bytes(content)
 
 
-def locate_training(input_root, spec):
-    """Require matching provenance, receipt and adapter on the mounted source."""
+def locate_training(input_root, spec, *, flat_destination=None):
+    """Verify one source, restoring flattened private datasets only when needed."""
     if not {"adapter_config.json", "adapter_model.safetensors"} <= set(
         spec["adapter_sha256"]
     ):
@@ -48,21 +49,57 @@ def locate_training(input_root, spec):
         adapter = (root / spec["adapter_directory"]).resolve()
         if not record.is_relative_to(root) or not adapter.is_relative_to(root):
             raise ValueError("Checkpoint path escapes its retained source")
+        flattened = not record.is_file() and flat_destination is not None
+        if flattened:
+            record = (root / Path(spec["checkpoint_record"]).name).resolve()
+            if not record.is_relative_to(root):
+                raise ValueError("Checkpoint path escapes its retained source")
+            adapter = root
         if not record.is_file() or sha(record) != spec["checkpoint_record_sha256"]:
             continue
         if json.loads(record.read_text())["adapter_sha256"] != spec["adapter_sha256"]:
             continue
         for name, expected in spec["adapter_sha256"].items():
+            if Path(name).is_absolute() or ".." in Path(name).parts:
+                raise ValueError("Adapter path escapes its retained directory")
             path = (adapter / name).resolve()
             if not path.is_relative_to(adapter):
                 raise ValueError("Adapter path escapes its retained directory")
             if not path.is_file() or sha(path) != expected:
                 break
         else:
-            matches.append(root)
+            matches.append((root, record, adapter, flattened))
     if len(matches) != 1:
         raise ValueError("Require one complete hash-pinned remote G1 checkpoint")
-    return matches[0]
+    root, record, adapter, flattened = matches[0]
+    if not flattened:
+        return root
+    destination = Path(flat_destination).resolve()
+    if destination.is_relative_to(Path(input_root).resolve()):
+        raise ValueError("Checkpoint staging must be outside immutable inputs")
+    copies = {
+        "input-provenance.json": (
+            root / "input-provenance.json",
+            spec["training_provenance_sha256"],
+        ),
+        spec["checkpoint_record"]: (record, spec["checkpoint_record_sha256"]),
+    }
+    for name, expected in spec["adapter_sha256"].items():
+        target = str(Path(spec["adapter_directory"]) / name)
+        if target in copies:
+            raise ValueError("Checkpoint reconstruction paths collide")
+        copies[target] = (adapter / name, expected)
+    destination.mkdir(parents=True, exist_ok=False)
+    for name, (source, expected) in copies.items():
+        target = (destination / name).resolve()
+        if not target.is_relative_to(destination):
+            raise ValueError("Checkpoint reconstruction path escapes staging")
+        target.parent.mkdir(parents=True, exist_ok=True)
+        # Copy only inside Kaggle temp; default strict containment stays intact.
+        shutil.copyfile(source, target)
+        if sha(target) != expected:
+            raise ValueError("Checkpoint changed during reconstruction")
+    return destination
 
 
 def stage_asr(input_root, destination, pins):
@@ -120,7 +157,9 @@ def main():
     stage.mkdir(parents=True, exist_ok=False)
     stage_files(plan, stage)
     spec = json.loads((stage / "spec.json").read_text())
-    training = locate_training(Path("/kaggle/input"), spec)
+    training = locate_training(
+        Path("/kaggle/input"), spec, flat_destination=stage / "retained-training"
+    )
     asr = stage_asr(Path("/kaggle/input"), stage / "asr", spec["asr_sha256"])
     work = Path("/kaggle/working")
     with (work / "install.log").open("x") as log:
