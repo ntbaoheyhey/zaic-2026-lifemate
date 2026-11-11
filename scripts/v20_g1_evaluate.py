@@ -22,6 +22,8 @@ def inference_stack(spec):
         return "FP16 base plus unmerged FP32 LoRA"
     if transform == "untied-merge-i08":
         return "FP16 base with explicitly untied merged LoRA (I08)"
+    if transform == "untied-merge-cache-i10":
+        return "FP16 untied merged LoRA with sample-local prefix reuse (I10)"
     raise ValueError("Unregistered G1 inference transformation")
 
 
@@ -113,7 +115,8 @@ def attach_adapter(sample, settings):
     for layer in layers:
         layer.set_scale("default", alpha)
     sample.merge_receipt = None
-    if spec.get("inference_transform") == "untied-merge-i08":
+    transform = spec.get("inference_transform", "unmerged")
+    if transform in ("untied-merge-i08", "untied-merge-cache-i10"):
         from v208_merge_probe import merge_without_embedding_drift, tensor_hash
 
         before = tensor_hash(model.get_input_embeddings().weight)
@@ -123,6 +126,10 @@ def attach_adapter(sample, settings):
             raise ValueError("I08 merge changed the learned input function")
         sample.merge_receipt = {"input_embedding_sha256": after, "unchanged": True}
     sample.backend.model = model.eval()
+    if transform == "untied-merge-cache-i10":
+        from lifemate.cuda_cache import CudaPrefixCache
+
+        sample.backend.prefix_cache = CudaPrefixCache(exact_boundary=True)
     model.config.use_cache = True
     model.gradient_checkpointing_disable()
     sample.tensor_count = sum(p.numel() for p in model.parameters())
