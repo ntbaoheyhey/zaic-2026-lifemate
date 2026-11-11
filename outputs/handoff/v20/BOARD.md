@@ -101,3 +101,13 @@ DECIDED v20.5: repair I05 ignored enable_thinking=False with a pinned empty-thin
 This can change decision G1 immediate launch: check live account GPU quota and existing private input path while I04 is running;training and evaluation code already tested,so do not repeat runtime audits or prepare gated inputs before fixedG0 pass.
 
 DECIDED v20.5: prepare a smaller G1 hard cap because live12:29 quotas leave no account with12h (acc10 current10.492h while I04 running;acc9 current9.380h while I05 running). Choose2or3 complete epochs from measured I04 throughput within both fixed11h projection and available cap;waive the self-created3h cushion if needed,retain setup/save allowance. No partial-coverage workaround or launch before fixedG0 pass. Evidence:work/v206-g1-launch-readiness/decision.json.
+
+DECIDED v20.5: register user-supplied acc11/acc12/acc13 after unique identity and live quota checks (30h each); verify actual private input access and GPU availability before use. Direct scoped Viewer access may be granted to these user-authorized accounts while preserving private resources and existing group Editor rights. No broad sharing or limit change. Evidence:work/v206-accounts-11-13/quota.json.
+
+DECIDED v20.5: defer new-account GPU probes because live inventory verifies5runningGPU kernels,including4external n2sub jobs and I05-02;2external jobs shareacc5. Claims alone undercount live work. Preserve all external jobs,continue authorized read-only access checks and CPU work,and require live total<4 plus idle account before any GPU launch. Evidence:work/v206-accounts-11-13/active-details.json.
+
+This can change decision I04 recovery: inspect exact notebook wait timeout against the declared9000s and saved4820s wall result; reuse collected evidence, no repeated GPU execution.
+
+DECIDED v20.5: accept existing I04 terminal-diagnosis instead of treating the4820s bootstrap mismatch as a sufficient cause. Saved evidence already finds prior rank0/rank1 collective divergence, no continuation checkpoint, and1.155233h remaining; do not issue a blind restart or reset its budget. Evidence:work/v206-i04/terminal-diagnosis.json.
+
+DECIDED v20.5: acc11-13 integration complete after1656tests/33skips and Ruff645PASS;3/3direct privateG2 file reads match owner SHA256,90GPUh added. Keep CUDA verification pending until a live GPU slot is free;private access is source-specific. Existing G2 group Editor binding was absent and is now restored and verified. Evidence:work/v206-accounts-11-13/access.json.

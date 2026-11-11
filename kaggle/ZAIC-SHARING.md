@@ -13,3 +13,7 @@ Standing user instructions: 05/11/2026 scopes sharing to ZAIC and grants Editor 
 Verified implementation evidence: `outputs/kaggle/group-sharing-20261105-01/share_zaic_editor.py`, `share_records.py` and `REPORT.md` (179 private ZAIC resources; 1,432 cross-account reads). The scoped T039 follow-up and IAM receipts are in `outputs/v13-eng/zaic-sharing-rule-01/`. These are local ignored operational artifacts, not committed credentials or training data.
 
 TRAIN-only targets are allowed on private Kaggle by the separate user authorization at `outputs/handoff/v13/TRAIN-TARGET-AUTHORIZATION.json`. Evaluation labels from dev, validation and public remain excluded. Keep exact ticket/package review, fresh claims and source-access checks.
+
+## Additional authorized accounts, 11 November 2026
+
+The user explicitly added acc11–acc13 and requested private-data access without group membership. Grant scoped Viewer access directly to these authenticated users when a required source is not readable; verify metadata and an actual small-file read using each target account. Preserve privacy, ownership, all other principals and the standing competition group Editor permission. This authorizes access to required LifeMate sources, not unrelated resources or public release. New job inputs still need individual checks.

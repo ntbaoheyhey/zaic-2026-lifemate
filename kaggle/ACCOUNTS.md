@@ -1,3 +1,13 @@
+# Kaggle account pool — v20.6 update, 11 November 2026
+
+The user authorized acc11–acc13 in the current chat. All three authenticate as distinct accounts and each has 30.00 GPU hours remaining at 12:42 VN (90.00 added hours). The authorized pool is acc1–acc13. Credentials remain outside the repository with 0700 directories and 0600 token files; the ignored account map is updated.
+
+GPU runtime readiness for these three accounts is pending. Live inventory found four external GPU jobs plus I05-02, including two external jobs on acc5; launch no further GPU work until the live total is below four and the chosen account is idle. Preserve external jobs. Quota is not proof of a free GPU slot or private input access.
+
+Keep inputs private. User-authorized accounts outside the competition group can receive scoped Viewer access to required resources, followed by an actual read check; preserve existing principals and the competition group Editor permission. Verify every job's inputs separately. Recent v20 notebooks also carry sealed, approved train-only bundles directly, so group membership is not intrinsically required for that input path.
+
+Evidence: `work/v206-accounts-11-13/quota.json`, `inventory.json`, `active-details.json`, and `access.json`. No account identity or token belongs in tracked artifacts.
+
 # Kaggle account pool — current v18.1 status
 
 User authorization on 09 November 2026 extends the team pool to acc1–acc10. The two new credentials use the existing ignored account mapping and separate external credential directories, with directory mode 0700 and token mode 0600. No token or account identity is stored in tracked files.
