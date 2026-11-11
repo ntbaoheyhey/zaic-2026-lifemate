@@ -178,3 +178,7 @@ USER-APPROVED current chat: add acc14 and acc15; authenticated15unique accounts,
 | v20-acc15-gpu-smoke-01 | Newly authorized account can execute on T4 | CUDA operation/Internet,private/group Editor | 0.1 | PASS,COLLECTED;actual0.006859444h;remaining29.164322h |
 
 DECIDED v20.5: admit acc14/15 to the ready pool after2/2CUDA/private-group PASS and1669tests/33skips,RuffPASS. Acc14 inventory had one ancient no-ref placeholder dated2010-04-01;skip only that exact non-resource sentinel,check every real kernel and preserve external jobs. Combined53.188174h remain;no new training without preregistration.
+
+DECIDED v20.5: diagnose I08 with one private CPU-only mount probe on idle acc9,0GPUh,180s alarm/360s kernel cap. Source API lists exactly one B03 adapter and its config/README hashes match;the failed worker found no unique pinned directory without recording candidates. Test actual mounted paths/symlinks and all three file hashes before another GPU attempt;no training,model load or output-weight download. Evidence:work/v208-i08/b03-adapter-inventory.json and adapter-metadata-check.json.
+
+LAUNCHED I08 diagnostic: acc9 v20-i08-mount-cpu-01,private/group Editor verified,CPU-only0GPUh;preserve F1/F2/G1-B02.
