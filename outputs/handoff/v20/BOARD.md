@@ -217,7 +217,7 @@ DECIDED v20.5: launch I09 now onacc9,cap0.5h;CPU parity,1678tests/33skips,Ruff a
 
 DECIDED v20.5: I09 passes its registered train20 quality/runtime pilot;test joint I08+I09 on the same20train sources against retained successful I08 merged evidence before full held-out deployment. Both repairs recover+10points and remove2timeouts,so overlap may eliminate extra benefit;cap0.5h,no baseline rerun. Preserve running F1/G1-B02. Evidence:i09-cache-b-01-verdict/report.json and i08-merge-b-02-verdict/report.json.
 
-| I10 merge plus cache | Different measured overhead reductions may compose | train20>=66.785714,0errors/no extra timeouts,median>=10%faster than merged9.815577s | 0.5 | USER PRE-APPROVED v20.6;CPU PASS8.94e-8/exact greedy/embeddings/reset;sealed126pins PASS;1679tests/33skips,Ruff PASS;LAUNCHED acc9<=0.5h,liveRUNNING18:35VN |
+| I10 merge plus cache | Different measured overhead reductions may compose | train20>=66.785714,0errors/no extra timeouts,median>=10%faster than merged9.815577s | 0.5 | USER PRE-APPROVED v20.6;CPU PASS8.94e-8/exact greedy/embeddings/reset;sealed126pins PASS;1679tests/33skips,Ruff PASS;COMPLETE PASS:train20 66.785714 unchanged,0errors/timeouts;median9.815577->8.244418s(-16.01%);17/20reuse;0.091495h |
 
 DECIDED v20.5: launch I10 combined merge/cache onacc9 after CPU exact greedy/embedding/cache-reset parity,1679tests/33skips,Ruff and exact126pin notebook preflight. Compare only against retained merged20;cap0.5h. Input sources already pass actual mount/hash;fresh idle/quota claim still required. Evidence:work/v208-i10/cpu-parity.json and kaggle/jobs/v20-i10-merge-cache-b-01/cpu-preflight.json.
 
@@ -226,3 +226,5 @@ This can change decision G1 checkpoint acceptance: prepare a standalone full H15
 This can change decision G3 full-data epoch feasibility: inspect the active single-GPU trainer for unnecessary full-vocabulary loss materialization or resume-schedule resets using source code only while G1 runs. Do not repeat data/mask audits or change active jobs; any new training recipe still needs a registered short measured test.
 
 DECIDED v20.5: standalone G1 H150/A152 worker ready after1684tests/33skips and Ruff;use actual checkpoint receipts and source access before preparing/launching its3h evaluation. The trainer already selects only supervised logits and restores global optimizer/LR counters,so those two proposed causes do not justify changing active F1/G1. Evidence:work/v208-i10/g1-eval-readiness.json and trainer-review.json.
+
+DECIDED v20.5: I10 passes its preregistered train-only interaction gate;bind the measured merged+cached transform into the future G1 evaluator and receipts. Keep all H150/A152/public gates unchanged;do not modify or relaunch running F1/G1. Evidence:outputs/handoff/v20/i10-merge-cache-b-01-verdict/report.json.
