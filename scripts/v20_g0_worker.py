@@ -60,6 +60,10 @@ def main():
             from v2010_g3 import validate_start
 
             validate_start(plan, config)
+        if config.get("initiative") == "I18":
+            from v2010_tail import validate_start
+
+            validate_start(plan, config)
     with (work / "install.log").open("x") as log:
         subprocess.run(
             [

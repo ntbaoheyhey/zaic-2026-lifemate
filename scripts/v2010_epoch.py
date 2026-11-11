@@ -75,6 +75,7 @@ def decision(quality, context, collection, wall):
         "cap_pass": cap_pass,
         "continuation_eligible": state == "CONTINUE"
         and context["epoch"] == 1
+        and context["arm"] != "I18"
         and remaining > 1800,
         "g1_pass": cap_pass and full_pass,
         "g3_recipe_eligible": cap_pass and full_pass,

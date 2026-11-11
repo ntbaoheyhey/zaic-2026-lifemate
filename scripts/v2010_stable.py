@@ -14,7 +14,7 @@ from v20_train_core import cosine_lr
 from lifemate.run_io import atomic_json
 
 AUTHORIZATION = "USER-APPROVED v20.10"
-CAPS = {"S1": 43200, "S2": 43200, "S3": 28800, "S4": 43200}
+CAPS = {"S1": 43200, "S2": 43200, "S3": 28800, "S4": 43200, "I18": 43200}
 GUARD = {
     "sources": 800,
     "probe_samples": 20,
@@ -62,6 +62,10 @@ def fingerprint(config):
         "rank",
     )
     payload = {k: config[k] for k in keys}
+    if config.get("initiative") == "I18":
+        payload.update(
+            {k: config[k] for k in ("initiative", "prefix_support", "warm_start_spec")}
+        )
     if config.get("variant") == "G3":
         payload.update(
             {
@@ -83,6 +87,10 @@ def recipe(config, rows):
         from v2010_g3 import recipe as g3_recipe
 
         return g3_recipe(config, rows)
+    if config.get("fit_arm") == "I18":
+        from v2010_tail import recipe as tail_recipe
+
+        return tail_recipe(config, rows)
     arm = config.get("fit_arm")
     if arm not in CAPS or config.get("authorization") != AUTHORIZATION:
         raise ValueError("Require the current authorized stability arm")
