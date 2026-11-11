@@ -13,6 +13,11 @@ from lifemate.run_io import RunStore, atomic_json
 
 
 def locate_parent(input_root, contract, config):
+    if contract["next_position"]["epoch"] >= 1 and (
+        contract.get("epoch_one_gate") != "CONTINUE"
+        or len(contract.get("epoch_gate_sha256", "")) != 64
+    ):
+        raise ValueError("Epoch two requires its full local held-out gate")
     if (
         config["hard_wall_seconds"] > contract["remaining_seconds"]
         or config["hard_wall_seconds"] + contract["charged_seconds"]

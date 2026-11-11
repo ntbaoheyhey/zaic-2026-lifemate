@@ -133,10 +133,14 @@ def stage_asr(input_root, destination, pins):
 def validate_plan(plan):
     audio_only = plan.get("audio_only", False)
     expected = {"A152": 152} if audio_only else {"H150": 150, "A152": 152}
-    authorization = "USER-APPROVED v20.10" if audio_only else "USER-APPROVED v20.8"
+    authorizations = (
+        {"USER-APPROVED v20.10"}
+        if audio_only
+        else {"USER-APPROVED v20.8", "USER-APPROVED v20.10"}
+    )
     if (
         type(audio_only) is not bool
-        or plan.get("authorization") != authorization
+        or plan.get("authorization") not in authorizations
         or plan.get("training") is not False
         or plan.get("evaluation_labels_uploaded") is not False
         or plan.get("final_states_uploaded") is not False

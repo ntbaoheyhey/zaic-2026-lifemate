@@ -160,7 +160,7 @@ def score(plan_path, collected, root, output):
     return report
 
 
-def prepare_resume(repo, parent_plan, verdict, output):
+def prepare_resume(repo, parent_plan, verdict, output, *, epoch_verdict=None):
     from v208_prepare import seal
 
     repo, parent_plan, verdict, output = map(Path, (repo, parent_plan, verdict, output))
@@ -169,13 +169,24 @@ def prepare_resume(repo, parent_plan, verdict, output):
         verdict / "h20.json"
     ):
         raise ValueError("Saved guard verdict changed")
+    epoch_contract = {}
+    if report["epoch_complete"] and epoch_verdict is not None:
+        from v2010_epoch import resume_contract
+
+        epoch_contract = resume_contract(parent_plan, verdict, epoch_verdict)
+        report.update(epoch_contract)
     if (
         not report["continuation_eligible"]
         or report["guard_status"] != "CONTINUE"
-        or report["epoch_complete"]
+        or (report["epoch_complete"] and not epoch_contract)
     ):
         raise ValueError("Guard, full-epoch gate or budget forbids this continuation")
     plan = copy.deepcopy(json.loads(parent_plan.read_text()))
+    inherited_gate = {
+        key: plan.get("continuation", {})[key]
+        for key in ("epoch_one_gate", "epoch_gate_sha256")
+        if key in plan.get("continuation", {})
+    }
     config = encoded_json(plan, "bundle/config.json")
     cap = min(12600, report["remaining_seconds"])
     config.update(job=output.name, hard_wall_seconds=cap)
@@ -203,6 +214,18 @@ def prepare_resume(repo, parent_plan, verdict, output):
     plan["continuation"].update(
         parent_job=report["job"], decision_sha256=sha(verdict / "report.json")
     )
+    plan["continuation"].update(inherited_gate)
+    plan["continuation"].update(
+        {
+            key: value
+            for key, value in epoch_contract.items()
+            if key in ("epoch_one_gate", "epoch_gate_sha256")
+        }
+    )
+    for name in ("scripts/v2010_runtime.py",):
+        content = (repo / name).read_bytes()
+        plan["files"][name] = base64.b64encode(content).decode()
+        plan["pins"][name] = hashlib.sha256(content).hexdigest()
     return seal(plan, (repo / "scripts/v20_g0_worker.py").read_bytes(), output)
 
 
