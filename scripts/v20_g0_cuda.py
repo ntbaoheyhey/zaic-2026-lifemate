@@ -41,13 +41,14 @@ def loss_positions(labels):
     return [i - 1 for i in positions], [labels[i] for i in positions]
 
 
-def assistant_logits(model, row):
+def assistant_logits(model, row, *, forward_model=None):
     import torch
 
     positions, labels = loss_positions(row["labels"])
     device = model.get_input_embeddings().weight.device
     ids = torch.tensor(row["input_ids"], device=device)[None, :-1]
-    output = model(
+    forward = model if forward_model is None else forward_model
+    output = forward(
         input_ids=ids,
         # A Python index list stays device-neutral through Accelerate hooks.
         # The final hidden states can be on a different GPU from embeddings.
@@ -346,9 +347,7 @@ def evaluate(bundle, base, adapter, output, shard):
     train_rows = read_jsonl(bundle / "training.jsonl")
     # The initiative may mask history during training, never in the fixed G0
     # teacher metric. Keep the original complete assistant denominator.
-    train_rows = [
-        {**row, "labels": all_assistant_labels(row)} for row in train_rows
-    ]
+    train_rows = [{**row, "labels": all_assistant_labels(row)} for row in train_rows]
     eval_cfg = json.loads((bundle / "evaluation/config.json").read_text())
     settings = {
         "root": str(bundle / "evaluation/data"),
@@ -364,7 +363,15 @@ def evaluate(bundle, base, adapter, output, shard):
     watchdog = HardWatchdog(FittedGoldSample, settings, startup=600)
     try:
         watchdog.start()
-        for panel in ("teacher-forced", "train100", "h50", "a152-speed"):
+        panels = cfg.get(
+            "evaluation_panels", ["teacher-forced", "train100", "h50", "a152-speed"]
+        )
+        if panels not in (
+            ["teacher-forced", "train100", "h50", "a152-speed"],
+            ["teacher-forced", "train100", "h50"],
+        ):
+            raise ValueError("Fixed G0 teacher/train100/H50 panels must be retained")
+        for panel in panels:
             rows = (
                 [{"id": r["id"], "teacher_forced": r} for r in train_rows]
                 if panel == "teacher-forced"

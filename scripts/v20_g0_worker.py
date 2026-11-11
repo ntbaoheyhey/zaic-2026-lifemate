@@ -172,19 +172,41 @@ def main():
         PYTHONDONTWRITEBYTECODE="1",
     )
     script = stage / "scripts/v20_g0_cuda.py"
+    ddp = config.get("parallelism") == "ddp2"
+    if ddp and not (
+        phase == "G0"
+        and config.get("initiative") == "I04"
+        and 0 < plan["hard_wall_seconds"] <= 9000
+        and config["hard_wall_seconds"] == plan["hard_wall_seconds"]
+    ):
+        raise ValueError("Two-replica pilot exceeds its registered scope or cap")
     training_seconds = (
         min(plan["training_seconds"], deadline - time.monotonic() - 120)
         if phase == "G1"
+        else min(6400, deadline - time.monotonic() - 2400)
+        if ddp
         else min(3000, deadline - time.monotonic() - 1800)
     )
     if training_seconds < 120:
         raise RuntimeError("Setup consumed the bounded training budget")
+    train_command = (
+        [
+            sys.executable,
+            "-m",
+            "torch.distributed.run",
+            "--standalone",
+            "--nnodes=1",
+            "--nproc-per-node=2",
+            "--max-restarts=0",
+            str(stage / "scripts/v20_ddp_cuda.py"),
+        ]
+        if ddp
+        else [sys.executable, str(script), "train"]
+    )
     with (work / "training.log").open("x") as log:
         subprocess.run(
-            [
-                sys.executable,
-                str(script),
-                "train",
+            train_command
+            + [
                 "--bundle",
                 str(bundle),
                 "--base",
