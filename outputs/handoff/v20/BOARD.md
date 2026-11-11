@@ -511,7 +511,7 @@ DECIDED v20.10: twenty S3 probe inputs/initial states match fixed H150 exactly;t
 
 DECIDED v20.10: exact final-H20 reuse is ready after1786tests/40skips,Ruff,format and77-pin sealed fixture;training9b7a88e merged. Preserve20measured outcomes and run only130new gold plus152audio after actual epoch CONTINUE. No repeated tests/inference or relaxed gates. Evidence:work/v2010-s3-epoch/runtime-readiness.json.
 
-| I20 external native tool adapter | Broad API supervision may transfer without new training | H50>=64.866667,50complete,0errors,<=1timeout;full G1/public gates later | 1 | CPU PASS50/50 exact prompt/token parity,March2026 MIT/Apache/CC-BY evidence;runtime pending;no GPU |
+| I20 external native tool adapter | Broad API supervision may transfer without new training | H50>=64.866667,50complete,0errors,<=1timeout;full G1/public gates later | 1 | LAUNCHED acc17/zaic26-v20-i20-tool-h50-01;1h cap;183pins/1790tests PASS;private/group/source access verified |
 
 DECIDED v20.6: prepare I20 inference-only pilot from the pinned native Qwen3-2507 projection adapter after CPU eligibility PASS. Existing I10 merge requires a trained output head;this adapter has none,so preserve unchanged embeddings/head with safe projection-only merge and cache. No thinking-template repair,output-budget change,baseline rerun or training. Evidence:work/v2010-tool-transfer/feasibility.json.
 
