@@ -306,3 +306,9 @@ F1 required595successful updates across600source exposures to pass fitting. Accu
 The saved two-window decomposition contains67then79gold rows (of200);U2 decreases128to117. Native-gold mean loss itself rises0.617593to0.701871,masked-gold0.371270to0.615471. Balancing category counts cannot be claimed to repair within-category difficulty or underexposure.
 
 → Changes:do not prioritize order stratification as a demonstrated fix. Preserve the fixed guard and select the next initialization/recipe from completed S2/S3/I15 evidence;I17 remains the registered warm-start experiment. Evidence:`work/v2010-stability-diagnosis/composition-decision.json`.
+
+### G3 total-budget update — first completed guarded/audio measurements
+
+The prior length-aware one-epoch training forecast is9.9969h. Nine800-source segments at the observed S1/S4 outside-training cost add2.3808-2.4539h. Applying F1 corrected A152 mean15.8884seconds to634public samples adds2.7981h without public load/transfer. The planning total is15.1758-15.2489h;it is not a measured G3 result or a guaranteed lower bound. A passing model may change probe/public timing;batch/throughput can differ. The fixed12h cap remains.
+
+→ Changes:there is currently no demonstrated feasible G3 budget. Require a new forecast from the actual passing G1 arm before launch;prioritize its public evaluation and retain fallback. Do not silently reduce accepted data,assume a speedup or increase budget. Evidence:`work/v2010-g3-budget/forecast.json`.

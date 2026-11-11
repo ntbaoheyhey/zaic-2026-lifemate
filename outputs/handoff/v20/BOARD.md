@@ -400,7 +400,7 @@ DECIDED v20.10: I13 terminal INCOMPLETE does not meet its unchanged all1600-sour
 
 This can change decision F1 audio recovery and S-arm epoch evaluation: inspect the110input_error traces from the completed F1 A152 run and repair an identified input contract before any new GPU attempt. Preserve checkpoint,all outputs and numeric gates.
 
-| S2 | Lower LR with batch16 after I13 incomplete prefix | Same fixed v20.9 collapse/epoch/G1 gates | 12 | LAUNCHED acc16/v20-s2-seg01;3.5h segment;LR5e-5,accum16;private/group/input reads verified;I13 source gate not waived |
+| S2 | Lower LR with batch16 after I13 incomplete prefix | Same fixed v20.9 collapse/epoch/G1 gates | 12 | STOP guard576sources:H20=34.0/6timeouts/0errors;loss+28.7632percent;1.357284GPUh;no continuation or unchanged retry |
 
 DECIDED v20.10: F1 A152 input01 omitted382historical user WAVs for110samples;all110errors match exactly. Repair exporter and pre-GPU coverage check,retain every old artifact,create input02 with all511old files unchanged plus382missing WAVs,and rerun the same F1 checkpoint on the full fixed152panel. Two-hour diagnosed retry;no public,training or gate change. Use explicit input02 for future S-arm epoch prepare/score. Evidence:work/v2010-guard/audio-history-diagnosis.json,history-input-readiness.json.
 
@@ -448,3 +448,9 @@ This can change decision the conditional I18 continuation pilot: bind the retain
 | I18 retained-prefix completion | Learned I13 initialization plus new remaining coverage may avoid weak initial tool behavior | Existing guard,then fixed full G1/A152 gates;exact clean3267 coverage | 0 CPU;conditional4h pilot | CPU PASS1546+1721=3267,0repeats/held-out overlap;retained H20subset63.166667/1timeout;GPU waits for S2/S3 first verdicts;I13 remains INCOMPLETE |
 
 This can change decision G3 feasibility within12GPUh: combine the already-measured full-data training projection with now-completed guard segment overhead and corrected F1 audio throughput. Produce a bounded forecast,not a quality claim;do not rerender data or run a latency-only job. A launch still requires actual G1 PASS and feasible total training/guard/public budget.
+
+DECIDED v20.10: G3 remains conditional after total forecast15.18-15.25h exceeds12h when measured guard and audio overhead are included. This is a forecast across different checkpoints,not a definitive runtime verdict. Reforecast only from a passing G1 arm;retain its public/fallback path and never exceed the cap. Evidence:work/v2010-g3-budget/forecast.json.
+
+DECIDED v20.5: prepare and CPU-test only the I18 pilot runtime after its exact coverage contract passes;the condition on S2/S3 applies to the GPU launch,not reversible runtime preparation. Use a single1721-source tail epoch from retained I13 weights,fresh optimizer,unchanged800-source/loss/H20guard,then full clean H150/A152. No epoch2 or G3 launch is implied. Evidence:work/v2010-i18/coverage.json.
+
+DECIDED v20.10: retain S2 STOP because its6timeouts and28.7632percent loss rise fail the unchanged guard despite H20=34.0. Finish conditional I18 CPU runtime while S3/I15/I17 run;do not launch I18 until both S2/S3 first guards are noncontinuable. Evidence:outputs/handoff/v20/s2-seg01-verdict/report.json.
