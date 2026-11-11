@@ -197,6 +197,11 @@ def main():
 
         ids = selected_gold_ids(spec, ids)
         rows = [row for row in rows if row["id"] in set(ids)]
+    if "epoch_guard_reuse" in spec and args.mode == "gold":
+        from v2010_epoch_reuse import selected_gold_ids
+
+        ids = selected_gold_ids(spec, ids)
+        rows = [row for row in rows if row["id"] in set(ids)]
     config = runtime_config(spec["controller"])
     settings = {
         "root": str(args.bundle / "data"),
