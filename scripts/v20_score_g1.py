@@ -25,12 +25,11 @@ def gate(h150, a152):
     return "FALLBACK_PUBLIC" if h150["score"] >= 50 else "RETURN_G0_BUG"
 
 
-def score(collected, bundle, root, spec_path, output):
-    collected, bundle, root, spec_path, output = map(
-        Path, (collected, bundle, root, spec_path, output)
-    )
-    if output.exists():
-        raise ValueError("Never overwrite a checkpoint verdict")
+def measure_panels(collected, bundle, root, spec_path, names=("H150", "A152")):
+    """Measure requested panels without assigning a training or public gate."""
+    collected, bundle, root, spec_path = map(Path, (collected, bundle, root, spec_path))
+    if not names or len(set(names)) != len(names) or set(names) - {"H150", "A152"}:
+        raise ValueError("Require distinct registered held-out panels")
     spec = json.loads(spec_path.read_text())
     if sha(bundle / "manifest.json") != spec["evaluation_manifest_sha256"]:
         raise ValueError("Held-out manifest differs from the evaluation spec")
@@ -39,7 +38,7 @@ def score(collected, bundle, root, spec_path, output):
     raw = {r["id"]: r for r in read_jsonl(root / "train/train.jsonl")}
     runtime, catalog = load_runtime(root, "train"), tools_from_catalog(root, "train")
     result = {"spec_sha256": sha(spec_path), "alpha": spec["alpha"], "panels": {}}
-    for panel in ("H150", "A152"):
+    for panel in names:
         ids = manifest["panels"][panel]
         predictions = collected / f"{panel}.jsonl"
         measured = collect_panel([predictions], ids)
@@ -59,6 +58,14 @@ def score(collected, bundle, root, spec_path, output):
         result["panels"][panel] = rollout_metric(
             measured, ids, root, raw, catalog, runtime
         )
+    return result
+
+
+def score(collected, bundle, root, spec_path, output):
+    output = Path(output)
+    if output.exists():
+        raise ValueError("Never overwrite a checkpoint verdict")
+    result = measure_panels(collected, bundle, root, spec_path)
     result["status"] = gate(result["panels"]["H150"], result["panels"]["A152"])
     result["g3_recipe_eligible"] = result["status"] == "PASS"
     result["public_candidate"] = result["status"] in {"PASS", "FALLBACK_PUBLIC"}

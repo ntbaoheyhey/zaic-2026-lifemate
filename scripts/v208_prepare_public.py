@@ -37,6 +37,9 @@ def freeze_source(eval_plan, repo, output):
         "v208_g1_eval_worker.py",
         "v20_score_g1.py",
         "v20_score_g0.py",
+        "v2010_f1.py",
+        "v2010_stable.py",
+        "v20_model_download.py",
     ):
         relative = "scripts/" + name
         content = (repo / relative).read_bytes()
@@ -142,6 +145,9 @@ def prepare(root, reference_path, spec_path, repo, output, index, cap=14400):
         "v208_g1_eval_worker.py",
         "v20_score_g1.py",
         "v20_score_g0.py",
+        "v2010_f1.py",
+        "v2010_stable.py",
+        "v20_model_download.py",
     ):
         files["scripts/" + name] = (repo / "scripts" / name).read_bytes()
     files["reference.json"] = Path(reference_path).read_bytes()
