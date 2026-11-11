@@ -368,7 +368,7 @@ DECIDED v20.10: resume the merged user plan; preserve completed jobs and substan
 DECIDED v20.10: implement the mandatory collapse guard as resumable segments of at most800 sources, with optimizer/scaler/RNG/cursor retained remotely. Run the fixed20 H50 visible inputs with I10 before ending each segment; score only on the Mac, then require score>=30/timeouts<=4 and last200 loss<=1.25x running minimum before continuation. This preserves the no-evaluation-label upload rule. All segments and epoch evaluation count against the arm8h/12h cap; no source replay or schedule reset.
 
 | S1 | Batch16 stabilizes full G1 | Fixed v20.9 collapse/epoch/G1 gates | 12 | LAUNCHED acc17/zaic26-v20-s1-seg01-r02;segment cap3.5h;private/group/input read verified;fixed gates unchanged |
-| S3 | Gold+B1/B6 without masking isolates synthetic exposure | Same fixed gates | 8 | ERROR_BEFORE_TRAINING:HF429 metadata;0sources;retry only with bounded server-directed backoff;original receipts preserved |
+| S3 | Gold+B1/B6 without masking isolates synthetic exposure | Same fixed gates | 8 | LAUNCHED acc15/zaic26-v20-s3-seg01-r02;segment cap3.5h;private/group/input read verified;fixed gates unchanged |
 
 DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch tests and Ruff. Exact model/AdamW save-reload parity PASS. Seal S1 onacc17 and S3 onacc15; both have full-arm quota. Reserve acc12 for the<=0.25h F1-I10+ASR2 no-sample startup probe. Evidence:work/v2010-guard/readiness.json and work/v2010-resume/quota.json.
 
@@ -377,3 +377,5 @@ DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch
 | S4 | Ten-percent masking checks sensitivity versus S1 | Same fixed v20.9 collapse/epoch/G1 gates | 12 | PREPARING acc14;3267rows/327masked,quota24.023852h;S1/S3 launch first |
 
 DECIDED v20.10: repair observed HF429 with bounded Retry-After waits before S1/S3 new attempts;unchanged recipes/caps/guard,0sources previously trained. Repair audio source access under standing scoped-Viewer authorization before its first GPU attempt. Defer S4 until common downloader is fixed. This can change decision launch readiness.
+
+This can change decision first Qwen3-2507 public eligibility: prepare an A152-only entrypoint for retained F1-I10 epoch6 while startup CUDA is pending. Reuse the fixed audio bundle, checkpoint hashes and G1AudioSample; require actual startup PASS before preparation and A152>=34.393463/zero errors before public. Do not rerun existing F1 gold panels.
