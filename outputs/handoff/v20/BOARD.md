@@ -431,7 +431,7 @@ DECIDED v20.10: retain the exact S1 guard STOP after576sources;all three fixed l
 This can change decision I17 objective and GPU feasibility: validate exact memory-bounded sequential gradients for positive all-turn SFT plus current-trajectory preferences. Keep the unchanged positive-only arm as the control,all88fixed pairs,observations masked and EOS supervised;no new replay or manual audit.
 
 | I17-P | Witnessed-error preference plus matched all-turn SFT | Joint pilot:P H50>=50/S+3,train45>=S+5;zero errors,no extra H50timeouts;complete88pairs | 2 | LAUNCHED acc17/zaic26-v20-i17-p-01;segment cap2.0h;private/group/input read verified;fixed gates unchanged |
-| I17-S | Matched positive-only SFT control for I17-P | Same88pairs/22attempts/F1epoch6/45train+50H50;comparison required | 2 | CPU runtime PASS;acc10 source read PASS;fresh live claim/push pending |
+| I17-S | Matched positive-only SFT control for I17-P | Same88pairs/22attempts/F1epoch6/45train+50H50;comparison required | 2 | LAUNCHED acc10/zaic26-v20-i17-s-01;segment cap2.0h;private/group/input read verified;fixed gates unchanged |
 
 DECIDED v20.10: I17-P/S CPU runtime passes1771tests/40skips,Ruff and both sealed imports;traininga130506 merged. Launch matched88pair/22attempt arms from F1epoch6 on acc17/acc10 only after actual private source reads and live inventory/quota claims;2h each. Existing five jobs preserved. Evidence:work/v2010-i17/runtime-readiness.json.
 

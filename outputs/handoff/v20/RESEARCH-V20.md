@@ -302,3 +302,7 @@ The exact first576source IDs are shared by S1 and I13. S1 has36updates; I13 has5
 F1 required595successful updates across600source exposures to pass fitting. Accumulation16 gives only50updates per800-source guard. This suggests testing a previously fitted clean initialization and a smaller effective batch if current arms fail;it does not authorize relaxing the guard or continuing S1/I13. I17 already tests a small matched warm-start continuation.
 
 → Changes:interpretation and the next conditional recipe hypothesis. Does not change:running arms,guard thresholds,S1 STOP,I13 INCOMPLETE,G1/G3/public eligibility. Evidence:`work/v2010-stability-diagnosis/matched-s1-i13.json`,retained S1/I13 steps and F1 fit receipts.
+
+The saved two-window decomposition contains67then79gold rows (of200);U2 decreases128to117. Native-gold mean loss itself rises0.617593to0.701871,masked-gold0.371270to0.615471. Balancing category counts cannot be claimed to repair within-category difficulty or underexposure.
+
+→ Changes:do not prioritize order stratification as a demonstrated fix. Preserve the fixed guard and select the next initialization/recipe from completed S2/S3/I15 evidence;I17 remains the registered warm-start experiment. Evidence:`work/v2010-stability-diagnosis/composition-decision.json`.
