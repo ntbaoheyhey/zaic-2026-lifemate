@@ -33,6 +33,17 @@ def prepare(repo, pilot_job, verdict, projection, manifest_dir, output):
         raise ValueError("G0 verdict does not bind this pilot input")
     if projection["arm"] != arm:
         raise ValueError("Throughput belongs to the other base")
+    parallelism = old_config.get("parallelism", "layer-sharded")
+    if parallelism not in {"layer-sharded", "ddp2"}:
+        raise ValueError("Unknown pilot parallelism")
+    if projection.get("parallelism", "layer-sharded") != parallelism:
+        raise ValueError("Throughput must use the selected pilot parallelism")
+    if old_config.get("supervision", "all") != "all" or old_config.get(
+        "compact_json", False
+    ):
+        raise ValueError("Changed pilot objective/template needs explicit G1 support")
+    if parallelism == "ddp2" and arm != "G0-B":
+        raise ValueError("Two-replica fitting supports only the dense Qwen3 pilot")
     epochs = next(
         (
             n
@@ -66,6 +77,10 @@ def prepare(repo, pilot_job, verdict, projection, manifest_dir, output):
         "epochs": epochs,
         "projected_train_seconds": projection["projected_train_seconds"][str(epochs)],
         "hard_wall_seconds": 43200,
+        "parallelism": parallelism,
+        "global_batch_size": 2 if parallelism == "ddp2" else 1,
+        "supervision": "all",
+        "compact_json": False,
         "source_ids": [row["id"] for row in rows],
         "excluded_ancestry": manifest["excluded_ancestry"],
         "pilot_verdict": {
@@ -87,7 +102,7 @@ def prepare(repo, pilot_job, verdict, projection, manifest_dir, output):
     for name in (
         "scripts/v20_train_core.py",
         "scripts/v20_g0_cuda.py",
-    ):
+    ) + (("scripts/v20_ddp_cuda.py",) if parallelism == "ddp2" else ()):
         files[name] = base64.b64encode((repo / name).read_bytes()).decode()
     files["bundle/messages.jsonl"] = base64.b64encode(messages).decode()
     files["bundle/config.json"] = base64.b64encode(json.dumps(config).encode()).decode()
@@ -154,6 +169,8 @@ if code:raise RuntimeError('Preserve every completed epoch and partial checkpoin
         "arm": arm,
         "sources": len(rows),
         "epochs": epochs,
+        "parallelism": parallelism,
+        "global_batch_size": config["global_batch_size"],
         "projected_train_seconds": config["projected_train_seconds"],
         "estimate_hours": 12,
         "hard_wall_seconds": 43200,
