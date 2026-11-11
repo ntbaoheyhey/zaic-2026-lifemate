@@ -33,3 +33,11 @@ Ceiling: +10–25 points is speculative from enabling actual fitting; memory, co
 Cheapest test: CPU mathematical parity for averaged two-row gradients and coverage, then an integrated bounded fit pilot whose first longest-row step aborts safely if memory fails; no standalone speed-only run.
 Pass rule: unchanged G0 all501-target exact>=95% and train100 rollout>=85 with complete panels; full H50 descriptive, measured full-coverage G1 projection<=11h; no long training from CPU checks alone.
 GPU-h: CPU0; conditional pilot<=2.5h total including setup/evaluation, maximum3 diagnosed attempts within that same cap; USER PRE-APPROVED v20.6.
+
+## I05 — Transfer an already-trained multi-turn tool specialist
+Idea: measure FunReason-MT with our existing native controller and bounded generation before attempting further generic-base fitting; reuse the pinned eligibility evidence rather than repeat the earlier literature screen.
+Evidence: r29-funreason-mt-v2 Table2 reports4B multi-turn15.75 base/46.90 SFT/57.75 RL; r29-funreason-card is Apache2 and released October2025; cached tensor inventory4,411,424,256. New local evidence:A/B/I01/I03 all fail G0;I04 remains running. Paper/card numbers differ and do not predict LifeMate quality.
+Ceiling: +5–20 points is speculative; English training, long reasoning and weak OOD transfer may yield no gain under our30s budget.
+Cheapest test: CPU native-template/parser compatibility using missing tokenizer/config files only, then H50 gold with existing30s watchdog,16384context,256output tokens and no extra thinking prefix; no test/public inputs or model weights on the Mac.
+Pass rule: complete H50>=60 and zero execution errors within existing runtime limits; this only selects a candidate for bounded G0 fitting. G1 still requires the unchanged95%/85 G0 pass and measured<=11h projection; no promotion from H50.
+GPU-h: CPU0; conditional native H50 pilot<=0.75h including setup,maximum3 diagnosed attempts within that same cap; USER PRE-APPROVED v20.6.
