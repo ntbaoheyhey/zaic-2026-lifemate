@@ -314,3 +314,5 @@ DECIDED v20.5: launch I13 on idle acc16 after fresh inventory/quota and private 
 DECIDED v20.5: I13 acc16 dataset creation succeeded but immediate GetDatasetStatus returned403 before any GPU claim/push. Subsequent authenticated metadata/files/status confirm the same private dataset ready with its two expected files;resume the existing launch and share/read it,without recreating the input or retrying a GPU run. Evidence:work/v208-i13-lr/dataset-diagnosis.json.
 
 DECIDED v20.5: I13 first GPU attempt is submitted onacc16 after authenticated input read and private/groupEditor verification. The initial dataset-status403 resolved on the same dataset;no duplicate create or push. Exact1600-source prefix/5e-5/9801schedule/H50/I10,4h cap;G1 evaluation remains higher priority. Evidence:outputs/kaggle/v20-i13-lr-b-01/launch/privacy.json.
+
+DECIDED v20.5: I13 local scorer ready after1714tests/35skips and Ruff;use exact matched baseline and full H50 local replay to decide scaling,never a training-loss-only pass. Keep original G1/public gates. Evidence:work/v208-i13-lr/scorer-readiness.json.
