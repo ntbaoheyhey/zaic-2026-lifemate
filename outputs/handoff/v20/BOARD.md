@@ -300,3 +300,7 @@ DECIDED v20.5: reconcile acc17 readiness without another registration. The faile
 DECIDED v20.5: acc17 first private CUDA/Internet smoke is launched after resolving its preserved CPU-only draft;0.1h cap and competition-group Editor verified. Latest token is the same registered acc17;keep17accounts. I12 completed and was collected22:48VN for1.223887h;proceed to exact local replay/manual acceptance while G1 evaluation runs.
 
 DECIDED v20.5: I12 passes its unchanged local/manual data gate but yields no novel action sequence:127/400accepted,36unique sources,manual20/20;all36already present as G3 gold. Preserve accepted evidence and candidate04=6980rows without duplicating easy successes. Do not spend on unchanged rejection sampling;prioritize the pending G1 held-out verdict. Evidence:outputs/handoff/v20/i12-rejection-b-01-verdict/decision.json.
+
+DECIDED v20.5: saved G1 loss chronology justifies an optimizer/precision review before selecting continuation. Gold quarterly loss0.759/1.915/3.185/2.442 and U2loss0.044/1.413/1.915/1.146 rise together despite only7total skipped steps. Treat lower-LR stabilization as a hypothesis,not a gate verdict;keep full H150/A152 evaluation running. Evidence:work/v208-g1-recovery/epoch1-loss-diagnosis.json.
+
+DECIDED v20.5: acc17 CUDA/Internet T4x2 PASS23:00VN,private/groupEditor verified,29.9919975h remain after0.0080025h. Retain17account pool;no duplicate account or repeated readiness probe. Existing CPU draft is preserved;check private sources for each future job.
