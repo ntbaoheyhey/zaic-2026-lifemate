@@ -40,6 +40,7 @@ def main():
         "I08": (2700, "v208_merge_probe.py"),
         "I09": (1800, "v208_cache_probe.py"),
         "I10": (1800, "v208_cache_probe.py"),
+        "F1-I10": (9000, "v208_fit_recheck.py"),
     }
     cap, probe = probes.get(plan.get("initiative"), (0, ""))
     if (
@@ -117,6 +118,31 @@ def main():
         sha(base / name) != expected for name, expected in plan["base_pins"].items()
     ):
         raise ValueError("Inference base differs from the trained B03 base")
+    if plan["initiative"] == "F1-I10":
+        sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
+        from v20_train_core import render_trajectory
+
+        bundle = stage / "bundle"
+        config = json.loads((bundle / "config.json").read_text())
+        messages = [
+            json.loads(line)
+            for line in (bundle / "messages.jsonl").read_text().splitlines()
+        ]
+        if sorted(r["id"] for r in messages) != sorted(config["source_ids"]):
+            raise ValueError("Retained F1 source coverage changed")
+        rendered = []
+        for row in messages:
+            tokens = render_trajectory(row["messages"], row["tools"], tokenizer)
+            rendered.append(
+                {
+                    "id": row["id"],
+                    "first_current_message": row["first_current_message"],
+                    **tokens,
+                }
+            )
+        (bundle / "training.jsonl").write_text(
+            "".join(json.dumps(row) + "\n" for row in rendered)
+        )
     receipt = {
         "job": plan["job"],
         "model": plan["model"],

@@ -397,6 +397,26 @@ class FittedGoldSample(CudaSubmissionSample):
         }
 
 
+def evaluation_runtime(cfg, settings, output):
+    """Only an explicit retained-checkpoint evaluation may adopt measured I10."""
+    transform = cfg.get("inference_transform", "unmerged")
+    if transform == "unmerged":
+        return FittedGoldSample, settings, "FP16 base + unmerged FP32 LoRA"
+    if not (
+        transform == "untied-merge-cache-i10"
+        and cfg.get("authorization") == "USER-APPROVED v20.8"
+        and cfg.get("evaluation_only") is True
+    ):
+        raise ValueError("Unapproved fit-checkpoint inference transform")
+    from v208_cache_probe import MergedCachedProbeSample
+
+    return (
+        MergedCachedProbeSample,
+        {**settings, "merge": True, "startup_receipt": str(output / "startup.jsonl")},
+        "FP16 untied I08 merge + sample-local I09 cache (I10)",
+    )
+
+
 def evaluate(bundle, base, adapter, output, shard, *, panels=None, num_shards=2):
     cfg = json.loads((bundle / "config.json").read_text())
     visible = {
@@ -418,7 +438,8 @@ def evaluate(bundle, base, adapter, output, shard, *, panels=None, num_shards=2)
         "cuda_dtype": "float16",
     }
     output.mkdir(parents=True, exist_ok=False)
-    watchdog = HardWatchdog(FittedGoldSample, settings, startup=600)
+    sample, settings, stack = evaluation_runtime(cfg, settings, output)
+    watchdog = HardWatchdog(sample, settings, startup=600)
     try:
         watchdog.start()
         panels = panels or cfg.get(
@@ -443,7 +464,7 @@ def evaluate(bundle, base, adapter, output, shard, *, panels=None, num_shards=2)
                 {
                     "panel": panel,
                     "mode": "gold",
-                    "stack": "FP16 base + unmerged FP32 LoRA",
+                    "stack": stack,
                     "status": "running",
                 },
                 [r["id"] for r in rows],
