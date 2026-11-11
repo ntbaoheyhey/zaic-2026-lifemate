@@ -147,3 +147,5 @@ DECIDED v20.8: G1-B uses a resumable epoch-one job boundary because H150/A152 la
 DECIDED v20.8: launch F1 on acc12 (6h), F2 on acc10 (4h), G1-B on acc11 (12h); fresh quotas at14:01VN are29.992569/10.492254/29.992266h. Acc11 ASR2 scoped private read verified. Use full native JSON, one visible GPU/process and exact outer deadlines; final rollout time reserved within each cap.
 
 LAUNCHED v20.8: F1 v20-f1-b-01 on acc12; live RUNNING 2026-11-11T14:22:13.521471+07:00; private/group Editor verified; cap 6.0h; one visible GPU/process; next status14:35VN. Evidence: outputs/kaggle/v20-f1-b-01/launch/privacy.json.
+
+LAUNCHED v20.8: F2 v20-f2-b-01 on acc10; live RUNNING 2026-11-11T14:22:13.521471+07:00; private/group Editor verified; cap 4.0h; one visible GPU/process; next status14:35VN. Evidence: outputs/kaggle/v20-f2-b-01/launch/privacy.json.
