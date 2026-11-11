@@ -16,6 +16,15 @@ from lifemate.data import read_jsonl
 from lifemate.run_io import RunStore
 
 
+def inference_stack(spec):
+    transform = spec.get("inference_transform", "unmerged")
+    if transform == "unmerged":
+        return "FP16 base plus unmerged FP32 LoRA"
+    if transform == "untied-merge-i08":
+        return "FP16 base with explicitly untied merged LoRA (I08)"
+    raise ValueError("Unregistered G1 inference transformation")
+
+
 def sha(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -89,6 +98,7 @@ def attach_adapter(sample, settings):
     from peft.tuners.lora.layer import LoraLayer
 
     spec = settings["fit_spec"]
+    inference_stack(spec)
     alpha = spec["alpha"]
     if alpha not in (0.5, 0.75, 1.0):
         raise ValueError("Use the registered G1 interpolation values")
@@ -102,6 +112,16 @@ def attach_adapter(sample, settings):
         raise ValueError("No trained LoRA layers loaded")
     for layer in layers:
         layer.set_scale("default", alpha)
+    sample.merge_receipt = None
+    if spec.get("inference_transform") == "untied-merge-i08":
+        from v208_merge_probe import merge_without_embedding_drift, tensor_hash
+
+        before = tensor_hash(model.get_input_embeddings().weight)
+        model = merge_without_embedding_drift(model)
+        after = tensor_hash(model.get_input_embeddings().weight)
+        if before != after:
+            raise ValueError("I08 merge changed the learned input function")
+        sample.merge_receipt = {"input_embedding_sha256": after, "unchanged": True}
     sample.backend.model = model.eval()
     model.config.use_cache = True
     model.gradient_checkpointing_disable()
@@ -125,6 +145,8 @@ class G1GoldSample(CudaSubmissionSample):
     def __call__(self, row, publish):
         result = super().__call__(row, publish)
         result["trace"].update(fit_receipt=self.fit_receipt, fit_alpha=self.fit_alpha)
+        if self.merge_receipt is not None:
+            result["trace"]["merge_receipt"] = self.merge_receipt
         return result
 
 
@@ -136,6 +158,8 @@ class G1AudioSample(CudaAudioSample):
     def __call__(self, row, publish):
         result = super().__call__(row, publish)
         result["trace"].update(fit_receipt=self.fit_receipt, fit_alpha=self.fit_alpha)
+        if self.merge_receipt is not None:
+            result["trace"]["merge_receipt"] = self.merge_receipt
         return result
 
 
@@ -149,6 +173,7 @@ def main():
     if args.output.exists():
         raise ValueError("Never repeat an existing checkpoint evaluation")
     spec = json.loads(args.spec.read_text())
+    stack = inference_stack(spec)
     verify_fit_checkpoint(args.training, args.base, spec)
     rows, bundle = evaluation_rows(args.bundle, args.mode, spec)
     panel = "H150" if args.mode == "gold" else "A152"
@@ -184,7 +209,7 @@ def main():
         "fit_receipt": hashlib.sha256(
             json.dumps(spec, sort_keys=True).encode()
         ).hexdigest(),
-        "stack": "FP16 base plus unmerged FP32 LoRA",
+        "stack": stack,
         "status": "running",
     }
     watchdog = HardWatchdog(
