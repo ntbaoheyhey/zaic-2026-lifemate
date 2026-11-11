@@ -288,3 +288,5 @@ DECIDED v20.5: launch the prepared G1-B02 standalone evaluation on owning acc11 
 DECIDED v20.5: actual private G1 dataset inventory exposes five flattened basenames,so preserve receipts and reconstruct the pinned checkpoint tree only in Kaggle temporary storage. Initial launch preflight stopped before any dataset or GPU mutation;repair the worker and retest before sealing03. No checkpoint,controller or numerical gate change. Evidence:outputs/kaggle/v20-g1-b02-i10-eval-02/launch/checkpoint-files.private.json.
 
 DECIDED v20.5: acc16 CUDA readiness PASS at22:22VN;29.992638GPUh remain after0.007362h probe. Retain16accounts with one job/account and per-source access checks;do not repeat smoke.
+
+DECIDED v20.5: launch G1-B02-I10 preparation03 after repaired flat-source staging passes1708tests/35skips,Ruff and588pin bootstrap. Preparations01/02 consumed0GPU;the first actual evaluation uses the same checkpoint/alpha1/I10/controller and3h cap within parent12. Evidence:work/v208-g1-recovery/staging-readiness.json.
