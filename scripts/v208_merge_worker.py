@@ -65,6 +65,7 @@ def probe_spec(plan):
         "I11": (2700, "v208_liger_probe.py"),
         "I12": (10800, "v208_rejection.py"),
         "I19": (3600, "v2010_demo_probe.py"),
+        "I20": (3600, "v2010_tool_transfer.py"),
     }
     cap, probe = probes.get(plan.get("initiative"), (0, ""))
     if (
@@ -103,7 +104,11 @@ def main():
             raise ValueError("Sealed input changed")
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes(content)
-    adapter = locate_adapter(Path("/kaggle/input"), plan["adapter_sha256"])
+    adapter = (
+        None
+        if plan["initiative"] == "I20"
+        else locate_adapter(Path("/kaggle/input"), plan["adapter_sha256"])
+    )
     packages = [key + "==" + value for key, value in plan["packages"].items()]
     if plan["initiative"] == "I11":
         packages.remove("liger-kernel==0.8.5")
@@ -145,12 +150,22 @@ def main():
     from transformers import AutoTokenizer
 
     base = stage / "base"
-    snapshot_download(
-        plan["model"]["base_model"],
-        revision=plan["model"]["base_revision"],
-        local_dir=base,
-        allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
-    )
+    if plan["initiative"] == "I20":
+        sys.path.insert(0, str(stage / "scripts"))
+        from v20_model_download import download_model
+        from v2010_tool_transfer import validate_source
+
+        validate_source(plan)
+        download_model(plan["model"], base, deadline - 120)
+        download_model(plan["adapter_source"], stage / "external", deadline - 120)
+        adapter = locate_adapter(stage / "external", plan["adapter_sha256"])
+    else:
+        snapshot_download(
+            plan["model"]["base_model"],
+            revision=plan["model"]["base_revision"],
+            local_dir=base,
+            allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
+        )
     tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
     if (
         hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()
@@ -200,6 +215,7 @@ def main():
         "evaluation_labels_uploaded": False,
         "final_states_uploaded": False,
         "single_gpu_per_process": True,
+        "adapter_source": plan.get("adapter_source"),
     }
     (work / "input-provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")
     env = dict(
