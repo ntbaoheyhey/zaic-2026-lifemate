@@ -493,7 +493,7 @@ DECIDED v20.10: retain ASR2 after new context-quality evidence; the current visi
 
 This can change decision a new inference-quality pilot on the retained Qwen3-2507 checkpoint: assess training-only retrieved demonstrations using existing native support and primary small-model tool-use evidence. This is distinct from closed per-demo filters and old Qwen3.5 selectors;require clean ancestry,existing30s/context limits and a fixed paired quality gate before GPU. No public inputs or repeated training.
 
-| I19 | Existing clean MMR examples transfer to retained Qwen3-2507 | H50>=64.866667,complete50,0errors,no extra timeouts;CPU provenance first | 1 | LAUNCHED acc16/zaic26-v20-i19-demo-h50-01;segment cap1.0h;private/group/input read verified;fixed gates unchanged |
+| I19 | Existing clean MMR examples transfer to retained Qwen3-2507 | H50>=64.866667,complete50,0errors,no extra timeouts;CPU provenance first | 1 | FAIL H50=38.761905 versus61.866667;8/1timeouts,0errors;0.398973GPUh;no scale |
 
 DECIDED v20.10: S3 first800-source guard CONTINUE:H20=35.666667/1timeout/0errors,loss+2.497percent,2.958151GPUh. Resume exact retained state within8h;I18 remains conditional. Evidence:outputs/handoff/v20/s3-seg01-r02-verdict/report.json.
 
@@ -511,10 +511,12 @@ DECIDED v20.10: twenty S3 probe inputs/initial states match fixed H150 exactly;t
 
 DECIDED v20.10: exact final-H20 reuse is ready after1786tests/40skips,Ruff,format and77-pin sealed fixture;training9b7a88e merged. Preserve20measured outcomes and run only130new gold plus152audio after actual epoch CONTINUE. No repeated tests/inference or relaxed gates. Evidence:work/v2010-s3-epoch/runtime-readiness.json.
 
-| I20 external native tool adapter | Broad API supervision may transfer without new training | H50>=64.866667,50complete,0errors,<=1timeout;full G1/public gates later | 1 | LAUNCHED acc17/zaic26-v20-i20-tool-h50-01;1h cap;183pins/1790tests PASS;private/group/source access verified |
+| I20 external native tool adapter | Broad API supervision may transfer without new training | H50>=64.866667,50complete,0errors,<=1timeout;full G1/public gates later | 1 | ERROR before model load:missing src import path;0.020778GPUh;diagnosed repair pending |
 
 DECIDED v20.6: prepare I20 inference-only pilot from the pinned native Qwen3-2507 projection adapter after CPU eligibility PASS. Existing I10 merge requires a trained output head;this adapter has none,so preserve unchanged embeddings/head with safe projection-only merge and cache. No thinking-template repair,output-budget change,baseline rerun or training. Evidence:work/v2010-tool-transfer/feasibility.json.
 
 DECIDED v20.10: I20 runtime ready after1790tests/41optional skips,4CPU Torch projection-merge tests,Ruff and183-pin sealed import/bootstrap/state checks;traininga31736c merged. Launch acc17/v20-i20-tool-h50-01<=1h after actual pinned-source read and live quota/inventory claim;no baseline rerun or training. Evidence:work/v2010-tool-transfer/runtime-readiness.json.
 
 This can change decision I18 scheduling: compare the actual passing S3 first guard with retained I13 initialization and inspect the prepared launch condition. The first S3 H20 is35.666667 while the same retained I13 subset is63.166667;both have1timeout. Determine whether a parallel bounded continuation can measure a distinct useful candidate sooner without delaying S3 or changing any numerical guard. Do not recast S3 CONTINUE or I13 INCOMPLETE.
+
+DECIDED v20.10: close I19 H50=38.761905/8timeouts. Repair I20 early import path and test the actual isolated worker before distinct retry;retain fixed1h/H50 gates. Evidence:outputs/handoff/v20/i19-demo-h50-01-verdict/report.json and I20 collection/log.
