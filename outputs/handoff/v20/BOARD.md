@@ -332,3 +332,5 @@ DECIDED v20.5: G1 public runtime is CPU-ready after1722tests/35skips,Ruff and is
 This can change decision next full-fit recipe: inspect the existing function/parameter masking contract and its focused fixtures because masking is introduced for30% of G1 but absent from the passed G0 fit. Test only a concrete code-level mismatch if found;do not repeat a frozen-data census or launch an unmasked arm without evidence. Preserve running G1/I13.
 
 DECIDED v20.5: retain17accounts because the latest supplied token exactly matches acc17;live authentication00:29VN confirms29.9919975h/0reserved. Preserve passed CUDA/private-group readiness without another registration or GPU probe. Evidence:work/v208-resume-0030/account.json.
+
+DECIDED v20.5: retain existing30percent masking after focused code review and6fixture tests find no actionable schema/call/ASK mismatch. Do not infer masking quality or launch an unmasked arm;preserve G1/I13. Evidence:work/v208-mask-contract/decision.json.
