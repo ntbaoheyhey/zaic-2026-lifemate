@@ -14,7 +14,7 @@
 | G2-trajectories-01 | Scale verified G2-c component:200fresh multi-call parents;prior23accepted/15distinct | Existing state hash,replay,no-unrequested-writes;only accepted rows | 2 within batch2 cap4 | COMPLETE VERIFIED200/200;119accepted/81rejected by unchanged state/replay/write checks;106pinsPASS;actual1.648221h<=2;all119 added to accepted assembly02 |
 | G2-dependency50 | Revised by R-1: observation-linked cross-app arguments; r28-magnet-v1/r28-toolacemt-v1; potential>=5 unmeasured | Existing execution/replay/family checks; manual>=18/20 | 0 | PASS50/50 execute/replay;manual20/20;five conditional writes/five no-writes;code1620tests/Ruff PASS;retain50 |
 | Track-A | Better Vietnamese ASR improves slot retention | CER <=9.9%; name/text and numbers no worse than ASR2 | 0 | 534clip FAIL: Zipformer12.2351%, PhoWhisper-small20.6803%, medium16.9718%, turbo20.1379%; retain ASR2 |
-| G3 | Full-data winning recipe improves public | G1 held-out pass; public promotion and S2; zero errors | 12 | LOCAL candidate03=6950rows/gold1545;2085masked;both renders PASS via6899cached+51changed;A17.833024M/B17.040306Mtokens;G1 pass required;no freeze/launch |
+| G3 | Full-data winning recipe improves public | G1 held-out pass; public promotion and S2; zero errors | 12 | LOCAL candidate04=6980rows/gold1545;2094masked;both renders PASS via6948cached+32changed;A17.882756M/B17.086468Mtokens;G1 pass required;no freeze/launch |
 
 G0-BUG static evidence: outputs/handoff/v20/g0-bug-static-01 (three decoded sources per base).
 1. loss_mask: All decoded assistant targets and im_end supervised; prompt and observations masked.
@@ -93,3 +93,5 @@ DECIDED v20.5: reject I05 native specialist transfer at the fixed H50 gate;all50
 DECIDED v20.5: retain I07 paired anchors by reference and admit only30new tasks;20 unique-match sides exactly match accepted I06 semantics. This avoids duplicate weighting without changing data gates. Evidence:g2-ambiguity50-01/existing-anchors.json.
 
 This can change decision G3 mixture readiness: extend candidate03 with30accepted I07tasks via cached gold/render rows;no old replay and no training authorization.
+
+This can change decision I05 retry: inspect pinned template and saved timing evidence for a concrete inference-contract defect;all50native rows timed out before a committed call. Original0.75h total cap remains,unused0.387431h.
