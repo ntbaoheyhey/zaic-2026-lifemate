@@ -95,3 +95,5 @@ DECIDED v20.5: retain I07 paired anchors by reference and admit only30new tasks;
 This can change decision G3 mixture readiness: extend candidate03 with30accepted I07tasks via cached gold/render rows;no old replay and no training authorization.
 
 This can change decision I05 retry: inspect pinned template and saved timing evidence for a concrete inference-contract defect;all50native rows timed out before a committed call. Original0.75h total cap remains,unused0.387431h.
+
+DECIDED v20.5: repair I05 ignored enable_thinking=False with a pinned empty-think suffix, then one same-H50 attempt capped0.38h;prior0.362569h+reserved0.38h=0.742569h<original0.75h. CPU501/501 prefixes preserve every input and add only4tokens. This diagnoses a rendering-contract defect, not the timeout cause; bounded token telemetry will distinguish prefill from generation. Preserve30s/256tokens and fixedH50>=60/zeroerror gate;no training. Evidence:work/v206-i05-timeout/diagnosis.json.
