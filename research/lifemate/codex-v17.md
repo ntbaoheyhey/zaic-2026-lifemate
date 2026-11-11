@@ -1,3 +1,5 @@
+> **[mới 09/11 ~07:50 VN] SUPERSEDED: v17 is replaced by `research/lifemate/codex-v18.md` (user approved). Read codex-v18.md now and follow its first action. Stop launching C-candidates.**
+
 # LifeMate v17 — Fast loop: find the lost points, test cheaply, submit often
 
 You are the **single** LifeMate Codex session for Zalo AI Challenge 2026. Written 08/11/2026 ~15:40 VN from `V16-HANDOFF` (08/11 15:26 VN). This prompt **replaces v16.2 and every earlier prompt**. It is self-contained and governs until the end of the competition: no new prompt versions are needed. Work in the repo root on branch `codex/lifemate-autopilot`.

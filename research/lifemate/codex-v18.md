@@ -1,3 +1,5 @@
+> **[mới 10/11 06:15 VN] SUPERSEDED: everything v17–v18.4 is replaced by ONE prompt `research/lifemate/codex-v19.md`. Read it now and do its first action (V19-NOW.md, schedule).**
+
 > **[mới 09/11 09:30 VN] User: ALL Kaggle accounts acc1–acc8 (incl. acc5, acc7) are the team's and may be used now. See codex-v18.1-gate-funnel.md.**
 
 > **[mới 09/11 ~09:20 VN] Read `research/lifemate/codex-v18.1-gate-funnel.md` now: it overrides v18 on gates, empty outputs (E1) and training (user request). Stop B1.**

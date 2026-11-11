@@ -1,3 +1,5 @@
+> **[mới 10/11 06:15 VN] SUPERSEDED: everything v17–v18.4 is replaced by ONE prompt `research/lifemate/codex-v19.md`. Read it now and do its first action (V19-NOW.md, schedule).**
+
 > **[mới 09/11 20:45 VN] Read `research/lifemate/codex-v18.2-unblock.md` NOW: it overrides v18/v18.1 (W1 public files tonight, cancel W1/soup S1, S2 = disaster switch, S1 v2 rewrite, no idle accounts).**
 
 # LifeMate v18.1 — Screening funnel: kill bad ideas cheaply, train full only for winners

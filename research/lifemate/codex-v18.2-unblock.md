@@ -1,3 +1,5 @@
+> **[mới 10/11 06:15 VN] SUPERSEDED: everything v17–v18.4 is replaced by ONE prompt `research/lifemate/codex-v19.md`. Read it now and do its first action (V19-NOW.md, schedule).**
+
 # LifeMate v18.2 — Unblock: measure W1 on public tonight, make S1 fast, no idle accounts
 
 Addendum to `codex-v18.md` + `codex-v18.1-gate-funnel.md` (09/11 ~20:45 VN, user asked for a direction check). **Where they differ, this file wins.** Messages to the user in Vietnamese.
