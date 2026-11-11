@@ -77,3 +77,9 @@ DECIDED v20.5: start I06 paired-state CPU pilot because generator code leaves re
 DECIDED v20.5: I06 negative controls compare full simulator state as well as canonical hash; kit canon deliberately omits free-text content/title, so hash-only controls cannot test contact-to-note or note-to-SMS. This repairs our experiment assertion before data acceptance; fixed G2 execution/replay/manual gates unchanged. Evidence: train kit utils.canon and the pair10 unit fixture.
 
 DECIDED v20.5: reconcile existing assembly03 without regeneration;all5316previous rows and21source pins match. This can change decision G3 mixture readiness: prepare candidate03 from accepted50I06 rows using cached gold and previous renders;no training or gate bypass.
+
+This can change decision G1 recovery: determine whether source-normalized sparse assistant loss overweights terminal-only turns and whether an action-balanced objective has stronger evidence than another base swap. Use existing train-only outputs/code and primary-source loss-scaling evidence;no rerun of static mask checks or public data.
+
+DECIDED v20.5: retain all-turn source-mean objective after CPU loss-weight experiment;8.688x terminal coefficient difference is not a causal or quality result. Evaluate I04 before any new objective pilot;no I01 budget reset. Evidence:work/v206-loss-research/decision.json.
+
+This can change decision G2 observation coverage: inspect kit-only search/clarification contracts for paired ambiguous and unambiguous entities. Existing I06 covers copying and threshold branches but not post-read clarification.
