@@ -98,3 +98,11 @@ Ceiling: +5–10points is speculative from training on successful model-induced 
 Cheapest test: CPU prepare100 hash-selected clean gold sources outside F1/A152/H150/T100 ancestry,visible inputs only,then400 sampled rollouts on the retained F1 checkpoint with I10;no public/private test inputs.
 Pass rule: keep only locally verified full state/call score1 with zero execution errors and no unrequested writes;require>=30 distinct accepted sources and the existing hash-selected manual audit>=18/20 before data inclusion. This is data eligibility,not a G1/G3/public pass.
 GPU-h: CPU0;conditional inference-only pilot<=3h,one GPU/process,K=4 with independent environments per training rollout,30s each;no checkpoint download to Mac;USER PRE-APPROVED v20.6.
+
+## I13 — Stabilize the full-data fit before training longer
+Idea: test LR5e-5 on exactly the first1600 sources of G1-B02,holding native JSON,all-turn supervision,rank64,masking,initialization,order and the9801-update schedule fixed.
+Evidence: G1 source1401–1500/1501–1600 mean losses5.1801/4.0981 after earlier100-row means0.18–0.54;gold and U2 degrade together. FP32 adapters/AdamW,unscale-before-clip and finite-scale skips are recorded correctly;LR is a hypothesis,not an established cause.
+Ceiling: +10–25points is speculative from recovering learned behavior before the full G1 gate;rank above new data generation because I12 yielded0novel trajectories.
+Cheapest test: CPU exact-prefix/hash/held-out exclusion contract,then one single-T4 matched-prefix fit plus retained fixed H50 evaluation using I10;compare with saved baseline logs without rerunning the control.
+Pass rule: complete all1600sources;last200 mean loss<=50% of paired baseline4.6391;full H50>=50 with zero execution errors under30s. Pass only authorizes the normal bounded full-fit attempt;G1>=60/A152>=34.393463 and promotion unchanged.
+GPU-h: CPU0;conditional pilot<=4h including setup/training/H50;no intermediate weights on Mac;USER PRE-APPROVED v20.6.
