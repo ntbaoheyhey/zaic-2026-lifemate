@@ -281,7 +281,7 @@ DECIDED v20.5: recover G1-B02 complete epoch1 (3267sources,3260updates/7skips,6.
 
 DECIDED v20.5: use the already-measured B03 private dataset transport for ERROR-parent G1 checkpoint recovery on its owning acc11,with exact provenance/epoch receipt/adapter hashes and no Mac weight files. Preserve the checkpoint directory tree;do not copy optimizer or labels. Evidence:work/v208-resume-2052/g1-transport-plan.json and work/v208-i08/dataset-transfer/transfer.json.
 
-| G1-B02-I10 epoch1 | Recover the completed epoch after ASR staging failure | Early H150>=45 and zero A152 errors;full G1>=60/34.393463 unchanged | 3 within parent12 | Prepared02 with original no-demo contract;five-file private transfer PASS;exact bootstrap/source access and acc11 live claim next |
+| G1-B02-I10 epoch1 | Recover the completed epoch after ASR staging failure | Early H150>=45 and zero A152 errors;full G1>=60/34.393463 unchanged | 3 within parent12 | LAUNCHED acc11 preparation03;flat checkpoint repaired;1708tests/35skips,Ruff/588pins PASS;private/group/source reads verified;full H150/A152 pending |
 
 DECIDED v20.5: launch the prepared G1-B02 standalone evaluation on owning acc11 after exact sealed bootstrap and source-access checks;the measured private dataset transport preserves all five checkpoint paths/hashes. Reuse passed I10 and repaired ASR symlinks. Evaluation cap3h plus original6.062979h stays below12h;no new training or numerical gate change. Evidence:work/v208-g1-recovery/dataset-transfer/transfer.json.
 
@@ -290,3 +290,11 @@ DECIDED v20.5: actual private G1 dataset inventory exposes five flattened basena
 DECIDED v20.5: acc16 CUDA readiness PASS at22:22VN;29.992638GPUh remain after0.007362h probe. Retain16accounts with one job/account and per-source access checks;do not repeat smoke.
 
 DECIDED v20.5: launch G1-B02-I10 preparation03 after repaired flat-source staging passes1708tests/35skips,Ruff and588pin bootstrap. Preparations01/02 consumed0GPU;the first actual evaluation uses the same checkpoint/alpha1/I10/controller and3h cap within parent12. Evidence:work/v208-g1-recovery/staging-readiness.json.
+
+This can change decision G1 continuation or a distinct lower-LR pilot: decompose saved epoch-one losses and gradients by chronology,gold/program source and masking using the existing3267step log and pinned training manifest. No model rerun,held-out tuning or corpus regeneration;do not alter the pending full H150/A152 evaluation.
+
+DECIDED v20.5: register user-supplied acc17 after authenticated distinct identity,30GPUh/0reserved and0700/0600external credentials. Integrate shared selector/poller then private no-data CUDA/Internet smoke<=0.1GPUh on the idle account;preserve G1-eval03/I12. Evidence:work/v208-account-17/registration.json.
+
+DECIDED v20.5: reconcile acc17 readiness without another registration. The failed launch stopped before claim/push: its recent existing notebook has no saved session (404), but authenticated metadata explicitly confirms GPU disabled and live quota is30h/0reserved. Preserve that CPU notebook;permit the preregistered private no-data smoke<=0.1h after fresh checks. Evidence:work/v208-account-17/inventory-diagnosis.json.
+
+DECIDED v20.5: acc17 first private CUDA/Internet smoke is launched after resolving its preserved CPU-only draft;0.1h cap and competition-group Editor verified. Latest token is the same registered acc17;keep17accounts. I12 completed and was collected22:48VN for1.223887h;proceed to exact local replay/manual acceptance while G1 evaluation runs.

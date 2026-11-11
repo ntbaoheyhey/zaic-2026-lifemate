@@ -1,3 +1,7 @@
+# Kaggle account pool — acc17 authorized, 11 November 2026
+
+The newest user credential is a distinct seventeenth authenticated account. At22:33VN acc17 has30GPUh/0reserved;credentials remain outside Git with0700directory/0600token. Shared selector/poller integration passes1708tests/35skips and Ruff. Its private no-data CUDA/Internet probe has a0.1GPUh cap;readiness is pending the existing launch. One job/account and per-source private access checks remain unchanged. Evidence:work/v208-account-17/registration.json,integration.json.
+
 # Kaggle account pool — acc16 authorized, 11 November 2026
 
 The user added a distinct sixteenth account. Acc16 authenticates with30.00GPUh and0reserved at21:57VN;credentials remain outside Git with0700directory/0600file. The shared selector and poller support16accounts after1705tests/35skips and Ruff PASS. Its private no-data CUDA/Internet probe completed and passed at22:22VN:T4x2,tensor operation and Internet verified,group Editor confirmed. Cost0.007361944GPUh<=0.1;remaining29.992638h. Do not repeat the probe. Source permissions remain individual. Evidence:work/v208-account-16/registration.json,integration.json,status.json.
