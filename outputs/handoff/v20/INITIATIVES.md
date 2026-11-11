@@ -89,3 +89,12 @@ Ceiling: indirect+5–15points is uncertain from additional fitting inside exist
 Cheapest test: CPU contract/rollback checks,then six paired forward/backward measurements on length-stratified clean G0 rows using B03;one GPU,no optimizer update,no new checkpoint.
 Pass rule: complete all6pairs,finite loss/gradients,absolute loss difference<=0.001,aggregate gradient relativeL2<=0.01,and median forward/backward time>=10%lower with peak allocated memory no higher. Pass permits a short fit-quality pilot only;G1/G3/public gates remain.
 GPU-h: CPU0;paired CUDA diagnostic<=0.75h including setup;USER PRE-APPROVED v20.6.
+
+
+## I12 — Verified sampled trajectories on clean, unseen-to-F1 training sources
+Idea: use the now-fitted F1 B model with I10 to sample K=4 independent train-only rollouts, keeping only exact state/call-correct trajectories for G2-d.
+Evidence: F1-I10 passed TF95.00998/train88.66667 at0.706396h for501TF+150rollouts;r23-toolrl-v1/r23-tooln1-v1 research supports verifiable selection but gives no cheap T4 online-RL guarantee. Full1243x4 needs<=2.172s/rollout and remains infeasible without batching.
+Ceiling: +5–10points is speculative from training on successful model-induced histories;rank below G1 and its actual epoch-one evaluation. Repeating gold paths or selection bias may yield no gain.
+Cheapest test: CPU prepare100 hash-selected clean gold sources outside F1/A152/H150/T100 ancestry,visible inputs only,then400 sampled rollouts on the retained F1 checkpoint with I10;no public/private test inputs.
+Pass rule: keep only locally verified full state/call score1 with zero execution errors and no unrequested writes;require>=30 distinct accepted sources and the existing hash-selected manual audit>=18/20 before data inclusion. This is data eligibility,not a G1/G3/public pass.
+GPU-h: CPU0;conditional inference-only pilot<=3h,one GPU/process,K=4 with independent environments per training rollout,30s each;no checkpoint download to Mac;USER PRE-APPROVED v20.6.
