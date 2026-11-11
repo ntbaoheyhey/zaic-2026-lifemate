@@ -115,3 +115,47 @@ def validate_completed_r2(record, config):
 
 def g0_verdict(exact_percent, rollout_score):
     return exact_percent >= 95 and rollout_score >= 85
+
+
+def fit_recipe(config, rows):
+    """Keep G0 unchanged; admit full G1 coverage only after its existing gates."""
+    if config.get("variant") in {"G0-A", "G0-B"}:
+        if len(rows) != 100:
+            raise ValueError("G0 requires its fixed 100 sources")
+        return {"epochs": 15, "stop_loss": 0.05, "epoch_checkpoints": False}
+    if config.get("variant") != "G1":
+        raise ValueError("Unknown fit stage")
+    pilot = config["pilot_verdict"]
+    teacher = pilot["teacher_forced"]
+    rollout = pilot["panels"]["train100"]
+    if (
+        pilot["status"] != "PASS"
+        or teacher["complete_sources"] is not True
+        or rollout["complete"] is not True
+        or not g0_verdict(teacher["exact_action_percent"], rollout["score"])
+        or not all(
+            math.isfinite(value) and 0 <= value <= 100
+            for value in (teacher["exact_action_percent"], rollout["score"])
+        )
+    ):
+        raise ValueError("G1 requires a complete fixed G0 pass")
+    epochs = config["epochs"]
+    projected = config["projected_train_seconds"]
+    cap = config["hard_wall_seconds"]
+    if (
+        type(epochs) is not int
+        or epochs not in (2, 3)
+        or not math.isfinite(projected)
+        or not 0 < projected <= 11 * 3600
+        or not 0 < cap <= 12 * 3600
+        or projected > cap
+    ):
+        raise ValueError("G1 epochs or measured throughput exceed the fixed budget")
+    expected = config["source_ids"]
+    ids = [row["id"] for row in rows]
+    if not expected or len(ids) != len(set(ids)) or sorted(ids) != sorted(expected):
+        raise ValueError("G1 must retain every source from its frozen manifest")
+    excluded = set(config["excluded_ancestry"])
+    if any(row["id"] in excluded or row.get("parent_id") in excluded for row in rows):
+        raise ValueError("G1 held-out ancestry entered training")
+    return {"epochs": epochs, "stop_loss": None, "epoch_checkpoints": True}
