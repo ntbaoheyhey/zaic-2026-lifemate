@@ -155,3 +155,12 @@ Cheapest test: CPU<=45minutes, prove exact parent-prefix/remaining-source covera
 Conditional GPU test: only after S2/S3 first verdicts,if neither is continuation-eligible;start I13 weights with fresh FP32 AdamW/scaler,LR2.5e-5,accumulation4,clip1,warmup5percent/cosine,standard JSON/all-turn/I10/30percent masking. Train up to800previously unexposed sources and preserve the exact loss/H20 guard. Parent1546 plus remaining1721 must cover original3267 exactly once before the full G1 verdict.
 Pass rule: CPU exact clean ancestry and immutable checkpoint/coverage contract;GPU existing guard score>=30/timeouts<=4/loss-rise<=25percent,complete800without runtime errors. Full development still requires fixed epoch/G1 H150/A152 thresholds;I13 INCOMPLETE is never reclassified as PASS.
 GPU-h:CPU0 now;conditional pilot<=4h,all new segments and evaluation<=12h only after the pilot passes. Do not launch while S2/S3 verdicts are pending. USER PRE-APPROVED v20.6.
+
+## I19 — Transfer the retained training demonstrations to Qwen3-2507
+Idea: add the existing train-only MMR demonstrations to retained I13 inference, with no retriever redesign or new training.
+Evidence: v2010-demo-api-v2 and v2010-demo-biotool-v1 give mixed evidence; current native FewShotBackend and MMRQuotaBank already exist; I13 H50=61.866667 supplies the exact no-demo control.
+Ceiling: speculative +5 points from argument and history conventions; unseen-app transfer and runtime may erase it. Below S3 continuation and conditional I18.
+Cheapest test: CPU<=45minutes verifies the existing bank excludes all A152/H150 ancestry, exact request/tool rendering and unchanged MMR/2048-token/16384-context limits. No new bank audit, frozen-label census or baseline inference.
+Conditional GPU test: one1h inference-only run on the same50H50 inputs with the exact retained I13 adapter/I10 stack and existing MMR bank; reuse all50control predictions. Do not proceed if bank needs a selector/data rewrite.
+Pass rule: complete50/50, gold H50>=64.866667 (control+3), zero execution errors, no more timeouts than the retained control; requires subsequent fixed full H150/A152 gates before public, no G3 training authorization.
+GPU-h:CPU0 now;conditional pilot<=1 including load/inference/save. USER PRE-APPROVED v20.6.

@@ -490,3 +490,7 @@ DECIDED v20.10: close I17-P/S at the fixed joint pilot after complete matched ar
 This can change decision the ASR recipe for a passing G1 candidate: investigate inference-time contextual ASR using only request-visible tool vocabulary and prior conversational text. Read primary-source gains and counter-evidence plus existing implementation;no test data,model load,per-ID rules or repeat of completed ASR screens. Close if the available ASR2 interface cannot support a distinct cheap quality pilot.
 
 DECIDED v20.10: retain ASR2 after new context-quality evidence; the current visible-context interface already exists and its local rejection stands. No new model run or repeated screen. Evidence: work/v2010-contextual-asr/decision.json.
+
+This can change decision a new inference-quality pilot on the retained Qwen3-2507 checkpoint: assess training-only retrieved demonstrations using existing native support and primary small-model tool-use evidence. This is distinct from closed per-demo filters and old Qwen3.5 selectors;require clean ancestry,existing30s/context limits and a fixed paired quality gate before GPU. No public inputs or repeated training.
+
+| I19 | Existing clean MMR examples transfer to retained Qwen3-2507 | H50>=64.866667,complete50,0errors,no extra timeouts;CPU provenance first | 1 | CPU feasibility registered;no GPU or quality result |

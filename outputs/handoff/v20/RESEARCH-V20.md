@@ -333,3 +333,13 @@ The exact S3 sealed training/inference functions already repeat KV heads,disable
 [How to Recognize New Words v1](https://arxiv.org/html/2608.05759v1), TableI, shows Qwen1.7B Yodas BWER24.52to48.32 when distractors grow0to250; Libri-clean WER rises2.29to3.44. Neither paper demonstrates a gain from our broad visible tool metadata. `visible_asr_context` already supplies tool names/descriptions/enums and prior recognized speech; reuse the existing V16-L3 rejection summarized above.
 
 → Does not change: ASR2, inference, G1/G3 gates. Close without repeating a screen, reading public inputs or loading a model. Evidence: `work/v2010-contextual-asr/decision.json`.
+
+## R-2.4 addendum — Retained demonstrations on Qwen3-2507
+
+[Learning API Functionality v2](https://arxiv.org/html/2505.24197v2), Table4, reports Qwen3 WorkBench success67.27 with five direct demonstrations versus54.62 with original documentation. The table does not specify model size; authors cite reasoning and train/test task similarity. Table3 retrieval results39.13/44.262 versus42.12 for five direct examples do not establish a consistent retrieval benefit. Their removal of documentation differs from our additive examples. The linked [official repository](https://github.com/Bridge00/public_api_dems_emnlp) contains expert trajectories and processed demonstrations, but no native LifeMate implementation.
+
+[BioTool v1](https://arxiv.org/html/2605.05758v1), Tables1/2, reports Qwen3-4B-Ins63.1 to93.6 on a similarity-based score after tuning; exact observation match is3.6 to42.4. The [official configuration](https://github.com/gxx27/BioTool/blob/main/llamafactory_cfgs/qwen3_4b.yaml) uses Qwen3-4B-Instruct-2507, full BF16 training, LR2e-5, accumulation16 and three epochs. This is counter-evidence to treating demos as sufficient; neither study measures additive examples on our tuned checkpoint. No training change follows.
+
+The current native pipeline already supports bounded examples; the retained BEST MMR selector is deterministic BM25 with no embedding-model allocation. I13/I15 used no demonstrations and retain a complete50-row clean gold baseline. A small paired transfer test can therefore reuse every control prediction. First prove bank ancestry and prompt feasibility on CPU; do not redesign the selector, tune filters, repeat baselines or read public inputs.
+
+→ Changes: register I19 CPU feasibility, then a conditional1h inference-only comparison if the existing bank can be used unchanged and cleanly. Retain S3/I18 priority, all training/ASR settings,30seconds and16384context. No quality gain is established.
