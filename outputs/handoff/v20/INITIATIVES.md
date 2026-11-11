@@ -164,3 +164,11 @@ Cheapest test: CPU<=45minutes verifies the existing bank excludes all A152/H150 
 Conditional GPU test: one1h inference-only run on the same50H50 inputs with the exact retained I13 adapter/I10 stack and existing MMR bank; reuse all50control predictions. Do not proceed if bank needs a selector/data rewrite.
 Pass rule: complete50/50, gold H50>=64.866667 (control+3), zero execution errors, no more timeouts than the retained control; requires subsequent fixed full H150/A152 gates before public, no G3 training authorization.
 GPU-h:CPU0 now;conditional pilot<=1 including load/inference/save. USER PRE-APPROVED v20.6.
+
+## I20 — Transfer an existing native Qwen3-2507 tool adapter
+Idea: evaluate broad prior tool learning without spending another training epoch,using the unchanged native controller and retained I13 H50 reference.
+Evidence: v2010-external-xlam-card and v2010-apigen-dataset;March2026 MIT adapter on Qwen3-2507,rank16/alpha32,claimed3epochs on60000external API examples. CPU50/50 prompts/token IDs match the exact retained base tokenizer;no thinking scaffold. No published candidate benchmark,Vietnamese or long-history evidence.
+Ceiling: speculative+10points through broad schema/argument transfer;other APIGen models' results are not this adapter's quality. Below active S3/I19.
+Cheapest test: CPU licence/date/tokenizer/merge contract,then one inference-only H50 run with pinned base+66MB adapter,no demos or in-domain training;reuse retained I13 control metrics without new baseline inference.
+Pass rule: complete50/50,H50>=64.866667(retained I13+3),zero execution errors,at most1timeout,within1GPUh. Subsequent full clean H150>=60/A152>=34.393463 and original public/S2 rules remain required;no G3 authority.
+GPU-h:<=1 including setup/merge/evaluation. Native256output tokens,16384context,30s watchdog;projection-only safe merge preserves unadapted embeddings/head and existing prefix cache. USER PRE-APPROVED v20.6.
