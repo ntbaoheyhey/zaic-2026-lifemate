@@ -184,3 +184,7 @@ DECIDED v20.5: diagnose I08 with one private CPU-only mount probe on idle acc9,0
 LAUNCHED I08 diagnostic: acc9 v20-i08-mount-cpu-01,private/group Editor verified,CPU-only0GPUh;preserve F1/F2/G1-B02.
 
 DECIDED v20.5: I08 failed because Kaggle rejected its B03 kernel source (invalidKernelSources),not because hashes or symlinks differ. Test an explicit version1 binding with a private no-run save before any GPU retry;0GPUh. Preserve G1-B02 because its ASR source is present in server metadata and has no rejected sources. B03 terminalERROR may explain binding refusal but is not yet causal evidence.
+
+DECIDED v20.5: explicit B03 version1 binding is also rejected (1 invalid source,0 attached,private no-run,0GPUh). I08 will use a completed attachable F1/F2 checkpoint; do not repeat B03 mounts or change G1-B02. Evidence:outputs/kaggle/v20-i08-bind-v1-01/launch/binding.json.
+
+DECIDED v20.5: preserve already-complete acc14/15 registration and CUDA probes; current15/15 distinct identities authenticate,acc14/15 retain53.188174h combined at16:16VN. No duplicate accounts or probes. Prepare G1 continuation while F1/F2/G1 run,retaining the exact local epoch-one gate and original attempt budget. Evidence:work/v208-resume-1618/quota.json.
