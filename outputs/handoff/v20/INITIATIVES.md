@@ -65,3 +65,11 @@ Ceiling: +5–15 points is speculative from recovering timeout losses;no new beh
 Cheapest test: tiny CPU tied-head fixture checks unchanged embeddings and logits before/after safe untie+merge,with naive tied merge as a negative control;then20fixed train-only B03 prompts on unmerged/merged stacks.
 Pass rule: CPU fp32 max logit difference<=1e-5,identical greedy outputs,unchanged input embeddings;GPU20-prompt actions identical and median runtime lower,zero new errors. If output differs,do not switch the running gate stack;full held-out/public gates remain.
 GPU-h: CPU0;conditional inference-only pilot<=0.75h;no intermediate weights on Mac,no train/public/test data reuse beyond the original clean train panel;USER PRE-APPROVED v20.6.
+
+## I09 — Reuse the verified prompt prefix within each sample
+Idea: restore sample-local CUDA prefix caching in the B fitted-inference path; retain native JSON, every observation, actual calls and the30s watchdog.
+Evidence: existing F2 train100 traces show0/247 generations reuse cache,84multi-turn samples,12timeouts;652.74s of repeated prefill is32.35% of total elapsed. FittedGoldSample leaves prefix_cache=None while BEST wiseft_audio enables CudaPrefixCache.
+Ceiling: +5–12 points is speculative from recovered multi-call completions;rank after fitting and alongside I08;new suffix prefill and numerical/memory costs can erase savings.
+Cheapest test: tiny random CPU Qwen3+LoRA cache versus uncached logits/generation,reset and mismatched-prefix checks;then one cached arm on the original20 I08 train sources using the same B03 adapter and retained uncached evidence.
+Pass rule: CPU fp32 max logit error<=1e-5 and identical greedy tokens;full train20,zero execution errors,score no lower than uncached,median latency at least10% lower,no extra timeouts. No held-out/public changes before this pilot passes.
+GPU-h: CPU0;single cached arm<=0.5h including setup;one GPU/process,no intermediate weights on Mac;USER PRE-APPROVED v20.6.

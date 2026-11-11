@@ -202,3 +202,9 @@ DECIDED v20.5: F2 final fit gate FAIL while TF rises74.05->89.82 at epoch4;keep 
 DECIDED v20.8: repaired I08-02 on acc9 is now launchable:private dataset runtime mount and all3B03hashes PASS at17:37VN;fresh0.75h attempt fixes rejected kernel attachment,not a repeated unchanged run. Keep original20sources,strict paired gate,worker/base/adapter,30s watchdog and running F1/G1. Evidence:outputs/kaggle/v20-i08-mount-dataset-02/collected/collection.json.
 
 LAUNCHED I08-02: acc9 at17:39VN,cap0.75h,private/group Editor and accepted dataset attachment verified. Repair changes only input transport and job identity;original strict paired20 gate retained. Evidence:outputs/kaggle/v20-i08-merge-b-02/launch/privacy.json.
+
+This can change decision G1 inference recovery: quantify repeated prefill in completed F2 train traces and compare the FittedGoldSample path with the already-tested sample-local cache used by BEST; no repeated inference or held-out/public tuning.
+
+DECIDED v20.5: register I09 and start CPU parity now; F2 train-only telemetry confirms repeated uncached prefill consumes32.35% of sample wall time and the B fitted path omits the sample-local cache already used by BEST. This is a distinct quality-recovery hypothesis,not a rerun of a frozen latency benchmark; preserve running F1/G1/I08 and every gate. Evidence:work/v208-prefill/analysis.json and scripts/wiseft_audio.py versus scripts/v20_g0_cuda.py.
+
+| I09 sample-local cache | Restore prefix reuse for multi-call B rollouts | CPU parity;train20 noninferior,0errors,>=10% faster median,no extra timeouts | 0.5 | USER PRE-APPROVED v20.6;CPU parity started;GPU not launched |
