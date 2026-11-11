@@ -340,3 +340,7 @@ DECIDED v20.5: prepare a conditional full G1 fit at5e-5 using the existing compl
 DECIDED v20.5: fix the I13 collector-to-scorer log reader before the running pilot finishes. The end-to-end preparation fixture reproduces KeyError:id:training logs contain source/epoch/attempt but the scorer used the sample JSONL reader requiring id. Use a training-log reader and retain exact order/attempt/loss/H50 validation;no GPU rerun or gate change. Evidence:scripts/v208_score_lr.py and tests/test_v208_lr_full.py.
 
 DECIDED v20.5: I13 scorer fix and conditional full-fit handoff are ready after1725tests/35skips and Ruff,merged into autopilot. Preserve running jobs and require actual I13 PASS before preparing the original3267-source full fit at5e-5;I10 remains enabled for both held-out panels. Evidence:work/v208-lr-full/readiness.json.
+
+This can change decision G3 one-epoch feasibility: update the existing21:42projection with now-collected G1-B02 timing and cached source lengths. Fit only observed step time versus token/target length,check held-back timing rows,and project the unchanged6980-row candidate. No rerender,quality inference,new GPU run or G3 gate bypass.
+
+DECIDED v20.5: retain17accounts after latest user token matches acc17 exactly;live authentication01:08VN confirms29.9919975h/0reserved. Preserve existing CUDA/private-group evidence and external credentials;no repeated registration/probe. Evidence:work/v208-resume-0058/account.json.
