@@ -1,6 +1,6 @@
 # Kaggle account pool — acc16 authorized, 11 November 2026
 
-The user added a distinct sixteenth account. Acc16 authenticates with30.00GPUh and0reserved at21:57VN;credentials remain outside Git with0700directory/0600file. The shared selector and poller support16accounts after1705tests/35skips and Ruff PASS. Its private no-data CUDA/Internet probe was submitted22:06VN with0.1GPUh cap;group Editor is verified and live status remainsQUEUED22:15VN. GPU readiness awaits the existing probe;do not launch another. Source permissions remain individual. Evidence:work/v208-account-16/registration.json,integration.json,status.json.
+The user added a distinct sixteenth account. Acc16 authenticates with30.00GPUh and0reserved at21:57VN;credentials remain outside Git with0700directory/0600file. The shared selector and poller support16accounts after1705tests/35skips and Ruff PASS. Its private no-data CUDA/Internet probe completed and passed at22:22VN:T4x2,tensor operation and Internet verified,group Editor confirmed. Cost0.007361944GPUh<=0.1;remaining29.992638h. Do not repeat the probe. Source permissions remain individual. Evidence:work/v208-account-16/registration.json,integration.json,status.json.
 
 # Kaggle account pool — acc14/acc15 authorized, 11 November 2026
 

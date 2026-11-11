@@ -284,3 +284,7 @@ DECIDED v20.5: use the already-measured B03 private dataset transport for ERROR-
 | G1-B02-I10 epoch1 | Recover the completed epoch after ASR staging failure | Early H150>=45 and zero A152 errors;full G1>=60/34.393463 unchanged | 3 within parent12 | Prepared02 with original no-demo contract;five-file private transfer PASS;exact bootstrap/source access and acc11 live claim next |
 
 DECIDED v20.5: launch the prepared G1-B02 standalone evaluation on owning acc11 after exact sealed bootstrap and source-access checks;the measured private dataset transport preserves all five checkpoint paths/hashes. Reuse passed I10 and repaired ASR symlinks. Evaluation cap3h plus original6.062979h stays below12h;no new training or numerical gate change. Evidence:work/v208-g1-recovery/dataset-transfer/transfer.json.
+
+DECIDED v20.5: actual private G1 dataset inventory exposes five flattened basenames,so preserve receipts and reconstruct the pinned checkpoint tree only in Kaggle temporary storage. Initial launch preflight stopped before any dataset or GPU mutation;repair the worker and retest before sealing03. No checkpoint,controller or numerical gate change. Evidence:outputs/kaggle/v20-g1-b02-i10-eval-02/launch/checkpoint-files.private.json.
+
+DECIDED v20.5: acc16 CUDA readiness PASS at22:22VN;29.992638GPUh remain after0.007362h probe. Retain16accounts with one job/account and per-source access checks;do not repeat smoke.
