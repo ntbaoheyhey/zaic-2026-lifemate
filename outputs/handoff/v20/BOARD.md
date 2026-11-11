@@ -427,3 +427,9 @@ This can change decision a preference-training pilot: test I17 structural witnes
 DECIDED v20.10: I17 data passes20/20 after excluding35same-state and19free-text/no-witness pairs. Retain88pairs on45clean parents with exact saved observations and typed/write discrepancy;no new rollout or replay. Compare a bounded preference continuation against positive-only SFT before attributing any gain to preferences;fixed G1/public gates remain. Evidence:work/v2010-i17/audit-verdict.json.
 
 DECIDED v20.10: retain the exact S1 guard STOP after576sources;all three fixed limits fail. Do not relax the guard or replay this recipe. Keep active S2/S3/S4 and I15;use the released account only for a distinct registered pilot after its CPU contract. Evidence:outputs/handoff/v20/s1-seg01-r02-verdict/report.json.
+
+This can change decision I17 objective and GPU feasibility: validate exact memory-bounded sequential gradients for positive all-turn SFT plus current-trajectory preferences. Keep the unchanged positive-only arm as the control,all88fixed pairs,observations masked and EOS supervised;no new replay or manual audit.
+
+| I17-P/S | Error contrasts add benefit beyond matched positive-only SFT | CPU gradient/serialization;P H50>=50/ S+3,train45>=S+5;zero errors,no more H50timeouts;complete exact paired exposure | 2h each | CPU runtime PASS1771tests/40skips and Ruff;sealed231source plans;await source reads/live claims;F1epoch6;G1/public unchanged |
+
+DECIDED v20.10: I17-P/S CPU runtime passes1771tests/40skips,Ruff and both sealed imports;traininga130506 merged. Launch matched88pair/22attempt arms from F1epoch6 on acc17/acc10 only after actual private source reads and live inventory/quota claims;2h each. Existing five jobs preserved. Evidence:work/v2010-i17/runtime-readiness.json.

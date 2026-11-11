@@ -138,3 +138,11 @@ Ceiling: speculative +10 points from learning actual omitted, invented or mispar
 Cheapest test: CPU <=45 minutes, reuse the142 canonical I16 pairs without rerendering or new replay; compare write multisets and schema-typed arguments. Exclude all same-final-state cases and free-text-only differences before a new fixed hash audit.
 Pass rule: >=30 clean distinct parents, exact inherited source/observation/tokenizer pins and manual>=18/20. Preserve I16 FAIL and its quarantined pool; no per-step negative labels or threshold changes.
 GPU-h:0 for this separate data screen; a later objective/runtime/quality pilot needs its own registration. USER PRE-APPROVED v20.6.
+
+## I17-P/S — Matched learning-from-errors pilot
+Idea: add a length-normalized whole-current-trajectory preference to all-turn positive SFT; compare against identical positive-only SFT, starting from retained F1 epoch6.
+Evidence: I17 data88pairs/45clean parents passes20/20;I01 cautions against removing history supervision;v208-i14-simpo-v2/code supplies the objective,while Table14 warns SFT regularization can hurt. No quality gain inferred.
+Ceiling: speculative+10 from reducing witnessed write errors;lower priority than active S arms and I15.
+Cheapest test: CPU exact sequential-gradient parity and assistant/observation/EOS mask checks;then two private single-GPU arms,one epoch over the same88pairs,LR2e-5,batch4,clip1,warmup5percent,cosine,identical all-turn chosen loss. Preference adds0.1*softplus(1-2*(mean_logp_chosen_current-mean_logp_rejected_current));historical tokens remain in SFT/context,never in the preference denominator.
+Pass rule: both complete the exact88pair/22attempt schedule and all45train+50H50rollouts;P H50>=50 and>=S+3points,train45>=S+5points,zero execution errors and no more H50timeouts than S. No long run or G1/G3/public bypass.
+GPU-h:<=2per arm,4total;setup/train/save/eval included. Same order,seed,initial adapter and positive token exposure;unequal compute reported. Proceed only after CPU/runtime feasibility;failed or incomplete arms remain evidence. USER PRE-APPROVED v20.6.
