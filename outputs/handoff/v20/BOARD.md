@@ -316,3 +316,7 @@ DECIDED v20.5: I13 acc16 dataset creation succeeded but immediate GetDatasetStat
 DECIDED v20.5: I13 first GPU attempt is submitted onacc16 after authenticated input read and private/groupEditor verification. The initial dataset-status403 resolved on the same dataset;no duplicate create or push. Exact1600-source prefix/5e-5/9801schedule/H50/I10,4h cap;G1 evaluation remains higher priority. Evidence:outputs/kaggle/v20-i13-lr-b-01/launch/privacy.json.
 
 DECIDED v20.5: I13 local scorer ready after1714tests/35skips and Ruff;use exact matched baseline and full H50 local replay to decide scaling,never a training-loss-only pass. Keep original G1/public gates. Evidence:work/v208-i13-lr/scorer-readiness.json.
+
+This can change decision next optimizer pilot: inspect primary-source evidence on small-batch LoRA stability/forgetting while I13 measures the lower-rate arm. Do not repeat closed ASR1.7B eligibility work or add another GPU arm without a distinct measured rationale.
+
+DECIDED v20.5: retain I13 as the single-variable stability pilot after primary-source batch/optimizer review;batch1 is not itself a diagnosed defect and published LoRA optima depend on data scale. Saved preclip norm rises0.994to11.051 across chronology but does not identify cause. No new optimizer arm before actual G1/I13 quality. Evidence:work/v208-optimizer-research/decision.json;v208-opt-smallbatch-v2/code and v208-opt-lora-batch-v2.
