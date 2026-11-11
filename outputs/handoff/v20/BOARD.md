@@ -29,7 +29,9 @@ DECIDED v20.6: actively test original initiatives, including evidence-based G0-G
 
 DECIDED v20.6: launch I01/I02/I03 cheapest CPU screens now; their cards rank ceiling and fix tests before measurements. Historical objective dilution and tool-specialist transfer can change G1; reject compaction if savings<10%. Preserve running B03 and original training/evaluation data.
 
-| I01 current-turn objective | Historical responses consume 62.3965% of B supervision; preserve full context, focus current calls | CPU PASS; quality current exact/train rollout >=B03+10pp,H50 within2pp,no new errors; G0 unchanged | 1.35 | DECIDED v20.5: launch paired B recipe with current-turn loss; CPU100 sources preserve all context and319 current spans; USER PRE-APPROVED v20.6; prepare new job, not a B03 retry |
+| Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
+|---|---|---|---:|---|
+| I01 current-turn objective | Historical responses consume 62.3965% of B supervision; preserve full context, focus current calls | CPU PASS; quality current exact/train rollout >=B03+10pp,H50 within2pp,no new errors; G0 unchanged | 1.35 | DECIDED v20.5: launch paired B recipe with current-turn loss; CPU100 sources preserve all context and319 current spans; USER PRE-APPROVED v20.6; SUBMITTED acc9 09:46VN;private/group Editor verified;first attempt;cap1.35h;not a B03 retry |
 | I02 specialist base | Specialist tool transfer may improve fitting | Documented permissive licence/release/size, then H50 quality | 0 | CPU SCREEN CLOSED: three Hammer candidates lack the registered permissive licence evidence; no download or quality claim; choose runnable I01/I03 |
 | I03 lossless compaction | Smaller native JSON may fit more updates per wall budget | CPU>=10% fewer tokens with identical schemas/actions; quality rollout noninferiority and measured throughput gain | 1.35 | DECIDED v20.5: prepare compact-only B recipe; CPU15.3903% B/14.9529% A token saving,100 schemas/501 actions retained; USER PRE-APPROVED v20.6; no quality pass yet |
 
