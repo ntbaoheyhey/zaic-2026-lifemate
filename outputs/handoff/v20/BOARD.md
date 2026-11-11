@@ -38,3 +38,5 @@ DECIDED v20.6: launch I01/I02/I03 cheapest CPU screens now; their cards rank cei
 DECIDED v20.5: before its first launch, set I03 cap to1.35h (from0.75h) to match B03/I01 wall exposure; the existing worker reserves1800s for evaluation, so0.75h leaves an incomparable short training window after setup. Each pilot remains<=4h; no previous I03 GPU attempt exists.
 
 DECIDED v20.5: waive the self-created3h quota cushion for I03 onacc7; fresh quota3.482711h covers its1.35h cap with2.132711h spare. The initial launch stopped before claim/push,consuming0GPU; fixed job/aggregate caps remain unchanged.
+
+Calendar11Nov10:00VN MISSED: fixed G0/base decision lacks the terminal B03 measurement (latest remote09:53RUNNING);A03 failed. TrackA verdict is complete and retainsASR2. Two v20.6 quality pilots are active;G1 launch14:00 remains at risk,not waived.
