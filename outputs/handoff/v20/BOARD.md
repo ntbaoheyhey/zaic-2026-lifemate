@@ -403,3 +403,7 @@ This can change decision F1 audio recovery and S-arm epoch evaluation: inspect t
 | S2 | Lower LR with batch16 after I13 incomplete prefix | Same fixed v20.9 collapse/epoch/G1 gates | 12 | LAUNCHED acc16/v20-s2-seg01;3.5h segment;LR5e-5,accum16;private/group/input reads verified;I13 source gate not waived |
 
 DECIDED v20.10: F1 A152 input01 omitted382historical user WAVs for110samples;all110errors match exactly. Repair exporter and pre-GPU coverage check,retain every old artifact,create input02 with all511old files unchanged plus382missing WAVs,and rerun the same F1 checkpoint on the full fixed152panel. Two-hour diagnosed retry;no public,training or gate change. Use explicit input02 for future S-arm epoch prepare/score. Evidence:work/v2010-guard/audio-history-diagnosis.json,history-input-readiness.json.
+
+DECIDED v20.10: conditional G3 public handoff is ready after1761tests/37skips,Ruff and isolated import. Preserve clean source-arm PASS,complete guarded final training and total12h including public;no actual G3 preparation before eligibility. Evidence:work/v2010-guard/g3-public-readiness.json.
+
+This can change decision retaining an earlier lower-rate checkpoint as an inference-only candidate: inspect the already-collected I13 checkpoint and its H50=61.866667 evidence for full H150/A152 evaluation. Preserve INCOMPLETE1546/1600 pilot verdict and prescribed S2 accumulation16;no continuation training or G3 eligibility inferred.
