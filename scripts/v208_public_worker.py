@@ -47,6 +47,15 @@ def validate_plan(plan):
             != plan["pins"][name]
         ):
             raise ValueError("Public source snapshot changed or contains data")
+    reference = json.loads(base64.b64decode(plan["files"]["reference.json"]))
+    if reference.get("final_training") == "G3":
+        caps = reference.get("public_shard_caps_seconds", [])
+        if (
+            len(caps) != 2
+            or any(type(cap) is not int or not 0 < cap <= 14400 for cap in caps)
+            or plan["hard_wall_seconds"] > caps[plan["index"]]
+        ):
+            raise ValueError("Public shard exceeds its reserved G3 budget")
 
 
 def extract_input(archive, destination):

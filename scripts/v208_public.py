@@ -32,10 +32,31 @@ def fit_receipt(spec):
     return hashlib.sha256(json.dumps(spec, sort_keys=True).encode()).hexdigest()
 
 
+def checked_source(reference, spec, repo):
+    source = reference["source_sha256"]
+    if "scripts/v20_g1_evaluate.py" not in source or any(
+        not name.startswith(("scripts/", "src/")) for name in source
+    ):
+        raise ValueError("Missing measured G1 source identity")
+    verify_files(repo, source)
+    runtime_config(spec["controller"])
+    inference_stack(spec)
+    return spec
+
+
 def require_reference(reference, spec_path, repo):
     """No changed model, controller, alpha, or evaluated source reaches public."""
     spec_path, repo = Path(spec_path), Path(repo)
     spec = load(spec_path)
+    if reference.get("final_training") is not None:
+        if reference["final_training"] != "G3":
+            raise ValueError("Unknown final training purpose")
+        from v2010_g3_public import require_final
+
+        require_final(reference, spec)
+        if reference["spec_sha256"] != sha(spec_path):
+            raise ValueError("Final checkpoint spec changed")
+        return checked_source(reference, spec, repo)
     quality = reference["quality"]
     panels = quality["panels"]
     diagnostic = reference.get("diagnostic") == "F1-I10-E6"
@@ -45,7 +66,7 @@ def require_reference(reference, spec_path, repo):
         from v2010_f1 import require_diagnostic
 
         require_diagnostic(quality, reference["fit_support"], spec)
-    for name in (("A152",) if diagnostic else ("H150", "A152")):
+    for name in ("A152",) if diagnostic else ("H150", "A152"):
         panel = panels[name]
         if (
             panel.get("complete") is not True
@@ -69,15 +90,7 @@ def require_reference(reference, spec_path, repo):
         or spec["alpha"] not in (0.5, 0.75, 1.0)
     ):
         raise ValueError("Public requires the unchanged G1 pass or stated fallback")
-    source = reference["source_sha256"]
-    if "scripts/v20_g1_evaluate.py" not in source or any(
-        not name.startswith(("scripts/", "src/")) for name in source
-    ):
-        raise ValueError("Missing measured G1 source identity")
-    verify_files(repo, source)
-    runtime_config(spec["controller"])
-    inference_stack(spec)
-    return spec
+    return checked_source(reference, spec, repo)
 
 
 def prepare_reference(eval_plan, collected, quality_path, repo, output):

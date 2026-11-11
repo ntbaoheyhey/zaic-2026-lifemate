@@ -39,6 +39,9 @@ def freeze_source(eval_plan, repo, output):
         "v20_score_g0.py",
         "v2010_f1.py",
         "v2010_stable.py",
+        "v2010_g3.py",
+        "v2010_epoch.py",
+        "v2010_g3_public.py",
         "v20_model_download.py",
     ):
         relative = "scripts/" + name
@@ -135,6 +138,10 @@ def prepare(root, reference_path, spec_path, repo, output, index, cap=14400):
     repo, output = Path(repo), Path(output)
     reference = json.loads(Path(reference_path).read_text())
     require_reference(reference, spec_path, repo)
+    if reference.get("final_training") == "G3":
+        from v2010_g3_public import require_shard_budget
+
+        require_shard_budget(reference, index, cap)
     if output.exists():
         raise ValueError("Never overwrite a prepared public job")
     if type(cap) is not int or not 0 < cap <= 14400:
@@ -147,6 +154,9 @@ def prepare(root, reference_path, spec_path, repo, output, index, cap=14400):
         "v20_score_g0.py",
         "v2010_f1.py",
         "v2010_stable.py",
+        "v2010_g3.py",
+        "v2010_epoch.py",
+        "v2010_g3_public.py",
         "v20_model_download.py",
     ):
         files["scripts/" + name] = (repo / "scripts" / name).read_bytes()
