@@ -374,7 +374,7 @@ DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch
 
 | F1-audio-startup | Merge F1 epoch6 before ASR2 avoids the measured merge OOM | Initialization/I10/cache,LLM<5B,total<6B | 0.25 | PASS CUDA;total5.19385B,peak12.73857GiB;0.161604h;0samples,no quality claim |
 
-| S4 | Ten-percent masking checks sensitivity versus S1 | Same fixed v20.9 collapse/epoch/G1 gates | 12 | LAUNCHED acc14/zaic26-v20-s4-seg01-dlfix;segment cap3.5h;private/group/input read verified;fixed gates unchanged |
+| S4 | Ten-percent masking checks sensitivity versus S1 | Same fixed v20.9 collapse/epoch/G1 gates | 12 | STOP guard576sources:H20=28.333333/6timeouts/0errors;loss200+42.0989percent;1.534799GPUh;no continuation or unchanged retry |
 
 DECIDED v20.10: repair observed HF429 with bounded Retry-After waits before S1/S3 new attempts;unchanged recipes/caps/guard,0sources previously trained. Repair audio source access under standing scoped-Viewer authorization before its first GPU attempt. Defer S4 until common downloader is fixed. This can change decision launch readiness.
 
@@ -388,7 +388,7 @@ This can change decision F1 diagnostic public readiness: bind A152-only scoring 
 
 DECIDED v20.10: guarded epoch continuation is CPU-ready after1749tests/36skips and Ruff;training25ded6c merged. Retain sealed adapter/provenance and charge full held-out evaluation before epoch2. Next prepare F1 diagnostic scoring/public reference while five jobs run. Evidence:work/v2010-guard/epoch-readiness.json.
 
-| F1-A152 | Retained fitted Qwen3-2507 may qualify for its first public diagnostic | A152>=34.393463,zero execution errors;promotion unchanged | 2 | LAUNCHED acc12/zaic26-v20-f1-a152-02;segment cap2.0h;private/group/input read verified;fixed gates unchanged |
+| F1-A152 | Retained fitted Qwen3-2507 may qualify for its first public diagnostic | A152>=34.393463,zero execution errors;promotion unchanged | 2 | FAIL corrected full152/152:A15224.846491<34.393463,6timeouts,0errors;0.830819GPUh;no public or unchanged retry |
 
 This can change decision G3 warm-start readiness: the retained v20.8 G3 runtime starts from base and lacks the mandatory v20.9 guard. Prepare a conditional one-epoch path from the winning S-arm checkpoint,half its LR,full accepted data and the same800-source/loss/H20 guard. Require the actual clean G1 PASS and a feasible measured12h budget before freezing or launching;G3 probes are training diagnostics,not clean held-outs.
 
@@ -436,3 +436,9 @@ This can change decision I17 objective and GPU feasibility: validate exact memor
 DECIDED v20.10: I17-P/S CPU runtime passes1771tests/40skips,Ruff and both sealed imports;traininga130506 merged. Launch matched88pair/22attempt arms from F1epoch6 on acc17/acc10 only after actual private source reads and live inventory/quota claims;2h each. Existing five jobs preserved. Evidence:work/v2010-i17/runtime-readiness.json.
 
 This can change decision the next guarded stability pilot: use retained S1/F1/I13 optimizer and probe receipts to distinguish demonstrated loss divergence from insufficient early optimizer exposure under accumulation16. Preserve the exact S1 STOP and all fixed guard limits;do not relaunch any recipe or rescore completed panels.
+
+This can change decision a stratified warm-start pilot: decompose the already-recorded S1/I13 loss windows by existing gold/synthetic/masked metadata and gradient norms. Test whether changing only training order would address observed composition drift;do not alter the guard or reverify frozen data.
+
+DECIDED v20.10: preserve acc10 three unsaved drafts. The only GPU-configured draft has status404/currentVersionNumber null,latest metadata8Nov,and zero reserved GPU hours;the SDK defines reserved time as currently-running sessions. Treat this exact unsaved/no-session case as a preserved idle draft after fresh checks;do not waive checks for any saved or active GPU session. Resume the already-prepared I17-S first push onacc10 without changing another notebook. Evidence:work/v2010-i17/acc10-live-inventory.private.json and installed Kaggle SDK ApiAcceleratorQuota.
+
+DECIDED v20.10: close F1 diagnostic public preparation after corrected A15224.846491 fails34.393463 with0execution errors;the input defect is repaired but this model is not eligible. Preserve S4 STOP at576/H20=28.333333/6timeouts and active S2/S3/I15/I17. Evidence:outputs/handoff/v20/f1-a152-02-verdict/report.json and s4-seg01-dlfix-verdict/report.json.
