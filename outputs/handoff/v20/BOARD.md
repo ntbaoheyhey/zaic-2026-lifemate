@@ -131,3 +131,13 @@ DECIDED v20.5: use CUDA-verified acc11/12 for future gated work; acc13 remains u
 This can change decision I04 recovery: replay only the saved notebook bootstrap against an exact deadline fixture and locate the first uncompleted paired step from existing step records. A repaired outer timeout alone cannot explain the earlier NCCL stall; do not launch a blind retry or reset its1.155233h remaining budget.
 
 DECIDED v20.5: the exact saved I04 wait expression fails the8960s deadline fixture because it uses4820s; an in-memory corrected expression passes, but this does not explain the earlier NCCL stall. First uncompleted attempt277 uses two rows each successfully processed five times; no rank0 traceback establishes a cause. Remaining original budget4158.84s leaves at most1658.84s for training before setup after the existing2400s evaluation reserve and100s margin. Keep I04 retry deferred; no checkpoint recovery, budget reset, quality claim or G1 launch. Evidence:work/v207-i04-recovery/diagnosis.json.
+
+USER-APPROVED v20.8 (2026-11-11T13:54:42.628040+07:00): supersede lifetime-budget exhaustion and the G0 prerequisite for G1-B. Select Qwen3-4B-Instruct-2507; close new Qwen3.5 training; one GPU/process, one job/account. B03 rising fit is insufficient exposure, not convergence. Preserve historical verdicts and all promotion/safety gates.
+
+| Variant | Hypothesis | Fixed gate | GPU-hour cap | State |
+|---|---|---|---:|---|
+| F1 real fit | Ten epochs can test the still-rising B03 fit curve | TF>=95% and train100>=85; TF every epoch, rollout/H50 at4/7/final | 6 | USER-APPROVED v20.8; PREPARING; same100/all-turn/standardJSON; singleGPU |
+| F2 LR sweep | LR4e-4 fits faster than B03 LR2e-4 | Same fit metrics asF1; compare epoch3 and5 | 4 | USER-APPROVED v20.8; PREPARING;5epochs; singleGPU |
+| G1-B | Full3267 trajectory fit generalizes; early gate replaces launch prerequisite | Epoch1 stop H150<45 or A152 errors; pass H150>=60/A152>=34.393463 | 12 | USER-APPROVED v20.8; PREPARING;30%masking; target3epochs within budget; singleGPU |
+
+DECIDED v20.8: reuse existing G0/G1 manifests, clean inference-only evaluation inputs and tested native scoring; implement only epoch fit reporting and the authorized early-stop gate. This can change the G1 continuation and LR decisions; do not rebuild accepted data or repeat completed runs.

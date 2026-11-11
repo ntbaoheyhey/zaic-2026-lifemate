@@ -1,4 +1,5 @@
 # LifeMate — v20 single session
+- Apply `research/lifemate/codex-v20.8-go-bi-tac.md` first where prior policy conflicts: Qwen3-2507 base, single GPU per process, fresh per-attempt budgets for diagnosed changes, F1/F2 now and G1-B with the epoch-one stop gate. Prior lifetime-budget and G0 launch prerequisites do not block these approved runs.
 - Apply `research/lifemate/codex-v20.7-bo-tran-gpu.md`: the user removed the global and per-session GPU job-count cap; keep one job per account, live inventory/quota checks, per-job budgets and all gates.
 - Apply `research/lifemate/codex-v20.6-sang-kien.md`: original initiatives and evidence-based replacements of G0-G3 are pre-approved; register and test them under the unchanged promotion, GPU, calendar and safety limits.
 - Apply `research/lifemate/codex-v20.5-full-quyen.md`: user-approved B03 and operational autonomy replace v20 section9 rules4/5; preserve fixed gates, original total job budgets and all safety limits.
