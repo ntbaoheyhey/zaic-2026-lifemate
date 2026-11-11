@@ -44,6 +44,12 @@ class G1EvaluationTests(unittest.TestCase):
                         "final_state": "FINAL",
                     }
                 )
+            previous = train / "audio/train_0002_u1.wav"
+            previous.write_bytes(b"historical audio fixture")
+            rows[1]["history"] = [
+                {"role": "user", "audio": "audio/train_0002_u1.wav"},
+                {"role": "assistant", "content": "visible reply"},
+            ]
             (train / "train.jsonl").write_text(
                 "".join(json.dumps(r) + "\n" for r in rows)
             )
@@ -60,6 +66,12 @@ class G1EvaluationTests(unittest.TestCase):
             self.assertNotIn("GOLD TEXT", (output / "audio.jsonl").read_text())
             self.assertIn("GOLD TEXT", (output / "gold.jsonl").read_text())
             self.assertFalse((output / "data/train/audio/train_0001.wav").exists())
+            copied = output / "data/train/audio/train_0002_u1.wav"
+            self.assertEqual(copied.read_bytes(), previous.read_bytes())
+            self.assertEqual(
+                manifest["files_sha256"]["data/train/audio/train_0002_u1.wav"],
+                sha(previous),
+            )
             for p in output.rglob("*.json*"):
                 self.assertNotIn('"label":', p.read_text())
                 self.assertNotIn("TARGET", p.read_text())
@@ -73,9 +85,18 @@ class G1EvaluationTests(unittest.TestCase):
             bundle = Path(directory)
             ids = [f"train_{i:04d}" for i in range(152)]
             rows = [
-                {"id": sid, "audio": sid + ".wav", "context": {}, "history": []}
+                {
+                    "id": sid,
+                    "audio": "audio/" + sid + ".wav",
+                    "context": {},
+                    "history": [],
+                }
                 for sid in ids
             ]
+            audio = bundle / "data/train/audio"
+            audio.mkdir(parents=True)
+            for sid in ids:
+                (audio / (sid + ".wav")).write_bytes(b"audio fixture")
             path = bundle / "audio.jsonl"
             path.write_text("".join(json.dumps(r) + "\n" for r in rows))
 
@@ -84,7 +105,13 @@ class G1EvaluationTests(unittest.TestCase):
                     json.dumps(
                         {
                             "panels": {"A152": ids},
-                            "files_sha256": {"audio.jsonl": sha(path)},
+                            "files_sha256": {
+                                "audio.jsonl": sha(path),
+                                **{
+                                    str(p.relative_to(bundle)): sha(p)
+                                    for p in audio.iterdir()
+                                },
+                            },
                         }
                     )
                 )
@@ -95,6 +122,23 @@ class G1EvaluationTests(unittest.TestCase):
             path.write_text("".join(json.dumps(r) + "\n" for r in rows))
             with self.assertRaisesRegex(ValueError, "nonvisible"):
                 evaluation_rows(bundle, "audio", pin())
+            rows[0].pop("audio_text")
+            rows[0]["history"] = [{"role": "user", "audio": "audio/history.wav"}]
+            path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+            with self.assertRaises(FileNotFoundError):
+                evaluation_rows(bundle, "audio", pin())
+            history = audio / "history.wav"
+            history.write_bytes(b"history fixture")
+            self.assertEqual(len(evaluation_rows(bundle, "audio", pin())[0]), 152)
+            manifest = json.loads((bundle / "manifest.json").read_text())
+            del manifest["files_sha256"]["data/train/audio/history.wav"]
+            (bundle / "manifest.json").write_text(json.dumps(manifest))
+            with self.assertRaisesRegex(ValueError, "history audio must be pinned"):
+                evaluation_rows(
+                    bundle,
+                    "audio",
+                    {"evaluation_manifest_sha256": sha(bundle / "manifest.json")},
+                )
 
     def test_retained_checkpoint_skips_are_scored_but_tampering_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:

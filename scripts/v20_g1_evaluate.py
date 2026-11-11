@@ -12,6 +12,7 @@ from submission_entrypoint import runtime_config
 from submission_runtime import CudaSubmissionSample, HardWatchdog, run_guarded_samples
 from v20_g0_cuda import align_adapter_inputs
 
+from lifemate.asr import audio_path, audio_references
 from lifemate.data import read_jsonl
 from lifemate.run_io import RunStore
 
@@ -92,13 +93,13 @@ def evaluation_rows(bundle, mode, spec):
     rows = [indexed[sid] for sid in ids]
     if any(set(row) - allowed for row in rows):
         raise ValueError("Evaluation inputs contain a nonvisible field")
-    if mode == "audio" and any(
-        not (bundle / "data/train" / row["audio"])
-        .resolve()
-        .is_relative_to((bundle / "data/train").resolve())
-        for row in rows
-    ):
-        raise ValueError("Audio path escapes the verified bundle")
+    if mode == "audio":
+        for reference in {ref for row in rows for ref in audio_references(row)}:
+            audio_path(bundle / "data", "train", reference)
+            if "data/train/" + reference not in manifest["files_sha256"]:
+                raise ValueError(
+                    "Current and history audio must be pinned in the bundle"
+                )
     return rows, manifest
 
 

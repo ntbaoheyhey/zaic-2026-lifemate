@@ -113,6 +113,7 @@ def prepare(
     output,
     *,
     hard_wall_seconds=10800,
+    evaluation_bundle=None,
 ):
     repo, parent_plan, collected, output = map(
         Path, (repo, parent_plan, collected, output)
@@ -120,7 +121,11 @@ def prepare(
     if output.exists():
         raise ValueError("Never overwrite an evaluation preparation")
     parent = json.loads(parent_plan.read_text())
-    bundle = repo / "outputs/handoff/v20/g1-evaluation-input-01"
+    bundle = (
+        Path(evaluation_bundle)
+        if evaluation_bundle is not None
+        else repo / "outputs/handoff/v20/g1-evaluation-input-01"
+    )
     with tempfile.TemporaryDirectory() as temporary:
         spec_path = Path(temporary) / "spec.json"
         spec = prepare_spec(
@@ -195,6 +200,7 @@ def main():
         required=True,
     )
     parser.add_argument("--hard-wall-seconds", type=int, default=10800)
+    parser.add_argument("--evaluation-bundle", type=Path)
     args = parser.parse_args()
     print(
         json.dumps(
@@ -207,6 +213,7 @@ def main():
                 args.transform,
                 args.output,
                 hard_wall_seconds=args.hard_wall_seconds,
+                evaluation_bundle=args.evaluation_bundle,
             )
         )
     )
