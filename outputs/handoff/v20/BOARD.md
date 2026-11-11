@@ -334,3 +334,9 @@ This can change decision next full-fit recipe: inspect the existing function/par
 DECIDED v20.5: retain17accounts because the latest supplied token exactly matches acc17;live authentication00:29VN confirms29.9919975h/0reserved. Preserve passed CUDA/private-group readiness without another registration or GPU probe. Evidence:work/v208-resume-0030/account.json.
 
 DECIDED v20.5: retain existing30percent masking after focused code review and6fixture tests find no actionable schema/call/ASK mismatch. Do not infer masking quality or launch an unmasked arm;preserve G1/I13. Evidence:work/v208-mask-contract/decision.json.
+
+DECIDED v20.5: prepare a conditional full G1 fit at5e-5 using the existing complete3267-source/9801-schedule/epoch-one-stop path,only after I13 actually passes its registered loss/H50 gate. I13 optimizer marks its1600-row subset as a complete epoch;the existing epoch continuation would skip1667sources,so do not reuse that continuation unchanged. One fresh<=12h attempt after PASS is covered by v20.8;no launch or inferred pilot result now. Evidence:scripts/v20_g0_cuda.py and scripts/v208_continue.py.
+
+DECIDED v20.5: fix the I13 collector-to-scorer log reader before the running pilot finishes. The end-to-end preparation fixture reproduces KeyError:id:training logs contain source/epoch/attempt but the scorer used the sample JSONL reader requiring id. Use a training-log reader and retain exact order/attempt/loss/H50 validation;no GPU rerun or gate change. Evidence:scripts/v208_score_lr.py and tests/test_v208_lr_full.py.
+
+DECIDED v20.5: I13 scorer fix and conditional full-fit handoff are ready after1725tests/35skips and Ruff,merged into autopilot. Preserve running jobs and require actual I13 PASS before preparing the original3267-source full fit at5e-5;I10 remains enabled for both held-out panels. Evidence:work/v208-lr-full/readiness.json.
