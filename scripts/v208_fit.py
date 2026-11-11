@@ -37,6 +37,8 @@ def approved_recipe(config, rows):
         raise ValueError("v20.8 epoch schedule or attempt cap changed")
     if config.get("learning_rate") not in (2e-4, 4e-4):
         raise ValueError("Unexpected registered learning rate")
+    if type(config.get("lora_input_autocast", False)) is not bool:
+        raise ValueError("LoRA input autocast must be an explicit boolean")
     ids = [row["id"] for row in rows]
     if len(ids) != len(set(ids)) or sorted(ids) != sorted(config["source_ids"]):
         raise ValueError("Frozen source coverage changed")
@@ -85,6 +87,9 @@ def run_epochs(stage, work, plan, deadline, env):
     cfg = json.loads((bundle / "config.json").read_text())
     arm = cfg["fit_arm"]
     env = dict(env, CUDA_VISIBLE_DEVICES="0")
+    if cfg.get("lora_input_autocast", False):
+        # G1-B01 exhausted a large FP32 LoRA cast with 1.15 GiB fragmented.
+        env["PYTORCH_CUDA_ALLOC_CONF"] = "expandable_segments:True"
     script = stage / "scripts/v20_g0_cuda.py"
     curve = []
     previous = None

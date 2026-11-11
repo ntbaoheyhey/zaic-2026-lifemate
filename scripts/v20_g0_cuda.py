@@ -96,6 +96,7 @@ def train(bundle, base, output, seconds):
     from p2_train_lora_cuda import layer_device_map
     from p2_training_runtime import configure_training_attention
     from peft import LoraConfig, TaskType, get_peft_model
+    from peft.helpers import disable_input_dtype_casting
     from transformers import AutoConfig, AutoModelForCausalLM, AutoModelForMultimodalLM
 
     started = time.monotonic()
@@ -223,10 +224,16 @@ def train(bundle, base, output, seconds):
             for group in optimizer.param_groups:
                 group["lr"] = lr
             optimizer.zero_grad(set_to_none=True)
-            with torch.autocast("cuda", dtype=torch.float16):
-                logits, targets = assistant_logits(model, row)
-                loss = torch.nn.functional.cross_entropy(logits.float(), targets)
-            scaler.scale(loss).backward()
+            # AMP already handles Linear input/weight dtypes. Avoid PEFT's
+            # full-sequence FP32 copy, including checkpoint recomputation.
+            # The adapter parameters and their optimizer state stay FP32.
+            with disable_input_dtype_casting(
+                model, active=cfg.get("lora_input_autocast", False)
+            ):
+                with torch.autocast("cuda", dtype=torch.float16):
+                    logits, targets = assistant_logits(model, row)
+                    loss = torch.nn.functional.cross_entropy(logits.float(), targets)
+                scaler.scale(loss).backward()
             scaler.unscale_(optimizer)
             norm = torch.nn.utils.clip_grad_norm_(list(trained.values()), 1.0)
             previous_scale = scaler.get_scale()
@@ -248,6 +255,7 @@ def train(bundle, base, output, seconds):
                 "grad_norm": float(norm),
                 "scale": scaler.get_scale(),
                 "seconds": time.monotonic() - started,
+                "peak_cuda_allocated_mib": torch.cuda.max_memory_allocated() / 2**20,
             }
             with (output / "steps.jsonl").open("a") as stream:
                 stream.write(json.dumps(record) + "\n")
@@ -423,9 +431,7 @@ def evaluate(bundle, base, adapter, output, shard, *, panels=None, num_shards=2)
             cfg.get("authorization") == "USER-APPROVED v20.8"
             and panels == ["teacher-forced"]
         ):
-            raise ValueError(
-                "Fixed G0 teacher/train100/H50 panels must be retained"
-            )
+            raise ValueError("Fixed G0 teacher/train100/H50 panels must be retained")
         for panel in panels:
             rows = (
                 [{"id": r["id"], "teacher_forced": r} for r in train_rows]
