@@ -307,7 +307,7 @@ DECIDED v20.5: acc17 CUDA/Internet T4x2 PASS23:00VN,private/groupEditor verified
 
 DECIDED v20.5: preregister I13 lower-LR matched-prefix pilot because saved G1 loss jumps around source1400 across gold/U2;CPU exact1600-source order/pin/exclusion contract passes,projected training2.954h plus50x30s evaluation and setup fits4h. Keep pending G1 evaluation;develop one5e-5 arm without a control rerun,then unchanged G1/public gates. Evidence:work/v208-i13-lr/prefix-contract.json;USER PRE-APPROVED v20.6.
 
-| I13 matched-prefix LR | Test optimization stability after the source1400 loss rise | all1600 sources;tail200 loss<=2.31955228;H50>=50;0errors | 4 | CPU order/exclusion/sealed180pins PASS;1711tests35skips/Ruff PASS;LAUNCHED acc16;private/groupEditor/input read verified;4h cap;no result yet |
+| I13 matched-prefix LR | Test optimization stability after the source1400 loss rise | all1600 sources;tail200 loss<=2.31955228;H50>=50;0errors | 4 | INCOMPLETE1546/1600sources;H50=61.866667/1timeout/0errors;3.552334GPUh;S2 uses5e-5+accum16 perv20.9 |
 
 DECIDED v20.5: launch I13 on idle acc16 after fresh inventory/quota and private input checks. It has the highest CUDA-verified live quota29.992638h;preserve acc11 G1 evaluation and reuse saved baseline logs. One single-T4 process,1600-source prefix,LR5e-5,original9801-update schedule,H50 with I10,4h outer cap. Evidence:work/v208-i13-lr/readiness.json;trainingebaf87f merged.
 
@@ -388,10 +388,14 @@ This can change decision F1 diagnostic public readiness: bind A152-only scoring 
 
 DECIDED v20.10: guarded epoch continuation is CPU-ready after1749tests/36skips and Ruff;training25ded6c merged. Retain sealed adapter/provenance and charge full held-out evaluation before epoch2. Next prepare F1 diagnostic scoring/public reference while five jobs run. Evidence:work/v2010-guard/epoch-readiness.json.
 
-| F1-A152 | Retained fitted Qwen3-2507 may qualify for its first public diagnostic | A152>=34.393463,zero execution errors;promotion unchanged | 2 | LAUNCHED acc12/zaic26-v20-f1-a152-01;segment cap2.0h;private/group/input read verified;fixed gates unchanged |
+| F1-A152 | Retained fitted Qwen3-2507 may qualify for its first public diagnostic | A152>=34.393463,zero execution errors;promotion unchanged | 2 | FAIL9.254386;152complete/110input execution errors/1timeout;0.241931GPUh;diagnose input contract before repaired attempt;no public |
 
 This can change decision G3 warm-start readiness: the retained v20.8 G3 runtime starts from base and lacks the mandatory v20.9 guard. Prepare a conditional one-epoch path from the winning S-arm checkpoint,half its LR,full accepted data and the same800-source/loss/H20 guard. Require the actual clean G1 PASS and a feasible measured12h budget before freezing or launching;G3 probes are training diagnostics,not clean held-outs.
 
 DECIDED v20.10: conditional G3 warm-start/guard path is CPU-ready after1757tests/37skips,Ruff,21CPU Torch tests and isolated76-source import;training26c85a7 merged. Require a real clean S-arm G1 PASS and measured training+segment-overhead+public evaluation<=12h before freeze or launch. Preserve candidate04. Evidence:work/v2010-guard/g3-readiness.json.
 
 This can change decision G3 public readiness: the existing public reference requires A152/H150 from the candidate itself and cannot represent final G3 training that includes those sources. Bind a conditional final-checkpoint public reference to its clean source-arm PASS,complete guarded one-epoch receipt and cumulative12h budget;retain public score/replication/zero-error/S2 limits and never call G3 probes clean held-outs. CPU fixtures only until G3 is eligible.
+
+DECIDED v20.10: I13 terminal INCOMPLETE does not meet its unchanged all1600-source gate;prepare S2 atLR5e-5+accumulation16 on now-idle acc16,12h arm cap with800-source guard,using the user-prescribed nonpass branch. Retain its measuredH50 and checkpoint;no unchanged rerun.
+
+This can change decision F1 audio recovery and S-arm epoch evaluation: inspect the110input_error traces from the completed F1 A152 run and repair an identified input contract before any new GPU attempt. Preserve checkpoint,all outputs and numeric gates.
