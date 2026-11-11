@@ -445,7 +445,7 @@ DECIDED v20.10: close F1 diagnostic public preparation after corrected A15224.84
 
 This can change decision the conditional I18 continuation pilot: bind the retained I13 adapter and actual1546-source prefix to the untouched3267-source G1 manifest,derive the complementary1721sources and verify clean ancestry without new replay. CPU only while S2/S3 verdicts are pending;never relax a failed guard.
 
-| I18 retained-prefix completion | Learned I13 initialization plus new remaining coverage may avoid weak initial tool behavior | Existing guard,then fixed full G1/A152 gates;exact clean3267 coverage | 0 CPU;conditional4h pilot | READY parallel4h pilot acc16;1792tests/154pins;actual S2 STOP/S3 CONTINUE bound;1721tail inputs unchanged;I13 INCOMPLETE |
+| I18 retained-prefix completion | Learned I13 initialization plus new remaining coverage may avoid weak initial tool behavior | Existing guard,then fixed full G1/A152 gates;exact clean3267 coverage | 0 CPU;conditional4h pilot | LAUNCHED acc16/zaic26-v20-i18-seg01;4h pilot/12h total;1721tail unchanged;actual S2 STOP/S3 CONTINUE retained;I13 INCOMPLETE |
 
 This can change decision G3 feasibility within12GPUh: combine the already-measured full-data training projection with now-completed guard segment overhead and corrected F1 audio throughput. Produce a bounded forecast,not a quality claim;do not rerender data or run a latency-only job. A launch still requires actual G1 PASS and feasible total training/guard/public budget.
 
@@ -528,3 +528,7 @@ DECIDED v20.10: launch diagnosed I20 attempt02 onacc17 after1791tests/41skips,Ru
 I20 attempt02 LAUNCHED privately onacc17 with fixed1h cap and unchanged H50 gate. Evidence:outputs/kaggle/v20-i20-tool-h50-02/launch/privacy.json.
 
 DECIDED v20.10: I18 parallel launch ready after1792tests/41skips,Ruff and exact154-pin preflight. Launch acc16/v20-i18-seg01<=4h with12h total quota required,unchanged800-source guard;S3 continues independently. Evidence:work/v2010-i18/parallel-readiness.json.
+
+This can change decision a distinct audio-domain adaptation pilot: inspect primary-source evidence and existing train-only ASR2 transcript assets for teaching the LLM to interpret ASR noise. This differs from closed ASR-model continuation and contextual-ASR inference. Exclude all A152/H150 ancestry,public/private inputs and semantically ambiguous substitutions;do not load a model or regenerate transcripts. First establish whether an eligible paired corpus already exists and whether gold/audio differences are actually measured on matching IDs.
+
+I18 LAUNCHED privately onacc16 after live source/quota/inventory/claim checks. S3 preserved;4h pilot and12h total. Evidence:outputs/kaggle/v20-i18-seg01/launch/privacy.json.
