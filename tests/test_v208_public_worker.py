@@ -30,22 +30,27 @@ class PublicWorkerTests(unittest.TestCase):
                 "v2010_g3.py",
                 "v2010_epoch.py",
                 "v2010_g3_public.py",
+                "v2010_i15.py",
                 "v20_model_download.py",
             ):
                 (repo / "scripts" / name).write_bytes(b"# new public helper\n")
             key = "scripts/v20_g1_evaluate.py"
             (repo / key).write_bytes(b"# later training revision\n")
             measured = b"# actual measured inference\n"
+            helper = "scripts/v208_g1_eval_worker.py"
+            measured_helper = b"# measured checkpoint staging helper\n"
             plan = root / "plan.json"
             plan.write_text(
                 json.dumps(
                     {
                         "files": {
                             key: base64.b64encode(measured).decode(),
+                            helper: base64.b64encode(measured_helper).decode(),
                             "g1-evaluation/audio.jsonl": "NOT_SOURCE",
                         },
                         "pins": {
                             key: hashlib.sha256(measured).hexdigest(),
+                            helper: hashlib.sha256(measured_helper).hexdigest(),
                             "g1-evaluation/audio.jsonl": "ignored-data-pin",
                         },
                     }
@@ -55,7 +60,9 @@ class PublicWorkerTests(unittest.TestCase):
             pins = freeze_source(plan, repo, output)
             self.assertEqual((output / key).read_bytes(), measured)
             self.assertNotEqual((repo / key).read_bytes(), measured)
-            self.assertEqual(len(pins), 12)
+            self.assertEqual((output / helper).read_bytes(), measured_helper)
+            self.assertNotEqual((repo / helper).read_bytes(), measured_helper)
+            self.assertEqual(len(pins), 13)
             self.assertFalse((output / "g1-evaluation").exists())
             with self.assertRaisesRegex(ValueError, "overwrite"):
                 freeze_source(plan, repo, output)

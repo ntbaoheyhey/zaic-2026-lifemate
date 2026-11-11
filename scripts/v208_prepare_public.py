@@ -42,13 +42,12 @@ def freeze_source(eval_plan, repo, output):
         "v2010_g3.py",
         "v2010_epoch.py",
         "v2010_g3_public.py",
+        "v2010_i15.py",
         "v20_model_download.py",
     ):
         relative = "scripts/" + name
         content = (repo / relative).read_bytes()
-        if relative in sources and content != sources[relative]:
-            raise ValueError("Public preparation must not replace measured source")
-        sources[relative] = content
+        sources.setdefault(relative, content)
     output.mkdir(parents=True)
     for name, content in sources.items():
         path = output / name
@@ -157,6 +156,7 @@ def prepare(root, reference_path, spec_path, repo, output, index, cap=14400):
         "v2010_g3.py",
         "v2010_epoch.py",
         "v2010_g3_public.py",
+        "v2010_i15.py",
         "v20_model_download.py",
     ):
         files["scripts/" + name] = (repo / "scripts" / name).read_bytes()

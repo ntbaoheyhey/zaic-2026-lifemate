@@ -60,8 +60,15 @@ def require_reference(reference, spec_path, repo):
     quality = reference["quality"]
     panels = quality["panels"]
     diagnostic = reference.get("diagnostic") == "F1-I10-E6"
-    if reference.get("diagnostic") not in (None, "F1-I10-E6"):
+    retained_pilot = reference.get("diagnostic") == "I15-I13"
+    if retained_pilot != (spec.get("diagnostic") == "I15-I13"):
+        raise ValueError("I15 checkpoint cannot be reclassified as a G1 pass")
+    if reference.get("diagnostic") not in (None, "F1-I10-E6", "I15-I13"):
         raise ValueError("Unknown public measurement purpose")
+    if retained_pilot:
+        from v2010_i15 import require_diagnostic as require_retained
+
+        require_retained(quality, spec)
     if diagnostic:
         from v2010_f1 import require_diagnostic
 
@@ -76,9 +83,15 @@ def require_reference(reference, spec_path, repo):
             or panel.get("execution_errors") != 0
         ):
             raise ValueError("Require complete finite G1 panels with zero errors")
-    verdict = "F1_AUDIO_PASS" if diagnostic else gate(panels["H150"], panels["A152"])
+    verdict = (
+        "I15_PASS"
+        if retained_pilot
+        else "F1_AUDIO_PASS"
+        if diagnostic
+        else gate(panels["H150"], panels["A152"])
+    )
     if (
-        verdict not in {"PASS", "FALLBACK_PUBLIC", "F1_AUDIO_PASS"}
+        verdict not in {"PASS", "FALLBACK_PUBLIC", "F1_AUDIO_PASS", "I15_PASS"}
         or quality["status"] != verdict
         or quality["public_candidate"] is not True
         or reference.get("training") is not False
@@ -108,6 +121,7 @@ def prepare_reference(eval_plan, collected, quality_path, repo, output):
     spec_path = collected / "g1-spec.json"
     spec = load(spec_path)
     diagnostic = plan.get("audio_only") is True
+    retained_pilot = plan.get("diagnostic") == "I15-I13"
     if (
         provenance["job"] != plan["job"]
         or provenance["parent_job"] != plan["parent_job"]
@@ -127,10 +141,15 @@ def prepare_reference(eval_plan, collected, quality_path, repo, output):
         or quality.get("fit_verdict_sha256") != plan.get("fit_verdict_sha256")
     ):
         raise ValueError("F1 diagnostic provenance differs from its audio gate")
+    if retained_pilot and (
+        quality.get("diagnostic") != "I15-I13"
+        or quality.get("plan_sha256") != sha(eval_plan)
+    ):
+        raise ValueError("I15 diagnostic provenance differs from its saved gate")
     measured_panels = (
         (("A152", "audio", 152),)
         if diagnostic
-        else (("H150", "gold", 150), ("A152", "audio", 152))
+        else (("H150", "gold", 100 if retained_pilot else 150), ("A152", "audio", 152))
     )
     for name, mode, count in measured_panels:
         run = load(collected / (name + ".run.json"))
@@ -176,6 +195,20 @@ def prepare_reference(eval_plan, collected, quality_path, repo, output):
         reference.update(diagnostic="F1-I10-E6", fit_support=quality["fit_support"])
         reference["quality"].update(
             g1_pass=quality["g1_pass"], g3_recipe_eligible=quality["g3_recipe_eligible"]
+        )
+    if retained_pilot:
+        reference["diagnostic"] = "I15-I13"
+        reference["quality"].update(
+            {
+                key: quality[key]
+                for key in (
+                    "diagnostic",
+                    "g1_pass",
+                    "g3_recipe_eligible",
+                    "pilot_support",
+                    "cap_pass",
+                )
+            }
         )
     require_reference(reference, spec_path, repo)
     atomic_json(output, reference)
