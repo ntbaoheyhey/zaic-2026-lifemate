@@ -486,3 +486,7 @@ DECIDED v20.10: conditional S3 resume preflight must compare against its resulti
 DECIDED v20.10: retain completed I17-S despite3normal scaling skips;all88pairs/22attempts and95rollouts are complete. Evaluate the still-running preference arm before attributing a gain or authorizing development. Evidence:outputs/handoff/v20/i17-s-01-verdict/report.json.
 
 DECIDED v20.10: close I17-P/S at the fixed joint pilot after complete matched arms;H50 difference0 and train45 difference4.444444 miss3/5 thresholds. Preserve all outputs and skipped-step evidence;no unchanged retry,scale or public eligibility. Continue actual S3 guard monitoring and conditional I18. Evidence:outputs/handoff/v20/i17-paired-01-verdict/report.json.
+
+This can change decision the ASR recipe for a passing G1 candidate: investigate inference-time contextual ASR using only request-visible tool vocabulary and prior conversational text. Read primary-source gains and counter-evidence plus existing implementation;no test data,model load,per-ID rules or repeat of completed ASR screens. Close if the available ASR2 interface cannot support a distinct cheap quality pilot.
+
+DECIDED v20.10: retain ASR2 after new context-quality evidence; the current visible-context interface already exists and its local rejection stands. No new model run or repeated screen. Evidence: work/v2010-contextual-asr/decision.json.

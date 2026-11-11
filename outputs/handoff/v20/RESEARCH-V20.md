@@ -325,3 +325,11 @@ Reuse the existing F1 train-only residual diagnosis;do not repeat it or claim a 
 
 ## R-2.2 addendum — SDPA dispatch hypothesis,12 November05:12VN
 The exact S3 sealed training/inference functions already repeat KV heads,disable native GQA,and allow only EFFICIENT_ATTENTION. This refutes an unintended math-backend fallback as a new speed repair. The PyTorch2.15 API GQA note now lists efficient-attention support,while Transformers5.22.1 has a conditional native-GQA branch;neither is a LifeMate throughput measurement or experimental table. The custom registered functions supersede that default branch. → Does not change:G1/G3 runtime,guard,recipe or GPU queue. No pilot;reuse existing efficient backend. Sources:v2010-sdpa-pytorch-215,v2010-sdpa-transformers-5221;work/v2010-attention-dispatch/decision.json.
+
+## R-2.6 addendum — Context quality still blocks a new ASR pilot
+
+[HearInContext v1](https://arxiv.org/html/2609.18680v1), Table2, reports Qwen0.6B implicit target recall63.63/66.11 on Chinese/English versus45.39/43.23 without context. These controlled homophone cases are not Vietnamese commands. Table3 is counter-evidence: the1.7B80/20/0 mixture loses4.61/4.56 recall points under unrelated history; Table4 assistant-only results are also for1.7B. No eligible ASR2 continuation is justified.
+
+[How to Recognize New Words v1](https://arxiv.org/html/2608.05759v1), TableI, shows Qwen1.7B Yodas BWER24.52to48.32 when distractors grow0to250; Libri-clean WER rises2.29to3.44. Neither paper demonstrates a gain from our broad visible tool metadata. `visible_asr_context` already supplies tool names/descriptions/enums and prior recognized speech; reuse the existing V16-L3 rejection summarized above.
+
+→ Does not change: ASR2, inference, G1/G3 gates. Close without repeating a screen, reading public inputs or loading a model. Evidence: `work/v2010-contextual-asr/decision.json`.
