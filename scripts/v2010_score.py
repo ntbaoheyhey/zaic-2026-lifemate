@@ -1,0 +1,217 @@
+"""Score one retained stability boundary locally and prepare approved resumes."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import copy
+import json
+import math
+from pathlib import Path
+
+from v20_score_g0 import collect_panel, encoded_json, rollout_metric
+from v2010_stable import CAPS, fingerprint, guard_verdict, recipe, sha, source_order
+
+from lifemate.data import load_runtime, read_jsonl, tools_from_catalog
+from lifemate.run_io import atomic_json
+
+
+def boundary(plan, config, training, steps, quality, collection, wall):
+    """Bind exact source coverage and cumulative cost before permitting more work."""
+    saved = dict(training["source_config"])
+    saved.pop("resume_directory", None)
+    if saved != config or collection["job"] != plan["job"]:
+        raise ValueError("Collected training or account charge differs from the plan")
+    prior = plan.get("continuation", {})
+    position = prior.get("next_position", {"epoch": 0, "cursor": 0})
+    count = len(config["source_ids"])
+    state = training["guard"]
+    if state["fingerprint"] != fingerprint(config):
+        raise ValueError("Training fingerprint changed")
+    if state["epoch"] != position["epoch"] or training["epoch"] != state["epoch"] + 1:
+        raise ValueError("Training repeated or skipped an epoch")
+    start, end = position["cursor"], state["cursor"]
+    if not start < end <= min(count, start + 800):
+        raise ValueError("Empty or excessive guard segment")
+    order = source_order(count, state["epoch"])
+    expected = [config["source_ids"][i] for i in order[start:end]]
+    if [r["source"] for r in steps] != expected or [
+        r["position"] for r in steps
+    ] != list(range(start, end)):
+        raise ValueError("Segment repeated, reordered or skipped sources")
+    if any(r["epoch"] != training["epoch"] for r in steps):
+        raise ValueError("Mixed training epochs")
+    complete = end == count
+    next_position = {
+        "epoch": state["epoch"] + int(complete),
+        "cursor": 0 if complete else end,
+    }
+    if training["complete"] != complete or training["next_position"] != next_position:
+        raise ValueError("Epoch completion receipt changed")
+    if training["segment_sources"] != len(steps) or state["sources_seen"] != prior.get(
+        "sources_seen", 0
+    ) + len(steps):
+        raise ValueError("Cumulative training coverage changed")
+    costs = [
+        collection["gpu_hours_actual"] * 3600,
+        wall["elapsed_seconds"],
+        prior.get("charged_seconds", 0),
+    ]
+    if any(not math.isfinite(v) or v < 0 for v in costs):
+        raise ValueError("Invalid measured GPU charge")
+    if wall["hard_budget_seconds"] != plan["hard_wall_seconds"]:
+        raise ValueError("Segment wall cap changed")
+    charged = max(costs[:2]) + costs[2]
+    remaining = max(0, math.floor(CAPS[config["fit_arm"]] - charged))
+    verdict = guard_verdict({**quality, "samples": quality["expected"]}, state)
+    if max(costs[:2]) > plan["hard_wall_seconds"] or not remaining:
+        verdict = "BUDGET_STOP"
+    return {
+        "job": plan["job"],
+        "arm": config["fit_arm"],
+        "guard_status": verdict,
+        "epoch": training["epoch"],
+        "epoch_complete": complete,
+        "next_position": next_position,
+        "sources_seen": state["sources_seen"],
+        "segment_sources": len(steps),
+        "charged_seconds": charged,
+        "remaining_seconds": remaining,
+        "requires_epoch_gate": complete and next_position["epoch"] < 2,
+        "continuation_eligible": verdict == "CONTINUE"
+        and remaining > 1800
+        and not complete,
+        "last200_mean_loss": state.get("last200_mean_loss"),
+        "loss_running_minimum": state.get("loss_running_minimum"),
+        "loss_guard_stop": state["loss_guard_stop"],
+        "h20": {
+            k: quality.get(k)
+            for k in ("complete", "score", "timeouts", "execution_errors")
+        },
+        "g1_pass": False,
+        "promotion": False,
+    }
+
+
+def score(plan_path, collected, root, output):
+    plan_path, collected, root, output = map(Path, (plan_path, collected, root, output))
+    if output.exists():
+        raise ValueError("Never repeat or overwrite a boundary verdict")
+    plan = json.loads(plan_path.read_text())
+    config = encoded_json(plan, "bundle/config.json")
+    messages = [
+        json.loads(line)
+        for line in base64.b64decode(
+            plan["files"]["bundle/messages.jsonl"]
+        ).splitlines()
+    ]
+    recipe(config, messages)
+    provenance = json.loads((collected / "input-provenance.json").read_text())
+    if (
+        provenance["plan_sha256"] != sha(plan_path)
+        or provenance["file_pins"] != plan["pins"]
+        or provenance["job"] != plan["job"]
+    ):
+        raise ValueError("Remote training source differs from its immutable plan")
+    receipt_path = collected / "fit/resume-receipt.json"
+    receipt = json.loads(receipt_path.read_text())
+    for name in ("training.json", "steps.jsonl", "loss-guard.jsonl"):
+        if sha(collected / "fit" / name) != receipt["files_sha256"][name]:
+            raise ValueError("Training record differs from the remote resume receipt")
+    training = json.loads((collected / "fit/training.json").read_text())
+    if (
+        receipt["fingerprint"] != fingerprint(config)
+        or receipt["next_position"] != training["next_position"]
+    ):
+        raise ValueError("Remote continuation boundary changed")
+    for name, expected in training["adapter_sha256"].items():
+        if receipt["files_sha256"].get("adapter/" + name) != expected:
+            raise ValueError("Remote adapter differs from the trained checkpoint")
+    if "optimizer.pt" not in receipt["files_sha256"]:
+        raise ValueError("Missing retained optimizer")
+    evaluation = encoded_json(plan, "bundle/evaluation/config.json")
+    ids = evaluation["panels"]["h20"]
+    raw = {r["id"]: r for r in read_jsonl(root / "train/train.jsonl")}
+    quality = rollout_metric(
+        collect_panel([collected / "probe/h20.jsonl"], ids),
+        ids,
+        root,
+        raw,
+        tools_from_catalog(root, "train"),
+        load_runtime(root, "train"),
+    )
+    report = boundary(
+        plan,
+        config,
+        training,
+        [
+            json.loads(line)
+            for line in (collected / "fit/steps.jsonl").read_text().splitlines()
+        ],
+        quality,
+        json.loads((collected / "collection.json").read_text()),
+        json.loads((collected / "wall-result.json").read_text()),
+    )
+    report.update(plan_sha256=sha(plan_path), receipt_sha256=sha(receipt_path))
+    output.mkdir(parents=True)
+    atomic_json(output / "h20.json", quality)
+    report["quality_sha256"] = sha(output / "h20.json")
+    atomic_json(output / "report.json", report)
+    return report
+
+
+def prepare_resume(repo, parent_plan, verdict, output):
+    from v208_prepare import seal
+
+    repo, parent_plan, verdict, output = map(Path, (repo, parent_plan, verdict, output))
+    report = json.loads((verdict / "report.json").read_text())
+    if report["plan_sha256"] != sha(parent_plan) or report["quality_sha256"] != sha(
+        verdict / "h20.json"
+    ):
+        raise ValueError("Saved guard verdict changed")
+    if (
+        not report["continuation_eligible"]
+        or report["guard_status"] != "CONTINUE"
+        or report["epoch_complete"]
+    ):
+        raise ValueError("Guard, full-epoch gate or budget forbids this continuation")
+    plan = copy.deepcopy(json.loads(parent_plan.read_text()))
+    config = encoded_json(plan, "bundle/config.json")
+    cap = min(12600, report["remaining_seconds"])
+    config.update(job=output.name, hard_wall_seconds=cap)
+    content = json.dumps(config).encode()
+    import hashlib
+
+    plan["files"]["bundle/config.json"] = base64.b64encode(content).decode()
+    plan["pins"]["bundle/config.json"] = hashlib.sha256(content).hexdigest()
+    plan.update(
+        job=output.name,
+        hard_wall_seconds=cap,
+        training_seconds=min(11000, cap - 1600),
+        continuation={
+            k: report[k]
+            for k in (
+                "guard_status",
+                "receipt_sha256",
+                "next_position",
+                "sources_seen",
+                "charged_seconds",
+                "remaining_seconds",
+            )
+        },
+    )
+    plan["continuation"].update(
+        parent_job=report["job"], decision_sha256=sha(verdict / "report.json")
+    )
+    return seal(plan, (repo / "scripts/v20_g0_worker.py").read_bytes(), output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("plan-path", "collected", "root", "output"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    print(json.dumps(score(**vars(parser.parse_args()))))
+
+
+if __name__ == "__main__":
+    main()

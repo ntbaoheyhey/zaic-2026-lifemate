@@ -107,6 +107,8 @@ def main():
 
     bundle = stage / "bundle"
     config = json.loads((bundle / "config.json").read_text())
+    if config.get("authorization") == "USER-APPROVED v20.10":
+        os.environ["CUDA_VISIBLE_DEVICES"] = "0"
     if config.get("compact_json", False):
         tokenizer.chat_template = compact_json_template(tokenizer.chat_template)
         if (
@@ -186,6 +188,11 @@ def main():
         from v208_g3_fit import run
 
         (work / "approved-plan.json").write_bytes(args.plan.read_bytes())
+        run(stage, work, plan, deadline, env)
+        return
+    if config.get("authorization") == "USER-APPROVED v20.10":
+        from v2010_runtime import run
+
         run(stage, work, plan, deadline, env)
         return
     if config.get("initiative") == "I13":

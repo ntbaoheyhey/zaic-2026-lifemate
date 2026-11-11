@@ -165,8 +165,7 @@ class G1GoldSample(CudaSubmissionSample):
 
 
 class G1AudioSample(CudaAudioSample):
-    def __init__(self, settings):
-        super().__init__(settings)
+    def prepare_language_model(self, settings):
         attach_adapter(self, settings)
 
     def __call__(self, row, publish):
