@@ -2,11 +2,11 @@ v20.5 full autonomy active
 v20.6 initiatives pre-approved; v20.7 no job-count cap; one job/account.
 v20.8 unblock active
 Base Qwen3-4B-Instruct-2507; standard JSON/all-turn B03; Qwen3.5 closed for new training.
-RUNNING F1 acc12<=6h;G1-B02 acc11<=12h;I09 COMPLETE PASS0.10577h,train20+10/timeouts2->0.
-Next: launch I10 acc9/zaic26-v20-i10-merge-cache-b-01<=0.5h;collect probe/cached.jsonl;check18:48VN.
+RUNNING F1 acc12<=6h;G1-B02 acc11<=12h;I10 acc9<=0.5h,launched18:33VN,ETA19:03VN.
+Next: prepare standalone full H150/A152 I08 eval;collect I10/F1/G1 check18:48VN.
 G1 early stop: epoch1 H150<45 or any A152 execution error; pass stays H150>=60/A152>=34.393463.
 G2 assembly04 5396 rows; G3 candidate04 6980 rows/2094 masks; not frozen.
 Waiting on user:none;acc14/15 ready,+53.188174h;15account positive quota136.328144h excl acc13.
 BEST W1-a035 public32.65/A15235.09 unchanged.
 On track v20.8? Initial3launches before15:00 met;23:00 epoch1 at risk after B01 OOM;B02 RUNNING15:37VN.
-Updated 2026-11-11T18:33:25.009417+07:00;F1/G1 RUNNING18:32VN;I10 CPU/preflight/1679tests/Ruff PASS.
+Updated 2026-11-11T18:35:49.808949+07:00;I09 PASS train20+10/2->0timeouts;I10 combined full-size result pending.
