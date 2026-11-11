@@ -35,7 +35,9 @@ def approved_recipe(config, rows):
     ):
         raise ValueError("v20.8 epoch schedule or attempt cap changed")
     if config.get("learning_rate") not in (2e-4, 4e-4):
-        raise ValueError("Unexpected registered learning rate")
+        from v208_lr_full import validate_support
+
+        validate_support(config)
     if type(config.get("lora_input_autocast", False)) is not bool:
         raise ValueError("LoRA input autocast must be an explicit boolean")
     ids = [row["id"] for row in rows]
@@ -272,8 +274,9 @@ def evaluate_g1(stage, work, plan, deadline, env, complete, epoch=1):
         stage / "bundle/asr-manifest.json",
         1.0,
         spec,
-        inference_transform=plan.get("continuation", {}).get(
-            "inference_transform", "unmerged"
+        inference_transform=plan.get(
+            "inference_transform",
+            plan.get("continuation", {}).get("inference_transform", "unmerged"),
         ),
     )
     for mode, panel in (("gold", "H150"), ("audio", "A152")):
