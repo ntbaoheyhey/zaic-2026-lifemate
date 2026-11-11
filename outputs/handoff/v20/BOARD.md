@@ -496,3 +496,7 @@ This can change decision a new inference-quality pilot on the retained Qwen3-250
 | I19 | Existing clean MMR examples transfer to retained Qwen3-2507 | H50>=64.866667,complete50,0errors,no extra timeouts;CPU provenance first | 1 | CPU PASS530clean demos/0held-out overlap;50H50 with3demos,max10183tokens,exact tokenizer pins;runtime preparation next |
 
 DECIDED v20.10: S3 first800-source guard CONTINUE:H20=35.666667/1timeout/0errors,loss+2.497percent,2.958151GPUh. Resume exact retained state within8h;I18 remains conditional. Evidence:outputs/handoff/v20/s3-seg01-r02-verdict/report.json.
+
+DECIDED v20.10: resume S3 onacc15 as v20-s3-seg02 from800/1282sources after actual CONTINUE;sealed152pin/source-import/bootstrap preflight PASS. Segment<=3.5h,aggregate8h,full epoch H150/A152 next;no I18 launch.
+
+S3 seg02 LAUNCHED acc15;482remaining sources in epoch1;3.5h segment/8h aggregate;private/group/access verified. Evidence:outputs/kaggle/v20-s3-seg02/launch/privacy.json.
