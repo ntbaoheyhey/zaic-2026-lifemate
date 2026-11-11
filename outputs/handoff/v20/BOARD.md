@@ -480,3 +480,5 @@ DECIDED v20.10: no I15 runtime-recovery pilot from empty timeout traces;the unch
 This can change decision G3 training feasibility: inspect the pinned Qwen3 SDPA grouped-query dispatch against T4 support. Native GQA may choose math attention when Flash is unavailable;determine whether the current code already repeats KV heads and uses efficient attention before proposing any pilot. Read code and primary backend documentation only;no model load or repeat of I11 norm/MLP fusion.
 
 DECIDED v20.10: reject the SDPA math-fallback hypothesis against current sealed custom attention;the proposed repair is already implemented. No runtime change or GPU;keep G3 feasibility conditional on measured winning-arm throughput. Evidence:work/v2010-attention-dispatch/decision.json.
+
+DECIDED v20.10: conditional S3 resume preflight must compare against its resulting sealed source snapshot,not newer unrelated training files. Existing prepare_resume/freeze_source/preflight helpers suffice;no code change or actual resume before S3 CONTINUE. Evidence:work/v2010-s3-continuation/handoff.json.
