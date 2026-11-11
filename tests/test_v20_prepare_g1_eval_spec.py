@@ -91,6 +91,16 @@ class G1SpecTests(unittest.TestCase):
             self.assertEqual(merged.pop("inference_transform"), "untied-merge-i08")
             self.assertEqual(merged, spec)
             self.assertNotEqual(sha(root / "spec.json"), sha(root / "merged-spec.json"))
+            cached = prepare(
+                root, plan_path, "epoch-002", bundle, asr, 0.75,
+                root / "cached-spec.json",
+                inference_transform="untied-merge-cache-i10",
+            )
+            self.assertEqual(cached.pop("inference_transform"), "untied-merge-cache-i10")
+            self.assertEqual(cached, spec)
+            self.assertNotEqual(
+                sha(root / "merged-spec.json"), sha(root / "cached-spec.json")
+            )
             with self.assertRaisesRegex(ValueError, "Unregistered"):
                 prepare(
                     root, plan_path, "epoch-002", bundle, asr, 0.75,

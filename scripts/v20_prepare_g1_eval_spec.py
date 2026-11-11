@@ -93,7 +93,7 @@ def main():
     p.add_argument("--alpha", type=float, choices=(0.5, 0.75, 1.0), required=True)
     p.add_argument(
         "--inference-transform",
-        choices=("unmerged", "untied-merge-i08"),
+        choices=("unmerged", "untied-merge-i08", "untied-merge-cache-i10"),
         default="unmerged",
     )
     a = p.parse_args()

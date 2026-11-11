@@ -173,7 +173,9 @@ def main():
     parser.add_argument("--checkpoint", required=True)
     parser.add_argument("--alpha", type=float, choices=(0.5, 0.75, 1.0), required=True)
     parser.add_argument(
-        "--transform", choices=("unmerged", "untied-merge-i08"), required=True
+        "--transform",
+        choices=("unmerged", "untied-merge-i08", "untied-merge-cache-i10"),
+        required=True,
     )
     parser.add_argument("--hard-wall-seconds", type=int, default=10800)
     args = parser.parse_args()
