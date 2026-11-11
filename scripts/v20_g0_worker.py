@@ -37,18 +37,18 @@ def main():
             raise ValueError("Input path escapes staging directory")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
-    if phase in {"G1", "G3"} or plan.get("initiative") == "I13":
+    if phase in {"G1", "G3"} or plan.get("initiative") in {"I13", "I17"}:
         sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
         from v20_train_core import fit_recipe
 
         config = json.loads((stage / "bundle/config.json").read_text())
         if phase in {"G1", "G3"} and config["variant"] != phase:
             raise ValueError("Worker phase and fit configuration differ")
-        if plan.get("initiative") == "I13" and (
-            config.get("initiative") != "I13"
+        if plan.get("initiative") in {"I13", "I17"} and (
+            config.get("initiative") != plan["initiative"]
             or plan["hard_wall_seconds"] != config["hard_wall_seconds"]
         ):
-            raise ValueError("I13 plan and registered budget differ")
+            raise ValueError("Initiative plan and registered budget differ")
         fit_recipe(
             config,
             [
@@ -124,6 +124,11 @@ def main():
     ]
     rendered = []
     for row in rows:
+        if config.get("initiative") == "I17":
+            from v2010_preference import render_pair
+
+            rendered.append(render_pair(row, tokenizer))
+            continue
         tokens = render_trajectory(
             row["messages"],
             row["tools"],
@@ -184,6 +189,11 @@ def main():
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
+    if config.get("initiative") == "I17":
+        from v2010_preference_runtime import run
+
+        run(stage, work, plan, deadline, env)
+        return
     if config.get("authorization") == "USER-APPROVED v20.10":
         from v2010_runtime import run
 

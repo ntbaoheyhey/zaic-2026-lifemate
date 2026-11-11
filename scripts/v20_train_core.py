@@ -150,6 +150,10 @@ def g0_verdict(exact_percent, rollout_score):
 
 def fit_recipe(config, rows):
     """Keep G0 unchanged; admit full G1 coverage only after its existing gates."""
+    if config.get("initiative") == "I17":
+        from v2010_preference import recipe
+
+        return recipe(config, rows)
     if config.get("authorization") == "USER-APPROVED v20.10":
         from v2010_stable import recipe
 

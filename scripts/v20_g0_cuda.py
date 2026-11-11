@@ -125,7 +125,7 @@ def train(bundle, base, output, seconds):
         "USER-APPROVED v20.8",
         "USER-APPROVED v20.10",
     } or (
-        cfg.get("initiative") == "I13"
+        cfg.get("initiative") in {"I13", "I17"}
         and cfg.get("authorization") == "USER PRE-APPROVED v20.6"
     )
     if torch.cuda.device_count() != (1 if single else 2):
@@ -208,6 +208,23 @@ def train(bundle, base, output, seconds):
     optimizer = torch.optim.AdamW(trained.values(), lr=2e-4, weight_decay=0)
     scaler = torch.amp.GradScaler("cuda")
     output.mkdir(parents=True)
+    if cfg.get("initiative") == "I17":
+        from v2010_preference import train_pairs
+
+        train_pairs(
+            model,
+            optimizer,
+            scaler,
+            trained,
+            cfg,
+            rows,
+            output,
+            seconds - (time.monotonic() - started),
+        )
+        del optimizer, model, trained
+        gc.collect()
+        torch.cuda.empty_cache()
+        return
     if cfg.get("authorization") == "USER-APPROVED v20.10":
         from v2010_stable import train_segment
 
