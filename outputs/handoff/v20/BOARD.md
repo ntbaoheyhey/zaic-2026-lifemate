@@ -158,7 +158,7 @@ DECIDED v20.8: use the completed local curve/epoch-one scorer (76fb5b0;1665tests
 
 This can change decision inference stack for the running B fit jobs: test whether tying the output-head base to input embeddings prevents a function-preserving LoRA merge. B configuration ties the151936x2560 matrix and the current all-linear recipe adapts lm_head;19/100 B03 rollouts timed out. Investigate a faster merged stack without mutating input embeddings; preserve all running jobs and exact30s watchdog.
 
-| I08 untied merge | Preserve embedding function while removing adapter runtime overhead | Tiny fp32 logits<=1e-5 and exact embeddings;20train actions identical and faster median,no new errors | 0.75 | USER PRE-APPROVED v20.6; CPU PASS:5.36442e-7 max logit error,exact greedy/embeddings;naive tied merge changes embeddings and greedy;I08-01 collected ERROR before model load:adapter discovery failed;0.004770556h;diagnose before repaired pilot;no running stack change |
+| I08 untied merge | Preserve embedding function while removing adapter runtime overhead | Tiny fp32 logits<=1e-5 and exact embeddings;20train actions identical and faster median,no new errors | 0.75 | USER PRE-APPROVED v20.6; CPU PASS:5.36442e-7 max logit error,exact greedy/embeddings;naive tied merge changes embeddings and greedy;I08-01 input ERROR0.004770556h;dataset stream+CPU mount/hash PASS;I08-02 LAUNCHED acc9 at17:39VN<=0.75h;strict paired gate;no running fit stack change |
 
 DECIDED v20.5: prepare I08 paired20 inference pilot after CPU PASS; PEFT0.21.2 naive safe_merge changes the shared embedding Parameter, while explicit head detachment preserves fp32 logits. Use B03 remote adapter and hash-selected train sources; cap0.75h,one GPU/process; retain existing F1/F2/G1-B gates. Evidence:work/v208-i08/cpu-report.json.
 
@@ -200,3 +200,5 @@ DECIDED v20.5: private B03 adapter transfer PASS,all three hashes match;launch a
 DECIDED v20.5: F2 final fit gate FAIL while TF rises74.05->89.82 at epoch4;keep F1 and G1-B02 running,do not extrapolate convergence or select LR4e-4 from unmatched curves. Prioritize I08 because final F2 has12train/23H50timeouts under the fixed30s watchdog. Evidence:outputs/handoff/v20/f2-b-01-verdict/report.json.
 
 DECIDED v20.8: repaired I08-02 on acc9 is now launchable:private dataset runtime mount and all3B03hashes PASS at17:37VN;fresh0.75h attempt fixes rejected kernel attachment,not a repeated unchanged run. Keep original20sources,strict paired gate,worker/base/adapter,30s watchdog and running F1/G1. Evidence:outputs/kaggle/v20-i08-mount-dataset-02/collected/collection.json.
+
+LAUNCHED I08-02: acc9 at17:39VN,cap0.75h,private/group Editor and accepted dataset attachment verified. Repair changes only input transport and job identity;original strict paired20 gate retained. Evidence:outputs/kaggle/v20-i08-merge-b-02/launch/privacy.json.
