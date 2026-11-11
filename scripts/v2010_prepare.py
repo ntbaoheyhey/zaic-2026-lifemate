@@ -125,6 +125,7 @@ def prepare(repo, arm, output, *, i13_verdict=None):
         "v2010_runtime",
         "v208_cache_probe",
         "v208_merge_probe",
+        "v20_model_download",
     ):
         name = "scripts/" + module + ".py"
         files[name] = (repo / name).read_bytes()

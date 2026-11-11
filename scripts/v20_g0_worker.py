@@ -86,16 +86,12 @@ def main():
             check=True,
             timeout=900,
         )
-    from huggingface_hub import snapshot_download
+    sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
     from transformers import AutoTokenizer
+    from v20_model_download import download_model
 
     base = stage / "base"
-    snapshot_download(
-        plan["model"]["base_model"],
-        revision=plan["model"]["base_revision"],
-        local_dir=base,
-        allow_patterns=["*.json", "*.safetensors", "*.jinja", "*.txt"],
-    )
+    download_model(plan["model"], base, min(deadline - 1800, time.monotonic() + 900))
     tokenizer = AutoTokenizer.from_pretrained(base, local_files_only=True)
     if (
         hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()
