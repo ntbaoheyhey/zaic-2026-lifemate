@@ -15,9 +15,121 @@ from v208_public import (
     require_reference,
     run,
 )
+from v2010_f1 import score as score_f1
 
 
 class G1PublicTests(unittest.TestCase):
+    def test_f1_audio_gate_reaches_public_without_claiming_h150_or_g1(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            repo, spec_path, _, _, plan_path, old_quality = self.fixture(root)
+            spec = json.loads(spec_path.read_text())
+            spec.update(
+                job="v20-f1-b-01",
+                adapter_directory="epoch-006/fit/adapter",
+                checkpoint_record="epoch-006/fit/training.json",
+                adapter_sha256={
+                    "adapter_config.json": "config",
+                    "adapter_model.safetensors": "weight",
+                },
+            )
+            spec_path.write_text(json.dumps(spec))
+            fit = {
+                "status": "PASS",
+                "parent_job": "v20-f1-b-01",
+                "epoch": 6,
+                "checkpoint_adapter_sha256": spec["adapter_sha256"],
+                "inference_transform": "untied-merge-cache-i10",
+                "teacher_forced": {
+                    "complete_sources": True,
+                    "exact_action_percent": 95,
+                },
+                "panels": {"train100": {"complete": True, "score": 85}},
+            }
+            fit_path = root / "fit.json"
+            fit_path.write_text(json.dumps(fit))
+            plan = json.loads(plan_path.read_text())
+            plan.update(
+                audio_only=True,
+                authorization="USER-APPROVED v20.10",
+                training=False,
+                evaluation_labels_uploaded=False,
+                final_states_uploaded=False,
+                parent_job="v20-f1-b-01",
+                panels={"A152": 152},
+                hard_wall_seconds=7200,
+                fit_verdict_sha256=sha(fit_path),
+            )
+            plan["files"]["spec.json"] = base64.b64encode(
+                spec_path.read_bytes()
+            ).decode()
+            plan_path.write_text(json.dumps(plan))
+            collected = spec_path.parent
+            provenance_path = collected / "input-provenance.json"
+            provenance = json.loads(provenance_path.read_text())
+            provenance.update(
+                parent_job=plan["parent_job"],
+                plan_sha256=sha(plan_path),
+                spec_sha256=sha(spec_path),
+            )
+            provenance_path.write_text(json.dumps(provenance))
+            run_path = collected / "A152.run.json"
+            run_info = json.loads(run_path.read_text())
+            run_info.update(spec_sha256=sha(spec_path), fit_receipt=fit_receipt(spec))
+            run_path.write_text(json.dumps(run_info))
+            (collected / "H150.run.json").unlink()
+            (collected / "collection.json").write_text(
+                json.dumps(
+                    {
+                        "job": plan["job"],
+                        "gpu_hours_actual": 0.1,
+                    }
+                )
+            )
+            (collected / "wall-result.json").write_text(
+                json.dumps(
+                    {
+                        "elapsed_seconds": 350,
+                        "hard_budget_seconds": 7200,
+                    }
+                )
+            )
+            quality = json.loads(old_quality.read_text())
+            quality["panels"].pop("H150")
+            quality.update(spec_sha256=sha(spec_path))
+            verdict = root / "f1-verdict"
+            with patch("v2010_f1.measure_panels", return_value=quality) as measure:
+                result = score_f1(plan_path, collected, root, root, fit_path, verdict)
+            self.assertEqual(measure.call_args.args[-1], ("A152",))
+            self.assertEqual(result["status"], "F1_AUDIO_PASS")
+            self.assertFalse(result["g1_pass"])
+            reference_path = root / "f1-reference.json"
+            reference = prepare_reference(
+                plan_path, collected, verdict / "report.json", repo, reference_path
+            )
+            self.assertEqual(set(reference["quality"]["panels"]), {"A152"})
+            self.assertEqual(require_reference(reference, spec_path, repo), spec)
+            self.assertFalse(reference["quality"]["g3_recipe_eligible"])
+            with self.assertRaisesRegex(ValueError, "overwrite"):
+                score_f1(plan_path, collected, root, root, fit_path, verdict)
+            for key, value in (
+                ("score", 34.393462),
+                ("execution_errors", 1),
+                ("complete", False),
+            ):
+                changed = copy.deepcopy(reference)
+                changed["quality"]["panels"]["A152"][key] = value
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    require_reference(changed, spec_path, repo)
+            for section, key, value in (
+                ("fit_support", "epoch", 5),
+                ("quality", "g1_pass", True),
+            ):
+                changed = copy.deepcopy(reference)
+                changed[section][key] = value
+                with self.subTest(key=key), self.assertRaises(ValueError):
+                    require_reference(changed, spec_path, repo)
+
     def fixture(self, root):
         repo = root / "repo"
         (repo / "scripts").mkdir(parents=True)

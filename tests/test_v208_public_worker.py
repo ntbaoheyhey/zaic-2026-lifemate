@@ -25,6 +25,9 @@ class PublicWorkerTests(unittest.TestCase):
                 "v208_g1_eval_worker.py",
                 "v20_score_g1.py",
                 "v20_score_g0.py",
+                "v2010_f1.py",
+                "v2010_stable.py",
+                "v20_model_download.py",
             ):
                 (repo / "scripts" / name).write_bytes(b"# new public helper\n")
             key = "scripts/v20_g1_evaluate.py"
@@ -49,7 +52,7 @@ class PublicWorkerTests(unittest.TestCase):
             pins = freeze_source(plan, repo, output)
             self.assertEqual((output / key).read_bytes(), measured)
             self.assertNotEqual((repo / key).read_bytes(), measured)
-            self.assertEqual(len(pins), 6)
+            self.assertEqual(len(pins), 9)
             self.assertFalse((output / "g1-evaluation").exists())
             with self.assertRaisesRegex(ValueError, "overwrite"):
                 freeze_source(plan, repo, output)
