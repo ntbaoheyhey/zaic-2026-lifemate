@@ -24,3 +24,5 @@ G0-BUG static evidence: outputs/handoff/v20/g0-bug-static-01 (three decoded sour
 5. precision: FP16 plus unmerged adapter chosen. NF4/merged/MLX comparison pending a completed checkpoint; no equivalence claim.
 6. optimizer: A03 completed102 updates/10 normal scaling skips;all249 LoRA B matrices nonzero;effective LR and finite successful-step gradients recorded.
 7. tools: Training allowed_specs and native controller both sort the same names and retain name/description/parameters/returns.
+
+DECIDED v20.6: actively test original initiatives, including evidence-based G0-G3 replacements, while preserving promotion, GPU, calendar and safety limits; user amendment authorizes these choices in advance.
