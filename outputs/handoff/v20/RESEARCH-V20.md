@@ -278,3 +278,11 @@ The current epoch required21475.21 training seconds for3267sources. At unchanged
 [Beware of the Batch Size v2](https://arxiv.org/html/2602.09492v2),§4 and AppendixE Figure5,finds that dataset scale affects batch choice and optimal LR varies nonmonotonically with batch. AppendixD Table1 uses rank128/alpha128 and one epoch. This cautions against transferring a100-source G0 optimum directly to3267sources. It does not establish that accumulating gradients repairs our observed loss rise.
 
 → Changes: reject unmeasured accumulation or beta2 changes as the next automatic action. Preserve G1 evaluation and I13. If I13 passes its complete-source/loss/H50 gate,select that measured recipe;otherwise diagnose its paired outcome before registering a different bounded experiment. No extra GPU run,quality claim,held-out reuse or gate change.
+
+### G3 scheduling from the completed full G1 epoch — 12 November01:11VN
+
+The actual3267-source G1 epoch took5.96534training hours. Joining every logged source to the cached standard-JSON lengths supports a nonnegative model of step time against length,length squared,and supervised length. Held-back source-hash and chronological panels have aggregate errors-0.0961% and+0.5019%;mean absolute errors0.0974s and0.0712s. This is a timing forecast,not evidence of model quality.
+
+The unchanged6980-row G3 candidate projects9.99689training hours for one epoch and19.98849h for two,leaving2.00311h in a12h attempt before setup/staging/evaluation. There are97rows outside G1 length support,so preserve a safety margin. Earlier F1-only token scaling overestimated full G1 cost and is superseded for scheduling;no previous measured result is changed.
+
+Decision: one complete G3 epoch is plausible only with an explicit train/save budget and separately budgeted final inference. The generic G1 three-hour evaluation reserve would stop training early. Do not freeze,launch,or reuse held-outs as clean evaluation before G1 actually passes. Evidence:work/v208-g3-exposure/observed-projection.json;0GPU.

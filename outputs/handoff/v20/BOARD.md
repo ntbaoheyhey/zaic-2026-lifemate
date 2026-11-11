@@ -344,3 +344,5 @@ DECIDED v20.5: I13 scorer fix and conditional full-fit handoff are ready after17
 This can change decision G3 one-epoch feasibility: update the existing21:42projection with now-collected G1-B02 timing and cached source lengths. Fit only observed step time versus token/target length,check held-back timing rows,and project the unchanged6980-row candidate. No rerender,quality inference,new GPU run or G3 gate bypass.
 
 DECIDED v20.5: retain17accounts after latest user token matches acc17 exactly;live authentication01:08VN confirms29.9919975h/0reserved. Preserve existing CUDA/private-group evidence and external credentials;no repeated registration/probe. Evidence:work/v208-resume-0058/account.json.
+
+DECIDED v20.5: use collected G1 timing to schedule G3:unchanged6980rows predict9.9969h for one epoch,19.9885h for two;held-back aggregate timing error<=0.502percent. A G1-style3h evaluation reserve cannot fit12h. Keep G3 conditional on real G1 PASS;design a G3-specific train/save boundary and budget final inference before launch,without silently truncating training or waiving numerical gates. Evidence:work/v208-g3-exposure/observed-projection.json.
