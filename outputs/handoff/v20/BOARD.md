@@ -388,6 +388,6 @@ This can change decision F1 diagnostic public readiness: bind A152-only scoring 
 
 DECIDED v20.10: guarded epoch continuation is CPU-ready after1749tests/36skips and Ruff;training25ded6c merged. Retain sealed adapter/provenance and charge full held-out evaluation before epoch2. Next prepare F1 diagnostic scoring/public reference while five jobs run. Evidence:work/v2010-guard/epoch-readiness.json.
 
-| F1-A152 | Retained fitted Qwen3-2507 may qualify for its first public diagnostic | A152>=34.393463,zero execution errors;promotion unchanged | 2 | PREPARED152audio samples,acc12;actual CUDA startup PASS;no gold repeat |
+| F1-A152 | Retained fitted Qwen3-2507 may qualify for its first public diagnostic | A152>=34.393463,zero execution errors;promotion unchanged | 2 | LAUNCHED acc12/zaic26-v20-f1-a152-01;segment cap2.0h;private/group/input read verified;fixed gates unchanged |
 
 This can change decision G3 warm-start readiness: the retained v20.8 G3 runtime starts from base and lacks the mandatory v20.9 guard. Prepare a conditional one-epoch path from the winning S-arm checkpoint,half its LR,full accepted data and the same800-source/loss/H20 guard. Require the actual clean G1 PASS and a feasible measured12h budget before freezing or launching;G3 probes are training diagnostics,not clean held-outs.
