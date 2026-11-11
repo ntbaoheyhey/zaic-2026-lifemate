@@ -209,3 +209,13 @@ Counter-evidence: the [official4.0 repository](https://github.com/ibm-granite/gr
 The [pinned official card](https://huggingface.co/microsoft/Phi-4-mini-instruct/blob/cfbefacb99257ffa30c83adab238a50856ac3083/README.md) documents a system-message tool format and omits Vietnamese from its supported languages. Reuse prior v6/W12 evidence: MIT,February2025 release,3,836,021,760 stored parameters,and generic-renderer incompatibility. No recount,template test or weight download. Neither source establishes Vietnamese state-match quality or T4 speed.
 
 → Does not change:G1/G3 base or recipe,G0 gates,ASR,BEST or pending B03 exception. Evidence:work/v20-phi4-decision/decision.json.
+
+## R-1 update — Measured dense fit and I04 (11 November, 10:54 VN)
+
+B03 fails the unchanged G0 thresholds: all-target exact72.0559%, current-target exact78.6834%, train100 rollout55.0238 with19 watchdog timeouts and zero execution errors. It completes2.16 epochs and211 successful updates, not the configured15 epochs; mean loss declines0.66495 to0.47563 across the two full epochs. The model is still learning, but extrapolating this curve cannot prove eventual95%/85 or generalization. H50 is incomplete28/50. At396.78tokens/s, G1 two epochs project13.91h before evaluation, above11h.
+
+The earlier DDP deferral explicitly awaited B evidence; that evidence now justifies the I04 pilot. Two full replicas replace sequential layer placement, keeping every source, every target, FP16 base and rank64 FP32 adapters. Global batch changes1 to2, so this is a distinct optimization recipe, not a placement-only equivalence claim. CPU variable-length gradients and the odd-tail weighted case match the serial mean; actual CUDA memory, communication and convergence remain unknown. The first batch contains the longest trajectories to expose memory failure before most of the budget is consumed. No automatic process restarts.
+
+The pilot cap is2.5 GPU-h, with2400s reserved for teacher/train100/H50. Optional A152-gold timing is deferred. The original95%/85 G0 pass and subsequent H150/A152 G1 gates are unchanged. I01/I03 continue independently; their incomplete B03 comparator cannot produce a full H50 noninferiority claim. The initial specialist licence rejection and completed ASR screens remain closed.
+
+→ Changes: one pre-approved two-replica fit pilot and evaluation scheduling. Does not change: G0/G1/G3 numerical gates, promotion, public-data exclusion, ASR, BEST, or the14November freeze.

@@ -25,3 +25,11 @@ Ceiling: direct gain unknown, likely0–3; possible indirect benefit only if ext
 Cheapest test: CPU100-source tokenizer comparison with JSON roundtrip, target-action equivalence and no truncation; do not rebuild G1 or alter running jobs.
 Pass rule: >=10% total token reduction with identical tool schemas and parsed assistant actions, every current target retained; otherwise close with0GPU. A pass only permits a short training-quality pilot.
 GPU-h: CPU0; conditional quality pilot<=1.35h with rollout noninferiority and measured speedup (revised before first launch to match B03 wall exposure; BOARD evidence); USER PRE-APPROVED v20.6.
+
+## I04 — Two-replica fitting with complete coverage
+Idea: replace sequential two-device layer placement with one full FP16 base plus rank64 LoRA per T4, synchronizing gradients for a global batch of two; keep all original sources and assistant targets.
+Evidence: B03 reaches72.0559% exact after211updates/2.16epochs, not convergence; measured396.78tokens/s projects G1 two epochs13.91h. Sequential placement leaves one device idle during each layer; r21-ddp-transformers/r21-ddp-pytorch215 and r21-ddp-peft-fsdp document the mechanism and limitations.
+Ceiling: +10–25 points is speculative from enabling actual fitting; memory, communication and changed batch size can erase the benefit.
+Cheapest test: CPU mathematical parity for averaged two-row gradients and coverage, then an integrated bounded fit pilot whose first longest-row step aborts safely if memory fails; no standalone speed-only run.
+Pass rule: unchanged G0 all501-target exact>=95% and train100 rollout>=85 with complete panels; full H50 descriptive, measured full-coverage G1 projection<=11h; no long training from CPU checks alone.
+GPU-h: CPU0; conditional pilot<=2.5h total including setup/evaluation, maximum3 diagnosed attempts within that same cap; USER PRE-APPROVED v20.6.
