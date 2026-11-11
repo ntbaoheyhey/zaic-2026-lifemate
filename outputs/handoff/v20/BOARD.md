@@ -252,3 +252,7 @@ DECIDED v20.5: launch I11 on acc9 after final1691tests/35skips,Ruff,4real-model/
 DECIDED v20.5: diagnose I11 SaveKernel HTTP400 using a private no-run validation,0GPUh;fresh inventory has no matching notebook and quota remains8.653748611h/reserved0. Save the full sanitized API error before choosing a transport repair;do not repeat a GPU run or change diagnostic data/recipe. Evidence:work/v208-i11/rejected-transport.json.
 
 DECIDED v20.5: I11 no-run API diagnosis confirms source must be <1MB;the1.471MB notebook embeds the reviewed wheel. Preserve rejected files,fetch that same public wheel by exactSHA256 inside the worker,then replay exact bootstrap preflight and save to the title-resolved existing draft. No GPU run occurred;0.75h cap,data,adapter,numerical gate unchanged. Evidence:outputs/kaggle/v20-i11-liger-b-01/launch/slug-fixed-no-run-error.json.
+
+DECIDED v20.5: preserve existing acc14/15 registration after20:18VN reauthentication;53.188174GPUh combined and0reserved. Prepare local I11 paired-result verification while F1-I10/G1 continue;no duplicate account or GPU readiness run. Evidence:work/v208-resume-2019/accounts.json.
+
+This can change decision F1 rollout recovery after I10: decompose the completed train100 residual by timeout, state mismatch, call budget and output truncation using only existing training traces; no held-out/public tuning and no new inference.
