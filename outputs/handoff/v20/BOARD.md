@@ -511,7 +511,7 @@ DECIDED v20.10: twenty S3 probe inputs/initial states match fixed H150 exactly;t
 
 DECIDED v20.10: exact final-H20 reuse is ready after1786tests/40skips,Ruff,format and77-pin sealed fixture;training9b7a88e merged. Preserve20measured outcomes and run only130new gold plus152audio after actual epoch CONTINUE. No repeated tests/inference or relaxed gates. Evidence:work/v2010-s3-epoch/runtime-readiness.json.
 
-| I20 external native tool adapter | Broad API supervision may transfer without new training | H50>=64.866667,50complete,0errors,<=1timeout;full G1/public gates later | 1 | ERROR before model load:missing src import path;0.020778GPUh;diagnosed repair pending |
+| I20 external native tool adapter | Broad API supervision may transfer without new training | H50>=64.866667,50complete,0errors,<=1timeout;full G1/public gates later | 1 | LAUNCHED attempt02 acc17 after isolated import repair;1h;attempt01 ERROR0.020778h retained |
 
 DECIDED v20.6: prepare I20 inference-only pilot from the pinned native Qwen3-2507 projection adapter after CPU eligibility PASS. Existing I10 merge requires a trained output head;this adapter has none,so preserve unchanged embeddings/head with safe projection-only merge and cache. No thinking-template repair,output-budget change,baseline rerun or training. Evidence:work/v2010-tool-transfer/feasibility.json.
 
@@ -524,3 +524,5 @@ DECIDED v20.10: close I19 H50=38.761905/8timeouts. Repair I20 early import path 
 DECIDED v20.5/v20.6: replace the agent-created I18 wait-for-S3-failure condition with a distinct parallel4h pilot on releasedacc16 after actual S3 CONTINUE. Preserve S3 priority/8h,I13 INCOMPLETE,immutable1721-source tail,fixed800-source/loss/H20 guard and12h total. Refresh only the launch validator;no input regeneration or model rerun. Evidence:work/v2010-i18/parallel-decision.json.
 
 DECIDED v20.10: launch diagnosed I20 attempt02 onacc17 after1791tests/41skips,Ruff and actual sealed-worker import PASS. Refresh only worker path plus job identity;retain original failed attempt,183pins,50inputs,1h cap and all quality gates. Evidence:work/v2010-resume-0619/i20-retry-readiness.json.
+
+I20 attempt02 LAUNCHED privately onacc17 with fixed1h cap and unchanged H50 gate. Evidence:outputs/kaggle/v20-i20-tool-h50-02/launch/privacy.json.
