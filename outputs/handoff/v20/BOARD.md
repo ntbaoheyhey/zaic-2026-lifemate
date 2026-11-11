@@ -364,3 +364,10 @@ DECIDED v20.5: conditional G3 train/save runtime is ready after1730tests/35skips
 DECIDED v20.5: fix audio startup by attaching/merging the retained LLM adapter before allocating ASR2. Collected G1 H150 initialized successfully while A152 failed in LoRA merge;CudaAudioSample currently allocates ASR first. Preserve inference math,parameter limits,ASR and controller. Validate initialization order on CPU,then one private no-data CUDA startup probe<=0.25h;this does not rescue failed G1 quality or rerun its held-outs. Evidence:scripts/cuda_audio.py and collected G1 A152.log.
 
 DECIDED v20.10: resume the merged user plan; preserve completed jobs and substantive historical edits. Commit only four banner-only changes. I13 is RUNNING02:01VN; implement S1/S3 with accumulation16,5percent warmup,clip1 and the fixed collapse guard. This can change decision S1/S3 launch and F1 audio readiness.
+
+DECIDED v20.10: implement the mandatory collapse guard as resumable segments of at most800 sources, with optimizer/scaler/RNG/cursor retained remotely. Run the fixed20 H50 visible inputs with I10 before ending each segment; score only on the Mac, then require score>=30/timeouts<=4 and last200 loss<=1.25x running minimum before continuation. This preserves the no-evaluation-label upload rule. All segments and epoch evaluation count against the arm8h/12h cap; no source replay or schedule reset.
+
+| S1 | Batch16 stabilizes full G1 | Fixed v20.9 collapse/epoch/G1 gates | 12 | PREPARING;LR1e-4,accum16,clip1,warmup5percent,2epochs |
+| S3 | Gold+B1/B6 without masking isolates synthetic exposure | Same fixed gates | 8 | PREPARING;LR1e-4,accum16,clip1,warmup5percent,2epochs |
+
+DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch tests and Ruff. Exact model/AdamW save-reload parity PASS. Seal S1 onacc17 and S3 onacc15; both have full-arm quota. Reserve acc12 for the<=0.25h F1-I10+ASR2 no-sample startup probe. Evidence:work/v2010-guard/readiness.json and work/v2010-resume/quota.json.
