@@ -256,3 +256,15 @@ Two papers supply counter-evidence against treating a coefficient change as a re
 ## R-2.2 addendum — I11 training fusion, 11 November
 Liger v1 §4.2 Figure5 reports Qwen2 throughput+25.5% and memory-56.8% at batch48 on4A10080GB with BF16/512tokens. Figure2b/c reports SwiGLU speed parity;this is not a promised T4 gain. The official pinned Qwen3 patch separates norm/MLP kernels from fused cross-entropy;the latter changes the forward/head path and cannot replace our adapted lm_head without proving its gradients. Our trainer already computes only assistant-position logits.
 Decision: measure norm/MLP-only fusion using identical B03 weights and clean G0 rows;keep RoPE,head,loss,optimizer and active runs. Preserve FP32 LoRA,AMP and checkpoint recomputation. A gradient/runtime pass only permits a short fit-quality pilot. Sources:v208-i11-liger-paper/code.
+
+## R-2.1 addendum — I13 matched-prefix stabilization, 11 November 23:35 VN
+
+The completed G1 epoch changes the optimization decision. Saved training-only chronology shows gold and U2 losses rising together, with mean losses5.1801 and4.0981 on source windows1401–1500 and1501–1600. This is descriptive evidence across different sources, not proof that learning rate is the cause. Seven FP16 skipped updates over3267sources do not justify discarding the saved checkpoint; its full H150/A152 evaluation remains active.
+
+The already-reviewed official examples provide a plausible lower-rate arm: ActionStudio LoRA uses5e-5 on attention projections (`r1-xlam-lora-code`), while Hammer uses5e-5 with all-target rank32 adapters (`r1-hammer-train-code`). These are executable example settings, not a published controlled comparison against our rank64/output-head FP16 recipe. Counter-evidence is our own F1-I10 pass at2e-4:TF95.00998/train88.66667. The same rate can fit100sources, so a lower rate is not assumed universally superior.
+
+I13 therefore compares only the original first1600sources, identical order/masking/base/initialization and9801-update schedule, with peakLR reduced fourfold to5e-5. Its last200-loss threshold is2.31955228, and the unchanged preregistered full H50 gate is50 with zero execution errors. A loss-only improvement cannot authorize a full run. The cheaper saved baseline avoids an additional GPU control. The submitted pilot onacc16 includes fitting and H50/I10 within4h; no weights are collected to the Mac.
+
+The current epoch required21475.21 training seconds for3267sources. At unchanged throughput, another complete epoch plus evaluation cannot fit the original12h attempt after its standalone recovery evaluation. This projection is not a budget-based stop: evaluate the actual checkpoint, retain any measured quality, and use a newly diagnosed, pilot-supported recipe for a fresh bounded attempt when justified by results. Do not relabel an unchanged continuation as a new hypothesis.
+
+→ Changes: test lowerLR now with one bounded pilot. Does not change: active G1 evaluation, full G1/A152/public/S2 thresholds, G3 eligibility or BEST. Do not select a longer schedule or additional optimizer arm before the measured quality gates distinguish the current choices.
