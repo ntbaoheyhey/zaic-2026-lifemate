@@ -514,3 +514,5 @@ DECIDED v20.10: exact final-H20 reuse is ready after1786tests/40skips,Ruff,forma
 | I20 external native tool adapter | Broad API supervision may transfer without new training | H50>=64.866667,50complete,0errors,<=1timeout;full G1/public gates later | 1 | CPU PASS50/50 exact prompt/token parity,March2026 MIT/Apache/CC-BY evidence;runtime pending;no GPU |
 
 DECIDED v20.6: prepare I20 inference-only pilot from the pinned native Qwen3-2507 projection adapter after CPU eligibility PASS. Existing I10 merge requires a trained output head;this adapter has none,so preserve unchanged embeddings/head with safe projection-only merge and cache. No thinking-template repair,output-budget change,baseline rerun or training. Evidence:work/v2010-tool-transfer/feasibility.json.
+
+DECIDED v20.10: I20 runtime ready after1790tests/41optional skips,4CPU Torch projection-merge tests,Ruff and183-pin sealed import/bootstrap/state checks;traininga31736c merged. Launch acc17/v20-i20-tool-h50-01<=1h after actual pinned-source read and live quota/inventory claim;no baseline rerun or training. Evidence:work/v2010-tool-transfer/runtime-readiness.json.
