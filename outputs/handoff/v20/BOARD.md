@@ -372,7 +372,7 @@ DECIDED v20.10: implement the mandatory collapse guard as resumable segments of 
 
 DECIDED v20.10: runtime994d6b3 merged after1739tests/36skips,9targeted CPU Torch tests and Ruff. Exact model/AdamW save-reload parity PASS. Seal S1 onacc17 and S3 onacc15; both have full-arm quota. Reserve acc12 for the<=0.25h F1-I10+ASR2 no-sample startup probe. Evidence:work/v2010-guard/readiness.json and work/v2010-resume/quota.json.
 
-| F1-audio-startup | Merge F1 epoch6 before ASR2 avoids the measured merge OOM | Complete initialization with I10/cache,LLM<5B,total<6B,no sample input | 0.25 | LAUNCHED acc12/zaic26-v20-f1-audio-startup-02;segment cap0.25h;private/group/input read verified;fixed gates unchanged |
+| F1-audio-startup | Merge F1 epoch6 before ASR2 avoids the measured merge OOM | Initialization/I10/cache,LLM<5B,total<6B | 0.25 | PASS CUDA;total5.19385B,peak12.73857GiB;0.161604h;0samples,no quality claim |
 
 | S4 | Ten-percent masking checks sensitivity versus S1 | Same fixed v20.9 collapse/epoch/G1 gates | 12 | LAUNCHED acc14/zaic26-v20-s4-seg01-dlfix;segment cap3.5h;private/group/input read verified;fixed gates unchanged |
 
@@ -387,3 +387,5 @@ This can change decision S-arm epoch-two continuation: complete the saved guard-
 This can change decision F1 diagnostic public readiness: bind A152-only scoring and the public reference to the retained epoch6 fit PASS under v20.9 section3. Do not require a nonexistent F1 H150 result or treat this diagnostic as a G1/G3 pass;unchanged A152 and promotion thresholds apply.
 
 DECIDED v20.10: guarded epoch continuation is CPU-ready after1749tests/36skips and Ruff;training25ded6c merged. Retain sealed adapter/provenance and charge full held-out evaluation before epoch2. Next prepare F1 diagnostic scoring/public reference while five jobs run. Evidence:work/v2010-guard/epoch-readiness.json.
+
+| F1-A152 | Retained fitted Qwen3-2507 may qualify for its first public diagnostic | A152>=34.393463,zero execution errors;promotion unchanged | 2 | PREPARED152audio samples,acc12;actual CUDA startup PASS;no gold repeat |
