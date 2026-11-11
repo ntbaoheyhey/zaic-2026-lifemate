@@ -107,7 +107,10 @@ def train(bundle, base, output, seconds):
         raise ValueError("Require fresh output and a positive training budget")
     if cfg["variant"] in {"G1", "G3"} and seconds > cfg["hard_wall_seconds"]:
         raise ValueError("Training budget exceeds registered fit wall cap")
-    single = cfg.get("authorization") == "USER-APPROVED v20.8" or (
+    single = cfg.get("authorization") in {
+        "USER-APPROVED v20.8",
+        "USER-APPROVED v20.10",
+    } or (
         cfg.get("initiative") == "I13"
         and cfg.get("authorization") == "USER PRE-APPROVED v20.6"
     )
@@ -190,6 +193,25 @@ def train(bundle, base, output, seconds):
     optimizer = torch.optim.AdamW(trained.values(), lr=2e-4, weight_decay=0)
     scaler = torch.amp.GradScaler("cuda")
     output.mkdir(parents=True)
+    if cfg.get("authorization") == "USER-APPROVED v20.10":
+        from v2010_stable import train_segment
+
+        train_segment(
+            model,
+            optimizer,
+            scaler,
+            trained,
+            cfg,
+            rows,
+            recipe,
+            output,
+            seconds - (time.monotonic() - started),
+            resume,
+        )
+        del optimizer, model, trained
+        gc.collect()
+        torch.cuda.empty_cache()
+        return
     updates = skips = attempts = 0
     history = []
     stopped = "epoch-limit"

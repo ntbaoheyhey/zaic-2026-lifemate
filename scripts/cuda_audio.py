@@ -157,6 +157,7 @@ def verify_checkpoint(path, expected, *, converted=False):
 class CudaAudioSample(CudaSubmissionSample):
     def __init__(self, settings):
         super().__init__(settings)
+        self.prepare_language_model(settings)
         from lifemate.asr import TransformersASR
 
         self.asr = TransformersASR(
@@ -172,6 +173,9 @@ class CudaAudioSample(CudaSubmissionSample):
         self.reset_memory_peak = self.backend.start_sample
         # The controller starts after ASR. Preserve its memory peak as well.
         self.backend.start_sample = lambda: None
+
+    def prepare_language_model(self, settings):
+        """Finish any LLM transformation before ASR consumes CUDA memory."""
 
     def __call__(self, row, publish):
         from lifemate.pipeline import run_sample

@@ -1,0 +1,162 @@
+"""Run one guarded segment; all held-out scoring stays on the Mac."""
+
+import argparse
+import json
+import sys
+import time
+from pathlib import Path
+
+from v2010_stable import CAPS, fingerprint, recipe, sha
+
+from lifemate.data import read_jsonl
+from lifemate.run_io import RunStore, atomic_json
+
+
+def locate_parent(input_root, contract, config):
+    if (
+        config["hard_wall_seconds"] > contract["remaining_seconds"]
+        or config["hard_wall_seconds"] + contract["charged_seconds"]
+        > CAPS[config["fit_arm"]]
+    ):
+        raise ValueError("Continuation exceeds the cumulative arm cap")
+    matches = []
+    for record in Path(input_root).rglob("resume-receipt.json"):
+        if sha(record) == contract["receipt_sha256"]:
+            matches.append(record.parent)
+    if len(matches) != 1 or contract["guard_status"] != "CONTINUE":
+        raise ValueError("Require one locally approved retained parent")
+    parent = matches[0]
+    receipt = json.loads((parent / "resume-receipt.json").read_text())
+    if receipt["fingerprint"] != fingerprint(config):
+        raise ValueError("Parent recipe or source coverage changed")
+    if receipt["next_position"] != contract["next_position"]:
+        raise ValueError("Parent training cursor changed")
+    for name, expected in receipt["files_sha256"].items():
+        path = (parent / name).resolve()
+        if not path.is_relative_to(parent.resolve()) or sha(path) != expected:
+            raise ValueError("Retained optimizer or adapter changed")
+    return parent
+
+
+def run(stage, work, plan, deadline, env):
+    from v208_fit import bounded
+
+    bundle = stage / "bundle"
+    cfg = json.loads((bundle / "config.json").read_text())
+    recipe(cfg, read_jsonl(bundle / "training.jsonl"))
+    if "continuation" in plan:
+        cfg["resume_directory"] = str(
+            locate_parent("/kaggle/input", plan["continuation"], cfg)
+        )
+        (bundle / "config.json").write_text(json.dumps(cfg))
+    env = dict(
+        env,
+        CUDA_VISIBLE_DEVICES="0",
+        PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
+    )
+    seconds = min(plan["training_seconds"], deadline - time.monotonic() - 1500)
+    if seconds < 180:
+        raise TimeoutError("Setup consumed the segment budget")
+    bounded(
+        [
+            sys.executable,
+            str(stage / "scripts/v20_g0_cuda.py"),
+            "train",
+            "--bundle",
+            str(bundle),
+            "--base",
+            str(stage / "base"),
+            "--output",
+            str(work / "fit"),
+            "--seconds",
+            str(seconds),
+        ],
+        work / "training.log",
+        env,
+        deadline - 1200,
+    )
+    bounded(
+        [
+            sys.executable,
+            str(stage / "scripts/v2010_runtime.py"),
+            "--bundle",
+            str(bundle),
+            "--base",
+            str(stage / "base"),
+            "--adapter",
+            str(work / "fit/adapter"),
+            "--output",
+            str(work / "probe"),
+        ],
+        work / "probe.log",
+        env,
+        deadline,
+    )
+    atomic_json(
+        work / "await-local-guard.json",
+        {
+            "status": "AWAIT_LOCAL_GUARD",
+            "sources_maximum": 800,
+            "probe_samples": 20,
+            "labels_uploaded": False,
+            "automatic_continuation": False,
+        },
+    )
+
+
+def evaluate(bundle, base, adapter, output):
+    from submission_runtime import HardWatchdog, run_guarded_samples
+    from v208_cache_probe import MergedCachedProbeSample
+
+    config = json.loads((bundle / "config.json").read_text())
+    recipe(config, read_jsonl(bundle / "training.jsonl"))
+    evaluation = bundle / "evaluation"
+    ec = json.loads((evaluation / "config.json").read_text())
+    ids = ec["panels"]["h20"]
+    if (
+        len(ids) != len(set(ids))
+        or len(ids) != 20
+        or not set(ids) <= set(config["excluded_ancestry"])
+    ):
+        raise ValueError("Require20 clean fixed H50 probe sources")
+    indexed = {r["id"]: r for r in read_jsonl(evaluation / "data/train/train.jsonl")}
+    rows = [indexed[sid] for sid in ids]
+    if any(set(r) - {"id", "context", "history", "audio_text"} for r in rows):
+        raise ValueError("Probe contains nonvisible fields")
+    output.mkdir(parents=True, exist_ok=False)
+    settings = {
+        "root": str(evaluation / "data"),
+        "split": "train",
+        "model": str(base),
+        "adapter": str(adapter),
+        "config": config["controller"],
+        "initial_state_hashes": ec["initial_state_hashes"],
+        "cuda_attention": "memory-efficient",
+        "cuda_dtype": "float16",
+        "merge": True,
+        "startup_receipt": str(output / "startup.jsonl"),
+    }
+    watchdog = HardWatchdog(MergedCachedProbeSample, settings, startup=600)
+    try:
+        with RunStore(
+            output / "h20.jsonl",
+            {"panel": "h20", "status": "running"},
+            ids,
+            resume=False,
+        ) as store:
+            run_guarded_samples(rows, store, watchdog, output / "h20-attempts")
+            store.update_metadata({"status": "complete"})
+    finally:
+        watchdog.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("bundle", "base", "adapter", "output"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    args = parser.parse_args()
+    evaluate(args.bundle, args.base, args.adapter, args.output)
+
+
+if __name__ == "__main__":
+    main()
