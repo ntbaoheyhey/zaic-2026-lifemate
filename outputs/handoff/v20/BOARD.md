@@ -415,3 +415,7 @@ DECIDED v20.6: test retained I13 inference quality without rerunning training or
 DECIDED v20.10: I15 sealed inference-only runtime ready after1766tests/37skips,Ruff and30focused tests;trainingdd65430 merged. Preserve50exact prior gold predictions;100new gold+152audio<=3h. Complete scoped source read and live account/claim checks before launch onacc11;I13 remains INCOMPLETE and G3-ineligible. Evidence:work/v2010-i15/readiness.json.
 
 This can change decision a distinct preference-learning pilot: assess gold-versus-failed complete training trajectories using already-verified I12 outcomes. Unlike closed I14, the chosen side is gold; do not label individual divergent actions wrong without branch evidence. Primary-source research and CPU serialization/ancestry/diversity only before any GPU or new objective.
+
+| I16 gold-failure preferences | Verified whole-trajectory contrasts may learn from all-failure parents | >=30clean parents,exact native serialization,manual>=18/20 before GPU | 0 CPU | FAIL manual16/20<18;142 pairs/69 clean parents;four ambiguous negatives;all quarantined;no GPU |
+
+DECIDED v20.10: close I16 gold-versus-failed scaling after manual16/20. Equivalent message/reminder wording, merchant aliases and commutative arithmetic are not reliable failure preferences despite exact scorer rejection. Preserve all142 pairs and prior I12 results;no training. Evidence:work/v2010-i16/audit-verdict.json.

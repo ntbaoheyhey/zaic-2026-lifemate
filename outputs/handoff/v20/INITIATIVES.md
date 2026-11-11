@@ -122,3 +122,11 @@ Ceiling: +5–15public points is speculative from the stronger clean text score;
 Cheapest test: CPU verify identical H50 visible inputs/checkpoint/controller/I10 and clean ancestry,then reuse all50saved predictions and evaluate only the remaining100H150 gold inputs plus152A152 audio.
 Pass rule: full combined H150>=60,A152>=34.393463,zero execution errors,exact provenance and no duplicate inference;public still requires unchanged promotion/replication/S2 rules. I13 stays INCOMPLETE;I15 never authorizes continuation training or G3.
 GPU-h: CPU0;conditional inference-only pilot<=3h on a free account,one GPU/process;USER PRE-APPROVED v20.6.
+
+## I16 — Gold versus verified failed whole trajectories
+Idea: preference training can use gold positives paired with retained I12 failed trajectories, including the64parents with no sampled success that closed I14 excluded.
+Evidence: I12 has273rejected samples and exact local replay evidence; I14 had10same-policy paired parents. v2010-i16-math-mdpo-v2 masks observations; v2010-i16-diatool-v1 warns small models can lose call accuracy; v2010-i16-toolprm-v1 warns divergent steps are not automatically incorrect.
+Ceiling: speculative+10points from reducing complete-trajectory failures; rank after active S arms/I15; no measured gain and no replacement of G1 gates.
+Cheapest test: CPU<=45minutes, reuse saved replay outcomes and existing gold messages; serialize complete canonical trajectories with identical prompts/tools and all assistant turns; do not infer step-level negatives, rerun rollouts or re-audit frozen gold.
+Pass rule: at least30clean distinct parents with exact source/observation/terminal provenance, all sequences<=16384, and hash-selected manual>=18/20 before any GPU development. Runtime artifacts or unverifiable histories are excluded.
+GPU-h:0for this feasibility step; register a separate<=2h comparison only if data and gradient/runtime prerequisites pass. No long training or G3 claim. USER PRE-APPROVED v20.6.
