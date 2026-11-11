@@ -281,7 +281,7 @@ DECIDED v20.5: recover G1-B02 complete epoch1 (3267sources,3260updates/7skips,6.
 
 DECIDED v20.5: use the already-measured B03 private dataset transport for ERROR-parent G1 checkpoint recovery on its owning acc11,with exact provenance/epoch receipt/adapter hashes and no Mac weight files. Preserve the checkpoint directory tree;do not copy optimizer or labels. Evidence:work/v208-resume-2052/g1-transport-plan.json and work/v208-i08/dataset-transfer/transfer.json.
 
-| G1-B02-I10 epoch1 | Recover the completed epoch after ASR staging failure | Early H150>=45 and zero A152 errors;full G1>=60/34.393463 unchanged | 3 within parent12 | LAUNCHED acc11 preparation03;flat checkpoint repaired;1708tests/35skips,Ruff/588pins PASS;private/group/source reads verified;full H150/A152 pending |
+| G1-B02-I10 epoch1 | Recover the completed epoch after ASR staging failure | Early H150>=45 and zero A152 errors;full G1>=60/34.393463 unchanged | 3 within parent12 | INCOMPLETE_STOP: H1500.666667/117timeouts/0errors;A152startup mergeOOM,0rows;2.903413h,combined8.966392h;no public/G3 |
 
 DECIDED v20.5: launch the prepared G1-B02 standalone evaluation on owning acc11 after exact sealed bootstrap and source-access checks;the measured private dataset transport preserves all five checkpoint paths/hashes. Reuse passed I10 and repaired ASR symlinks. Evaluation cap3h plus original6.062979h stays below12h;no new training or numerical gate change. Evidence:work/v208-g1-recovery/dataset-transfer/transfer.json.
 
@@ -354,3 +354,7 @@ DECIDED v20.5: run I14 CPU paired-preference feasibility now;I12 zero novel acce
 | I14 reuse-only preferences | I12 success/failure distinctions may teach without new rollouts | >=30clean same-policy paired parents before GPU development | 0 | FAIL_CPU_DIVERSITY:10paired parents;26all-success/64all-failure;400rollouts preserved;no GPU or quality claim |
 
 DECIDED v20.5: close I14 reuse-only scaling after10eligible paired parents<30. Gold-vs-failure or fresh sampling would be different hypotheses,not a waived data gate. Keep G1/I13 and candidate04. Evidence:work/v208-i14-preference/report.json.
+
+DECIDED v20.5: prepare a conditional G3 train/save boundary while G1/I13 run;the unchanged6980-row candidate projects9.997training hours,so reusing the3h G1 held-out reserve would truncate the final epoch. Require a measured G1 PASS and matching recipe before any G3 preparation/launch,retain the12h cap,and evaluate G3 public separately under existing promotion gates. CPU fixture work only;no data regeneration,checkpoint download or GPU launch. Evidence:work/v208-g3-exposure/observed-projection.json.
+
+DECIDED v20.5: stop G1-B02 development after complete H1500.666667<45 and117timeouts;A152 is unmeasured after merge-time OOM. Do not spend its remaining3.033608h to repeat failed gold inference or finish audio for this ineligible checkpoint. Diagnose the audio initialization order for future eligible recipes while I13 runs;retain all evidence and fixed gates. Evidence:outputs/handoff/v20/g1-b02-i10-eval-03-verdict/decision.json.
