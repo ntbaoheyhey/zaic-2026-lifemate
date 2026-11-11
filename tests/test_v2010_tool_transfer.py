@@ -1,5 +1,12 @@
+import base64
 import copy
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 
 from v208_merge_worker import probe_spec
 from v2010_tool_transfer import (
@@ -16,6 +23,81 @@ from v2010_tool_transfer import (
 
 
 class ExternalToolPilotTests(unittest.TestCase):
+    def test_actual_worker_reaches_download_without_installed_project(self):
+        repo = Path(__file__).resolve().parents[1]
+        paths = list((repo / "src/lifemate").rglob("*.py"))
+        paths += [
+            repo / "scripts" / (name + ".py")
+            for name in (
+                "v2010_tool_transfer",
+                "v20_g0_cuda",
+                "submission_runtime",
+                "v20_train_core",
+                "v208_merge_probe",
+            )
+        ]
+        files = {str(p.relative_to(repo)): p.read_bytes() for p in paths}
+        plan = {
+            "job": "isolated-i20",
+            "initiative": "I20",
+            "authorization": "USER PRE-APPROVED v20.6",
+            "training": False,
+            "hard_wall_seconds": 3600,
+            "model": {"base_model": "Qwen/Qwen3-4B-Instruct-2507"},
+            "adapter_source": {"base_model": ADAPTER, "base_revision": REVISION},
+            "adapter_sha256": {"adapter_model.safetensors": WEIGHTS_SHA256},
+            "packages": {},
+            "files": {k: base64.b64encode(v).decode() for k, v in files.items()},
+            "pins": {k: hashlib.sha256(v).hexdigest() for k, v in files.items()},
+        }
+        harness = """
+import runpy, sys, types
+from pathlib import Path
+from unittest.mock import patch
+
+root, worker = map(Path, sys.argv[1:])
+namespace = runpy.run_path(str(worker))
+main = namespace['main']
+def mapped(value):
+    value = str(value)
+    return root / value.removeprefix('/kaggle/') if value.startswith('/kaggle/') else Path(value)
+main.__globals__['Path'] = mapped
+sys.modules['huggingface_hub'] = types.SimpleNamespace(snapshot_download=None)
+sys.modules['transformers'] = types.SimpleNamespace(AutoTokenizer=None)
+def stop_at_download(*args):
+    import lifemate.run_io
+    assert Path(lifemate.run_io.__file__).is_relative_to(root / 'temp/isolated-i20/src')
+    print('REACHED_PINNED_DOWNLOAD')
+    raise SystemExit(0)
+sys.modules['v20_model_download'] = types.SimpleNamespace(download_model=stop_at_download)
+sys.argv = [str(worker), '--plan', str(root / 'plan.json')]
+with patch('subprocess.run'):
+    main()
+raise AssertionError('Worker did not reach the model download boundary')
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "working").mkdir()
+            (root / "plan.json").write_text(json.dumps(plan))
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-S",
+                    "-c",
+                    harness,
+                    str(root),
+                    str(repo / "scripts/v208_merge_worker.py"),
+                ],
+                cwd=root,
+                capture_output=True,
+                text=True,
+                timeout=30,
+                check=False,
+            )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("REACHED_PINNED_DOWNLOAD", result.stdout)
+
     def test_fixed_adapter_identity_and_budget(self):
         plan = {
             "initiative": "I20",
