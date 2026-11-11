@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 from submission_runtime import CudaSubmissionSample, HardWatchdog
-from v20_train_core import cosine_lr
+from v20_train_core import cosine_lr, fit_recipe
 
 from lifemate.data import read_jsonl
 from lifemate.run_io import RunStore, atomic_json
@@ -100,8 +100,11 @@ def train(bundle, base, output, seconds):
     started = time.monotonic()
     cfg = json.loads((bundle / "config.json").read_text())
     rows = read_jsonl(bundle / "training.jsonl")
-    if len(rows) != 100 or output.exists() or seconds <= 0:
-        raise ValueError("Require 100 complete sources, fresh output and a budget")
+    recipe = fit_recipe(cfg, rows)
+    if output.exists() or seconds <= 0:
+        raise ValueError("Require fresh output and a positive training budget")
+    if cfg["variant"] == "G1" and seconds > cfg["hard_wall_seconds"]:
+        raise ValueError("Training budget exceeds registered G1 wall cap")
     if torch.cuda.device_count() != 2:
         raise ValueError("Require the registered two-T4 training layout")
     random.seed(2026)
@@ -172,8 +175,8 @@ def train(bundle, base, output, seconds):
     updates = skips = attempts = 0
     history = []
     stopped = "epoch-limit"
-    for epoch in range(15):
-        order = list(range(100))
+    for epoch in range(recipe["epochs"]):
+        order = list(range(len(rows)))
         random.Random(2026 + epoch).shuffle(order)
         losses = []
         for index in order:
@@ -181,7 +184,7 @@ def train(bundle, base, output, seconds):
                 stopped = "wall-budget"
                 break
             row = rows[index]
-            lr = cosine_lr(updates, 1500)
+            lr = cosine_lr(updates, len(rows) * recipe["epochs"])
             for group in optimizer.param_groups:
                 group["lr"] = lr
             optimizer.zero_grad(set_to_none=True)
@@ -223,7 +226,29 @@ def train(bundle, base, output, seconds):
         )
         if stopped == "wall-budget":
             break
-        if history[-1]["mean_train_loss"] < 0.05:
+        if recipe["epoch_checkpoints"]:
+            checkpoint = output / f"epoch-{epoch + 1:03d}"
+            model.save_pretrained(checkpoint, safe_serialization=True)
+            atomic_json(
+                checkpoint / "progress.json",
+                {
+                    "epoch": epoch + 1,
+                    "sources": len(losses),
+                    "complete": len(losses) == len(rows),
+                    "updates": updates,
+                    "skipped_steps": skips,
+                    "seconds": time.monotonic() - started,
+                    "adapter_sha256": {
+                        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                        for p in checkpoint.iterdir()
+                        if p.is_file()
+                    },
+                },
+            )
+        if (
+            recipe["stop_loss"] is not None
+            and history[-1]["mean_train_loss"] < recipe["stop_loss"]
+        ):
             stopped = "loss-below-0.05"
             break
     adapter = output / "adapter"

@@ -1,4 +1,4 @@
-"""Prepare a private G0 input, train once, then measure both disjoint T4 shards."""
+"""Prepare a private fit input; retain G1 epochs or measure both G0 T4 shards."""
 
 import argparse
 import base64
@@ -16,6 +16,13 @@ def main():
     parser.add_argument("--plan", type=Path, required=True)
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
+    phase = plan.get("phase", "G0")
+    if phase not in {"G0", "G1"}:
+        raise ValueError("Unknown fit phase")
+    if phase == "G1" and not (
+        0 < plan["hard_wall_seconds"] <= 43200 and 0 < plan["training_seconds"] <= 39600
+    ):
+        raise ValueError("G1 exceeds the registered training or wall budget")
     started = time.monotonic()
     deadline = started + plan["hard_wall_seconds"] - 100
     stage = Path("/kaggle/temp") / plan["job"]
@@ -30,6 +37,20 @@ def main():
             raise ValueError("Input path escapes staging directory")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(content)
+    if phase == "G1":
+        sys.path[:0] = [str(stage / "scripts"), str(stage / "src")]
+        from v20_train_core import fit_recipe
+
+        config = json.loads((stage / "bundle/config.json").read_text())
+        if config["variant"] != "G1":
+            raise ValueError("G1 worker requires a G1 fit configuration")
+        fit_recipe(
+            config,
+            [
+                json.loads(line)
+                for line in (stage / "bundle/messages.jsonl").read_text().splitlines()
+            ],
+        )
     with (work / "install.log").open("x") as log:
         subprocess.run(
             [
@@ -91,6 +112,7 @@ def main():
             {
                 "id": row["id"],
                 "first_current_message": row["first_current_message"],
+                **{k: row[k] for k in ("parent_id", "kind") if k in row},
                 **{k: tokens[k] for k in ("input_ids", "labels", "spans")},
             }
         )
@@ -113,7 +135,11 @@ def main():
                 "max_tokens": max(len(r["input_ids"]) for r in rendered),
                 "evaluation_labels_uploaded": False,
                 "final_states_uploaded": False,
-                "speed_scope": "A152 gold text, LLM/controller only; audio end-to-end speed remains unmeasured",
+                "speed_scope": (
+                    "Training only; every G1 epoch still needs H150/A152 evaluation"
+                    if phase == "G1"
+                    else "A152 gold text, LLM/controller only; audio end-to-end speed remains unmeasured"
+                ),
             },
             indent=2,
         )
@@ -127,7 +153,11 @@ def main():
         PYTHONDONTWRITEBYTECODE="1",
     )
     script = stage / "scripts/v20_g0_cuda.py"
-    training_seconds = min(3000, deadline - time.monotonic() - 1800)
+    training_seconds = (
+        min(plan["training_seconds"], deadline - time.monotonic() - 120)
+        if phase == "G1"
+        else min(3000, deadline - time.monotonic() - 1800)
+    )
     if training_seconds < 120:
         raise RuntimeError("Setup consumed the bounded training budget")
     with (work / "training.log").open("x") as log:
@@ -151,6 +181,23 @@ def main():
             check=True,
             timeout=training_seconds + 60,
         )
+    if phase == "G1":
+        (work / "training-complete.json").write_text(
+            json.dumps(
+                {
+                    "job": plan["job"],
+                    "epoch_checkpoints": [
+                        str(p.relative_to(work))
+                        for p in sorted((work / "fit").glob("epoch-*/progress.json"))
+                    ],
+                    "evaluation_required": ["H150 gold", "A152 audio"],
+                    "g1_gate_passed": False,
+                },
+                indent=2,
+            )
+            + "\n"
+        )
+        return
     processes, logs = [], []
     try:
         for shard in (0, 1):
