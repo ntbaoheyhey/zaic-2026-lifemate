@@ -166,7 +166,11 @@ def prepare(
     plan.update(
         job=output.name,
         parent_job=parent["job"],
-        authorization="USER-APPROVED v20.8",
+        authorization=(
+            "USER-APPROVED v20.10"
+            if parent.get("stability_segment") is True
+            else "USER-APPROVED v20.8"
+        ),
         training=False,
         evaluation_labels_uploaded=False,
         final_states_uploaded=False,
