@@ -100,6 +100,7 @@ def main():
         "final_states_uploaded": False,
         "training": False,
         "extra_thinking_prefix": False,
+        "empty_think_suffix": bool(plan.get("suppress_reasoning")),
         "use_cache": True,
     }
     (work / "input-provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")
@@ -131,6 +132,15 @@ def main():
                         str(work / f"shard-{shard}"),
                         "--shard",
                         str(shard),
+                        *(
+                            [
+                                "--suppress-reasoning",
+                                "--template-sha256",
+                                plan["template_sha256"],
+                            ]
+                            if plan.get("suppress_reasoning")
+                            else []
+                        ),
                     ],
                     env=dict(env, CUDA_VISIBLE_DEVICES=str(shard)),
                     stdout=log,

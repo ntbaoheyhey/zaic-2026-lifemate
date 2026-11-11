@@ -3,13 +3,32 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import time
 from pathlib import Path
 
 from submission_runtime import CudaSubmissionSample, HardWatchdog, run_guarded_samples
 
 from lifemate.data import read_jsonl
-from lifemate.run_io import RunStore
+from lifemate.run_io import RunStore, atomic_json
+
+
+def no_thinking_template(template, expected_sha256):
+    """Repair only the pinned specialist's ignored no-thinking argument."""
+    marker = "{{- '<|im_start|>assistant\\n' }}"
+    if (
+        hashlib.sha256(template.encode()).hexdigest() != expected_sha256
+        or template.count(marker) != 1
+        or "enable_thinking" in template
+    ):
+        raise ValueError("No-thinking repair requires the exact diagnosed template")
+    return template.replace(
+        marker,
+        marker
+        + "\n    {%- if enable_thinking is defined and enable_thinking is false %}"
+        + "\n        {{- '<think>\\n\\n</think>\\n\\n' }}\n    {%- endif %}",
+    )
 
 
 def panel_rows(bundle):
@@ -39,6 +58,52 @@ class SpecialistSample(CudaSubmissionSample):
         # Match the cache-enabled inference used by the fitted G0 sample.
         self.backend.model.config.use_cache = True
         self.backend.model.generation_config.use_cache = True
+        if settings.get("suppress_reasoning"):
+            self.backend.tokenizer.chat_template = no_thinking_template(
+                self.backend.tokenizer.chat_template, settings["template_sha256"]
+            )
+        self.diagnostics = Path(settings["diagnostics"])
+        self.diagnostics.mkdir(parents=True, exist_ok=True)
+        original_generate = self.backend.model.generate
+
+        def generate(tokens, **kwargs):
+            from transformers import StoppingCriteria, StoppingCriteriaList
+
+            prompt_length = tokens.shape[-1]
+            started = time.monotonic()
+            path = self.sample_diagnostics / f"{self.generation_index:03d}.json"
+            self.generation_index += 1
+            record = {"prompt_tokens": prompt_length, "generated_tokens": 0}
+            atomic_json(path, record)
+
+            class Observe(StoppingCriteria):
+                def __call__(self, input_ids, scores, **unused):
+                    count = input_ids.shape[-1] - prompt_length
+                    if count in (1, 8, 32, 64, 128, 256):
+                        if count == 1:
+                            record["first_token_seconds"] = time.monotonic() - started
+                        record.update(
+                            generated_tokens=count,
+                            elapsed_seconds=time.monotonic() - started,
+                            first_tokens=input_ids[0, prompt_length:][:32].tolist(),
+                        )
+                        atomic_json(path, record)
+                    return False
+
+            kwargs["stopping_criteria"] = StoppingCriteriaList(
+                [*kwargs.get("stopping_criteria", []), Observe()]
+            )
+            return original_generate(tokens, **kwargs)
+
+        self.backend.model.generate = generate
+
+    def __call__(self, row, publish):
+        self.sample_diagnostics = self.diagnostics / hashlib.sha256(
+            row["id"].encode()
+        ).hexdigest()[:16]
+        self.sample_diagnostics.mkdir(parents=True, exist_ok=False)
+        self.generation_index = 0
+        return super().__call__(row, publish)
 
 
 def main():
@@ -46,6 +111,8 @@ def main():
     for name in ("bundle", "base", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--shard", type=int, choices=(0, 1), required=True)
+    parser.add_argument("--suppress-reasoning", action="store_true")
+    parser.add_argument("--template-sha256")
     args = parser.parse_args()
     rows, manifest = panel_rows(args.bundle)
     controller = manifest["controller"]
@@ -66,6 +133,9 @@ def main():
         "initial_state_hashes": manifest["initial_state_hashes"],
         "cuda_attention": "memory-efficient",
         "cuda_dtype": "float16",
+        "suppress_reasoning": args.suppress_reasoning,
+        "template_sha256": args.template_sha256,
+        "diagnostics": str(args.output / "diagnostics"),
     }
     args.output.mkdir(parents=True, exist_ok=False)
     watchdog = HardWatchdog(SpecialistSample, settings, startup=600)
