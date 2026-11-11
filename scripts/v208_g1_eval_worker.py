@@ -133,6 +133,15 @@ def stage_asr(input_root, destination, pins):
 def validate_plan(plan):
     audio_only = plan.get("audio_only", False)
     expected = {"A152": 152} if audio_only else {"H150": 150, "A152": 152}
+    if plan.get("diagnostic") == "I15-I13":
+        expected = {"H150": 100, "A152": 152}
+        if (
+            audio_only
+            or plan.get("parent_job") != "v20-i13-lr-b-01"
+            or type(plan.get("hard_wall_seconds")) is not int
+            or not 0 < plan["hard_wall_seconds"] <= 10800
+        ):
+            raise ValueError("I15 must extend its retained I13 checkpoint")
     authorizations = (
         {"USER-APPROVED v20.10"}
         if audio_only
@@ -156,6 +165,8 @@ def validate_plan(plan):
 
 def evaluation_modes(plan, spec):
     validate_plan(plan)
+    if (plan.get("diagnostic") == "I15-I13") != (spec.get("diagnostic") == "I15-I13"):
+        raise ValueError("I15 selection differs from the sealed plan")
     if plan.get("audio_only"):
         if (
             spec.get("job") != "v20-f1-b-01"
