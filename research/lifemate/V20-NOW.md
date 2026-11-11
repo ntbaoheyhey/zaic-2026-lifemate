@@ -9,4 +9,4 @@ G3 candidate04=6980;forecast15.18-15.25h>12;needs passing G1 and feasible actual
 Waiting user:none;retained results not rerun;no eval labels/final states uploaded.
 BEST W1-a035 public32.65/A15235.093463 unchanged;disk79GiB.
 On track with v20.9 calendar:04:30launch/startup complete;20:00G1 pending;G3 budget remains at risk;self-check04:45VN.
-Updated 2026-11-12T05:09:41.889882+07:00;I15 timeout diagnosis closed;S3/I17 terminal outcomes needed;prepared handoffs retained.
+Updated 2026-11-12T05:12:12.488129+07:00;SDPA fallback hypothesis refuted from sealed source;S3/I17 collection05:22VN.

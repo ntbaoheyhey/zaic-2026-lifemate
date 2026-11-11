@@ -476,3 +476,7 @@ DECIDED v20.10: close I15 public preparation after complete H15058.214286/A15229
 This can change decision whether I15 has a distinct runtime-recovery pilot: inspect only the nine newly collected A152 timeout traces and their existing scoring outcomes. Compute the maximum recoverable score before considering a change;no new inference,public inputs or frozen-data audit. Close if runtime recovery cannot meet the unchanged audio gate or lacks a concrete mechanism.
 
 DECIDED v20.10: no I15 runtime-recovery pilot from empty timeout traces;the unchanged audio threshold requires8of9perfect recoveries without any other regression. Preserve native inference,30s watchdog,I15 FAIL and current S3/I17/I18 gates. Evidence:work/v2010-i15-timeout/decision.json.
+
+This can change decision G3 training feasibility: inspect the pinned Qwen3 SDPA grouped-query dispatch against T4 support. Native GQA may choose math attention when Flash is unavailable;determine whether the current code already repeats KV heads and uses efficient attention before proposing any pilot. Read code and primary backend documentation only;no model load or repeat of I11 norm/MLP fusion.
+
+DECIDED v20.10: reject the SDPA math-fallback hypothesis against current sealed custom attention;the proposed repair is already implemented. No runtime change or GPU;keep G3 feasibility conditional on measured winning-arm throughput. Evidence:work/v2010-attention-dispatch/decision.json.
