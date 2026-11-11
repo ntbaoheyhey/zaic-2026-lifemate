@@ -59,11 +59,11 @@ def edit_claims(
 
 
 def eligible_accounts(document, session, estimates, observations):
-    """Rank fresh CLI observations; busy/unavailable claims always take priority."""
-    active = [c for c in document["claims"] if c.get("status") in BUSY]
-    limit = 4 if session == "R" else 3
-    if len({c["account"] for c in active if c.get("session") == session}) >= limit:
-        return []
+    """Rank idle accounts without a global or per-session concurrency cap.
+
+    ``session`` remains accepted for callers; claims from every session block
+    their account, and fresh inventory, GPU verification and quota still apply.
+    """
     blocked = {
         c["account"]
         for c in document["claims"]
