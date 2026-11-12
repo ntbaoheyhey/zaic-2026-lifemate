@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import json
 import subprocess
@@ -8,9 +9,74 @@ from pathlib import Path
 from unittest.mock import patch
 
 import v21_release as release
+import v21_release_smoke as smoke
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_qualification_stages_and_imports_the_measured_public_worker(self):
+        repo = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            parent = root / "parent"
+            (parent / "input").mkdir(parents=True)
+            worker = parent / "input/public-worker.py"
+            worker.write_bytes((repo / "scripts/v208_public_worker.py").read_bytes())
+            (parent / "preflight.json").write_text(
+                json.dumps(
+                    {"worker_file": worker.name, "worker_sha256": smoke.sha(worker)}
+                )
+            )
+            plan = {"files": {}, "pins": {}}
+            smoke.include_qualification_sources(repo, parent, plan)
+            staged = root / "staged"
+            for name, encoded in plan["files"].items():
+                path = staged / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(base64.b64decode(encoded))
+            source = root / "input"
+            source.mkdir()
+            (source / "sample.txt").write_text("visible input")
+            manifest = source / "manifest.json"
+            manifest.write_text(
+                json.dumps(
+                    {"files_sha256": {"sample.txt": smoke.sha(source / "sample.txt")}}
+                )
+            )
+            code = """
+import json, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from v208_public_worker import stage_public_input
+stage_public_input(sys.argv[2], sys.argv[3], json.loads(sys.argv[4]))
+assert (Path(sys.argv[3]) / 'sample.txt').read_text() == 'visible input'
+"""
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    code,
+                    str(staged / "scripts"),
+                    str(source),
+                    str(root / "mounted"),
+                    json.dumps(
+                        {
+                            "input_archive_sha256": "0" * 64,
+                            "input_manifest_sha256": smoke.sha(manifest),
+                        }
+                    ),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            worker.write_text("# changed after measurement")
+            with self.assertRaisesRegex(ValueError, "public staging worker changed"):
+                smoke.include_qualification_sources(
+                    repo, parent, {"files": {}, "pins": {}}
+                )
+
     def fixture(self, directory, *, nested=False):
         root = Path(directory) / "input"
         folder = root / "public_test" if nested else root

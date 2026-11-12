@@ -47,9 +47,28 @@ def validate(plan):
     if not {
         "scripts/v21_release.py",
         "scripts/v21_offline_guard.py",
+        "scripts/v208_public_worker.py",
         "spec.json",
     } <= set(plan["files"]):
         raise ValueError("Missing qualification entrypoint")
+
+
+def include_qualification_sources(repo, parent, plan):
+    """Include the measured standalone input worker used by the CUDA smoke."""
+    repo, parent = Path(repo), Path(parent)
+    preflight = json.loads((parent / "preflight.json").read_text())
+    worker = parent / "input/public-worker.py"
+    if (
+        preflight.get("worker_file") != "public-worker.py"
+        or sha(worker) != preflight["worker_sha256"]
+    ):
+        raise ValueError("Measured public staging worker changed")
+    sources = {"scripts/v208_public_worker.py": worker.read_bytes()}
+    for name in ("scripts/v21_release.py", "scripts/v21_offline_guard.py"):
+        sources[name] = (repo / name).read_bytes()
+    for name, raw in sources.items():
+        plan["files"][name] = base64.b64encode(raw).decode()
+        plan["pins"][name] = hashlib.sha256(raw).hexdigest()
 
 
 def prepare(repo, parent, output):
@@ -104,10 +123,7 @@ def prepare(repo, parent, output):
     (selected / "manifest.json").write_text(
         json.dumps(selected_manifest, indent=2) + "\n"
     )
-    for name in ("scripts/v21_release.py", "scripts/v21_offline_guard.py"):
-        raw = (repo / name).read_bytes()
-        plan["files"][name] = base64.b64encode(raw).decode()
-        plan["pins"][name] = hashlib.sha256(raw).hexdigest()
+    include_qualification_sources(repo, parent, plan)
     plan.update(
         job=output.name,
         parent_job=spec["job"],
