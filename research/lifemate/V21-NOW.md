@@ -4,9 +4,9 @@ P0 I22 public634 complete but S2FAIL:24empty/160>16limit;3timeouts/2schema/0erro
 P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=34.4;I22 alpha1 public S2FAIL.
 P2 C1closed;C2cursor720 H20=69.666667/CONTINUE;C3cursor1440 H20=44.500000/CONTINUE.
 P3 R1cursor688 H20=56.666667/CONTINUE;best=v21-r1-seg01/H20=63.166667;audio selection remains A152/public.
-P5 BEST package verified:71files,LLM4.539B+ASR0.782B=5.322B;fixedWiSE SHA6f95155f;Docker/CPU/CUDA pending.
-Next:remove verified recoverable base staging,prepare exact BEST CUDA20 inputs,measure Docker disk budget before build;check20:40VN.
+P5 BEST fixed package+CUDA20 assets verified;71files/5.322B total;full1873tests+Ruff previously passed;CUDA pending.
+Next:prepare acc4 first exact BEST CUDA20 launch,1h quota cap;build small FLA runtime and CPU3 smoke with mounted package;check20:45VN.
 Waiting user: none; public files require user portal upload after validation.
-BEST a035 public32.65/A15235.093463 unchanged;disk65.7GiB;final package unsealed.
+BEST a035 public32.65/A15235.093463 unchanged;disk61.3GiB;full weight-bearing Docker blocked by60GiB floor.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T20:28:16.825500+07:00
+Updated 2026-11-12T20:30:26.543359+07:00
