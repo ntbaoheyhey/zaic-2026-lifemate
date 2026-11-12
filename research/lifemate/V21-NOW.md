@@ -1,4 +1,4 @@
-P0 paired gold DONE:G17.368421;I24 H20=42.5/I25=35.0 CLOSED;no A152 rescue or continuation.
+P0 DONE:G17.368421;I24/I25 closed. P4 conditional6941-row G3-lite data ready;public decision13Nov08:00;no training authorized.
 RUNNING acc11:v21-solution2-cuda20-01,acc17:v21-c1-probe-recovery-03,acc9:v21-c2-seg02-r02,acc14:v21-r1-seg02,acc10:v21-c3-seg03,acc12:v21-r1-selected-a152-01
 P0 I22 public634 complete but S2FAIL:24empty/160>16limit;3timeouts/2schema/0errors;no public handoff or rerun.
 P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=34.4;I22 alpha1 public S2FAIL.
@@ -9,4 +9,4 @@ Next:launch acc15:v21-c2-selected-a152-01 first A152 alpha1 <=1.5h -> outputs/ka
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk97GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T15:59:58.591962+07:00
+Updated 2026-11-12T16:01:00.404238+07:00
