@@ -628,3 +628,5 @@ DECIDED v20.10: close I23 under the unchanged loss guard and fixed pilot;retain 
 DECIDED v20.10: repair public-input mount handling after actual Kaggle archive expansion,without a GPU push. Preserve v1 and exact317inputs;bind expanded manifest plus every file hash,retain ordinary archive support,then version the runtime metadata. No inference/model/quality change. Evidence:outputs/kaggle/v20-i22-public-p0/launch/input-files.private.json.
 
 DECIDED v20.10: expanded public mount repair passes1821tests/44skips,Ruff and1179/1486exact file pins;inference/source/input unchanged. Preserve existing datasetv1,version runtime only,then first acc15p0/acc16p1 pushes after live private/access/quota/claim checks. Evidence:work/v2010-public-mount/runtime-readiness.json.
+
+This can change decision which eligible ASR candidate to test if the running matched gold/audio diagnostic shows>=10points: inspect primary Fun-ASR multilingual evidence,licence/release/size and Vietnamese coverage. No repeated prior ASR screens,model download or GPU before a concrete distinct candidate and paired evidence.
