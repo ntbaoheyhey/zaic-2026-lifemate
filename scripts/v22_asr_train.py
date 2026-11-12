@@ -22,6 +22,21 @@ RECIPES = {
     "Q-X": ("Qwen/Qwen3-ASR-0.6B", 1e-4, 4),
 }
 
+# Audited native rename of the released pretrained model, before any LifeMate fit.
+QWEN_PRETRAINED_NATIVE_SHA256 = (
+    "8188b109fdfafa2801bebe4910bd1dd48c5dc094b140ca360077f923fec0fcb3"
+)
+
+
+def require_crossfit_base(mode, qwen, weights_sha256):
+    if mode == "crossfit" and qwen and weights_sha256 != QWEN_PRETRAINED_NATIVE_SHA256:
+        raise ValueError("Crossfit cannot start from ASR2 or any in-domain checkpoint")
+
+
+def evaluation_epoch(mode, epoch, epochs):
+    # A fold must use the fixed B2 epoch, never select a checkpoint on that fold.
+    return mode == "screen" or epoch == epochs
+
 
 def select_records(rows, mode="screen", fold=None):
     if mode == "screen":
@@ -264,6 +279,7 @@ def train(args):
     if 16 % batch_size:
         raise ValueError("Microbatch must divide effective batch 16")
     qwen = args.candidate == "Q-X"
+    initial_weights = None
     if qwen:
         if not args.qwen_model:
             raise ValueError("Q-X requires the pinned ASR2 native checkpoint")
@@ -271,6 +287,9 @@ def train(args):
             raise ValueError(
                 "Crossfit must start from the pretrained base, never full-train ASR2"
             )
+        with (Path(args.qwen_model) / "model.safetensors").open("rb") as handle:
+            initial_weights = hashlib.file_digest(handle, "sha256").hexdigest()
+        require_crossfit_base(args.mode, qwen, initial_weights)
         from peft import LoraConfig, get_peft_model
 
         processor = AutoProcessor.from_pretrained(
@@ -356,6 +375,13 @@ def train(args):
         "trainable_params": sum(p.numel() for p in parameters),
         "gpu": torch.cuda.get_device_name(),
         "max_seconds": args.max_seconds,
+        "initial_weights_sha256": initial_weights,
+        "train_sources_sha256": hashlib.sha256(
+            "\n".join(sorted({r["source_id"] for r in train_rows})).encode()
+        ).hexdigest(),
+        "evaluation_sources_sha256": hashlib.sha256(
+            "\n".join(sorted({r["source_id"] for r in dev})).encode()
+        ).hexdigest(),
     }
     atomic_json(output / "identity.json", identity)
     print(json.dumps(identity), flush=True)
@@ -439,6 +465,8 @@ def train(args):
                     output / "smoke.json", {"passed": True, **progress, **smoke}
                 )
                 smoke_done = True
+        if not evaluation_epoch(args.mode, epoch, args.epochs):
+            continue
         metric = evaluate(
             model,
             processor,
