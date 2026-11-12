@@ -694,7 +694,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-c480-public-p0-01 | COLLECTED 317;1.435369 GPUh;full634 S2 FAIL;no handoff | outputs/submissions/v21-c2-c480-public-01/validation.json |
 | v21-c2-c480-public-p1-01 | COLLECTED 317;1.317195 GPUh;full634 S2 FAIL;no handoff | outputs/submissions/v21-c2-c480-public-01/validation.json |
 | v21-c2-c480-a070-public-p0-01 | LAUNCHED 20:39;acc14;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c480-a070-public-p0-01/launch/privacy.json |
-| v21-c2-c480-a070-public-p1-01 | LAUNCHED 20:54;acc11;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c480-a070-public-p1-01/launch/privacy.json |
+| v21-c2-c480-a070-public-p1-01 | COLLECTED317;1.347325GPUh;await p0 for frozen S2 | outputs/kaggle/v21-c2-c480-a070-public-p1-01/collected/collection.json |
 | v21-c2-seg04 | COMPLETE 960 sources;H20 74.666667/0 timeouts/0 errors;CONTINUE;1.047943 GPUh | outputs/handoff/v20/v21-c2-seg04-verdict/report.json |
 | v21-c2-c720-a152-01 | COMPLETE A15240.186404/10timeouts/0errors;PUBLIC eligible,S2pending;0.892798GPUh | outputs/handoff/v20/v21-c2-c720-a152-01-verdict/report.json |
 | v21-c2-c720-a070-a152-01 | COMPLETE A15240.095029/6timeouts/0errors;PUBLIC eligible,S2pending;0.788254GPUh | outputs/handoff/v20/v21-c2-c720-a070-a152-01-verdict/report.json |
