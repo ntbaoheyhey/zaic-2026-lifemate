@@ -551,7 +551,7 @@ DECIDED v20.10: preserve I18 training STOP after loss+31.715942percent exceeds25
 
 This can change decision a measured inference candidate: evaluate the retained I18 snapshot despite its mandatory loss STOP,using the exact20already-computed outcomes plus130new H150 gold and152A152 audio. I18 H20=70.666667/0timeouts versus retained I13 subset63.166667/1timeout is a small-panel signal,not a full-gate pass. Preserve training STOP and prohibit G3 eligibility;no source training,guard changes or repeated predictions.
 
-| I22 retained I18 snapshot | An early stopped snapshot may improve full clean inference | H150>=60,A152>=34.393463,complete panels/0errors;public/S2 later;no training continuation/G3 | 2.5 | LAUNCHED acc16;977pins/20retained+130newgold/152audio;2.5h;private/group/access verified;I18 STOP/G3 ineligible |
+| I22 retained I18 snapshot | An early stopped snapshot may improve full clean inference | H150>=60,A152>=34.393463,complete panels/0errors;public/S2 later;no training continuation/G3 | 2.5 | COLLECTED I22_FAIL H15058.514286<60/A15235.753968>=34.393463;0errors,7gold/6audio timeouts;1.554659h;I18 STOP/G3 ineligible |
 
 DECIDED v20.10: I22 snapshot runtime ready after1796tests/41skips,Ruff and977sealed pins. Launch acc16/v20-i22-heldout-01<=2.5h after actual source/live quota/inventory checks;reuse20prior outcomes,130new gold/152audio,keep I18 STOP and G3 ineligible. Evidence:work/v2010-i22/runtime-readiness.json.
 
