@@ -32,6 +32,12 @@ def retry_delay(error, attempt):
                         delay = 0
                 if math.isfinite(delay) and delay >= 0:
                     delays.append(delay)
+        # hf-xet raises ConnectionError without an HTTP response object.
+        # Accept only its explicit server-status form, never arbitrary digits.
+        if status is None and re.search(
+            r"HTTP status server error \((?:500|502|503|504)\b", str(error)
+        ):
+            transient = True
         match = re.search(
             r"Retry after (\d+(?:\.\d+)?) seconds", str(error), re.IGNORECASE
         )
