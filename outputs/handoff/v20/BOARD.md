@@ -693,3 +693,6 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-r1-seg04 | LAUNCHED 19:58;acc14;cap0.8833333333333333h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-seg04/launch/privacy.json |
 | v21-c2-c480-public-p0-01 | LAUNCHED 20:04;acc5;cap2.1h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c480-public-p0-01/launch/privacy.json |
 | v21-c2-c480-public-p1-01 | PREPARED317;A15240.288743;acc16 now idle after collection;cap4h;fresh quota/source check at push;S2 pending | kaggle/jobs/v21-c2-c480-public-p1-01/cpu-preflight.json |
+| v21-c2-c480-a070-public-p0-01 | PREPARED317;A15238.783939/0errors;cap4h;next idle account after C2cursor720audio;S2 pending | kaggle/jobs/v21-c2-c480-a070-public-p0-01/cpu-preflight.json |
+| v21-c2-c480-a070-public-p1-01 | PREPARED317;A15238.783939/0errors;cap4h;next idle account after C2cursor720audio;S2 pending | kaggle/jobs/v21-c2-c480-a070-public-p1-01/cpu-preflight.json |
+| v21-c2-seg04 | PREPAREDacc9;exactcursor720;cap2.959444h within8h arm;optimizer/RNG retained | kaggle/jobs/v21-c2-seg04/cpu-preflight.json |
