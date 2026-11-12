@@ -575,8 +575,10 @@ This can change decision G3 budget feasibility: follow the retained conditional 
 
 DECIDED v20.10: defer external Turing kernel after exact API/build/tree review;no licence path/detected licence,unverified Torch2.11 compatibility,and no whole-model gain. No implementation,GPU or changed G3 cap. Evidence:work/v2010-turing-feasibility/decision.json.
 
-| I24 gold-only update dose | Lower-rate batch1 may learn before first guard | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;full G1 unchanged | 4pilot,12total afterPASS | CPU REGISTERED;exact S3 inputs;from base;S3/I22/I23 preserved |
+| I24 gold-only update dose | Lower-rate batch1 may learn before first guard | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;full G1 unchanged | 4pilot,12total afterPASS | LAUNCHED acc14;153pins;exact S3 inputs;4h pilot/12h total only afterPASS;private/group/access verified |
 
 DECIDED v20.6: prepare I24 from retained S3 bytes withLR5e-5/batch1. The measured exposure gap motivates a distinct recipe,not a claim that batch alone caused collapse. Keep every guard/held-out/public threshold and actual budget accounting. Evidence:work/v2010-gold-dose/decision.json.
 
 DECIDED v20.10: I24 runtime ready after1806tests/43optional skips,Ruff and153sealed pins;traininge166f2e merged. Launch acc14/v20-i24-seg01<=4h after live idle/quota/input/claim checks. Exact S3 source/order/inference retained;fixed guard and pilot/G1/public gates unchanged. Evidence:work/v2010-gold-dose/runtime-readiness.json.
+
+DECIDED v20.10: reconcile the completed I24 launch from private receipts and live claim;incoming summary was stale. Preserve the first push,all tests/sealed files and S3/I22/I23;do not relaunch. Evidence:work/v2010-resume-0815/reconciliation.json.
