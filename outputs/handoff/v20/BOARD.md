@@ -686,3 +686,4 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c3-seg05 | LAUNCHED 18:35;acc10;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-seg05/launch/privacy.json |
 | v21-c2-seg03 | LAUNCHED 18:52;acc9;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-seg03/launch/privacy.json |
 | v21-c2-c480-a152-01 | LAUNCHED 18:55;acc5;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c480-a152-01/launch/privacy.json |
+| v21-c2-c480-a070-a152-01 | PREPARED firstA152alpha0.7 cursor480;sourcepins identical toalpha1 exceptspec;acc16 after currentpublic;cap1.5h | kaggle/jobs/v21-c2-c480-a070-a152-01/cpu-preflight.json |
