@@ -659,8 +659,8 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-seg02 | ERROR HF XetHTTP500 before training;0new sources;0.142167GPUh;retry requires bounded wrapper handling and charged setup | outputs/kaggle/v21-c2-seg02/collected/collection.json |
 | v21-solution2-cuda20-01 | ERROR missing staged public worker before inference;0samples;0.008327GPUh;diagnosed dependency fix for retry02 | outputs/kaggle/v21-solution2-cuda20-01/collected/collection.json |
 | v21-c1-probe-recovery-03 | ERROR local-only scorer imported by runtime;0new probes;0.063921GPUh;3recoveries exhausted;checkpoint preserved | outputs/kaggle/v21-c1-probe-recovery-03/collected/collection.json |
-| v21-c2-seg02-r02 | LAUNCHED 15:53;acc9;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-seg02-r02/launch/privacy.json |
-| v21-r1-seg02 | LAUNCHED 15:55;acc14;cap3.4386111111111113h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-seg02/launch/privacy.json |
+| v21-c2-seg02-r02 | ERROR at480sources;240new/0probe;1.048030GPUh;checkpoint retained;inference-only recovery next | outputs/kaggle/v21-c2-seg02-r02/collected/collection.json |
+| v21-r1-seg02 | ERROR at448sources;240new/0probe;1.014595GPUh;checkpoint retained;inference-only recovery next | outputs/kaggle/v21-r1-seg02/collected/collection.json |
 | v21-c3-seg03 | ERROR after720 sources;240new/0probe;0.543589GPUh;retained checkpoint;inference-only recovery01 next | outputs/kaggle/v21-c3-seg03/collected/collection.json |
 | v21-r1-selected-a152-01 | COMPLETE A15238.001775/4timeouts/0errors;PUBLIC eligible,S2pending;0.773251GPUh | outputs/handoff/v20/v21-r1-selected-a152-01-verdict/report.json |
 | v21-c2-selected-a152-01 | COMPLETE A15236.999269/6timeouts/0errors;PUBLIC eligible,S2pending;0.802105GPUh | outputs/handoff/v20/v21-c2-selected-a152-01-verdict/report.json |
