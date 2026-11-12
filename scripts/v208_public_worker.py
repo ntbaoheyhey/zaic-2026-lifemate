@@ -57,7 +57,7 @@ def sha(path):
 
 def validate_plan(plan):
     if (
-        plan.get("authorization") != "USER-APPROVED v20.8"
+        plan.get("authorization") not in {"USER-APPROVED v20.8", "USER-APPROVED v21"}
         or plan.get("training") is not False
         or plan.get("mode") != "public-audio"
         or plan.get("promotion") is not False
@@ -86,6 +86,10 @@ def validate_plan(plan):
             raise ValueError("Public source snapshot changed or contains data")
     asr_metadata(plan)
     reference = json.loads(base64.b64decode(plan["files"]["reference.json"]))
+    if (plan["authorization"] == "USER-APPROVED v21") != (
+        reference.get("measurement_policy") == "v21-audio-public"
+    ):
+        raise ValueError("Public authorization differs from its measured reference")
     if reference.get("final_training") == "G3":
         caps = reference.get("public_shard_caps_seconds", [])
         if (

@@ -25,6 +25,8 @@ from lifemate.data import load_runtime, read_jsonl
 from lifemate.run_io import RunStore, atomic_json
 
 FALLBACK_POLICY = "v20.10-G1-50-to-60"
+V21_POLICY = "v21-audio-public"
+V21_AUDIO_PASS = "V21_AUDIO_PUBLIC_CANDIDATE"
 
 
 def load(path):
@@ -87,6 +89,30 @@ def require_reference(reference, spec_path, repo):
     """No changed model, controller, alpha, or evaluated source reaches public."""
     spec_path, repo = Path(spec_path), Path(repo)
     spec = load(spec_path)
+    if reference.get("measurement_policy") == V21_POLICY:
+        quality = reference["quality"]
+        panel = quality["panels"]["A152"]
+        if (
+            panel.get("complete") is not True
+            or type(panel.get("score")) not in (int, float)
+            or not math.isfinite(panel["score"])
+            or not 34.4 <= panel["score"] <= 100
+            or panel.get("execution_errors") != 0
+            or quality.get("status") != V21_AUDIO_PASS
+            or quality.get("public_candidate") is not True
+            or quality.get("spec_sha256") != sha(spec_path)
+            or quality.get("alpha") != spec["alpha"]
+            or reference.get("spec_sha256") != sha(spec_path)
+            or reference.get("fit_receipt") != fit_receipt(spec)
+            or reference.get("training") is not False
+            or reference.get("promotion") is not False
+            or reference.get("s2_disaster_pending") is not True
+            or spec.get("inference_transform") != "untied-merge-cache-i10"
+        ):
+            raise ValueError("v21 public requires complete A152 >=34.4 and zero errors")
+        return checked_source(reference, spec, repo)
+    if "measurement_policy" in reference:
+        raise ValueError("Unknown public measurement policy")
     if reference.get("final_training") is not None:
         if reference["final_training"] != "G3":
             raise ValueError("Unknown final training purpose")
@@ -177,7 +203,8 @@ def prepare_reference(
     )
     spec_path = collected / "g1-spec.json"
     spec = load(spec_path)
-    diagnostic = plan.get("audio_only") is True
+    v21 = plan.get("authorization") == "USER-APPROVED v21"
+    diagnostic = plan.get("audio_only") is True and not v21
     retained_pilot = plan.get("diagnostic") in REGISTRATIONS
     if (
         provenance["job"] != plan["job"]
@@ -203,9 +230,17 @@ def prepare_reference(
         or quality.get("plan_sha256") != sha(eval_plan)
     ):
         raise ValueError("I15 diagnostic provenance differs from its saved gate")
+    if v21 and (
+        quality.get("plan_sha256") != sha(eval_plan)
+        or fallback_public
+        or plan.get("training") is not False
+        or plan.get("evaluation_labels_uploaded") is not False
+        or plan.get("final_states_uploaded") is not False
+    ):
+        raise ValueError("v21 audio provenance differs from its measured plan")
     measured_panels = (
         (("A152", "audio", 152),)
-        if diagnostic
+        if diagnostic or v21
         else (
             (
                 "H150",
@@ -255,6 +290,8 @@ def prepare_reference(
         }
         for name, panel in quality["panels"].items()
     }
+    if v21:
+        reference.update(measurement_policy=V21_POLICY, s2_disaster_pending=True)
     if diagnostic:
         reference.update(diagnostic="F1-I10-E6", fit_support=quality["fit_support"])
         reference["quality"].update(

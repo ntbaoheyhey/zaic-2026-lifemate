@@ -184,7 +184,9 @@ def prepare(root, reference_path, spec_path, repo, output, index, cap=14400):
                 )
     plan = {
         "job": output.name,
-        "authorization": "USER-APPROVED v20.8",
+        "authorization": "USER-APPROVED v21"
+        if reference.get("measurement_policy") == "v21-audio-public"
+        else "USER-APPROVED v20.8",
         "training": False,
         "promotion": False,
         "mode": "public-audio",
