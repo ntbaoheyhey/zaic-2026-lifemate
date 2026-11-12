@@ -632,3 +632,10 @@ DECIDED v20.10: expanded public mount repair passes1821tests/44skips,Ruff and117
 This can change decision which eligible ASR candidate to test if the running matched gold/audio diagnostic shows>=10points: inspect primary Fun-ASR multilingual evidence,licence/release/size and Vietnamese coverage. No repeated prior ASR screens,model download or GPU before a concrete distinct candidate and paired evidence.
 
 This can change decision I22 public recovery: compare ASR2 staging with the measured I22 artifact hashes;both shards failed before model load. Preserve failed attempts,source/model/controller/public inputs and S2/promotion rules;no blind retry.
+
+## v21 active decisions
+| Job | Decision | Evidence |
+|---|---|---|
+| I22 paired gold | DONE gold53.122389/audio35.753968;G17.368421;P3 two accounts | i22-paired-gold-01-verdict/report.json |
+| I24 | COLLECTED;score H20 under P0 rescue rule | outputs/kaggle/v20-i24-seg01/collected/collection.json |
+| I25 | COLLECTED;score H20 under P0 rescue rule | outputs/kaggle/v20-i25-seg01/collected/collection.json |
