@@ -574,3 +574,9 @@ DECIDED v20.10: I23 runtime ready after1801tests/43optional skips,Ruff,4CPU Torc
 This can change decision G3 budget feasibility: follow the retained conditional Turing FlashAttention lead now that the guarded total forecast is15.18-15.25h>12. Inspect exact native GQA,backward,mask and pinned-runtime compatibility plus primary benchmark limits before any implementation or GPU. Distinct from closed I11 norm/MLP fusion;do not repeat the rejected SDPA math-fallback diagnosis or presume whole-model speedup.
 
 DECIDED v20.10: defer external Turing kernel after exact API/build/tree review;no licence path/detected licence,unverified Torch2.11 compatibility,and no whole-model gain. No implementation,GPU or changed G3 cap. Evidence:work/v2010-turing-feasibility/decision.json.
+
+| I24 gold-only update dose | Lower-rate batch1 may learn before first guard | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;full G1 unchanged | 4pilot,12total afterPASS | CPU REGISTERED;exact S3 inputs;from base;S3/I22/I23 preserved |
+
+DECIDED v20.6: prepare I24 from retained S3 bytes withLR5e-5/batch1. The measured exposure gap motivates a distinct recipe,not a claim that batch alone caused collapse. Keep every guard/held-out/public threshold and actual budget accounting. Evidence:work/v2010-gold-dose/decision.json.
+
+DECIDED v20.10: I24 runtime ready after1806tests/43optional skips,Ruff and153sealed pins;traininge166f2e merged. Launch acc14/v20-i24-seg01<=4h after live idle/quota/input/claim checks. Exact S3 source/order/inference retained;fixed guard and pilot/G1/public gates unchanged. Evidence:work/v2010-gold-dose/runtime-readiness.json.

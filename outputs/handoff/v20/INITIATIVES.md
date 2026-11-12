@@ -200,3 +200,11 @@ Ceiling: speculative+10points if preservation enables a full fit;no local causal
 Cheapest test: CPU identical initial logits/body seeds,head immutability and exact S1 source/recipe parity;then first800sources from base,LR1e-4/batch16/rank64/all-turn/nativeJSON/I10,unchanged800/200loss/H20guard.
 Pass rule: complete800sources,actual guardCONTINUE,H20>=40,zero execution errors and<=4timeouts;only then bounded full-fit continuation. Fixed G1H150>=60/A152>=34.393463 and public/S2 remain.
 GPU-h:<=4pilot including setup/train/save/probe;<=12total only after pilotPASS. Do not resume stopped S1/I18 or reset a learned head. USER PRE-APPROVED v20.6.
+
+## I24 — Gold-only fitting with more optimizer updates
+Idea: test a lower-rate batch1 recipe on exact S3 gold/B1/B6 inputs,starting from the pinned base with the original trainable head.
+Evidence: S3 guard35.666667 at800sources/50attempts and54.0 at full1282;I13 retained H50=61.866667 with1546sources but remainsINCOMPLETE and I15fails. F1 needed595updates to fit100sources. Primary v208-opt-smallbatch-v2/v208-opt-lora-batch-v2 caution that batch/LR/data scale interact;no causal batch claim.
+Ceiling: speculative+10 from more useful updates on natural gold tasks;the full clean/audio gain remains unmeasured. S3/I22/I23 continue independently.
+Cheapest test: CPU exact S3 source/ancestry/order/inference parity and bounded recipe validation;then800sources atLR5e-5,batch1,clip1,warmup5percent/cosine,all-turn/nativeJSON/I10. No U2/masking or warm start;do not resume stopped arms.
+Pass rule: complete800sources,unchanged loss/H20guardCONTINUE,H20>=40,zero execution errors,<=4timeouts. Only then bounded continuation;full epoch early gate and fixed G1H150>=60/A152>=34.393463/public/S2 remain.
+GPU-h:<=4pilot,<=12total afterPASS;twoepochs maximum only if actual remaining budget allows. This is a new jointly changed optimization recipe,not an S3 budget extension. USER PRE-APPROVED v20.6.
