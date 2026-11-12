@@ -594,3 +594,7 @@ DECIDED v20.10: I25 runtime ready after1810tests/44optional skips,5CPU Torch che
 This can change decision whether the running I22/S3 audio gates measure the trained conversation contract: inspect gold versus audio history rendering and transcription handoff in the exact retained source. The missing-WAV exporter defect is already fixed;do not repeat its audit,read public inputs,load models or infer an ASR effect from unmatched H150/A152 panels. Use existing fixtures and stop if no distinct mismatch is found.
 
 I25 LAUNCHED privately onacc12 with exact I24 source/order/initialization and separate factor rates;4h pilot/12h total only afterPASS. Fresh idle inventory,quota,actual input read and claim lock verified. Evidence:outputs/kaggle/v20-i25-seg01/launch/privacy.json.
+
+DECIDED v20.10: retain pending I22/S3 audio gates after exact sealed-source history contract check;152rows/382historical user turns preserve item and native-message identity under gold substitution,while independent ASR sentinels override every user transcript. No rendering fix or new inference. Evidence:work/v2010-audio-contract/decision.json.
+
+This can change decision a distinct guarded data-order recipe: inspect existing S1/S2/S4 loss traces and sealed source order around their shared576-source stop. Determine whether the loss guard sees a source-distribution transition rather than assuming optimizer collapse. No guard relaxation,new model inference or re-audit of frozen data;close if prior evidence already resolves the mechanism.
