@@ -648,3 +648,4 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c1-seg01-r02 | LAUNCHED 14:05; READY acc17;1676sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
 | v21-c2-seg01-r02 | LAUNCHED 14:06; READY acc9;1178sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
 | v21-c3-seg01-r02 | LAUNCHED 14:11; READY acc10;3163sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
+| v21-R1-data | DONE2282rows;1141clean/1141noisy;2numeric-loss exclusions;402dev ancestors excluded | outputs/handoff/v20/v21-noisy-pairs-01/report.json |
