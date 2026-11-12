@@ -637,5 +637,5 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | Job | Decision | Evidence |
 |---|---|---|
 | I22 paired gold | DONE gold53.122389/audio35.753968;G17.368421;P3 two accounts | i22-paired-gold-01-verdict/report.json |
-| I24 | COLLECTED;score H20 under P0 rescue rule | outputs/kaggle/v20-i24-seg01/collected/collection.json |
-| I25 | COLLECTED;score H20 under P0 rescue rule | outputs/kaggle/v20-i25-seg01/collected/collection.json |
+| I24 | CLOSED H20=42.5/2timeouts;no rescue | outputs/kaggle/v20-i24-seg01/collected/collection.json |
+| I25 | CLOSED H20=35.0/3timeouts;no rescue | outputs/kaggle/v20-i25-seg01/collected/collection.json |
