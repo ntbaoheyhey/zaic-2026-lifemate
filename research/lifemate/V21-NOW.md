@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2at480/C3at720 untouched probes require recovery;exact training checkpoints retained.
 P3 R1at448 untouched H20+ASR20 require recovery;R1@208 A15238.001775/publicrunning;C2@240 A15236.999269/publicqueued.
 P5 CUDA20 COMPLETE:20/20exact I22 predictions,1timeout/0errors;Docker+CPU3 structural checks retained;await promoted model for final seal.
-Next:latest v21-c3-selected-a152-01 A152=22.171053/0errors;below34.4;collect remaining audio jobs and recover untouched training probes.
+Next:launch acc10:v21-c3-probe-recovery-01 from retained720 checkpoint;outputs/kaggle/v21-c3-probe-recovery-01/collected;check 17:33VN;repair C2 interrupted transfer.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk93GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T17:18:27.158859+07:00
+Updated 2026-11-12T17:18:38.464752+07:00
