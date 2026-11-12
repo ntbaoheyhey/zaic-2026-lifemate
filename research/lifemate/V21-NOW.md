@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2 COMPLETE1178sources/H20=74.666667/0timeouts/0errors,bestseg05 tiedseg04;no further C2 training. C3cursor1920 H20=42.5,final budgeted segment running.
 P3 R1 training closed:728sources;best63.166667 atseg01;second59.166667 outside3points;best audio/public retained.
 P5 exact BEST CUDA20:18/20 exact;2outputs missing one final call at30s,known state hashes/0errors;full Docker build deferred peruser.
-Next:C2cursor1178alpha1 acc9 launch completed/private verified;record launch now. Polling C2cursor720public acc15/11 underway;acc17p1/C3seg09 due22:51VN. C2cursor960publicp1 waitsacc17;finalC2alpha0.7 waitsacc12.
+Next:acc17 C2cursor720publicp1 COMPLETE317, collected;record shard then launch prepared C2cursor960publicp1 onacc17 after full fresh quota/privacy checks. Poll remaining due jobs;score C3seg09 if terminal.
 Waiting user:none;R1public33.38 recorded;full Docker build deferred per user, no disk-space request.
 BEST a035 public32.65/A15235.093463 unchanged;best public R1alpha0.7=33.38;disk~76GiB;no full Docker build or disk-space request now.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T22:49:50.306585+07:00
+Updated 2026-11-12T22:54:55.780639+07:00
