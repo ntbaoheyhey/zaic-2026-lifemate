@@ -21,6 +21,8 @@ def checkpoint_spec(config, checkpoint):
 
     record = json.loads((checkpoint / "training.json").read_text())
     spec = copy.deepcopy(config["evaluation_spec"])
+    if any(name.startswith("RATIONALE_") for name in config["arm"]["datasets"]):
+        spec["controller"]["rationale"] = True
     spec.update(
         job=config["job"],
         alpha=1.0,
