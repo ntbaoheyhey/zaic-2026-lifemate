@@ -640,7 +640,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | I24 | CLOSED H20=42.5/2timeouts;no rescue | outputs/kaggle/v20-i24-seg01/collected/collection.json |
 | I25 | CLOSED H20=35.0/3timeouts;no rescue | outputs/kaggle/v20-i25-seg01/collected/collection.json |
 
-| v21-i22-a050-a152-01 | LAUNCHED 13:43; P1 prereg:I22 alpha0.5;full152;acc11;1.5h | work/v21/inference-prepared.json |
+| v21-i22-a050-a152-01 | COMPLETE A15228.143275/6timeouts/0errors;NO PUBLIC below34.4;0.832226GPUh | outputs/handoff/v20/v21-i22-a050-a152-01-verdict/report.json |
 | v21-i22-a070-a152-01 | LAUNCHED 13:44; P1 prereg:I22 alpha0.7;full152;acc14;1.5h | work/v21/inference-prepared.json |
 | v21-i15-a070-a152-01 | LAUNCHED 13:48; P1 prereg:I15 alpha0.7;full152;acc12;1.5h | work/v21/inference-prepared.json |
 | v21-i22-public-p0-r02 | LAUNCHED 13:46; P0 prereg:I22 A15235.753968;diagnosed ASR metadata retry;acc15;4h | work/v21/inference-prepared.json |
