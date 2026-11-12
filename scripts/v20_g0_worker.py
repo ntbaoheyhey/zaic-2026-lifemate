@@ -56,7 +56,10 @@ def main():
                 for line in (stage / "bundle/messages.jsonl").read_text().splitlines()
             ],
         )
-        if phase == "G3" and config.get("authorization") == "USER-APPROVED v20.10":
+        if phase == "G3" and config.get("authorization") in {
+            "USER-APPROVED v20.10",
+            "USER-APPROVED v21",
+        }:
             from v2010_g3 import validate_start
 
             validate_start(plan, config)
@@ -111,7 +114,7 @@ def main():
 
     bundle = stage / "bundle"
     config = json.loads((bundle / "config.json").read_text())
-    if config.get("authorization") == "USER-APPROVED v20.10":
+    if config.get("authorization") in {"USER-APPROVED v20.10", "USER-APPROVED v21"}:
         os.environ["CUDA_VISIBLE_DEVICES"] = "0"
     if config.get("compact_json", False):
         tokenizer.chat_template = compact_json_template(tokenizer.chat_template)
@@ -198,7 +201,7 @@ def main():
 
         run(stage, work, plan, deadline, env)
         return
-    if config.get("authorization") == "USER-APPROVED v20.10":
+    if config.get("authorization") in {"USER-APPROVED v20.10", "USER-APPROVED v21"}:
         from v2010_runtime import run
 
         run(stage, work, plan, deadline, env)

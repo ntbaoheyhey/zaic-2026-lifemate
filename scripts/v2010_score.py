@@ -40,7 +40,8 @@ def boundary(plan, config, training, steps, quality, collection, wall):
     if state["epoch"] != position["epoch"] or training["epoch"] != state["epoch"] + 1:
         raise ValueError("Training repeated or skipped an epoch")
     start, end = position["cursor"], state["cursor"]
-    if not start < end <= min(count, start + 800):
+    limit = 240 if config.get("authorization") == "USER-APPROVED v21" else 800
+    if not start < end <= min(count, start + limit):
         raise ValueError("Empty or excessive guard segment")
     order = source_order(count, state["epoch"])
     expected = [config["source_ids"][i] for i in order[start:end]]
@@ -73,7 +74,14 @@ def boundary(plan, config, training, steps, quality, collection, wall):
     charged = max(costs[:2]) + costs[2]
     remaining = max(0, math.floor(budget(config) - charged))
     reserved = evaluation_reserve(config)
-    verdict = guard_verdict({**quality, "samples": quality["expected"]}, state)
+    selection = {}
+    if config.get("authorization") == "USER-APPROVED v21":
+        from v21_training import select
+
+        selection = select(prior.get("probe_history", []), quality, plan["job"], state)
+        verdict = selection["guard_status"]
+    else:
+        verdict = guard_verdict({**quality, "samples": quality["expected"]}, state)
     if (
         max(costs[:2]) > plan["hard_wall_seconds"]
         or remaining < reserved
@@ -81,6 +89,7 @@ def boundary(plan, config, training, steps, quality, collection, wall):
     ):
         verdict = "BUDGET_STOP"
     report = {
+        **selection,
         "job": plan["job"],
         "arm": config["fit_arm"],
         "guard_status": verdict,
@@ -256,6 +265,8 @@ def prepare_resume(repo, parent_plan, verdict, output, *, epoch_verdict=None):
         parent_job=report["job"], decision_sha256=sha(verdict / "report.json")
     )
     plan["continuation"].update(inherited_gate)
+    if config.get("authorization") == "USER-APPROVED v21":
+        plan["continuation"]["probe_history"] = report["probe_history"]
     if config.get("initiative") in {"I23", "I24", "I25"}:
         if report.get("pilot_pass") is not True:
             raise ValueError("Initiative continuation requires its measured pilot pass")
@@ -268,6 +279,8 @@ def prepare_resume(repo, parent_plan, verdict, output, *, epoch_verdict=None):
         }
     )
     updated = ["scripts/v2010_runtime.py", "scripts/v2010_stable.py"]
+    if config.get("authorization") == "USER-APPROVED v21":
+        updated.append("scripts/v21_training.py")
     if config.get("variant") == "G3":
         updated.append("scripts/v2010_g3.py")
     if config.get("initiative") == "I18":

@@ -35,10 +35,14 @@ GUARD = {
 
 
 def budget(config):
+    if config.get("authorization") == "USER-APPROVED v21":
+        return 28800
     return 43200 if config.get("variant") == "G3" else CAPS[config["fit_arm"]]
 
 
 def evaluation_reserve(config):
+    if config.get("authorization") == "USER-APPROVED v21":
+        return 5400
     return (
         config["g3_projection"]["public_evaluation_seconds"]
         if config.get("variant") == "G3"
@@ -55,6 +59,10 @@ def sha(path):
 
 
 def fingerprint(config):
+    if config.get("authorization") == "USER-APPROVED v21":
+        from v21_training import fingerprint as v21_fingerprint
+
+        return v21_fingerprint(config)
     keys = (
         "fit_arm",
         "model",
@@ -113,6 +121,10 @@ def fingerprint(config):
 
 
 def recipe(config, rows):
+    if config.get("authorization") == "USER-APPROVED v21":
+        from v21_training import recipe as v21_recipe
+
+        return v21_recipe(config, rows)
     if config.get("fit_arm") == "I25":
         from v2010_rates import recipe as rates_recipe
 
@@ -194,10 +206,10 @@ def source_order(count, epoch):
     return order
 
 
-def groups(count, cursor, accumulation):
+def groups(count, cursor, accumulation, limit=800):
     if not 0 <= cursor < count or cursor % accumulation:
         raise ValueError("Resume cursor must be an optimizer boundary")
-    end = min(count, cursor + GUARD["sources"])
+    end = min(count, cursor + limit)
     return [
         list(range(i, min(i + accumulation, end)))
         for i in range(cursor, end, accumulation)
@@ -281,7 +293,8 @@ def train_segment(
     accumulation = config["gradient_accumulation"]
     start_cursor = state["cursor"]
     stop = "guard-boundary"
-    for positions in groups(len(rows), start_cursor, accumulation):
+    v21 = config.get("authorization") == "USER-APPROVED v21"
+    for positions in groups(len(rows), start_cursor, accumulation, 240 if v21 else 800):
         if time.monotonic() - started >= seconds - 150:
             stop = "wall-budget"
             break
@@ -331,7 +344,12 @@ def train_segment(
         state["cursor"] = positions[-1] + 1
         state["epoch_sources"] += len(positions)
         state["epoch_loss_sum"] += math.fsum(losses)
-        collapsed = update_loss_guard(state, losses)
+        if v21:
+            from v21_training import update_loss
+
+            collapsed = update_loss(state, losses)
+        else:
+            collapsed = update_loss_guard(state, losses)
         with (output / "steps.jsonl").open("a") as stream:
             for record in records:
                 record.update(

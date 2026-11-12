@@ -61,6 +61,14 @@ def run(stage, work, plan, deadline, env):
             "/kaggle/input", spec, flat_destination=stage / "warm-start"
         )
         cfg["warm_start_directory"] = str(training / spec["adapter_directory"])
+    elif cfg.get("authorization") == "USER-APPROVED v21":
+        from v208_g1_eval_worker import locate_training
+
+        spec = cfg["warm_start_spec"]
+        training = locate_training(
+            "/kaggle/input", spec, flat_destination=stage / "warm-start"
+        )
+        cfg["warm_start_directory"] = str(training / spec["adapter_directory"])
     elif cfg.get("initiative") == "I18":
         from v208_g1_eval_worker import locate_training
         from v2010_tail import validate_parent
