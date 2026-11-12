@@ -610,3 +610,7 @@ This can change decision a distinct ASR-swap pilot: inspect official Qwen3-ASR-1
 DECIDED v20.10: close the ASR1.7B lookup immediately on retained eligibility evidence6,060,520,576>6B;no repeated parameter audit,download or GPU. Evidence:work/v2010-asr17-direction/decision.json.
 
 This can change decision which subsystem receives the next pilot after I22/S3: prepare one reusable152-ID matched gold diagnostic that binds exact audio model/controller,keeps labels and final states local,and reuses completed audio. No launch before complete source results;report acoustic-plus-budget gap,not a pure ASR causal effect.
+
+DECIDED v20.10: S3 full epoch measured H15052.758730/A15229.170322,0errors,4timeouts each;earlyCONTINUE but G1/publicFAIL. Only6320s remain under8h,below the measured full-epoch cost;no unchanged second epoch. Preserve all receipts and active I23/I24/I25. Evidence:outputs/handoff/v20/s3-epoch01-verdict/report.json.
+
+This can change decision whether the stated50–60H150 public fallback applies to measured I22: check unchanged S2 disaster criteria before spending GPU. Preserve registered I22_FAIL,I18 STOP,G3 ineligibility and original60G1 gate;never rewrite the measured verdict.
