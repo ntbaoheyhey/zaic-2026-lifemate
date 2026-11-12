@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1 recovery02 ERROR collected before probe;diagnose retained logs;C2seg02 RUNNING acc9;C3seg02 RUNNING acc10.
 P3 R1 RUNNING acc1:v21-r1-seg01;2282 rows;H20+cached ASR2-20;segment cap16:00VN;next15:47;entity repair0changes CLOSED.
 P5 Docker runtime +3official inputs structure smoke PASS offline;no production weights;await promotedmodel/CUDA20parity.
-Next:diagnose C1 recovery02 ERROR before any retry;finish P5 full-suite/merge;poll C2 15:45,R1/C3 15:47VN.
+Next:launch acc11:v21-solution2-cuda20-01 <=1h -> outputs/kaggle/v21-solution2-cuda20-01;next check16:02VN;then C1 recovery budget fix.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk100.8GiB;runtime image retained;cache prune reclaimed0B.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T15:44:21.259153+07:00
+Updated 2026-11-12T15:45:37.810541+07:00
