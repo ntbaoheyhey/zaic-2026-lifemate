@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2cursor480 H20=60.666667/CONTINUE;C3cursor1200 H20=44.500000/CONTINUE.
 P3 R1cursor688 H20=56.666667/CONTINUE;best=v21-r1-seg01/H20=63.166667;audio selection remains A152/public.
 P5 Qwen3-2507 CUDA20 qualified20/20;WiSE exporter merged1868tests/3numerical tests. Materialize current BEST a035;no promotion.
-Next:latest v21-c2-c480-a070-a152-01 A152=38.783939/0errors;prepare public shards;validate S2 before handoff.
+Next:first launch acc16/v21-c2-c480-public-p1-01 cap4h after fresh quota/idle checks;acc16 just collected A152 and has required checkpoint access;expected launch/privacy.json;check20:26VN. P5 base fetch retained.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk90GiB;runtime image retained;no local intermediate checkpoints;final package unsealed.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T20:09:25.874828+07:00
+Updated 2026-11-12T20:09:53.206654+07:00
