@@ -11,7 +11,7 @@ import zlib
 from pathlib import Path
 
 from v208_public import prepare_input, require_reference, sha
-from v208_public_worker import validate_plan
+from v208_public_worker import ASR_METADATA_NAMES, asr_metadata, validate_plan
 
 
 def freeze_source(eval_plan, repo, output):
@@ -31,6 +31,7 @@ def freeze_source(eval_plan, repo, output):
         sources[name] = content
     if "scripts/v20_g1_evaluate.py" not in sources:
         raise ValueError("Missing measured G1 source snapshot")
+    sources.update(asr_metadata(plan))
     for name in (
         "v208_public.py",
         "v208_public_worker.py",
@@ -162,6 +163,13 @@ def prepare(root, reference_path, spec_path, repo, output, index, cap=14400):
         files["scripts/" + name] = (repo / "scripts" / name).read_bytes()
     files["reference.json"] = Path(reference_path).read_bytes()
     files["spec.json"] = Path(spec_path).read_bytes()
+    spec = json.loads(files["spec.json"])
+    for name, expected in spec.get("asr_sha256", {}).items():
+        if name in ASR_METADATA_NAMES:
+            content = (repo / "asr" / name).read_bytes()
+            if hashlib.sha256(content).hexdigest() != expected:
+                raise ValueError("Frozen ASR metadata differs from measured ASR2")
+            files["asr/" + name] = content
     worker = (repo / "scripts/v208_public_worker.py").read_bytes()
     prepare_input(root, reference_path, spec_path, repo, output / "public-input", index)
     archive = output / "input/public-input.tar.gz"

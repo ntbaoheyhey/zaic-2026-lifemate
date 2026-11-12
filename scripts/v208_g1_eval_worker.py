@@ -131,6 +131,24 @@ def stage_asr(input_root, destination, pins):
 
 
 def validate_plan(plan):
+    if plan.get("authorization") == "USER-APPROVED v21":
+        if (
+            plan.get("training") is not False
+            or plan.get("audio_only") is not True
+            or plan.get("evaluation_labels_uploaded") is not False
+            or plan.get("final_states_uploaded") is not False
+            or plan.get("panels") != {"A152": 152}
+            or type(plan.get("hard_wall_seconds")) is not int
+            or not 0 < plan["hard_wall_seconds"] <= 5400
+            or not plan.get("parent_job")
+            or any(
+                plan.get(k)
+                for k in ("paired_gold_only", "diagnostic", "epoch_guard_reuse")
+            )
+            or any(name.endswith("messages.jsonl") for name in plan["files"])
+        ):
+            raise ValueError("Require a bounded v21 full A152 inference-only plan")
+        return
     if plan.get("paired_gold_only") is True:
         if (
             plan.get("authorization") != "USER-APPROVED v20.10"
@@ -201,6 +219,17 @@ def validate_plan(plan):
 
 def evaluation_modes(plan, spec):
     validate_plan(plan)
+    if plan.get("authorization") == "USER-APPROVED v21":
+        if (
+            spec.get("job") != plan["parent_job"]
+            or spec.get("alpha") not in (0.35, 0.5, 0.7, 1.0)
+            or spec.get("inference_transform") != "untied-merge-cache-i10"
+            or any(
+                spec.get(k) for k in ("diagnostic", "gold_reuse", "epoch_guard_reuse")
+            )
+        ):
+            raise ValueError("Require the pinned v21 checkpoint, alpha and I10 stack")
+        return (("audio", "A152"),)
     if plan.get("paired_gold_only"):
         if (
             spec.get("job") != plan["parent_job"]

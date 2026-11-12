@@ -21,6 +21,43 @@ from v208_prepare_g1_eval import seal
 
 
 class HeldoutWorkerTests(unittest.TestCase):
+    def test_v21_audio_uses_each_registered_alpha_without_reusing_gold(self):
+        plan = self.plan()
+        plan.update(
+            authorization="USER-APPROVED v21",
+            audio_only=True,
+            parent_job="v20-i18-seg01",
+            panels={"A152": 152},
+            hard_wall_seconds=5400,
+        )
+        spec = {
+            "job": plan["parent_job"],
+            "inference_transform": "untied-merge-cache-i10",
+        }
+        for alpha in (0.35, 0.5, 0.7, 1.0):
+            self.assertEqual(
+                evaluation_modes(plan, {**spec, "alpha": alpha}),
+                (("audio", "A152"),),
+            )
+        for key, value in (
+            ("training", True),
+            ("evaluation_labels_uploaded", True),
+            ("final_states_uploaded", True),
+            ("panels", {"A152": 20}),
+            ("hard_wall_seconds", 5401),
+            ("diagnostic", "I22-I18"),
+        ):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                evaluation_modes({**plan, key: value}, {**spec, "alpha": 0.7})
+        for key, value in (
+            ("job", "different-checkpoint"),
+            ("alpha", 0.8),
+            ("inference_transform", "unmerged"),
+            ("gold_reuse", {"ids": ["old"]}),
+        ):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                evaluation_modes(plan, {**spec, "alpha": 0.7, key: value})
+
     def test_f1_audio_mode_does_not_repeat_gold_or_accept_another_checkpoint(self):
         plan = self.plan()
         plan.update(

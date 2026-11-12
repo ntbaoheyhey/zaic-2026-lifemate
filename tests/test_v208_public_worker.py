@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from v208_g1_eval_worker import stage_asr
 from v208_prepare_public import freeze_source, seal
 from v208_public_worker import extract_input, validate_plan
 
@@ -39,6 +40,8 @@ class PublicWorkerTests(unittest.TestCase):
             measured = b"# actual measured inference\n"
             helper = "scripts/v208_g1_eval_worker.py"
             measured_helper = b"# measured checkpoint staging helper\n"
+            asr_config = b'{"model_type":"measured-asr"}'
+            asr_pin = hashlib.sha256(asr_config).hexdigest()
             plan = root / "plan.json"
             plan.write_text(
                 json.dumps(
@@ -46,11 +49,18 @@ class PublicWorkerTests(unittest.TestCase):
                         "files": {
                             key: base64.b64encode(measured).decode(),
                             helper: base64.b64encode(measured_helper).decode(),
+                            "asr/config.json": base64.b64encode(asr_config).decode(),
+                            "spec.json": base64.b64encode(
+                                json.dumps(
+                                    {"asr_sha256": {"config.json": asr_pin}}
+                                ).encode()
+                            ).decode(),
                             "g1-evaluation/audio.jsonl": "NOT_SOURCE",
                         },
                         "pins": {
                             key: hashlib.sha256(measured).hexdigest(),
                             helper: hashlib.sha256(measured_helper).hexdigest(),
+                            "asr/config.json": asr_pin,
                             "g1-evaluation/audio.jsonl": "ignored-data-pin",
                         },
                     }
@@ -62,7 +72,8 @@ class PublicWorkerTests(unittest.TestCase):
             self.assertNotEqual((repo / key).read_bytes(), measured)
             self.assertEqual((output / helper).read_bytes(), measured_helper)
             self.assertNotEqual((repo / helper).read_bytes(), measured_helper)
-            self.assertEqual(len(pins), 13)
+            self.assertEqual(len(pins), 14)
+            self.assertEqual((output / "asr/config.json").read_bytes(), asr_config)
             self.assertFalse((output / "g1-evaluation").exists())
             with self.assertRaisesRegex(ValueError, "overwrite"):
                 freeze_source(plan, repo, output)
@@ -137,6 +148,51 @@ class PublicWorkerTests(unittest.TestCase):
         plan["pins"]["messages.jsonl"] = hashlib.sha256(b"training").hexdigest()
         with self.assertRaisesRegex(ValueError, "contains data"):
             validate_plan(plan)
+
+    def test_public_keeps_measured_asr_metadata_when_mount_has_original_config(self):
+        plan = self.plan()
+        config = b'{"model_type":"measured-asr"}'
+        weight = b"immutable-mounted-weights"
+        expected = {
+            "config.json": hashlib.sha256(config).hexdigest(),
+            "model.safetensors": hashlib.sha256(weight).hexdigest(),
+        }
+        for name, content in (
+            ("spec.json", json.dumps({"asr_sha256": expected}).encode()),
+            ("asr/config.json", config),
+        ):
+            plan["files"][name] = base64.b64encode(content).decode()
+            plan["pins"][name] = hashlib.sha256(content).hexdigest()
+        validate_plan(plan)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            mount, stage = root / "mount", root / "stage"
+            mount.mkdir()
+            (stage / "asr").mkdir(parents=True)
+            (mount / "config.json").write_bytes(b'{"model_type":"original-export"}')
+            (mount / "model.safetensors").write_bytes(weight)
+            for name, encoded in plan["files"].items():
+                target = stage / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(base64.b64decode(encoded))
+            staged = stage_asr(mount, stage / "asr", expected)
+            self.assertEqual((staged / "config.json").read_bytes(), config)
+            self.assertTrue((staged / "model.safetensors").is_symlink())
+        for mutation in ("missing", "changed", "weights"):
+            altered = copy.deepcopy(plan)
+            if mutation == "missing":
+                del altered["files"]["asr/config.json"]
+                del altered["pins"]["asr/config.json"]
+            else:
+                name = (
+                    "asr/config.json"
+                    if mutation == "changed"
+                    else "asr/model.safetensors"
+                )
+                altered["files"][name] = base64.b64encode(b"changed").decode()
+                altered["pins"][name] = hashlib.sha256(b"changed").hexdigest()
+            with self.subTest(mutation=mutation), self.assertRaises(ValueError):
+                validate_plan(altered)
         plan = self.plan()
         plan["files"]["spec.json"] = base64.b64encode(b"changed spec").decode()
         with self.assertRaisesRegex(ValueError, "changed"):
