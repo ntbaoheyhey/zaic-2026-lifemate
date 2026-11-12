@@ -602,3 +602,7 @@ This can change decision a distinct guarded data-order recipe: inspect existing 
 DECIDED v20.10: no data-order pilot from retained576-source stops;source shuffling is exact and each arm independently fails H20 with6timeouts. Source-group reweighting is descriptive only and cannot revise the loss guard. Preserve all stopped runs and active S3/I22/I23/I24/I25. Evidence:work/v2010-loss-order/decision.json.
 
 This can change decision whether ASR or agent behavior is the larger audio bottleneck: locate any already-computed same-checkpoint A152 gold predictions,then assess a bounded paired gold diagnostic using retained audio outcomes. No repeated inference,public inputs,controller changes or attribution from disjoint H150/A152 panels. Use this only to choose a concrete subsequent direction.
+
+DECIDED v20.10: retain pending I22/S3 full gates;existing exact-checkpoint gold coverage has0/152A152matches. Do not attribute disjoint H150/A152 differences to ASR. A conditional<=1.75h paired gold diagnostic may follow the stronger complete outcome;reuse audio and separate recognition from ASR time-budget limits. Evidence:work/v2010-matched-audio/decision.json.
+
+This can change decision a distinct ASR-swap pilot: inspect official Qwen3-ASR-1.7B Vietnamese evidence,exact parameter/licence/release eligibility and compatible inference path. This is not closed ASR3 continuation or contextual biasing;no weights or GPU before useful paired evidence.
