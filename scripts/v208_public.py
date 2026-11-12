@@ -114,9 +114,12 @@ def require_reference(reference, spec_path, repo):
     if "measurement_policy" in reference:
         raise ValueError("Unknown public measurement policy")
     if reference.get("final_training") is not None:
-        if reference["final_training"] != "G3":
+        if reference["final_training"] == "G3-lite":
+            from v21_g3_lite import require_final
+        elif reference["final_training"] == "G3":
+            from v2010_g3_public import require_final
+        else:
             raise ValueError("Unknown final training purpose")
-        from v2010_g3_public import require_final
 
         require_final(reference, spec)
         if reference["spec_sha256"] != sha(spec_path):

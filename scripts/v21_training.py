@@ -81,6 +81,10 @@ def fingerprint(config):
 
 def recipe(config, rows):
     arm = config.get("fit_arm")
+    if arm == "G3-lite":
+        from v21_g3_lite import recipe as final_recipe
+
+        return final_recipe(config, rows)
     if arm not in ARMS or config.get("authorization") != AUTHORIZATION:
         raise ValueError("Require a registered v21 continuation arm")
     count, lr, accumulation = ARMS[arm]

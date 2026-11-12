@@ -36,12 +36,15 @@ GUARD = {
 
 def budget(config):
     if config.get("authorization") == "USER-APPROVED v21":
-        return 21600 if config.get("fit_arm") == "R1" else 28800
+        return 21600 if config.get("fit_arm") in {"R1", "G3-lite"} else 28800
     return 43200 if config.get("variant") == "G3" else CAPS[config["fit_arm"]]
 
 
 def evaluation_reserve(config):
     if config.get("authorization") == "USER-APPROVED v21":
+        if config.get("fit_arm") == "G3-lite":
+            # P4's six hours cover training; public is a separate measurement.
+            return 0
         return 5400
     return (
         config["g3_projection"]["public_evaluation_seconds"]
