@@ -10,8 +10,18 @@ from pathlib import Path
 from unittest.mock import patch
 
 from v208_g1_eval_worker import evaluation_modes, validate_plan
-from v208_public import fit_receipt, require_reference
-from v2010_i15 import require_diagnostic, selected_gold_ids, sha, stopped_guard_contract
+from v208_public import (
+    FALLBACK_POLICY,
+    fit_receipt,
+    require_public_fallback,
+    require_reference,
+)
+from v2010_i15 import (
+    require_diagnostic,
+    selected_gold_ids,
+    sha,
+    stopped_guard_contract,
+)
 
 
 class StoppedSnapshotTests(unittest.TestCase):
@@ -159,6 +169,72 @@ class StoppedSnapshotTests(unittest.TestCase):
                 text=True,
             )
         self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_user_fallback_preserves_failed_verdict_and_requires_explicit_policy(self):
+        _, spec, quality, _ = self.fixture()
+        quality.update(status="I22_FAIL", public_candidate=False)
+        quality["panels"]["H150"]["score"] = 58.514286
+        original = copy.deepcopy(quality)
+        require_public_fallback(quality, spec)
+        self.assertEqual(quality, original)
+        with self.assertRaises(ValueError):
+            require_diagnostic(quality, spec)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "spec.json"
+            path.write_text(json.dumps(spec))
+            quality.update(spec_sha256=sha(path), alpha=1.0)
+            reference = {
+                "diagnostic": "I22-I18",
+                "quality": quality,
+                "training": False,
+                "promotion": False,
+                "spec_sha256": sha(path),
+                "fit_receipt": fit_receipt(spec),
+                "fallback_public": FALLBACK_POLICY,
+                "s2_disaster_pending": True,
+                "g1_pass": False,
+                "g3_recipe_eligible": False,
+            }
+            with patch("v208_public.checked_source", return_value=spec):
+                self.assertEqual(require_reference(reference, path, tmp), spec)
+                for field, value in (
+                    ("fallback_public", "unknown"),
+                    ("s2_disaster_pending", False),
+                    ("g1_pass", True),
+                    ("g3_recipe_eligible", True),
+                    ("training", True),
+                    ("promotion", True),
+                ):
+                    with self.assertRaises(ValueError):
+                        require_reference(reference | {field: value}, path, tmp)
+                reference.pop("fallback_public")
+                with self.assertRaises(ValueError):
+                    require_reference(reference, path, tmp)
+
+    def test_fallback_does_not_relax_audio_errors_or_training_stop(self):
+        _, spec, quality, _ = self.fixture()
+        quality.update(status="I22_FAIL", public_candidate=False)
+        quality["panels"]["H150"]["score"] = 50
+        require_public_fallback(quality, spec)
+        for mutate in (
+            lambda q: q["panels"]["H150"].update(score=49.99),
+            lambda q: q["panels"]["H150"].update(score=60),
+            lambda q: q["panels"]["H150"].update(score=float("nan")),
+            lambda q: q["panels"]["A152"].update(score=34.39),
+            lambda q: q["panels"]["A152"].update(execution_errors=1),
+            lambda q: q["panels"]["H150"].update(complete=False),
+            lambda q: q.update(status="I22_PASS", public_candidate=True),
+            lambda q: q.update(g3_recipe_eligible=True),
+            lambda q: q.update(cap_pass=False),
+        ):
+            changed = copy.deepcopy(quality)
+            mutate(changed)
+            with self.assertRaises(ValueError):
+                require_public_fallback(changed, spec)
+        with self.assertRaises(ValueError):
+            require_public_fallback(
+                quality, spec | {"training_guard_status": "CONTINUE"}
+            )
 
     def test_stopped_contract_binds_inputs_checkpoint_and_actual_guard(self):
         ids, spec, _, _ = self.fixture()
