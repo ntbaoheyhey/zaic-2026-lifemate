@@ -617,7 +617,7 @@ This can change decision whether the stated50–60H150 public fallback applies t
 
 DECIDED v20.5/v20.6: apply the user-stated50..60H150 public fallback to I22 through a separate authorization,without rewriting I22_FAIL,I18 STOP or G3 ineligibility. S2 uses frozen160public inputs against a035,not A152. Prepare two317shards<=4h each;require unchanged S2/634validation before user handoff. Evidence:work/v2010-i22-fallback/decision.json.
 
-| I22 public fallback | User-stated50..60H150 fallback;measure unseen-app transfer | Same160S2 margins+6empty/+4timeouts/+2schema/0errors;634exact;promotion unchanged | 4per317shard | p0acc15/p1acc16 LAUNCHED privately;317each/4hcap;1821tests/Ruff;I22_FAIL/I18STOP/G3ineligible |
+| I22 public fallback | User-stated50..60H150 fallback;measure unseen-app transfer | Same160S2 margins+6empty/+4timeouts/+2schema/0errors;634exact;promotion unchanged | 4per317shard | p0/p1 COLLECTED ERROR beforemodel:missing pinnedASR2;0predictions/0.091806389h total;diagnose staging before retry;I22_FAIL/I18STOP/G3ineligible |
 
 | I22 paired gold | Exact152gold/audio gap chooses next subsystem | >=10points motivates eligibleASRpilot;otherwise agentfitting;no quality promotion | 1.75 | LAUNCHED acc11;1.75h;private/group/access verified;exactcheckpoint/controller |
 
@@ -630,3 +630,5 @@ DECIDED v20.10: repair public-input mount handling after actual Kaggle archive e
 DECIDED v20.10: expanded public mount repair passes1821tests/44skips,Ruff and1179/1486exact file pins;inference/source/input unchanged. Preserve existing datasetv1,version runtime only,then first acc15p0/acc16p1 pushes after live private/access/quota/claim checks. Evidence:work/v2010-public-mount/runtime-readiness.json.
 
 This can change decision which eligible ASR candidate to test if the running matched gold/audio diagnostic shows>=10points: inspect primary Fun-ASR multilingual evidence,licence/release/size and Vietnamese coverage. No repeated prior ASR screens,model download or GPU before a concrete distinct candidate and paired evidence.
+
+This can change decision I22 public recovery: compare ASR2 staging with the measured I22 artifact hashes;both shards failed before model load. Preserve failed attempts,source/model/controller/public inputs and S2/promotion rules;no blind retry.
