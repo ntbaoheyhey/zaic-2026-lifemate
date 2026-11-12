@@ -21,6 +21,7 @@ CAPS = {
     "S4": 43200,
     "I18": 43200,
     "I23": 43200,
+    "I24": 43200,
 }
 GUARD = {
     "sources": 800,
@@ -69,6 +70,11 @@ def fingerprint(config):
         "rank",
     )
     payload = {k: config[k] for k in keys}
+    if config.get("initiative") == "I24":
+        payload.update(
+            initiative="I24",
+            dose_control_fingerprint=config["dose_control_fingerprint"],
+        )
     if config.get("initiative") == "I23":
         payload.update(
             {
@@ -101,6 +107,10 @@ def fingerprint(config):
 
 
 def recipe(config, rows):
+    if config.get("fit_arm") == "I24":
+        from v2010_dose import recipe as dose_recipe
+
+        return dose_recipe(config, rows)
     if config.get("fit_arm") == "I23":
         from v2010_head import recipe as head_recipe
 
