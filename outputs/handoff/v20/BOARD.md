@@ -657,7 +657,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c1-probe-recovery-01 | ERROR invalid ERROR-parent mount;0.006298GPUh;0new probe outputs;stream same checkpoint for diagnosed retry | outputs/kaggle/v21-c1-probe-recovery-01/collected/collection.json |
 | v21-c1-probe-recovery-02 | ERROR bootstrap rejected inference-only training_seconds0;0new probe samples;0.005201GPUh;third attempt needs tested exception | outputs/kaggle/v21-c1-probe-recovery-02/collected/collection.json |
 | v21-c2-seg02 | ERROR HF XetHTTP500 before training;0new sources;0.142167GPUh;retry requires bounded wrapper handling and charged setup | outputs/kaggle/v21-c2-seg02/collected/collection.json |
-| v21-solution2-cuda20-01 | LAUNCHED 15:47;acc11;cap1h;exact checkpoint/source preserved | outputs/kaggle/v21-solution2-cuda20-01/launch/privacy.json |
+| v21-solution2-cuda20-01 | ERROR missing staged public worker before inference;0samples;0.008327GPUh;diagnosed dependency fix for retry02 | outputs/kaggle/v21-solution2-cuda20-01/collected/collection.json |
 | v21-c1-probe-recovery-03 | LAUNCHED 15:53;acc17;cap1.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c1-probe-recovery-03/launch/privacy.json |
 | v21-c2-seg02-r02 | LAUNCHED 15:53;acc9;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-seg02-r02/launch/privacy.json |
 | v21-r1-seg02 | LAUNCHED 15:55;acc14;cap3.4386111111111113h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-seg02/launch/privacy.json |

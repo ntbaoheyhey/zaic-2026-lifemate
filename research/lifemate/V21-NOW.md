@@ -4,9 +4,9 @@ P0 I22 public634 complete but S2FAIL:24empty/160>16limit;3timeouts/2schema/0erro
 P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=34.4;I22 alpha1 public S2FAIL.
 P2 C1 recovery03/C2seg02r02 running;C3seg03 launching from480;1860 tests/Ruff passed;best C2 H20=60.666667.
 P3 R1seg02 acc14 running from208;best H20=63.166667/cachedASR20=40;A152 not yet measured.
-P5 Docker runtime +3official inputs structure smoke PASS offline;no production weights;await promotedmodel/CUDA20parity.
-Next:launch acc15:v21-c2-selected-a152-01 first A152 alpha1 <=1.5h -> outputs/kaggle/v21-c2-selected-a152-01;check 16:15VN.
+P5 CUDA20 failed before model load:missing staged v208_public_worker;0samples/0.008327GPUh;fix sealed dependency then retry02.
+Next:fix qualification staging dependency in train worktree;targeted/full/Ruff before merge;C1/C2check16:08.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk97GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T16:01:31.408934+07:00
+Updated 2026-11-12T16:03:30.659279+07:00
