@@ -5,8 +5,8 @@ P1 I22alpha0.5 A15228.143275,0errors;NO PUBLIC. I22/I15alpha0.7 pending;next14:5
 P2 RUNNING:C1acc17/C2acc9/C3acc10;240-source probes;8h caps with local probe selection;next statuses14:20/14:21/14:29VN.
 P3 R1 RUNNINGacc1:v21-r1-seg01;2282rows;H20+cachedASR2-20;firstsegment cap16:00VN;next14:45;entityrepair0changes CLOSED.
 P5 sourceCPU3pass;build Qwen3-only CUDA13 runtime now;no finalweights;expected work/v21/runtime-cuda13/build.log;check14:31VN.
-Next:poll due claims;score other2WiSE with exact input-02 bundle;finish selected-checkpoint route and Docker smoke.
+Next:poll due claims14:50/14:51;score and resume eligible P2 boundaries using exact optimizer/cursor;finish Docker smoke.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk122.4GiB after closed-ASR cleanup.
 On track with section5? no:14:30 I22 public deadline missed after diagnosed ASR retry;P3 data/sourceCPU done;recover public oncollection.
-Updated 2026-11-12T14:46:32.455393+07:00
+Updated 2026-11-12T14:48:03.484015+07:00
