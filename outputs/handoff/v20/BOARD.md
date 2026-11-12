@@ -688,5 +688,5 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-c480-a152-01 | LAUNCHED 18:55;acc5;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c480-a152-01/launch/privacy.json |
 | v21-c2-c480-a070-a152-01 | LAUNCHED 19:19;acc16;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c480-a070-a152-01/launch/privacy.json |
 | v21-c3-seg06 | LAUNCHED 19:28;acc10;cap3.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-seg06/launch/privacy.json |
-| v21-c3-c1200-a152-01 | PREPARED acc2;first A152alpha1 from best H20=44.5;cap1.4h fitting current quota;unchanged audio gate | kaggle/jobs/v21-c3-c1200-a152-01/cpu-preflight.json |
+| v21-c3-c1200-a152-01 | LAUNCHED 19:39;acc2;cap1.4h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-c1200-a152-01/launch/privacy.json |
 | v21-c3-c1200-a070-a152-01 | LAUNCHED 19:37;acc7;cap1.3h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-c1200-a070-a152-01/launch/privacy.json |
