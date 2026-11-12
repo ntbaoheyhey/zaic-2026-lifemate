@@ -1,12 +1,12 @@
 P0 DONE:G17.368421;I24/I25 closed. P4 conditional6941-row G3-lite data ready;public decision13Nov08:00;no training authorized.
-RUNNING acc11:v21-solution2-cuda20-01,acc17:v21-c1-probe-recovery-03,acc9:v21-c2-seg02-r02,acc14:v21-r1-seg02,acc10:v21-c3-seg03,acc12:v21-r1-selected-a152-01,acc15:v21-c2-selected-a152-01
+RUNNING acc9:v21-c2-seg02-r02,acc14:v21-r1-seg02,acc10:v21-c3-seg03,acc12:v21-r1-selected-a152-01,acc15:v21-c2-selected-a152-01
 P0 I22 public634 complete but S2FAIL:24empty/160>16limit;3timeouts/2schema/0errors;no public handoff or rerun.
 P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=34.4;I22 alpha1 public S2FAIL.
-P2 C1 recovery03/C2seg02r02 running;C3seg03 launching from480;1860 tests/Ruff passed;best C2 H20=60.666667.
+P2 C1 recovery03 ERROR collected;third recovery exhausted,inspect saved cause;C2seg02r02/C3seg03 continue;C2 A152 acc15.
 P3 R1seg02 acc14 running from208;best H20=63.166667/cachedASR20=40;A152 not yet measured.
-P5 CUDA20 failed before model load:missing staged v208_public_worker;0samples/0.008327GPUh;fix sealed dependency then retry02.
-Next:fix qualification staging dependency in train worktree;targeted/full/Ruff before merge;C1/C2check16:08.
+P5 CUDA20 retry02 passes1861full tests/44skips,9targeted/import checks/Ruff;merge then launch acc11 <=1h.
+Next:launch acc11:v21-solution2-cuda20-02 <=1h -> outputs/kaggle/v21-solution2-cuda20-02;check16:26;C1dependency diagnosis continues.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk97GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T16:03:30.659279+07:00
+Updated 2026-11-12T16:10:14.167334+07:00
