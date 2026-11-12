@@ -24,6 +24,8 @@ from v2010_i15 import REGISTRATIONS, registration
 from lifemate.data import load_runtime, read_jsonl
 from lifemate.run_io import RunStore, atomic_json
 
+FALLBACK_POLICY = "v20.10-G1-50-to-60"
+
 
 def load(path):
     return json.loads(Path(path).read_text())
@@ -45,6 +47,42 @@ def checked_source(reference, spec, repo):
     return spec
 
 
+def require_public_fallback(quality, spec):
+    """Authorize public measurement while retaining I22_FAIL and training STOP."""
+    from v2010_i15 import selected_gold_ids
+
+    if spec.get("diagnostic") != "I22-I18":
+        raise ValueError("Only the registered I22 snapshot has fallback authorization")
+    registered = registration(spec)
+    panels, support = quality["panels"], quality["pilot_support"]
+    selected_gold_ids(spec, support["h150_ids"])
+    if (
+        quality.get("diagnostic") != spec["diagnostic"]
+        or quality.get("status") != registered["fail"]
+        or quality.get("public_candidate") is not False
+        or quality.get("g1_pass") is not False
+        or quality.get("g3_recipe_eligible") is not False
+        or quality.get("cap_pass") is not True
+        or support.get("pilot_status") != registered["pilot_status"]
+        or support.get("training_sources") != registered["sources"]
+        or support.get("adapter_sha256") != spec["adapter_sha256"]
+        or support.get("reuse") != spec["gold_reuse"]
+        or set(panels) != {"H150", "A152"}
+        or any(
+            panel.get("complete") is not True
+            or panel.get("execution_errors") != 0
+            or type(panel.get("score")) not in (int, float)
+            or not math.isfinite(panel["score"])
+            or not minimum <= panel["score"] <= 100
+            for panel, minimum in ((panels["H150"], 50), (panels["A152"], 34.393463))
+        )
+        or panels["H150"]["score"] >= 60
+    ):
+        raise ValueError(
+            "Fallback requires unchanged I22_FAIL, complete panels and STOP"
+        )
+
+
 def require_reference(reference, spec_path, repo):
     """No changed model, controller, alpha, or evaluated source reaches public."""
     spec_path, repo = Path(spec_path), Path(repo)
@@ -62,6 +100,16 @@ def require_reference(reference, spec_path, repo):
     panels = quality["panels"]
     diagnostic = reference.get("diagnostic") == "F1-I10-E6"
     retained_pilot = reference.get("diagnostic") in REGISTRATIONS
+    fallback = reference.get("fallback_public") == FALLBACK_POLICY
+    if "fallback_public" in reference and not fallback:
+        raise ValueError("Unknown public fallback policy")
+    if fallback and (
+        not retained_pilot
+        or reference.get("s2_disaster_pending") is not True
+        or reference.get("g1_pass") is not False
+        or reference.get("g3_recipe_eligible") is not False
+    ):
+        raise ValueError("Fallback must retain failed G1 and pending public S2")
     if retained_pilot != (spec.get("diagnostic") in REGISTRATIONS) or (
         retained_pilot and reference["diagnostic"] != spec["diagnostic"]
     ):
@@ -69,9 +117,9 @@ def require_reference(reference, spec_path, repo):
     if reference.get("diagnostic") not in (None, "F1-I10-E6", *REGISTRATIONS):
         raise ValueError("Unknown public measurement purpose")
     if retained_pilot:
-        from v2010_i15 import require_diagnostic as require_retained
+        from v2010_i15 import require_diagnostic
 
-        require_retained(quality, spec)
+        (require_public_fallback if fallback else require_diagnostic)(quality, spec)
     if diagnostic:
         from v2010_f1 import require_diagnostic
 
@@ -87,17 +135,20 @@ def require_reference(reference, spec_path, repo):
         ):
             raise ValueError("Require complete finite G1 panels with zero errors")
     verdict = (
-        registration(spec)["pass"]
+        registration(spec)["fail" if fallback else "pass"]
         if retained_pilot
         else "F1_AUDIO_PASS"
         if diagnostic
         else gate(panels["H150"], panels["A152"])
     )
     if (
-        verdict
-        not in {"PASS", "FALLBACK_PUBLIC", "F1_AUDIO_PASS", "I15_PASS", "I22_PASS"}
+        (
+            not fallback
+            and verdict
+            not in {"PASS", "FALLBACK_PUBLIC", "F1_AUDIO_PASS", "I15_PASS", "I22_PASS"}
+        )
         or quality["status"] != verdict
-        or quality["public_candidate"] is not True
+        or quality["public_candidate"] is not (not fallback)
         or reference.get("training") is not False
         or reference.get("promotion") is not False
         or quality["spec_sha256"] != sha(spec_path)
@@ -110,7 +161,9 @@ def require_reference(reference, spec_path, repo):
     return checked_source(reference, spec, repo)
 
 
-def prepare_reference(eval_plan, collected, quality_path, repo, output):
+def prepare_reference(
+    eval_plan, collected, quality_path, repo, output, *, fallback_public=False
+):
     """Create a small reference without labels, per-sample scores, or test data."""
     eval_plan, collected, quality_path, output = map(
         Path, (eval_plan, collected, quality_path, output)
@@ -220,6 +273,13 @@ def prepare_reference(eval_plan, collected, quality_path, repo, output):
                     "cap_pass",
                 )
             }
+        )
+    if fallback_public:
+        reference.update(
+            fallback_public=FALLBACK_POLICY,
+            s2_disaster_pending=True,
+            g1_pass=False,
+            g3_recipe_eligible=False,
         )
     require_reference(reference, spec_path, repo)
     atomic_json(output, reference)
@@ -334,6 +394,7 @@ def main():
     reference = commands.add_parser("reference")
     for name in ("eval-plan", "collected", "quality", "repo", "output"):
         reference.add_argument("--" + name, type=Path, required=True)
+    reference.add_argument("--fallback-public", action="store_true")
     preparation = commands.add_parser("prepare-input")
     for name in ("root", "reference", "spec", "repo", "output"):
         preparation.add_argument("--" + name, type=Path, required=True)
@@ -353,7 +414,12 @@ def main():
     args = parser.parse_args()
     if args.command == "reference":
         prepare_reference(
-            args.eval_plan, args.collected, args.quality, args.repo, args.output
+            args.eval_plan,
+            args.collected,
+            args.quality,
+            args.repo,
+            args.output,
+            fallback_public=args.fallback_public,
         )
     elif args.command == "prepare-input":
         prepare_input(

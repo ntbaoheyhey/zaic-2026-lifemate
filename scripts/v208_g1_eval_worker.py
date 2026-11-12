@@ -131,6 +131,28 @@ def stage_asr(input_root, destination, pins):
 
 
 def validate_plan(plan):
+    if plan.get("paired_gold_only") is True:
+        if (
+            plan.get("authorization") != "USER-APPROVED v20.10"
+            or plan.get("training") is not False
+            or plan.get("evaluation_labels_uploaded") is not False
+            or plan.get("final_states_uploaded") is not False
+            or plan.get("promotion") is not False
+            or plan.get("g3_recipe_eligible") is not False
+            or plan.get("parent_job") != "v20-i18-seg01"
+            or plan.get("source_audio_job") != "v20-i22-heldout-01"
+            or plan.get("panels") != {"A152-gold": 152}
+            or type(plan.get("hard_wall_seconds")) is not int
+            or not 0 < plan["hard_wall_seconds"] <= 6300
+            or plan.get("audio_only")
+            or plan.get("diagnostic")
+            or plan.get("epoch_guard_reuse")
+            or any(name.endswith("messages.jsonl") for name in plan["files"])
+        ):
+            raise ValueError("Require the bounded I22 matched-gold diagnostic")
+        return
+    if "paired_gold_only" in plan:
+        raise ValueError("Unknown matched-gold selection")
     audio_only = plan.get("audio_only", False)
     expected = {"A152": 152} if audio_only else {"H150": 150, "A152": 152}
     if "epoch_guard_reuse" in plan:
@@ -179,6 +201,18 @@ def validate_plan(plan):
 
 def evaluation_modes(plan, spec):
     validate_plan(plan)
+    if plan.get("paired_gold_only"):
+        if (
+            spec.get("job") != plan["parent_job"]
+            or spec.get("diagnostic") != "I22-I18"
+            or spec.get("training_guard_status") != "STOP"
+            or spec.get("training_continuation_eligible") is not False
+            or spec.get("checkpoint_complete") is not False
+            or spec.get("alpha") != 1
+            or spec.get("inference_transform") != "untied-merge-cache-i10"
+        ):
+            raise ValueError("Matched gold must preserve the retained I22 snapshot")
+        return (("paired-gold", "A152-gold"),)
     if plan.get("epoch_guard_reuse", False) != ("epoch_guard_reuse" in spec):
         raise ValueError("Epoch reuse selection differs from its sealed plan")
     if (
@@ -201,6 +235,25 @@ def evaluation_modes(plan, spec):
     return (("gold", "H150"), ("audio", "A152"))
 
 
+def paired_gold_command(stage, training, base, output):
+    return [
+        sys.executable,
+        str(stage / "scripts/v2010_audio_gold.py"),
+        "--bundle",
+        str(stage / "g1-evaluation"),
+        "--training",
+        str(training),
+        "--base",
+        str(base),
+        "--spec-path",
+        str(stage / "spec.json"),
+        "--pairs",
+        str(stage / "pairs"),
+        "--output",
+        str(output),
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
@@ -217,7 +270,12 @@ def main():
     training = locate_training(
         Path("/kaggle/input"), spec, flat_destination=stage / "retained-training"
     )
-    asr = stage_asr(Path("/kaggle/input"), stage / "asr", spec["asr_sha256"])
+    paired_gold = plan.get("paired_gold_only", False)
+    asr = (
+        None
+        if paired_gold
+        else stage_asr(Path("/kaggle/input"), stage / "asr", spec["asr_sha256"])
+    )
     work = Path("/kaggle/working")
     with (work / "install.log").open("x") as log:
         for command, cap in (
@@ -262,9 +320,10 @@ def main():
     from v20_g1_evaluate import evaluation_rows, verify_files, verify_fit_checkpoint
 
     verify_fit_checkpoint(training, base, spec)
-    verify_files(asr, spec["asr_sha256"], linked_root="/kaggle/input")
+    if not paired_gold:
+        verify_files(asr, spec["asr_sha256"], linked_root="/kaggle/input")
     for mode, _ in modes:
-        evaluation_rows(stage / "g1-evaluation", mode, spec)
+        evaluation_rows(stage / "g1-evaluation", "audio" if paired_gold else mode, spec)
     (work / "g1-spec.json").write_bytes((stage / "spec.json").read_bytes())
     (work / "input-provenance.json").write_text(
         json.dumps(
@@ -294,7 +353,9 @@ def main():
     for mode, panel in modes:
         with (work / (panel + ".log")).open("x") as log:
             subprocess.run(
-                [
+                paired_gold_command(stage, training, base, work / (panel + ".jsonl"))
+                if paired_gold
+                else [
                     sys.executable,
                     str(stage / "scripts/v20_g1_evaluate.py"),
                     "--bundle",
