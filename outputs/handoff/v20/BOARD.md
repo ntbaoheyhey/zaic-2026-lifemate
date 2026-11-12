@@ -645,6 +645,6 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-i15-a070-a152-01 | LAUNCHED 13:48; P1 prereg:I15 alpha0.7;full152;acc12;1.5h | work/v21/inference-prepared.json |
 | v21-i22-public-p0-r02 | LAUNCHED 13:46; P0 prereg:I22 A15235.753968;diagnosed ASR metadata retry;acc15;4h | work/v21/inference-prepared.json |
 | v21-i22-public-p1-r02 | LAUNCHED 13:47; P0 prereg:I22 A15235.753968;diagnosed ASR metadata retry;acc16;4h | work/v21/inference-prepared.json |
-| v21-c1-seg01-r02 | READY acc17;1676sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
+| v21-c1-seg01-r02 | LAUNCHED 14:05; READY acc17;1676sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
 | v21-c2-seg01-r02 | READY acc9;1178sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
 | v21-c3-seg01-r02 | READY acc10;3163sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
