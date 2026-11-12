@@ -606,3 +606,7 @@ This can change decision whether ASR or agent behavior is the larger audio bottl
 DECIDED v20.10: retain pending I22/S3 full gates;existing exact-checkpoint gold coverage has0/152A152matches. Do not attribute disjoint H150/A152 differences to ASR. A conditional<=1.75h paired gold diagnostic may follow the stronger complete outcome;reuse audio and separate recognition from ASR time-budget limits. Evidence:work/v2010-matched-audio/decision.json.
 
 This can change decision a distinct ASR-swap pilot: inspect official Qwen3-ASR-1.7B Vietnamese evidence,exact parameter/licence/release eligibility and compatible inference path. This is not closed ASR3 continuation or contextual biasing;no weights or GPU before useful paired evidence.
+
+DECIDED v20.10: close the ASR1.7B lookup immediately on retained eligibility evidence6,060,520,576>6B;no repeated parameter audit,download or GPU. Evidence:work/v2010-asr17-direction/decision.json.
+
+This can change decision which subsystem receives the next pilot after I22/S3: prepare one reusable152-ID matched gold diagnostic that binds exact audio model/controller,keeps labels and final states local,and reuses completed audio. No launch before complete source results;report acoustic-plus-budget gap,not a pure ASR causal effect.
