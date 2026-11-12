@@ -1,0 +1,237 @@
+"""Offline Qwen3-2507 release: batched ASR, real ToolEnv, hard deadline, durable JSONL."""
+
+import argparse
+import hashlib
+import importlib.metadata
+import json
+import math
+import os
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from count_model_tensors import read_headers
+from submission_entrypoint import input_layout, runtime_config, runtime_root
+from v20_g1_evaluate import sha, verify_files
+from v21_release import contained, visible_rows
+from v22_release_runtime import ReleaseStore, ReleaseWatchdog
+
+from lifemate.data import load_runtime
+
+BASE = "Qwen/Qwen3-4B-Instruct-2507"
+
+
+def configuration(raw):
+    config = runtime_config(raw)
+    if config["controller"] != "native" or config["fewshot_token_budget"] != 0:
+        raise ValueError(
+            "Require the selected native I10 controller without demonstrations"
+        )
+    # These options require hidden state or incompatible per-clip decoding.
+    for flag in (
+        "asr_context_from_env",
+        "asr_current_beam_search",
+        "asr_current_auto_language",
+    ):
+        if config.get(flag):
+            raise ValueError("Unsupported release ASR option: " + flag)
+    config["soft_deadline_seconds"] = 27
+    return config
+
+
+def verify_release(directory, *, structure_only=False, qualification_only=False):
+    directory = Path(directory).resolve()
+    release = json.loads((directory / "release.json").read_text())
+    if (
+        release.get("format") != "v22-offline"
+        or release.get("base_model") != BASE
+        or release.get("watchdog_seconds") != 30
+        or release.get("internal_seconds") != 27
+        or release.get("context_limit") != 16384
+    ):
+        raise ValueError("Unsupported v22 release contract")
+    verify_files(directory, release["source_sha256"])
+    if Path(__file__).resolve() != contained(
+        directory, "package/scripts/v22_release_entrypoint.py"
+    ):
+        raise ValueError("Execute the verified release copy")
+    configuration(release["controller"])
+    if structure_only:
+        return release
+    allowed = {"qualification"} if qualification_only else {"sealed"}
+    if release.get("status") not in allowed:
+        raise ValueError(
+            "Release does not have the required sealed or qualification state"
+        )
+    counts = {}
+    for name in ("llm", "asr"):
+        model = release["models"][name]
+        root = contained(directory, "package/models/" + name)
+        verify_files(root, model["files_sha256"])
+        tensors, _ = read_headers(root)
+        counts[name] = sum(math.prod(t["shape"]) for t in tensors.values())
+        if counts[name] != model["parameters_conservative"]:
+            raise ValueError("Conservative parameter receipt changed")
+        if any(t["dtype"] != "F16" for t in tensors.values()):
+            raise ValueError("Release requires merged FP16 weights")
+        if (
+            not model.get("revision")
+            or not model.get("licence")
+            or not model.get("release_date")
+        ):
+            raise ValueError("Missing model eligibility record")
+        if model["release_date"][:10] >= "2026-10-26":
+            raise ValueError("Model release is after the eligibility cutoff")
+    if counts["llm"] >= 5_000_000_000 or sum(counts.values()) >= 6_000_000_000:
+        raise ValueError("Conservative model parameter limit exceeded")
+    if release["models"]["asr"]["kind"] not in {"qwen", "whisper"}:
+        raise ValueError("Unknown ASR kind")
+    return release
+
+
+def run(
+    directory,
+    input_directory,
+    output,
+    *,
+    split=None,
+    limit=None,
+    structure_only=False,
+    qualification_only=False,
+    cpu_smoke=False,
+    cpu_watchdog=7200,
+):
+    from v21_offline_guard import install
+
+    install()
+    os.environ.update(
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        TOKENIZERS_PARALLELISM="false",
+        HF_HUB_DISABLE_TELEMETRY="1",
+    )
+    if limit is not None and (type(limit) is not int or limit <= 0):
+        raise ValueError("--limit must be positive")
+    if cpu_smoke and (limit != 3 or qualification_only or structure_only):
+        raise ValueError(
+            "CPU model smoke requires exactly --limit 3 and a sealed package"
+        )
+    if structure_only and qualification_only:
+        raise ValueError("Structural smoke does not establish CUDA parity")
+    release = verify_release(
+        directory, structure_only=structure_only, qualification_only=qualification_only
+    )
+    output = Path(output).resolve()
+    input_directory = Path(input_directory).resolve()
+    if output.is_relative_to(input_directory):
+        raise ValueError("Output must be outside the supplied input")
+    layout = input_layout(input_directory, split)
+    root = runtime_root(layout, output.parent / ".runtime-input")
+    rows = visible_rows(layout, root, limit=(limit or 3) if structure_only else limit)
+    if not rows:
+        raise ValueError("No selected input samples")
+    ids_hash = hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest()
+    if qualification_only and (
+        layout["split"] != "public_test"
+        or len(rows) != 20
+        or release["qualification_ids_sha256"] != ids_hash
+    ):
+        raise ValueError("Qualification requires its twenty fixed public IDs")
+    if structure_only:
+        return {
+            "status": "structural-pass",
+            "samples": len(rows),
+            "model_loaded": False,
+            "predictions_written": False,
+        }
+    for package, version in release["packages"].items():
+        if importlib.metadata.version(package).split("+")[0] != version:
+            raise ValueError("Release dependency differs from its pin: " + package)
+    from v22_release_model import ReleaseSample
+
+    config = configuration(release["controller"])
+    if cpu_smoke:
+        if not math.isfinite(cpu_watchdog) or not 30 < cpu_watchdog <= 14400:
+            raise ValueError("CPU diagnostic deadline must be 30..14400 seconds")
+        config.update(timeout=cpu_watchdog, soft_deadline_seconds=cpu_watchdog - 30)
+    settings = {
+        "root": str(root),
+        "split": layout["split"],
+        "config": config,
+        "model": str(contained(directory, "package/models/llm")),
+        "asr_model": str(contained(directory, "package/models/asr")),
+        "asr_kind": release["models"]["asr"]["kind"],
+        "cpu_smoke": cpu_smoke,
+    }
+    runtime = load_runtime(root, layout["split"])
+    metadata = {
+        "release_sha256": sha(Path(directory) / "release.json"),
+        "input_sha256": sha(layout["input"]),
+        "selection_sha256": ids_hash,
+        "samples": len(rows),
+        "split": layout["split"],
+        "cpu_smoke": cpu_smoke,
+        "cpu_watchdog": cpu_watchdog if cpu_smoke else None,
+    }
+    watchdog = ReleaseWatchdog(
+        ReleaseSample,
+        settings,
+        lambda sample_id: runtime.ToolEnv(layout["split"], sample_id, root=root),
+        seconds=cpu_watchdog if cpu_smoke else 30,
+        cpu_smoke=cpu_smoke,
+    )
+    try:
+        with ReleaseStore(output, metadata, rows) as store:
+            for index, row in enumerate(rows):
+                if index < len(store.completed):
+                    continue
+                store.append(watchdog.run(row, store.attempts / f"{index:06d}"))
+    finally:
+        watchdog.close(final=True)
+    return {
+        "status": "complete",
+        "samples": len(rows),
+        "cpu_smoke": cpu_smoke,
+        "watchdog_seconds": watchdog.seconds,
+        "model_load_seconds": watchdog.load_seconds,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--release", type=Path, default=Path(__file__).resolve().parents[2]
+    )
+    parser.add_argument(
+        "--input", type=Path, default=os.environ.get("LIFEMATE_DATA_ROOT")
+    )
+    parser.add_argument("--output", type=Path, default=Path("/result/submission.jsonl"))
+    parser.add_argument("--split", choices=("train", "public_test", "private_test"))
+    parser.add_argument("--limit", type=int)
+    parser.add_argument("--structure-only", action="store_true")
+    parser.add_argument("--qualification-only", action="store_true")
+    parser.add_argument("--cpu-smoke", action="store_true")
+    parser.add_argument("--cpu-watchdog", type=float, default=7200)
+    args = parser.parse_args()
+    if args.input is None:
+        parser.error("Set --input or LIFEMATE_DATA_ROOT")
+    print(
+        json.dumps(
+            run(
+                args.release,
+                args.input,
+                args.output,
+                split=args.split,
+                limit=args.limit,
+                structure_only=args.structure_only,
+                qualification_only=args.qualification_only,
+                cpu_smoke=args.cpu_smoke,
+                cpu_watchdog=args.cpu_watchdog,
+            )
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
