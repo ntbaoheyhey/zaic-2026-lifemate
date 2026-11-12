@@ -4,9 +4,9 @@ P0 I22 public634 complete but S2FAIL:24empty/160>16limit;3timeouts/2schema/0erro
 P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=34.4;I22 alpha1 public S2FAIL.
 P2 C1closed;C2cursor720 H20=69.666667/CONTINUE;C3cursor1440 H20=44.500000/CONTINUE.
 P3 R1cursor688 H20=56.666667/CONTINUE;best=v21-r1-seg01/H20=63.166667;audio selection remains A152/public.
-P5 BEST a035 baked:723tensors/4,539,265,536LLM parameters;all stored tensor hashes verified;exact Torch2.11;CUDA not yet qualified.
-Next:latest v21-c3-c1200-a152-01 A152=28.750000/0errors;below34.4;collect remaining audio jobs and recover untouched training probes.
+P5 BEST package verified:71files,LLM4.539B+ASR0.782B=5.322B;fixedWiSE SHA6f95155f;Docker/CPU/CUDA pending.
+Next:remove verified recoverable base staging,prepare exact BEST CUDA20 inputs,measure Docker disk budget before build;check20:40VN.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk65.7GiB;final package unsealed.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T20:27:15.159200+07:00
+Updated 2026-11-12T20:28:16.825500+07:00
