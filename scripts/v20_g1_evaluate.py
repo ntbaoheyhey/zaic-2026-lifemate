@@ -192,7 +192,7 @@ def main():
     rows, bundle = evaluation_rows(args.bundle, args.mode, spec)
     panel = "H150" if args.mode == "gold" else "A152"
     ids = bundle["panels"][panel]
-    if spec.get("diagnostic") == "I15-I13" and args.mode == "gold":
+    if spec.get("diagnostic") in ("I15-I13", "I22-I18") and args.mode == "gold":
         from v2010_i15 import selected_gold_ids
 
         ids = selected_gold_ids(spec, ids)

@@ -142,15 +142,20 @@ def validate_plan(plan):
         ):
             raise ValueError("Epoch reuse requires its measured guarded source")
         expected = {"H150": 130, "A152": 152}
-    if plan.get("diagnostic") == "I15-I13":
-        expected = {"H150": 100, "A152": 152}
+    if plan.get("diagnostic") in ("I15-I13", "I22-I18"):
+        # This validation runs before the sealed project sources are unpacked.
+        parent, count, cap = {
+            "I15-I13": ("v20-i13-lr-b-01", 50, 10800),
+            "I22-I18": ("v20-i18-seg01", 20, 9000),
+        }[plan["diagnostic"]]
+        expected = {"H150": 150 - count, "A152": 152}
         if (
             audio_only
-            or plan.get("parent_job") != "v20-i13-lr-b-01"
+            or plan.get("parent_job") != parent
             or type(plan.get("hard_wall_seconds")) is not int
-            or not 0 < plan["hard_wall_seconds"] <= 10800
+            or not 0 < plan["hard_wall_seconds"] <= cap
         ):
-            raise ValueError("I15 must extend its retained I13 checkpoint")
+            raise ValueError("Diagnostic must extend its retained checkpoint")
     authorizations = (
         {"USER-APPROVED v20.10"}
         if audio_only
@@ -176,8 +181,11 @@ def evaluation_modes(plan, spec):
     validate_plan(plan)
     if plan.get("epoch_guard_reuse", False) != ("epoch_guard_reuse" in spec):
         raise ValueError("Epoch reuse selection differs from its sealed plan")
-    if (plan.get("diagnostic") == "I15-I13") != (spec.get("diagnostic") == "I15-I13"):
-        raise ValueError("I15 selection differs from the sealed plan")
+    if (
+        plan.get("diagnostic") in ("I15-I13", "I22-I18")
+        or spec.get("diagnostic") in ("I15-I13", "I22-I18")
+    ) and plan.get("diagnostic") != spec.get("diagnostic"):
+        raise ValueError("Diagnostic selection differs from the sealed plan")
     if plan.get("audio_only"):
         if (
             spec.get("job") != "v20-f1-b-01"
