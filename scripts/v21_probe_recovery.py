@@ -51,7 +51,9 @@ def run(stage, work, plan, deadline, env):
     ):
         raise ValueError("Probe recovery cannot train or change the panel")
     spec = contract["checkpoint"]
-    parent = locate_training("/kaggle/input", spec)
+    parent = locate_training(
+        "/kaggle/input", spec, flat_destination=stage / "recovered-training"
+    )
     bounded(
         [
             sys.executable,
@@ -103,7 +105,47 @@ def unresolved_outcome(sid, progress):
     )
 
 
-def recovered_panel(parent_plan, parent, recovery_plan, recovery, attempts):
+def failed_recovery_cost(records, contract):
+    """Charge terminal attempts that failed before producing any new probe."""
+    charged, seen, evidence = 0.0, set(), []
+    for record in records:
+        plan_path, collected = Path(record["plan"]), Path(record["collected"])
+        plan = json.loads(plan_path.read_text())
+        collection = json.loads((collected / "collection.json").read_text())
+        old = plan.get("probe_recovery", {})
+        if (
+            plan["job"] in seen
+            or plan.get("training") is not False
+            or collection["job"] != plan["job"]
+            or collection["remote_status"] != "ERROR"
+            or old.get("parent_plan_sha256") != contract["parent_plan_sha256"]
+            or old.get("checkpoint") != contract["checkpoint"]
+            or any(p.stat().st_size for p in collected.glob("probe/h20*.jsonl"))
+        ):
+            raise ValueError("Failed recovery must have no newly completed probe")
+        costs = [collection["gpu_hours_actual"] * 3600]
+        wall = collected / "wall-result.json"
+        if wall.exists():
+            costs.append(json.loads(wall.read_text())["elapsed_seconds"])
+        if any(not math.isfinite(v) or v < 0 for v in costs):
+            raise ValueError("Invalid failed recovery cost")
+        seen.add(plan["job"])
+        cost = max(costs)
+        charged += cost
+        evidence.append(
+            {
+                "job": plan["job"],
+                "plan_sha256": sha(plan_path),
+                "collection_sha256": sha(collected / "collection.json"),
+                "charged_seconds": cost,
+            }
+        )
+    return charged, evidence
+
+
+def recovered_panel(
+    parent_plan, parent, recovery_plan, recovery, attempts, *, failed_recoveries=()
+):
     parent_plan, parent, recovery_plan, recovery, attempts = map(
         Path, (parent_plan, parent, recovery_plan, recovery, attempts)
     )
@@ -167,6 +209,7 @@ def recovered_panel(parent_plan, parent, recovery_plan, recovery, attempts):
         not math.isfinite(v) or v < 0 for v in costs
     ):
         raise ValueError("Invalid probe recovery cost")
+    failed_cost, failed_evidence = failed_recovery_cost(failed_recoveries, contract)
     return {
         "complete": True,
         "expected": 20,
@@ -179,7 +222,8 @@ def recovered_panel(parent_plan, parent, recovery_plan, recovery, attempts):
         "job": plan["job"],
         "plan_sha256": sha(recovery_plan),
         "collection_sha256": sha(recovery / "collection.json"),
-        "charged_seconds": max(costs),
+        "charged_seconds": max(costs) + failed_cost,
+        "failed_attempts": failed_evidence,
         "preserved_completed": len(left["predictions"]),
         "preserved_failed": len(contract["interrupted_ids"]),
         "new_samples": len(pending),

@@ -12,7 +12,7 @@ from lifemate.data import read_jsonl
 from lifemate.run_io import RunStore, atomic_json
 
 
-def locate_parent(input_root, contract, config):
+def locate_parent(input_root, contract, config, *, flat_destination=None):
     if config.get("variant") == "G3" and contract["next_position"]["epoch"] >= 1:
         raise ValueError("The full G3 epoch must not run again")
     if contract["next_position"]["epoch"] >= 1 and (
@@ -36,10 +36,40 @@ def locate_parent(input_root, contract, config):
         raise ValueError("Parent recipe or source coverage changed")
     if receipt["next_position"] != contract["next_position"]:
         raise ValueError("Parent training cursor changed")
-    for name, expected in receipt["files_sha256"].items():
+    files = receipt["files_sha256"]
+    flattened = any(not (parent / name).is_file() for name in files)
+    if flattened and (
+        flat_destination is None
+        or len({Path(name).name for name in files}) != len(files)
+        or "resume-receipt.json" in {Path(name).name for name in files}
+    ):
+        raise ValueError("Cannot safely restore flattened continuation files")
+    sources = {}
+    for name, expected in files.items():
+        if Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError("Retained file escapes the checkpoint")
         path = (parent / name).resolve()
+        if flattened and not path.is_file():
+            path = (parent / Path(name).name).resolve()
         if not path.is_relative_to(parent.resolve()) or sha(path) != expected:
             raise ValueError("Retained optimizer or adapter changed")
+        sources[name] = path
+    if flattened:
+        import shutil
+
+        destination = Path(flat_destination).resolve()
+        if destination.is_relative_to(Path(input_root).resolve()):
+            raise ValueError("Restore outside immutable checkpoint inputs")
+        destination.mkdir(parents=True, exist_ok=False)
+        sources["resume-receipt.json"] = parent / "resume-receipt.json"
+        for name, source in sources.items():
+            target = destination / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(source, target)
+            expected = files.get(name, contract["receipt_sha256"])
+            if sha(target) != expected:
+                raise ValueError("Checkpoint changed during restoration")
+        return destination
     return parent
 
 
@@ -55,7 +85,12 @@ def run(stage, work, plan, deadline, env):
         return run(stage, work, plan, deadline, env)
     if "continuation" in plan:
         cfg["resume_directory"] = str(
-            locate_parent("/kaggle/input", plan["continuation"], cfg)
+            locate_parent(
+                "/kaggle/input",
+                plan["continuation"],
+                cfg,
+                flat_destination=stage / "resumed-training",
+            )
         )
     elif cfg.get("variant") == "G3":
         from v208_g1_eval_worker import locate_training
@@ -180,7 +215,7 @@ def evaluate(bundle, base, adapter, output):
         "merge": True,
         "startup_receipt": str(output / "startup.jsonl"),
     }
-    if recovery.exists():
+    if config.get("authorization") == "USER-APPROVED v21":
         from v21_probe_recovery import ReapingProbeWatchdog
 
         watchdog = ReapingProbeWatchdog(MergedCachedProbeSample, settings, startup=600)
