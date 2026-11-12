@@ -659,7 +659,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-seg02 | ERROR HF XetHTTP500 before training;0new sources;0.142167GPUh;retry requires bounded wrapper handling and charged setup | outputs/kaggle/v21-c2-seg02/collected/collection.json |
 | v21-solution2-cuda20-01 | ERROR missing staged public worker before inference;0samples;0.008327GPUh;diagnosed dependency fix for retry02 | outputs/kaggle/v21-solution2-cuda20-01/collected/collection.json |
 | v21-c1-probe-recovery-03 | ERROR local-only scorer imported by runtime;0new probes;0.063921GPUh;3recoveries exhausted;checkpoint preserved | outputs/kaggle/v21-c1-probe-recovery-03/collected/collection.json |
-| v21-c2-seg02-r02 | ERROR at480sources;240new/0probe;1.048030GPUh;checkpoint retained;inference-only recovery next | outputs/kaggle/v21-c2-seg02-r02/collected/collection.json |
+| v21-c2-seg02-r02 | TRAINING RETAINED 480sources;probe recovered once by v21-c2-probe-recovery-01;CONTINUE | outputs/handoff/v20/v21-c2-seg02-r02-verdict/report.json |
 | v21-r1-seg02 | TRAINING RETAINED 448sources;probe recovered once by v21-r1-probe-recovery-01;CONTINUE | outputs/handoff/v20/v21-r1-seg02-verdict/report.json |
 | v21-c3-seg03 | TRAINING RETAINED 720sources;probe recovered once by v21-c3-probe-recovery-01;CONTINUE | outputs/handoff/v20/v21-c3-seg03-verdict/report.json |
 | v21-r1-selected-a152-01 | COMPLETE A15238.001775/4timeouts/0errors;PUBLIC eligible,S2pending;0.773251GPUh | outputs/handoff/v20/v21-r1-selected-a152-01-verdict/report.json |
@@ -681,5 +681,5 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-a070-public-p0-01 | PREREGISTERED first317;A152=34.495614/0errors;alpha0.7;S2pending;acc12 after current claim completes;higher alpha1 first | kaggle/jobs/v21-c2-a070-public-p0-01/cpu-preflight.json |
 | v21-c2-a070-public-p1-01 | PREREGISTERED first317;A152=34.495614/0errors;alpha0.7;S2pending;acc16 after current claim completes;higher alpha1 first | kaggle/jobs/v21-c2-a070-public-p1-01/cpu-preflight.json |
 | v21-c3-seg04 | LAUNCHED 17:38;acc10;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-seg04/launch/privacy.json |
-| v21-c2-probe-recovery-01 | LAUNCHED 17:49;acc9;cap1.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-probe-recovery-01/launch/privacy.json |
+| v21-c2-probe-recovery-01 | COMPLETE 480sources;H20=60.666667/0timeouts/0errors;CONTINUE;0.167347GPUh | outputs/handoff/v20/v21-c2-seg02-r02-verdict/report.json |
 | v21-r1-seg03 | PREPARED acc14;cursor448 exact optimizer/RNG;cap2.132222h;best208 retained | kaggle/jobs/v21-r1-seg03/cpu-preflight.json |
