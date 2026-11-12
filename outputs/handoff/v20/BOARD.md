@@ -676,8 +676,8 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-public-p1-01 | COLLECTED 317;1.248609 GPUh;full634 S2 FAIL;no handoff | outputs/submissions/v21-c2-public-01/validation.json |
 | v21-c3-probe-recovery-01 | COMPLETE 720sources;H20=42.500000/0timeouts/0errors;CONTINUE;0.186771GPUh | outputs/handoff/v20/v21-c3-seg03-verdict/report.json |
 | v21-r1-probe-recovery-01 | COMPLETE 448sources;H20=55.666667/0timeouts/0errors;CONTINUE;0.291838GPUh | outputs/handoff/v20/v21-r1-seg02-verdict/report.json |
-| v21-r1-a070-public-p0-01 | LAUNCHED 18:54;acc11;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-a070-public-p0-01/launch/privacy.json |
-| v21-r1-a070-public-p1-01 | COLLECTED317;1.316258GPUh;awaitp0/full634S2;no handoff | outputs/kaggle/v21-r1-a070-public-p1-01/collected/collection.json |
+| v21-r1-a070-public-p0-01 | COLLECTED 317;1.786444 GPUh;full634 S2 PASS;public ready | outputs/submissions/v21-r1-a070-public-01/validation.json |
+| v21-r1-a070-public-p1-01 | COLLECTED 317;1.316258 GPUh;full634 S2 PASS;public ready | outputs/submissions/v21-r1-a070-public-01/validation.json |
 | v21-c2-a070-public-p0-01 | LAUNCHED 18:49;acc12;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-a070-public-p0-01/launch/privacy.json |
 | v21-c2-a070-public-p1-01 | COLLECTED317;1.372176GPUh;awaitp0/full634S2 | outputs/kaggle/v21-c2-a070-public-p1-01/collected/collection.json |
 | v21-c3-seg04 | COMPLETE 960 sources;H20 42.500000/0 timeouts/0 errors;CONTINUE;0.828530 GPUh | outputs/handoff/v20/v21-c3-seg04-verdict/report.json |
