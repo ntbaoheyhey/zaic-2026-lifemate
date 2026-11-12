@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2cursor480 H20=60.666667/CONTINUE;C3cursor960 H20=42.500000/CONTINUE;best42.833333@240.
 P3 R1cursor448 H20=55.666667/0timeouts;ASR20=40/1timeout;CONTINUE;best remains208/H20=63.166667/A152=38.001775;9-file transfer verified.
 P5 CUDA20 COMPLETE:20/20exact I22 predictions,1timeout/0errors;Docker+CPU3 structural checks retained;await promoted model for final seal.
-Next:stage only C2 cursor480 optimizer using8 existing blob receipts;expected work/v21/v21-c2-seg02-r02-checkpoint-transfer/transfer.json;check18:50VN. R1seg03 running;C3seg05 next.
+Next:prepare and launch acc10:v21-c3-seg05 from exact cursor960;expected outputs/kaggle/v21-c3-seg05/collected/fit/training.json;check18:52VN;C2 optimizer transfer active.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk92GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T18:34:24.492421+07:00
+Updated 2026-11-12T18:34:51.763393+07:00
