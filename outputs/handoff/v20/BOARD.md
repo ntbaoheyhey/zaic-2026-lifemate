@@ -712,5 +712,5 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-c960-a152-01 | COMPLETE A15244.992690/5timeouts/0errors;PUBLIC eligible,S2pending;0.744558GPUh | outputs/handoff/v20/v21-c2-c960-a152-01-verdict/report.json |
 | v21-c2-c960-a070-a152-01 | LAUNCHED 22:41;acc12;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c960-a070-a152-01/launch/privacy.json |
 | v21-c3-seg09 | LAUNCHED 22:04;acc10;cap0.8580555555555556h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-seg09/launch/privacy.json |
-| v21-c2-c960-public-p0-01 | PREREGISTERED first public measurement of C2cursor960alpha1;A15244.992690/0errors;highest audio priority;acc14;cap4h;frozen S2 required | outputs/handoff/v20/v21-c2-c960-a152-01-verdict/report.json |
+| v21-c2-c960-public-p0-01 | LAUNCHED 22:41;acc14;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c960-public-p0-01/launch/privacy.json |
 | v21-c2-c960-public-p1-01 | PREREGISTERED first public measurement of C2cursor960alpha1;A15244.992690/0errors;highest audio priority;acc17;cap4h;frozen S2 required | outputs/handoff/v20/v21-c2-c960-a152-01-verdict/report.json |
