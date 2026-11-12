@@ -4,9 +4,9 @@ P0 I22 public634 complete but S2FAIL:24empty/160>16limit;3timeouts/2schema/0erro
 P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=34.4;I22 alpha1 public S2FAIL.
 P2 C1closed;C2cursor720 H20=69.666667/CONTINUE;C3cursor1440 H20=44.500000/CONTINUE.
 P3 R1cursor688 H20=56.666667/CONTINUE;best=v21-r1-seg01/H20=63.166667;audio selection remains A152/public.
-P5 Qwen3-2507 CUDA20 qualified20/20;BEST a035 base fetch active. Prepare exact baked-package CUDA20 harness in training worktree;expected scripts/v21_baked_smoke.py and targeted test log;not shipping yet.
-Next:first launch acc10/v21-c3-seg07 exactcursor1440 cap2.2h after livequota/idle/source checks;expected launch/privacy.json;check20:35VN. C2cursor720alpha1 running;alpha0.7 waitsacc11;P5 smoke tests next.
+P5 exact-package CUDA20 harness merged:1873tests/46optional skips+Ruff;3WiSE numerical tests pass in pinned Torch2.11 Docker runtime. Both base shards verified;start bounded-memory final BEST bake.
+Next:CPU bake current BEST a035 in exact pinned Docker runtime under Mac lock;expected work/v21/p5-baked/model.bake.json then prepare-a035-package.py;check20:27VN;poll due GPU jobs concurrently.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk90GiB;runtime image retained;no local intermediate checkpoints;final package unsealed.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T20:20:03.837250+07:00
+Updated 2026-11-12T20:22:37.124221+07:00
