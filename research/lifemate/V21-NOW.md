@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2at480 probe transfer active;C3at720 recovery acc10 running,full optimizer transfer retained;C3@240 A15222.171053.
 P3 R1at448 untouched H20+ASR20 recovery acc14 RUNNING;private8-file transfer verified;optimizer-only transfer active;R1@208 publicacc12/15 running.
 P5 CUDA20 COMPLETE:20/20exact I22 predictions,1timeout/0errors;Docker+CPU3 structural checks retained;await promoted model for final seal.
-Next:latest v21-c2-selected-a070-a152-01 A152=34.495614/0errors;prepare public shards;validate S2 before handoff.
+Next:launch acc16:v21-c2-public-p0-01 thenacc17:p1;expected outputs/kaggle/v21-c2-public-p[01]-01/collected;check 17:43VN;R1alpha0.7public next.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk93GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T17:27:55.644339+07:00
+Updated 2026-11-12T17:28:13.538833+07:00
