@@ -3,10 +3,10 @@ RUNNING acc11:v21-i22-a050-a152-01,acc14:v21-i22-a070-a152-01,acc15:v21-i22-publ
 I22 public p0/p1 DONE errors before inference; distinct diagnosed retry only; next check after push.
 P1 RUNNING:I22alpha0.5acc11/0.7acc14;I15alpha0.7acc12;5400s caps;check13:58-14:04VN.
 P2 READY:C1=1676/C2=1178/C3=3163 sources;all402 A152/H150/T100 ancestors excluded;full1832tests/44skips and Ruff PASS.
-P3:Zipformer licenceCC-BY-NC-ND4.0/release2025-10-17 recorded;reuse534clips;CPU transcribe remaining train audio;402ancestors excluded.
-P5 queued: Qwen3-2507 offline entrypoint and CPU checks; preserve Solution1.
-Next:continue P3 noise-data build and P5 entrypoint;check running claims every15min.
+P3 TRANSCRIPTS DONE:5036train/history clips;534reused/4502new in706.73s;next build50/50 clean-noisy rows excluding402ancestors.
+P5 ACTIVE:build offline Qwen3-2507/I10 entrypoint,source-only skeleton and3-input CPU structural check;no weights selected before BEST.
+Next:P5 targeted tests then full suite/Ruff before merge;P3 transcript completion/data;poll due14:13/14:19VN.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged; disk117GiB.
 On track with section5? no: resumed13:34 after11:30/12:30 milestones; recover P0/P1/P2.
-Updated 2026-11-12T14:06:06.412558+07:00
+Updated 2026-11-12T14:09:57.661637+07:00
