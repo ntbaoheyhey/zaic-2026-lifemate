@@ -1,3 +1,4 @@
+SUPERSEDED by codex-v22-A.md / codex-v22-B.md (12/11)
 P2 C2cursor960alpha1 A15244.992690/0errors is highest-priority public candidate;C2cursor480alpha0.7 public S2FAIL24empty/160;R1public33.38 stays best public.
 RUNNING acc15:v21-c2-c720-public-p0-01,acc16:v21-c2-c720-a070-public-p0-01,acc11:v21-c2-c720-a070-public-p1-01,acc14:v21-c2-c960-public-p0-01,acc12:v21-c2-c960-a070-a152-01,acc9:v21-c2-c1178-a152-01,acc17:v21-c2-c960-public-p1-01
 P0 I22 public634 complete but S2FAIL:24empty/160>16limit;3timeouts/2schema/0errors;no public handoff or rerun.
