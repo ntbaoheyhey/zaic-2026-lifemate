@@ -684,5 +684,5 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-probe-recovery-01 | COMPLETE 480sources;H20=60.666667/0timeouts/0errors;CONTINUE;0.167347GPUh | outputs/handoff/v20/v21-c2-seg02-r02-verdict/report.json |
 | v21-r1-seg03 | LAUNCHED 18:33;acc14;cap2.132222222222222h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-seg03/launch/privacy.json |
 | v21-c3-seg05 | LAUNCHED 18:35;acc10;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-seg05/launch/privacy.json |
-| v21-c2-seg03 | PREPARED acc9;cursor480 exact optimizer/RNG;cap3.500000h;await optimizer-only transfer | kaggle/jobs/v21-c2-seg03/cpu-preflight.json |
+| v21-c2-seg03 | LAUNCHED 18:52;acc9;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-seg03/launch/privacy.json |
 | v21-c2-c480-a152-01 | PREPARED first A152 for best cursor480 H20 60.666667/0timeouts;alpha1;cap1.5h;private retained dataset | kaggle/jobs/v21-c2-c480-a152-01/cpu-preflight.json |
