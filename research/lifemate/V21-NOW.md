@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1 recovery03/C2seg02r02 running;C3seg03 launching from480;1860 tests/Ruff passed;best C2 H20=60.666667.
 P3 R1seg02 acc14 running from208;best H20=63.166667/cachedASR20=40;A152 not yet measured.
 P5 Docker runtime +3official inputs structure smoke PASS offline;no production weights;await promotedmodel/CUDA20parity.
-Next:prepare current best R1@208/C2@240 A152 alpha1 on idle accounts;CUDA20 check16:02;C1/C2check16:08.
+Next:verify private source access,then acc12:R1@208/acc15:C2@240 first A152 alpha1,1.5h each;CUDA20check16:02.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk97GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T15:57:35.451138+07:00
+Updated 2026-11-12T15:57:51.751421+07:00
