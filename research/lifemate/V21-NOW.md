@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2at480 transferactive/probeacc9 next;C3at720 recoveryacc10 running/fulloptimizer retained;C3@240 A152a1=22.171053.
 P3 R1at448 untouched H20+ASR20 recovery acc14 RUNNING;private8-file transfer verified;optimizer-only transfer active;R1@208 publicacc12/15 running.
 P5 CUDA20 COMPLETE:20/20exact I22 predictions,1timeout/0errors;Docker+CPU3 structural checks retained;await promoted model for final seal.
-Next:C3 at720 H20=42.500000/CONTINUE;prepare exact optimizer/cursor continuation and evaluate selected checkpoint.
+Next:latest v21-c3-selected-a070-a152-01 A152=30.285088/0errors;below34.4;collect remaining audio jobs and recover untouched training probes.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk92GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T17:36:09.879419+07:00
+Updated 2026-11-12T17:36:12.858293+07:00
