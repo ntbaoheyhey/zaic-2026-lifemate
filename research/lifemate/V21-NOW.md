@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2cursor480 H20=60.666667/CONTINUE;C3cursor1200 H20=44.500000/CONTINUE.
 P3 R1cursor688 H20=56.666667/CONTINUE;best=v21-r1-seg01/H20=63.166667;audio selection remains A152/public.
 P5 Qwen3-2507 CUDA20 qualified20/20;WiSE exporter merged1868tests/3numerical tests. Materialize current BEST a035;no promotion.
-Next:P5 fetch2 pinned base shards to work/v21/p5-base-weights,then bake outputs/release/v21-a035-best/package/models/llm/model.safetensors;budget>=73GiB free;poll20:00VN.
+Next:latest v21-c2-c480-a152-01 A152=40.288743/0errors;prepare public shards;validate S2 before handoff.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk90GiB;runtime image retained;no local intermediate checkpoints;final package unsealed.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T19:58:29.869881+07:00
+Updated 2026-11-12T19:58:55.837324+07:00
