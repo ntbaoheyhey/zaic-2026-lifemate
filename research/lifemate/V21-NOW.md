@@ -3,10 +3,10 @@ RUNNING acc11:v21-i22-a050-a152-01,acc14:v21-i22-a070-a152-01,acc15:v21-i22-publ
 P0 public retries acc15/16 RUNNING14:04;634 merge/S2 after collection;estimated finish before17:48VN cap.
 P1 3WiSE A152 jobs RUNNING;next statusacc11 14:29,acc12/14 14:19VN;collect within30min.
 P2 RUNNING:C1acc17/C2acc9/C3acc10;240-source probes;8h caps with local probe selection;next statuses14:20/14:21/14:29VN.
-P3 R1 READY:2282rows fromI22;acc1 firstsegment1.5h;H20+fixedASR2-20;1844fulltests/44skips+Ruff passed.
-P5 source-only skeleton DONE;3official public inputs passCPU structural smoke;1837tests/44skips+Ruff;Docker/CUDA/weights pending13Nov.
-Next:poll due P0/P1/P2/R1 claims and collect terminal results;prepare P5 Docker runtime.
+P3 R1 RUNNINGacc1:v21-r1-seg01;2282rows;H20+cachedASR2-20;firstsegment cap16:00VN;next14:45;entityrepair0changes CLOSED.
+P5 sourceCPU3pass;build Qwen3-only CUDA13 runtime now;no finalweights;expected work/v21/runtime-cuda13/build.log;check14:31VN.
+Next:poll all due V21 claims and collect light terminal outputs;score locally before continuation;Docker build PID79407 stays active.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk122.4GiB after closed-ASR cleanup.
-On track with section5? no: resumed13:34 after11:30/12:30 milestones; recover P0/P1/P2.
-Updated 2026-11-12T14:30:01.821494+07:00
+On track with section5? no:14:30 I22 public deadline missed after diagnosed ASR retry;P3 data/sourceCPU done;recover public oncollection.
+Updated 2026-11-12T14:35:29.252469+07:00
