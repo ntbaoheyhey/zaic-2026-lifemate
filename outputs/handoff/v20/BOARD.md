@@ -445,7 +445,7 @@ DECIDED v20.10: close F1 diagnostic public preparation after corrected A15224.84
 
 This can change decision the conditional I18 continuation pilot: bind the retained I13 adapter and actual1546-source prefix to the untouched3267-source G1 manifest,derive the complementary1721sources and verify clean ancestry without new replay. CPU only while S2/S3 verdicts are pending;never relax a failed guard.
 
-| I18 retained-prefix completion | Learned I13 initialization plus new remaining coverage may avoid weak initial tool behavior | Existing guard,then fixed full G1/A152 gates;exact clean3267 coverage | 0 CPU;conditional4h pilot | LAUNCHED acc16/zaic26-v20-i18-seg01;4h pilot/12h total;1721tail unchanged;actual S2 STOP/S3 CONTINUE retained;I13 INCOMPLETE |
+| I18 retained-prefix completion | Learned I13 initialization plus new remaining coverage may avoid weak initial tool behavior | Existing guard,then fixed full G1/A152 gates;exact clean3267 coverage | 0 CPU;conditional4h pilot | STOP guard240sources:H20=70.666667/0timeouts/0errors;loss+31.715942percent;0.619284GPUh;no training continuation;checkpoint retained |
 
 This can change decision G3 feasibility within12GPUh: combine the already-measured full-data training projection with now-completed guard segment overhead and corrected F1 audio throughput. Produce a bounded forecast,not a quality claim;do not rerender data or run a latency-only job. A launch still requires actual G1 PASS and feasible total training/guard/public budget.
 
@@ -546,3 +546,5 @@ This can change decision a distinct small-base transfer pilot: inspect official 
 DECIDED v20.10: no Ministral3 pilot now;primary evidence does not justify a distinct native runtime ahead of S3/I18/I20. Rounded size is not exact eligibility. No weights/GPU;not a measured quality FAIL. Evidence:work/v2010-ministral-direction/decision.json.
 
 DECIDED v20.10: close I20 after actual50/50 H50=19.666667/9timeouts fails64.866667/<=1. Preserve0errors,0.466544GPUh,retained control and diagnosed attempt01;no full held-out expansion or training. S3/I18 remain active;BEST unchanged. Evidence:outputs/handoff/v20/i20-tool-h50-02-verdict/report.json.
+
+DECIDED v20.10: preserve I18 training STOP after loss+31.715942percent exceeds25 despite H20=70.666667/0timeouts. Retain the measured snapshot and all raw evidence;do not resume the1721-source tail or infer G1/G3 PASS. S3 continues independently. Evidence:outputs/handoff/v20/i18-seg01-verdict/report.json.
