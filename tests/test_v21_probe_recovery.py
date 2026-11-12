@@ -1,11 +1,59 @@
 import copy
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import Mock, patch
 
 from v21_probe_recovery import ReapingProbeWatchdog, pending_ids, unresolved_outcome
 
 
 class ProbeRecoveryTests(unittest.TestCase):
+    def test_gpu_probe_import_does_not_require_the_local_scoring_package(self):
+        source = Path(__file__).resolve().parents[1] / "scripts/v21_probe_recovery.py"
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / source.name).write_bytes(source.read_bytes())
+            (root / "submission_runtime.py").write_text("class HardWatchdog: pass\n")
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    (
+                        "import sys;sys.path.insert(0,sys.argv[1]);"
+                        "import v21_probe_recovery;"
+                        "assert 'v20_score_g0' not in sys.modules;"
+                        "assert callable(v21_probe_recovery.pending_ids)"
+                    ),
+                    str(root),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_unstarted_panel_requires_an_empty_attempt_inventory(self):
+        ids = [str(i) for i in range(20)]
+        contract = {
+            "completed_ids": [],
+            "interrupted_ids": [],
+            "training": False,
+            "all_panels_unstarted": True,
+            "attempts_sha256": {},
+        }
+        self.assertEqual(pending_ids(contract, ids), ids)
+        for changed in (
+            {"completed_ids": ids[:1]},
+            {"interrupted_ids": ids[:1]},
+            {"attempts_sha256": {"already-started": "hash"}},
+            {"all_panels_unstarted": False},
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                pending_ids({**contract, **changed}, ids)
+
     def test_worker_bootstrap_allows_only_explicit_zero_training_recovery(self):
         from v20_g0_worker import validate_budget
 

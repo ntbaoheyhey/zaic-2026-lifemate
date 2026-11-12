@@ -6,7 +6,6 @@ import sys
 from pathlib import Path
 
 from submission_runtime import HardWatchdog
-from v20_score_g0 import collect_panel, encoded_json, sha
 
 
 class ReapingProbeWatchdog(HardWatchdog):
@@ -22,12 +21,14 @@ def pending_ids(contract, ids):
     completed = contract["completed_ids"]
     interrupted = contract["interrupted_ids"]
     attempted = completed + interrupted
+    unstarted = contract.get("all_panels_unstarted") is True
     if (
         len(ids) != 20
         or len(set(ids)) != 20
         or len(set(attempted)) != len(attempted)
         or ids[: len(attempted)] != attempted
-        or not interrupted
+        or (not interrupted and not unstarted)
+        or (unstarted and (attempted or contract.get("attempts_sha256") != {}))
         or len(attempted) >= 20
         or contract.get("training") is not False
     ):
@@ -47,7 +48,7 @@ def run(stage, work, plan, deadline, env):
         plan.get("training") is not False
         or contract != json.loads((bundle / "probe-recovery.json").read_text())
         or plan["training_seconds"] != 0
-        or "asr20" in ec["panels"]
+        or ("asr20" in ec["panels"] and not contract.get("all_panels_unstarted"))
     ):
         raise ValueError("Probe recovery cannot train or change the panel")
     spec = contract["checkpoint"]
@@ -107,6 +108,8 @@ def unresolved_outcome(sid, progress):
 
 def failed_recovery_cost(records, contract):
     """Charge terminal attempts that failed before producing any new probe."""
+    from v20_score_g0 import sha
+
     charged, seen, evidence = 0.0, set(), []
     for record in records:
         plan_path, collected = Path(record["plan"]), Path(record["collected"])
@@ -146,6 +149,8 @@ def failed_recovery_cost(records, contract):
 def recovered_panel(
     parent_plan, parent, recovery_plan, recovery, attempts, *, failed_recoveries=()
 ):
+    from v20_score_g0 import collect_panel, encoded_json, sha
+
     parent_plan, parent, recovery_plan, recovery, attempts = map(
         Path, (parent_plan, parent, recovery_plan, recovery, attempts)
     )
@@ -179,8 +184,18 @@ def recovered_panel(
         or original["packages"] != plan["packages"]
         or plan.get("training") is not False
         or plan.get("training_seconds") != 0
+        or any(
+            plan["files"].get(name) != encoded
+            for name, encoded in original["files"].items()
+            if name.startswith("bundle/evaluation/")
+        )
     ):
         raise ValueError("Recovered probe differs from its exact parent or source")
+    if contract.get("all_panels_unstarted") and (
+        json.loads((parent / "collection.json").read_text())["remote_status"] != "ERROR"
+        or any(p.stat().st_size for p in parent.glob("probe/*.jsonl"))
+    ):
+        raise ValueError("Unstarted recovery cannot discard earlier probe evidence")
     for name, expected in contract["attempts_sha256"].items():
         path = (attempts / name).resolve()
         if not path.is_relative_to(attempts.resolve()) or sha(path) != expected:
@@ -228,5 +243,6 @@ def recovered_panel(
         "preserved_failed": len(contract["interrupted_ids"]),
         "new_samples": len(pending),
         "training_repeated": False,
-        "timing_complete": False,
+        "timing_complete": not contract["interrupted_ids"],
+        "all_panels_unstarted": contract.get("all_panels_unstarted") is True,
     }

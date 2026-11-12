@@ -221,8 +221,13 @@ def score(plan_path, collected, root, output, *, recovery=None):
     asr_quality = None
     if "asr20" in evaluation["panels"]:
         asr_ids = evaluation["panels"]["asr20"]
+        asr_collected = (
+            Path(recovery["recovery"])
+            if recovery_context and recovery_context["all_panels_unstarted"]
+            else collected
+        )
         asr_quality = rollout_metric(
-            collect_panel([collected / "probe/asr20.jsonl"], asr_ids),
+            collect_panel([asr_collected / "probe/asr20.jsonl"], asr_ids),
             asr_ids,
             root,
             raw,
