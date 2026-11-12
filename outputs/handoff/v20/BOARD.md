@@ -670,8 +670,8 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-selected-a070-a152-01 | COMPLETE A15234.495614/6timeouts/0errors;PUBLIC eligible,S2pending;0.803230GPUh | outputs/handoff/v20/v21-c2-selected-a070-a152-01-verdict/report.json |
 | v21-c3-selected-a152-01 | COMPLETE A15222.171053/5timeouts/0errors;NO PUBLIC below34.4;0.787073GPUh | outputs/handoff/v20/v21-c3-selected-a152-01-verdict/report.json |
 | v21-c3-selected-a070-a152-01 | COMPLETE A15230.285088/7timeouts/0errors;NO PUBLIC below34.4;0.874289GPUh | outputs/handoff/v20/v21-c3-selected-a070-a152-01-verdict/report.json |
-| v21-r1-public-p0-01 | LAUNCHED 17:05;acc12;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-public-p0-01/launch/privacy.json |
-| v21-r1-public-p1-01 | COLLECTED COMPLETE317;1.386719GPUh;full634/S2 pendingp0 | outputs/kaggle/v21-r1-public-p1-01/collected/collection.json |
+| v21-r1-public-p0-01 | COLLECTED COMPLETE317;1.539960GPUh;full634 S2FAIL schema6>5;no handoff | outputs/kaggle/v21-r1-public-p0-01/collected/collection.json |
+| v21-r1-public-p1-01 | COLLECTED COMPLETE317;1.386719GPUh;full634 S2FAIL schema6>5;no handoff | outputs/kaggle/v21-r1-public-p1-01/collected/collection.json |
 | v21-c2-public-p0-01 | LAUNCHED 17:29;acc16;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-public-p0-01/launch/privacy.json |
 | v21-c2-public-p1-01 | LAUNCHED 17:32;acc17;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-public-p1-01/launch/privacy.json |
 | v21-c3-probe-recovery-01 | COMPLETE 720sources;H20=42.500000/0timeouts/0errors;CONTINUE;0.186771GPUh | outputs/handoff/v20/v21-c3-seg03-verdict/report.json |
