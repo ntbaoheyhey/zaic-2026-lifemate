@@ -562,3 +562,5 @@ This can change decision a distinct output-head stability pilot: inspect whether
 DECIDED v20.6: prepare controlled I23 training-time head freeze after primary evidence. Keep zero-initialized head factors in saved adapter shape for I10 compatibility;CPU parity before GPU. Evidence:work/v2010-output-head/decision.json.
 
 DECIDED v20.10: S3 epoch1 completes1282sources and final guardCONTINUE:H20=54.0/0timeouts/0errors;4.889112h charged,11199seconds remain. Prepare full clean epoch verdict using20retained+130newgold+152audio;no repeated inference or second epoch before actual gate and feasible budget. Evidence:outputs/handoff/v20/s3-seg02-verdict/report.json.
+
+S3 epoch1 evaluation LAUNCHED acc15;20retained+130newgold+152audio;3h segment/8h arm;private/group/access verified. Evidence:outputs/kaggle/v20-s3-epoch01-eval-01/launch/privacy.json.
