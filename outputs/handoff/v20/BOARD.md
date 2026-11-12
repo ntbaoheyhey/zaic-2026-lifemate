@@ -700,7 +700,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-c720-a070-a152-01 | COMPLETE A15240.095029/6timeouts/0errors;PUBLIC eligible,S2pending;0.788254GPUh | outputs/handoff/v20/v21-c2-c720-a070-a152-01-verdict/report.json |
 | v21-c3-seg07 | COMPLETE 1680 sources;H20 49.500000/0 timeouts/0 errors;CONTINUE;0.692620 GPUh | outputs/handoff/v20/v21-c3-seg07-verdict/report.json |
 | v21-a035-best-cuda20-01 | COMPLETE20;18exact/2hardtimeouts/0errors;official formatPASS;0.248879GPUh;both differences are executed-call prefixes missing final call at30s;heavy Docker deferred peruser | outputs/handoff/v20/v21-a035-best-cuda20-01-verdict/report.json |
-| v21-c3-seg08 | LAUNCHED 21:13;acc10;cap1.5811111111111111h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-seg08/launch/privacy.json |
+| v21-c3-seg08 | COMPLETE 1920 sources;H20 42.500000/2 timeouts/0 errors;CONTINUE;0.723191 GPUh | outputs/handoff/v20/v21-c3-seg08-verdict/report.json |
 | v21-c3-c1680-a152-01 | LAUNCHED 21:18;acc12;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-c1680-a152-01/launch/privacy.json |
 | v21-c3-c1680-a070-a152-01 | LAUNCHED 21:29;acc1;cap1.3h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-c1680-a070-a152-01/launch/privacy.json |
 | v21-c2-c720-public-p0-01 | LAUNCHED 21:32;acc15;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c720-public-p0-01/launch/privacy.json |
