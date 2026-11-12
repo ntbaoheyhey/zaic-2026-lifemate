@@ -585,8 +585,12 @@ DECIDED v20.10: reconcile the completed I24 launch from private receipts and liv
 
 This can change decision a distinct guarded training recipe: assess separate LoRA A/B learning rates using primary LoRA+ evidence and the existing FP32 optimizer/adapter contract. Equal A/B rates are used by the running arms;require exact rate interpretation and counter-evidence before an initiative or GPU. Preserve all active jobs,guard numbers and clean full gates.
 
-| I25 unequal LoRA factor rates | Slower A may improve stable gold fitting | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;G1 unchanged | 4pilot,12total afterPASS | CPU READY;1810tests/44skips+5CPU Torch/Ruff/154pins PASS;launch acc12 after fresh live checks;B5e-5/A1.25e-5 |
+| I25 unequal LoRA factor rates | Slower A may improve stable gold fitting | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;G1 unchanged | 4pilot,12total afterPASS | LAUNCHED acc12;154pins;B5e-5/A1.25e-5;4h pilot/12h total afterPASS;private/group/access verified |
 
 DECIDED v20.6: prepare controlled I25 B/A ratio4 with exact I24 data,initialization and inference. Literature supports an experiment,not a causal diagnosis or promised gain. Evidence:work/v2010-lora-rates/decision.json.
 
 DECIDED v20.10: I25 runtime ready after1810tests/44optional skips,5CPU Torch checks,Ruff and154sealed pins;training3d4c19e merged. Launch acc12/v20-i25-seg01<=4h after fresh live idle/quota/input/claim checks. Exact I24 data,order,initialization and inference retained;B5e-5/A1.25e-5 persist across resume. All guard/G1/public gates unchanged. Evidence:work/v2010-lora-rates/runtime-readiness.json.
+
+This can change decision whether the running I22/S3 audio gates measure the trained conversation contract: inspect gold versus audio history rendering and transcription handoff in the exact retained source. The missing-WAV exporter defect is already fixed;do not repeat its audit,read public inputs,load models or infer an ASR effect from unmatched H150/A152 panels. Use existing fixtures and stop if no distinct mismatch is found.
+
+I25 LAUNCHED privately onacc12 with exact I24 source/order/initialization and separate factor rates;4h pilot/12h total only afterPASS. Fresh idle inventory,quota,actual input read and claim lock verified. Evidence:outputs/kaggle/v20-i25-seg01/launch/privacy.json.
