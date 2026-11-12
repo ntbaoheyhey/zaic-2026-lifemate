@@ -13,6 +13,42 @@ import tarfile
 import time
 from pathlib import Path
 
+ASR_METADATA_NAMES = frozenset(
+    {
+        "tokenizer_config.json",
+        "config.json",
+        "tokenizer.json",
+        "processor_config.json",
+        "generation_config.json",
+        "chat_template.jinja",
+    }
+)
+
+
+def asr_metadata(plan):
+    """Retain the measured ASR metadata; mounted weights remain external."""
+    encoded_spec = plan["files"].get("spec.json")
+    spec = (
+        json.loads(base64.b64decode(encoded_spec, validate=True))
+        if encoded_spec
+        else {}
+    )
+    expected = {
+        "asr/" + name: value
+        for name, value in spec.get("asr_sha256", {}).items()
+        if name in ASR_METADATA_NAMES
+    }
+    actual = {name for name in plan["files"] if name.startswith("asr/")}
+    if actual != set(expected):
+        raise ValueError("Public ASR metadata is missing or contains unapproved files")
+    result = {}
+    for name, pin in expected.items():
+        content = base64.b64decode(plan["files"][name], validate=True)
+        if hashlib.sha256(content).hexdigest() != pin or plan["pins"].get(name) != pin:
+            raise ValueError("Public ASR metadata differs from measured ASR2")
+        result[name] = content
+    return result
+
 
 def sha(path):
     with Path(path).open("rb") as stream:
@@ -42,11 +78,13 @@ def validate_plan(plan):
             or not (
                 name.startswith(("scripts/", "src/"))
                 or name in {"spec.json", "reference.json"}
+                or name in {"asr/" + item for item in ASR_METADATA_NAMES}
             )
             or hashlib.sha256(base64.b64decode(encoded, validate=True)).hexdigest()
             != plan["pins"][name]
         ):
             raise ValueError("Public source snapshot changed or contains data")
+    asr_metadata(plan)
     reference = json.loads(base64.b64decode(plan["files"]["reference.json"]))
     if reference.get("final_training") == "G3":
         caps = reference.get("public_shard_caps_seconds", [])

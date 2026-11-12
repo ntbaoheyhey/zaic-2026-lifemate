@@ -110,7 +110,7 @@ def attach_adapter(sample, settings):
     spec = settings["fit_spec"]
     inference_stack(spec)
     alpha = spec["alpha"]
-    if alpha not in (0.5, 0.75, 1.0):
+    if alpha not in (0.35, 0.5, 0.7, 0.75, 1.0):
         raise ValueError("Use the registered G1 interpolation values")
     if settings.get("fewshot"):
         raise ValueError("G1 preserves the no-demo pilot stack")
@@ -215,7 +215,7 @@ def main():
         "training": str(args.training),
         "fit_spec": spec,
     }
-    if spec["alpha"] not in (0.5, 0.75, 1.0):
+    if spec["alpha"] not in (0.35, 0.5, 0.7, 0.75, 1.0):
         raise ValueError("Use the registered G1 interpolation values")
     if args.mode == "audio":
         if args.asr_model is None:
