@@ -375,3 +375,11 @@ The [official BF16 card/config](https://huggingface.co/mistralai/Ministral-3-3B-
 [PEFT](https://huggingface.co/docs/peft/main/package_reference/lora) excludes the output layer from its all-linear shorthand;our explicit module selection includes it. [Han et al.](https://arxiv.org/html/2610.09835v1), TableA17, measure higher forgetting with released full heads in two small Korean models;their head parameterization and rates differ from our rank64 factors. Table7 cautions against post-hoc head removal. [Zuo et al.](https://arxiv.org/html/2610.34756v1), Table1, find selective-QKV gains on reasoning tasks,not a head-specific result. Our F1 fitPASS is counter-evidence to universal harm.
 
 → Changes: prepare I23 from base,freezing only the zero-initialized head factors;reuse S1 input/order,LR1e-4,batch16 and unchanged guard. First800sources,<=4h,H20>=40/0errors/<=4timeouts and actualCONTINUE before development. No post-hoc reset,G1/public bypass or changes to active S3/I22. Sources:v2010-head-peft-lora,v2010-head-han2026,v2010-head-adaptive2026.
+
+## G3 training-kernel feasibility — 12 November08:03VN
+
+The pinned Turing implementation supports causal GQA,head128 and backward,matching the active training shapes. Its README Performance section reports attention-only maxima1.95x forward/1.51x backward,not end-to-end fitting. Requirements lists CUDA12.4 and Torch2.5.1/2.8.0;our retained install is Torch2.11 with CUDA13packages. Setup targets sm75 and needs a native build. The complete42-entry pinned tree has no licence file and repository metadata reports no licence. Do not infer permissions from the upstream project link.
+
+PyTorch2.15 SDPA documentation warns that fused kernels differ numerically;its current GQA support does not prove the pinned2.11 path. The official FlashAttention NVIDIA-support section routes Turing to a separate implementation. These are API/README sections,not numbered experimental tables.
+
+→ Changes: defer this external kernel,with0GPU and no runtime edit. Shape support and kernel maxima are insufficient for the required whole-model budget gain;retain efficient SDPA and the12h G3 cap. Sources:v2010-turing-api,v2010-sdpa-numerical,v2010-turing-official-routing. Evidence:work/v2010-turing-feasibility/decision.json.

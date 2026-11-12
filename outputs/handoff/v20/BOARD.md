@@ -570,3 +570,7 @@ This can change decision I22 public handoff: confirm the existing retained-snaps
 DECIDED v20.10: use the already-implemented I22 retained-snapshot public path only after actual full PASS;no new code or inference. Preserve I18 STOP,G3 ineligibility and all public gates. Evidence:work/v2010-i22/public-handoff.json.
 
 DECIDED v20.10: I23 runtime ready after1801tests/43optional skips,Ruff,4CPU Torch tests and153sealed pins;training8c34154 merged. Launch acc17/v20-i23-seg01<=4h after live idle/quota/input/claim checks;only head trainability changes from retained S1. Preserve all guards and fixed pilot/G1/public gates. Evidence:work/v2010-output-head/runtime-readiness.json.
+
+This can change decision G3 budget feasibility: follow the retained conditional Turing FlashAttention lead now that the guarded total forecast is15.18-15.25h>12. Inspect exact native GQA,backward,mask and pinned-runtime compatibility plus primary benchmark limits before any implementation or GPU. Distinct from closed I11 norm/MLP fusion;do not repeat the rejected SDPA math-fallback diagnosis or presume whole-model speedup.
+
+DECIDED v20.10: defer external Turing kernel after exact API/build/tree review;no licence path/detected licence,unverified Torch2.11 compatibility,and no whole-model gain. No implementation,GPU or changed G3 cap. Evidence:work/v2010-turing-feasibility/decision.json.
