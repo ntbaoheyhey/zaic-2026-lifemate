@@ -107,7 +107,7 @@ def runtime_root(layout, workspace):
     return parent
 
 
-def runtime_config(config):
+def runtime_config(config, *, measurement_budget=False):
     allowed = {
         "controller",
         "timeout",
@@ -134,9 +134,13 @@ def runtime_config(config):
         **dict.fromkeys(BOOLEAN_FLAGS, False),
         **config,
     }
-    if result["controller"] not in {"native", "baseline"} or result["timeout"] != 30:
+    allowed_timeout = (30, 50) if measurement_budget else (30,)
+    if (
+        result["controller"] not in {"native", "baseline"}
+        or result["timeout"] not in allowed_timeout
+    ):
         raise ValueError(
-            "Only native/baseline with a hard 30-second budget is supported"
+            "Only native/baseline with an explicitly supported hard budget is supported"
         )
     if (
         any(
