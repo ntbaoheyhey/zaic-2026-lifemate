@@ -511,7 +511,7 @@ DECIDED v20.10: twenty S3 probe inputs/initial states match fixed H150 exactly;t
 
 DECIDED v20.10: exact final-H20 reuse is ready after1786tests/40skips,Ruff,format and77-pin sealed fixture;training9b7a88e merged. Preserve20measured outcomes and run only130new gold plus152audio after actual epoch CONTINUE. No repeated tests/inference or relaxed gates. Evidence:work/v2010-s3-epoch/runtime-readiness.json.
 
-| I20 external native tool adapter | Broad API supervision may transfer without new training | H50>=64.866667,50complete,0errors,<=1timeout;full G1/public gates later | 1 | LAUNCHED attempt02 acc17 after isolated import repair;1h;attempt01 ERROR0.020778h retained |
+| I20 external native tool adapter | Broad API supervision may transfer without new training | H50>=64.866667,50complete,0errors,<=1timeout;full G1/public gates later | 1 | FAIL attempt02:complete50,H50=19.666667/9timeouts/0errors;0.466544GPUh;no scale;attempt01 ERROR0.020778h retained |
 
 DECIDED v20.6: prepare I20 inference-only pilot from the pinned native Qwen3-2507 projection adapter after CPU eligibility PASS. Existing I10 merge requires a trained output head;this adapter has none,so preserve unchanged embeddings/head with safe projection-only merge and cache. No thinking-template repair,output-budget change,baseline rerun or training. Evidence:work/v2010-tool-transfer/feasibility.json.
 
@@ -544,3 +544,5 @@ DECIDED v20.10: S3 full clean epoch evaluation takes priority over another epoch
 This can change decision a distinct small-base transfer pilot: inspect official Ministral3-3B tool-use,language,licence and actual architecture evidence,which is absent from retained v20 model decisions. Require a stronger concrete multi-turn mechanism and a cheap native-runtime path before any download or GPU. Do not reopen closed Phi/Granite/Smol/Hammer/FunReason screens or interrupt S3/I18/I20.
 
 DECIDED v20.10: no Ministral3 pilot now;primary evidence does not justify a distinct native runtime ahead of S3/I18/I20. Rounded size is not exact eligibility. No weights/GPU;not a measured quality FAIL. Evidence:work/v2010-ministral-direction/decision.json.
+
+DECIDED v20.10: close I20 after actual50/50 H50=19.666667/9timeouts fails64.866667/<=1. Preserve0errors,0.466544GPUh,retained control and diagnosed attempt01;no full held-out expansion or training. S3/I18 remain active;BEST unchanged. Evidence:outputs/handoff/v20/i20-tool-h50-02-verdict/report.json.
