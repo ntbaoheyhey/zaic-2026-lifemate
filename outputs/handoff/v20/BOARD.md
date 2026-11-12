@@ -614,3 +614,11 @@ This can change decision which subsystem receives the next pilot after I22/S3: p
 DECIDED v20.10: S3 full epoch measured H15052.758730/A15229.170322,0errors,4timeouts each;earlyCONTINUE but G1/publicFAIL. Only6320s remain under8h,below the measured full-epoch cost;no unchanged second epoch. Preserve all receipts and active I23/I24/I25. Evidence:outputs/handoff/v20/s3-epoch01-verdict/report.json.
 
 This can change decision whether the stated50–60H150 public fallback applies to measured I22: check unchanged S2 disaster criteria before spending GPU. Preserve registered I22_FAIL,I18 STOP,G3 ineligibility and original60G1 gate;never rewrite the measured verdict.
+
+DECIDED v20.5/v20.6: apply the user-stated50..60H150 public fallback to I22 through a separate authorization,without rewriting I22_FAIL,I18 STOP or G3 ineligibility. S2 uses frozen160public inputs against a035,not A152. Prepare two317shards<=4h each;require unchanged S2/634validation before user handoff. Evidence:work/v2010-i22-fallback/decision.json.
+
+| I22 public fallback | User-stated50..60H150 fallback;measure unseen-app transfer | Same160S2 margins+6empty/+4timeouts/+2schema/0errors;634exact;promotion unchanged | 4per317shard | READY acc15p0/acc16p1;1818tests/Ruff;originalI22_FAIL/I18STOP/G3ineligible |
+
+| I22 paired gold | Exact152gold/audio gap chooses next subsystem | >=10points motivates eligibleASRpilot;otherwise agentfitting;no quality promotion | 1.75 | READY acc11;retainedaudio;exactcheckpoint/controller |
+
+DECIDED v20.10: runtime and sealed preparationPASS;launch the two fixed public shards and matched gold on separately idle accounts after fresh live inventory/quota/input/claim checks. S2 control16empty/12timeouts/5observed-schema maxima;0errors. Source receipts stay immutable;no BEST or G3 change. Evidence:work/v2010-i22-fallback/runtime-readiness.json.
