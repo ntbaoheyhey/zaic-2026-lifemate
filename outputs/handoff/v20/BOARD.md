@@ -656,3 +656,4 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c3-seg02 | LAUNCHED15:00; acc10;exact C3 cursor240/optimizer resume;H20 selection;8h cumulative cap | kaggle/jobs/v21-c3-seg02/preflight.json |
 | v21-c1-probe-recovery-01 | ERROR invalid ERROR-parent mount;0.006298GPUh;0new probe outputs;stream same checkpoint for diagnosed retry | outputs/kaggle/v21-c1-probe-recovery-01/collected/collection.json |
 | v21-c1-probe-recovery-02 | LAUNCHED 15:29;acc17;cap1.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c1-probe-recovery-02/launch/privacy.json |
+| v21-c2-seg02 | LAUNCHED 15:30;acc9;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-seg02/launch/privacy.json |
