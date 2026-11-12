@@ -192,6 +192,7 @@ def prepare(root, reference_path, spec_path, repo, output, index, cap=14400):
             name: hashlib.sha256(content).hexdigest() for name, content in files.items()
         },
         "input_archive_sha256": sha(archive),
+        "input_manifest_sha256": sha(output / "public-input/manifest.json"),
     }
     return seal(plan, worker, output)
 

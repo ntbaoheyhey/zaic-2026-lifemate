@@ -87,6 +87,58 @@ def extract_input(archive, destination):
                 shutil.copyfileobj(source, output)
 
 
+def stage_public_input(input_root, destination, plan):
+    """Accept either exact archive bytes or Kaggle's expanded pinned files."""
+    input_root, destination = Path(input_root), Path(destination)
+    archives = [
+        p
+        for p in input_root.rglob("public-input.tar.gz")
+        if sha(p) == plan["input_archive_sha256"]
+    ]
+    manifest_hash = plan.get("input_manifest_sha256")
+    if archives:
+        if len(archives) != 1:
+            raise ValueError("Require one pinned private public-input archive")
+        extract_input(archives[0], destination)
+        if (
+            manifest_hash is not None
+            and sha(destination / "manifest.json") != manifest_hash
+        ):
+            raise ValueError("Public archive manifest changed")
+        return
+    if not manifest_hash:
+        raise ValueError("Expanded public input needs a pinned manifest")
+    manifests = [
+        p for p in input_root.rglob("manifest.json") if sha(p) == manifest_hash
+    ]
+    if len(manifests) != 1:
+        raise ValueError("Require one exact expanded public manifest")
+    manifest = manifests[0]
+    source_root = manifest.parent.resolve()
+    files = json.loads(manifest.read_text())["files_sha256"]
+    if not files or "manifest.json" in files:
+        raise ValueError("Invalid expanded public file inventory")
+    checked = []
+    for name, expected in files.items():
+        source = (source_root / name).resolve()
+        if (
+            Path(name).is_absolute()
+            or ".." in Path(name).parts
+            or not source.is_relative_to(source_root)
+            or not source.is_file()
+            or sha(source) != expected
+        ):
+            raise ValueError("Expanded public input changed or escaped its root")
+        checked.append((name, source))
+    destination.mkdir(parents=True, exist_ok=False)
+    import shutil
+
+    for name, source in [*checked, ("manifest.json", manifest)]:
+        target = destination / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
@@ -109,14 +161,7 @@ def main():
     spec = require_reference(reference, stage / "spec.json", stage)
     if plan["packages"] != reference["packages"] or plan["model"] != reference["model"]:
         raise ValueError("Public dependencies/base differ from the measured G1 run")
-    archives = [
-        p
-        for p in Path("/kaggle/input").rglob("public-input.tar.gz")
-        if sha(p) == plan["input_archive_sha256"]
-    ]
-    if len(archives) != 1:
-        raise ValueError("Require one pinned private public-input archive")
-    extract_input(archives[0], stage / "public-input")
+    stage_public_input(Path("/kaggle/input"), stage / "public-input", plan)
     training = locate_training(
         "/kaggle/input", spec, flat_destination=stage / "retained-training"
     )
