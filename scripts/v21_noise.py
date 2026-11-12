@@ -9,6 +9,30 @@ from asr_slot_audit import present
 CURRENT_PREFIX = "YÊU CẦU CUỐI CẦN THỰC HIỆN:\n"
 
 
+def cached_probe_rows(visible_audio_rows, traces, ids):
+    """Build a fixed text probe from retained ASR2, without gold fallbacks."""
+    if len(ids) != 20 or len(set(ids)) != 20:
+        raise ValueError("Require twenty fixed probe IDs")
+    raw = {row["id"]: row for row in visible_audio_rows}
+    retained = {trace["id"]: trace for trace in traces}
+    result = []
+    for sid in ids:
+        row, trace = raw[sid], retained[sid]
+        if set(row) != {"id", "context", "history", "audio"}:
+            raise ValueError("Probe source contains nonvisible fields")
+        transcripts = {part["audio"]: part["text"] for part in trace["asr_segments"]}
+        noisy = copy.deepcopy(row)
+        for turn in [*noisy["history"], noisy]:
+            if "audio" not in turn:
+                continue
+            ref = turn.pop("audio")
+            if ref not in transcripts or not isinstance(transcripts[ref], str):
+                raise ValueError("Cached ASR turn missing; no gold-text fallback")
+            turn["audio_text"] = transcripts[ref]
+        result.append(noisy)
+    return result
+
+
 def required_numbers(value, schema, path=()):
     if isinstance(value, dict):
         required = set(schema.get("required", []))

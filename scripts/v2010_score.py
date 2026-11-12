@@ -201,7 +201,27 @@ def score(plan_path, collected, root, output):
         json.loads((collected / "wall-result.json").read_text()),
     )
     report.update(plan_sha256=sha(plan_path), receipt_sha256=sha(receipt_path))
+    asr_quality = None
+    if "asr20" in evaluation["panels"]:
+        asr_ids = evaluation["panels"]["asr20"]
+        asr_quality = rollout_metric(
+            collect_panel([collected / "probe/asr20.jsonl"], asr_ids),
+            asr_ids,
+            root,
+            raw,
+            tools_from_catalog(root, "train"),
+            load_runtime(root, "train"),
+        )
+        report["asr20"] = {
+            k: asr_quality[k]
+            for k in ("complete", "score", "timeouts", "execution_errors")
+        }
+        report["asr20_scope"] = (
+            "cached ASR2 text; excludes ASR runtime cost; descriptive"
+        )
     output.mkdir(parents=True)
+    if asr_quality is not None:
+        atomic_json(output / "asr20.json", asr_quality)
     atomic_json(output / "h20.json", quality)
     report["quality_sha256"] = sha(output / "h20.json")
     atomic_json(output / "report.json", report)
