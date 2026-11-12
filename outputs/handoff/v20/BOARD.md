@@ -582,3 +582,11 @@ DECIDED v20.6: prepare I24 from retained S3 bytes withLR5e-5/batch1. The measure
 DECIDED v20.10: I24 runtime ready after1806tests/43optional skips,Ruff and153sealed pins;traininge166f2e merged. Launch acc14/v20-i24-seg01<=4h after live idle/quota/input/claim checks. Exact S3 source/order/inference retained;fixed guard and pilot/G1/public gates unchanged. Evidence:work/v2010-gold-dose/runtime-readiness.json.
 
 DECIDED v20.10: reconcile the completed I24 launch from private receipts and live claim;incoming summary was stale. Preserve the first push,all tests/sealed files and S3/I22/I23;do not relaunch. Evidence:work/v2010-resume-0815/reconciliation.json.
+
+This can change decision a distinct guarded training recipe: assess separate LoRA A/B learning rates using primary LoRA+ evidence and the existing FP32 optimizer/adapter contract. Equal A/B rates are used by the running arms;require exact rate interpretation and counter-evidence before an initiative or GPU. Preserve all active jobs,guard numbers and clean full gates.
+
+| I25 unequal LoRA factor rates | Slower A may improve stable gold fitting | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;G1 unchanged | 4pilot,12total afterPASS | CPU READY;1810tests/44skips+5CPU Torch/Ruff/154pins PASS;launch acc12 after fresh live checks;B5e-5/A1.25e-5 |
+
+DECIDED v20.6: prepare controlled I25 B/A ratio4 with exact I24 data,initialization and inference. Literature supports an experiment,not a causal diagnosis or promised gain. Evidence:work/v2010-lora-rates/decision.json.
+
+DECIDED v20.10: I25 runtime ready after1810tests/44optional skips,5CPU Torch checks,Ruff and154sealed pins;training3d4c19e merged. Launch acc12/v20-i25-seg01<=4h after fresh live idle/quota/input/claim checks. Exact I24 data,order,initialization and inference retained;B5e-5/A1.25e-5 persist across resume. All guard/G1/public gates unchanged. Evidence:work/v2010-lora-rates/runtime-readiness.json.

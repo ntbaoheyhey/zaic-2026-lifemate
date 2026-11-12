@@ -208,3 +208,11 @@ Ceiling: speculative+10 from more useful updates on natural gold tasks;the full 
 Cheapest test: CPU exact S3 source/ancestry/order/inference parity and bounded recipe validation;then800sources atLR5e-5,batch1,clip1,warmup5percent/cosine,all-turn/nativeJSON/I10. No U2/masking or warm start;do not resume stopped arms.
 Pass rule: complete800sources,unchanged loss/H20guardCONTINUE,H20>=40,zero execution errors,<=4timeouts. Only then bounded continuation;full epoch early gate and fixed G1H150>=60/A152>=34.393463/public/S2 remain.
 GPU-h:<=4pilot,<=12total afterPASS;twoepochs maximum only if actual remaining budget allows. This is a new jointly changed optimization recipe,not an S3 budget extension. USER PRE-APPROVED v20.6.
+
+## I25 — Separate adapter A/B learning rates on retained gold data
+Idea: lower A rate by4x while preserving B rate,initialization and every other I24 setting;test feature learning without increasing B.
+Evidence: v2010-loraplus-v2/Figures5-6 gives about1.3MMLU points on Llama7B;v2010-loraplus-code defines exact A/B rates;v2010-lora-rank-scaling/Table2 and AppendixB.2 limits rank/precision transfer.
+Ceiling: speculative+3-5points,not a measured LifeMate gain;below running S3/I22/I23/I24. No larger ready direction is displaced.
+Cheapest test: CPU exact optimizer coverage,rates,resume and tiny-model parity;then800sources from exact I24 corpus/order,LR_B5e-5/LR_A1.25e-5,batch1,rank64/alpha128,normal trainable head,all-turn/nativeJSON/I10.
+Pass rule: all800sources complete,unchanged guardCONTINUE,H20>=40,zero execution errors,<=4timeouts. Only then bounded full-epoch continuation;early/G1/public/S2 gates unchanged. Compare retained I24 only at matched exposure;no control rerun.
+GPU-h:<=4pilot including setup/train/save/probe;<=12total afterPASS. Keep fixed800/200loss/H20guard,30seconds and clean held-outs. USER PRE-APPROVED v20.6.

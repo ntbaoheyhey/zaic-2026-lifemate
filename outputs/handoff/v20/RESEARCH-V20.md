@@ -383,3 +383,8 @@ The pinned Turing implementation supports causal GQA,head128 and backward,matchi
 PyTorch2.15 SDPA documentation warns that fused kernels differ numerically;its current GQA support does not prove the pinned2.11 path. The official FlashAttention NVIDIA-support section routes Turing to a separate implementation. These are API/README sections,not numbered experimental tables.
 
 → Changes: defer this external kernel,with0GPU and no runtime edit. Shape support and kernel maxima are insufficient for the required whole-model budget gain;retain efficient SDPA and the12h G3 cap. Sources:v2010-turing-api,v2010-sdpa-numerical,v2010-turing-official-routing. Evidence:work/v2010-turing-feasibility/decision.json.
+
+## R-2.2 addendum — Unequal LoRA factor rates
+LoRA+ v2 Figure5 measures roughly1.3MMLU points on Llama7B;Figure6 and section5.3 favor ratios2-4 for Llama,with task/model dependence. This supports a controlled pilot,not a LifeMate gain or universal ratio16. Its pinned optimizer treats input LR as A and multiplies B. Our scheduler overwrites every group with the same rate;groups alone would nullify the experiment.
+The 2026 rank-scaling paper Figure3 and AppendixB.2 distinguish initialization and effective multiplier;PEFT128/64 gives2 here. Table2 uses BF16 and another decay floor. Section6 states necessary-only asymptotic conditions and finite-width noise. Retain rank,alpha,initialization and precision.
+→ Changes: register I25 from exact I24 inputs,keep B5e-5 and lower A to1.25e-5. Require optimizer/resume checks before4h first800sources. Preserve active arms,all gates and controls. Evidence:work/v2010-lora-rates/decision.json.
