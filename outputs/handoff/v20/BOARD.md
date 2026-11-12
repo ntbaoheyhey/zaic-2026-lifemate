@@ -666,7 +666,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-selected-a152-01 | COMPLETE A15236.999269/6timeouts/0errors;PUBLIC eligible,S2pending;0.802105GPUh | outputs/handoff/v20/v21-c2-selected-a152-01-verdict/report.json |
 | v21-g3-lite-data | READY conditional6941 rows/5396 G2+1545gold;all cached bytes;public gate13Nov;no launch | outputs/handoff/v20/v21-g3-lite-data-01/manifest.json |
 | v21-solution2-cuda20-02 | COMPLETE20/20 exact prediction match;1timeout/0errors;0.162545GPUh;runtime qualified,not shipping BEST | outputs/handoff/v20/v21-solution2-cuda20-02-verdict/report.json |
-| v21-r1-selected-a070-a152-01 | LAUNCHED 16:24;acc16;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-selected-a070-a152-01/launch/privacy.json |
+| v21-r1-selected-a070-a152-01 | COMPLETE A15234.519632/5timeouts/0errors;PUBLIC eligible,S2pending;0.843869GPUh | outputs/handoff/v20/v21-r1-selected-a070-a152-01-verdict/report.json |
 | v21-c2-selected-a070-a152-01 | LAUNCHED 16:25;acc17;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-selected-a070-a152-01/launch/privacy.json |
 | v21-c3-selected-a152-01 | COMPLETE A15222.171053/5timeouts/0errors;NO PUBLIC below34.4;0.787073GPUh | outputs/handoff/v20/v21-c3-selected-a152-01-verdict/report.json |
 | v21-c3-selected-a070-a152-01 | LAUNCHED 16:29;acc11;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-selected-a070-a152-01/launch/privacy.json |
