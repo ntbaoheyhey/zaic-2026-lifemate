@@ -626,3 +626,5 @@ DECIDED v20.10: runtime and sealed preparationPASS;launch the two fixed public s
 DECIDED v20.10: close I23 under the unchanged loss guard and fixed pilot;retain the full snapshot despite its failed guard. I24/I25 continue. Private I22 public/gold source access repaired without any prior push. Evidence:outputs/handoff/v20/i23-seg01-verdict/report.json.
 
 DECIDED v20.10: repair public-input mount handling after actual Kaggle archive expansion,without a GPU push. Preserve v1 and exact317inputs;bind expanded manifest plus every file hash,retain ordinary archive support,then version the runtime metadata. No inference/model/quality change. Evidence:outputs/kaggle/v20-i22-public-p0/launch/input-files.private.json.
+
+DECIDED v20.10: expanded public mount repair passes1821tests/44skips,Ruff and1179/1486exact file pins;inference/source/input unchanged. Preserve existing datasetv1,version runtime only,then first acc15p0/acc16p1 pushes after live private/access/quota/claim checks. Evidence:work/v2010-public-mount/runtime-readiness.json.
