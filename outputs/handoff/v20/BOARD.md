@@ -673,6 +673,6 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-r1-public-p0-01 | LAUNCHED 17:05;acc12;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-public-p0-01/launch/privacy.json |
 | v21-r1-public-p1-01 | LAUNCHED 17:07;acc15;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-public-p1-01/launch/privacy.json |
 | v21-c2-public-p0-01 | LAUNCHED 17:29;acc16;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-public-p0-01/launch/privacy.json |
-| v21-c2-public-p1-01 | PREREGISTERED first public317;A152=36.999269;alpha1;0errors;v21 >=34.4;S2pending;higher R1 first | outputs/kaggle/v21-c2-public-p1-01/launch/privacy.json |
+| v21-c2-public-p1-01 | LAUNCHED 17:32;acc17;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-public-p1-01/launch/privacy.json |
 | v21-c3-probe-recovery-01 | LAUNCHED 17:19;acc10;cap1.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-probe-recovery-01/launch/privacy.json |
 | v21-r1-probe-recovery-01 | LAUNCHED 17:25;acc14;cap1.0h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-probe-recovery-01/launch/privacy.json |
