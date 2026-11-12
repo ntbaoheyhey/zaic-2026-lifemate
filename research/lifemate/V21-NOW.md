@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2cursor480 H20=60.666667/CONTINUE;9-file optimizer transfer complete;C3cursor960 H20=42.5/CONTINUE.
 P3 R1cursor448 H20=55.666667/0timeouts;ASR20=40/1timeout;CONTINUE;best remains208/H20=63.166667/A152=38.001775;9-file transfer verified.
 P5 CUDA20 COMPLETE:20/20exact I22 predictions,1timeout/0errors;Docker+CPU3 structural checks retained;await promoted model for final seal.
-Next:launch first C2cursor480 A152 on acc5 (fresh quota3.005599h;cap1.5h), retained private checkpoint+ASR2 readable;expected outputs/kaggle/v21-c2-c480-a152-01/launch/privacy.json;check19:08VN.
+Next:continue unpushed C2cursor480 A152 launch on acc5 after correcting raw-ASR versus export-manifest comparison;both source hashes verified;expected launch/privacy.json;check19:09VN.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk92GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T18:52:44.324619+07:00
+Updated 2026-11-12T18:54:05.198975+07:00
