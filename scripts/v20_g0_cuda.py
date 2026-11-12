@@ -209,7 +209,12 @@ def train(bundle, base, output, seconds):
     model.enable_input_require_grads()
     model.config.use_cache = False
     model.train()
-    optimizer = torch.optim.AdamW(trained.values(), lr=2e-4, weight_decay=0)
+    parameters = trained.values()
+    if cfg.get("initiative") == "I25":
+        from v2010_rates import parameter_groups
+
+        parameters = parameter_groups(trained, cfg["lora_b_to_a_ratio"])
+    optimizer = torch.optim.AdamW(parameters, lr=2e-4, weight_decay=0)
     scaler = torch.amp.GradScaler("cuda")
     output.mkdir(parents=True)
     if cfg.get("initiative") == "I17":

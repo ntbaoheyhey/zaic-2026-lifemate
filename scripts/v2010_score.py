@@ -124,7 +124,7 @@ def boundary(plan, config, training, steps, quality, collection, wall):
             raise ValueError("I23 lacks immutable head evidence")
         report["pilot_pass"] = prior.get("pilot_pass") is True or pilot_pass(report)
         report["continuation_eligible"] &= report["pilot_pass"]
-    if config.get("initiative") == "I24":
+    if config.get("initiative") in {"I24", "I25"}:
         from v2010_dose import pilot_pass
 
         report["pilot_pass"] = prior.get("pilot_pass") is True or pilot_pass(report)
@@ -256,7 +256,7 @@ def prepare_resume(repo, parent_plan, verdict, output, *, epoch_verdict=None):
         parent_job=report["job"], decision_sha256=sha(verdict / "report.json")
     )
     plan["continuation"].update(inherited_gate)
-    if config.get("initiative") in {"I23", "I24"}:
+    if config.get("initiative") in {"I23", "I24", "I25"}:
         if report.get("pilot_pass") is not True:
             raise ValueError("Initiative continuation requires its measured pilot pass")
         plan["continuation"]["pilot_pass"] = True

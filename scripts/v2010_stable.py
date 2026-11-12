@@ -22,6 +22,7 @@ CAPS = {
     "I18": 43200,
     "I23": 43200,
     "I24": 43200,
+    "I25": 43200,
 }
 GUARD = {
     "sources": 800,
@@ -70,10 +71,15 @@ def fingerprint(config):
         "rank",
     )
     payload = {k: config[k] for k in keys}
-    if config.get("initiative") == "I24":
+    if config.get("initiative") in {"I24", "I25"}:
         payload.update(
-            initiative="I24",
+            initiative=config["initiative"],
             dose_control_fingerprint=config["dose_control_fingerprint"],
+        )
+    if config.get("initiative") == "I25":
+        payload.update(
+            lora_b_to_a_ratio=config["lora_b_to_a_ratio"],
+            rates_control_fingerprint=config["rates_control_fingerprint"],
         )
     if config.get("initiative") == "I23":
         payload.update(
@@ -107,6 +113,12 @@ def fingerprint(config):
 
 
 def recipe(config, rows):
+    if config.get("fit_arm") == "I25":
+        from v2010_rates import recipe as rates_recipe
+
+        return rates_recipe(config, rows)
+    if "lora_b_to_a_ratio" in config:
+        raise ValueError("Unequal factor rates require the registered I25 arm")
     if config.get("fit_arm") == "I24":
         from v2010_dose import recipe as dose_recipe
 
@@ -258,6 +270,10 @@ def train_segment(
         torch.set_rng_state(saved["cpu_rng"])
         torch.cuda.set_rng_state_all(saved["cuda_rng"])
         del saved
+    if config.get("initiative") == "I25":
+        from v2010_rates import validate_optimizer
+
+        validate_optimizer(optimizer, trained, config)
     if state["epoch"] >= config["epochs"]:
         raise ValueError("The complete arm must not run again")
     epoch = state["epoch"]
@@ -275,8 +291,14 @@ def train_segment(
             peak=config["learning_rate"],
             warmup_ratio=0.05,
         )
-        for group in optimizer.param_groups:
-            group["lr"] = lr
+        factor_rates = {}
+        if config.get("initiative") == "I25":
+            from v2010_rates import set_learning_rate
+
+            factor_rates = set_learning_rate(optimizer, lr)
+        else:
+            for group in optimizer.param_groups:
+                group["lr"] = lr
         optimizer.zero_grad(set_to_none=True)
         records, losses = [], []
         for position in positions:
@@ -320,6 +342,7 @@ def train_segment(
                     scale=scaler.get_scale(),
                     batch_sources=len(positions),
                     seconds=time.monotonic() - started,
+                    **factor_rates,
                 )
                 stream.write(json.dumps(record) + "\n")
         with (output / "loss-guard.jsonl").open("a") as stream:
