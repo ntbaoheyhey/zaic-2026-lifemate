@@ -680,4 +680,4 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-r1-a070-public-p1-01 | PREREGISTERED first317;A152=34.519632/0errors;alpha0.7;S2pending;acc15 after current claim completes;higher alpha1 first | kaggle/jobs/v21-r1-a070-public-p1-01/cpu-preflight.json |
 | v21-c2-a070-public-p0-01 | PREREGISTERED first317;A152=34.495614/0errors;alpha0.7;S2pending;acc12 after current claim completes;higher alpha1 first | kaggle/jobs/v21-c2-a070-public-p0-01/cpu-preflight.json |
 | v21-c2-a070-public-p1-01 | PREREGISTERED first317;A152=34.495614/0errors;alpha0.7;S2pending;acc16 after current claim completes;higher alpha1 first | kaggle/jobs/v21-c2-a070-public-p1-01/cpu-preflight.json |
-| v21-c3-seg04 | PREREGISTERED acc10;continue exactcursor720/optimizer/RNG;H20CONTINUE42.5;cap3.5h inside8h;full suite reused/staged imports pass | kaggle/jobs/v21-c3-seg04/cpu-preflight.json |
+| v21-c3-seg04 | LAUNCHED 17:38;acc10;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-seg04/launch/privacy.json |
