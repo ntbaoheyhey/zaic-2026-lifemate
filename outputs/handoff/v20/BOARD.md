@@ -557,7 +557,7 @@ DECIDED v20.10: I22 snapshot runtime ready after1796tests/41skips,Ruff and977sea
 
 This can change decision a distinct output-head stability pilot: inspect whether our custom all-linear target set trains the tied vocabulary head that standard PEFT all-linear excludes. Compare primary-source evidence and existing adapter contracts before any ablation or training;preserve I22,S3,all guards and native inference limits. No repeated model inference or frozen-data audit.
 
-| I23 frozen output head | Head preservation may stabilize body fitting | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;G1 unchanged | 4pilot,12total afterPASS | CPU REGISTERED;from base;only head trainability changes;S3/I22 priority |
+| I23 frozen output head | Head preservation may stabilize body fitting | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;G1 unchanged | 4pilot,12total afterPASS | LAUNCHED acc17;153pins;4h pilot/12h total afterPASS;private/group/access verified;S3/I22 priority |
 
 DECIDED v20.6: prepare controlled I23 training-time head freeze after primary evidence. Keep zero-initialized head factors in saved adapter shape for I10 compatibility;CPU parity before GPU. Evidence:work/v2010-output-head/decision.json.
 
