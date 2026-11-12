@@ -707,3 +707,4 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-c720-public-p1-01 | PREREGISTERED first317 public IDs;A152=40.186404/0errors;cap4h;frozen S2 required;alpha1 higher priority | outputs/handoff/v20/v21-c2-c720-a152-01-verdict/report.json |
 | v21-c2-c720-a070-public-p0-01 | PREREGISTERED first317 public IDs;A152=40.095029/0errors;cap4h;frozen S2 required;alpha1 higher priority | outputs/handoff/v20/v21-c2-c720-a070-a152-01-verdict/report.json |
 | v21-c2-c720-a070-public-p1-01 | PREREGISTERED first317 public IDs;A152=40.095029/0errors;cap4h;frozen S2 required;alpha1 higher priority | outputs/handoff/v20/v21-c2-c720-a070-a152-01-verdict/report.json |
+| v21-r1-a070-public-01 | PUBLIC33.38 confirmed;A15234.519632;gain+0.73;section4 family confirmation pending;BEST unchanged | outputs/submissions/v21-r1-a070-public-01/public-score.json |
