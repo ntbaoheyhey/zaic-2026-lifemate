@@ -646,7 +646,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-i22-public-p0-r02 | COLLECTED COMPLETE;1.539374GPUh;634complete/S2FAIL24empty>16limit;NO PUBLIC | outputs/kaggle/v21-i22-public-p0-r02/collected/collection.json |
 | v21-i22-public-p1-r02 | COLLECTED COMPLETE;1.385702GPUh;634complete/S2FAIL24empty>16limit;NO PUBLIC | outputs/kaggle/v21-i22-public-p1-r02/collected/collection.json |
 | v21-c1-seg01-r02 | ERROR after240sources;checkpoint retained;H20 process reap diagnosis;0.569046GPUh | outputs/kaggle/v21-c1-seg01-r02/collected/collection.json |
-| v21-c2-seg01-r02 | LAUNCHED 14:06; READY acc9;1178sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
+| v21-c2-seg01-r02 | COMPLETE240;H20=60.666667/1timeout/0errors;CONTINUE;1.101025GPUh | outputs/handoff/v20/v21-c2-seg01-r02-verdict/report.json |
 | v21-c3-seg01-r02 | COMPLETE240sources;H20=42.833333/1timeout/0errors;CONTINUE;0.663755GPUh | outputs/handoff/v20/v21-c3-seg01-r02-verdict/report.json |
 | v21-R1-data | DONE2282rows;1141clean/1141noisy;2numeric-loss exclusions;402dev ancestors excluded | outputs/handoff/v20/v21-noisy-pairs-01/report.json |
 
