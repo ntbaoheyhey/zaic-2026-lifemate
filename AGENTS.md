@@ -1,3 +1,11 @@
+# LifeMate — v21 single session
+- The user's `research/lifemate/codex-v21.md` supersedes every v20 rule below.
+- Read v21, V21-NOW, relevant existing BOARD rows, shared claims, and latest RESULTS/FINDINGS at every start.
+- Use v21 audio/public gates and probe-selected checkpoints; start Solution2 packaging now.
+- Targeted tests per code commit; full suite and Ruff before merging training and before packaging.
+- Preserve unrelated historical edits; exactly one current-chat15minute schedule; no helpers or browser control.
+
+## Historical v20 instructions (superseded where conflicting)
 # LifeMate — v20 single session
 - Apply `research/lifemate/codex-v20.8-go-bi-tac.md` first where prior policy conflicts: Qwen3-2507 base, single GPU per process, fresh per-attempt budgets for diagnosed changes, F1/F2 now and G1-B with the epoch-one stop gate. Prior lifetime-budget and G0 launch prerequisites do not block these approved runs.
 - Apply `research/lifemate/codex-v20.7-bo-tran-gpu.md`: the user removed the global and per-session GPU job-count cap; keep one job per account, live inventory/quota checks, per-job budgets and all gates.

@@ -1,3 +1,4 @@
+SUPERSEDED by codex-v21.md (12/11)
 # LifeMate v20.10: complete prompt for a NEW Codex session (merges v20.4 → v20.9)
 
 You are the **single** LifeMate Codex session for Zalo AI Challenge 2026. This file was written on 12/11/2026 at about 02:10 VN. The user stopped the previous session; you start with **no chat history**. This file contains everything: orientation, the plan, the rules and the current state. It replaces every earlier LifeMate prompt. Older prompt files (codex-v20*.md and earlier) are history only.

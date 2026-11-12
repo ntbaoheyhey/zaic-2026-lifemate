@@ -1,3 +1,4 @@
+SUPERSEDED by codex-v21.md (12/11)
 v20.10 merged prompt active; resumed 2026-11-12T10:30:22.034534+07:00
 G0 F1-I10 PASS; base Qwen3-4B-Instruct-2507; standard JSON/all-turn/I10.
 S3 epoch1 H15052.758730/A15229.170322:G1FAIL,6320s remain<next full epoch;no unchanged continuation.
