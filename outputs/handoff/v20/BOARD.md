@@ -548,3 +548,11 @@ DECIDED v20.10: no Ministral3 pilot now;primary evidence does not justify a dist
 DECIDED v20.10: close I20 after actual50/50 H50=19.666667/9timeouts fails64.866667/<=1. Preserve0errors,0.466544GPUh,retained control and diagnosed attempt01;no full held-out expansion or training. S3/I18 remain active;BEST unchanged. Evidence:outputs/handoff/v20/i20-tool-h50-02-verdict/report.json.
 
 DECIDED v20.10: preserve I18 training STOP after loss+31.715942percent exceeds25 despite H20=70.666667/0timeouts. Retain the measured snapshot and all raw evidence;do not resume the1721-source tail or infer G1/G3 PASS. S3 continues independently. Evidence:outputs/handoff/v20/i18-seg01-verdict/report.json.
+
+This can change decision a measured inference candidate: evaluate the retained I18 snapshot despite its mandatory loss STOP,using the exact20already-computed outcomes plus130new H150 gold and152A152 audio. I18 H20=70.666667/0timeouts versus retained I13 subset63.166667/1timeout is a small-panel signal,not a full-gate pass. Preserve training STOP and prohibit G3 eligibility;no source training,guard changes or repeated predictions.
+
+| I22 retained I18 snapshot | An early stopped snapshot may improve full clean inference | H150>=60,A152>=34.393463,complete panels/0errors;public/S2 later;no training continuation/G3 | 2.5 | LAUNCHED acc16;977pins/20retained+130newgold/152audio;2.5h;private/group/access verified;I18 STOP/G3 ineligible |
+
+DECIDED v20.10: I22 snapshot runtime ready after1796tests/41skips,Ruff and977sealed pins. Launch acc16/v20-i22-heldout-01<=2.5h after actual source/live quota/inventory checks;reuse20prior outcomes,130new gold/152audio,keep I18 STOP and G3 ineligible. Evidence:work/v2010-i22/runtime-readiness.json.
+
+This can change decision a distinct output-head stability pilot: inspect whether our custom all-linear target set trains the tied vocabulary head that standard PEFT all-linear excludes. Compare primary-source evidence and existing adapter contracts before any ablation or training;preserve I22,S3,all guards and native inference limits. No repeated model inference or frozen-data audit.

@@ -184,3 +184,11 @@ Cheapest test: CPU<=45minutes, reuse exact cached ASR2 and unmasked gold traject
 Conditional GPU: two matched arms from retainedI13,64sources/twoepochs,LR2e-5/accum4/clip1/warmup5percent/cosine,identical source order/targets;one uses noisy user/history text,the other gold. All-turn loss,standardJSON/I10;no new baseline inference.
 Pass rule: complete both schedules and full A152+H50;noisy A152>=34.393463 and>=gold-control+3;H50>=59.866667 (retainedI13 minus2),zero execution errors and no extra timeouts versus control. Full cleanH150>=60 and original public/S2 rules remain before promotion;noG3 authority.
 GPU-h:CPU0now;conditional<=2per arm/4total including setup/train/eval. USER PRE-APPROVED v20.6.
+
+## I22 — Evaluate the retained I18 snapshot without continuing training
+Idea: measure complete clean inference from the saved I18 snapshot while keeping its mandatory training STOP intact.
+Evidence: I18 H20=70.666667 with0timeouts/0errors after240new sources,against the exact retained I13 subset63.166667/1timeout;last200loss rises31.715942percent and stops training. Earlier I15 fullH150=58.214286/A152=29.142126 remains the full control.
+Ceiling: speculative+5audio points;the small gold probe does not establish an audio gain. Below active S3 completion.
+Cheapest test: CPU snapshot/provenance/initial-state/renderer identity and exact20-output reuse;then one inference-only run with130new gold and152audio,unchanged ASR2/I10/nativeJSON/30seconds/16384context.
+Pass rule: complete H150>=60 and A152>=34.393463 with0execution errors;public promotion/replication/S2 rules remain. No training continuation or G3 authority,even if inference passes;do not rerun the20retained predictions.
+GPU-h:CPU0;conditional<=2.5 including setup/merge/inference. Preserve I18 STOP,all outputs,and actual-call accounting. USER PRE-APPROVED v20.6.
