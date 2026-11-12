@@ -542,3 +542,5 @@ This can change decision S3 full-epoch evaluation and possible second-epoch laun
 DECIDED v20.10: S3 full clean epoch evaluation takes priority over another epoch. Reuse the existing tested20prediction contract and prepare130new gold/152audio only after actual complete CONTINUE. Retained-cost forecast exceeds remaining8h budget for a second complete epoch;reassess using actual segment/evaluation costs,without a numerical gate change. Evidence:work/v2010-s3-epoch/actual-handoff.json.
 
 This can change decision a distinct small-base transfer pilot: inspect official Ministral3-3B tool-use,language,licence and actual architecture evidence,which is absent from retained v20 model decisions. Require a stronger concrete multi-turn mechanism and a cheap native-runtime path before any download or GPU. Do not reopen closed Phi/Granite/Smol/Hammer/FunReason screens or interrupt S3/I18/I20.
+
+DECIDED v20.10: no Ministral3 pilot now;primary evidence does not justify a distinct native runtime ahead of S3/I18/I20. Rounded size is not exact eligibility. No weights/GPU;not a measured quality FAIL. Evidence:work/v2010-ministral-direction/decision.json.

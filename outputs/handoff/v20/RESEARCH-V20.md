@@ -361,3 +361,11 @@ Local retained assets distinguish this from an ASR swap: v18 T1 produced731 ASR2
 → Changes: register I21 CPU eligibility using retained ASR2 only,with clean ancestry and a semantic-preservation audit before any GPU. If eligible,compare equal-exposure noisy and gold continuations from retained I13. No ASR inference,old data regeneration,public input,changed watchdog or promotion exception. Keep S3/I18 priority.
 
 I21 CPU result:127of294sources passed the preregistered mechanical screen;the fixed64source pool scored10/20 on its hash-selected semantic audit. Spoken numbers and historical references were materially corrupted. All127candidates remain quarantined. → Changes: close this unmodified cached-noise recipe;no GPU or further data audit. A new idea must address the identified supervision defect explicitly.
+
+## R-2.1 addendum — Ministral3 transfer priority
+
+[Ministral3 v1](https://arxiv.org/html/2601.08584v1),Table4,reports3B ArenaHard30.5 versus Qwen3-VL4B43.8 and equalWildBench56.8. Table2 multilingualMMLU is65.2 versus Qwen3-4B67.7. Sections3.2.2/5.2 describe executed-tool ODPO,loop negatives and reduced verbosity;these are plausible mechanisms,not Vietnamese multi-turn state-match evidence. The instruct comparator is not our2507 checkpoint.
+
+The [official BF16 card/config](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16) advertises3.4Blanguage plus0.4Bvision and a distinct multimodal architecture/native protocol. Rounded size does not establish exact eligibility. The [official release](https://mistral.ai/news/mistral-3/) is2December2025/Apache2.0.
+
+→ Does not change:base,ASR,training or GPU queue. No new native runtime or GPU pilot without concrete comparable tool-use evidence. This is a priority rejection,not a model quality FAIL. No weights downloaded or count audit repeated. Evidence:work/v2010-ministral-direction/decision.json.
