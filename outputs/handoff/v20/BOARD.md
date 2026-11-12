@@ -677,7 +677,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c3-probe-recovery-01 | COMPLETE 720sources;H20=42.500000/0timeouts/0errors;CONTINUE;0.186771GPUh | outputs/handoff/v20/v21-c3-seg03-verdict/report.json |
 | v21-r1-probe-recovery-01 | COMPLETE 448sources;H20=55.666667/0timeouts/0errors;CONTINUE;0.291838GPUh | outputs/handoff/v20/v21-r1-seg02-verdict/report.json |
 | v21-r1-a070-public-p0-01 | LAUNCHED 18:54;acc11;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-a070-public-p0-01/launch/privacy.json |
-| v21-r1-a070-public-p1-01 | LAUNCHED 18:38;acc15;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-a070-public-p1-01/launch/privacy.json |
+| v21-r1-a070-public-p1-01 | COLLECTED317;1.316258GPUh;awaitp0/full634S2;no handoff | outputs/kaggle/v21-r1-a070-public-p1-01/collected/collection.json |
 | v21-c2-a070-public-p0-01 | LAUNCHED 18:49;acc12;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-a070-public-p0-01/launch/privacy.json |
 | v21-c2-a070-public-p1-01 | LAUNCHED 19:07;acc17;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-a070-public-p1-01/launch/privacy.json |
 | v21-c3-seg04 | COMPLETE 960 sources;H20 42.500000/0 timeouts/0 errors;CONTINUE;0.828530 GPUh | outputs/handoff/v20/v21-c3-seg04-verdict/report.json |
@@ -696,3 +696,5 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-c480-a070-public-p0-01 | PREPARED317;A15238.783939/0errors;cap4h;next idle account after C2cursor720audio;S2 pending | kaggle/jobs/v21-c2-c480-a070-public-p0-01/cpu-preflight.json |
 | v21-c2-c480-a070-public-p1-01 | PREPARED317;A15238.783939/0errors;cap4h;next idle account after C2cursor720audio;S2 pending | kaggle/jobs/v21-c2-c480-a070-public-p1-01/cpu-preflight.json |
 | v21-c2-seg04 | LAUNCHED 20:14;acc9;cap2.9594444444444443h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-seg04/launch/privacy.json |
+| v21-c2-c720-a152-01 | PREPARED best H20=69.666667/0timeouts;first152audio alpha1.0;cap1.5h | kaggle/jobs/v21-c2-c720-a152-01/cpu-preflight.json |
+| v21-c2-c720-a070-a152-01 | PREPARED best H20=69.666667/0timeouts;first152audio alpha0.7;cap1.5h | kaggle/jobs/v21-c2-c720-a070-a152-01/cpu-preflight.json |
