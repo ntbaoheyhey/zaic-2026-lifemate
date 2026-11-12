@@ -655,3 +655,4 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-entity-repair | CLOSED offline0/286 calls change;below5call A152 trigger | work/v21/entity-scan.json |
 | v21-c3-seg02 | LAUNCHED15:00; acc10;exact C3 cursor240/optimizer resume;H20 selection;8h cumulative cap | kaggle/jobs/v21-c3-seg02/preflight.json |
 | v21-c1-probe-recovery-01 | ERROR invalid ERROR-parent mount;0.006298GPUh;0new probe outputs;stream same checkpoint for diagnosed retry | outputs/kaggle/v21-c1-probe-recovery-01/collected/collection.json |
+| v21-c1-probe-recovery-02 | READY acc17;exact dataset checkpoint;16unstarted H20;priorfailed recoverycost counted;1h cap | work/v21/c1-recovery-02.json |
