@@ -1,5 +1,5 @@
 P0 paired gold DONE:G17.368421;I24 H20=42.5/I25=35.0 CLOSED;no A152 rescue or continuation.
-RUNNING acc11:v21-solution2-cuda20-01;next16:02VN;R1/C3 collected COMPLETE
+RUNNING acc11:v21-solution2-cuda20-01,acc17:v21-c1-probe-recovery-03
 P0 I22 public634 complete but S2FAIL:24empty/160>16limit;3timeouts/2schema/0errors;no public handoff or rerun.
 P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=34.4;I22 alpha1 public S2FAIL.
 P2 C1 recovery03/C2seg02r02 prepared;full suite running;C3 at480 H20=37.5/0timeouts CONTINUE;best42.833333 at240.
@@ -9,4 +9,4 @@ Next:launch acc17:v21-c1-probe-recovery-03 <= 1.0000h -> outputs/kaggle/v21-c1-p
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk100.8GiB;runtime image retained;cache prune reclaimed0B.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T15:52:23.888064+07:00
+Updated 2026-11-12T15:53:05.496778+07:00
