@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2cursor960 H20=74.666667/CONTINUE;C3cursor1680 H20=49.500000/CONTINUE.
 P3 R1 training closed:728sources;best63.166667 atseg01;second59.166667 outside3points;best audio/public retained.
 P5 exact BEST CUDA20:18/20 exact;2outputs missing one final call at30s,known state hashes/0errors;full Docker build deferred peruser.
-Next:collect due jobs21:55VN;P6 ASR-noise literature check until22:10VN -> outputs/handoff/v20/SOURCES.jsonl;launch prepared alpha0.7 jobs only after accounts release.
+Next:collect due public/audio jobs21:55VN;launch prepared C2cursor960alpha0.7audio acc12 and C2cursor720alpha0.7publicp1 acc11 after release;P6 noise check complete.
 Waiting user:none;R1public33.38 recorded;full Docker build deferred per user, no disk-space request.
 BEST a035 public32.65/A15235.093463 unchanged;best public R1alpha0.7=33.38;disk~76GiB;no full Docker build or disk-space request now.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T21:49:13.690388+07:00
+Updated 2026-11-12T21:50:55.861179+07:00
