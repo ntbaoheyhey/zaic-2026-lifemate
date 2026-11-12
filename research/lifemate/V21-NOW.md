@@ -5,8 +5,8 @@ P1 3WiSE A152 jobs RUNNING;next statusacc11 14:29,acc12/14 14:19VN;collect withi
 P2 RUNNING:C1acc17/C2acc9/C3acc10;240-source probes;8h caps with local probe selection;next statuses14:20/14:21/14:29VN.
 P3 DATA DONE:2282rows=1141clean+1141noisy;2numeric-loss exclusions;402ancestors excluded;534clip name/number histogram recorded.
 P5 source-only skeleton DONE;3official public inputs passCPU structural smoke;1837tests/44skips+Ruff;Docker/CUDA/weights pending13Nov.
-Next:P3 full tests/Ruff then merge;prepareR1 fromI22<=6h onfreeaccount;offline entity repair scan;poll due14:19VN.
+Next:P3 R1 recipe fromI22 oneligible freeaccount;expected work/v21/r1-readiness.json;poll14:19/14:20/14:21/14:27/14:29VN.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged; disk117GiB.
 On track with section5? no: resumed13:34 after11:30/12:30 milestones; recover P0/P1/P2.
-Updated 2026-11-12T14:15:01.051510+07:00
+Updated 2026-11-12T14:19:51.570746+07:00
