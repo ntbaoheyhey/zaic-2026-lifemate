@@ -81,7 +81,10 @@ def main():
             "USER-APPROVED v20.10",
             "USER-APPROVED v21",
         }:
-            from v2010_g3 import validate_start
+            if config.get("authorization") == "USER-APPROVED v21":
+                from v21_g3_lite import validate_start
+            else:
+                from v2010_g3 import validate_start
 
             validate_start(plan, config)
         if config.get("initiative") == "I18":

@@ -196,6 +196,10 @@ def train(bundle, base, output, seconds):
     if resume is not None or warm_start is not None:
         adapter = resume / "adapter" if resume is not None else warm_start
         restore_adapter(model, adapter)
+        if warm_start is not None and cfg.get("fit_arm") == "G3-lite":
+            from v21_g3_lite import scale_initial_delta
+
+            scale_initial_delta(model, cfg["warm_start_spec"]["alpha"])
     if cfg.get("initiative") == "I23":
         from v2010_head import freeze_head
 

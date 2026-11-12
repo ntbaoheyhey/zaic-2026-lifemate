@@ -92,7 +92,7 @@ def run(stage, work, plan, deadline, env):
                 flat_destination=stage / "resumed-training",
             )
         )
-    elif cfg.get("variant") == "G3":
+    elif cfg.get("variant") == "G3" and cfg.get("authorization") != "USER-APPROVED v21":
         from v208_g1_eval_worker import locate_training
 
         spec = cfg["g1_support"]["spec"]

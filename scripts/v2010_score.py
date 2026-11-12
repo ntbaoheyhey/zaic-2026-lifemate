@@ -324,7 +324,11 @@ def prepare_resume(repo, parent_plan, verdict, output, *, epoch_verdict=None):
     if config.get("authorization") == "USER-APPROVED v21":
         updated.extend(["scripts/v21_training.py", "scripts/v21_probe_recovery.py"])
     if config.get("variant") == "G3":
-        updated.append("scripts/v2010_g3.py")
+        updated.append(
+            "scripts/v21_g3_lite.py"
+            if config.get("authorization") == "USER-APPROVED v21"
+            else "scripts/v2010_g3.py"
+        )
     if config.get("initiative") == "I18":
         updated.append("scripts/v2010_tail.py")
     for name in updated:
