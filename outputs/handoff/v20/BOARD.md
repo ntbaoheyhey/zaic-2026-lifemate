@@ -557,7 +557,7 @@ DECIDED v20.10: I22 snapshot runtime ready after1796tests/41skips,Ruff and977sea
 
 This can change decision a distinct output-head stability pilot: inspect whether our custom all-linear target set trains the tied vocabulary head that standard PEFT all-linear excludes. Compare primary-source evidence and existing adapter contracts before any ablation or training;preserve I22,S3,all guards and native inference limits. No repeated model inference or frozen-data audit.
 
-| I23 frozen output head | Head preservation may stabilize body fitting | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;G1 unchanged | 4pilot,12total afterPASS | LAUNCHED acc17;153pins;4h pilot/12h total afterPASS;private/group/access verified;S3/I22 priority |
+| I23 frozen output head | Head preservation may stabilize body fitting | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;G1 unchanged | 4pilot,12total afterPASS | STOP576sources;loss+66.358987percent>25;H20=34/2timeouts/0errors;1.504403h;pilotFAIL/no continuation |
 
 DECIDED v20.6: prepare controlled I23 training-time head freeze after primary evidence. Keep zero-initialized head factors in saved adapter shape for I10 compatibility;CPU parity before GPU. Evidence:work/v2010-output-head/decision.json.
 
@@ -622,3 +622,5 @@ DECIDED v20.5/v20.6: apply the user-stated50..60H150 public fallback to I22 thro
 | I22 paired gold | Exact152gold/audio gap chooses next subsystem | >=10points motivates eligibleASRpilot;otherwise agentfitting;no quality promotion | 1.75 | READY acc11;retainedaudio;exactcheckpoint/controller |
 
 DECIDED v20.10: runtime and sealed preparationPASS;launch the two fixed public shards and matched gold on separately idle accounts after fresh live inventory/quota/input/claim checks. S2 control16empty/12timeouts/5observed-schema maxima;0errors. Source receipts stay immutable;no BEST or G3 change. Evidence:work/v2010-i22-fallback/runtime-readiness.json.
+
+DECIDED v20.10: close I23 under the unchanged loss guard and fixed pilot;retain the full snapshot despite its failed guard. I24/I25 continue. Private I22 public/gold source access repaired without any prior push. Evidence:outputs/handoff/v20/i23-seg01-verdict/report.json.
