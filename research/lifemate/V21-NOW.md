@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2cursor720 H20=69.666667/CONTINUE;C3cursor1680 H20=49.500000/CONTINUE.
 P3 R1 training closed:728sources;best63.166667 atseg01;second59.166667 outside3points;best audio/public retained.
 P5 exact BEST CUDA20:18/20 exact,2hardtimeouts,0errors;explain retained differences;full Docker build deferred peruser,not submission-ready.
-Next:score retained C2seg04 -> outputs/handoff/v20/v21-c2-seg04-verdict/report.json;record C2cursor480publicp1 collection and C2cursor720publicp1 launch;launch preparedalpha0.7 publicp0 acc16;check21:42VN.
+Next:record C2seg04 probe verdict;grant private C2cursor720source access toacc16/11;launch alpha0.7publicp0 acc16 cap4h -> outputs/kaggle/v21-c2-c720-a070-public-p0-01;check21:42VN.
 Waiting user:none currently;R1 public33.38 identified;full Docker build deferred after user said submission is not needed yet.
 BEST a035 public32.65/A15235.093463 unchanged;best public R1alpha0.7=33.38;disk~76GiB;no full Docker build or disk-space request now.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T21:35:14.357736+07:00
+Updated 2026-11-12T21:35:57.495361+07:00
