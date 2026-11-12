@@ -80,7 +80,7 @@ def boundary(plan, config, training, steps, quality, collection, wall):
         or not remaining
     ):
         verdict = "BUDGET_STOP"
-    return {
+    report = {
         "job": plan["job"],
         "arm": config["fit_arm"],
         "guard_status": verdict,
@@ -116,6 +116,15 @@ def boundary(plan, config, training, steps, quality, collection, wall):
         else "clean_heldout",
         "promotion": False,
     }
+    if config.get("initiative") == "I23":
+        from v2010_head import pilot_pass
+
+        frozen = training.get("frozen_head", {})
+        if not frozen.get("before") or frozen.get("before") != frozen.get("after"):
+            raise ValueError("I23 lacks immutable head evidence")
+        report["pilot_pass"] = prior.get("pilot_pass") is True or pilot_pass(report)
+        report["continuation_eligible"] &= report["pilot_pass"]
+    return report
 
 
 def score(plan_path, collected, root, output):
@@ -242,6 +251,10 @@ def prepare_resume(repo, parent_plan, verdict, output, *, epoch_verdict=None):
         parent_job=report["job"], decision_sha256=sha(verdict / "report.json")
     )
     plan["continuation"].update(inherited_gate)
+    if config.get("initiative") == "I23":
+        if report.get("pilot_pass") is not True:
+            raise ValueError("I23 continuation requires its measured pilot pass")
+        plan["continuation"]["pilot_pass"] = True
     plan["continuation"].update(
         {
             key: value

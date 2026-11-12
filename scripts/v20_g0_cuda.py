@@ -195,6 +195,10 @@ def train(bundle, base, output, seconds):
     if resume is not None or warm_start is not None:
         adapter = resume / "adapter" if resume is not None else warm_start
         restore_adapter(model, adapter)
+    if cfg.get("initiative") == "I23":
+        from v2010_head import freeze_head
+
+        freeze_head(model)
     aligned = align_adapter_inputs(model)
     trained = {n: p for n, p in model.named_parameters() if p.requires_grad}
     if any(p.dtype != torch.float32 for p in trained.values()):

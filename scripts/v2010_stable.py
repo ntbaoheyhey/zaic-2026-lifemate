@@ -14,7 +14,14 @@ from v20_train_core import cosine_lr
 from lifemate.run_io import atomic_json
 
 AUTHORIZATION = "USER-APPROVED v20.10"
-CAPS = {"S1": 43200, "S2": 43200, "S3": 28800, "S4": 43200, "I18": 43200}
+CAPS = {
+    "S1": 43200,
+    "S2": 43200,
+    "S3": 28800,
+    "S4": 43200,
+    "I18": 43200,
+    "I23": 43200,
+}
 GUARD = {
     "sources": 800,
     "probe_samples": 20,
@@ -62,6 +69,17 @@ def fingerprint(config):
         "rank",
     )
     payload = {k: config[k] for k in keys}
+    if config.get("initiative") == "I23":
+        payload.update(
+            {
+                k: config[k]
+                for k in (
+                    "initiative",
+                    "freeze_output_head",
+                    "head_control_fingerprint",
+                )
+            }
+        )
     if config.get("initiative") == "I18":
         payload.update(
             {k: config[k] for k in ("initiative", "prefix_support", "warm_start_spec")}
@@ -83,6 +101,12 @@ def fingerprint(config):
 
 
 def recipe(config, rows):
+    if config.get("fit_arm") == "I23":
+        from v2010_head import recipe as head_recipe
+
+        return head_recipe(config, rows)
+    if config.get("freeze_output_head"):
+        raise ValueError("Head freezing requires the registered I23 arm")
     if config.get("variant") == "G3":
         from v2010_g3 import recipe as g3_recipe
 
@@ -194,6 +218,11 @@ def train_segment(
     from v20_g0_cuda import assistant_logits
 
     started = time.monotonic()
+    head_before = None
+    if config.get("initiative") == "I23":
+        from v2010_head import head_snapshot
+
+        head_before = head_snapshot(model)
     state = {
         "fingerprint": fingerprint(config),
         "epoch": 0,
@@ -302,7 +331,14 @@ def train_segment(
             stop = "collapse-loss"
             break
     epoch_complete = state["cursor"] == len(rows)
+    head_receipt = {}
+    if head_before is not None:
+        head_after = head_snapshot(model)
+        if head_after != head_before:
+            raise ValueError("Frozen vocabulary head changed during fitting")
+        head_receipt = {"frozen_head": {"before": head_before, "after": head_after}}
     progress = {
+        **head_receipt,
         "epoch": epoch + 1,
         "sources": state["epoch_sources"],
         "segment_sources": state["cursor"] - start_cursor,
