@@ -2,11 +2,32 @@ import copy
 import math
 import unittest
 
-from v21_training import PROBE_RULE, select, update_loss
+from v21_training import PROBE_RULE, heldout_exclusion, select, update_loss
 from v2010_stable import groups
 
 
 class ProbeSelectionTests(unittest.TestCase):
+    def test_t100_and_duplicate_transcripts_are_excluded_before_preparation(self):
+        panels = {
+            name: [f"{name}-{i}" for i in range(count)]
+            for name, count in {"A152": 152, "H150": 150, "T100": 100}.items()
+        }
+        original = [
+            {"id": sid, "audio_text": sid}
+            for ids in panels.values()
+            for sid in ids
+        ]
+        original += [
+            {"id": "duplicate", "audio_text": "  t100-0  "},
+            {"id": "clean", "audio_text": "Different request"},
+        ]
+        excluded = heldout_exclusion(panels, original)
+        self.assertEqual(len(excluded), 403)
+        self.assertIn("duplicate", excluded)
+        self.assertNotIn("clean", excluded)
+        with self.assertRaisesRegex(ValueError, "complete"):
+            heldout_exclusion({k: v for k, v in panels.items() if k != "T100"}, original)
+
     def quality(self, score, timeouts=0):
         return {"complete": True, "expected": 20, "score": score, "timeouts": timeouts}
 
