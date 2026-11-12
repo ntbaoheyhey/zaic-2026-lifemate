@@ -689,7 +689,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-c480-a070-a152-01 | COMPLETE A15238.783939/5timeouts/0errors;PUBLIC eligible,S2pending;0.786851GPUh | outputs/handoff/v20/v21-c2-c480-a070-a152-01-verdict/report.json |
 | v21-c3-seg06 | COMPLETE 1440 sources;H20 44.500000/2 timeouts/0 errors;CONTINUE;0.749387 GPUh | outputs/handoff/v20/v21-c3-seg06-verdict/report.json |
 | v21-c3-c1200-a152-01 | COMPLETE A15228.750000/3timeouts/0errors;NO PUBLIC below34.4;0.757837GPUh | outputs/handoff/v20/v21-c3-c1200-a152-01-verdict/report.json |
-| v21-c3-c1200-a070-a152-01 | LAUNCHED 19:37;acc7;cap1.3h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-c1200-a070-a152-01/launch/privacy.json |
+| v21-c3-c1200-a070-a152-01 | COMPLETE A15231.961390/9timeouts/0errors;NO PUBLIC below34.4;0.851521GPUh | outputs/handoff/v20/v21-c3-c1200-a070-a152-01-verdict/report.json |
 | v21-r1-seg04 | COMPLETE 728 sources;H20 59.166667/0 timeouts/0 errors;CONTINUE;0.442247 GPUh | outputs/handoff/v20/v21-r1-seg04-verdict/report.json |
 | v21-c2-c480-public-p0-01 | LAUNCHED 20:04;acc5;cap2.1h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c480-public-p0-01/launch/privacy.json |
 | v21-c2-c480-public-p1-01 | LAUNCHED 20:14;acc16;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c480-public-p1-01/launch/privacy.json |

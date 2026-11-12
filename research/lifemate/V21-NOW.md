@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1closed;C2cursor720 H20=69.666667/CONTINUE;C3cursor1440 H20=44.500000/CONTINUE.
 P3 R1 trainingclosed:728sources,H20best63.166667 atseg01;1588s left afteraudioreserve;secondprobe59.166667 outside3point window;best A152/public already measured/running.
 P5 BEST sealed71files/5.322B;FLA runtime built;offline CPU3 structurePASS,exact versions;GPU20 upload acc4 running;weight-bearing Docker blocked bydisk.
-Next:finish first C720alpha0.7/acc17 and C480alpha0.7publicp0/acc14 pushes;collect C3alpha0.7;BESTCUDA20 dataset upload ongoing,check20:45VN.
+Next:latest v21-c3-c1200-a070-a152-01 A152=31.961390/0errors;below34.4;collect remaining audio jobs and recover untouched training probes.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk61.3GiB;full weight-bearing Docker blocked by60GiB floor.
 On track with section5? no:I22public14:30 missed/S2FAIL;18:00 P1results+R1launch met;first P2A152 done early,public running.
-Updated 2026-11-12T20:39:58.619029+07:00
+Updated 2026-11-12T20:40:46.292225+07:00
