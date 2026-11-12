@@ -700,3 +700,4 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-c720-a070-a152-01 | LAUNCHED 20:35;acc17;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c720-a070-a152-01/launch/privacy.json |
 | v21-c3-seg07 | COMPLETE 1680 sources;H20 49.500000/0 timeouts/0 errors;CONTINUE;0.692620 GPUh | outputs/handoff/v20/v21-c3-seg07-verdict/report.json |
 | v21-a035-best-cuda20-01 | PREPARED exact BEST baked package;20public IDs;1h cap;acc4 selected;offline socket guard | kaggle/jobs/v21-a035-best-cuda20-01/preflight.json |
+| v21-c3-seg08 | LAUNCHED 21:13;acc10;cap1.5811111111111111h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-seg08/launch/privacy.json |
