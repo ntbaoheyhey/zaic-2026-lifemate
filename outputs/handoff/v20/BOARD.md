@@ -670,3 +670,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-selected-a070-a152-01 | LAUNCHED 16:25;acc17;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-selected-a070-a152-01/launch/privacy.json |
 | v21-c3-selected-a152-01 | LAUNCHED 16:27;acc7;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-selected-a152-01/launch/privacy.json |
 | v21-c3-selected-a070-a152-01 | LAUNCHED 16:29;acc11;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-selected-a070-a152-01/launch/privacy.json |
+| v21-r1-public-p0-01 | PREREGISTERED first public317;A152=38.001775;alpha1;0errors;v21 >=34.4;S2pending;higher R1 first | outputs/kaggle/v21-r1-public-p0-01/launch/privacy.json |
+| v21-r1-public-p1-01 | PREREGISTERED first public317;A152=38.001775;alpha1;0errors;v21 >=34.4;S2pending;higher R1 first | outputs/kaggle/v21-r1-public-p1-01/launch/privacy.json |
+| v21-c2-public-p0-01 | PREREGISTERED first public317;A152=36.999269;alpha1;0errors;v21 >=34.4;S2pending;higher R1 first | outputs/kaggle/v21-c2-public-p0-01/launch/privacy.json |
+| v21-c2-public-p1-01 | PREREGISTERED first public317;A152=36.999269;alpha1;0errors;v21 >=34.4;S2pending;higher R1 first | outputs/kaggle/v21-c2-public-p1-01/launch/privacy.json |
