@@ -154,7 +154,7 @@ def fit_recipe(config, rows):
         from v2010_preference import recipe
 
         return recipe(config, rows)
-    if config.get("authorization") == "USER-APPROVED v20.10":
+    if config.get("authorization") in {"USER-APPROVED v20.10", "USER-APPROVED v21"}:
         from v2010_stable import recipe
 
         return recipe(config, rows)

@@ -124,6 +124,7 @@ def train(bundle, base, output, seconds):
     single = cfg.get("authorization") in {
         "USER-APPROVED v20.8",
         "USER-APPROVED v20.10",
+        "USER-APPROVED v21",
     } or (
         cfg.get("initiative") in {"I13", "I17"}
         and cfg.get("authorization") == "USER PRE-APPROVED v20.6"
@@ -234,7 +235,7 @@ def train(bundle, base, output, seconds):
         gc.collect()
         torch.cuda.empty_cache()
         return
-    if cfg.get("authorization") == "USER-APPROVED v20.10":
+    if cfg.get("authorization") in {"USER-APPROVED v20.10", "USER-APPROVED v21"}:
         from v2010_stable import train_segment
 
         train_segment(
