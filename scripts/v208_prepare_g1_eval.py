@@ -122,6 +122,9 @@ def prepare(
     if output.exists():
         raise ValueError("Never overwrite an evaluation preparation")
     parent = json.loads(parent_plan.read_text())
+    v21 = parent.get("authorization") == "USER-APPROVED v21"
+    if v21 and epoch_guard is not None:
+        raise ValueError("v21 audio evaluation does not reuse gold predictions")
     bundle = (
         Path(evaluation_bundle)
         if evaluation_bundle is not None
@@ -147,7 +150,7 @@ def prepare(
             )
             spec_path.write_text(json.dumps(spec, indent=2) + "\n")
         spec_bytes = spec_path.read_bytes()
-    for mode in ("gold", "audio"):
+    for mode in ("audio",) if v21 else ("gold", "audio"):
         evaluation_rows(bundle, mode, spec)
     files = {
         name: base64.b64decode(parent["files"][name])
@@ -187,18 +190,22 @@ def prepare(
         job=output.name,
         parent_job=parent["job"],
         authorization=(
-            "USER-APPROVED v20.10"
+            "USER-APPROVED v21"
+            if v21
+            else "USER-APPROVED v20.10"
             if parent.get("stability_segment") is True
             else "USER-APPROVED v20.8"
         ),
         training=False,
         evaluation_labels_uploaded=False,
         final_states_uploaded=False,
-        panels={"H150": 150, "A152": 152},
+        panels={"A152": 152} if v21 else {"H150": 150, "A152": 152},
         hard_wall_seconds=hard_wall_seconds,
         files={name: base64.b64encode(value).decode() for name, value in files.items()},
         pins={name: digest(value) for name, value in files.items()},
     )
+    if v21:
+        plan["audio_only"] = True
     if epoch_guard is not None:
         plan.update(epoch_guard_reuse=True, panels={"H150": 130, "A152": 152})
     return seal(plan, (repo / "scripts/v208_g1_eval_worker.py").read_bytes(), output)

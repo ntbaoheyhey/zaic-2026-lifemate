@@ -16,8 +16,15 @@ from lifemate.run_io import atomic_json
 
 
 def prepare(
-    collected, plan_path, checkpoint, bundle, asr_manifest, alpha, output,
-    *, inference_transform="unmerged",
+    collected,
+    plan_path,
+    checkpoint,
+    bundle,
+    asr_manifest,
+    alpha,
+    output,
+    *,
+    inference_transform="unmerged",
 ):
     inference_stack({"inference_transform": inference_transform})
     collected, plan_path, bundle, asr_manifest, output = map(
@@ -25,11 +32,14 @@ def prepare(
     )
     if output.exists():
         raise ValueError("Never overwrite a checkpoint evaluation spec")
-    if alpha not in (0.5, 0.75, 1.0) or not re.fullmatch(
-        r"epoch-\d{3}|adapter", checkpoint
-    ):
-        raise ValueError("Require a retained G1 checkpoint and registered alpha")
     plan = json.loads(plan_path.read_text())
+    alphas = (
+        (0.35, 0.5, 0.7, 1.0)
+        if plan.get("authorization") == "USER-APPROVED v21"
+        else (0.5, 0.75, 1.0)
+    )
+    if alpha not in alphas or not re.fullmatch(r"epoch-\d{3}|adapter", checkpoint):
+        raise ValueError("Require a retained G1 checkpoint and registered alpha")
     provenance_path = collected / "input-provenance.json"
     provenance = json.loads(provenance_path.read_text())
     if plan.get("phase") != "G1" or (
@@ -98,7 +108,13 @@ def main():
     )
     a = p.parse_args()
     result = prepare(
-        a.collected, a.plan, a.checkpoint, a.bundle, a.asr_manifest, a.alpha, a.output,
+        a.collected,
+        a.plan,
+        a.checkpoint,
+        a.bundle,
+        a.asr_manifest,
+        a.alpha,
+        a.output,
         inference_transform=a.inference_transform,
     )
     print(
