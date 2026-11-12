@@ -76,6 +76,33 @@ class DownloadTests(unittest.TestCase):
             )
         self.assertEqual(download.call_count, 7)
 
+    def test_xet_server_error_without_response_is_bounded_and_keeps_pins(self):
+        error = ConnectionError(
+            "Server error: Request error: HTTP status server error "
+            "(500 Internal Server Error), domain: https://example.test/xorbs/id"
+        )
+        download = Mock(side_effect=[error, "saved"])
+        sleeps = []
+        model = {"base_model": "model", "base_revision": "immutable"}
+        self.assertEqual(
+            download_model(
+                model,
+                "destination",
+                900,
+                download=download,
+                clock=lambda: sum(sleeps),
+                sleep=sleeps.append,
+            ),
+            "saved",
+        )
+        self.assertEqual(sleeps, [3])
+        self.assertEqual(download.call_args_list[0], download.call_args_list[1])
+        for message in (
+            "connection failed 500 times",
+            "HTTP status client error (403 Forbidden)",
+        ):
+            self.assertIsNone(retry_delay(ConnectionError(message), 1))
+
     def test_cycle_and_invalid_header_are_safe(self):
         error = RuntimeError("temporary")
         error.response = SimpleNamespace(

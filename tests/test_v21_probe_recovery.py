@@ -6,6 +6,37 @@ from v21_probe_recovery import ReapingProbeWatchdog, pending_ids, unresolved_out
 
 
 class ProbeRecoveryTests(unittest.TestCase):
+    def test_worker_bootstrap_allows_only_explicit_zero_training_recovery(self):
+        from v20_g0_worker import validate_budget
+
+        plan = {
+            "phase": "G1",
+            "authorization": "USER-APPROVED v21",
+            "training": False,
+            "training_seconds": 0,
+            "hard_wall_seconds": 3600,
+            "probe_recovery": {"training": False, "parent_job": "retained"},
+        }
+        self.assertEqual(validate_budget(plan), "G1")
+        for key, value in (
+            ("authorization", "USER-APPROVED v20.10"),
+            ("training", True),
+            ("training_seconds", 1),
+            ("hard_wall_seconds", 3601),
+            ("hard_wall_seconds", 0),
+            ("phase", "G3"),
+            ("probe_recovery", {}),
+            ("probe_recovery", None),
+            ("continuation", {}),
+        ):
+            with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                validate_budget({**plan, key: value})
+        del plan["probe_recovery"]
+        with self.assertRaisesRegex(ValueError, "budget"):
+            validate_budget(plan)
+        plan.update(training=True, training_seconds=1200)
+        self.assertEqual(validate_budget(plan), "G1")
+
     def test_unknown_failed_duration_is_excluded_without_inventing_latency(self):
         from v20_score_g0 import rollout_metric
 

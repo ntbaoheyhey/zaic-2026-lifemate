@@ -11,18 +11,39 @@ import time
 from pathlib import Path
 
 
+def validate_budget(plan):
+    """Permit zero training only for the bounded, explicit v21 probe recovery."""
+    phase = plan.get("phase", "G0")
+    if phase not in {"G0", "G1", "G3"}:
+        raise ValueError("Unknown fit phase")
+    if "probe_recovery" in plan:
+        contract = plan["probe_recovery"]
+        if (
+            phase != "G1"
+            or plan.get("authorization") != "USER-APPROVED v21"
+            or plan.get("training") is not False
+            or plan.get("training_seconds") != 0
+            or type(plan.get("hard_wall_seconds")) is not int
+            or not 0 < plan["hard_wall_seconds"] <= 3600
+            or not isinstance(contract, dict)
+            or contract.get("training") is not False
+            or not contract.get("parent_job")
+            or "continuation" in plan
+        ):
+            raise ValueError("Require a bounded inference-only v21 probe recovery")
+    elif phase in {"G1", "G3"} and not (
+        0 < plan["hard_wall_seconds"] <= 43200 and 0 < plan["training_seconds"] <= 39600
+    ):
+        raise ValueError("Fit exceeds the registered training or wall budget")
+    return phase
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
-    phase = plan.get("phase", "G0")
-    if phase not in {"G0", "G1", "G3"}:
-        raise ValueError("Unknown fit phase")
-    if phase in {"G1", "G3"} and not (
-        0 < plan["hard_wall_seconds"] <= 43200 and 0 < plan["training_seconds"] <= 39600
-    ):
-        raise ValueError("Fit exceeds the registered training or wall budget")
+    phase = validate_budget(plan)
     started = time.monotonic()
     deadline = started + plan["hard_wall_seconds"] - 100
     stage = Path("/kaggle/temp") / plan["job"]
