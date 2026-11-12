@@ -684,7 +684,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-probe-recovery-01 | COMPLETE 480sources;H20=60.666667/0timeouts/0errors;CONTINUE;0.167347GPUh | outputs/handoff/v20/v21-c2-seg02-r02-verdict/report.json |
 | v21-r1-seg03 | COMPLETE 688 sources;H20 56.666667/2 timeouts/0 errors;CONTINUE;1.248826 GPUh | outputs/handoff/v20/v21-r1-seg03-verdict/report.json |
 | v21-c3-seg05 | COMPLETE 1200 sources;H20 44.500000/1 timeouts/0 errors;CONTINUE;0.647380 GPUh | outputs/handoff/v20/v21-c3-seg05-verdict/report.json |
-| v21-c2-seg03 | LAUNCHED 18:52;acc9;cap3.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-seg03/launch/privacy.json |
+| v21-c2-seg03 | COMPLETE 720 sources;H20 69.666667/0 timeouts/0 errors;CONTINUE;1.081769 GPUh | outputs/handoff/v20/v21-c2-seg03-verdict/report.json |
 | v21-c2-c480-a152-01 | COMPLETE A15240.288743/5timeouts/0errors;PUBLIC eligible,S2pending;0.786481GPUh | outputs/handoff/v20/v21-c2-c480-a152-01-verdict/report.json |
 | v21-c2-c480-a070-a152-01 | COMPLETE A15238.783939/5timeouts/0errors;PUBLIC eligible,S2pending;0.786851GPUh | outputs/handoff/v20/v21-c2-c480-a070-a152-01-verdict/report.json |
 | v21-c3-seg06 | LAUNCHED 19:28;acc10;cap3.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-seg06/launch/privacy.json |
