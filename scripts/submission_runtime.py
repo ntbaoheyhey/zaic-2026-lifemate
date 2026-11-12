@@ -127,9 +127,20 @@ class RecordedEnvironment:
 
 
 class HardWatchdog:
-    def __init__(self, factory, settings, *, seconds=HARD_LIMIT_SECONDS, startup=600):
-        if not math.isfinite(seconds) or not 0 < seconds <= HARD_LIMIT_SECONDS:
-            raise ValueError("Hard watchdog must be finite, positive and <=30 seconds")
+    def __init__(
+        self,
+        factory,
+        settings,
+        *,
+        seconds=HARD_LIMIT_SECONDS,
+        startup=600,
+        measurement_budget=False,
+    ):
+        limit = 50.0 if measurement_budget else HARD_LIMIT_SECONDS
+        if not math.isfinite(seconds) or not 0 < seconds <= limit:
+            raise ValueError(
+                f"Hard watchdog must be finite, positive and <={limit:g} seconds"
+            )
         self.factory, self.settings = factory, settings
         self.seconds, self.startup = seconds, startup
         self.process = self.connection = None

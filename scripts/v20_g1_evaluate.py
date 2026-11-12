@@ -182,6 +182,7 @@ def main():
     for name in ("bundle", "training", "base", "spec", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--asr-model", type=Path)
+    parser.add_argument("--watchdog-seconds", type=int, choices=(30, 50), default=30)
     parser.add_argument("--mode", choices=("gold", "audio"), required=True)
     args = parser.parse_args()
     if args.output.exists():
@@ -202,7 +203,10 @@ def main():
 
         ids = selected_gold_ids(spec, ids)
         rows = [row for row in rows if row["id"] in set(ids)]
-    config = runtime_config(spec["controller"])
+    config = runtime_config(
+        {**spec["controller"], "timeout": args.watchdog_seconds},
+        measurement_budget=args.watchdog_seconds == 50,
+    )
     settings = {
         "root": str(args.bundle / "data"),
         "split": "train",
@@ -235,9 +239,14 @@ def main():
         ).hexdigest(),
         "stack": stack,
         "status": "running",
+        "watchdog_seconds": args.watchdog_seconds,
     }
     watchdog = HardWatchdog(
-        G1GoldSample if args.mode == "gold" else G1AudioSample, settings, startup=1200
+        G1GoldSample if args.mode == "gold" else G1AudioSample,
+        settings,
+        startup=1200,
+        seconds=args.watchdog_seconds,
+        measurement_budget=args.watchdog_seconds == 50,
     )
     with RunStore(args.output, metadata, ids, resume=False) as store:
         run_guarded_samples(rows, store, watchdog, args.output.with_suffix(".watchdog"))

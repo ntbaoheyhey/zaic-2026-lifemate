@@ -1,0 +1,168 @@
+{
+  "D1": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_DEV": "all"
+    },
+    "epochs": 3,
+    "learning_rate": 2.5e-05,
+    "gradient_accumulation": 4,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": false,
+    "time_cap_hours": 22
+  },
+  "D2": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_DEV": "all"
+    },
+    "epochs": 3,
+    "learning_rate": 5e-05,
+    "gradient_accumulation": 2,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": false,
+    "time_cap_hours": 22
+  },
+  "D3": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_DEV": "all",
+      "NOISY_DEV": "all"
+    },
+    "epochs": 2,
+    "learning_rate": 2.5e-05,
+    "gradient_accumulation": 4,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": false,
+    "time_cap_hours": 22
+  },
+  "D4": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_DEV": "all",
+      "NOISY_DEV": "all",
+      "REPLAY_PUBLIC": 450,
+      "REPLAY_MASKED": 250
+    },
+    "epochs": null,
+    "learning_rate": 2.5e-05,
+    "gradient_accumulation": 4,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": false,
+    "time_cap_hours": 22
+  },
+  "D5": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_DEV": "all",
+      "NOISY_DEV": "all",
+      "REPLAY_PUBLIC": 450,
+      "REPLAY_MASKED": 250
+    },
+    "epochs": null,
+    "learning_rate": 5e-05,
+    "gradient_accumulation": 2,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": false,
+    "time_cap_hours": 22
+  },
+  "D4i": {
+    "init": "I13",
+    "datasets": {
+      "GOLD_DEV": "all",
+      "NOISY_DEV": "all",
+      "REPLAY_PUBLIC": 450,
+      "REPLAY_MASKED": 250
+    },
+    "epochs": null,
+    "learning_rate": 2.5e-05,
+    "gradient_accumulation": 4,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": false,
+    "time_cap_hours": 22
+  },
+  "F3": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_ALL": "all",
+      "NOISY_ALL": "all"
+    },
+    "epochs": null,
+    "learning_rate": 2.5e-05,
+    "gradient_accumulation": 4,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": true,
+    "time_cap_hours": 22
+  },
+  "F4": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_ALL": "all",
+      "NOISY_ALL": "all",
+      "REPLAY_PUBLIC": 450,
+      "REPLAY_MASKED": 250
+    },
+    "epochs": null,
+    "learning_rate": 2.5e-05,
+    "gradient_accumulation": 4,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": true,
+    "time_cap_hours": 22
+  },
+  "F5": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_ALL": "all",
+      "NOISY_ALL": "all",
+      "REPLAY_PUBLIC": 450,
+      "REPLAY_MASKED": 250
+    },
+    "epochs": null,
+    "learning_rate": 5e-05,
+    "gradient_accumulation": 2,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": true,
+    "time_cap_hours": 22
+  },
+  "F4s": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_ALL": "all",
+      "NOISY_ALL": "all",
+      "REPLAY_PUBLIC": 450,
+      "REPLAY_MASKED": 250
+    },
+    "epochs": null,
+    "learning_rate": 2.5e-05,
+    "gradient_accumulation": 4,
+    "warmup_ratio": 0.03,
+    "seed": 2,
+    "final_all_data": true,
+    "time_cap_hours": 22
+  },
+  "R6": {
+    "init": "C2-best",
+    "datasets": {
+      "RATIONALE_DEV": "all",
+      "REPLAY_PUBLIC": 450,
+      "REPLAY_MASKED": 250
+    },
+    "epochs": null,
+    "learning_rate": 2.5e-05,
+    "gradient_accumulation": 4,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": false,
+    "time_cap_hours": 22,
+    "requires": "A6.done"
+  }
+}
