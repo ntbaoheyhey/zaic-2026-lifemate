@@ -1,3 +1,4 @@
+import base64
 import copy
 import json
 import tempfile
@@ -7,6 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from v22_evaluate import pending_panels, retained_checkpoints, selected_ids
+from v22_prepare import evaluation_assets
 from v22_resume import locate_resume
 from v22_training import (
     batch_positions,
@@ -24,6 +26,40 @@ from lifemate.run_io import atomic_json
 
 
 class V22TrainingTests(unittest.TestCase):
+    def test_training_input_preserves_measured_asr_metadata(self):
+        from v208_g1_eval_worker import stage_asr
+
+        payloads = {
+            "asr/config.json": b'{"model_type":"measured-asr"}',
+            "asr/chat_template.jinja": b"measured template",
+            "g1-evaluation/manifest.json": b"{}",
+            "spec.json": b"{}",
+        }
+        assets = evaluation_assets(
+            {"files": {k: base64.b64encode(v).decode() for k, v in payloads.items()}}
+        )
+        self.assertNotIn("spec.json", assets)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            mount = root / "mount"
+            mount.mkdir()
+            (mount / "config.json").write_bytes(b"original config differs")
+            (mount / "model.safetensors").write_bytes(b"test weights")
+            for name, value in assets.items():
+                path = root / "stage" / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(value)
+            pins = {
+                name: sha(root / "stage/asr" / name)
+                for name in ("config.json", "chat_template.jinja")
+            }
+            pins["model.safetensors"] = sha(mount / "model.safetensors")
+            staged = stage_asr(mount, root / "stage/asr", pins)
+            self.assertEqual(
+                (staged / "config.json").read_bytes(), payloads["asr/config.json"]
+            )
+            self.assertTrue((staged / "model.safetensors").is_symlink())
+
     def setUp(self):
         self.arm = {
             "init": "retained",
@@ -63,8 +99,9 @@ class V22TrainingTests(unittest.TestCase):
 
         names = ["model.layers.0.self_attn.q_proj", "lm_head"]
         model = SimpleNamespace(
-            named_modules=lambda: [(n, Linear()) for n in names]
-            + [("model.embed_tokens", object())]
+            named_modules=lambda: (
+                [(n, Linear()) for n in names] + [("model.embed_tokens", object())]
+            )
         )
 
         def configure(received_model, config):

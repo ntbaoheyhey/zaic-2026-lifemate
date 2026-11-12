@@ -13,6 +13,14 @@ from v22_jobs import digest, seal
 from v22_training import epoch_rows, load_arm, planned_updates
 
 
+def evaluation_assets(baseline):
+    return {
+        name: base64.b64decode(value)
+        for name, value in baseline["files"].items()
+        if name.startswith(("g1-evaluation/", "asr/"))
+    }
+
+
 def prepare(repo, root, output, arm_name, *, smoke=False, init_spec_path=None):
     repo, root, output = map(Path, (repo, root, output))
     code = Path(__file__).resolve().parents[1]
@@ -39,11 +47,7 @@ def prepare(repo, root, output, arm_name, *, smoke=False, init_spec_path=None):
     )
     h20_ids = probe["panels"]["h20"]
     assert set(h20_ids) <= set(manifest["panels"]["H150"])
-    files = {
-        name: base64.b64decode(value)
-        for name, value in baseline["files"].items()
-        if name.startswith("g1-evaluation/")
-    }
+    files = evaluation_assets(baseline)
     # Code snapshots contain no credentials, local state, weights or outputs.
     for pattern in ("scripts/*.py", "src/lifemate/**/*.py"):
         for path in code.glob(pattern):
