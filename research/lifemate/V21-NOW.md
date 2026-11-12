@@ -2,11 +2,11 @@ P0 DONE:G17.368421;I24/I25 closed. P4 conditional6941-row G3-lite data ready;pub
 RUNNING acc9:v21-c2-seg02-r02,acc14:v21-r1-seg02,acc10:v21-c3-seg03,acc12:v21-r1-selected-a152-01,acc15:v21-c2-selected-a152-01,acc11:v21-solution2-cuda20-02
 P0 I22 public634 complete but S2FAIL:24empty/160>16limit;3timeouts/2schema/0errors;no public handoff or rerun.
 P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=34.4;I22 alpha1 public S2FAIL.
-P2 C1 recovery03 ERROR collected;third recovery exhausted,inspect saved cause;C2seg02r02/C3seg03 continue;C2 A152 acc15.
+P2 C1 recovery exhausted;checkpoint preserved. Active C2/C3/R1 probe module has local-scorer import defect;fix future/recovery bundles.
 P3 R1seg02 acc14 running from208;best H20=63.166667/cachedASR20=40;A152 not yet measured.
 P5 CUDA20 retry02 passes1861full tests/44skips,9targeted/import checks/Ruff;merge then launch acc11 <=1h.
-Next:launch acc11:v21-solution2-cuda20-02 <=1h -> outputs/kaggle/v21-solution2-cuda20-02;check16:26;C1dependency diagnosis continues.
+Next:fix runtime/local-scorer import boundary;prepare no-replay recovery for untouched probes if needed;C3check16:13.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk97GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T16:11:14.336342+07:00
+Updated 2026-11-12T16:11:42.640355+07:00
