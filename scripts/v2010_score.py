@@ -141,7 +141,7 @@ def boundary(plan, config, training, steps, quality, collection, wall):
     return report
 
 
-def score(plan_path, collected, root, output):
+def score(plan_path, collected, root, output, *, recovery=None):
     plan_path, collected, root, output = map(Path, (plan_path, collected, root, output))
     if output.exists():
         raise ValueError("Never repeat or overwrite a boundary verdict")
@@ -180,8 +180,14 @@ def score(plan_path, collected, root, output):
     evaluation = encoded_json(plan, "bundle/evaluation/config.json")
     ids = evaluation["panels"]["h20"]
     raw = {r["id"]: r for r in read_jsonl(root / "train/train.jsonl")}
+    panel = collect_panel([collected / "probe/h20.jsonl"], ids)
+    recovery_context = None
+    if recovery is not None:
+        from v21_probe_recovery import recovered_panel
+
+        panel, recovery_context = recovered_panel(plan_path, collected, **recovery)
     quality = rollout_metric(
-        collect_panel([collected / "probe/h20.jsonl"], ids),
+        panel,
         ids,
         root,
         raw,
@@ -200,6 +206,17 @@ def score(plan_path, collected, root, output):
         json.loads((collected / "collection.json").read_text()),
         json.loads((collected / "wall-result.json").read_text()),
     )
+    if recovery_context:
+        report["probe_recovery"] = recovery_context
+        report["charged_seconds"] += recovery_context["charged_seconds"]
+        report["remaining_seconds"] = max(
+            0, math.floor(budget(config) - report["charged_seconds"])
+        )
+        report["continuation_eligible"] &= (
+            report["remaining_seconds"] > evaluation_reserve(config) + 1800
+        )
+        if report["remaining_seconds"] <= evaluation_reserve(config):
+            report["guard_status"] = "BUDGET_STOP"
     report.update(plan_sha256=sha(plan_path), receipt_sha256=sha(receipt_path))
     asr_quality = None
     if "asr20" in evaluation["panels"]:

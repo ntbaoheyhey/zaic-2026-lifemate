@@ -49,6 +49,10 @@ def run(stage, work, plan, deadline, env):
     bundle = stage / "bundle"
     cfg = json.loads((bundle / "config.json").read_text())
     recipe(cfg, read_jsonl(bundle / "training.jsonl"))
+    if plan.get("probe_recovery"):
+        from v21_probe_recovery import run
+
+        return run(stage, work, plan, deadline, env)
     if "continuation" in plan:
         cfg["resume_directory"] = str(
             locate_parent("/kaggle/input", plan["continuation"], cfg)
@@ -155,6 +159,11 @@ def evaluate(bundle, base, adapter, output):
     if len(ids) != len(set(ids)) or len(ids) != 20 or not set(ids) <= set(probe_scope):
         raise ValueError("Require20 fixed H50 probe sources in the registered scope")
     indexed = {r["id"]: r for r in read_jsonl(evaluation / "data/train/train.jsonl")}
+    recovery = bundle / "probe-recovery.json"
+    if recovery.exists():
+        from v21_probe_recovery import pending_ids
+
+        ids = pending_ids(json.loads(recovery.read_text()), ids)
     rows = [indexed[sid] for sid in ids]
     if any(set(r) - {"id", "context", "history", "audio_text"} for r in rows):
         raise ValueError("Probe contains nonvisible fields")
@@ -171,7 +180,12 @@ def evaluate(bundle, base, adapter, output):
         "merge": True,
         "startup_receipt": str(output / "startup.jsonl"),
     }
-    watchdog = HardWatchdog(MergedCachedProbeSample, settings, startup=600)
+    if recovery.exists():
+        from v21_probe_recovery import ReapingProbeWatchdog
+
+        watchdog = ReapingProbeWatchdog(MergedCachedProbeSample, settings, startup=600)
+    else:
+        watchdog = HardWatchdog(MergedCachedProbeSample, settings, startup=600)
     try:
         panels = [("h20", rows, ids)]
         if "asr20" in ec["panels"]:

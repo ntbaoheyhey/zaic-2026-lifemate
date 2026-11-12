@@ -113,12 +113,25 @@ def rollout_metric(panel, ids, root, raw, catalog, runtime):
         [raw[sid] for sid in ids], predictions, catalog, runtime, root, panel["traces"]
     )
     times = [panel["traces"][sid]["elapsed_seconds"] for sid in ids]
+    missing_times = [
+        sid for sid in ids if panel["traces"][sid]["elapsed_seconds"] is None
+    ]
+    if missing_times:
+        if any(
+            panel["traces"][sid].get("stop_reason") != "recovered_unresolved_attempt"
+            or panel["traces"][sid].get("execution_error") is not True
+            or panel["traces"][sid].get("elapsed_seconds_known") is not False
+            for sid in missing_times
+        ):
+            raise ValueError("Unknown timing requires an explicit recovered failure")
+        times = [value for value in times if value is not None]
+        result.update(timing_complete=False, timing_samples=len(times))
     result.update(
         score=score["score_with_recorded_timeouts"],
         timeouts=score["timeouts"],
         execution_errors=score["execution_errors"],
-        mean_seconds=statistics.mean(times),
-        median_seconds=statistics.median(times),
+        mean_seconds=statistics.mean(times) if times else None,
+        median_seconds=statistics.median(times) if times else None,
         details=score["details"],
     )
     return result
