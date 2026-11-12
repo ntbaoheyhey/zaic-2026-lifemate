@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1 recovery exhausted;checkpoint preserved. C2/C3/R1 future probes fixed:1863full tests/44skips+Ruff PASS;merged.
 P3 R1seg02 acc14 running from208;best H20=63.166667/cachedASR20=40;A152 not yet measured.
 P5 CUDA20 retry02 acc11 running;next status16:26;runtime Docker and CPU checks retained.
-Next:collect C2/R1 A152 and CUDA20 when due;recover untouched probes from exact checkpoints if active runs hit known import defect.
+Next:check due jobs16:24-16:28;prepare authorized P2/P3 selected-checkpoint A152 alpha0.7 and C3 alpha1 on idle accounts.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk97GiB;runtime image retained;no local checkpoint downloads.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T16:20:37.942854+07:00
+Updated 2026-11-12T16:22:00.931167+07:00
