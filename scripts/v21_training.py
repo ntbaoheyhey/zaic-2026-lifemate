@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import unicodedata
 
 AUTHORIZATION = "USER-APPROVED v21"
 PROBE_RULE = {
@@ -15,7 +16,29 @@ PROBE_RULE = {
     "timeouts_stop": 8,
     "divergence_factor": 3.0,
 }
-ARMS = {"C1": (1721, 2.5e-5, 4), "C2": (1282, 2.5e-5, 4), "C3": (3267, 2e-5, 16)}
+ARMS = {"C1": (1676, 2.5e-5, 4), "C2": (1178, 2.5e-5, 4), "C3": (3163, 2e-5, 16)}
+
+
+def heldout_exclusion(panels, original_rows):
+    """Exclude all three dev panels and duplicate-transcript source ancestors."""
+    expected = {"A152": 152, "H150": 150, "T100": 100}
+    if set(panels) != set(expected) or any(
+        len(ids) != len(set(ids)) or len(ids) != expected[name]
+        for name, ids in panels.items()
+    ):
+        raise ValueError("Require the complete A152, H150 and T100 dev panels")
+    by_id = {row["id"]: row for row in original_rows}
+    selected = {sid for ids in panels.values() for sid in ids}
+    if not selected <= by_id.keys():
+        raise ValueError("Dev panels must contain original train sources")
+    normalize = lambda text: " ".join(
+        unicodedata.normalize("NFC", text).lower().split()
+    )
+    texts = {normalize(by_id[sid]["audio_text"]) for sid in selected}
+    return sorted(
+        selected
+        | {row["id"] for row in original_rows if normalize(row["audio_text"]) in texts}
+    )
 
 
 def fingerprint(config):
@@ -48,6 +71,12 @@ def recipe(config, rows):
         raise ValueError("The v21 training recipe or probe rule changed")
     ids = [r["id"] for r in rows]
     excluded = set(config["excluded_ancestry"])
+    panels = config.get("heldout_panels", {})
+    if set(panels) != {"A152", "H150", "T100"} or any(
+        len(panels[name]) != count or not set(panels[name]) <= excluded
+        for name, count in {"A152": 152, "H150": 150, "T100": 100}.items()
+    ):
+        raise ValueError("All A152/H150/T100 ancestry must be explicitly excluded")
     if len(ids) != count or len(set(ids)) != count or ids != config["source_ids"]:
         raise ValueError("The frozen v21 source coverage changed")
     if any(r["id"] in excluded or r.get("parent_id") in excluded for r in rows):
