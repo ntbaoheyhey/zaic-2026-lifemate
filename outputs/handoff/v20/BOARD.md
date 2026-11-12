@@ -661,7 +661,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c1-probe-recovery-03 | ERROR local-only scorer imported by runtime;0new probes;0.063921GPUh;3recoveries exhausted;checkpoint preserved | outputs/kaggle/v21-c1-probe-recovery-03/collected/collection.json |
 | v21-c2-seg02-r02 | ERROR at480sources;240new/0probe;1.048030GPUh;checkpoint retained;inference-only recovery next | outputs/kaggle/v21-c2-seg02-r02/collected/collection.json |
 | v21-r1-seg02 | ERROR at448sources;240new/0probe;1.014595GPUh;checkpoint retained;inference-only recovery next | outputs/kaggle/v21-r1-seg02/collected/collection.json |
-| v21-c3-seg03 | ERROR after720 sources;240new/0probe;0.543589GPUh;retained checkpoint;inference-only recovery01 next | outputs/kaggle/v21-c3-seg03/collected/collection.json |
+| v21-c3-seg03 | TRAINING RETAINED 720sources;probe recovered once by v21-c3-probe-recovery-01;CONTINUE | outputs/handoff/v20/v21-c3-seg03-verdict/report.json |
 | v21-r1-selected-a152-01 | COMPLETE A15238.001775/4timeouts/0errors;PUBLIC eligible,S2pending;0.773251GPUh | outputs/handoff/v20/v21-r1-selected-a152-01-verdict/report.json |
 | v21-c2-selected-a152-01 | COMPLETE A15236.999269/6timeouts/0errors;PUBLIC eligible,S2pending;0.802105GPUh | outputs/handoff/v20/v21-c2-selected-a152-01-verdict/report.json |
 | v21-g3-lite-data | READY conditional6941 rows/5396 G2+1545gold;all cached bytes;public gate13Nov;no launch | outputs/handoff/v20/v21-g3-lite-data-01/manifest.json |
@@ -674,7 +674,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-r1-public-p1-01 | LAUNCHED 17:07;acc15;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-public-p1-01/launch/privacy.json |
 | v21-c2-public-p0-01 | LAUNCHED 17:29;acc16;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-public-p0-01/launch/privacy.json |
 | v21-c2-public-p1-01 | LAUNCHED 17:32;acc17;cap4.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-public-p1-01/launch/privacy.json |
-| v21-c3-probe-recovery-01 | LAUNCHED 17:19;acc10;cap1.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-probe-recovery-01/launch/privacy.json |
+| v21-c3-probe-recovery-01 | COMPLETE 720sources;H20=42.500000/0timeouts/0errors;CONTINUE;0.186771GPUh | outputs/handoff/v20/v21-c3-seg03-verdict/report.json |
 | v21-r1-probe-recovery-01 | LAUNCHED 17:25;acc14;cap1.0h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-probe-recovery-01/launch/privacy.json |
 | v21-r1-a070-public-p0-01 | PREREGISTERED first317;A152=34.519632/0errors;alpha0.7;S2pending;acc11 after current claim completes;higher alpha1 first | kaggle/jobs/v21-r1-a070-public-p0-01/cpu-preflight.json |
 | v21-r1-a070-public-p1-01 | PREREGISTERED first317;A152=34.519632/0errors;alpha0.7;S2pending;acc15 after current claim completes;higher alpha1 first | kaggle/jobs/v21-r1-a070-public-p1-01/cpu-preflight.json |
