@@ -1,7 +1,9 @@
 import copy
 import unittest
 
-from v21_noise import CURRENT_PREFIX, augment, paired_rows
+from v21_noise import CURRENT_PREFIX, augment, cached_probe_rows, paired_rows
+from v21_training import paired_noise_contract
+from v2010_stable import budget
 
 
 class NoiseTests(unittest.TestCase):
@@ -103,3 +105,57 @@ class NoiseTests(unittest.TestCase):
         self.assertEqual(rows[1]["kind"], "zipformer")
         with self.assertRaisesRegex(ValueError, "coverage"):
             paired_rows([source], {raw["id"]: raw}, {}, [raw["id"]])
+
+    def test_pair_contract_rejects_changed_targets_and_unmatched_sources(self):
+        source, raw = self.fixture()
+        noisy, _ = augment(source, raw, {"current.wav": "2 vé", "history.wav": "x"})
+        paired_noise_contract([source, noisy])
+        with self.assertRaisesRegex(ValueError, "equal"):
+            paired_noise_contract([source])
+        noisy["messages"][-1]["content"] = '{"count":3}'
+        with self.assertRaisesRegex(ValueError, "gold targets"):
+            paired_noise_contract([source, noisy])
+
+    def test_r1_has_six_hour_budget_while_other_arms_keep_eight(self):
+        self.assertEqual(
+            budget({"authorization": "USER-APPROVED v21", "fit_arm": "R1"}), 21600
+        )
+        self.assertEqual(
+            budget({"authorization": "USER-APPROVED v21", "fit_arm": "C1"}), 28800
+        )
+
+    def test_cached_probe_replaces_history_gold_and_never_falls_back(self):
+        ids = [f"train_{i}" for i in range(20)]
+        rows = [
+            {
+                "id": sid,
+                "context": {},
+                "audio": "current.wav",
+                "history": [
+                    {"role": "user", "audio": "prior.wav", "audio_text": "gold"},
+                    {"role": "assistant", "text": "visible response"},
+                ],
+            }
+            for sid in ids
+        ]
+        traces = [
+            {
+                "id": sid,
+                "asr_segments": [
+                    {"audio": "current.wav", "text": "noisy now"},
+                    {"audio": "prior.wav", "text": "noisy prior"},
+                ],
+            }
+            for sid in ids
+        ]
+        original = copy.deepcopy(rows)
+        result = cached_probe_rows(rows, traces, ids)
+        self.assertEqual(rows, original)
+        self.assertEqual(result[0]["audio_text"], "noisy now")
+        self.assertEqual(
+            result[0]["history"][0], {"role": "user", "audio_text": "noisy prior"}
+        )
+        self.assertEqual(result[0]["history"][1], rows[0]["history"][1])
+        traces[0]["asr_segments"].pop()
+        with self.assertRaisesRegex(ValueError, "no gold-text fallback"):
+            cached_probe_rows(rows, traces, ids)

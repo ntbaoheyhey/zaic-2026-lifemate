@@ -36,7 +36,7 @@ GUARD = {
 
 def budget(config):
     if config.get("authorization") == "USER-APPROVED v21":
-        return 28800
+        return 21600 if config.get("fit_arm") == "R1" else 28800
     return 43200 if config.get("variant") == "G3" else CAPS[config["fit_arm"]]
 
 

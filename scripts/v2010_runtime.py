@@ -87,7 +87,8 @@ def run(stage, work, plan, deadline, env):
         CUDA_VISIBLE_DEVICES="0",
         PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
     )
-    seconds = min(plan["training_seconds"], deadline - time.monotonic() - 1500)
+    probe_reserve = 2100 if cfg.get("fit_arm") == "R1" else 1500
+    seconds = min(plan["training_seconds"], deadline - time.monotonic() - probe_reserve)
     if seconds < 180:
         raise TimeoutError("Setup consumed the segment budget")
     bounded(
@@ -106,7 +107,7 @@ def run(stage, work, plan, deadline, env):
         ],
         work / "training.log",
         env,
-        deadline - 1200,
+        deadline - probe_reserve + 300,
     )
     bounded(
         [
@@ -172,14 +173,34 @@ def evaluate(bundle, base, adapter, output):
     }
     watchdog = HardWatchdog(MergedCachedProbeSample, settings, startup=600)
     try:
-        with RunStore(
-            output / "h20.jsonl",
-            {"panel": "h20", "status": "running"},
-            ids,
-            resume=False,
-        ) as store:
-            run_guarded_samples(rows, store, watchdog, output / "h20-attempts")
-            store.update_metadata({"status": "complete"})
+        panels = [("h20", rows, ids)]
+        if "asr20" in ec["panels"]:
+            asr_ids = ec["panels"]["asr20"]
+            asr_rows = read_jsonl(evaluation / "asr20.jsonl")
+            if (
+                config.get("fit_arm") != "R1"
+                or len(asr_ids) != 20
+                or len(set(asr_ids)) != 20
+                or not set(asr_ids) <= set(config["heldout_panels"]["A152"])
+                or [row["id"] for row in asr_rows] != asr_ids
+                or any(
+                    set(row) != {"id", "context", "history", "audio_text"}
+                    for row in asr_rows
+                )
+            ):
+                raise ValueError("Invalid fixed cached ASR2 probe")
+            panels.append(("asr20", asr_rows, asr_ids))
+        for name, panel_rows, panel_ids in panels:
+            with RunStore(
+                output / (name + ".jsonl"),
+                {"panel": name, "status": "running"},
+                panel_ids,
+                resume=False,
+            ) as store:
+                run_guarded_samples(
+                    panel_rows, store, watchdog, output / (name + "-attempts")
+                )
+                store.update_metadata({"status": "complete"})
     finally:
         watchdog.close()
 

@@ -16,7 +16,39 @@ PROBE_RULE = {
     "timeouts_stop": 8,
     "divergence_factor": 3.0,
 }
-ARMS = {"C1": (1676, 2.5e-5, 4), "C2": (1178, 2.5e-5, 4), "C3": (3163, 2e-5, 16)}
+ARMS = {
+    "C1": (1676, 2.5e-5, 4),
+    "C2": (1178, 2.5e-5, 4),
+    "C3": (3163, 2e-5, 16),
+    "R1": (2282, 2.5e-5, 4),
+}
+
+
+def paired_noise_contract(rows):
+    pairs = {}
+    for row in rows:
+        parent, kind = row.get("parent_id"), row.get("kind")
+        if (
+            not isinstance(parent, str)
+            or not parent.startswith("train_")
+            or kind not in {"gold", "zipformer"}
+            or row.get("function_masked")
+            or row["id"] != parent + (":zipformer" if kind == "zipformer" else "")
+        ):
+            raise ValueError("R1 requires original clean/noisy train pairs")
+        pair = pairs.setdefault(parent, {})
+        if kind in pair:
+            raise ValueError("Duplicate clean/noisy pair member")
+        pair[kind] = row
+    for pair in pairs.values():
+        if set(pair) != {"gold", "zipformer"}:
+            raise ValueError("R1 requires equal clean/noisy source coverage")
+        if "messages" in pair["gold"]:
+            clean, noisy = pair["gold"], pair["zipformer"]
+            if clean["tools"] != noisy["tools"] or [
+                m for m in clean["messages"] if m["role"] != "user"
+            ] != [m for m in noisy["messages"] if m["role"] != "user"]:
+                raise ValueError("R1 noise changed observations or gold targets")
 
 
 def heldout_exclusion(panels, original_rows):
@@ -65,7 +97,7 @@ def recipe(config, rows):
         "learning_rate": lr,
         "gradient_accumulation": accumulation,
         "collapse_guard": PROBE_RULE,
-        "attempt_cap_seconds": 28800,
+        "attempt_cap_seconds": 21600 if arm == "R1" else 28800,
     }
     if any(config.get(k) != v for k, v in expected.items()):
         raise ValueError("The v21 training recipe or probe rule changed")
@@ -88,8 +120,10 @@ def recipe(config, rows):
         for r in rows
     ):
         raise ValueError("C2 requires the exact unmasked gold/B1/B6 set")
+    if arm == "R1":
+        paired_noise_contract(rows)
     spec = config["warm_start_spec"]
-    parent = "v20-f1-b-01" if arm == "C3" else "v20-i13-lr-b-01"
+    parent = {"C3": "v20-f1-b-01", "R1": "v20-i18-seg01"}.get(arm, "v20-i13-lr-b-01")
     if spec.get("job") != parent or spec.get("alpha") != 1:
         raise ValueError("Wrong v21 initialization")
     if arm == "C3" and spec.get("adapter_directory") != "epoch-006/fit/adapter":
@@ -99,8 +133,8 @@ def recipe(config, rows):
         or config["controller"].get("timeout") != 30
     ):
         raise ValueError("Wrong base or inference watchdog")
-    if not 0 < config.get("hard_wall_seconds", 0) <= 28800:
-        raise ValueError("Arm exceeds its eight-hour cap")
+    if not 0 < config.get("hard_wall_seconds", 0) <= expected["attempt_cap_seconds"]:
+        raise ValueError("Arm exceeds its registered time cap")
     return {
         "epochs": 1,
         "stop_loss": None,
