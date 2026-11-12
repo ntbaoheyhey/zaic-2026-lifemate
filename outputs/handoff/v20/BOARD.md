@@ -598,3 +598,7 @@ I25 LAUNCHED privately onacc12 with exact I24 source/order/initialization and se
 DECIDED v20.10: retain pending I22/S3 audio gates after exact sealed-source history contract check;152rows/382historical user turns preserve item and native-message identity under gold substitution,while independent ASR sentinels override every user transcript. No rendering fix or new inference. Evidence:work/v2010-audio-contract/decision.json.
 
 This can change decision a distinct guarded data-order recipe: inspect existing S1/S2/S4 loss traces and sealed source order around their shared576-source stop. Determine whether the loss guard sees a source-distribution transition rather than assuming optimizer collapse. No guard relaxation,new model inference or re-audit of frozen data;close if prior evidence already resolves the mechanism.
+
+DECIDED v20.10: no data-order pilot from retained576-source stops;source shuffling is exact and each arm independently fails H20 with6timeouts. Source-group reweighting is descriptive only and cannot revise the loss guard. Preserve all stopped runs and active S3/I22/I23/I24/I25. Evidence:work/v2010-loss-order/decision.json.
+
+This can change decision whether ASR or agent behavior is the larger audio bottleneck: locate any already-computed same-checkpoint A152 gold predictions,then assess a bounded paired gold diagnostic using retained audio outcomes. No repeated inference,public inputs,controller changes or attribution from disjoint H150/A152 panels. Use this only to choose a concrete subsequent direction.
