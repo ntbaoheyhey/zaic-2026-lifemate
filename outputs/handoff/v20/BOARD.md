@@ -665,4 +665,4 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-r1-selected-a152-01 | LAUNCHED 15:59;acc12;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-selected-a152-01/launch/privacy.json |
 | v21-c2-selected-a152-01 | LAUNCHED 16:01;acc15;cap1.5h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-selected-a152-01/launch/privacy.json |
 | v21-g3-lite-data | READY conditional6941 rows/5396 G2+1545gold;all cached bytes;public gate13Nov;no launch | outputs/handoff/v20/v21-g3-lite-data-01/manifest.json |
-| v21-solution2-cuda20-02 | PREPARED acc11;staging dependency fixed;1861tests/Ruff pass;20unstarted samples;1h cap | work/v21/cuda20-retry-readiness.json |
+| v21-solution2-cuda20-02 | LAUNCHED 16:11;acc11;cap1h;exact checkpoint/source preserved | outputs/kaggle/v21-solution2-cuda20-02/launch/privacy.json |
