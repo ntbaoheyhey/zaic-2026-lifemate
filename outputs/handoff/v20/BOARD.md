@@ -659,3 +659,4 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-seg02 | ERROR HF XetHTTP500 before training;0new sources;0.142167GPUh;retry requires bounded wrapper handling and charged setup | outputs/kaggle/v21-c2-seg02/collected/collection.json |
 | v21-solution2-cuda20-01 | LAUNCHED 15:47;acc11;cap1h;exact checkpoint/source preserved | outputs/kaggle/v21-solution2-cuda20-01/launch/privacy.json |
 | v21-c1-probe-recovery-03 | LAUNCHED 15:53;acc17;cap1.0h;exact checkpoint/source preserved | outputs/kaggle/v21-c1-probe-recovery-03/launch/privacy.json |
+| v21-c2-seg02-r02 | PREPARED acc9;cap 3.5000h;exact retained cursor/checkpoint;1860 tests and Ruff pass | kaggle/jobs/v21-c2-seg02-r02/cpu-preflight.json |

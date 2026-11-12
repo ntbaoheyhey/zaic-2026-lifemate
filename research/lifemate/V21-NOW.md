@@ -5,8 +5,8 @@ P1 DONE:I22 alpha0.5=28.143275/alpha0.7=34.251775;I15 alpha0.7=31.100146;none>=3
 P2 C1 recovery03/C2seg02r02 prepared;full suite running;C3 at480 H20=37.5/0timeouts CONTINUE;best42.833333 at240.
 P3 R1 at208 sources:H20=63.166667/2timeouts;cached ASR20=40/0timeouts;CONTINUE on new account,acc1 quota1.359h.
 P5 Docker runtime +3official inputs structure smoke PASS offline;no production weights;await promotedmodel/CUDA20parity.
-Next:launch acc17:v21-c1-probe-recovery-03 <= 1.0000h -> outputs/kaggle/v21-c1-probe-recovery-03;next check 16:08VN;CUDA20check16:02VN.
+Next:launch acc9:v21-c2-seg02-r02 <= 3.5000h -> outputs/kaggle/v21-c2-seg02-r02;next check 16:09VN;CUDA20check16:02VN.
 Waiting user: none; public files require user portal upload after validation.
 BEST a035 public32.65/A15235.093463 unchanged;disk100.8GiB;runtime image retained;cache prune reclaimed0B.
 On track with section5? no:14:30 public deadline missed;I22 S2FAIL closes handoff;P3 data and P5 CPU checks done;P2 continues.
-Updated 2026-11-12T15:53:05.496778+07:00
+Updated 2026-11-12T15:53:05.589613+07:00
