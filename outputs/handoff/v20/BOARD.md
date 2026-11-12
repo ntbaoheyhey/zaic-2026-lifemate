@@ -653,7 +653,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-r1-seg01 | COMPLETE 208 sources;H20 63.166667/2 timeouts/0 errors;CONTINUE;1.061260 GPUh | outputs/handoff/v20/v21-r1-seg01-verdict/report.json |
 
 | v21-entity-repair | CLOSED offline0/286 calls change;below5call A152 trigger | work/v21/entity-scan.json |
-| v21-c3-seg02 | LAUNCHED15:00; acc10;exact C3 cursor240/optimizer resume;H20 selection;8h cumulative cap | kaggle/jobs/v21-c3-seg02/preflight.json |
+| v21-c3-seg02 | COMPLETE 480 sources;H20 37.500000/0 timeouts/0 errors;CONTINUE;0.606628 GPUh | outputs/handoff/v20/v21-c3-seg02-verdict/report.json |
 | v21-c1-probe-recovery-01 | ERROR invalid ERROR-parent mount;0.006298GPUh;0new probe outputs;stream same checkpoint for diagnosed retry | outputs/kaggle/v21-c1-probe-recovery-01/collected/collection.json |
 | v21-c1-probe-recovery-02 | ERROR bootstrap rejected inference-only training_seconds0;0new probe samples;0.005201GPUh;third attempt needs tested exception | outputs/kaggle/v21-c1-probe-recovery-02/collected/collection.json |
 | v21-c2-seg02 | ERROR HF XetHTTP500 before training;0new sources;0.142167GPUh;retry requires bounded wrapper handling and charged setup | outputs/kaggle/v21-c2-seg02/collected/collection.json |
