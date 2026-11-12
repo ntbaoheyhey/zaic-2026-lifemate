@@ -645,7 +645,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-i15-a070-a152-01 | COMPLETE A15231.100146/8timeouts/0errors;NO PUBLIC below34.4;0.876260GPUh | outputs/handoff/v20/v21-i15-a070-a152-01-verdict/report.json |
 | v21-i22-public-p0-r02 | LAUNCHED 13:46; P0 prereg:I22 A15235.753968;diagnosed ASR metadata retry;acc15;4h | work/v21/inference-prepared.json |
 | v21-i22-public-p1-r02 | LAUNCHED 13:47; P0 prereg:I22 A15235.753968;diagnosed ASR metadata retry;acc16;4h | work/v21/inference-prepared.json |
-| v21-c1-seg01-r02 | LAUNCHED 14:05; READY acc17;1676sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
+| v21-c1-seg01-r02 | ERROR after240sources;checkpoint retained;H20 process reap diagnosis;0.569046GPUh | outputs/kaggle/v21-c1-seg01-r02/collected/collection.json |
 | v21-c2-seg01-r02 | LAUNCHED 14:06; READY acc9;1178sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
 | v21-c3-seg01-r02 | LAUNCHED 14:11; READY acc10;3163sources;T100 ancestry repaired;240-source local probe;8h arm cap | work/v21/p2-ancestry-readiness.json |
 | v21-R1-data | DONE2282rows;1141clean/1141noisy;2numeric-loss exclusions;402dev ancestors excluded | outputs/handoff/v20/v21-noisy-pairs-01/report.json |
