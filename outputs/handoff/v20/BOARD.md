@@ -564,3 +564,9 @@ DECIDED v20.6: prepare controlled I23 training-time head freeze after primary ev
 DECIDED v20.10: S3 epoch1 completes1282sources and final guardCONTINUE:H20=54.0/0timeouts/0errors;4.889112h charged,11199seconds remain. Prepare full clean epoch verdict using20retained+130newgold+152audio;no repeated inference or second epoch before actual gate and feasible budget. Evidence:outputs/handoff/v20/s3-seg02-verdict/report.json.
 
 S3 epoch1 evaluation LAUNCHED acc15;20retained+130newgold+152audio;3h segment/8h arm;private/group/access verified. Evidence:outputs/kaggle/v20-s3-epoch01-eval-01/launch/privacy.json.
+
+This can change decision I22 public handoff: confirm the existing retained-snapshot scorer and public-reference validation recognize I22-I18 while preserving training STOP/G3 ineligibility. Reuse existing source/tests;no new inference or public inputs before its actual complete verdict.
+
+DECIDED v20.10: use the already-implemented I22 retained-snapshot public path only after actual full PASS;no new code or inference. Preserve I18 STOP,G3 ineligibility and all public gates. Evidence:work/v2010-i22/public-handoff.json.
+
+DECIDED v20.10: I23 runtime ready after1801tests/43optional skips,Ruff,4CPU Torch tests and153sealed pins;training8c34154 merged. Launch acc17/v20-i23-seg01<=4h after live idle/quota/input/claim checks;only head trainability changes from retained S1. Preserve all guards and fixed pilot/G1/public gates. Evidence:work/v2010-output-head/runtime-readiness.json.
