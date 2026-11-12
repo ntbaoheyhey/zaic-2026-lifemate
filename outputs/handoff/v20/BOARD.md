@@ -688,7 +688,7 @@ This can change decision I22 public recovery: compare ASR2 staging with the meas
 | v21-c2-c480-a152-01 | COMPLETE A15240.288743/5timeouts/0errors;PUBLIC eligible,S2pending;0.786481GPUh | outputs/handoff/v20/v21-c2-c480-a152-01-verdict/report.json |
 | v21-c2-c480-a070-a152-01 | COMPLETE A15238.783939/5timeouts/0errors;PUBLIC eligible,S2pending;0.786851GPUh | outputs/handoff/v20/v21-c2-c480-a070-a152-01-verdict/report.json |
 | v21-c3-seg06 | COMPLETE 1440 sources;H20 44.500000/2 timeouts/0 errors;CONTINUE;0.749387 GPUh | outputs/handoff/v20/v21-c3-seg06-verdict/report.json |
-| v21-c3-c1200-a152-01 | LAUNCHED 19:39;acc2;cap1.4h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-c1200-a152-01/launch/privacy.json |
+| v21-c3-c1200-a152-01 | COMPLETE A15228.750000/3timeouts/0errors;NO PUBLIC below34.4;0.757837GPUh | outputs/handoff/v20/v21-c3-c1200-a152-01-verdict/report.json |
 | v21-c3-c1200-a070-a152-01 | LAUNCHED 19:37;acc7;cap1.3h;exact checkpoint/source preserved | outputs/kaggle/v21-c3-c1200-a070-a152-01/launch/privacy.json |
 | v21-r1-seg04 | LAUNCHED 19:58;acc14;cap0.8833333333333333h;exact checkpoint/source preserved | outputs/kaggle/v21-r1-seg04/launch/privacy.json |
 | v21-c2-c480-public-p0-01 | LAUNCHED 20:04;acc5;cap2.1h;exact checkpoint/source preserved | outputs/kaggle/v21-c2-c480-public-p0-01/launch/privacy.json |
