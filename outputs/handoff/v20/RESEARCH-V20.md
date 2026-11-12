@@ -369,3 +369,9 @@ I21 CPU result:127of294sources passed the preregistered mechanical screen;the fi
 The [official BF16 card/config](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512-BF16) advertises3.4Blanguage plus0.4Bvision and a distinct multimodal architecture/native protocol. Rounded size does not establish exact eligibility. The [official release](https://mistral.ai/news/mistral-3/) is2December2025/Apache2.0.
 
 → Does not change:base,ASR,training or GPU queue. No new native runtime or GPU pilot without concrete comparable tool-use evidence. This is a priority rejection,not a model quality FAIL. No weights downloaded or count audit repeated. Evidence:work/v2010-ministral-direction/decision.json.
+
+## R-2.15 — Preserve the vocabulary head during fitting
+
+[PEFT](https://huggingface.co/docs/peft/main/package_reference/lora) excludes the output layer from its all-linear shorthand;our explicit module selection includes it. [Han et al.](https://arxiv.org/html/2610.09835v1), TableA17, measure higher forgetting with released full heads in two small Korean models;their head parameterization and rates differ from our rank64 factors. Table7 cautions against post-hoc head removal. [Zuo et al.](https://arxiv.org/html/2610.34756v1), Table1, find selective-QKV gains on reasoning tasks,not a head-specific result. Our F1 fitPASS is counter-evidence to universal harm.
+
+→ Changes: prepare I23 from base,freezing only the zero-initialized head factors;reuse S1 input/order,LR1e-4,batch16 and unchanged guard. First800sources,<=4h,H20>=40/0errors/<=4timeouts and actualCONTINUE before development. No post-hoc reset,G1/public bypass or changes to active S3/I22. Sources:v2010-head-peft-lora,v2010-head-han2026,v2010-head-adaptive2026.

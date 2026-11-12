@@ -192,3 +192,11 @@ Ceiling: speculative+5audio points;the small gold probe does not establish an au
 Cheapest test: CPU snapshot/provenance/initial-state/renderer identity and exact20-output reuse;then one inference-only run with130new gold and152audio,unchanged ASR2/I10/nativeJSON/30seconds/16384context.
 Pass rule: complete H150>=60 and A152>=34.393463 with0execution errors;public promotion/replication/S2 rules remain. No training continuation or G3 authority,even if inference passes;do not rerun the20retained predictions.
 GPU-h:CPU0;conditional<=2.5 including setup/merge/inference. Preserve I18 STOP,all outputs,and actual-call accounting. USER PRE-APPROVED v20.6.
+
+## I23 — Preserve the base vocabulary head during guarded fitting
+Idea: freeze both lm_head LoRA factors from normal zero-update initialization;train the same body adapters to test a distinct stability mechanism.
+Evidence: v2010-head-peft-lora;v2010-head-han2026/TableA17 and Table7;v2010-head-adaptive2026/Table1. S1 STOP at576/H20=25.25 remains;F1 PASS cautions against a universal head-failure claim.
+Ceiling: speculative+10points if preservation enables a full fit;no local causal or quality evidence. Below S3/I22 completion.
+Cheapest test: CPU identical initial logits/body seeds,head immutability and exact S1 source/recipe parity;then first800sources from base,LR1e-4/batch16/rank64/all-turn/nativeJSON/I10,unchanged800/200loss/H20guard.
+Pass rule: complete800sources,actual guardCONTINUE,H20>=40,zero execution errors and<=4timeouts;only then bounded full-fit continuation. Fixed G1H150>=60/A152>=34.393463 and public/S2 remain.
+GPU-h:<=4pilot including setup/train/save/probe;<=12total only after pilotPASS. Do not resume stopped S1/I18 or reset a learned head. USER PRE-APPROVED v20.6.

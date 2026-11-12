@@ -556,3 +556,9 @@ This can change decision a measured inference candidate: evaluate the retained I
 DECIDED v20.10: I22 snapshot runtime ready after1796tests/41skips,Ruff and977sealed pins. Launch acc16/v20-i22-heldout-01<=2.5h after actual source/live quota/inventory checks;reuse20prior outcomes,130new gold/152audio,keep I18 STOP and G3 ineligible. Evidence:work/v2010-i22/runtime-readiness.json.
 
 This can change decision a distinct output-head stability pilot: inspect whether our custom all-linear target set trains the tied vocabulary head that standard PEFT all-linear excludes. Compare primary-source evidence and existing adapter contracts before any ablation or training;preserve I22,S3,all guards and native inference limits. No repeated model inference or frozen-data audit.
+
+| I23 frozen output head | Head preservation may stabilize body fitting | 800sources/CONTINUE/H20>=40/0errors/<=4timeouts;G1 unchanged | 4pilot,12total afterPASS | CPU REGISTERED;from base;only head trainability changes;S3/I22 priority |
+
+DECIDED v20.6: prepare controlled I23 training-time head freeze after primary evidence. Keep zero-initialized head factors in saved adapter shape for I10 compatibility;CPU parity before GPU. Evidence:work/v2010-output-head/decision.json.
+
+DECIDED v20.10: S3 epoch1 completes1282sources and final guardCONTINUE:H20=54.0/0timeouts/0errors;4.889112h charged,11199seconds remain. Prepare full clean epoch verdict using20retained+130newgold+152audio;no repeated inference or second epoch before actual gate and feasible budget. Evidence:outputs/handoff/v20/s3-seg02-verdict/report.json.
