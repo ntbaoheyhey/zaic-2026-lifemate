@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib.metadata
 import json
 import os
@@ -11,6 +12,11 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+if os.environ.get("LIFEMATE_OFFLINE_ENFORCE") == "1":
+    from v21_offline_guard import install
+
+    install()
 
 from submission_entrypoint import input_layout, runtime_config, runtime_root
 from submission_runtime import HardWatchdog, run_guarded_samples
@@ -36,7 +42,7 @@ def contained(root, name):
     return path
 
 
-def verify_release(directory, *, weights=True):
+def verify_release(directory, *, weights=True, qualification_only=False):
     directory = Path(directory).resolve()
     release = json.loads((directory / "release.json").read_text())
     if (
@@ -55,7 +61,20 @@ def verify_release(directory, *, weights=True):
         raise ValueError("Run the entrypoint from the verified release package")
     if not weights:
         return release, None
-    if release.get("status") != "sealed" or not release.get("best_id"):
+    if qualification_only:
+        contract = release.get("qualification", {})
+        if (
+            release.get("status") != "cuda-qualification"
+            or release.get("best_id") is not None
+            or contract.get("samples") != 20
+            or contract.get("split") != "public_test"
+            or contract.get("promotion") is not False
+            or contract.get("training") is not False
+            or contract.get("model_spec_sha256") != release.get("model_spec_sha256")
+            or not re.fullmatch(r"[a-f0-9]{64}", contract.get("ids_sha256", ""))
+        ):
+            raise ValueError("Require a pinned, nonshipping CUDA20 qualification")
+    elif release.get("status") != "sealed" or not release.get("best_id"):
         raise ValueError("Release has no sealed promoted BEST weights")
     spec_path = contained(directory, "model-spec.json")
     if sha(spec_path) != release["model_spec_sha256"]:
@@ -136,17 +155,36 @@ def check_runtime(release):
             raise ValueError("Release dependency differs from measurement: " + name)
 
 
-def run(directory, input_directory, output, *, split=None, structure_only=False):
+def run(
+    directory,
+    input_directory,
+    output,
+    *,
+    split=None,
+    structure_only=False,
+    qualification_only=False,
+):
     os.environ.update(
         HF_HUB_OFFLINE="1", TRANSFORMERS_OFFLINE="1", TOKENIZERS_PARALLELISM="false"
     )
-    release, spec = verify_release(directory, weights=not structure_only)
+    if qualification_only and structure_only:
+        raise ValueError("CUDA qualification cannot use a structural smoke")
+    release, spec = verify_release(
+        directory, weights=not structure_only, qualification_only=qualification_only
+    )
     input_directory, output = Path(input_directory).resolve(), Path(output).resolve()
     if output.is_relative_to(input_directory):
         raise ValueError("Output must be outside the official input")
     layout = input_layout(input_directory, split)
     root = runtime_root(layout, output.parent / ".runtime-input")
     rows = visible_rows(layout, root, limit=3 if structure_only else None)
+    if qualification_only and (
+        layout["split"] != "public_test"
+        or len(rows) != 20
+        or hashlib.sha256("\n".join(row["id"] for row in rows).encode()).hexdigest()
+        != release["qualification"]["ids_sha256"]
+    ):
+        raise ValueError("CUDA qualification requires exactly its pinned20public IDs")
     if structure_only:
         if len(rows) != 3:
             raise ValueError("CPU structural smoke requires three input samples")
@@ -172,6 +210,7 @@ def run(directory, input_directory, output, *, split=None, structure_only=False)
         "release_sha256": sha(Path(directory) / "release.json"),
         "spec_sha256": release["model_spec_sha256"],
         "best_id": release["best_id"],
+        "qualification_only": qualification_only,
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     with RunStore(output, metadata, ids, resume=False) as store:
@@ -193,6 +232,7 @@ def main():
     parser.add_argument("--output", type=Path, default=Path("/result/submission.jsonl"))
     parser.add_argument("--split", choices=("train", "public_test", "private_test"))
     parser.add_argument("--structure-only", action="store_true")
+    parser.add_argument("--qualification-only", action="store_true")
     args = parser.parse_args()
     if args.input is None:
         parser.error("Set --input or LIFEMATE_DATA_ROOT")
@@ -204,6 +244,7 @@ def main():
                 args.output,
                 split=args.split,
                 structure_only=args.structure_only,
+                qualification_only=args.qualification_only,
             )
         )
     )

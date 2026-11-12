@@ -1,4 +1,7 @@
+import hashlib
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -124,3 +127,87 @@ class ReleaseTests(unittest.TestCase):
             self.assertIsNone(settings["fewshot"])
             self.assertEqual(len(run.call_args.args[0]), 3)
             self.assertFalse(store.call_args.kwargs["resume"])
+
+    def test_qualification_only_runs_exact_twenty_public_ids(self):
+        with tempfile.TemporaryDirectory() as d:
+            root, rows = self.fixture(d)
+            rows = [{**rows[i % 3], "id": f"sample_{i}"} for i in range(20)]
+            path = root / "public_test.jsonl"
+            path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+            (Path(d) / "release.json").write_text("{}")
+            contract = {
+                "ids_sha256": hashlib.sha256(
+                    "\n".join(r["id"] for r in rows).encode()
+                ).hexdigest()
+            }
+            meta = {
+                "best_id": None,
+                "model_spec_sha256": "a" * 64,
+                "qualification": contract,
+            }
+            with (
+                patch.object(
+                    release, "verify_release", return_value=(meta, {"controller": {}})
+                ) as verify,
+                patch.object(release, "check_runtime") as runtime,
+                patch.object(release, "HardWatchdog") as watchdog,
+                patch.object(release, "RunStore"),
+                patch.object(release, "run_guarded_samples") as run,
+            ):
+                watchdog.return_value.load_seconds = []
+                release.run(d, root, Path(d) / "out.jsonl", qualification_only=True)
+                self.assertTrue(verify.call_args.kwargs["qualification_only"])
+                self.assertEqual(len(run.call_args.args[0]), 20)
+                runtime.reset_mock()
+                rows[0]["id"] = "changed_selection"
+                path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+                with self.assertRaisesRegex(ValueError, "pinned20"):
+                    release.run(d, root, Path(d) / "out.jsonl", qualification_only=True)
+                runtime.assert_not_called()
+
+    def test_candidate_cannot_use_the_shipping_entrypoint(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            script = root / "package/scripts/v21_release.py"
+            script.parent.mkdir(parents=True)
+            script.write_text("# candidate")
+            meta = {
+                "format": "v21-solution2",
+                "base_model": release.BASE,
+                "inference_transform": release.TRANSFORM,
+                "watchdog_seconds": 30,
+                "context_limit": 16384,
+                "status": "cuda-qualification",
+                "best_id": None,
+                "source_sha256": {
+                    "package/scripts/v21_release.py": release.sha(script)
+                },
+            }
+            (root / "release.json").write_text(json.dumps(meta))
+            with patch.object(release, "__file__", str(script)):
+                with self.assertRaisesRegex(ValueError, "promoted BEST"):
+                    release.verify_release(root)
+                with self.assertRaisesRegex(ValueError, "nonshipping"):
+                    release.verify_release(root, qualification_only=True)
+
+    def test_offline_guard_blocks_internet_without_disabling_local_ipc(self):
+        code = """
+import socket
+from v21_offline_guard import install
+install()
+for method in ('connect', 'connect_ex'):
+    with socket.socket() as sock:
+        try:
+            getattr(sock, method)(('127.0.0.1', 9))
+        except PermissionError:
+            pass
+        else:
+            raise AssertionError('Internet connection allowed')
+left, right = socket.socketpair()
+left.sendall(b'ipc'); assert right.recv(3) == b'ipc'
+left.close(); right.close()
+"""
+        result = subprocess.run(
+            [sys.executable, "-c", code], check=False, capture_output=True, text=True
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
