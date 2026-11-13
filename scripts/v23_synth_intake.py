@@ -27,7 +27,12 @@ def sha(path):
 
 
 def text_key(row):
-    text = next(m["content"] for m in reversed(row["messages"]) if m["role"] == "user")
+    text = next(
+        (m.get("content") for m in reversed(row["messages"]) if m["role"] == "user"),
+        None,
+    )
+    if not isinstance(text, str):
+        raise TypeError("Missing user request text")
     text = text.removeprefix(CURRENT_PREFIX)
     return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold()))
 
@@ -281,7 +286,14 @@ def intake(repo, root, tokenizer_path, max_tokens):
                 files_sha256={p.name: sha(p) for p in destination.glob("*.jsonl")},
             )
             reference.update(text_key(row) for row in clean)
-        except (ValueError, KeyError, TypeError, OSError) as error:
+        except (
+            ValueError,
+            KeyError,
+            TypeError,
+            OSError,
+            AttributeError,
+            IndexError,
+        ) as error:
             report.update(status="REJECTED", reason=str(error))
             with locked(bus / "A2C.json"):
                 reply = json.loads((bus / "A2C.json").read_text())

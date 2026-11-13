@@ -16,6 +16,10 @@ from v23_synth_intake import (
 
 
 class SynthIntakeTests(unittest.TestCase):
+    def test_missing_request_is_a_batch_rejection(self):
+        with self.assertRaisesRegex(TypeError, "Missing user"):
+            text_key({"messages": [{"role": "assistant", "content": ""}]})
+
     def setUp(self):
         self.spec = {"name": "grocery.search", "parameters": {"type": "object"}}
         self.catalog = {self.spec["name"]: self.spec}
