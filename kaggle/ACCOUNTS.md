@@ -1,3 +1,17 @@
+# Kaggle account pool — acc21 authorized, 13 November 2026
+
+The user supplied 14 token occurrences across the current account-addition messages.
+There are nine unique tokens: eight match existing accounts, and one authenticates
+as a distinct new account, acc21. All 21 pool identities were checked live and are
+distinct. The four ignored account maps are synchronized. Credentials remain in
+0700 directories with 0600 token files outside Git.
+
+Acc21 had 24.509935 GPU hours available before its private, no-data CUDA/Internet
+probe. Runtime readiness remains pending collection; authentication and quota alone
+do not establish GPU readiness. Existing accounts and their jobs are preserved.
+The shared selector and poller now accept acc21; seven targeted tests and Ruff pass.
+Registration evidence: `outputs/handoff/v22/account-pool-addition-20261113.json`.
+
 # Kaggle account pool — acc17 authorized, 11 November 2026
 
 The newest user credential is a distinct seventeenth authenticated account. At22:33VN acc17 has30GPUh/0reserved;credentials remain outside Git with0700directory/0600token. Shared selector/poller integration passes1708tests/35skips and Ruff. Its private no-data CUDA/Internet probe completed and passed at23:00VN:T4x2,tensor operation and Internet verified,competition-group Editor confirmed. Probe cost0.0080025GPUh<=0.1;remaining29.9919975h. Preserve its existing CPU-only draft;do not repeat the probe. One job/account and per-source private access checks remain unchanged. Evidence:work/v208-account-17/registration.json,integration.json.
