@@ -10,6 +10,22 @@ import sys
 import time
 from pathlib import Path
 
+ASR2_SHA256 = "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf"
+
+
+def mounted_asr2(inputs):
+    """Accept the same pinned tensors from a dataset or the original notebook."""
+    matches = []
+    for name in ("v22-asr2-301ea95a.safetensors", "model.safetensors"):
+        for path in Path(inputs).rglob(name):
+            with path.open("rb") as handle:
+                actual = hashlib.file_digest(handle, "sha256").hexdigest()
+            if actual == ASR2_SHA256:
+                matches.append(path)
+    if len(matches) != 1:
+        raise ValueError("Require one exact pinned ASR2 checkpoint")
+    return matches[0]
+
 
 def candidate_command(root, candidate, pins, gpu, output, seconds):
     from v22_asr_train import RECIPES
@@ -61,14 +77,7 @@ def run(root, candidates, max_seconds=14000):
             if hashlib.file_digest(handle, "sha256").hexdigest() != digest:
                 raise ValueError(f"Bundle hash mismatch: {name}")
     if "Q-X" in candidates:
-        matches = list(Path("/kaggle/input").rglob("v22-asr2-301ea95a.safetensors"))
-        if len(matches) != 1:
-            raise ValueError("Require one pinned ASR2 model")
-        with matches[0].open("rb") as handle:
-            actual = hashlib.file_digest(handle, "sha256").hexdigest()
-        if actual != "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf":
-            raise ValueError("ASR2 checkpoint hash mismatch")
-        (root / "asr2/model.safetensors").symlink_to(matches[0])
+        (root / "asr2/model.safetensors").symlink_to(mounted_asr2("/kaggle/input"))
     output = Path("/kaggle/working/asr-screen")
     output.mkdir(exist_ok=True)
     running = []
