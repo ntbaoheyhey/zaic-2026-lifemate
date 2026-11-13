@@ -13,6 +13,28 @@ from c_analyze_gold import analyze
 from c_asr_common import lexicons, load_transcripts, read_jsonl
 from c_asr_fixes import apply_fix, merge_catalogs, visible_context
 from c_asr_fusion import fusion_context
+from c_probe_receipts import (
+    file_hash,
+    registered_request,
+    validate_identity,
+    validated_transcripts,
+)
+
+
+def validate_context_receipt(args):
+    if not (
+        args.candidate_transcripts and args.control_transcripts and args.probe_receipt
+    ):
+        raise ValueError(
+            "Context scoring requires candidate, paired off and GPU receipt"
+        )
+    runtime = json.loads(args.probe_receipt.read_text())
+    request = registered_request(args.request_file, "C5-context-bias534-v1")
+    identity = validate_identity(runtime, request, context=True)
+    manifest = read_jsonl(args.manifest)
+    validated_transcripts(args.candidate_transcripts, runtime["context_bias"], manifest)
+    validated_transcripts(args.control_transcripts, runtime["off"], manifest)
+    return identity | {"runtime_receipt_sha256": file_hash(args.probe_receipt)}
 
 
 def assess(baseline, candidate):
@@ -36,6 +58,7 @@ def evaluate(args):
     output = c / f"c5-{args.flag}-{args.name}.json"
     if output.exists():
         raise ValueError("Never overwrite a completed candidate measurement")
+    identity = validate_context_receipt(args) if args.flag == "context_bias" else None
     data = args.data_root
     train_rows = read_jsonl(data / "train/train.jsonl")
     train = {r["id"]: r for r in train_rows}
@@ -143,6 +166,7 @@ def evaluate(args):
         "source_manifest": str(args.manifest),
         "candidate_transcripts_retained": bool(args.candidate_transcripts),
         "paired_control": paired,
+        "probe_identity": identity,
         "source_sha256": {
             str(p): hashlib.sha256(p.read_bytes()).hexdigest()
             for p in [
@@ -188,6 +212,10 @@ def main():
     )
     p.add_argument("--candidate-transcripts", type=Path)
     p.add_argument("--control-transcripts", type=Path)
+    p.add_argument("--probe-receipt", type=Path)
+    p.add_argument(
+        "--request-file", type=Path, default=Path("outputs/handoff/v22/C2B.json")
+    )
     p.add_argument("--secondary-transcripts", type=Path)
     p.add_argument(
         "--manifest",

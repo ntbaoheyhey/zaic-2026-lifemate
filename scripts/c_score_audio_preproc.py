@@ -8,9 +8,14 @@ import json
 from pathlib import Path
 
 from c_analyze_gold import analyze
-from c_asr_common import lexicons, load_transcripts, read_jsonl
+from c_asr_common import lexicons, read_jsonl
 from c_audio_preproc import VARIANTS
 from c_eval_text_fix import assess
+from c_probe_receipts import (
+    registered_request,
+    validate_identity,
+    validated_transcripts,
+)
 
 
 def keep_checks(control, candidate, added_seconds):
@@ -57,6 +62,9 @@ def main():
     p.add_argument("--probe", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
     p.add_argument(
+        "--request-file", type=Path, default=Path("outputs/handoff/v22/C2B.json")
+    )
+    p.add_argument(
         "--allow-partial",
         action="store_true",
         help="After B confirms the run ended, score only complete receipted variants with a paired control",
@@ -71,6 +79,9 @@ def main():
     if args.output.exists():
         raise ValueError("Never overwrite completed C1b scoring")
     runtime = json.loads((args.probe / "metrics.json").read_text())
+    identity = validate_identity(
+        runtime, registered_request(args.request_file, "C1b-preproc534-v1")
+    )
     variants = completed_variants(runtime, allow_partial=args.allow_partial)
     retained = json.loads(args.baseline_summary.read_text())
     source = retained["sources"][args.baseline_model]
@@ -98,14 +109,9 @@ def main():
                 "Runtime timing coverage must match all development sources"
             )
         path = args.probe / f"{variant}-transcripts.jsonl"
-        if (
-            hashlib.sha256(path.read_bytes()).hexdigest()
-            != runtime["variants"][variant]["sha256"]
-        ):
-            raise ValueError("Returned transcript differs from its GPU receipt")
         metric, _ = analyze(
             dev,
-            load_transcripts(path),
+            validated_transcripts(path, runtime["variants"][variant], dev),
             train,
             lex,
             variant,
@@ -146,6 +152,7 @@ def main():
         if runtime.get("status") == "complete" and set(variants) == set(VARIANTS)
         else "partial",
         "unmeasured_variants": [v for v in VARIANTS if v not in measured],
+        "probe_identity": identity,
         "runtime_receipt_sha256": hashlib.sha256(
             (args.probe / "metrics.json").read_bytes()
         ).hexdigest(),
