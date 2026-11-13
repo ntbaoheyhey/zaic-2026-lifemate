@@ -574,6 +574,14 @@ def generate(args):
                 row = make_row(
                     CATALOG, banks, app, sid, seed, templates, with_availability=True
                 )
+            if (
+                getattr(args, "status_guard", False)
+                and family == "conditions"
+                and banks[app].get("status_guard")
+            ):
+                from c_synth_status_guard import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -721,6 +729,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--status-guard",
+        action="store_true",
+        help="Ground conditional cancellation, returns and session closure in observed status",
+    )
     p.add_argument(
         "--budget-availability",
         action="store_true",
