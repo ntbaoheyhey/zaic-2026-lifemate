@@ -8,7 +8,9 @@ import copy
 import json
 from pathlib import Path
 
-from v22_jobs import seal
+from v22_assets import expand_assets, externalize
+from v22_jobs import digest, seal
+from v22_prepare import selected_asr
 from v22_training import fingerprint, probe_stop, sha
 
 
@@ -31,8 +33,7 @@ def continuation(parent_plan, collected, job):
         or record["state"]["fingerprint"] != expected
         or receipt["next_position"] != position
         or any(record["state"][key] != value for key, value in position.items())
-        or sha(checkpoint / "training.json")
-        != receipt["files_sha256"]["training.json"]
+        or sha(checkpoint / "training.json") != receipt["files_sha256"]["training.json"]
     ):
         raise ValueError("Parent recipe, data or exact cursor changed")
     history = list(config.get("prior_probes", []))
@@ -66,11 +67,44 @@ def continuation(parent_plan, collected, job):
     return plan
 
 
-def prepare(parent_plan, collected, output):
+def refresh_evaluation_asr(plan, record, metadata, shared_inputs=None):
+    """Replace evaluation ASR metadata while keeping exact training state fixed."""
+    shared = bool(plan.get("external_assets"))
+    if shared and shared_inputs is None:
+        raise ValueError("Provide the pinned shared inputs to replace evaluation ASR")
+    expanded = expand_assets(copy.deepcopy(plan), shared_inputs)
+    payloads = {
+        name: base64.b64decode(value, validate=True)
+        for name, value in expanded["files"].items()
+    }
+    files, spec, asr = selected_asr(
+        payloads, expanded["config"]["evaluation_spec"], record, metadata
+    )
+    expanded["config"].update(evaluation_spec=spec, **asr)
+    expanded["files"] = {
+        name: base64.b64encode(value).decode() for name, value in files.items()
+    }
+    expanded["pins"] = {name: digest(value) for name, value in files.items()}
+    return externalize(expanded, shared_inputs) if shared else expanded
+
+
+def prepare(
+    parent_plan,
+    collected,
+    output,
+    *,
+    asr_record=None,
+    asr_metadata=None,
+    shared_inputs=None,
+):
+    if (asr_record is None) != (asr_metadata is None):
+        raise ValueError("Provide both the selected ASR record and its metadata")
     output = Path(output)
     plan = continuation(
         json.loads(Path(parent_plan).read_text()), collected, output.name
     )
+    if asr_record is not None:
+        plan = refresh_evaluation_asr(plan, asr_record, asr_metadata, shared_inputs)
     worker = base64.b64decode(plan["files"]["scripts/v22_worker.py"])
     report = seal(plan, worker, output)
     report.update(
@@ -89,8 +123,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("parent-plan", "collected", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--asr-record", type=Path)
+    parser.add_argument("--asr-metadata", type=Path)
+    parser.add_argument("--shared-inputs", type=Path)
     args = parser.parse_args()
-    print(json.dumps(prepare(args.parent_plan, args.collected, args.output)))
+    print(
+        json.dumps(
+            prepare(
+                args.parent_plan,
+                args.collected,
+                args.output,
+                asr_record=args.asr_record,
+                asr_metadata=args.asr_metadata,
+                shared_inputs=args.shared_inputs,
+            )
+        )
+    )
 
 
 if __name__ == "__main__":
