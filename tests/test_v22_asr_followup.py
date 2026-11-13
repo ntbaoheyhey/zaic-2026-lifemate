@@ -150,6 +150,27 @@ class FollowupTests(unittest.TestCase):
                 )
             require_completion(root, ("fold0", "fold1"), 2)
 
+    def test_wpm_crossfit_finishes_all_epochs_without_experiment_timer(self):
+        from types import SimpleNamespace
+
+        from v22_asr_train import training_budget_exhausted
+
+        selected = {**recipe(), "candidate": "W-PM", "epochs": 4,
+                    "finish_fixed_epochs": True}
+        runs = commands("source", selected, "crossfit", "out", 43200)
+        for fold, (_, command, env) in enumerate(runs):
+            self.assertIn("--finish-fixed-epochs", command)
+            self.assertEqual(command[command.index("--epochs") + 1], "4")
+            self.assertEqual(command[command.index("--fold") + 1], str(fold))
+            self.assertEqual(env["CUDA_VISIBLE_DEVICES"], str(fold))
+            self.assertNotIn("--resume-checkpoint", command)
+            self.assertNotIn("--lr-multiplier", command)
+        self.assertFalse(training_budget_exhausted(
+            SimpleNamespace(finish_fixed_epochs=True, max_seconds=1), 1000000))
+        self.assertTrue(training_budget_exhausted(SimpleNamespace(max_seconds=1), 2))
+        with self.assertRaises(ValueError):
+            validate(selected, "final", 7200)
+
     def test_preparation_reuses_private_audio_without_copying_weights(self):
         repo = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as temporary:

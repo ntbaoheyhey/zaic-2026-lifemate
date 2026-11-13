@@ -77,7 +77,13 @@ def digest(path):
 def validate(recipe, mode, seconds):
     if mode not in {"crossfit", "final"}:
         raise ValueError("Require a crossfit or final follow-up")
-    cap = 18000 if mode == "crossfit" else 7200
+    finish = recipe.get("finish_fixed_epochs", False)
+    if type(finish) is not bool or (finish and (
+        mode != "crossfit" or recipe["candidate"] != "W-PM" or recipe["epochs"] != 4
+    )):
+        raise ValueError("Uncapped completion is the approved four-epoch W-PM crossfit")
+    # Kaggle's session ceiling is not an experiment stopping rule.
+    cap = 43200 if finish else (18000 if mode == "crossfit" else 7200)
     if not 900 <= seconds <= cap:
         raise ValueError("Follow-up exceeds its physical GPU-hour budget")
     if recipe["candidate"] not in RECIPES or type(recipe["epochs"]) is not int:
@@ -140,6 +146,8 @@ def commands(root, recipe, mode, output, seconds):
         ]
         if fold is not None:
             command += ["--fold", str(fold)]
+        if recipe.get("finish_fixed_epochs", False):
+            command.append("--finish-fixed-epochs")
         if "batch_size" in recipe:
             command += ["--batch-size", str(recipe["batch_size"])]
         if world_size > 1:
@@ -274,7 +282,8 @@ def run(root, seconds):
     output = Path("/kaggle/working/asr-followup")
     output.mkdir(exist_ok=False)
     (output / "recipe.json").write_text(json.dumps(config, indent=2))
-    deadline, running = started + seconds, []
+    deadline = float("inf") if recipe.get("finish_fixed_epochs", False) else started + seconds
+    running = []
     try:
         for name, command, env in commands(root, recipe, mode, output, seconds):
             log = (output / (name + ".log")).open("x")
@@ -439,7 +448,9 @@ for name,encoded in updates.items():
         "recipe": recipe,
         "hard_wall_seconds": seconds,
         "estimate_hours": seconds / 3600,
-        "physical_gpu_hour_cap": seconds * 2 / 3600,
+        "physical_gpu_hour_cap": None if recipe.get("finish_fixed_epochs", False) else seconds * 2 / 3600,
+        "experiment_time_cap_seconds": None if recipe.get("finish_fixed_epochs", False) else seconds,
+        "platform_session_limit_seconds": seconds,
         "source_dataset": json.loads(
             (parent / "kernel/kernel-metadata.json").read_text()
         )["dataset_sources"][0],

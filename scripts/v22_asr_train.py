@@ -39,6 +39,10 @@ def evaluation_epoch(mode, epoch, epochs):
     return mode == "screen" or epoch == epochs
 
 
+def training_budget_exhausted(args, elapsed):
+    return not getattr(args, "finish_fixed_epochs", False) and elapsed > args.max_seconds
+
+
 def select_records(rows, mode="screen", fold=None):
     if mode == "screen":
         train = [r for r in rows if r["split"] == "ASR_TRAIN"]
@@ -445,7 +449,7 @@ def train_replica(args, parallel):
         "params": sum(p.numel() for p in model.parameters()),
         "trainable_params": sum(p.numel() for p in parameters),
         "gpu": torch.cuda.get_device_name(),
-        "max_seconds": args.max_seconds,
+        "max_seconds": None if getattr(args, "finish_fixed_epochs", False) else args.max_seconds,
         "initial_weights_sha256": initial_weights,
         "train_sources_sha256": hashlib.sha256(
             "\n".join(sorted({r["source_id"] for r in train_rows})).encode()
@@ -485,7 +489,7 @@ def train_replica(args, parallel):
         if not (resume and epoch == first_epoch and resume.get("shuffled", False)):
             order_rng.shuffle(train_rows)
         for start in range(cursor if epoch == first_epoch else 0, len(train_rows), effective_batch):
-            if parallel.flag(time.monotonic() - started > args.max_seconds):
+            if parallel.flag(training_budget_exhausted(args, time.monotonic() - started)):
                 if parallel.primary:
                     if getattr(args, "save_resume", False):
                         from v22_asr_resume import save
@@ -664,6 +668,7 @@ def main():
     parser.add_argument("--save-resume", action="store_true")
     parser.add_argument("--smoke-seconds", type=float, default=600)
     parser.add_argument("--max-seconds", type=float, default=13500)
+    parser.add_argument("--finish-fixed-epochs", action="store_true")
     args = parser.parse_args()
     train(args)
 
