@@ -42,6 +42,7 @@ for p in source.rglob('*'):
     if p.is_dir():target.mkdir(exist_ok=True)
     elif p.is_file():shutil.copyfile(p,target)
 os.environ.update(HF_HUB_DISABLE_XET='1',HF_HUB_DISABLE_TELEMETRY='1',TOKENIZERS_PARALLELISM='false')
+bounded([sys.executable,'-m','pip','uninstall','-y','torchao'])
 bounded([sys.executable,'-m','pip','install','--quiet','--disable-pip-version-check',
     'torch==2.11.0','transformers==5.13.0','peft==0.21.2','accelerate==1.12.0',
     'safetensors==0.8.0','huggingface-hub==1.10.1','tokenizers==0.22.2','numpy==2.1.3','scipy==1.16.3'])
