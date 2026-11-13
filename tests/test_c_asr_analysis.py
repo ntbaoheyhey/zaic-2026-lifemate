@@ -19,7 +19,7 @@ from c_asr_common import (
     span_oracle,
     token_occurrences,
 )
-from c_check_no_public_leak import grams, scan, scan_text
+from c_check_no_public_leak import grams, listening_phrases, scan, scan_text
 
 LEX = {"english": set(), "dialect": set(), "spec": set(), "train": set()}
 
@@ -138,6 +138,48 @@ class LaneCAnalysisTests(unittest.TestCase):
             safe = root / "safe.py"
             safe.write_text("safe")
             self.assertEqual(len(scan([safe, q], set(), quarantine)), 1)
+
+    def test_listening_guard_short_phrases_and_escaped_literals(self):
+        phrases = {"asterharbor", "silver cove"}
+        text = "AsterHarbor near SILVER COVE"
+        self.assertEqual(scan_text(text, set(), phrases)["listening_note_phrases"], 2)
+        escaped = "".join(f"\\u{ord(c):04x}" for c in text)
+        self.assertEqual(
+            scan_text(escaped, set(), phrases)["listening_note_phrases"], 2
+        )
+        self.assertEqual(
+            scan_text("asterharbors", set(), phrases)["listening_note_phrases"], 0
+        )
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            code, data = root / "rule.py", root / "data.json"
+            for path in [code, data]:
+                path.write_text('"Silver Cove"')
+            rows = scan(
+                [code, data], set(), root / "quarantine", phrases, {"asterharbor"}
+            )
+            by_name = {Path(r["path"]).name: r for r in rows}
+            self.assertEqual(by_name["rule.py"]["listening_note_violations"], 1)
+            self.assertEqual(by_name["data.json"]["listening_note_phrases"], 1)
+            self.assertEqual(
+                by_name["data.json"]["listening_note_train_spec_overlap"], 1
+            )
+
+    def test_listening_guard_requires_denylist_and_tracks_allowed_sources(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            notes = root / "user-listening-notes.md"
+            deny = root / "user-listening-denylist.json"
+            notes.write_text("analysis only")
+            train, spec = root / "train.jsonl", root / "spec.json"
+            train.write_text('{"text":"Silver Cove"}\n')
+            spec.write_text("{}")
+            with self.assertRaises(ValueError):
+                listening_phrases(deny, train, [spec])
+            deny.write_text(json.dumps({"phrases": ["Silver Cove", "AsterHarbor"]}))
+            all_phrases, exclusive = listening_phrases(deny, train, [spec])
+            self.assertEqual(len(all_phrases), 2)
+            self.assertEqual(exclusive, {"asterharbor"})
 
 
 if __name__ == "__main__":
