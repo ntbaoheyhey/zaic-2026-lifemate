@@ -140,7 +140,9 @@ def run(plan):
         else None
     )
     try:
-        for index, count in enumerate([48, 24] if plan["smoke"] else [None]):
+        for index, count in enumerate(
+            [48, 24] if plan["smoke"] else [plan.get("pilot", {}).get("max_sources")]
+        ):
             command = [
                 sys.executable,
                 str(stage / "scripts/v22_training.py"),

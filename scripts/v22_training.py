@@ -205,6 +205,8 @@ def save_checkpoint(model, optimizer, scaler, state, config, work, *, epoch_end,
     queue = work / "evaluation-queue" / (name + ".json")
     old = json.loads(queue.read_text()) if queue.exists() else {}
     panels = ["H20", "A152", "H150"] if epoch_end or final else ["H20"]
+    if final and config.get("pilot_panels"):
+        panels = list(config["pilot_panels"])
     if config.get("synth_hold_bundle"):
         panels.append("SYNTH_HOLD")
     atomic_json(
@@ -218,6 +220,9 @@ def save_checkpoint(model, optimizer, scaler, state, config, work, *, epoch_end,
             in config.get("public_checkpoint_sources", [])
             or old.get("public_requested", False),
             "panels": sorted(set(panels + old.get("panels", []))),
+            "panel_order": ["H20", "A152", "SYNTH_HOLD", "H150"]
+            if config.get("pilot_panels")
+            else ["H20", "SYNTH_HOLD", "A152", "H150"],
         },
     )
     # Only the latest resume needs optimizer tensors; adapters are pruned by the
