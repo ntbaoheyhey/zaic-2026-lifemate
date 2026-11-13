@@ -158,6 +158,8 @@ def prepare(repo, checkpoint_plan, public_input, output):
         "packages": packages,
         "model": original["model"],
         "source_plan_sha256": sha(checkpoint_plan),
+        "reference_asr_mode": "sample-batched",
+        "reference_change": "Pinned I10 evaluation runner with generic batched ASR; historical sequential-ASR parity remains a separate failed measurement",
         "assets_sha256": sha(assets / "v22-qualification-assets.json"),
         "hard_wall_seconds": 1800,
         "physical_gpu_hour_cap": 1.0,
@@ -274,15 +276,22 @@ def reference(settings):
 
     install()
     from submission_runtime import HardWatchdog, run_guarded_samples
-    from v20_g1_evaluate import G1AudioSample
+    from v22_asr_task_eval import PairedASRSample
 
     from lifemate.data import read_jsonl
     from lifemate.run_io import RunStore
 
     rows = read_jsonl(Path(settings["root"]) / "public_test/public_test.jsonl")
     output = Path(settings.pop("output"))
-    metadata = {"mode": "live-audio", "status": "running", "samples": len(rows)}
-    watchdog = HardWatchdog(G1AudioSample, settings, seconds=30, startup=600)
+    if settings.pop("reference_asr_mode") != "sample-batched":
+        raise ValueError("Reference and release must batch the same sample clips")
+    metadata = {
+        "mode": "live-audio",
+        "status": "running",
+        "samples": len(rows),
+        "asr_mode": "sample-batched",
+    }
+    watchdog = HardWatchdog(PairedASRSample, settings, seconds=30, startup=600)
     with RunStore(output, metadata, [r["id"] for r in rows], resume=False) as store:
         run_guarded_samples(rows, store, watchdog, output.with_suffix(".watchdog"))
         store.update_metadata(
@@ -300,6 +309,7 @@ def run(plan_path):
         or plan["hard_wall_seconds"] != 1800
         or plan["evaluation_labels_uploaded"]
         or plan["final_states_uploaded"]
+        or plan.get("reference_asr_mode") != "sample-batched"
     ):
         raise ValueError("Require the bounded public inference qualification")
     deadline = time.monotonic() + 1700
@@ -370,6 +380,7 @@ def run(plan_path):
         "split": "public_test",
         "model": str(base),
         "asr_model": str(asr),
+        "asr_kind": "qwen",
         "training": str(training),
         "fit_spec": spec,
         "config": spec["controller"],
@@ -428,7 +439,12 @@ def run(plan_path):
     )
     write_json(release / "release.json", manifest)
     write_json(
-        stage / "reference.json", {**settings, "output": str(work / "reference.jsonl")}
+        stage / "reference.json",
+        {
+            **settings,
+            "output": str(work / "reference.jsonl"),
+            "reference_asr_mode": plan["reference_asr_mode"],
+        },
     )
     ref_env = dict(
         env,
@@ -496,6 +512,8 @@ def run(plan_path):
     result.update(
         release_sha256=sha(release / "release.json"),
         source_plan_sha256=plan["source_plan_sha256"],
+        reference_asr_mode=plan["reference_asr_mode"],
+        reference_change=plan["reference_change"],
         offline_socket_guard=True,
         os_network_isolation=False,
         physical_gpu_hour_cap=1.0,
