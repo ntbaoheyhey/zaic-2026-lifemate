@@ -21,6 +21,12 @@ ASR_METADATA_NAMES = frozenset(
         "processor_config.json",
         "generation_config.json",
         "chat_template.jinja",
+        "preprocessor_config.json",
+        "special_tokens_map.json",
+        "added_tokens.json",
+        "vocab.json",
+        "merges.txt",
+        "normalizer.json",
     }
 )
 
@@ -57,7 +63,8 @@ def sha(path):
 
 def validate_plan(plan):
     if (
-        plan.get("authorization") not in {"USER-APPROVED v20.8", "USER-APPROVED v21"}
+        plan.get("authorization")
+        not in {"USER-APPROVED v20.8", "USER-APPROVED v21", "USER-APPROVED v22-A"}
         or plan.get("training") is not False
         or plan.get("mode") != "public-audio"
         or plan.get("promotion") is not False
@@ -86,6 +93,10 @@ def validate_plan(plan):
             raise ValueError("Public source snapshot changed or contains data")
     asr_metadata(plan)
     reference = json.loads(base64.b64decode(plan["files"]["reference.json"]))
+    if (plan["authorization"] == "USER-APPROVED v22-A") != (
+        reference.get("measurement_policy") == "v22-public-measurement"
+    ):
+        raise ValueError("v22 public authorization differs from its reference")
     if (plan["authorization"] == "USER-APPROVED v21") != (
         reference.get("measurement_policy") == "v21-audio-public"
     ):

@@ -11,6 +11,10 @@ class CollectionTests(unittest.TestCase):
             "teacher/summary.json",
             "teacher.log",
             "A152.traces.jsonl",
+            "public.jsonl",
+            "public.traces.jsonl",
+            "public.run.json",
+            "public.log",
             "fit/checkpoints/c00000048/resume-receipt.json",
             "fit/evaluation/c00000048/H20.summary.json",
         ):

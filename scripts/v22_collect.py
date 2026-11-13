@@ -16,8 +16,8 @@ from lifemate.run_io import atomic_json
 TERMINAL = {"COMPLETE", "ERROR", "CANCELLED", "CANCEL_ACKNOWLEDGED"}
 LIGHT_PATTERN = (
     r"^(input-provenance|wall-result|g1-spec|smoke)[.]json$"
-    r"|^(A152|H150)([.](traces|run))?[.]jsonl?$"
-    r"|^(A152|H150|install|evaluation|training-[0-9]+)[.]log$"
+    r"|^(A152|H150|public)([.](traces|run))?[.]jsonl?$"
+    r"|^(A152|H150|public|install|evaluation|training-[0-9]+)[.]log$"
     r"|^teacher[.]log$|^teacher/(reasons[.]jsonl|(progress|summary)[.]json)$"
     r"|^fit/(latest|training-finished|evaluation-monitor|input-provenance)[.]json$"
     r"|^fit/(segment-from-[0-9]+[.]json|training-from-[0-9]+[.]jsonl)$"

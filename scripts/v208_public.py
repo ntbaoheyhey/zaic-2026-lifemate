@@ -27,6 +27,7 @@ from lifemate.run_io import RunStore, atomic_json
 FALLBACK_POLICY = "v20.10-G1-50-to-60"
 V21_POLICY = "v21-audio-public"
 V21_AUDIO_PASS = "V21_AUDIO_PUBLIC_CANDIDATE"
+V22_POLICY = "v22-public-measurement"
 
 
 def load(path):
@@ -89,6 +90,22 @@ def require_reference(reference, spec_path, repo):
     """No changed model, controller, alpha, or evaluated source reaches public."""
     spec_path, repo = Path(spec_path), Path(repo)
     spec = load(spec_path)
+    if reference.get("measurement_policy") == V22_POLICY:
+        if (
+            reference.get("spec_sha256") != sha(spec_path)
+            or reference.get("fit_receipt") != fit_receipt(spec)
+            or reference.get("training") is not False
+            or reference.get("promotion") is not False
+            or reference.get("watchdog_seconds") != 50
+            or reference.get("batch_all_sample_clips") is not True
+            or reference.get("asr_kind") not in {"qwen", "whisper"}
+            or not reference.get("asr_name")
+            or spec.get("inference_transform") != "untied-merge-cache-i10"
+        ):
+            raise ValueError("v22 public requires its pinned inference configuration")
+        # Public is a measurement in v22; dev scores and failure counts do not
+        # determine eligibility, including for all-data ship checkpoints.
+        return checked_source(reference, spec, repo)
     if reference.get("measurement_policy") == V21_POLICY:
         quality = reference["quality"]
         panel = quality["panels"]["A152"]
@@ -368,6 +385,7 @@ def run(bundle, reference_path, spec_path, repo, training, base, asr, output):
         raise ValueError("Never repeat public predictions")
     reference = load(reference_path)
     spec = require_reference(reference, spec_path, repo)
+    v22 = reference.get("measurement_policy") == V22_POLICY
     manifest = load(bundle / "manifest.json")
     if (
         manifest["reference_sha256"] != sha(reference_path)
@@ -396,7 +414,10 @@ def run(bundle, reference_path, spec_path, repo, training, base, asr, output):
         "split": "public_test",
         "model": str(base),
         "asr_model": str(asr),
-        "config": runtime_config(spec["controller"]),
+        "config": runtime_config(
+            {**spec["controller"], "timeout": 50} if v22 else spec["controller"],
+            measurement_budget=v22,
+        ),
         "cuda_attention": "memory-efficient",
         "cuda_dtype": "float16",
         "fewshot": None,
@@ -420,7 +441,29 @@ def run(bundle, reference_path, spec_path, repo, training, base, asr, output):
         "status": "running",
     }
     output.parent.mkdir(parents=True, exist_ok=True)
-    watchdog = HardWatchdog(G1AudioSample, settings, startup=1200)
+    if v22:
+        from v21_offline_guard import install
+        from v22_asr_task_eval import PairedASRSample
+
+        install()
+        settings["asr_kind"] = reference["asr_kind"]
+        metadata.update(
+            measurement_policy=V22_POLICY,
+            watchdog_seconds=50,
+            controller_seconds=50,
+            batch_all_sample_clips=True,
+            asr_name=reference["asr_name"],
+            asr_kind=reference["asr_kind"],
+        )
+        watchdog = HardWatchdog(
+            PairedASRSample,
+            settings,
+            startup=1200,
+            seconds=50,
+            measurement_budget=True,
+        )
+    else:
+        watchdog = HardWatchdog(G1AudioSample, settings, startup=1200)
     with RunStore(output, metadata, ids, resume=False) as store:
         run_guarded_samples(rows, store, watchdog, output.with_suffix(".watchdog"))
         store.update_metadata(
