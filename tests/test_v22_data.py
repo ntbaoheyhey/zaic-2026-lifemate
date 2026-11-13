@@ -9,6 +9,34 @@ from v22_data import digest, noisy_view, transcripts_for, validate_sources
 
 
 class V22DataTests(unittest.TestCase):
+    def test_wpm_ready_takes_precedence_without_blocking_current_crossfit(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            bus = repo / "outputs/handoff/v22"
+            bus.mkdir(parents=True)
+            records = {}
+            for name, text in (("ASR2", "old noise"), ("W-PM", "")):
+                path = bus / (name + ".jsonl")
+                path.write_text(json.dumps({"clip": "train.wav", "text": text}) + "\n")
+                records[name] = {
+                    "status": "READY",
+                    "asr_name": name,
+                    "path": str(path.relative_to(repo)),
+                    "transcripts_sha256": digest(path.read_bytes()),
+                }
+            handoff = {
+                "crossfit_transcripts": records["ASR2"],
+                "crossfit_transcripts_wpm": {**records["W-PM"], "status": "RUNNING"},
+            }
+            (bus / "B2A.json").write_text(json.dumps(handoff))
+            transcripts, _ = transcripts_for(repo)
+            self.assertEqual(transcripts, {"train.wav": "old noise"})
+            handoff["crossfit_transcripts_wpm"]["status"] = "READY"
+            (bus / "B2A.json").write_text(json.dumps(handoff))
+            transcripts, provenance = transcripts_for(repo)
+            self.assertEqual(transcripts, {"train.wav": ""})
+            self.assertEqual(provenance["name"], "W-PM-crossfit")
+
     def test_crossfit_bus_reads_b_clip_schema_and_verifies_published_file(self):
         with tempfile.TemporaryDirectory() as temporary:
             repo = Path(temporary)

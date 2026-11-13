@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from v22_training import fingerprint, sha
+from v22_training import resumed_state, sha
 
 
 def locate_resume(input_root, contract, config):
@@ -16,8 +16,9 @@ def locate_resume(input_root, contract, config):
         raise ValueError("Require one retained exact-resume receipt")
     path = candidates[0]
     receipt = json.loads(path.read_text())
-    if receipt["fingerprint"] != fingerprint(config["arm"], config["pool_pins"]):
-        raise ValueError("Continuation recipe or data changed")
+    resumed_state(
+        config, {"fingerprint": receipt["fingerprint"], **receipt["next_position"]}
+    )
     if receipt["next_position"] != contract["next_position"]:
         raise ValueError("Continuation source cursor changed")
     root = path.parent.resolve()

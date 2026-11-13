@@ -47,6 +47,39 @@ def epoch_rows(arm, pools, epoch, excluded):
     return rows
 
 
+def training_epoch_rows(config, pools, epoch):
+    """Retain the current epoch's source order across an explicit noise switch."""
+    rows = epoch_rows(config["arm"], pools, epoch, set(config["excluded_ancestry"]))
+    order = config.get("epoch_order_override", {})
+    if order.get("epoch") != epoch:
+        return rows
+    by_id = {(r["dataset"], r["id"]): r for r in rows}
+    keys = [tuple(key) for key in order["keys"]]
+    if len(keys) != len(by_id) or set(keys) != set(by_id):
+        raise ValueError("Noise-switch epoch order differs from the pinned sources")
+    return [by_id[key] for key in keys]
+
+
+def resumed_state(config, saved):
+    """Keep optimizer progress; remap only a declared noisy-pool transition."""
+    expected = fingerprint(config["arm"], config["pool_pins"])
+    state = copy.deepcopy(saved)
+    if state["fingerprint"] == expected:
+        return state
+    transition = config.get("noisy_pool_transition", {})
+    if (
+        transition.get("to_fingerprint") != expected
+        or state["fingerprint"] != transition.get("from_fingerprint")
+        or {k: state[k] for k in ("epoch", "cursor", "sources_seen")}
+        != transition.get("from_position")
+        or fingerprint(config["arm"], transition.get("from_pool_pins", {}))
+        != state["fingerprint"]
+    ):
+        raise ValueError("Exact resume requires the same arm and input hashes")
+    state.update(transition["to_position"], fingerprint=expected)
+    return state
+
+
 def probe_stop(history):
     """Only completed H20 measurements may trigger the two v22 probe stops."""
     best, low = 0.0, 0
@@ -271,9 +304,7 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
         saved = torch.load(
             Path(resume) / "optimizer.pt", map_location="cpu", weights_only=True
         )
-        if saved["state"]["fingerprint"] != state["fingerprint"]:
-            raise ValueError("Exact resume requires the same arm and input hashes")
-        state = saved["state"]
+        state = resumed_state(config, saved["state"])
         optimizer.load_state_dict(saved["optimizer"])
         scaler.load_state_dict(saved["scaler"])
         torch.set_rng_state(saved["cpu_rng"])
@@ -282,7 +313,10 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
         del saved
     start_sources, initial_seconds = state["sources_seen"], state["training_seconds"]
     output_log = work / f"training-from-{start_sources:08d}.jsonl"
-    rows = epoch_rows(arm, pools, state["epoch"], set(config["excluded_ancestry"]))
+    rows = training_epoch_rows(config, pools, state["epoch"])
+    if state["cursor"] == len(rows):
+        state.update(epoch=state["epoch"] + 1, cursor=0)
+        rows = training_epoch_rows(config, pools, state["epoch"])
     schedule = config.get("planned_updates") or planned_updates(
         arm, pools, set(config["excluded_ancestry"])
     )
@@ -376,9 +410,7 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
         if epoch_end:
             state["epoch"] += 1
             state["cursor"] = 0
-            rows = epoch_rows(
-                arm, pools, state["epoch"], set(config["excluded_ancestry"])
-            )
+            rows = training_epoch_rows(config, pools, state["epoch"])
         state["training_seconds"] = initial_seconds + time.monotonic() - started
         if epoch_end or state["sources_seen"] % 480 == 0:
             save_checkpoint(

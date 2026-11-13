@@ -96,6 +96,8 @@ def prepare(
     asr_record=None,
     asr_metadata=None,
     shared_inputs=None,
+    noisy_datasets=None,
+    repo=None,
 ):
     if (asr_record is None) != (asr_metadata is None):
         raise ValueError("Provide both the selected ASR record and its metadata")
@@ -105,6 +107,18 @@ def prepare(
     )
     if asr_record is not None:
         plan = refresh_evaluation_asr(plan, asr_record, asr_metadata, shared_inputs)
+    if noisy_datasets is not None:
+        from v22_noisy_switch import refresh_noisy_pools, replacements_from_manifest
+
+        if repo is None:
+            raise ValueError("Provide the repository for pinned noisy datasets")
+        datasets = json.loads(Path(noisy_datasets).read_text())
+        plan = refresh_noisy_pools(
+            plan,
+            replacements_from_manifest(repo, datasets, plan["config"]["arm"]),
+            shared_inputs,
+            provenance=datasets["asr"],
+        )
     worker = base64.b64decode(plan["files"]["scripts/v22_worker.py"])
     report = seal(plan, worker, output)
     report.update(
@@ -114,6 +128,7 @@ def prepare(
         charged_seconds=plan["config"]["charged_seconds"],
         pool_pins=plan["config"]["pool_pins"],
         weights_downloaded=False,
+        noisy_pool_transition=plan["config"].get("noisy_pool_transition"),
     )
     (output / "cpu-preflight.json").write_text(json.dumps(report, indent=2) + "\n")
     return report
@@ -126,6 +141,8 @@ def main():
     parser.add_argument("--asr-record", type=Path)
     parser.add_argument("--asr-metadata", type=Path)
     parser.add_argument("--shared-inputs", type=Path)
+    parser.add_argument("--noisy-datasets", type=Path)
+    parser.add_argument("--repo", type=Path)
     args = parser.parse_args()
     print(
         json.dumps(
@@ -136,6 +153,8 @@ def main():
                 asr_record=args.asr_record,
                 asr_metadata=args.asr_metadata,
                 shared_inputs=args.shared_inputs,
+                noisy_datasets=args.noisy_datasets,
+                repo=args.repo,
             )
         )
     )
