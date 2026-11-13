@@ -63,6 +63,9 @@ def safe_noise(row, confusions, seed):
     locked = set(re.findall(r"\w+", canonical(row["label"]["tool_calls"]).casefold()))
     for slot in row["meta"].get("locked_spoken_slots", []):
         locked.update(re.findall(r"\w+", slot.casefold()))
+    # A different speaker can change an antecedent even when numeric slots survive.
+    # Person-count units also carry the meaning of serving/capacity conditions.
+    locked.update(("mình", "tôi", "tui", "tớ", "nói", "chứ", "người"))
     locked.update(
         (
             "anh",
