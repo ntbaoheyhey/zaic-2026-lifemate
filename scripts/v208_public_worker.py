@@ -64,7 +64,7 @@ def sha(path):
 def validate_plan(plan):
     if (
         plan.get("authorization")
-        not in {"USER-APPROVED v20.8", "USER-APPROVED v21", "USER-APPROVED v22-A"}
+        not in {"USER-APPROVED v20.8", "USER-APPROVED v21", "USER-APPROVED v22-A", "USER-APPROVED v22.3-B"}
         or plan.get("training") is not False
         or plan.get("mode") != "public-audio"
         or plan.get("promotion") is not False
@@ -93,7 +93,7 @@ def validate_plan(plan):
             raise ValueError("Public source snapshot changed or contains data")
     asr_metadata(plan)
     reference = json.loads(base64.b64decode(plan["files"]["reference.json"]))
-    if (plan["authorization"] == "USER-APPROVED v22-A") != (
+    if (plan["authorization"] in {"USER-APPROVED v22-A", "USER-APPROVED v22.3-B"}) != (
         reference.get("measurement_policy") == "v22-public-measurement"
     ):
         raise ValueError("v22 public authorization differs from its reference")

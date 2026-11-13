@@ -19,7 +19,7 @@ from lifemate.data import read_jsonl
 from lifemate.run_io import atomic_json
 
 
-def reference(model_plan, spec_path, repo, output, asr_name, asr_kind):
+def reference(model_plan, spec_path, repo, output, asr_name, asr_kind, authorization="USER-APPROVED v22-A"):
     """Pin inference identity without requiring a dev score or a promotion."""
     repo, spec_path, output = map(Path, (repo, spec_path, output))
     if output.exists():
@@ -56,6 +56,7 @@ def reference(model_plan, spec_path, repo, output, asr_name, asr_kind):
         )
     )
     result = {
+        "authorization": authorization,
         "measurement_policy": V22_POLICY,
         "training": False,
         "promotion": False,
@@ -86,6 +87,7 @@ def prepare_job(
     asr_name,
     asr_kind,
     cap=14400,
+    authorization="USER-APPROVED v22-A",
 ):
     """Seal only code, model identity and one public input shard; no labels."""
     repo, output, asr_metadata = map(Path, (repo, output, asr_metadata))
@@ -94,7 +96,7 @@ def prepare_job(
     with tempfile.TemporaryDirectory() as directory:
         stage = Path(directory)
         ref_path = stage / "reference.json"
-        ref = reference(model_plan, spec, repo, ref_path, asr_name, asr_kind)
+        ref = reference(model_plan, spec, repo, ref_path, asr_name, asr_kind, authorization)
         for name in ref["source_sha256"]:
             path = stage / name
             path.parent.mkdir(parents=True, exist_ok=True)
@@ -226,6 +228,7 @@ def main():
     prep.add_argument("--asr-name", required=True)
     prep.add_argument("--asr-kind", choices=("qwen", "whisper"), required=True)
     prep.add_argument("--hard-wall-seconds", type=int, default=14400)
+    prep.add_argument("--authorization", choices=("USER-APPROVED v22-A", "USER-APPROVED v22.3-B"), default="USER-APPROVED v22-A")
     merge = commands.add_parser("assemble")
     for name in ("root", "output"):
         merge.add_argument("--" + name, type=Path, required=True)
@@ -243,6 +246,7 @@ def main():
             args.asr_name,
             args.asr_kind,
             args.hard_wall_seconds,
+            args.authorization,
         )
     else:
         result = assemble(args.root, args.shards, args.output)
