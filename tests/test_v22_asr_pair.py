@@ -1,13 +1,54 @@
 import copy
 import json
+import os
+import sys
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
-from v22_asr_pair import commands, digest, locate_candidate, selected_asr
+from v22_asr_pair import commands, digest, locate_candidate, run_commands, selected_asr
 
 
 class PairPreparationTests(unittest.TestCase):
+    def test_second_candidate_queues_on_same_gpu_with_one_shared_control(self):
+        command = [
+            sys.executable,
+            "-c",
+            (
+                "import json,os,time; start=time.monotonic(); time.sleep(.2); "
+                "print(json.dumps(dict(start=start,end=time.monotonic(),gpu=os.environ['CUDA_VISIBLE_DEVICES'])))"
+            ),
+        ]
+        with tempfile.TemporaryDirectory() as temporary:
+            run_commands(
+                [
+                    ("0", "candidate", command),
+                    ("1", "control", command),
+                    ("0", "second", command),
+                ],
+                os.environ,
+                time.monotonic() + 10,
+                temporary,
+            )
+            rows = {
+                name: json.loads((Path(temporary) / (name + ".log")).read_text())
+                for name in ("candidate", "control", "second")
+            }
+            self.assertGreaterEqual(rows["second"]["start"], rows["candidate"]["end"])
+            self.assertEqual([rows[name]["gpu"] for name in rows], ["0", "1", "0"])
+            self.assertLess(rows["control"]["start"], rows["second"]["start"])
+
+    def test_shared_budget_stops_active_and_queued_candidates(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            commands = [
+                ("0", name, [sys.executable, "-c", "import time;time.sleep(10)"])
+                for name in ("candidate", "second")
+            ]
+            with self.assertRaisesRegex(TimeoutError, "budget exhausted"):
+                run_commands(commands, os.environ, time.monotonic() + 0.05, temporary)
+            self.assertFalse((Path(temporary) / "second.log").exists())
+
     def fixture(self):
         return (
             {

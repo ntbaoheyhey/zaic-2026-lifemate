@@ -46,7 +46,17 @@ def selected_asr(best, score):
     return screened_checkpoint(best, score)
 
 
-def prepare(parent_plan, code, best_path, score_path, output, seconds=5400):
+def prepare(
+    parent_plan,
+    code,
+    best_path,
+    score_path,
+    output,
+    seconds=5400,
+    *,
+    second_best=None,
+    second_score=None,
+):
     from v20_g1_evaluate import evaluation_rows
     from v22_jobs import digest as bytes_digest
     from v22_jobs import seal
@@ -60,6 +70,23 @@ def prepare(parent_plan, code, best_path, score_path, output, seconds=5400):
     selected = selected_asr(
         json.loads(best_path.read_text()), json.loads(score_path.read_text())
     )
+    second = None
+    if (second_best is None) != (second_score is None):
+        raise ValueError("Require both receipts for the second ASR")
+    if second_best is not None:
+        second = selected_asr(
+            json.loads(Path(second_best).read_text()),
+            json.loads(Path(second_score).read_text()),
+        )
+        if (
+            second["name"] == selected["name"]
+            or second["cer"] > selected["cer"] + 0.01 + 1e-12
+        ):
+            raise ValueError("The second ASR must differ and be within 1.0 CER point")
+        second.update(
+            best_receipt_sha256=digest(second_best),
+            local_score_sha256=digest(second_score),
+        )
     plan = json.loads(Path(parent_plan).read_text())
     if any(name.startswith(("scoring/", "pools/")) for name in plan["files"]):
         raise ValueError(
@@ -82,6 +109,9 @@ def prepare(parent_plan, code, best_path, score_path, output, seconds=5400):
             "local_score_sha256": digest(score_path),
         },
     )
+    if second:
+        plan["asr_second"] = second
+        plan["panels"]["second"] = 152
     files = {
         name: base64.b64decode(value, validate=True)
         for name, value in plan["files"].items()
@@ -184,6 +214,51 @@ def commands(stage, training, base, control, candidate, selected, output):
     ]
 
 
+def run_commands(runs, environment, deadline, output):
+    """Queue each GPU independently: a second candidate follows the first on GPU 0."""
+    queues = {}
+    for gpu, arm, command in runs:
+        queues.setdefault(gpu, []).append((arm, command))
+    active, logs = {}, []
+    try:
+        while queues or active:
+            if time.monotonic() >= deadline:
+                raise TimeoutError(
+                    "Paired ASR budget exhausted; retain partial evidence"
+                )
+            for gpu in list(queues):
+                if gpu in active:
+                    continue
+                arm, command = queues[gpu].pop(0)
+                if not queues[gpu]:
+                    del queues[gpu]
+                log = (Path(output) / (arm + ".log")).open("x")
+                logs.append(log)
+                active[gpu] = subprocess.Popen(
+                    command,
+                    env=dict(environment, CUDA_VISIBLE_DEVICES=gpu),
+                    stdout=log,
+                    stderr=subprocess.STDOUT,
+                )
+            for gpu, process in list(active.items()):
+                code = process.poll()
+                if code is not None:
+                    if code:
+                        raise RuntimeError(
+                            "Paired ASR failed; retain partial measurements"
+                        )
+                    del active[gpu]
+            if active:
+                time.sleep(0.1)
+    finally:
+        for process in active.values():
+            if process.poll() is None:
+                process.kill()
+            process.wait()
+        for log in logs:
+            log.close()
+
+
 def run(plan, stage, started):
     from v20_g1_evaluate import evaluation_rows, verify_fit_checkpoint
     from v20_model_download import download_model
@@ -226,37 +301,34 @@ def run(plan, stage, started):
         "watchdog_seconds": 50,
     }
     (work / "pair-provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    processes, logs = [], []
-    try:
-        for gpu, arm, command in commands(
-            stage, training, base, control, candidate, selected, work
-        ):
-            log = (work / (arm + ".log")).open("x")
-            logs.append(log)
-            env = dict(
-                os.environ,
-                CUDA_VISIBLE_DEVICES=gpu,
-                PYTHONPATH=os.pathsep.join(
-                    map(str, (stage / "scripts", stage / "src"))
-                ),
-                HF_HUB_OFFLINE="1",
-                TRANSFORMERS_OFFLINE="1",
-                TOKENIZERS_PARALLELISM="false",
-                PYTHONDONTWRITEBYTECODE="1",
-            )
-            processes.append(
-                subprocess.Popen(command, env=env, stdout=log, stderr=subprocess.STDOUT)
-            )
-        codes = [p.wait(timeout=max(1, deadline - time.monotonic())) for p in processes]
-        if any(codes):
-            raise RuntimeError("Paired ASR failed; retain partial measurements")
-    finally:
-        for process in processes:
-            if process.poll() is None:
-                process.kill()
-            process.wait()
-        for log in logs:
-            log.close()
+    runs = commands(stage, training, base, control, candidate, selected, work)
+    if second := plan.get("asr_second"):
+        source2 = locate_candidate(inputs, second)
+        candidate2 = source2
+        if second["kind"] == "qwen":
+            candidate2 = stage / "second-asr"
+            qwen_merge(control, source2, candidate2)
+        receipt["asr_second"] = second
+        receipt["second_checkpoint_sha256"] = {
+            str(p.relative_to(source2)): digest(p)
+            for p in source2.rglob("*")
+            if p.is_file()
+        }
+        (work / "pair-provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")
+        gpu, _, command = commands(
+            stage, training, base, control, candidate2, second, work
+        )[0]
+        command[command.index("--output") + 1] = str(work / "second.jsonl")
+        runs.append((gpu, "second", command))
+    environment = dict(
+        os.environ,
+        PYTHONPATH=os.pathsep.join(map(str, (stage / "scripts", stage / "src"))),
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        TOKENIZERS_PARALLELISM="false",
+        PYTHONDONTWRITEBYTECODE="1",
+    )
+    run_commands(runs, environment, deadline, work)
 
 
 def main():
@@ -264,6 +336,8 @@ def main():
     for name in ("parent-plan", "code", "best", "score", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--seconds", type=int, default=5400)
+    parser.add_argument("--second-best", type=Path)
+    parser.add_argument("--second-score", type=Path)
     args = parser.parse_args()
     print(
         json.dumps(
@@ -274,6 +348,8 @@ def main():
                 args.score,
                 args.output,
                 args.seconds,
+                second_best=args.second_best,
+                second_score=args.second_score,
             )
         )
     )
