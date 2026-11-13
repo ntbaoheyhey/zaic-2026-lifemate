@@ -76,8 +76,9 @@ class AugmentationTests(unittest.TestCase):
     def test_only_approved_train_scope_with_unchanged_dev(self):
         args = SimpleNamespace(candidate="W-PM", mode="screen", epochs=4,
                                world_size=1, lr_multiplier=1, save_resume=True)
-        validate_arguments(args)
-        for key, value in [("candidate", "W-PL"), ("mode", "final"),
+        self.assertEqual(validate_arguments(args), "ASR_TRAIN4502")
+        self.assertEqual(validate_arguments(SimpleNamespace(**{**vars(args), "mode": "final"})), "ASR_ALL5036")
+        for key, value in [("candidate", "W-PL"),
                            ("mode", "crossfit"), ("epochs", 6),
                            ("world_size", 2), ("save_resume", False),
                            ("allow_weights_only", True)]:
@@ -100,6 +101,12 @@ class AugmentationTests(unittest.TestCase):
                 validate_config({**config, "leak_check": "pending"}, root)
             with self.assertRaises(ValueError):
                 validate_config({**config, "training_scope": "all5036"}, root)
+            final_config = {**config, "training_scope": "ASR_ALL5036"}
+            with self.assertRaises(ValueError):
+                validate_config(final_config, root)
+            with self.assertRaises(ValueError):
+                validate_config(config, root, "ASR_ALL5036")
+            self.assertEqual(validate_config(final_config, root, "ASR_ALL5036")["training_scope"], "ASR_ALL5036")
             (root/"c_train_augmentation.py").write_text("changed\n")
             with self.assertRaises(ValueError):
                 validate_config(config, root)

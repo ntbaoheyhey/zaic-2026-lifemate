@@ -10,6 +10,14 @@ from v22_release_qualify import model_record
 
 def validate_final(identity, complete, best, selection):
     """Require the fixed recipe on all train clips and its in-sample CER check."""
+    profile = selection.get("augmentation_profile")
+    expected_profile = (
+        {key: profile[key] for key in ("id", "seed", "training_scope", "specaugment", "files_sha256")}
+        if profile else None
+    )
+    if (identity.get("augmentation_profile") != expected_profile
+            or best.get("augmentation_profile") != expected_profile):
+        raise ValueError("Final ASR augmentation differs from the public-selected recipe")
     if (
         selection.get("promoted") is not True
         or not selection.get("decision_sha256")

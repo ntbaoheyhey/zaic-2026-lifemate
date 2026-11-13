@@ -8,6 +8,7 @@ import os
 import signal
 import subprocess
 import sys
+import tempfile
 import time
 import zlib
 from pathlib import Path
@@ -86,6 +87,13 @@ def validate(recipe, mode, seconds):
         or recipe.get("batch_size", 4) != 4
     )):
         raise ValueError("v23 all-train requires the public-selected W-PM schedule")
+    profile = recipe.get("augmentation_profile")
+    if profile is not None and (
+        not all_train or recipe.get("augmentation_public_adopted") is not True
+        or profile.get("training_scope") != "ASR_ALL5036"
+        or profile.get("leak_check") != "pass"
+    ):
+        raise ValueError("All-train augmentation requires its public-adopted recipe")
     finish = recipe.get("finish_fixed_epochs", False)
     if type(finish) is not bool or (finish and (
         mode != "crossfit" or recipe["candidate"] != "W-PM" or recipe["epochs"] != 4
@@ -159,6 +167,8 @@ def commands(root, recipe, mode, output, seconds):
             command.append("--finish-fixed-epochs")
         if recipe.get("v23_all_train"):
             command.append("--save-resume")
+        if recipe.get("augmentation_profile"):
+            command += ["--augmentation-profile", str(root / "augmentation-profile.json")]
         if "batch_size" in recipe:
             command += ["--batch-size", str(recipe["batch_size"])]
         if world_size > 1:
@@ -286,6 +296,8 @@ def final_continuation_command(root, output, recipe, seconds):
         "--final-stage-continuation", "--save-resume",
         "--max-seconds", str(seconds), "--smoke-seconds", "600",
     ]
+    if recipe.get("augmentation_profile"):
+        command += ["--augmentation-profile", str(root / "augmentation-profile.json")]
     env = dict(os.environ, CUDA_VISIBLE_DEVICES="0",
                PYTHONPATH=os.pathsep.join([str(root / "scripts"), str(root / "src")]),
                OMP_NUM_THREADS="2", TOKENIZERS_PARALLELISM="false",
@@ -409,7 +421,8 @@ def run(root, seconds):
             log.close()
 
 
-def prepare(repo, parent, recipe, mode, output, seconds, *, public_root=None):
+def prepare(repo, parent, recipe, mode, output, seconds, *, public_root=None,
+            augmentation_sources=None):
     from v22_asr_prepare import notebook_source
 
     validate(recipe, mode, seconds)
@@ -453,8 +466,25 @@ def prepare(repo, parent, recipe, mode, output, seconds, *, public_root=None):
             "scripts/export_completed_asr_lora.py",
         )
     }
+    if recipe.get("augmentation_profile"):
+        from v23_asr_augmentation import validate_config
+
+        profile = recipe["augmentation_profile"]
+        if set(augmentation_sources or {}) != {"c_train_augmentation.py", "c_audio_preproc.py"}:
+            raise ValueError("Require exactly C's two pinned augmentation sources")
+        with tempfile.TemporaryDirectory() as temporary:
+            staging = Path(temporary)
+            for name, data in augmentation_sources.items():
+                (staging / name).write_bytes(data)
+                files["scripts/" + name] = data
+            validate_config(profile, staging, "ASR_ALL5036")
+        files["scripts/v23_asr_augmentation.py"] = (repo / "scripts/v23_asr_augmentation.py").read_bytes()
+        files["augmentation-profile.json"] = json.dumps(profile).encode()
+    elif augmentation_sources is not None:
+        raise ValueError("Do not inject augmentation into an unselected plain fit")
     for name, data in files.items():
-        compile(data, name, "exec")
+        if name.endswith(".py"):
+            compile(data, name, "exec")
     files["followup.json"] = json.dumps(config).encode()
     encoded = {name: base64.b64encode(data).decode() for name, data in files.items()}
     patch = f"""import base64

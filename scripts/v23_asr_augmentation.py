@@ -17,25 +17,34 @@ SPEC_AUGMENT = {
 
 
 def validate_arguments(args):
+    final = args.mode == "final"
+    schedule = (
+        args.epochs == 4 and args.lr_multiplier == 1
+        and not getattr(args, "final_stage_continuation", False)
+    ) or (
+        final and args.epochs == 6 and args.lr_multiplier == 0.5
+        and getattr(args, "final_stage_continuation", False)
+    )
     if (
         args.candidate != "W-PM"
-        or args.mode != "screen"
-        or args.epochs != 4
+        or args.mode not in {"screen", "final"}
+        or not schedule
         or getattr(args, "world_size", 1) != 1
-        or args.lr_multiplier != 1
         or not getattr(args, "save_resume", False)
         or getattr(args, "allow_weights_only", False)
         or getattr(args, "finish_fixed_epochs", False)
     ):
-        raise ValueError("Augmentation requires the approved held-out four-epoch W-PM arm")
+        raise ValueError("Augmentation requires the approved held-out or final W-PM schedule")
+    return "ASR_ALL5036" if final else "ASR_TRAIN4502"
 
 
-def validate_config(config, source_root):
+def validate_config(config, source_root, training_scope="ASR_TRAIN4502"):
     if (
-        config.get("id") != PROFILE
+        training_scope not in {"ASR_TRAIN4502", "ASR_ALL5036"}
+        or config.get("id") != PROFILE
         or config.get("leak_check") != "pass"
         or config.get("seed") != 231113
-        or config.get("training_scope") != "ASR_TRAIN4502"
+        or config.get("training_scope") != training_scope
         or config.get("specaugment") != SPEC_AUGMENT
         or set(config.get("files_sha256", {}))
         != {"c_train_augmentation.py", "c_audio_preproc.py"}
@@ -87,9 +96,9 @@ class TrainingAugmentation:
         self.counts = copy.deepcopy(state["counts"])
 
 
-def load_profile(path, *, receipt_path):
+def load_profile(path, *, receipt_path, training_scope="ASR_TRAIN4502"):
     root = Path(__file__).resolve().parent
-    identity = validate_config(json.loads(Path(path).read_text()), root)
+    identity = validate_config(json.loads(Path(path).read_text()), root, training_scope)
     implementation = importlib.import_module("c_train_augmentation")
     dependency = importlib.import_module("c_audio_preproc")
     for module in (implementation, dependency):

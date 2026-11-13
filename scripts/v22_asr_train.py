@@ -298,10 +298,11 @@ def train_replica(args, parallel):
     if getattr(args, "augmentation_profile", None):
         from v23_asr_augmentation import load_profile, validate_arguments
 
-        validate_arguments(args)
+        training_scope = validate_arguments(args)
         augmentation_profile = load_profile(
             args.augmentation_profile,
             receipt_path=Path(args.output) / "augmentation-receipts.jsonl",
+            training_scope=training_scope,
         )
         # Whisper's model-side SpecAugment uses the NumPy global RNG.
         import numpy as np
