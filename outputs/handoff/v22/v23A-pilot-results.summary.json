@@ -1,0 +1,428 @@
+{
+  "session": "A",
+  "recorded_at": "2026-11-14T05:50:39.791908+07:00",
+  "authority": "codex-v23-A section8 and explicit user-approved SYNTH_HOLD minimum91.80",
+  "purpose": "Recorded pilot decisions; A152 of F arms is a collapse alarm, not a public score",
+  "pilots": [
+    {
+      "time": "2026-11-14T02:34:40.117310+07:00",
+      "job": "v234a-p-f4w-01",
+      "arm": "F4w",
+      "checkpoint": "F4w-c3336",
+      "sources_seen": 3336,
+      "value": "fail",
+      "checks": {
+        "audio": false,
+        "empty": true,
+        "h20": true
+      },
+      "timeouts": 0,
+      "empty": 8,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "control_job": "v234a-p-ctl-01",
+      "measurements": {
+        "A152": {
+          "value": 66.50584795321637,
+          "empty": 8,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "H20": {
+          "value": 74.83333333333334,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 3336
+        }
+      },
+      "control_measurements": {
+        "SYNTH_HOLD": {
+          "value": 91.8,
+          "empty": 2,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "A152": {
+          "value": 67.9093567251462,
+          "empty": 12,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "H20": {
+          "value": 77.83333333333334,
+          "empty": 1,
+          "timeouts": 0,
+          "sources_seen": 3336
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v234a-p-f4w-01/collected/collection.json",
+        "checkpoint": "c00003336",
+        "sources_seen": 3336
+      }
+    },
+    {
+      "time": "2026-11-14T02:42:44.180764+07:00",
+      "job": "v234a-p-d1-01",
+      "arm": "D1",
+      "checkpoint": "D1-c120",
+      "sources_seen": 120,
+      "value": "pass",
+      "checks": {
+        "h20": true,
+        "audio": true,
+        "empty": true
+      },
+      "timeouts": 0,
+      "empty": 8,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "control_job": "v234a-p-fresh-ctl-01",
+      "measurements": {
+        "A152": {
+          "value": 52.604427736006684,
+          "empty": 8,
+          "timeouts": 0,
+          "sources_seen": 120
+        },
+        "H20": {
+          "value": 67.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "control_measurements": {
+        "H20": {
+          "value": 65.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v234a-p-d1-01/collected/collection.json",
+        "checkpoint": "c00000120",
+        "sources_seen": 120
+      }
+    },
+    {
+      "time": "2026-11-14T02:48:41.071972+07:00",
+      "job": "v234a-p-f4syn-01",
+      "arm": "F4syn",
+      "checkpoint": "F4syn-c3336",
+      "sources_seen": 3336,
+      "value": "fail",
+      "checks": {
+        "audio": false,
+        "empty": true,
+        "synth_hold": false
+      },
+      "timeouts": 0,
+      "empty": 7,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "control_job": "v234a-p-ctl-01",
+      "measurements": {
+        "SYNTH_HOLD": {
+          "value": 98.3,
+          "empty": 2,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "A152": {
+          "value": 64.17397660818715,
+          "empty": 7,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "H20": {
+          "value": 72.83333333333334,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 3336
+        }
+      },
+      "control_measurements": {
+        "SYNTH_HOLD": {
+          "value": 91.8,
+          "empty": 2,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "A152": {
+          "value": 67.9093567251462,
+          "empty": 12,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "H20": {
+          "value": 77.83333333333334,
+          "empty": 1,
+          "timeouts": 0,
+          "sources_seen": 3336
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v234a-p-f4syn-01/collected/collection.json",
+        "checkpoint": "c00003336",
+        "sources_seen": 3336
+      }
+    },
+    {
+      "time": "2026-11-14T03:10:03.853529+07:00",
+      "job": "v234a-p-f4-lr-half-01",
+      "arm": "F4-lr-half",
+      "checkpoint": "F4-lr-half-c120",
+      "sources_seen": 120,
+      "value": "pass",
+      "checks": {
+        "h20": true,
+        "audio": true,
+        "empty": true
+      },
+      "timeouts": 0,
+      "empty": 10,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "control_job": "v234a-p-fresh-ctl-01",
+      "measurements": {
+        "A152": {
+          "value": 50.907477025898075,
+          "empty": 10,
+          "timeouts": 0,
+          "sources_seen": 120
+        },
+        "H20": {
+          "value": 65.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "control_measurements": {
+        "H20": {
+          "value": 65.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v234a-p-f4-lr-half-01/collected/collection.json",
+        "checkpoint": "c00000120",
+        "sources_seen": 120
+      }
+    },
+    {
+      "time": "2026-11-14T04:00:59.802768+07:00",
+      "job": "v234a-p-d2-01",
+      "arm": "D2",
+      "checkpoint": "D2-c120",
+      "sources_seen": 120,
+      "value": "pass",
+      "checks": {
+        "h20": true,
+        "audio": true,
+        "empty": true
+      },
+      "timeouts": 0,
+      "empty": 13,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "control_job": "v234a-p-fresh-ctl-01",
+      "measurements": {
+        "A152": {
+          "value": 50.192147034252294,
+          "empty": 13,
+          "timeouts": 0,
+          "sources_seen": 120
+        },
+        "H20": {
+          "value": 70.16666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "control_measurements": {
+        "H20": {
+          "value": 65.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v234a-p-d2-01/collected/collection.json",
+        "checkpoint": "c00000120",
+        "sources_seen": 120
+      }
+    },
+    {
+      "time": "2026-11-14T04:08:00.068001+07:00",
+      "job": "v234a-p-d4i-01",
+      "arm": "D4i",
+      "checkpoint": "D4i-c120",
+      "sources_seen": 120,
+      "value": "fail",
+      "checks": {
+        "h20": true,
+        "audio": false,
+        "empty": true
+      },
+      "timeouts": 0,
+      "empty": 5,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "control_job": "v234a-p-fresh-ctl-01",
+      "measurements": {
+        "A152": {
+          "value": 45.50386382623225,
+          "empty": 5,
+          "timeouts": 0,
+          "sources_seen": 120
+        },
+        "H20": {
+          "value": 68.16666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "control_measurements": {
+        "H20": {
+          "value": 65.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v234a-p-d4i-01/collected/collection.json",
+        "checkpoint": "c00000120",
+        "sources_seen": 120
+      }
+    },
+    {
+      "time": "2026-11-14T04:53:21.355957+07:00",
+      "job": "v234a-p-d5-01",
+      "arm": "D5",
+      "checkpoint": "D5-c120",
+      "sources_seen": 120,
+      "value": "pass",
+      "checks": {
+        "h20": true,
+        "audio": true,
+        "empty": true
+      },
+      "timeouts": 0,
+      "empty": 4,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "control_job": "v234a-p-fresh-ctl-01",
+      "measurements": {
+        "A152": {
+          "value": 51.93400167084377,
+          "empty": 4,
+          "timeouts": 0,
+          "sources_seen": 120
+        },
+        "H20": {
+          "value": 71.66666666666667,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "control_measurements": {
+        "H20": {
+          "value": 65.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v234a-p-d5-01/collected/collection.json",
+        "checkpoint": "c00000120",
+        "sources_seen": 120
+      }
+    },
+    {
+      "time": "2026-11-14T05:43:02.770915+07:00",
+      "job": "v234a-p-f4syn-r02",
+      "arm": "F4syn",
+      "checkpoint": "F4syn-c3336",
+      "sources_seen": 3336,
+      "value": "pass",
+      "checks": {
+        "audio": true,
+        "empty": true,
+        "synth_hold": true
+      },
+      "timeouts": 0,
+      "empty": 9,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "control_job": "v234a-p-ctl-01",
+      "measurements": {
+        "SYNTH_HOLD": {
+          "value": 95.0,
+          "empty": 2,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "A152": {
+          "value": 67.6202817650186,
+          "empty": 9,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "H20": {
+          "value": 82.33333333333333,
+          "empty": 1,
+          "timeouts": 0,
+          "sources_seen": 3336
+        }
+      },
+      "control_measurements": {
+        "SYNTH_HOLD": {
+          "value": 91.8,
+          "empty": 2,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "A152": {
+          "value": 67.9093567251462,
+          "empty": 12,
+          "timeouts": 0,
+          "sources_seen": 3336
+        },
+        "H20": {
+          "value": 77.83333333333334,
+          "empty": 1,
+          "timeouts": 0,
+          "sources_seen": 3336
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v234a-p-f4syn-r02/collected/collection.json",
+        "checkpoint": "c00003336",
+        "sources_seen": 3336
+      }
+    }
+  ],
+  "long_run_selection": [
+    "D1",
+    "D2",
+    "D5",
+    "F4-lr-half",
+    "F4syn"
+  ],
+  "closed": [
+    "F4w",
+    "D4i"
+  ],
+  "validation": "Recorded pinned complete probes and exact-resume preparation; full1964 tests and Ruff passed before A2; no training code changes in this record"
+}
