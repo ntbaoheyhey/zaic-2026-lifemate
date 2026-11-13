@@ -106,6 +106,36 @@ class SpokenTasksTests(unittest.TestCase):
         self.assertEqual(row["label"], changed["label"])
         self.assertEqual(row["state_hash_final"], changed["state_hash_final"])
 
+    def test_distractor_context_preserves_all_family_solvers(self):
+        history_added = 0
+        for i in range(198):
+            app = self.s.APPS[i % 11]
+            family = list(self.s.FAMILIES)[(i // 11) % 9]
+            if family == "date_time":
+                app = self.s.DATE_APPS[i % 4]
+            row = self.row(app, family, 1800000 + i)
+            original = copy.deepcopy(row)
+            self.s.enrich_context(row, self.catalog, self.banks, 1800000 + i)
+            installed = row["context"]["installed_apps"]
+            self.assertGreaterEqual(len(installed), 8)
+            self.assertLessEqual(len(installed), 14)
+            self.assertTrue(
+                set(original["context"]["installed_apps"]) <= set(installed)
+            )
+            self.assertEqual(row["label"], original["label"])
+            self.assertEqual(row["audio_text"], original["audio_text"])
+            self.assertEqual(
+                {k: v for k, v in row["environment"].items() if k != "_meta"},
+                {k: v for k, v in original["environment"].items() if k != "_meta"},
+            )
+            if original["history"]:
+                self.assertEqual(row["history"], original["history"])
+            elif row["history"]:
+                history_added += 1
+                self.assertFalse(any(t.get("tool_calls") for t in row["history"]))
+            self.assertTrue(self.v.worker((row, "teammate"))["pass"], (app, family))
+        self.assertGreater(history_added, 15)
+
     def test_strict_price_ceiling_excludes_equality_and_above(self):
         for app in self.s.PRICE_PATHS:
             outcomes = set()

@@ -181,6 +181,63 @@ def banks_at(path):
     return banks
 
 
+def enrich_context(row, catalog, banks, seed):
+    """Add catalog distractors and deferred history without exposing hidden slots."""
+    from synthlib import make_env
+
+    rng = random.Random(seed ^ 0xC08)
+    available = {a["id"]: a for a in catalog["apps"] if a["id"] != "sys"}
+    installed = row["context"]["installed_apps"]
+    required = set(installed)
+    target_count = min(len(available), rng.randint(8, 14))
+    extras = rng.sample(sorted(set(available) - required), target_count - len(required))
+    order = list(installed) + extras
+    rng.shuffle(order)
+    row["context"]["installed_apps"] = {
+        app: installed.get(app)
+        or {"tools": [t["name"] for t in available[app]["tools"]]}
+        for app in order
+    }
+    row["environment"]["_meta"]["tools"] = [
+        name
+        for entry in row["context"]["installed_apps"].values()
+        for name in entry["tools"]
+    ]
+    row["meta"]["context_variant"] = "catalog_distractors_v1"
+    if not row["history"] and rng.random() < 0.25:
+        app = row["meta"]["app"]
+        choices = banks[app]["deferred_history"]
+        if len(choices) < 20:
+            raise ValueError("Deferred history requires 20 authored alternatives")
+        # No entity, date, quantity, or ID is supplied here: an unknown ID remains
+        # unknown, and a missing required argument remains genuinely missing.
+        for pair in rng.sample(choices, rng.choice((1, 2))):
+            row["history"].extend(
+                [
+                    {
+                        "role": "user",
+                        "audio_text": pair["user"].format(topic=TOPICS[app]),
+                    },
+                    {"role": "assistant", "text": pair["assistant"]},
+                ]
+            )
+        row["meta"]["history_variant"] = "deferred_no_slots_v1"
+    # Availability metadata participates in the official state hash. Preserve
+    # all requested calls and their results while recomputing only that hash.
+    env = make_env(row)
+    for turn in row["history"]:
+        for action in turn.get("tool_calls", []):
+            env.call(action["name"], copy.deepcopy(action["arguments"]))
+    results = [
+        env.call(action["name"], copy.deepcopy(action["arguments"]))
+        for action in row["label"]["tool_calls"]
+    ]
+    if results != row["label"]["tool_results"]:
+        raise ValueError("Context enrichment changed solver results")
+    row["state_hash_final"] = env.get_state_hash()
+    return row
+
+
 def fixture(templates, app, sid, rng):
     """Extend, do not replace, U2 fixtures; vary meaningful values as well as IDs."""
     template = next(t for t in templates if t["app"] == app)

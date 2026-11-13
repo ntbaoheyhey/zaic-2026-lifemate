@@ -17,7 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from c_synth_intake import PACK, SYNTH, canonical, load_rows, normalize, now, save, sha
-from c_synth_scenarios import APPS, DATE_APPS, FAMILIES, banks_at
+from c_synth_scenarios import APPS, DATE_APPS, FAMILIES, banks_at, enrich_context
 from synthlib import CATALOG, write_rows
 from v19_program_tasks import blueprints, spoken_task
 from validate_synth import batch, worker
@@ -418,6 +418,8 @@ def generate(args):
                 paired=bool(pair) or family in ("ask", "history_correction"),
                 target_tool=target_tool,
             )
+            if args.richer_context:
+                enrich_context(row, CATALOG, banks, seed)
             if pair and retry == 0:
                 row["meta"]["contrast_group"] = pair["group"]
             result = worker((row, "teammate"))
@@ -530,6 +532,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--richer-context",
+        action="store_true",
+        help="Add 8-14 catalog apps and optional authored deferred history",
+    )
     p.add_argument(
         "--coverage-first",
         action="store_true",
