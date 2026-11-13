@@ -10,7 +10,13 @@ import unittest
 from pathlib import Path
 
 from v22_asr_export import validate_final
-from v22_asr_followup import commands, final_continuation_command, prepare, validate
+from v22_asr_followup import (
+    commands,
+    final_continuation_command,
+    first_stage_epochs,
+    prepare,
+    validate,
+)
 from v23_asr_augmentation import PROFILE, SPEC_AUGMENT
 
 from tests.test_v22_asr_export import ExportTests
@@ -34,6 +40,22 @@ def selected():
 
 
 class AugmentedFinalTests(unittest.TestCase):
+    def test_early_public_winner_uses_its_exact_epoch_count(self):
+        recipe, _ = selected()
+        for epoch in (1, 2, 3):
+            with self.subTest(epoch=epoch):
+                winner = {**recipe, "epochs": epoch, "public_selected_epoch": epoch}
+                first = commands("root", winner, "final", "out", 21600)[0][1]
+                self.assertEqual(first[first.index("--epochs") + 1], str(epoch))
+                self.assertEqual(first_stage_epochs(winner), epoch)
+                self.assertNotIn("--resume-checkpoint", first)
+                with self.assertRaises(ValueError):
+                    final_continuation_command("root", "out", winner, 9000)
+                with self.assertRaisesRegex(ValueError, "public-selected W-PM"):
+                    validate({**winner, "augmentation_profile": None}, "final", 21600)
+                with self.assertRaisesRegex(ValueError, "public-adopted"):
+                    validate({**winner, "augmentation_public_adopted": False}, "final", 21600)
+
     def test_selection_required_and_same_profile_across_both_stages(self):
         recipe, _ = selected()
         first = commands("root", recipe, "final", "out", 21600)[0][1]

@@ -79,15 +79,16 @@ def validate(recipe, mode, seconds):
     if mode not in {"crossfit", "final"}:
         raise ValueError("Require a crossfit or final follow-up")
     all_train = recipe.get("v23_all_train", False)
+    profile = recipe.get("augmentation_profile")
+    selected_epochs = (1, 2, 3, 4, 6) if profile is not None else (4, 6)
     if type(all_train) is not bool or (all_train and (
         mode != "final" or recipe["candidate"] != "W-PM"
-        or recipe["epochs"] not in (4, 6)
+        or recipe["epochs"] not in selected_epochs
         or recipe.get("public_selected_epoch") != recipe["epochs"]
         or recipe.get("world_size", 1) != 1
         or recipe.get("batch_size", 4) != 4
     )):
         raise ValueError("v23 all-train requires the public-selected W-PM schedule")
-    profile = recipe.get("augmentation_profile")
     if profile is not None and (
         not all_train or recipe.get("augmentation_public_adopted") is not True
         or profile.get("training_scope") != "ASR_ALL5036"
@@ -131,6 +132,11 @@ def validate(recipe, mode, seconds):
         raise ValueError("Two replicas require a final Whisper fit and global batch 16")
 
 
+def first_stage_epochs(recipe):
+    """Reproduce the public-selected epoch; only epoch six has a second stage."""
+    return 4 if recipe.get("v23_all_train") and recipe["epochs"] == 6 else recipe["epochs"]
+
+
 def commands(root, recipe, mode, output, seconds):
     validate(recipe, mode, seconds)
     root, output = Path(root), Path(output)
@@ -155,7 +161,7 @@ def commands(root, recipe, mode, output, seconds):
             "--mode",
             mode,
             "--epochs",
-            str(4 if recipe.get("v23_all_train") else recipe["epochs"]),
+            str(first_stage_epochs(recipe)),
             "--max-seconds",
             str(seconds - (480 if mode == "final" else 180)),
             "--smoke-seconds",
@@ -356,7 +362,7 @@ def run(root, seconds):
         if any(codes.values()):
             raise RuntimeError("A fixed-epoch follow-up failed; inspect retained logs")
         names = codes if mode == "crossfit" else ("final",)
-        first_epochs = 4 if recipe.get("v23_all_train") else recipe["epochs"]
+        first_epochs = first_stage_epochs(recipe)
         require_completion(output, names, first_epochs)
         if recipe.get("v23_all_train") and recipe["epochs"] == 6:
             command, env = final_continuation_command(
