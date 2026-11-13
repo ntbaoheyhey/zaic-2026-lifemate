@@ -367,6 +367,8 @@ def restore_checkpoint(path, args, plan):
     for group, members in groups.items():
         if len(members) == 1:
             row = members[0]
+            if row["meta"].get("secondary_clarification", {}).get("resolved"):
+                continue
             if row["meta"]["family"] in ("ask", "history_correction"):
                 pending.append(
                     {
@@ -379,6 +381,11 @@ def restore_checkpoint(path, args, plan):
                     pending[-1].update(
                         kind="candidate_choice",
                         fixture_id=row["meta"]["fixture_source_id"],
+                    )
+                if row["meta"].get("secondary_clarification"):
+                    pending[-1].update(
+                        kind="secondary_clarification",
+                        fixture_id=row["meta"]["secondary_clarification"]["fixture_id"],
                     )
     return rows, attempt, pending
 
@@ -467,7 +474,16 @@ def generate(args):
     rate_written = False
     for family in plan[resumed_sources:]:
         possible = DATE_APPS if family == "date_time" else APPS
-        pair = pending.pop(0) if family == "lookup_act" and pending else None
+        pair = None
+        for position, candidate in enumerate(pending):
+            paired_family = (
+                "history_correction"
+                if candidate.get("kind") == "secondary_clarification"
+                else "lookup_act"
+            )
+            if family == paired_family:
+                pair = pending.pop(position)
+                break
         app = (
             pair["app"]
             if pair
@@ -567,6 +583,27 @@ def generate(args):
                     templates,
                     resolved=family == "history_correction",
                 )
+            secondary_pair = pair and pair.get("kind") == "secondary_clarification"
+            if getattr(args, "secondary_clarification", False) and (
+                secondary_pair
+                or (
+                    family in ("ask", "history_correction")
+                    and banks[app].get("secondary_clarification")
+                )
+            ):
+                from c_synth_secondary_clarification import make_row
+
+                row = make_row(
+                    CATALOG,
+                    banks,
+                    app,
+                    sid,
+                    pair["seed"] if secondary_pair else seed,
+                    templates,
+                    resolved=family == "history_correction",
+                    fixture_sid=pair["fixture_id"] if secondary_pair else sid,
+                    wording_seed=seed,
+                )
             if (
                 getattr(args, "total_budget", False)
                 and family == "conditions"
@@ -656,11 +693,12 @@ def generate(args):
                 and not row["meta"].get("executed_history")
                 and not row["meta"].get("resolved_candidate_choice")
                 and not row["meta"].get("progressive_clarification")
+                and not row["meta"].get("secondary_clarification")
             ):
                 from c_synth_clarifications import clarify
 
                 clarify(row, banks[app], seed)
-            if pair and (retry == 0 or choice_pair):
+            if pair and (retry == 0 or choice_pair or secondary_pair):
                 row["meta"]["contrast_group"] = pair["group"]
             result = worker((row, "teammate"))
             if not result["pass"]:
@@ -674,7 +712,22 @@ def generate(args):
             tool_counts.update(c["name"] for c in row["label"]["tool_calls"])
             counts[app] += 1
             family_apps[family][app] += 1
-            if not row["meta"].get("progressive_clarification") and (
+            if row["meta"].get("secondary_clarification") and family == "ask":
+                pending.append(
+                    {
+                        "app": app,
+                        "seed": seed,
+                        "group": row["meta"]["contrast_group"],
+                        "kind": "secondary_clarification",
+                        "fixture_id": row["meta"]["secondary_clarification"][
+                            "fixture_id"
+                        ],
+                    }
+                )
+            if not (
+                row["meta"].get("progressive_clarification")
+                or row["meta"].get("secondary_clarification")
+            ) and (
                 family == "ask"
                 or (
                     family == "history_correction"
@@ -795,6 +848,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--secondary-clarification",
+        action="store_true",
+        help="Pair missing alert/return slots with grounded historical resolutions",
+    )
     p.add_argument(
         "--tied-choice",
         action="store_true",
