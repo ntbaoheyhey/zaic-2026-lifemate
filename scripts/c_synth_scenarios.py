@@ -164,6 +164,13 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        executed = bank.get("executed_history")
+        if executed and (
+            len(set(executed.get("answers", []))) < 20
+            or not executed.get("completed_reply")
+            or not executed.get("logic_words")
+        ):
+            raise ValueError("Executed history requires twenty answers and protected logic")
         exclusions = bank.get("list_exclusions")
         if exclusions and (
             len(set(exclusions.get("phrases", []))) < 20

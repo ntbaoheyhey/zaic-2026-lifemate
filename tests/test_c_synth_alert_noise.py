@@ -1,0 +1,55 @@
+"""Price-alert intent verbs survive the W-PM noisy-view transformation."""
+
+import importlib
+import unittest
+from pathlib import Path
+
+
+class AlertNoiseTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        root = Path(__file__).resolve().parents[1]
+        if not (root / "outputs/handoff/v22/synth/pack-v1/synthlib.py").exists():
+            raise unittest.SkipTest("Optional C pack absent")
+        cls.generator = importlib.import_module("c_generate_synth")
+
+    def test_alert_and_notification_verbs_cannot_be_replaced_or_deleted(self):
+        for verb, replacement in (
+            ("báo", "bếp"),
+            ("nhắc", ""),
+            ("cảnh", "cạnh"),
+            ("thông", ""),
+        ):
+            row = {
+                "audio_text": f"{verb} khi mã ZTEST vượt 34000 đồng",
+                "label": {
+                    "tool_calls": [
+                        {
+                            "name": "stocks.set_price_alert",
+                            "arguments": {
+                                "symbol": "ZTEST",
+                                "price": 34000,
+                                "direction": "above",
+                            },
+                        }
+                    ]
+                },
+                "meta": {},
+                "environment": {},
+            }
+            confusions = {
+                "patterns": [
+                    {
+                        "from": verb,
+                        "to": replacement,
+                        "weight": 1,
+                        "type": "substitution" if replacement else "deletion",
+                    }
+                ]
+            }
+            self.assertFalse(self.generator.safe_noise(row, confusions, 2702184))
+            self.assertNotIn("audio_text_asr", row)
+
+
+if __name__ == "__main__":
+    unittest.main()

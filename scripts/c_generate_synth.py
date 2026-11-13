@@ -109,6 +109,10 @@ def safe_noise(row, confusions, seed):
             "vỡ",
             "đổi",
             "ý",
+            "báo",
+            "nhắc",
+            "cảnh",
+            "thông",
         )
     )
     for use in row["meta"].get("read_uses", []):
@@ -328,6 +332,53 @@ def safe_noise(row, confusions, seed):
     return False
 
 
+def restore_checkpoint(path, args, plan):
+    """Retain replayed source rows and rebuild only the unfinished quotas."""
+    rows = load_rows(path)
+    if not rows or len(rows) >= len(plan):
+        raise ValueError("Checkpoint must contain an unfinished batch")
+    seen = set()
+    groups = defaultdict(list)
+    attempt = 0
+    for row, family in zip(rows, plan, strict=False):
+        match = re.fullmatch(rf"syn-c-{re.escape(args.batch)}-(\d{{6,}})", row["id"])
+        if (
+            not match
+            or row["id"] in seen
+            or row.get("meta", {}).get("source") != "C"
+            or row["meta"].get("family") != family
+            or row["meta"].get("seed", 0) < args.seed
+            or "audio_text_asr" in row
+        ):
+            raise ValueError("Checkpoint namespace, family, seed or view mismatch")
+        result = worker((row, "teammate"))
+        if not result["pass"]:
+            raise ValueError(("Invalid checkpoint row", row["id"], result))
+        seen.add(row["id"])
+        attempt = max(attempt, int(match[1]) - args.offset + 1)
+        if group := row["meta"].get("contrast_group"):
+            groups[group].append(row)
+    pending = []
+    for group, members in groups.items():
+        if len(members) == 1:
+            row = members[0]
+            if row["meta"]["family"] in ("ask", "history_correction"):
+                pending.append(
+                    {
+                        "app": row["meta"]["app"],
+                        "seed": row["meta"]["seed"],
+                        "group": group,
+                    }
+                )
+    return rows, attempt, pending
+
+
+def checkpoint(path, rows):
+    temporary = path.with_suffix(".tmp")
+    write_rows(temporary, rows)
+    os.replace(temporary, path)
+
+
 def generate(args):
     if not re.fullmatch(r"c\d{2,}", args.batch) or args.seed < 1_000_000:
         raise ValueError("C namespace/seed required")
@@ -382,8 +433,26 @@ def generate(args):
     rejects = Counter()
     rows = []
     attempt = 0
+    resume = getattr(args, "resume_from", None)
+    if resume:
+        rows, attempt, pending = restore_checkpoint(resume, args, plan)
+        for row in rows:
+            index.add(row["audio_text"])
+            tool_counts.update(c["name"] for c in row["label"]["tool_calls"])
+            counts[row["meta"]["app"]] += 1
+            family_apps[row["meta"]["family"]][row["meta"]["app"]] += 1
+        save(
+            out / "resume.json",
+            {
+                "checkpoint_sha256": sha(resume),
+                "retained_sources": len(rows),
+                "next_attempt": attempt,
+            },
+        )
+        checkpoint(out / "checkpoint.jsonl", rows)
+    resumed_sources = len(rows)
     rate_written = False
-    for family in plan:
+    for family in plan[resumed_sources:]:
         possible = DATE_APPS if family == "date_time" else APPS
         pair = pending.pop(0) if family == "lookup_act" and pending else None
         app = (
@@ -428,6 +497,15 @@ def generate(args):
 
                 row = make_row(CATALOG, banks, app, sid, seed, templates)
             if (
+                getattr(args, "executed_history", False)
+                and family == "history_correction"
+                and banks[app].get("executed_history")
+                and seed % 2 == 1
+            ):
+                from c_synth_executed_history import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if (
                 getattr(args, "list_exclusions", False)
                 and family == "conditions"
                 and banks[app].get("list_exclusions")
@@ -437,7 +515,12 @@ def generate(args):
                 row = make_row(CATALOG, banks, app, sid, seed, templates)
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, seed)
-            if args.clarifications and family == "history_correction" and seed % 2 == 0:
+            if (
+                args.clarifications
+                and family == "history_correction"
+                and seed % 2 == 0
+                and not row["meta"].get("executed_history")
+            ):
                 from c_synth_clarifications import clarify
 
                 clarify(row, banks[app], seed)
@@ -458,6 +541,7 @@ def generate(args):
             if family == "ask" or (
                 family == "history_correction"
                 and not row["meta"].get("date_correction")
+                and not row["meta"].get("executed_history")
                 and app not in ("public_transit", "stocks", "translator")
             ):
                 group = "contrast-" + sid
@@ -465,6 +549,7 @@ def generate(args):
                 pending.append({"app": app, "seed": seed, "group": group})
             break
         else:
+            checkpoint(out / "checkpoint.jsonl", rows)
             raise ValueError(("Exhausted wording diversity", app, family))
         elapsed = time.monotonic() - started
         if not rate_written and elapsed >= 600:
@@ -473,15 +558,21 @@ def generate(args):
                 {
                     "time": now(),
                     "elapsed_seconds": elapsed,
-                    "validated_sources": len(rows),
-                    "accepted_per_hour": len(rows) * 3600 / elapsed,
-                    "projected_seconds_for_1000": 1000 * elapsed / max(1, len(rows)),
-                    "scope_cut_needed": 1000 * elapsed / max(1, len(rows)) > 6 * 3600,
+                    "validated_sources": len(rows) - resumed_sources,
+                    "retained_sources": resumed_sources,
+                    "accepted_per_hour": (len(rows) - resumed_sources) * 3600 / elapsed,
+                    "projected_seconds_for_1000": 1000
+                    * elapsed
+                    / max(1, len(rows) - resumed_sources),
+                    "scope_cut_needed": 1000
+                    * elapsed
+                    / max(1, len(rows) - resumed_sources)
+                    > 6 * 3600,
                 },
             )
             rate_written = True
         if len(rows) % 100 == 0:
-            write_rows(out / "checkpoint.jsonl", rows)
+            checkpoint(out / "checkpoint.jsonl", rows)
             print(
                 json.dumps(
                     {
@@ -512,9 +603,12 @@ def generate(args):
             {
                 "time": now(),
                 "elapsed_seconds": elapsed,
-                "validated_sources": len(accepted),
-                "accepted_per_hour": len(accepted) * 3600 / elapsed,
-                "projected_seconds_for_1000": 1000 * elapsed / max(1, len(accepted)),
+                "validated_sources": len(accepted) - resumed_sources,
+                "retained_sources": resumed_sources,
+                "accepted_per_hour": (len(accepted) - resumed_sources) * 3600 / elapsed,
+                "projected_seconds_for_1000": 1000
+                * elapsed
+                / max(1, len(accepted) - resumed_sources),
                 "note": "Generation completed before ten minutes; receipt is an early measurement, not a ten-minute observation.",
             },
         )
@@ -523,6 +617,7 @@ def generate(args):
         "batch": args.batch,
         "source": "C",
         "sources": len(accepted),
+        "resumed_sources": resumed_sources,
         "noisy_sources": noisy,
         "sources_sha256": sha(out / "sources.jsonl"),
         "elapsed_seconds": elapsed,
@@ -554,6 +649,16 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--resume-from",
+        type=Path,
+        help="Retain validated checkpoint rows and fill remaining family quotas",
+    )
+    p.add_argument(
+        "--executed-history",
+        action="store_true",
+        help="Cancel a historical checkout or cancel and rebook a revised trip date",
+    )
     p.add_argument(
         "--list-exclusions",
         action="store_true",
