@@ -277,6 +277,10 @@ def transcripts_for(repo):
             crossfit.get("path") or crossfit.get("file") or crossfit["transcripts_path"]
         )
         path = path if path.is_absolute() else repo / path
+        if crossfit.get("transcripts_sha256") and (
+            digest(path.read_bytes()) != crossfit["transcripts_sha256"]
+        ):
+            raise ValueError("Crossfit transcript file differs from B's published pin")
         paths, name = [path], crossfit.get("name", "deployment-crossfit")
     else:
         paths = [
@@ -290,9 +294,14 @@ def transcripts_for(repo):
         for row in (
             json.loads(line) for line in path.read_text().splitlines() if line.strip()
         ):
-            if row["audio"] in result and result[row["audio"]] != row["text"]:
+            audio = row.get("audio", row.get("clip"))
+            if not isinstance(audio, str) or not audio:
+                raise ValueError("ASR transcript lacks an audio or clip identity")
+            if "audio" in row and "clip" in row and row["audio"] != row["clip"]:
+                raise ValueError("ASR transcript audio and clip identities disagree")
+            if audio in result and result[audio] != row["text"]:
                 raise ValueError("Conflicting ASR transcript provenance")
-            result[row["audio"]] = row["text"]
+            result[audio] = row["text"]
     return result, {
         "name": name,
         "files": {str(p.relative_to(repo)): digest(p.read_bytes()) for p in paths},
