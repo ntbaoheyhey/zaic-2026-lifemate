@@ -418,6 +418,15 @@ def generate(args):
                 paired=bool(pair) or family in ("ask", "history_correction"),
                 target_tool=target_tool,
             )
+            if (
+                getattr(args, "date_corrections", False)
+                and family == "history_correction"
+                and banks[app].get("date_corrections")
+                and seed % 2 == 1
+            ):
+                from c_synth_date_corrections import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, seed)
             if args.clarifications and family == "history_correction" and seed % 2 == 0:
@@ -440,6 +449,7 @@ def generate(args):
             family_apps[family][app] += 1
             if family == "ask" or (
                 family == "history_correction"
+                and not row["meta"].get("date_correction")
                 and app not in ("public_transit", "stocks", "translator")
             ):
                 group = "contrast-" + sid
@@ -536,6 +546,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--date-corrections",
+        action="store_true",
+        help="Include revised dates and fresh trip lookup after a historical date changes",
+    )
     p.add_argument(
         "--clarifications",
         action="store_true",

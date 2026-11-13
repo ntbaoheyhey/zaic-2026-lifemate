@@ -164,6 +164,11 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        date_corrections = bank.get("date_corrections")
+        if date_corrections and any(
+            len(set(date_corrections[key])) < 20 for key in ("pending", "answers")
+        ):
+            raise ValueError("Date corrections require twenty pending and answer forms")
         temporal = bank.get("spoken_time")
         if temporal and (
             set(temporal["clock"]) != {"exact", "half", "quarter_to"}
