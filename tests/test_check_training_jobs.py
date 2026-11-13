@@ -29,7 +29,7 @@ class TrainingStatusTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "state.json"
             state = {
-                "kaggle_jobs": [{"id": "test", "account": "acc2", "status": "RUNNING"}],
+                "kaggle_jobs": [{"id": "test", "account": "acc21", "status": "RUNNING"}],
                 "other_session": {"reservation": "untouched"},
             }
             path.write_text(json.dumps(state))
@@ -57,7 +57,7 @@ class TrainingStatusTests(unittest.TestCase):
     def test_forbidden_account_rejected_without_query_or_state_change(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "state.json"
-            state = {"kaggle_jobs": [{"id": "C", "account": "acc18"}]}
+            state = {"kaggle_jobs": [{"id": "C", "account": "acc999"}]}
             path.write_text(json.dumps(state))
             before = copy.deepcopy(state)
             request = Mock()
