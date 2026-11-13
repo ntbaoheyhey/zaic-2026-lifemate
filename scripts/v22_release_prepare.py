@@ -65,6 +65,7 @@ COPY package/ package/
 COPY release.json ./
 COPY predict.sh start_jupyter.sh predict_notebook.ipynb README.md ./
 COPY training_code/ training_code/
+COPY qualification/ qualification/
 RUN mkdir -p /result && ln -s /opt/lifemate /code
 WORKDIR /code
 EXPOSE 9777
