@@ -11,10 +11,10 @@ from v22_assets import expand_assets, externalize
 from v22_continue import continuation, refresh_evaluation_asr
 from v22_jobs import digest, seal
 from v22_training import epoch_rows
-from v23_synth_hold import hold_assets
+from v23_synth_hold import accepted_hold_assets
 from v23_synth_train import configure_synth
 
-from lifemate.data import load_runtime, read_jsonl
+from lifemate.data import read_jsonl
 from lifemate.run_io import atomic_json
 
 
@@ -73,6 +73,12 @@ def prepare(
     pools["SYNTH"] = []
     for batch in batches:
         pools["SYNTH"].extend(read_jsonl(pinned(repo, batch, "training")))
+    exclusions = json.loads((repo / "outputs/handoff/v22/C2A.json").read_text()).get(
+        "synth_quality_exclusions", {}
+    )
+    excluded_ids = set(exclusions.get("row_ids", []))
+    removed = [row["id"] for row in pools["SYNTH"] if row["id"] in excluded_ids]
+    pools["SYNTH"] = [row for row in pools["SYNTH"] if row["id"] not in excluded_ids]
     hold = read_jsonl(pinned(repo, batches[0], "hold"))
     if len(hold) != 100:
         raise ValueError("Require the fixed 100-row hold from the first accepted batch")
@@ -100,16 +106,11 @@ def prepare(
     )
     config["pools"]["SYNTH"] = synth_path
     config["noisy_pool_provenance"] = datasets["asr"]
-    runtime = load_runtime(root, "public_test")
-    catalog = json.loads(
-        (root / "public_test/public_test_tools_catalog.json").read_text()
-    )
-    payloads.update(
-        hold_assets(hold, catalog, runtime, root / "public_test/zaic_tools")
-    )
+    payloads.update(accepted_hold_assets(repo, hold))
     config.update(
         synth_hold_bundle="synth-hold",
         synth_hold_manifest_sha256=digest(payloads["synth-hold/manifest.json"]),
+        synth_quality_excluded_ids=removed,
     )
     for name in (
         "v22_training.py",
