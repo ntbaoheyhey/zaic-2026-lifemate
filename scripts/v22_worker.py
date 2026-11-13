@@ -119,7 +119,9 @@ def run(plan):
             "--work",
             str(work),
             "--seconds",
-            str(max(1, deadline - time.monotonic())),
+            # The monitor must stop its panel process group and write its receipt
+            # before this supervisor's wait expires at the same hard deadline.
+            str(max(1, deadline - time.monotonic() - 30)),
         ],
         env=dict(env, CUDA_VISIBLE_DEVICES="1"),
         stdout=evaluator_log,
