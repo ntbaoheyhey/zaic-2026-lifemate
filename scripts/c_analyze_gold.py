@@ -176,6 +176,36 @@ def oracle(manifest, aa, bb, train, lex):
     return result
 
 
+def validate_crossfit(path, manifest):
+    """Bind the extension to B's completed source-disjoint receipt."""
+    receipt = json.loads(path.with_suffix(".receipt.json").read_text())
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    if not (
+        receipt.get("status") == "READY"
+        and receipt.get("source_disjoint") is True
+        and receipt.get("train_only") is True
+        and receipt.get("fixed_epoch_without_fold_selection") is True
+        and receipt.get("transcripts_sha256") == digest
+        and receipt.get("clips") == len(manifest)
+    ):
+        raise ValueError("Cross-fit receipt is missing, incomplete or mismatched")
+    rows = read_jsonl(path)
+    expected = {r["clip"]: r for r in manifest}
+    if len(rows) != len(expected) or {r["clip"] for r in rows} != set(expected):
+        raise ValueError("Cross-fit coverage is not exact")
+    source_folds = {}
+    for row in rows:
+        gold = expected[row["clip"]]
+        if any(row.get(k) != gold[k] for k in ("source_id", "turn", "fold")):
+            raise ValueError("Cross-fit source, turn or fold mismatch")
+        source = row["source_id"]
+        if source_folds.setdefault(source, row["fold"]) != row["fold"]:
+            raise ValueError("One source crosses held-out folds")
+    if receipt.get("sources") != len(source_folds):
+        raise ValueError("Cross-fit source count differs from receipt")
+    return receipt
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-root", type=Path, required=True)
@@ -184,6 +214,12 @@ def main():
     args = ap.parse_args()
     output = args.output
     output.mkdir(parents=True, exist_ok=True)
+    previous_path = output / "c1-summary.json"
+    previous = json.loads(previous_path.read_text()) if previous_path.exists() else {}
+    if previous and (
+        not args.crossfit_wpm or previous.get("crossfit_extension") == "DONE"
+    ):
+        raise SystemExit("Requested C1 measurement already exists; do not repeat it")
     base = Path("outputs")
     train_rows = read_jsonl(args.data_root / "train/train.jsonl")
     train = {r["id"]: r for r in train_rows}
@@ -206,9 +242,19 @@ def main():
         "asr2_crossfit": base / "handoff/v22/asr-crossfit-transcripts.jsonl",
     }
     if args.crossfit_wpm:
+        validate_crossfit(args.crossfit_wpm, all_rows)
         paths["wpm_crossfit"] = args.crossfit_wpm
-    summaries, hypotheses, records = {}, {}, []
+    summaries = previous.get("models", {}).copy()
+    records = read_jsonl(output / "c1-dev-errors.jsonl") if previous else []
+    hypotheses = {}
     for name, path in paths.items():
+        if name in summaries:
+            if (
+                previous["sources"][name]["sha256"]
+                != hashlib.sha256(path.read_bytes()).hexdigest()
+            ):
+                raise ValueError("Retained baseline source changed; cannot extend")
+            continue
         hypotheses[name] = load_transcripts(path)
         manifest = all_rows if "crossfit" in name else dev
         summary, detail = analyze(manifest, hypotheses[name], train, lex, name)
@@ -226,10 +272,14 @@ def main():
             ),
             flush=True,
         )
-    ceilings = {
-        "dev": oracle(dev, hypotheses["wpm_e4_dev"], hypotheses["asr2_dev"], train, lex)
-    }
+    ceilings = previous.get("oracle", {}).copy()
+    if "dev" not in ceilings:
+        ceilings["dev"] = oracle(
+            dev, hypotheses["wpm_e4_dev"], hypotheses["asr2_dev"], train, lex
+        )
     if args.crossfit_wpm:
+        if "asr2_crossfit" not in hypotheses:
+            hypotheses["asr2_crossfit"] = load_transcripts(paths["asr2_crossfit"])
         ceilings["crossfit"] = oracle(
             all_rows,
             hypotheses["wpm_crossfit"],
@@ -247,7 +297,10 @@ def main():
         },
         "metric": "Current-turn scalar argument surface loss; conservative coverage, not final-state score. Gold values absent from reference are excluded.",
         "classification": "Deterministic lexical heuristic, not manually adjudicated; E8 tags are independent and classes can overlap per clip.",
-        "fit_check": "PENDING: no W-PM e4 ASR_TRAIN inference found; deterministic 300-clip request for B.",
+        "fit_check": previous.get(
+            "fit_check",
+            "PENDING: no W-PM e4 ASR_TRAIN inference found; deterministic 300-clip request for B.",
+        ),
         "crossfit_extension": "DONE" if args.crossfit_wpm else "PENDING B2A READY",
     }
     (output / "c1-summary.json").write_text(

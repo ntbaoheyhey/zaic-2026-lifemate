@@ -1,9 +1,12 @@
+import hashlib
+import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from c_analyze_gold import validate_crossfit
 from c_analyze_public import suspects
 from c_asr_common import (
     align,
@@ -22,6 +25,40 @@ LEX = {"english": set(), "dialect": set(), "spec": set(), "train": set()}
 
 
 class LaneCAnalysisTests(unittest.TestCase):
+    def test_crossfit_extension_requires_receipt_and_exact_source_folds(self):
+        manifest = [
+            {"clip": "clip_a", "source_id": "source_a", "turn": "current", "fold": 0},
+            {"clip": "clip_b", "source_id": "source_a", "turn": "history", "fold": 0},
+        ]
+        with tempfile.TemporaryDirectory() as td:
+            path = Path(td) / "transcripts.jsonl"
+
+            def write(rows, **overrides):
+                path.write_text("".join(json.dumps(r) + "\n" for r in rows))
+                receipt = {
+                    "status": "READY",
+                    "source_disjoint": True,
+                    "train_only": True,
+                    "fixed_epoch_without_fold_selection": True,
+                    "transcripts_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                    "clips": 2,
+                    "sources": 1,
+                } | overrides
+                path.with_suffix(".receipt.json").write_text(json.dumps(receipt))
+
+            write(manifest)
+            self.assertEqual(validate_crossfit(path, manifest)["sources"], 1)
+            for rows, overrides in [
+                (manifest, {"source_disjoint": False}),
+                (manifest, {"transcripts_sha256": "changed"}),
+                (manifest, {"fixed_epoch_without_fold_selection": False}),
+                ([manifest[0], manifest[0]], {}),
+                ([manifest[0], manifest[1] | {"fold": 1}], {}),
+            ]:
+                write(rows, **overrides)
+                with self.assertRaises(ValueError):
+                    validate_crossfit(path, manifest)
+
     def test_alignment_minimum_and_boundaries(self):
         self.assertEqual(distance("abc", "axc"), 1)
         self.assertEqual(distance("abc", ""), 3)
