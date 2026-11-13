@@ -86,6 +86,23 @@ class TrainingReproductionTests(unittest.TestCase):
         self.assertEqual(before, (self.release / "release.json").read_bytes())
         self.assertFalse((self.release / "training_code").exists())
 
+    def test_replay_setup_and_unrecorded_environment_are_visible_before_commands(self):
+        stage = self.manifest["stages"][0]
+        stage.update(
+            setup_instructions="Mount the preceding checkpoint beside this stage.",
+            working_directory_requirement="Replay the notebook in /kaggle/working.",
+            environment_limit="The original export pip-freeze was not retained.",
+        )
+        attach(self.release, self.snapshot, self.manifest)
+        readme = (self.release / "training_code/README.md").read_text()
+        command_position = readme.index("python train.py")
+        for field in (
+            "setup_instructions",
+            "working_directory_requirement",
+            "environment_limit",
+        ):
+            self.assertLess(readme.index(stage[field]), command_position)
+
     def test_training_chain_and_model_identity_cannot_be_substituted(self):
         changed = copy.deepcopy(self.manifest)
         changed["inference_files_sha256"]["llm"] = {"model.safetensors": "c" * 64}

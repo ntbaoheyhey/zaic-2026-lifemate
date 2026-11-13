@@ -148,6 +148,13 @@ def instructions(manifest):
             f"Seed: {stage['seed']}. Dependencies: {', '.join(stage['depends_on']) or 'none'}.",
             "",
         ]
+        for field in (
+            "setup_instructions",
+            "working_directory_requirement",
+            "environment_limit",
+        ):
+            if stage.get(field):
+                lines += [stage[field], ""]
         for resource in stage["resources"]:
             lines += [
                 f"- {resource['url']} (revision `{resource['revision']}`). {resource['instructions']}"
