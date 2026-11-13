@@ -121,6 +121,12 @@ def safe_noise(row, confusions, seed):
     )
     for use in row["meta"].get("read_uses", []):
         locked.update(re.findall(r"\w+", str(use.get("value", "")).casefold()))
+    if row["meta"].get("app") == "public_transit" or any(
+        call["name"].startswith("public_transit.")
+        for call in row["label"]["tool_calls"]
+    ):
+        # Riding and leaving a vehicle imply different apps and card balances.
+        locked.update(("đi", "để", "thẻ", "buýt", "tuyến", "cộng", "xuất", "phát"))
     locked.update(
         [
             "không",
@@ -563,6 +569,24 @@ def generate(args):
                     templates,
                     resolved=family == "history_correction",
                 )
+            if (
+                getattr(args, "total_budget", False)
+                and family == "conditions"
+                and banks[app].get("total_budget")
+                and seed % 2 == 0
+            ):
+                from c_synth_total_budget import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if (
+                getattr(args, "combined_budget", False)
+                and family == "conditions"
+                and banks[app].get("combined_budget")
+                and seed % 2 == 0
+            ):
+                from c_synth_combined_budget import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -710,6 +734,16 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--combined-budget",
+        action="store_true",
+        help="Apply one observed total-price budget to two named items, with both writes or neither",
+    )
+    p.add_argument(
+        "--total-budget",
+        action="store_true",
+        help="Compare the complete requested quantity against an inclusive total budget",
+    )
     p.add_argument(
         "--progressive-clarification",
         action="store_true",

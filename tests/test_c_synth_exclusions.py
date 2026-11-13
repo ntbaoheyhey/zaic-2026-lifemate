@@ -133,6 +133,26 @@ class ListExclusionTests(unittest.TestCase):
             self.assertFalse(self.generator.safe_noise(row, patterns, 2600000))
             self.assertNotIn("audio_text_asr", row)
 
+    def test_absolute_spoken_dates_preserve_the_resolved_day_and_actions(self):
+        revised = copy.deepcopy(self.banks)
+        revised["habit_tracker"]["list_exclusions"]["date_styles"] = [
+            "ngày {day}/{month}/{year}"
+        ]
+        explicit = 0
+        for seed in range(3200500, 3200520):
+            original = self.row("habit_tracker", seed)
+            changed = self.row("habit_tracker", seed, banks=revised)
+            day = changed["meta"]["selection_day"]
+            year, month, number = map(int, day.split("-"))
+            if f"{number}/{month}/{year}" in changed["audio_text"]:
+                explicit += 1
+            for key in ("environment", "label", "state_hash_final"):
+                self.assertEqual(original[key], changed[key])
+            for action in changed["label"]["tool_calls"][1:]:
+                self.assertEqual(action["arguments"]["date"], day)
+            self.assertTrue(self.validator.worker((changed, "teammate"))["pass"])
+        self.assertGreater(explicit, 0)
+
 
 if __name__ == "__main__":
     unittest.main()

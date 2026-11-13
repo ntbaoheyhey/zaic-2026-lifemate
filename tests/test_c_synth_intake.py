@@ -55,7 +55,7 @@ class SynthIntakeTests(unittest.TestCase):
         rows = self.rows(4)
         rows[2]["audio_text"] = "violet sentinel amber prism cobalt birch"
         detector = (set(), {tuple(rows[2]["audio_text"].split())}, set(), set())
-        with patch.object(self.m.difflib.SequenceMatcher, "ratio", return_value=0):
+        with patch("c_synth_text_index.difflib.SequenceMatcher.ratio", return_value=0):
             kept, rejected = self.m.filter_candidates(
                 rows, [rows[0]], detector, {self.m.normalize(rows[1]["audio_text"])}
             )

@@ -164,6 +164,19 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        combined = bank.get("combined_budget")
+        if combined and (
+            len(set(combined.get("phrases", []))) < 20
+            or not combined.get("logic_words")
+        ):
+            raise ValueError("Combined budgets require twenty forms and protected logic")
+        budget = bank.get("total_budget")
+        if budget and (
+            len(set(budget.get("phrases", []))) < 20
+            or not budget.get("unit")
+            or not budget.get("logic_words")
+        ):
+            raise ValueError("Total-budget conditions require twenty forms and a unit")
         progressive = bank.get("progressive_clarification")
         if progressive and (
             progressive.get("tool") not in bank["tools"]
@@ -1275,4 +1288,6 @@ def make_row(
         + mixed_slots
         + correction_slots
     )
-    return row
+    from c_synth_minimality import prune_multi_item_reads
+
+    return prune_multi_item_reads(row)

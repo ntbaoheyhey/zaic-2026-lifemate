@@ -47,6 +47,30 @@ class SpokenTasksTests(unittest.TestCase):
         expected = {t for b in self.banks.values() for t in b["tools"]}
         self.assertTrue(expected <= tools, expected - tools)
 
+    def test_multi_item_ids_are_reused_from_broad_search_results(self):
+        reused = 0
+        for seed in range(1040000, 1040100):
+            row = self.row("ecommerce", "multi_item", seed)
+            calls = row["label"]["tool_calls"]
+            if row["meta"].get("reused_observed_record_reads"):
+                reused += 1
+                self.assertEqual(
+                    [c["name"] for c in calls],
+                    [
+                        "ecommerce.search",
+                        "ecommerce.add_to_cart",
+                        "ecommerce.add_to_cart",
+                    ],
+                )
+                observed = row["label"]["tool_results"][0]["products"]
+                self.assertTrue(
+                    {c["arguments"]["product_id"] for c in calls[1:]}
+                    <= {record["id"] for record in observed}
+                )
+                outcome = self.v.worker((row, "teammate"))
+                self.assertTrue(outcome["pass"], outcome)
+        self.assertGreater(reused, 0)
+
     def test_known_history_missing_slot_and_unknown_id_contrasts(self):
         for app in (
             "grocery",

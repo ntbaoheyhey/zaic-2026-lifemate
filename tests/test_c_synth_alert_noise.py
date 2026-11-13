@@ -79,6 +79,28 @@ class AlertNoiseTests(unittest.TestCase):
                 self.assertFalse(self.generator.safe_noise(row, confusions, 3000500))
                 self.assertNotIn("audio_text_asr", row)
 
+    def test_transit_noise_never_changes_riding_into_parking(self):
+        row = {
+            "audio_text": "Mình muốn thẻ đi xe có thêm 50000 đồng nữa, bạn nạp hộ mình.",
+            "label": {
+                "tool_calls": [
+                    {
+                        "name": "public_transit.topup_card",
+                        "arguments": {"amount": 50000},
+                    }
+                ]
+            },
+            "meta": {"app": "public_transit"},
+            "environment": {},
+        }
+        confusions = {
+            "patterns": [
+                {"from": "đi", "to": "để", "weight": 1, "type": "substitution"}
+            ]
+        }
+        self.assertFalse(self.generator.safe_noise(row, confusions, 3200000))
+        self.assertNotIn("audio_text_asr", row)
+
 
 if __name__ == "__main__":
     unittest.main()

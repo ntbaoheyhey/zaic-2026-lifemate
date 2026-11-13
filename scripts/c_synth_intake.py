@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import difflib
 import hashlib
 import json
 import os
@@ -22,6 +21,8 @@ from c_synth_delivery_guard import (
     require_unchanged_sources,
     source_pins,
 )
+from c_synth_minimality import redundant_multi_item_reads
+from c_synth_text_index import NearTextIndex
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "outputs/handoff/v22"
@@ -60,6 +61,8 @@ def validation_pins():
         for p in [
             Path(__file__),
             ROOT / "scripts/c_synth_delivery_guard.py",
+            ROOT / "scripts/c_synth_minimality.py",
+            ROOT / "scripts/c_synth_text_index.py",
             ROOT / "scripts/c_check_no_public_leak.py",
             ROOT / "scripts/c_synth_leak_check.py",
             *sorted(
@@ -283,16 +286,17 @@ def filter_candidates(rows, previous, detector, references, scenarios=()):
         for key in ("audio_text", "audio_text_asr")
         if r.get(key)
     }
-    prior_words = {old: set(old.split()) for old in prior_text}
+    prior_index = NearTextIndex(prior_text)
     within_text = set()
     filtered, rejects = [], []
     for row in rows:
         text = normalize(row["audio_text"])
-        words = set(text.split())
         views = {text}
         if row.get("audio_text_asr"):
             views.add(normalize(row["audio_text_asr"]))
         reason = leak_reason(row, detector)
+        if not reason and redundant_multi_item_reads(row):
+            reason = "REDUNDANT_MULTI_ITEM_LOOKUP"
         if not reason and (row["id"] in prior_ids or views & prior_text):
             reason = "PRIOR_BATCH_DUPLICATE"
         if not reason and views & within_text:
@@ -304,11 +308,7 @@ def filter_candidates(rows, previous, detector, references, scenarios=()):
             reason = "LABEL_INITIAL_STATE_DUPLICATE"
         if not reason and views & references:
             reason = "TRAINING_POOL_DUPLICATE"
-        if not reason and any(
-            len(words & old_words) / max(1, len(words | old_words)) >= 0.8
-            and difflib.SequenceMatcher(None, text, old).ratio() >= 0.90
-            for old, old_words in prior_words.items()
-        ):
+        if not reason and prior_index.duplicate(text):
             reason = "PRIOR_BATCH_NEAR_DUPLICATE"
         if reason:
             rejects.append({"id": row["id"], "reason": reason})

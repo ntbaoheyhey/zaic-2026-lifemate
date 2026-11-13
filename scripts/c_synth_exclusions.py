@@ -87,6 +87,12 @@ def make_row(catalog, banks, app, sid, seed, templates):
         if values["day"] == values["today"]
         else bank["days"]["yesterday"]
     )
+    if bank.get("date_styles") and words.random() < 0.75:
+        spoken_day = words.choice(bank["date_styles"]).format(
+            day=values["day"].day,
+            month=values["day"].month,
+            year=values["day"].year,
+        )
     fields = {
         "q": num(q, words),
         "unit": bank["unit"],
