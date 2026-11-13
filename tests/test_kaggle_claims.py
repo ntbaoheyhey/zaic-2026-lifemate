@@ -75,7 +75,7 @@ class KaggleClaimTests(unittest.TestCase):
                 "gpu_verified": True,
                 "gpu_hours_remaining": 30 - i,
             }
-            for i in range(1, 18)
+            for i in range(1, 22)
         }
         observations["acc7"]["inventory_idle"] = False
         observations["acc8"]["gpu_verified"] = False
@@ -99,7 +99,7 @@ class KaggleClaimTests(unittest.TestCase):
                 }
                 self.assertEqual(
                     eligible_accounts(document, session, estimates, observations),
-                    ["acc11", "acc12", "acc13", "acc14", "acc15", "acc16", "acc17"],
+                    [f"acc{i}" for i in range(11, 22)],
                 )
                 for account in (
                     "acc11",
@@ -109,6 +109,10 @@ class KaggleClaimTests(unittest.TestCase):
                     "acc15",
                     "acc16",
                     "acc17",
+                    "acc18",
+                    "acc19",
+                    "acc20",
+                    "acc21",
                 ):
                     document["claims"].append(
                         {"account": account, "session": session, "status": "claimed"}
