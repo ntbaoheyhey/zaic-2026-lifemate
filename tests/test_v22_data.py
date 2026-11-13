@@ -1,11 +1,86 @@
 import copy
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
 from v21_noise import CURRENT_PREFIX
-from v22_data import noisy_view, validate_sources
+from v22_data import digest, noisy_view, transcripts_for, validate_sources
 
 
 class V22DataTests(unittest.TestCase):
+    def test_crossfit_bus_reads_b_clip_schema_and_verifies_published_file(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            bus = repo / "outputs/handoff/v22"
+            bus.mkdir(parents=True)
+            path = bus / "asr-crossfit-transcripts.jsonl"
+            rows = [
+                {
+                    "clip": "first.wav",
+                    "source_id": "train_1",
+                    "turn": "history",
+                    "text": "history noise",
+                    "fold": 0,
+                },
+                {
+                    "clip": "last.wav",
+                    "source_id": "train_1",
+                    "turn": "current",
+                    "text": "current noise",
+                    "fold": 0,
+                },
+            ]
+            payload = "".join(json.dumps(row) + "\n" for row in rows).encode()
+            path.write_bytes(payload)
+            (bus / "B2A.json").write_text(
+                json.dumps(
+                    {
+                        "crossfit_transcripts": {
+                            "status": "READY",
+                            "path": str(path.relative_to(repo)),
+                            "transcripts_sha256": digest(payload),
+                        }
+                    }
+                )
+            )
+            transcripts, provenance = transcripts_for(repo)
+            self.assertEqual(
+                transcripts, {"first.wav": "history noise", "last.wav": "current noise"}
+            )
+            self.assertTrue(provenance["crossfit_ready"])
+            self.assertEqual(
+                provenance["files"], {str(path.relative_to(repo)): digest(payload)}
+            )
+            path.write_bytes(payload.replace(b"current noise", b"changed speech"))
+            with self.assertRaisesRegex(ValueError, "published pin"):
+                transcripts_for(repo)
+
+    def test_legacy_audio_transcripts_still_merge_and_reject_conflicts(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            repo = Path(temporary)
+            bus = repo / "outputs/handoff/v22"
+            bus.mkdir(parents=True)
+            (bus / "B2A.json").write_text("{}")
+            first = (
+                repo
+                / "outputs/handoff/v20/asr-screen/Zipformer-30M-RNNT-6000h/segments.jsonl"
+            )
+            second = repo / "outputs/handoff/v20/v21-zipformer-train/transcripts.jsonl"
+            for path in (first, second):
+                path.parent.mkdir(parents=True)
+                path.write_text(
+                    json.dumps({"audio": "sample.wav", "text": "old noise"}) + "\n"
+                )
+            transcripts, provenance = transcripts_for(repo)
+            self.assertEqual(transcripts, {"sample.wav": "old noise"})
+            self.assertFalse(provenance["crossfit_ready"])
+            second.write_text(
+                json.dumps({"audio": "sample.wav", "text": "different noise"}) + "\n"
+            )
+            with self.assertRaisesRegex(ValueError, "Conflicting"):
+                transcripts_for(repo)
+
     def test_noise_preserves_targets_even_when_a_number_is_lost(self):
         source = {
             "id": "train_1",
