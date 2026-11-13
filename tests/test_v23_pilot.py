@@ -1,7 +1,13 @@
 import copy
+import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from v23_pilot import configure, verdict
+from v22_training import fingerprint, sha
+from v23_pilot import configure, continue_passed_pilot, verdict
+
+from lifemate.run_io import atomic_json
 
 
 def panels(audio=48, empty=60, h20=65, hold=40, sources=3336):
@@ -80,6 +86,88 @@ class PilotTests(unittest.TestCase):
             ],
             "fail",
         )
+
+
+class PilotContinuationTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        self.plan = {
+            "job": "pilot-job",
+            "training": True,
+            "smoke": False,
+            "pilot": {"max_sources": 120},
+            "hard_wall_seconds": 5400,
+            "config": {
+                "arm": {"epochs": 3, "time_cap_hours": 33},
+                "pool_pins": {"GOLD_ALL": "fixed-pool"},
+                "planned_updates": 3108,
+                "charged_seconds": 39000,
+                "pilot_panels": ["H20", "A152", "SYNTH_HOLD"],
+                "synth_hold_bundle": "fixed-hold",
+            },
+        }
+        config = self.plan["config"]
+        state = {
+            "epoch": 0,
+            "cursor": 3336,
+            "sources_seen": 3336,
+            "fingerprint": fingerprint(config["arm"], config["pool_pins"]),
+        }
+        checkpoint = self.root / "fit/checkpoints/latest"
+        atomic_json(checkpoint / "training.json", {"state": state})
+        atomic_json(self.root / "fit/latest.json", {**state, "checkpoint": "latest"})
+        atomic_json(
+            checkpoint / "resume-receipt.json",
+            {
+                "fingerprint": state["fingerprint"],
+                "next_position": {
+                    k: state[k] for k in ("epoch", "cursor", "sources_seen")
+                },
+                "files_sha256": {"training.json": sha(checkpoint / "training.json")},
+            },
+        )
+        atomic_json(self.root / "wall-result.json", {"elapsed_seconds": 4800})
+        self.decision = verdict("F4w", panels(), panels())
+
+    def test_pass_spends_remaining_segment_without_restarting_or_shortening_schedule(
+        self,
+    ):
+        before = copy.deepcopy(self.plan)
+        result = continue_passed_pilot(self.plan, self.root, "long-job", self.decision)
+        self.assertEqual(self.plan, before)
+        self.assertNotIn("pilot", result)
+        self.assertNotIn("pilot_panels", result["config"])
+        self.assertEqual(result["resume"]["parent_job"], "pilot-job")
+        self.assertEqual(result["resume"]["next_position"]["sources_seen"], 3336)
+        self.assertEqual(result["hard_wall_seconds"] + 4800, 39600)
+        self.assertEqual(result["config"]["charged_seconds"], 43800)
+        for key in ("arm", "pool_pins", "planned_updates", "synth_hold_bundle"):
+            self.assertEqual(result["config"][key], before["config"][key])
+
+    def test_missing_or_failed_measurement_cannot_start_a_long_run(self):
+        for decision in (
+            verdict("F4w", {"H20": panels()["H20"]}, panels()),
+            verdict("F4w", panels(audio=46), panels()),
+            {"status": "COMPLETE", "value": "pass", "checks": {}},
+        ):
+            with (
+                self.subTest(decision=decision),
+                self.assertRaisesRegex(ValueError, "verdict"),
+            ):
+                continue_passed_pilot(self.plan, self.root, "long-job", decision)
+
+    def test_changed_cursor_and_exhausted_budget_are_rejected(self):
+        path = self.root / "fit/latest.json"
+        latest = json.loads(path.read_text())
+        latest["cursor"] = 0
+        atomic_json(path, latest)
+        with self.assertRaisesRegex(ValueError, "cursor"):
+            continue_passed_pilot(self.plan, self.root, "long-job", self.decision)
+        atomic_json(self.root / "wall-result.json", {"elapsed_seconds": 39600})
+        with self.assertRaisesRegex(ValueError, "time cap"):
+            continue_passed_pilot(self.plan, self.root, "long-job", self.decision)
 
 
 if __name__ == "__main__":

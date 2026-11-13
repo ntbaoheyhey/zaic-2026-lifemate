@@ -3,6 +3,45 @@
 from __future__ import annotations
 
 import copy
+import json
+import math
+from pathlib import Path
+
+
+def continue_passed_pilot(
+    parent_plan, collected, job, decision, *, segment_seconds=39600
+):
+    """Spend the rest of this segment from the exact passing pilot state."""
+    from v22_continue import continuation
+
+    if (
+        not parent_plan.get("pilot")
+        or decision.get("status") != "COMPLETE"
+        or decision.get("value") != "pass"
+        or not decision.get("checks")
+        or any(value is not True for value in decision["checks"].values())
+    ):
+        raise ValueError("Require a complete passing pilot verdict")
+    if type(segment_seconds) is not int or not 0 < segment_seconds <= 39600:
+        raise ValueError("A segment must be at most eleven hours")
+    wall = json.loads((Path(collected) / "wall-result.json").read_text())
+    elapsed = wall["elapsed_seconds"]
+    if not math.isfinite(elapsed) or elapsed < 0:
+        raise ValueError("Invalid measured pilot time")
+    remaining = int(segment_seconds - elapsed)
+    if remaining <= 0:
+        raise ValueError("Pilot exhausted this segment's time cap")
+    plan = continuation(parent_plan, collected, job)
+    plan.pop("pilot")
+    plan["config"].pop("pilot_panels", None)
+    plan["hard_wall_seconds"] = min(plan["hard_wall_seconds"], remaining)
+    plan["pilot_continuation"] = {
+        "parent_job": parent_plan["job"],
+        "verdict": copy.deepcopy(decision),
+        "segment_seconds": segment_seconds,
+        "pilot_elapsed_seconds": elapsed,
+    }
+    return plan
 
 
 def configure(plan, *, sources=120, seconds=5400, synth_hold=False):
