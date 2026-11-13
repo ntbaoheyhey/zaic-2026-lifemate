@@ -1,4 +1,4 @@
-"""Price-alert intent verbs survive the W-PM noisy-view transformation."""
+"""Action and notification intent survive the W-PM noisy-view transformation."""
 
 import importlib
 import unittest
@@ -49,6 +49,35 @@ class AlertNoiseTests(unittest.TestCase):
             }
             self.assertFalse(self.generator.safe_noise(row, confusions, 2702184))
             self.assertNotIn("audio_text_asr", row)
+
+    def test_recipe_save_phrase_survives_observed_syllable_confusions(self):
+        for original, replacement in (("lại", "tiền"), ("công", "con"), ("thức", "")):
+            with self.subTest(original=original):
+                row = {
+                    "audio_text": "Mình muốn giữ lại công thức súp đậu nha.",
+                    "label": {
+                        "tool_calls": [
+                            {
+                                "name": "recipes.save",
+                                "arguments": {"recipe_id": "recipe-test"},
+                            }
+                        ]
+                    },
+                    "meta": {},
+                    "environment": {},
+                }
+                confusions = {
+                    "patterns": [
+                        {
+                            "from": original,
+                            "to": replacement,
+                            "weight": 1,
+                            "type": "substitution" if replacement else "deletion",
+                        }
+                    ]
+                }
+                self.assertFalse(self.generator.safe_noise(row, confusions, 3000500))
+                self.assertNotIn("audio_text_asr", row)
 
 
 if __name__ == "__main__":

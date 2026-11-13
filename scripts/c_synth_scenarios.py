@@ -164,6 +164,23 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        progressive = bank.get("progressive_clarification")
+        if progressive and (
+            progressive.get("tool") not in bank["tools"]
+            or not progressive.get("supplied_slot")
+            or not progressive.get("remaining_slot")
+            or progressive["supplied_slot"] == progressive["remaining_slot"]
+            or not progressive.get("question_both")
+            or not progressive.get("question_remaining")
+            or not progressive.get("logic_words")
+            or any(
+                len(set(progressive.get(key, []))) < 20
+                for key in ("requests", "partial", "answers")
+            )
+        ):
+            raise ValueError(
+                "Progressive clarification requires two slots and twenty forms"
+            )
         resolved = bank.get("resolved_choice")
         if resolved and (
             any(

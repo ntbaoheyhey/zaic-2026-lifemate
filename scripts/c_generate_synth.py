@@ -113,6 +113,10 @@ def safe_noise(row, confusions, seed):
             "nhắc",
             "cảnh",
             "thông",
+            "lại",
+            "công",
+            "thức",
+            "liệu",
         )
     )
     for use in row["meta"].get("read_uses", []):
@@ -543,6 +547,22 @@ def generate(args):
                 from c_synth_resolved_choice import make_row
 
                 row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if (
+                getattr(args, "progressive_clarification", False)
+                and family in ("ask", "history_correction")
+                and banks[app].get("progressive_clarification")
+            ):
+                from c_synth_progressive_clarification import make_row
+
+                row = make_row(
+                    CATALOG,
+                    banks,
+                    app,
+                    sid,
+                    seed,
+                    templates,
+                    resolved=family == "history_correction",
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -551,6 +571,7 @@ def generate(args):
                 and seed % 2 == 0
                 and not row["meta"].get("executed_history")
                 and not row["meta"].get("resolved_candidate_choice")
+                and not row["meta"].get("progressive_clarification")
             ):
                 from c_synth_clarifications import clarify
 
@@ -569,12 +590,15 @@ def generate(args):
             tool_counts.update(c["name"] for c in row["label"]["tool_calls"])
             counts[app] += 1
             family_apps[family][app] += 1
-            if family == "ask" or (
-                family == "history_correction"
-                and not row["meta"].get("date_correction")
-                and not row["meta"].get("executed_history")
-                and not row["meta"].get("resolved_candidate_choice")
-                and app not in ("public_transit", "stocks", "translator")
+            if not row["meta"].get("progressive_clarification") and (
+                family == "ask"
+                or (
+                    family == "history_correction"
+                    and not row["meta"].get("date_correction")
+                    and not row["meta"].get("executed_history")
+                    and not row["meta"].get("resolved_candidate_choice")
+                    and app not in ("public_transit", "stocks", "translator")
+                )
             ):
                 group = "contrast-" + sid
                 row["meta"]["contrast_group"] = group
@@ -686,6 +710,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--progressive-clarification",
+        action="store_true",
+        help="Ask only the unresolved required slot and retain earlier supplied values",
+    )
     p.add_argument(
         "--resolved-choice",
         action="store_true",
