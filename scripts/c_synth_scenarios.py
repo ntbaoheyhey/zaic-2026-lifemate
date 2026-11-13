@@ -164,6 +164,13 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        ranked = bank.get("tied_choice")
+        if ranked and (
+            any(len(set(ranked.get(view, []))) < 20 for view in ("known", "unknown"))
+            or not ranked.get("history_request")
+            or not ranked.get("logic_words")
+        ):
+            raise ValueError("Secondary ranking requires twenty forms per history view")
         joined = bank.get("joined_booking")
         if joined and (
             any(len(set(joined.get(view, []))) < 20 for view in ("known", "unknown"))

@@ -613,6 +613,28 @@ def generate(args):
                     case=CASES[(joined_count // 2) % len(CASES)],
                     known=bool(joined_count % 2),
                 )
+            if (
+                getattr(args, "tied_choice", False)
+                and family == "conditions"
+                and banks[app].get("tied_choice")
+            ):
+                from c_synth_tied_choice import CASES, make_row
+
+                ranked_count = sum(
+                    r["meta"].get("condition_kind") == "observed_secondary_ranking"
+                    and r["meta"]["app"] == app
+                    for r in rows
+                )
+                row = make_row(
+                    CATALOG,
+                    banks,
+                    app,
+                    sid,
+                    seed,
+                    templates,
+                    case=CASES[(ranked_count // 2) % len(CASES)],
+                    known=bool(ranked_count % 2),
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -760,6 +782,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--tied-choice",
+        action="store_true",
+        help="Use an explicit secondary ranking after eligibility and primary price",
+    )
     p.add_argument(
         "--joined-booking",
         action="store_true",
