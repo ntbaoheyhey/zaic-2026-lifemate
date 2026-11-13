@@ -3,7 +3,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from v22_asr_followup import commands, prepare, require_completion, validate
+from v22_asr_followup import (
+    commands,
+    final_commands,
+    prepare,
+    require_completion,
+    validate,
+)
 
 
 def recipe(candidate="W-PM"):
@@ -91,6 +97,60 @@ class FollowupTests(unittest.TestCase):
             self.assertIn("str(root/'scripts/v22_asr_followup.py')", code)
             with self.assertRaisesRegex(ValueError, "Never replace"):
                 prepare(repo, parent, recipe(), "crossfit", output, 18000)
+
+    def test_final_export_and_public_sanity_follow_training_without_public_in_train_command(
+        self,
+    ):
+        train = commands("source", recipe(), "final", "out", 7200)[0][1]
+        self.assertNotIn("sanity", " ".join(train))
+        self.assertIn("6720", train)
+        steps = final_commands("source", "out", recipe("Q-X"), "public-sanity", "pin")
+        self.assertIn("--qwen-base", steps[0])
+        self.assertIn(str(Path("out/final")), steps[0])
+        self.assertIn(str(Path("out/export")), steps[0])
+        self.assertNotIn("public-sanity", steps[0])
+        self.assertIn("public-sanity", steps[1])
+        self.assertIn("pin", steps[1])
+        with self.assertRaisesRegex(ValueError, "Only the final"):
+            prepare("repo", "parent", recipe(), "final", "out", 7200)
+        with self.assertRaisesRegex(ValueError, "Only the final"):
+            prepare(
+                "repo",
+                "parent",
+                recipe(),
+                "crossfit",
+                "out",
+                18000,
+                public_root="public",
+            )
+
+    def test_final_input_is_separate_from_immutable_train_bundle(self):
+        from tests.test_v22_asr_sanity import SanityTests
+
+        repo = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            SanityTests().public(root)
+            parent = root / "parent"
+            (parent / "kernel").mkdir(parents=True)
+            (parent / "preflight.json").write_text(
+                json.dumps({"source_sha256": "train-pin"})
+            )
+            (parent / "kernel/kernel-metadata.json").write_text(
+                json.dumps({"dataset_sources": ["private-training-input"]})
+            )
+            output = root / "final"
+            result = prepare(
+                repo, parent, recipe(), "final", output, 7200, public_root=root
+            )
+            self.assertEqual(result["source_sha256"], "train-pin")
+            self.assertEqual(result["public_inference_only_clips"], 20)
+            self.assertFalse(result["public_or_private_test_used_for_training"])
+            self.assertTrue(
+                (output / "input/public-sanity/v22-asr-public-sanity.json").exists()
+            )
+            notebook = json.loads((output / "kernel/notebook.ipynb").read_text())
+            compile("".join(notebook["cells"][0]["source"]), "final", "exec")
 
 
 if __name__ == "__main__":

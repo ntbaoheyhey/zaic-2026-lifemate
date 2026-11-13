@@ -65,7 +65,7 @@ def commands(root, recipe, mode, output, seconds):
             "--epochs",
             str(recipe["epochs"]),
             "--max-seconds",
-            str(seconds - 180),
+            str(seconds - (480 if mode == "final" else 180)),
             "--smoke-seconds",
             "600",
         ]
@@ -136,6 +136,40 @@ def require_completion(output, names, epochs):
             raise ValueError("Follow-up epoch or smoke receipt differs from the recipe")
 
 
+def final_commands(root, output, recipe, sanity, expected):
+    """No public audio enters training; both steps run after require_completion."""
+    root, output = Path(root), Path(output)
+    export = [
+        sys.executable,
+        "-u",
+        str(root / "scripts/v22_asr_export.py"),
+        "--final",
+        str(output / "final"),
+        "--selection",
+        str(root / "final-selection.json"),
+        "--output",
+        str(output / "export"),
+    ]
+    if recipe["candidate"] == "Q-X":
+        export += ["--qwen-base", str(root / "asr2")]
+    return [
+        export,
+        [
+            sys.executable,
+            "-u",
+            str(root / "scripts/v22_asr_sanity.py"),
+            "--model",
+            str(output / "export"),
+            "--root",
+            str(sanity),
+            "--expected",
+            expected,
+            "--output",
+            str(output / "public-sanity"),
+        ],
+    ]
+
+
 def run(root, seconds):
     started = time.monotonic()
     root = Path(root).resolve()
@@ -151,14 +185,9 @@ def run(root, seconds):
         if mode == "crossfit":
             pristine_qwen(root)
         else:
-            matches = list(Path("/kaggle/input").rglob("v22-asr2-301ea95a.safetensors"))
-            if (
-                len(matches) != 1
-                or digest(matches[0])
-                != "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf"
-            ):
-                raise ValueError("Final Q-X requires the immutable ASR2 initialization")
-            (root / "asr2/model.safetensors").symlink_to(matches[0])
+            from v22_asr_notebook import mounted_asr2
+
+            (root / "asr2/model.safetensors").symlink_to(mounted_asr2("/kaggle/input"))
     output = Path("/kaggle/working/asr-followup")
     output.mkdir(exist_ok=False)
     (output / "recipe.json").write_text(json.dumps(config, indent=2))
@@ -188,6 +217,40 @@ def run(root, seconds):
         if any(codes.values()):
             raise RuntimeError("A fixed-epoch follow-up failed; inspect retained logs")
         require_completion(output, codes, recipe["epochs"])
+        if mode == "final":
+            from v22_asr_sanity import MANIFEST, verify
+
+            expected = config["public_sanity_manifest_sha256"]
+            manifests = [
+                p
+                for p in Path("/kaggle/input").rglob(MANIFEST)
+                if digest(p) == expected
+            ]
+            if len(manifests) != 1:
+                raise ValueError(
+                    "Require the frozen inference-only public sanity input"
+                )
+            sanity = manifests[0].parent
+            verify(sanity, expected)
+            (root / "final-selection.json").write_text(json.dumps(recipe))
+            env = dict(
+                os.environ,
+                CUDA_VISIBLE_DEVICES="0",
+                HF_HUB_OFFLINE="1",
+                TRANSFORMERS_OFFLINE="1",
+            )
+            for index, command in enumerate(
+                final_commands(root, output, recipe, sanity, expected)
+            ):
+                with (output / f"export-{index}.log").open("x") as log:
+                    subprocess.run(
+                        command,
+                        env=env,
+                        stdout=log,
+                        stderr=subprocess.STDOUT,
+                        check=True,
+                        timeout=max(1, deadline - time.monotonic()),
+                    )
     finally:
         for _, process, log in running:
             if process.poll() is None:
@@ -196,21 +259,37 @@ def run(root, seconds):
             log.close()
 
 
-def prepare(repo, parent, recipe, mode, output, seconds):
+def prepare(repo, parent, recipe, mode, output, seconds, *, public_root=None):
     from v22_asr_prepare import notebook_source
 
     validate(recipe, mode, seconds)
+    if (mode == "final") != (public_root is not None):
+        raise ValueError(
+            "Only the final export requires a separate public sanity input"
+        )
     repo, parent, output = map(Path, (repo, parent, output))
     if output.exists():
         raise ValueError("Never replace an existing follow-up job")
     pre = json.loads((parent / "preflight.json").read_text())
     source = notebook_source(pre["source_sha256"], [recipe["candidate"]], seconds)
     config = {"recipe": recipe, "mode": mode, "hard_wall_seconds": seconds}
+    if mode == "final":
+        from v22_asr_sanity import prepare as prepare_sanity
+
+        config["public_sanity_manifest_sha256"] = prepare_sanity(
+            public_root, output / "input/public-sanity"
+        )
     files = {
         name: (repo / name).read_bytes()
         for name in (
             "scripts/v22_asr_train.py",
             "scripts/v22_asr_followup.py",
+            "scripts/v22_asr_notebook.py",
+            "scripts/v22_asr_export.py",
+            "scripts/v22_asr_sanity.py",
+            "scripts/v22_asr_pair.py",
+            "scripts/v22_release_asr.py",
+            "scripts/v22_release_qualify.py",
             "scripts/train_asr_lora_cuda.py",
             "scripts/prepare_asr_hf.py",
             "scripts/count_model_tensors.py",
@@ -274,7 +353,9 @@ for name,encoded in updates.items():
         )["dataset_sources"][0],
         "source_sha256": pre["source_sha256"],
         "notebook_sha256": digest(target),
-        "public_or_private_test_included": False,
+        "public_or_private_test_included": mode == "final",
+        "public_inference_only_clips": 20 if mode == "final" else 0,
+        "public_or_private_test_used_for_training": False,
         "new_local_weights": False,
     }
     (output / "preflight.json").write_text(json.dumps(receipt, indent=2) + "\n")
