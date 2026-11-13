@@ -368,6 +368,7 @@ def train(args):
         "batch_size": batch_size,
         "effective_batch": 16,
         "optimizer": optimizer_name,
+        "autocast_weight_cache": False,
         "train_clips": len(train_rows),
         "dev_clips": len(dev),
         "manifest_sha256": manifest["clips_sha256"],
@@ -408,7 +409,12 @@ def train(args):
             for offset in range(0, len(chunk), batch_size):
                 micro = chunk[offset : offset + batch_size]
                 batch = {k: v.cuda() for k, v in collate(micro).items()}
-                with torch.autocast("cuda", dtype=torch.float16):
+                # Full FP32 parameters and gradients already occupy about 12 GB
+                # for large Whisper. Do not retain another FP16 weight copy
+                # across checkpointed layers and accumulation microbatches.
+                with torch.autocast(
+                    "cuda", dtype=torch.float16, cache_enabled=False
+                ):
                     loss = model(**batch).loss
                 if not torch.isfinite(loss):
                     raise FloatingPointError("Non-finite ASR training loss")

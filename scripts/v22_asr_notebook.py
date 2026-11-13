@@ -41,6 +41,7 @@ def candidate_command(root, candidate, pins, gpu, output, seconds):
         PYTHONPATH=os.pathsep.join([str(root / "src"), str(root / "scripts")]),
         TOKENIZERS_PARALLELISM="false",
         OMP_NUM_THREADS="2",
+        PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
     )
     return command, env
 
