@@ -17,7 +17,7 @@ def digest(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
-def selected_asr(best, score):
+def screened_checkpoint(best, score):
     if (
         best["mode"] != "screen"
         or best["candidate"] != score["model"]
@@ -26,7 +26,6 @@ def selected_asr(best, score):
         or score["clips"] != 534
         or best["train_clips"] != 4502
         or abs(best["cer"] - score["cer"]) > 1e-10
-        or score["passes_screen"] is not True
     ):
         raise ValueError("Require a collected B2 checkpoint with matching local score")
     if best["candidate"] not in {"W-PL", "W-L3", "W-PM", "W-T", "Q-X"}:
@@ -39,6 +38,12 @@ def selected_asr(best, score):
         "epoch": best["epoch"],
         "cer": best["cer"],
     }
+
+
+def selected_asr(best, score):
+    if score["passes_screen"] is not True:
+        raise ValueError("Require a passing B2 checkpoint before B3")
+    return screened_checkpoint(best, score)
 
 
 def prepare(parent_plan, code, best_path, score_path, output, seconds=5400):
