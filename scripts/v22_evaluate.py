@@ -146,7 +146,7 @@ def pending_panels(work):
     for path in sorted((work / "evaluation-queue").glob("*.json")):
         item = json.loads(path.read_text())
         folder = work / "evaluation" / path.stem
-        for panel in ("H20", "SYNTH_HOLD", "A152", "H150"):
+        for panel in item.get("panel_order", ("H20", "SYNTH_HOLD", "A152", "H150")):
             if panel in item["panels"] and not any(
                 (folder / (panel + suffix)).exists()
                 for suffix in (".summary.json", ".failed.json")
