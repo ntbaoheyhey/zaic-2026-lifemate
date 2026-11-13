@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import argparse
-import difflib
 import importlib
 import json
 import os
@@ -18,6 +17,7 @@ from zoneinfo import ZoneInfo
 
 from c_synth_intake import PACK, SYNTH, canonical, load_rows, normalize, now, save, sha
 from c_synth_scenarios import APPS, DATE_APPS, FAMILIES, banks_at, enrich_context
+from c_synth_text_index import NearTextIndex
 from synthlib import CATALOG, write_rows
 from v19_program_tasks import blueprints, spoken_task
 from validate_synth import batch, worker
@@ -49,36 +49,12 @@ def bit_distance(a, b):
     return score
 
 
-class TextIndex:
-    def __init__(self, texts=()):
-        self.values = {}
-        self.buckets = defaultdict(set)
-        for text in texts:
-            self.add(text)
-
+class TextIndex(NearTextIndex):
     def add(self, text):
-        text = normalize(text)
-        tokens = set(text.split())
-        self.values[text] = tokens
-        for token in tokens:
-            self.buckets[token].add(text)
+        super().add(normalize(text))
 
     def duplicate(self, text):
-        text = normalize(text)
-        if text in self.values:
-            return "EXACT"
-        tokens = set(text.split())
-        candidates = (
-            set().union(*(self.buckets[x] for x in tokens)) if tokens else set()
-        )
-        for other in candidates:
-            old = self.values[other]
-            if (
-                len(tokens & old) / max(1, len(tokens | old)) >= 0.8
-                and difflib.SequenceMatcher(None, text, other).ratio() >= 0.90
-            ):
-                return "NEAR"
-        return None
+        return super().duplicate(normalize(text))
 
 
 def safe_noise(row, confusions, seed):
@@ -587,6 +563,17 @@ def generate(args):
                 from c_synth_combined_budget import make_row
 
                 row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if (
+                getattr(args, "budget_availability", False)
+                and family == "conditions"
+                and banks[app].get("budget_availability")
+                and seed % 2 == 0
+            ):
+                from c_synth_total_budget import make_row
+
+                row = make_row(
+                    CATALOG, banks, app, sid, seed, templates, with_availability=True
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -734,6 +721,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--budget-availability",
+        action="store_true",
+        help="Require both an affordable inclusive total and observed availability",
+    )
     p.add_argument(
         "--combined-budget",
         action="store_true",

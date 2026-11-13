@@ -164,12 +164,24 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        joint = bank.get("budget_availability")
+        if joint and (
+            len(set(joint.get("phrases", []))) < 20
+            or not joint.get("availability")
+            or not joint.get("unit")
+            or not joint.get("logic_words")
+        ):
+            raise ValueError(
+                "Joint conditions require twenty forms and protected logic"
+            )
         combined = bank.get("combined_budget")
         if combined and (
             len(set(combined.get("phrases", []))) < 20
             or not combined.get("logic_words")
         ):
-            raise ValueError("Combined budgets require twenty forms and protected logic")
+            raise ValueError(
+                "Combined budgets require twenty forms and protected logic"
+            )
         budget = bank.get("total_budget")
         if budget and (
             len(set(budget.get("phrases", []))) < 20

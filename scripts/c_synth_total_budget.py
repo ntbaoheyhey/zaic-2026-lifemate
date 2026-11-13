@@ -18,13 +18,24 @@ PRICE_ROWS = {
 }
 
 
-def make_row(catalog, banks, app, sid, seed, templates):
+def make_row(catalog, banks, app, sid, seed, templates, *, with_availability=False):
     from c_synth_scenarios import ACTION, fixture, goal, spoken_fields
     from synthlib import make_env
 
     state, context, typed = fixture(templates, app, sid, random.Random(seed))
     if app == "stocks":
         typed["side"] = "buy"
+    capacity_key = None
+    minimum = None
+    if with_availability:
+        from c_synth_selection import CHOICE_APPS
+
+        collection, _, _, capacity_key, _ = CHOICE_APPS[app]
+        minimum = 1 if app == "parking" else typed["q"]
+        enough = bool((seed // 2) % 2)
+        state[app][collection][0][capacity_key] = (
+            enough if capacity_key == "in_stock" else minimum if enough else minimum - 1
+        )
     target = app + "." + ACTION[app]
     objective = goal(app, target, state, typed)
     words = random.Random(seed ^ 0xC22)
@@ -97,19 +108,28 @@ def make_row(catalog, banks, app, sid, seed, templates):
     budget = total + (-1000, 0, 1000)[seed % 3]
     if budget <= 0:
         raise ValueError("A budget must be positive")
-    allowed = total <= budget
+    affordable = total <= budget
+    available = True
+    if with_availability:
+        available = (
+            record[capacity_key] is True
+            if capacity_key == "in_stock"
+            else record[capacity_key] >= minimum
+        )
+    allowed = affordable and available
     # For integer prices, price >= floor(budget/quantity)+1 means over budget.
     over_budget_price = budget // quantity + 1
     exceeds = unit_price >= over_budget_price
-    if allowed == exceeds:
+    if affordable == exceeds:
         raise ValueError("Total-cost and observed-price predicates disagree")
-    config = banks[app]["total_budget"]
+    config = banks[app]["budget_availability" if with_availability else "total_budget"]
     row["audio_text"] = words.choice(config["phrases"]).format(
         lookup=lookup,
         action=request,
         quantity=fields["q"],
         unit=config["unit"],
         budget=budget,
+        availability=config.get("availability", "").format(**fields),
     )
     calls, results = reads, [observed]
     if allowed:
@@ -152,4 +172,27 @@ def make_row(catalog, banks, app, sid, seed, templates):
         ]
         + [str(budget), config["unit"], *config["logic_words"]],
     )
+    if with_availability:
+        row["meta"]["condition_kind"] = "inclusive_budget_and_availability"
+        row["meta"]["availability"] = {
+            "field": capacity_key,
+            "observed": record[capacity_key],
+            "minimum": True if capacity_key == "in_stock" else minimum,
+            "decision": available,
+        }
+        row["meta"]["budget_affordable"] = affordable
+        row["meta"]["read_uses"].append(
+            {
+                "call": 0,
+                "purpose": "condition",
+                "path": [collection, record_index, capacity_key],
+                "op": "eq" if capacity_key == "in_stock" else "gte",
+                "value": True if capacity_key == "in_stock" else minimum,
+                "decision": available,
+                "explanation": "The named item must be available for the complete requested quantity, in addition to meeting the total budget.",
+            }
+        )
+        row["meta"]["locked_spoken_slots"].append(
+            config["availability"].format(**fields)
+        )
     return row
