@@ -11,7 +11,8 @@ from pathlib import Path
 
 from c_analyze_gold import analyze
 from c_asr_common import lexicons, load_transcripts, read_jsonl
-from c_asr_fixes import apply_fix, merge_catalogs
+from c_asr_fixes import apply_fix, merge_catalogs, visible_context
+from c_asr_fusion import fusion_context
 
 
 def assess(baseline, candidate):
@@ -46,6 +47,15 @@ def evaluate(args):
     lex = lexicons(train_rows, paths)
     manifest = read_jsonl(args.manifest)
     base = load_transcripts(args.transcripts)
+    secondary = None
+    if args.flag == "fusion_context":
+        if not args.secondary_transcripts or args.candidate_transcripts:
+            raise ValueError(
+                "Fusion requires cached secondary speech, not a candidate override"
+            )
+        secondary = load_transcripts(args.secondary_transcripts)
+        if not {row["clip"] for row in manifest} <= set(secondary):
+            raise ValueError("Secondary recognizer does not cover the manifest")
     if args.flag == "context_bias" and not args.candidate_transcripts:
         raise ValueError("Context bias requires collected GPU transcripts")
     candidate = (
@@ -68,6 +78,14 @@ def evaluate(args):
             start = time.perf_counter()
             if args.candidate_transcripts:
                 text, edits = candidate[clip], []
+            elif secondary is not None:
+                text, edits = fusion_context(
+                    base[clip],
+                    secondary[clip],
+                    visible_context(sample, clip, candidate, catalog),
+                    enabled=True,
+                )
+                timings.append(time.perf_counter() - start)
             else:
                 text, edits = apply_fix(
                     base[clip], sample, clip, candidate, catalog, flag=args.flag
@@ -132,6 +150,7 @@ def evaluate(args):
                 args.manifest,
                 args.candidate_transcripts,
                 args.control_transcripts,
+                args.secondary_transcripts,
             ]
             if p is not None
         },
@@ -163,10 +182,13 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data-root", type=Path, required=True)
     p.add_argument(
-        "--flag", choices=["off", "runtime_snap", "context_bias"], default="off"
+        "--flag",
+        choices=["off", "runtime_snap", "context_bias", "fusion_context"],
+        default="off",
     )
     p.add_argument("--candidate-transcripts", type=Path)
     p.add_argument("--control-transcripts", type=Path)
+    p.add_argument("--secondary-transcripts", type=Path)
     p.add_argument(
         "--manifest",
         type=Path,
