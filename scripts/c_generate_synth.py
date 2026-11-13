@@ -420,6 +420,10 @@ def generate(args):
             )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, seed)
+            if args.clarifications and family == "history_correction" and seed % 2 == 0:
+                from c_synth_clarifications import clarify
+
+                clarify(row, banks[app], seed)
             if pair and retry == 0:
                 row["meta"]["contrast_group"] = pair["group"]
             result = worker((row, "teammate"))
@@ -532,6 +536,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--clarifications",
+        action="store_true",
+        help="Include historical missing-slot questions followed by short answers",
+    )
     p.add_argument(
         "--richer-context",
         action="store_true",

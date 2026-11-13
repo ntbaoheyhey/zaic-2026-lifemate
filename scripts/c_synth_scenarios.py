@@ -164,6 +164,17 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        clarification = bank.get("clarification")
+        if clarification and (
+            clarification.get("tool") not in bank["tools"]
+            or not clarification.get("slot")
+            or not clarification.get("question")
+            or any(
+                len(set(clarification.get(key, []))) < 20
+                for key in ("requests", "answers")
+            )
+        ):
+            raise ValueError("Clarifications need a tool, slot and 20 request/answer forms")
         for group in (bank["tools"], bank["families"], bank.get("missing_slots", {})):
             if any(len(set(v)) < 20 for v in group.values()):
                 raise ValueError("Every tool/family needs 20 distinct phrasings")

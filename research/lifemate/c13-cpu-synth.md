@@ -15,6 +15,10 @@ Every delivered batch passes C8 replay, schema/enum checks, state/effect checks,
 | c07 | 2197 | 2940 | 2097 | 843 | 100 | 20/20 | Delivered; strict unit-price ceilings |
 | c08 | 2399 | 3218 | 2299 | 919 | 100 | 20/20 | Delivered; varied installed apps and deferred history |
 | c09 | 2124 | 2840 | 2024 | 816 | 100 | 20/20 | Delivered; deictic references to historical results |
+| c10 | 2195 | 2931 | 2095 | 836 | 100 | 20/20 | Delivered |
+| c11 | 2399 | 3226 | 2299 | 927 | 100 | 20/20 | Delivered |
+| c12 | 2398 | 3214 | 2298 | 916 | 100 | 20/20 | Delivered |
+| c13 | 2396 | 3213 | 2296 | 917 | 100 | 20/20 | Delivered |
 
 C01 covers all nine requested families with their exact source proportions. Its complete generation and replay took 20.02 seconds, so the initial run finished before the requested ten-minute observation. No ten-minute rate is claimed. The delivered, manually audited 1542 rows already exceed the 1000-row deadline.
 
@@ -31,3 +35,5 @@ C05 adds 136 independently authored tool phrasings and 40 family frames, plus ex
 The same issue prompted a conservative review of prior noisy views. `C2A.synth_quality_exclusions` now contains 255 noisy training row IDs across C01-C04, including the earlier two quantity flags. Some flags are ambiguous rather than proven incorrect; they are excluded before training. Clean parents, holdouts and original checksummed deliveries remain intact. Gross deliveries total 11319 training rows; 11064 remain after applying all listed exclusions. This is an auditable exclusion manifest, not a measured error rate.
 
 C06-C09 retain all nine source-family targets and all eleven apps. C09 accepted 2124 of 2200 generated sources after prior-batch and leakage comparison filters. It contains 157 source requests that refer to an unambiguous historical record; pantry and habit lists use an explicit first-item reference. The requested action ID comes from the solver, not the phrasing. Its random twenty-source audit passed 20/20; three additional deictic examples were inspected separately. All 2840 training rows and the 100-source hold passed independent ToolEnv replay and A entry/row contracts. Twenty-seven focused tests and Ruff passed. Gross deliveries now total 22979 training rows; 22724 remain after the unchanged 255 noisy exclusions.
+
+C13 adds 131 resolved-slot dialogues across ten apps. Actual historical missing-slot calls and their results precede a short answer supplying the required quantity, date or language. The independent solver still determines the current final action. The 2400-source run passed replay; intake excluded two prior near-duplicates and two strict leakage-guard matches. The checksum-selected twenty-source manual audit passed 20/20, including both clean and noisy views, with four additional clarification dialogues inspected separately. All 3213 training rows plus the 100-row holdout passed independent replay and A entry/row contracts. Thirty-five targeted tests and Ruff passed. Gross deliveries total 35563 rows; 35308 remain after the unchanged 255 earlier noisy exclusions.
