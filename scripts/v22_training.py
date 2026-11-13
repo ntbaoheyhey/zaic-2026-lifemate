@@ -66,6 +66,10 @@ def resumed_state(config, saved):
     state = copy.deepcopy(saved)
     if state["fingerprint"] == expected:
         return state
+    if config.get("synth_pool_transition"):
+        from v23_synth_train import resume_synth_state
+
+        return resume_synth_state(config, state)
     transition = config.get("noisy_pool_transition", {})
     if (
         transition.get("to_fingerprint") != expected
@@ -201,6 +205,8 @@ def save_checkpoint(model, optimizer, scaler, state, config, work, *, epoch_end,
     queue = work / "evaluation-queue" / (name + ".json")
     old = json.loads(queue.read_text()) if queue.exists() else {}
     panels = ["H20", "A152", "H150"] if epoch_end or final else ["H20"]
+    if config.get("synth_hold_bundle"):
+        panels.append("SYNTH_HOLD")
     atomic_json(
         queue,
         {
@@ -208,6 +214,9 @@ def save_checkpoint(model, optimizer, scaler, state, config, work, *, epoch_end,
             "sources_seen": state["sources_seen"],
             "epoch_end": epoch_end or old.get("epoch_end", False),
             "final": final or old.get("final", False),
+            "public_requested": state["sources_seen"]
+            in config.get("public_checkpoint_sources", [])
+            or old.get("public_requested", False),
             "panels": sorted(set(panels + old.get("panels", []))),
         },
     )
@@ -312,6 +321,8 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
         random.setstate(saved["python_rng"])
         del saved
     start_sources, initial_seconds = state["sources_seen"], state["training_seconds"]
+    interval = config.get("checkpoint_interval", 480)
+    offset = config.get("checkpoint_source_offset", 0)
     output_log = work / f"training-from-{start_sources:08d}.jsonl"
     rows = training_epoch_rows(config, pools, state["epoch"])
     if state["cursor"] == len(rows):
@@ -343,7 +354,8 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
             state["cursor"],
             len(rows),
             arm["gradient_accumulation"],
-            state["sources_seen"],
+            state["sources_seen"] - offset,
+            interval,
         )
         if max_sources is not None:
             positions = positions[
@@ -412,7 +424,7 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
             state["cursor"] = 0
             rows = training_epoch_rows(config, pools, state["epoch"])
         state["training_seconds"] = initial_seconds + time.monotonic() - started
-        if epoch_end or state["sources_seen"] % 480 == 0:
+        if epoch_end or (state["sources_seen"] - offset) % interval == 0:
             save_checkpoint(
                 model,
                 optimizer,

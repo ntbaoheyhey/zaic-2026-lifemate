@@ -1,13 +1,18 @@
 import copy
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from v23_synth_intake import (
     audit_pass,
+    call_only_render,
     check_entry,
+    check_text_duplicates,
+    intake,
     row_contract,
     sha,
     text_key,
@@ -16,6 +21,60 @@ from v23_synth_intake import (
 
 
 class SynthIntakeTests(unittest.TestCase):
+    def test_malformed_batch_feedback_does_not_block_the_next_batch(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            bus = root / "outputs/handoff/v22"
+            bus.mkdir(parents=True)
+            (bus / "C2A.json").write_text(
+                json.dumps({"synth_batches": [{"batch": "../bad"}, {}]})
+            )
+            (bus / "A2C.json").write_text("{}")
+            (root / "empty.jsonl").write_text("")
+            (bus / "datasets.json").write_text(
+                json.dumps(
+                    {
+                        "template_sha256": hashlib.sha256(b"fixture").hexdigest(),
+                        "pools": {
+                            name: {
+                                "messages": "empty.jsonl",
+                                "messages_sha256": sha(root / "empty.jsonl"),
+                            }
+                            for name in ("GOLD_ALL", "REPLAY_PUBLIC", "REPLAY_MASKED")
+                        },
+                    }
+                )
+            )
+            fake = SimpleNamespace(
+                AutoTokenizer=SimpleNamespace(
+                    from_pretrained=lambda *a, **kw: SimpleNamespace(
+                        chat_template="fixture"
+                    )
+                )
+            )
+            with (
+                patch.dict("sys.modules", {"transformers": fake}),
+                patch("v23_synth_intake.tools_from_catalog", return_value={}),
+                patch(
+                    "v23_synth_intake.check_entry", return_value=([self.row], [], "pin")
+                ) as checked,
+                patch(
+                    "v23_synth_intake.validate_batch",
+                    return_value=([self.row], [], [], {}),
+                ),
+            ):
+                result = intake(root, root, root, 16384)
+                self.assertEqual(
+                    [r["status"] for r in result["batches"]],
+                    ["REJECTED", "LOCAL_PASS_PENDING_PRIVATE_UPLOAD"],
+                )
+                self.assertEqual(result["batches"][1]["batch"], "b02")
+                self.assertEqual(
+                    len(json.loads((bus / "A2C.json").read_text())["synth_feedback"]), 1
+                )
+                intake(root, root, root, 16384)
+                self.assertEqual(checked.call_count, 1)
+
     def test_missing_request_is_a_batch_rejection(self):
         with self.assertRaisesRegex(TypeError, "Missing user"):
             text_key({"messages": [{"role": "assistant", "content": ""}]})
@@ -56,6 +115,50 @@ class SynthIntakeTests(unittest.TestCase):
         other = copy.deepcopy(self.row)
         other["messages"][1]["content"] = " FIND my invented shopping item!!! "
         self.assertEqual(text_key(self.row), text_key(other))
+
+    def test_history_only_noise_is_allowed_only_with_its_clean_parent(self):
+        clean = copy.deepcopy(self.row)
+        clean["view"] = "clean"
+        clean["messages"].insert(1, {"role": "user", "content": "earlier request"})
+        noisy = copy.deepcopy(clean)
+        noisy.update(id="invented-one:noisy", view="noisy")
+        noisy["messages"][1]["content"] = "earlier recognition error"
+        check_text_duplicates([clean, noisy], set())
+        with self.assertRaisesRegex(ValueError, "duplicate normalized"):
+            check_text_duplicates([clean, noisy], {text_key(clean)})
+        noisy["parent_id"] = "unrelated"
+        with self.assertRaisesRegex(ValueError, "outside a noisy pair"):
+            check_text_duplicates([clean, noisy], set())
+        noisy["parent_id"] = clean["parent_id"]
+        noisy["messages"][1]["content"] = "earlier request!!!"
+        with self.assertRaisesRegex(ValueError, "outside a noisy pair"):
+            check_text_duplicates([clean, noisy], set())
+
+    def test_historical_prose_is_preserved_but_not_supervised(self):
+        row = copy.deepcopy(self.row)
+        row["messages"][1:1] = [
+            {"role": "user", "content": "earlier request"},
+            {"role": "assistant", "content": "Earlier answer and historical actions"},
+        ]
+        row_contract(row, self.catalog)
+        original = copy.deepcopy(row)
+        exact = {
+            "text": "exact rendering",
+            "input_ids": list(range(8)),
+            "labels": [-100, 1, 2, -100, 4, 5, -100, 7],
+            "spans": [
+                {"message_index": 2, "start": 1, "end": 3},
+                {"message_index": 4, "start": 4, "end": 6},
+                {"message_index": 5, "start": 7, "end": 8},
+            ],
+        }
+        with patch("v23_synth_intake.render_trajectory", return_value=exact):
+            rendered = call_only_render(row, None, 16384)
+        self.assertEqual(row, original)
+        self.assertEqual(rendered["input_ids"], list(range(8)))
+        self.assertEqual(rendered["labels"], [-100, -100, -100, -100, 4, 5, -100, 7])
+        self.assertEqual(rendered["masked_history_message_indices"], [2])
+        self.assertEqual([s["message_index"] for s in rendered["spans"]], [4, 5])
 
     def test_real_test_ancestry_and_forged_specs_fail(self):
         for mutation in ("id", "parent_id"):
@@ -131,7 +234,9 @@ class SynthIntakeTests(unittest.TestCase):
                 "text": text,
                 "input_ids": tokenizer.encode(text),
                 "labels": [-100] * (len(text) - 1) + [1],
-                "spans": [{"start": len(text) - 1, "end": len(text)}],
+                "spans": [
+                    {"message_index": 3, "start": len(text) - 1, "end": len(text)}
+                ],
             }
 
         with (

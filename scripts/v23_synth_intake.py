@@ -42,6 +42,70 @@ def audit_pass(value):
     return bool(match and 18 <= int(match[1]) <= 20)
 
 
+def view_name(row):
+    value = row.get("view", row.get("meta", {}).get("view"))
+    if value is not None:
+        return value
+    return (
+        "noisy"
+        if (
+            row.get("asr_source")
+            or row["id"].endswith(":noisy")
+            or row["kind"] == "noisy"
+        )
+        else "clean"
+    )
+
+
+def user_texts_key(row):
+    return tuple(
+        text_key({"messages": [message]})
+        for message in row["messages"]
+        if message["role"] == "user"
+    )
+
+
+def check_text_duplicates(rows, reference_keys):
+    """Only same-parent clean/noisy views may share a current request."""
+    seen = {}
+    for row in rows:
+        key = text_key(row)
+        if not key or key in reference_keys:
+            raise ValueError("Empty or duplicate normalized request/id")
+        prior = seen.setdefault(key, [])
+        for other in prior:
+            if (
+                row["parent_id"] != other["parent_id"]
+                or {view_name(row), view_name(other)} != {"clean", "noisy"}
+                or user_texts_key(row) == user_texts_key(other)
+            ):
+                raise ValueError("Duplicate normalized request outside a noisy pair")
+        prior.append(row)
+
+
+def call_only_render(row, tokenizer, max_tokens):
+    """Preserve exact history; historical prose is context, never a target."""
+    rendered = render_trajectory(
+        row["messages"], row["tools"], tokenizer, context_limit=max_tokens
+    )
+    last_user = max(i for i, m in enumerate(row["messages"]) if m["role"] == "user")
+    kept, masked = [], []
+    for span in rendered["spans"]:
+        index = span["message_index"]
+        if index < last_user and row["messages"][index].get("content"):
+            rendered["labels"][span["start"] : span["end"]] = [-100] * (
+                span["end"] - span["start"]
+            )
+            masked.append(index)
+        else:
+            kept.append(span)
+    if not kept or not any(x != -100 for x in rendered["labels"]):
+        raise ValueError("Synthetic row has no call/EOS targets")
+    rendered["spans"] = kept
+    rendered["masked_history_message_indices"] = masked
+    return rendered
+
+
 def check_entry(entry, repo):
     if entry.get("leak_check") != "pass" or not audit_pass(entry.get("audit")):
         raise ValueError("C leak check must pass and audit must be at least 18/20")
@@ -87,12 +151,13 @@ def row_contract(row, catalog):
     if not required <= set(tools):
         raise ValueError("Installed new-app specifications are missing")
     calls = []
-    for message in messages:
+    last_user = max(i for i, m in enumerate(messages) if m["role"] == "user")
+    for index, message in enumerate(messages):
         if message["role"] == "tool" and message.get("name") not in tools:
             raise ValueError("Tool observation is absent from the installed catalog")
         if message["role"] != "assistant":
             continue
-        if message.get("content") not in (None, ""):
+        if index > last_user and message.get("content") not in (None, ""):
             raise ValueError(
                 "Assistant targets must contain calls or terminal EOS only"
             )
@@ -114,7 +179,7 @@ def row_contract(row, catalog):
 def validate_batch(rows, hold, reference_keys, catalog, tokenizer, max_tokens=16384):
     """Use the exact all-turn renderer; drop only overlength training rows."""
     deadline = time.monotonic() + 1800
-    seen_ids, seen_text = set(), set(reference_keys)
+    seen_ids = set()
     retained, tokens, previews, dropped = [], [], [], []
     counts = {key: Counter() for key in ("app", "family", "view", "n_calls")}
     hold_ids = {r["id"] for r in hold}
@@ -122,14 +187,14 @@ def validate_batch(rows, hold, reference_keys, catalog, tokenizer, max_tokens=16
     if len(hold_ids) != len(hold):
         raise ValueError("Duplicate SYNTH_HOLD ids")
     hold_keys = {text_key(r) for r in hold}
-    if len(hold_keys) != len(hold) or hold_keys & seen_text:
-        raise ValueError("SYNTH_HOLD duplicates REPLAY/train or itself")
+    check_text_duplicates(rows, reference_keys)
+    check_text_duplicates(hold, reference_keys)
     for is_hold, group in ((False, rows), (True, hold)):
         for row in group:
             if time.monotonic() > deadline:
                 raise ValueError("AS.1 CPU time limit reached")
             key = text_key(row)
-            if not key or row["id"] in seen_ids or key in seen_text:
+            if row["id"] in seen_ids:
                 raise ValueError("Empty or duplicate normalized request/id")
             if not is_hold and (
                 row["id"] in hold_ids
@@ -138,7 +203,6 @@ def validate_batch(rows, hold, reference_keys, catalog, tokenizer, max_tokens=16
             ):
                 raise ValueError("Training and SYNTH_HOLD overlap")
             seen_ids.add(row["id"])
-            seen_text.add(key)
             apps, calls, required = row_contract(row, catalog)
             text = render_chat(
                 tokenizer,
@@ -152,9 +216,7 @@ def validate_batch(rows, hold, reference_keys, catalog, tokenizer, max_tokens=16
                     raise ValueError("SYNTH_HOLD exceeds the arm context limit")
                 dropped.append({"id": row["id"], "tokens": length})
                 continue
-            rendered = render_trajectory(
-                row["messages"], row["tools"], tokenizer, context_limit=max_tokens
-            )
+            rendered = call_only_render(row, tokenizer, max_tokens)
             system = rendered["text"].split("<|im_end|>", 1)[0]
             if any(name not in system for name in required):
                 raise ValueError("Rendered system block omits new-app specifications")
@@ -174,21 +236,20 @@ def validate_batch(rows, hold, reference_keys, catalog, tokenizer, max_tokens=16
                 {k: row[k] for k in ("id", "parent_id", "kind", "function_masked")}
             )
             tokens[-1].update(
-                {k: rendered[k] for k in ("input_ids", "labels", "spans")}
+                {
+                    k: rendered[k]
+                    for k in (
+                        "input_ids",
+                        "labels",
+                        "spans",
+                        "masked_history_message_indices",
+                    )
+                }
             )
             counts["app"].update(apps)
             meta = row.get("meta", {})
             counts["family"][row.get("family", meta.get("family", "unspecified"))] += 1
-            view = row.get("view", meta.get("view"))
-            if view is None:
-                view = (
-                    "noisy"
-                    if row.get("asr_source")
-                    or row["id"].endswith(":noisy")
-                    or row["kind"] == "noisy"
-                    else "clean"
-                )
-            counts["view"][view] += 1
+            counts["view"][view_name(row)] += 1
             counts["n_calls"][len(calls)] += 1
             if len(previews) < 5:
                 previews.append(
@@ -197,6 +258,9 @@ def validate_batch(rows, hold, reference_keys, catalog, tokenizer, max_tokens=16
                         "tokens": length,
                         "rendered": rendered["text"],
                         "spans": rendered["spans"],
+                        "masked_history_message_indices": rendered[
+                            "masked_history_message_indices"
+                        ],
                     }
                 )
     if not retained:
@@ -217,6 +281,9 @@ def validate_batch(rows, hold, reference_keys, catalog, tokenizer, max_tokens=16
             "rendered_examples": len(previews),
             "hold_rows": len(hold),
             "max_tokens": max_tokens,
+            "history_context_only_rows": sum(
+                bool(row["masked_history_message_indices"]) for row in tokens
+            ),
         },
     )
 
@@ -231,6 +298,11 @@ def intake(repo, root, tokenizer_path, max_tokens):
 
     tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, local_files_only=True)
     data = json.loads((bus / "datasets.json").read_text())
+    if (
+        hashlib.sha256(tokenizer.chat_template.encode()).hexdigest()
+        != data["template_sha256"]
+    ):
+        raise ValueError("Synthetic tokenizer template differs from F4 training")
     reference = set()
     for name in ("GOLD_ALL", "REPLAY_PUBLIC", "REPLAY_MASKED"):
         info = data["pools"][name]
@@ -245,10 +317,13 @@ def intake(repo, root, tokenizer_path, max_tokens):
             raise ValueError("Conflicting train/public tool specifications")
         catalog[name] = spec
     results = []
-    for entry in entries:
-        batch = entry["batch"]
-        if not re.fullmatch(r"b\d+", batch):
-            raise ValueError("Batch name must be bNN")
+    for index, entry in enumerate(entries, 1):
+        default_batch = f"b{index:02d}"
+        declared = (
+            entry.get("batch", default_batch) if isinstance(entry, dict) else None
+        )
+        valid_name = isinstance(declared, str) and re.fullmatch(r"b\d+", declared)
+        batch = declared if valid_name else default_batch
         entry_pin = hashlib.sha256(
             json.dumps(entry, sort_keys=True).encode()
         ).hexdigest()
@@ -264,8 +339,14 @@ def intake(repo, root, tokenizer_path, max_tokens):
             continue
         destination.mkdir(parents=True, exist_ok=True)
         stamp = datetime.now(timezone.utc).isoformat()
-        report = {"batch": batch, "input_sha256": entry.get("sha256"), "time": stamp}
+        report = {
+            "batch": batch,
+            "input_sha256": entry.get("sha256") if isinstance(entry, dict) else None,
+            "time": stamp,
+        }
         try:
+            if not isinstance(entry, dict) or not valid_name:
+                raise ValueError("Require a batch object and an optional bNN name")
             rows, hold, hold_pin = check_entry(entry, repo)
             clean, tokens, previews, detail = validate_batch(
                 rows, hold, reference, catalog, tokenizer, max_tokens
