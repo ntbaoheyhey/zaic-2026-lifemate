@@ -128,7 +128,12 @@ def run(plan):
         stderr=subprocess.STDOUT,
     )
     resume = (
-        locate_resume(Path("/kaggle/input"), plan["resume"], config)
+        locate_resume(
+            Path("/kaggle/input"),
+            plan["resume"],
+            config,
+            flat_destination=stage / "retained-resume",
+        )
         if plan.get("resume")
         else None
     )
