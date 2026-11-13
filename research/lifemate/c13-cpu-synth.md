@@ -11,6 +11,10 @@ Every delivered batch passes C8 replay, schema/enum checks, state/effect checks,
 | c03 | 1799 | 2379 | 1699 | 680 | 100 | 20/20 | Delivered |
 | c04 | 1596 | 2087 | 1496 | 591 | 100 | 20/20 | Delivered after noise correction |
 | c05 | 2199 | 2937 | 2099 | 838 | 100 | 20/20 | Delivered after direction/condition noise correction |
+| c06 | 2000 | 2662 | 1900 | 762 | 100 | 20/20 | Delivered; missing required slots expanded |
+| c07 | 2197 | 2940 | 2097 | 843 | 100 | 20/20 | Delivered; strict unit-price ceilings |
+| c08 | 2399 | 3218 | 2299 | 919 | 100 | 20/20 | Delivered; varied installed apps and deferred history |
+| c09 | 2124 | 2840 | 2024 | 816 | 100 | 20/20 | Delivered; deictic references to historical results |
 
 C01 covers all nine requested families with their exact source proportions. Its complete generation and replay took 20.02 seconds, so the initial run finished before the requested ten-minute observation. No ten-minute rate is claimed. The delivered, manually audited 1542 rows already exceed the 1000-row deadline.
 
@@ -25,3 +29,5 @@ C04's initial audit was 19/20: one train-confusion insertion introduced a group 
 C05 adds 136 independently authored tool phrasings and 40 family frames, plus explicit no-action wording. Its initial random audit was 19/20: a noisy preposition changed the reservation time wording into a removal expression. The correction regenerates only noisy views, locking direction, polarity, action and condition terms. All clean requests, environments and solver labels remain unchanged. Corrected C8 replay passes all 2200 source rows; intake rejects one prior near-duplicate. A fresh checksum-selected audit passes 20/20 across clean/noisy wording, histories and state effects. The 100-source holdout retains contrast-group separation. Twelve generator tests, including independent direction/polarity/cancellation/condition regressions, and targeted Ruff pass.
 
 The same issue prompted a conservative review of prior noisy views. `C2A.synth_quality_exclusions` now contains 255 noisy training row IDs across C01-C04, including the earlier two quantity flags. Some flags are ambiguous rather than proven incorrect; they are excluded before training. Clean parents, holdouts and original checksummed deliveries remain intact. Gross deliveries total 11319 training rows; 11064 remain after applying all listed exclusions. This is an auditable exclusion manifest, not a measured error rate.
+
+C06-C09 retain all nine source-family targets and all eleven apps. C09 accepted 2124 of 2200 generated sources after prior-batch and leakage comparison filters. It contains 157 source requests that refer to an unambiguous historical record; pantry and habit lists use an explicit first-item reference. The requested action ID comes from the solver, not the phrasing. Its random twenty-source audit passed 20/20; three additional deictic examples were inspected separately. All 2840 training rows and the 100-source hold passed independent ToolEnv replay and A entry/row contracts. Twenty-seven focused tests and Ruff passed. Gross deliveries now total 22979 training rows; 22724 remain after the unchanged 255 noisy exclusions.

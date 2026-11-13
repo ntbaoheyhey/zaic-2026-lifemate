@@ -169,6 +169,8 @@ def banks_at(path):
                 raise ValueError("Every tool/family needs 20 distinct phrasings")
         if bank.get("price_conditions") and len(set(bank["price_conditions"])) < 20:
             raise ValueError("Every price-condition bank needs 20 phrasings")
+        if bank.get("history_references") and len(set(bank["history_references"])) < 20:
+            raise ValueError("Every history-reference bank needs 20 phrasings")
         for variant in bank.get("ask_variants", []):
             if (
                 variant["tool"] not in bank["tools"]
@@ -779,6 +781,17 @@ def make_row(
             if g["reads"]
             else "history_then_current_correction"
         )
+        if (
+            target == app + "." + ACTION[app]
+            and bank.get("history_references")
+            and rng.random() < 0.7
+        ):
+            wrapper["request"] = rng.choice(bank["history_references"]).format(**fields)
+            row["meta"]["history_reference"] = (
+                "first_list_item"
+                if app in ("pantry", "habit_tracker")
+                else "sole_result"
+            )
     if family == "lookup_act":
         if not g["reads"]:
             rg = goal(app, app + "." + LOOKUP[app], state, v)
