@@ -164,6 +164,12 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        exclusions = bank.get("list_exclusions")
+        if exclusions and (
+            len(set(exclusions.get("phrases", []))) < 20
+            or not exclusions.get("logic_words")
+        ):
+            raise ValueError("List exclusions require twenty phrases and protected logic")
         date_corrections = bank.get("date_corrections")
         if date_corrections and any(
             len(set(date_corrections[key])) < 20 for key in ("pending", "answers")

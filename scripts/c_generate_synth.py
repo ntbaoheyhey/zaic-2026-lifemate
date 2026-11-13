@@ -427,6 +427,14 @@ def generate(args):
                 from c_synth_date_corrections import make_row
 
                 row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if (
+                getattr(args, "list_exclusions", False)
+                and family == "conditions"
+                and banks[app].get("list_exclusions")
+            ):
+                from c_synth_exclusions import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, seed)
             if args.clarifications and family == "history_correction" and seed % 2 == 0:
@@ -527,7 +535,7 @@ def generate(args):
         "generation_rejects": dict(rejects),
         "seed_start": args.seed,
         "next_seed": args.seed + attempt,
-        "banks_sha256": {p.name: sha(p) for p in args.banks.glob("*.yaml")},
+        "banks_sha256": {p.name: sha(p) for p in (out / "banks").glob("*.yaml")},
         "status": "AWAITING_INTAKE_AND_AUDIT",
     }
     save(out / "generation.json", info)
@@ -546,6 +554,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--list-exclusions",
+        action="store_true",
+        help="Act on all eligible pantry/habit results except an explicitly named item",
+    )
     p.add_argument(
         "--date-corrections",
         action="store_true",
