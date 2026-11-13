@@ -9,6 +9,7 @@ Every delivered batch passes C8 replay, schema/enum checks, state/effect checks,
 | c01 | 1200 | 1542 | 1100 | 442 | 100 | 20/20 | Delivered |
 | c02 | 1799 | 2374 | 1699 | 675 | 100 | 20/20 | Delivered |
 | c03 | 1799 | 2379 | 1699 | 680 | 100 | 20/20 | Delivered |
+| c04 | 1596 | 2087 | 1496 | 591 | 100 | 20/20 | Delivered after noise correction |
 
 C01 covers all nine requested families with their exact source proportions. Its complete generation and replay took 20.02 seconds, so the initial run finished before the requested ten-minute observation. No ten-minute rate is claimed. The delivered, manually audited 1542 rows already exceed the 1000-row deadline.
 
@@ -16,4 +17,6 @@ The pilot audit identified ambiguous noisy consumption wording; production locks
 
 Validation: eight generator tests, seven intake tests and two U2 tests; targeted Ruff clean. Delivery verification is recorded under `outputs/handoff/v22/C/`. C uses CPU only and does not change A/B jobs, accounts or solution artifacts. C13 stops at 06:00 VN on 15 November; intake closes at 08:00.
 
-C03 adds varied everyday literal translation fixtures. One candidate was excluded by the strict leakage comparison before handoff; no denied text was retained. C04 will use an explicit coverage-priority sampler inside the existing single/mixed quotas, with an overhold margin to achieve at least forty independent clean examples of each tool. Per-run bank snapshots preserve exact generation inputs.
+C03 adds varied everyday literal translation fixtures. One candidate was excluded by the strict leakage comparison before handoff; no denied text was retained. C04 uses an explicit coverage-priority sampler inside the existing single/mixed quotas. All 34 tools now have at least 52 independent clean training examples after holdout. Per-run bank snapshots preserve exact generation inputs.
+
+C04's initial audit was 19/20: one train-confusion insertion introduced a group of vehicles into a singular parking request. Three affected noisy views were removed before restaging; their clean requests and solver labels were retained. A fresh selected audit passed 20/20. Two noisy views from earlier deliveries are listed in `C2A.synth_quality_exclusions` for A to exclude; the original checksummed deliveries remain immutable. The noise filter now protects grouping and quantity words. Independent regression checks cover this insertion, missing-recipe clarification and near-duplicate comparison against a prior noisy view. Targeted tests: 21 passed; Ruff passed.

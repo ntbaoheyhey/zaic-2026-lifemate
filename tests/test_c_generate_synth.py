@@ -122,6 +122,38 @@ class SpokenTasksTests(unittest.TestCase):
                 self.assertEqual(row["label"]["tool_calls"][-1]["name"], tool)
                 self.assertTrue(self.v.worker((row, "teammate"))["pass"])
 
+    def test_recipe_missing_slot_bank_preserves_ask_and_state(self):
+        banks = copy.deepcopy(self.banks)
+        banks["recipes"]["missing_slots"] = {
+            "recipe_id": ["Lưu công thức giùm mình, tên món thì mình chưa quyết."] * 20
+        }
+        for seed in range(1410000, 1410020):
+            row = self.s.make_row(
+                self.catalog,
+                banks,
+                "recipes",
+                "ask",
+                "syn-c-c99-000002",
+                seed,
+                self.templates,
+            )
+            self.assertIn("tên món thì mình chưa quyết", row["audio_text"])
+            self.assertEqual(
+                row["label"]["tool_calls"],
+                [
+                    {
+                        "name": "sys.ask_missing_info",
+                        "arguments": {
+                            "tool_name": "recipes.save",
+                            "params": ["recipe_id"],
+                        },
+                    }
+                ],
+            )
+            for recipe in row["environment"]["recipes"]["recipes"]:
+                self.assertNotIn(recipe["name"], row["audio_text"])
+            self.assertTrue(self.v.worker((row, "teammate"))["pass"])
+
     def test_bit_distance_matches_dynamic_programming(self):
         rng = random.Random(4)
         for _ in range(250):
@@ -160,6 +192,17 @@ class SpokenTasksTests(unittest.TestCase):
             "patterns": [{"from": "", "to": "ạ", "left_context": "theo", "weight": 100}]
         }
         self.assertFalse(self.g.safe_noise(row, conf, 1000001))
+        self.assertNotIn("audio_text_asr", row)
+
+    def test_noise_cannot_introduce_group_quantity(self):
+        row = self.row("parking", "lookup_act")
+        row["audio_text"] = "Đăng ký gửi xe bãi An Bình vào 10 giờ ngày mai, một giờ."
+        conf = {
+            "patterns": [
+                {"from": "", "to": "nhóm", "left_context": "gửi", "weight": 100}
+            ]
+        }
+        self.assertFalse(self.g.safe_noise(row, conf, 1000000))
         self.assertNotIn("audio_text_asr", row)
 
 

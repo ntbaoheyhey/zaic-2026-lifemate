@@ -65,6 +65,28 @@ class SynthIntakeTests(unittest.TestCase):
             {"PRIOR_BATCH_DUPLICATE", "TRAINING_POOL_DUPLICATE", "STRICT_LEAK_GUARD"},
         )
 
+    def test_near_duplicate_against_a_prior_noisy_view(self):
+        old, near, different = self.rows(3)
+        old["audio_text"] = "Tra lịch các chuyến đi cho mình"
+        old["audio_text_asr"] = "đặt cho tôi ba vé xe khách từ huế tới đà nẵng ngày mai"
+        near["audio_text"] = old["audio_text_asr"] + " nha"
+        different["audio_text"] = "xem số dư thẻ giao thông của mình"
+        for row in (near, different):
+            row.pop("audio_text_asr")
+        kept, rejected = self.m.filter_candidates(
+            [near, different], [old], (set(), set(), set(), set()), set()
+        )
+        self.assertEqual([r["id"] for r in kept], [different["id"]])
+        self.assertEqual(
+            rejected,
+            [
+                {
+                    "id": near["id"],
+                    "reason": "PRIOR_BATCH_NEAR_DUPLICATE",
+                }
+            ],
+        )
+
     def finalization_fixture(self, root, correct=18):
         m = self.m
         base = root / "outputs/handoff/v22"

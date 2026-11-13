@@ -276,10 +276,12 @@ def filter_candidates(rows, previous, detector, references, scenarios=()):
         for key in ("audio_text", "audio_text_asr")
         if r.get(key)
     }
+    prior_words = {old: set(old.split()) for old in prior_text}
     within_text = set()
     filtered, rejects = [], []
     for row in rows:
         text = normalize(row["audio_text"])
+        words = set(text.split())
         views = {text}
         if row.get("audio_text_asr"):
             views.add(normalize(row["audio_text_asr"]))
@@ -296,11 +298,9 @@ def filter_candidates(rows, previous, detector, references, scenarios=()):
         if not reason and views & references:
             reason = "TRAINING_POOL_DUPLICATE"
         if not reason and any(
-            len(set(text.split()) & set(old.split()))
-            / max(1, len(set(text.split()) | set(old.split())))
-            >= 0.8
+            len(words & old_words) / max(1, len(words | old_words)) >= 0.8
             and difflib.SequenceMatcher(None, text, old).ratio() >= 0.90
-            for old in prior_text
+            for old, old_words in prior_words.items()
         ):
             reason = "PRIOR_BATCH_NEAR_DUPLICATE"
         if reason:

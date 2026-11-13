@@ -202,6 +202,19 @@ def safe_noise(row, confusions, seed):
             "nguyên",
             "thiếu",
             "chưa",
+            "nhóm",
+            "đôi",
+            "nửa",
+            "mỗi",
+            "đều",
+            "tất",
+            "cả",
+            "thêm",
+            "riêng",
+            "lượt",
+            "chỗ",
+            "xe",
+            "gửi",
         ]
     )
 

@@ -155,8 +155,8 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
-        for group in ("tools", "families"):
-            if any(len(set(v)) < 20 for v in bank[group].values()):
+        for group in (bank["tools"], bank["families"], bank.get("missing_slots", {})):
+            if any(len(set(v)) < 20 for v in group.values()):
                 raise ValueError("Every tool/family needs 20 distinct phrasings")
     return banks
 
@@ -929,6 +929,9 @@ def make_row(
                     "Cho mình lưu công thức nhé, còn tên món thì chưa chọn.",
                 )
             )
+        missing_phrasings = bank.get("missing_slots", {}).get(slot)
+        if missing_phrasings:
+            wrapper["missing"] = rng.choice(missing_phrasings).format(**missing_fields)
         calls = [call("sys.ask_missing_info", tool_name=target, params=[slot])]
         row["meta"]["contrast"] = "missing_slot_ask"
         row["meta"]["missing_slot"] = slot
