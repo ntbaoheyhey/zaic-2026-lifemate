@@ -125,7 +125,7 @@ class SyntheticHoldTests(unittest.TestCase):
 
             class Session:
                 def __init__(self, sid, state, catalog):
-                    self.state = state
+                    self.state = {k: v for k, v in state.items() if k != "_meta"}
 
                 def call(self, name, args):
                     self.state["value"] += args["amount"]
@@ -139,7 +139,10 @@ class SyntheticHoldTests(unittest.TestCase):
 
         fixture = {
             "id": "invented",
-            "environment": {"value": 0},
+            "environment": {
+                "value": 0,
+                "_meta": {"tools": ["example.add"], "current_time": "fixture"},
+            },
             "context": {},
             "history": [
                 {
@@ -175,7 +178,7 @@ class SyntheticHoldTests(unittest.TestCase):
                         "synth-hold/data/train/train_environment/invented0/state.json"
                     ]
                 ),
-                {"value": 1},
+                {"value": 1, "_meta": fixture["environment"]["_meta"]},
             )
             for name, payload in assets.items():
                 target = Path(temporary) / name

@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import re
+import zipfile
 from pathlib import Path
 
 from v22_jobs import digest
@@ -12,6 +13,43 @@ from v22_jobs import digest
 
 def encoded(value):
     return (json.dumps(value, ensure_ascii=False, sort_keys=True) + "\n").encode()
+
+
+def accepted_hold_assets(repo, rows):
+    """Use C's pinned train runtime extension, including its canonical hash rules."""
+    from lifemate.data import load_runtime
+
+    repo = Path(repo)
+    bus = repo / "outputs/handoff/v22"
+    record = json.loads((bus / "C2A.json").read_text())["pack_v1"]
+    archive = repo / record["path"]
+    if (
+        record["leak_check"] != "pass"
+        or digest(archive.read_bytes()) != record["sha256"]
+    ):
+        raise ValueError("Synthetic runtime archive differs from C's accepted pin")
+    pack = bus / "synth/pack-v1"
+    with zipfile.ZipFile(archive) as source:
+        names = [
+            name
+            for name in source.namelist()
+            if name == "tools/all_tools.json"
+            or (name.startswith("kit/zaic_tools/") and name.endswith(".py"))
+        ]
+        local = {
+            p.relative_to(pack).as_posix()
+            for p in (pack / "kit/zaic_tools").rglob("*.py")
+        }
+        if set(names) != local | {"tools/all_tools.json"}:
+            raise ValueError("Synthetic runtime files differ from the accepted archive")
+        for name in names:
+            if (pack / name).read_bytes() != source.read(name):
+                raise ValueError(
+                    "Synthetic runtime content differs from the accepted archive"
+                )
+    runtime = load_runtime(pack, "kit")
+    catalog = json.loads((pack / "tools/all_tools.json").read_text())
+    return hold_assets(rows, catalog, runtime, pack / "kit/zaic_tools")
 
 
 def hold_assets(rows, catalog, runtime, runtime_path):
@@ -58,7 +96,12 @@ def hold_assets(rows, catalog, runtime, runtime_path):
             {"id": sid, **{k: fixture[k] for k in ("context", "history", "audio_text")}}
         )
         gold.append({"id": sid, "label": label, "history": bool(fixture["history"])})
-        files[f"data/train/train_environment/{sid}/state.json"] = encoded(initial)
+        # Session.get_state() excludes metadata, but ToolEnv needs it to reopen
+        # the fixture with the same installed tools and current time.
+        entry = copy.deepcopy(initial)
+        if "_meta" in state:
+            entry["_meta"] = copy.deepcopy(state["_meta"])
+        files[f"data/train/train_environment/{sid}/state.json"] = encoded(entry)
     files["gold.jsonl"] = b"".join(encoded(r) for r in visible)
     files["scoring.jsonl"] = b"".join(encoded(r) for r in gold)
     files["data/train/train_tools_catalog.json"] = encoded(catalog)
