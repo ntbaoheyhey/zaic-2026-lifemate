@@ -272,6 +272,9 @@ def augmentation_pools(repo, raw, catalog, runtime, original_gold):
 def transcripts_for(repo):
     bus = json.loads((repo / "outputs/handoff/v22/B2A.json").read_text())
     crossfit = bus.get("crossfit_transcripts", {})
+    wpm = bus.get("crossfit_transcripts_wpm", {})
+    if wpm.get("status") == "READY":
+        crossfit = wpm
     if crossfit.get("status") == "READY":
         path = Path(
             crossfit.get("path") or crossfit.get("file") or crossfit["transcripts_path"]
@@ -281,7 +284,10 @@ def transcripts_for(repo):
             digest(path.read_bytes()) != crossfit["transcripts_sha256"]
         ):
             raise ValueError("Crossfit transcript file differs from B's published pin")
-        paths, name = [path], crossfit.get("name", "deployment-crossfit")
+        paths, name = (
+            [path],
+            crossfit.get("name", crossfit.get("asr_name", "deployment") + "-crossfit"),
+        )
     else:
         paths = [
             repo
