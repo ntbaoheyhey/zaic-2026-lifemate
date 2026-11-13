@@ -124,6 +124,31 @@ class AlertNoiseTests(unittest.TestCase):
                 self.assertFalse(self.generator.safe_noise(row, patterns, 3604167))
                 self.assertNotIn("audio_text_asr", row)
 
+    def test_noise_cannot_introduce_recipient_or_message_action(self):
+        for original, replacement in (
+            ("giúp", "chị"),
+            ("dùm", "em"),
+            ("nhớ", "nhắn"),
+            ("bạn", "bàn"),
+        ):
+            with self.subTest(original=original, replacement=replacement):
+                row = {
+                    "audio_text": f"{original} mình làm nhé.",
+                    "label": {"tool_calls": []},
+                    "meta": {},
+                    "environment": {},
+                }
+                confusions = {
+                    "patterns": [
+                        {"from": original, "to": replacement,
+                         "weight": 1, "type": "substitution"},
+                        {"from": "nhé", "to": "nha",
+                         "weight": 1, "type": "substitution"},
+                    ]
+                }
+                self.assertTrue(self.generator.safe_noise(row, confusions, 3900000))
+                self.assertEqual(row["audio_text_asr"], row["audio_text"].replace("nhé", "nha"))
+
     def test_conditional_speaker_and_serving_unit_survive_observed_noise(self):
         for original, replacement in (
             ("mình", "hùng"),

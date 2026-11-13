@@ -65,7 +65,13 @@ def safe_noise(row, confusions, seed):
         locked.update(re.findall(r"\w+", slot.casefold()))
     # A different speaker can change an antecedent even when numeric slots survive.
     # Person-count units also carry the meaning of serving/capacity conditions.
-    locked.update(("mình", "tôi", "tui", "tớ", "nói", "chứ", "người"))
+    locked.update(
+        (
+            "mình", "tôi", "tui", "tớ", "nói", "chứ", "người",
+            "chị", "em", "bạn", "cô", "chú", "bác", "ông", "bà",
+            "nó", "họ", "ta", "tao", "tụi", "nhắn",
+        )
+    )
     locked.update(
         (
             "anh",
@@ -394,6 +400,9 @@ def generate(args):
         raise ValueError("Mac disk floor")
     if not 1 <= args.jobs <= 4:
         raise ValueError("At most four CPU workers")
+    coverage_target = getattr(args, "coverage_target", 55)
+    if coverage_target < 0:
+        raise ValueError("Coverage target must be nonnegative")
     out = args.output
     out.mkdir(parents=True, exist_ok=False)
     started = time.monotonic()
@@ -470,8 +479,8 @@ def generate(args):
         target_tool = None
         if args.coverage_first and family in ("single", "mixed"):
             least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
-            # A margin above forty protects the requested floor after holdout.
-            if tool_counts[least] < 55:
+            # Select only the scenario; wording never determines its calls.
+            if tool_counts[least] < coverage_target:
                 app = least.split(".")[0]
                 target_tool = least
         for retry in range(1000):
@@ -765,6 +774,7 @@ def generate(args):
         ),
         "generation_rejects": dict(rejects),
         "seed_start": args.seed,
+        "coverage_target": coverage_target if args.coverage_first else None,
         "next_seed": args.seed + attempt,
         "banks_sha256": {p.name: sha(p) for p in (out / "banks").glob("*.yaml")},
         "status": "AWAITING_INTAKE_AND_AUDIT",
@@ -863,7 +873,13 @@ def main():
     p.add_argument(
         "--coverage-first",
         action="store_true",
-        help="Prioritize tools with fewer than 55 clean training examples in single/mixed families",
+        help="Prioritize less-covered tools within single/mixed families",
+    )
+    p.add_argument(
+        "--coverage-target",
+        type=int,
+        default=55,
+        help="Clean call-count target used by --coverage-first (default:55)",
     )
     generate(p.parse_args())
 
