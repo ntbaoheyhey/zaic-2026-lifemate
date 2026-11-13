@@ -48,13 +48,13 @@ class PilotTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             configure(original, seconds=7201)
 
-    def test_synthetic_gain_cannot_hide_audio_or_empty_regression(self):
-        control = panels()
-        self.assertEqual(verdict("F4syn", panels(hold=50), control)["value"], "pass")
+    def test_user_hold_floor_preserves_audio_and_empty_gates(self):
+        control = panels(hold=91.8)
+        self.assertEqual(verdict("F4syn", panels(hold=91.8), control)["value"], "pass")
         for candidate in [
-            panels(hold=49.9),
-            panels(hold=60, audio=46.9),
-            panels(hold=60, empty=63),
+            panels(hold=91.79),
+            panels(hold=98.3, audio=46.9),
+            panels(hold=98.3, empty=63),
         ]:
             self.assertEqual(verdict("F4syn", candidate, control)["value"], "fail")
 
