@@ -4,10 +4,13 @@ import unittest
 from pathlib import Path
 
 from v22_asr_followup import (
+    QWEN_METADATA,
     commands,
     final_commands,
     prepare,
+    prepare_qwen_metadata,
     require_completion,
+    stage_qwen_metadata,
     validate,
 )
 
@@ -23,6 +26,37 @@ def recipe(candidate="W-PM"):
 
 
 class FollowupTests(unittest.TestCase):
+    def test_final_qwen_stages_pinned_metadata_without_model_tensors(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            model, inputs, stage = [
+                root / name for name in ("model", "inputs", "stage")
+            ]
+            model.mkdir()
+            stage.mkdir()
+            for name in QWEN_METADATA:
+                (model / name).write_text("metadata " + name)
+            (model / "model.safetensors").write_bytes(b"never copy these tensors")
+            record = prepare_qwen_metadata(model, inputs / "asr2-metadata.zlib")
+            stage_qwen_metadata(stage, inputs, record)
+            self.assertEqual(
+                {p.name for p in (stage / "asr2").iterdir()}, QWEN_METADATA
+            )
+            for name in QWEN_METADATA:
+                self.assertEqual(
+                    (stage / "asr2" / name).read_bytes(), (model / name).read_bytes()
+                )
+            wrong = {
+                **record,
+                "files_sha256": {**record["files_sha256"], "config.json": "changed"},
+            }
+            with self.assertRaisesRegex(ValueError, "metadata changed"):
+                stage_qwen_metadata(stage, inputs, wrong)
+            (stage / "asr2/config.json").unlink()
+            (stage / "asr2/config.json").symlink_to(model / "config.json")
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                stage_qwen_metadata(stage, inputs, record)
+
     def test_memory_adjustment_preserves_epochs_split_and_effective_batch(self):
         selected = {**recipe(), "batch_size": 8}
         for mode, seconds in (("crossfit", 18000), ("final", 7200)):

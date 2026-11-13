@@ -9,9 +9,64 @@ import signal
 import subprocess
 import sys
 import time
+import zlib
 from pathlib import Path
 
 from v22_asr_train import QWEN_PRETRAINED_NATIVE_SHA256, RECIPES
+
+QWEN_METADATA = {
+    "config.json",
+    "generation_config.json",
+    "tokenizer.json",
+    "tokenizer_config.json",
+    "processor_config.json",
+    "chat_template.jinja",
+}
+
+
+def prepare_qwen_metadata(model, output):
+    """Carry the audited local processor/config, without copying any tensors."""
+    files = {name: (Path(model) / name).read_bytes() for name in QWEN_METADATA}
+    encoded = {name: base64.b64encode(data).decode() for name, data in files.items()}
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_bytes(zlib.compress(json.dumps(encoded, sort_keys=True).encode(), 9))
+    return {
+        "archive_sha256": digest(output),
+        "files_sha256": {
+            name: hashlib.sha256(data).hexdigest() for name, data in files.items()
+        },
+    }
+
+
+def stage_qwen_metadata(root, inputs, record):
+    matches = [
+        p
+        for p in Path(inputs).rglob("asr2-metadata.zlib")
+        if digest(p) == record["archive_sha256"]
+    ]
+    if len(matches) != 1 or set(record["files_sha256"]) != QWEN_METADATA:
+        raise ValueError("Require the exact final ASR2 metadata overlay")
+    encoded = json.loads(zlib.decompress(matches[0].read_bytes()))
+    if set(encoded) != QWEN_METADATA:
+        raise ValueError("Unexpected ASR2 metadata files")
+    files = {
+        name: base64.b64decode(value, validate=True) for name, value in encoded.items()
+    }
+    if any(
+        hashlib.sha256(data).hexdigest() != record["files_sha256"][name]
+        for name, data in files.items()
+    ):
+        raise ValueError("ASR2 metadata changed")
+    target = Path(root) / "asr2"
+    if target.is_symlink():
+        raise ValueError("ASR2 metadata directory cannot be a symlink")
+    target.mkdir(exist_ok=True)
+    for name, data in files.items():
+        path = target / name
+        if path.is_symlink():
+            raise ValueError("ASR2 metadata file cannot be a symlink")
+        path.write_bytes(data)
 
 
 def digest(path):
@@ -193,6 +248,7 @@ def run(root, seconds):
         else:
             from v22_asr_notebook import mounted_asr2
 
+            stage_qwen_metadata(root, "/kaggle/input", config["asr2_metadata"])
             (root / "asr2/model.safetensors").symlink_to(mounted_asr2("/kaggle/input"))
     output = Path("/kaggle/working/asr-followup")
     output.mkdir(exist_ok=False)
@@ -279,6 +335,11 @@ def prepare(repo, parent, recipe, mode, output, seconds, *, public_root=None):
     pre = json.loads((parent / "preflight.json").read_text())
     source = notebook_source(pre["source_sha256"], [recipe["candidate"]], seconds)
     config = {"recipe": recipe, "mode": mode, "hard_wall_seconds": seconds}
+    if mode == "final" and recipe["candidate"] == "Q-X":
+        config["asr2_metadata"] = prepare_qwen_metadata(
+            repo / "models/v7-b-asr2-fp16-01",
+            output / "input/asr2-metadata.zlib",
+        )
     if mode == "final":
         from v22_asr_sanity import prepare as prepare_sanity
 
@@ -363,6 +424,7 @@ for name,encoded in updates.items():
         "public_inference_only_clips": 20 if mode == "final" else 0,
         "public_or_private_test_used_for_training": False,
         "new_local_weights": False,
+        "asr2_metadata": config.get("asr2_metadata"),
     }
     (output / "preflight.json").write_text(json.dumps(receipt, indent=2) + "\n")
     return receipt
