@@ -86,6 +86,8 @@ def run(plan):
         scoring_rows=str(stage / "scoring/gold.jsonl"),
         pools={name: str(stage / path) for name, path in config["pools"].items()},
     )
+    if config.get("synth_hold_bundle"):
+        config["synth_hold_bundle"] = str(stage / config["synth_hold_bundle"])
     atomic_json(
         work / "input-provenance.json",
         {

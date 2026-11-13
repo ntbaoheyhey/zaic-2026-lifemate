@@ -56,8 +56,15 @@ def evaluate(config, checkpoint, panel, destination):
     spec = checkpoint_spec(config, checkpoint)
     bundle = Path(config["evaluation_bundle"])
     mode = "audio" if panel == "A152" else "gold"
-    rows, manifest = evaluation_rows(bundle, mode, spec)
-    ids = selected_ids(config, panel, manifest)
+    scoring_rows = config["scoring_rows"]
+    if panel == "SYNTH_HOLD":
+        from v23_synth_hold import evaluation_inputs
+
+        bundle, rows, manifest, scoring_rows = evaluation_inputs(config)
+        ids = manifest["ids"]
+    else:
+        rows, manifest = evaluation_rows(bundle, mode, spec)
+        ids = selected_ids(config, panel, manifest)
     indexed = {r["id"]: r for r in rows}
     rows = [indexed[sid] for sid in ids]
     seconds = config.get("watchdog_seconds", 50)
@@ -103,7 +110,7 @@ def evaluate(config, checkpoint, panel, destination):
         store.update_metadata({"status": "complete"})
     # Labels are in a separate private scoring file. They are never passed to
     # the inference worker or referenced by the trainer's pool configuration.
-    raw = {r["id"]: r for r in read_jsonl(config["scoring_rows"])}
+    raw = {r["id"]: r for r in read_jsonl(scoring_rows)}
     measured = collect_panel([prediction], ids)
     root = bundle / "data"
     score = rollout_metric(
@@ -139,7 +146,7 @@ def pending_panels(work):
     for path in sorted((work / "evaluation-queue").glob("*.json")):
         item = json.loads(path.read_text())
         folder = work / "evaluation" / path.stem
-        for panel in ("H20", "A152", "H150"):
+        for panel in ("H20", "SYNTH_HOLD", "A152", "H150"):
             if panel in item["panels"] and not any(
                 (folder / (panel + suffix)).exists()
                 for suffix in (".summary.json", ".failed.json")
@@ -151,6 +158,9 @@ def pending_panels(work):
 def retained_checkpoints(work):
     latest = json.loads((work / "latest.json").read_text())["checkpoint"]
     keep, ranked = {latest}, []
+    for path in (work / "evaluation-queue").glob("*.json"):
+        if json.loads(path.read_text()).get("public_requested"):
+            keep.add(path.stem)
     for folder in (work / "checkpoints").iterdir():
         if folder.name.startswith("."):
             continue
@@ -249,7 +259,9 @@ def main():
     sub = parser.add_subparsers(dest="mode", required=True)
     panel = sub.add_parser("panel")
     panel.add_argument("--checkpoint", type=Path, required=True)
-    panel.add_argument("--panel", choices=("H20", "A152", "H150"), required=True)
+    panel.add_argument(
+        "--panel", choices=("H20", "A152", "H150", "SYNTH_HOLD"), required=True
+    )
     panel.add_argument("--output", type=Path, required=True)
     panel.add_argument("--config", type=Path, required=True)
     monitor_parser = sub.add_parser("monitor")

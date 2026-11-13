@@ -14,7 +14,7 @@ from v22_jobs import digest
 def measurement_rows(summary, config, job, stamp, pin):
     """Keep smoke subsets out of full-panel metrics and mark all-data alarms."""
     panel = summary["panel"]
-    expected = {"H20": 20, "A152": 152, "H150": 150}[panel]
+    expected = {"H20": 20, "A152": 152, "H150": 150, "SYNTH_HOLD": 100}[panel]
     audio = panel == "A152"
     if (
         summary.get("complete") is not True

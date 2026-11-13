@@ -23,10 +23,10 @@ LIGHT_PATTERN = (
     r"|^fit/(segment-from-[0-9]+[.]json|training-from-[0-9]+[.]jsonl)$"
     r"|^fit/checkpoints/c[0-9]+/(training|resume-receipt|input-provenance)[.]json$"
     r"|^fit/evaluation-queue/c[0-9]+[.]json$"
-    r"|^fit/evaluation/c[0-9]+/(H20|A152|H150)[.](summary|failed)[.]json$"
-    r"|^fit/evaluation/c[0-9]+/(H20|A152|H150)-attempt-[1-3]/"
+    r"|^fit/evaluation/c[0-9]+/(H20|A152|H150|SYNTH_HOLD)[.](summary|failed)[.]json$"
+    r"|^fit/evaluation/c[0-9]+/(H20|A152|H150|SYNTH_HOLD)-attempt-[1-3]/"
     r"((summary|score|infrastructure-error)[.]json|process[.]log|"
-    r"(H20|A152|H150)([.](traces|run))?[.]jsonl?)$"
+    r"(H20|A152|H150|SYNTH_HOLD)([.](traces|run))?[.]jsonl?)$"
 )
 
 
