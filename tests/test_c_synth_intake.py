@@ -105,6 +105,7 @@ class SynthIntakeTests(unittest.TestCase):
             {
                 "input_sha256": "0" * 64,
                 "validation_pins": {"fixture": "pin"},
+                "prior_source_pins": {},
                 "source_sha256": m.sha(target / "source.jsonl"),
                 "candidates_sha256": m.sha(target / "candidates.jsonl"),
                 "audit_ids": [r["id"] for r in selected],
@@ -202,6 +203,23 @@ class SynthIntakeTests(unittest.TestCase):
             self.assertNotIn(
                 "synth_batches", json.loads((base / "C2A.json").read_text())
             )
+
+    def test_late_delivery_blocks_finalization_before_any_write(self):
+        m = self.m
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            base, synth, target, _ = self.finalization_fixture(root)
+            m.write_rows(synth / "accepted/c02-sources.jsonl", self.rows(1))
+            before = (base / "C2A.json").read_bytes()
+            with (
+                patch.multiple(m, ROOT=root, BASE=base, SYNTH=synth),
+                patch.object(m, "validation_pins", return_value={"fixture": "pin"}),
+                self.assertRaisesRegex(ValueError, "Prior deliveries changed"),
+            ):
+                m.finalize(argparse.Namespace(batch="b01"))
+            self.assertEqual(before, (base / "C2A.json").read_bytes())
+            self.assertFalse((target / "final.json").exists())
+            self.assertFalse((synth / "accepted/synth-b01-accepted.jsonl").exists())
 
     def test_staging_checksum_and_malformed_input_leave_no_staged_batch(self):
         m = self.m

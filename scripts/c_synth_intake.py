@@ -17,6 +17,12 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from c_synth_delivery_guard import (
+    rejected_replacement,
+    require_unchanged_sources,
+    source_pins,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = ROOT / "outputs/handoff/v22"
 SYNTH = BASE / "synth"
@@ -53,6 +59,7 @@ def validation_pins():
         str(p.relative_to(ROOT)): sha(p)
         for p in [
             Path(__file__),
+            ROOT / "scripts/c_synth_delivery_guard.py",
             ROOT / "scripts/c_check_no_public_leak.py",
             ROOT / "scripts/c_synth_leak_check.py",
             *sorted(
@@ -332,6 +339,9 @@ def stage(args):
         raise ValueError(
             "Batch already staged; inspect its audit or receipt, do not repeat"
         )
+    replaces = getattr(args, "replaces", None)
+    replacement = rejected_replacement(BASE, args.batch, replaces)
+    prior_source_pins = source_pins(SYNTH)
     if args.input.suffix == ".zip":
         with zipfile.ZipFile(args.input) as archive:
             members = [i for i in archive.infolist() if i.filename.endswith(".jsonl")]
@@ -366,11 +376,13 @@ def stage(args):
     previous = [
         r
         for path in (SYNTH / "accepted").glob("*-sources.jsonl")
+        if path.name != f"{replaces}-sources.jsonl"
         for r in load_rows(path)
     ]
     filtered, extra_rejects = filter_candidates(
         accepted, previous, detector, reference_texts(), reference_scenarios()
     )
+    require_unchanged_sources(SYNTH, prior_source_pins)
     target.mkdir(parents=True)
     (target / "source.jsonl").write_bytes(payload)
     candidates = target / "candidates.jsonl"
@@ -407,6 +419,8 @@ def stage(args):
         else "teammate message or manifest supplied via --sha256",
         "input_name": args.input.name,
         "validation_pins": validation_pins(),
+        "prior_source_pins": prior_source_pins,
+        "replaces_rejected": replacement,
         "source_sha256": sha(target / "source.jsonl"),
         "validator": summary,
         "candidate_sources": len(filtered),
@@ -451,6 +465,12 @@ def finalize(args):
         )
     if receipt.get("source_sha256") != sha(target / "source.jsonl"):
         raise ValueError("Staged source bytes changed")
+    require_unchanged_sources(SYNTH, receipt.get("prior_source_pins"))
+    replacement = receipt.get("replaces_rejected")
+    if replacement and rejected_replacement(
+        BASE, args.batch, replacement["batch"]
+    ) != replacement:
+        raise ValueError("Rejected replacement pin changed")
     candidates = target / "candidates.jsonl"
     if receipt["candidates_sha256"] != sha(candidates):
         raise ValueError("Validated candidate bytes changed")
@@ -513,6 +533,7 @@ def finalize(args):
     detector = local_forbidden()
     if any(leak_reason(row, detector) for row in converted + held_rows):
         raise ValueError("Converted artifact fails the local leak guard")
+    require_unchanged_sources(SYNTH, receipt.get("prior_source_pins"))
     destination = SYNTH / "accepted"
     train_path = destination / f"synth-{args.batch}-accepted.jsonl"
     hold_path = destination / args.batch / "synth-hold.jsonl"
@@ -551,6 +572,7 @@ def finalize(args):
         "semantic_reject_ids": sorted(bad_ids),
         "accepted_sources": len(accepted_sources),
         "hold_has_validation_rows": True,
+        "replaces_rejected": replacement,
         "row_sources": [
             {
                 "id": r["id"],
@@ -598,6 +620,10 @@ def main():
     s.add_argument("--member")
     s.add_argument("--format", choices=("teammate", "trainer"), default="teammate")
     s.add_argument("--jobs", type=int, default=4)
+    s.add_argument(
+        "--replaces",
+        help="Recover an exact A-rejected batch under a new name; never an accepted one",
+    )
     f = sub.add_parser("finalize")
     f.add_argument("--batch", required=True)
     args = p.parse_args()
