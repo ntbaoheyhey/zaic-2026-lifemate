@@ -85,16 +85,19 @@ def compare(ids, predictions, traces):
     }
 
 
-def prepare(repo, checkpoint_plan, public_input, output):
+def prepare(repo, checkpoint_plan, public_input, output, *, asr_record=None):
     from v20_g1_evaluate import verify_files
     from v21_baked_smoke import check_public_rows
     from v22_release_prepare import prepare as prepare_context
+    from v22_release_selected_asr import validate as validate_asr
 
     repo, checkpoint_plan, public_input, output = map(
         Path, (repo, checkpoint_plan, public_input, output)
     )
     if output.exists():
         raise ValueError("Never replace a prepared qualification")
+    if asr_record is not None:
+        validate_asr(asr_record)
     original = json.loads(checkpoint_plan.read_text())
     spec = json.loads(base64.b64decode(original["files"]["spec.json"]))
     manifest = json.loads((public_input / "manifest.json").read_text())
@@ -164,6 +167,8 @@ def prepare(repo, checkpoint_plan, public_input, output):
         "hard_wall_seconds": 1800,
         "physical_gpu_hour_cap": 1.0,
     }
+    if asr_record is not None:
+        plan["selected_asr"] = asr_record
     raw = json.dumps(plan).encode()
     packed = zlib.compress(raw, 9)
     (folder / "v22-qualification-plan.zlib").write_bytes(packed)
@@ -364,14 +369,30 @@ def run(plan_path):
 
     spec = json.loads((stage / "spec.json").read_text())
     training = locate_training(inputs, spec, flat_destination=stage / "training")
-    asr = stage_asr(inputs, stage / "reference/asr", spec["asr_sha256"])
+    if selected_asr := plan.get("selected_asr"):
+        from v22_release_selected_asr import locate, validate
+
+        asr = locate(inputs, selected_asr)
+        asr_identity = validate(selected_asr)
+        asr_files = selected_asr["files_sha256"]
+    else:
+        asr = stage_asr(inputs, stage / "reference/asr", spec["asr_sha256"])
+        asr_identity = {
+            "name": "ASR2",
+            "kind": "qwen",
+            "revision": spec["asr_sha256"]["model.safetensors"],
+            "licence": "Apache-2.0",
+            "release_date": "2026-01-28",
+        }
+        asr_files = spec["asr_sha256"]
     base = stage / "base"
     download_model(plan["model"], base, min(deadline - 950, time.monotonic() + 600))
     release = work / "release"
     shutil.copytree(stage / "release", release)
     asr_target = release / "package/models/asr"
     asr_target.mkdir(parents=True)
-    for name in spec["asr_sha256"]:
+    for name in asr_files:
+        (asr_target / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(asr / name, asr_target / name)
     from v22_release_entrypoint import configuration
 
@@ -380,7 +401,7 @@ def run(plan_path):
         "split": "public_test",
         "model": str(base),
         "asr_model": str(asr),
-        "asr_kind": "qwen",
+        "asr_kind": asr_identity["kind"],
         "training": str(training),
         "fit_spec": spec,
         "config": spec["controller"],
@@ -427,13 +448,7 @@ def run(plan_path):
             ),
             "asr": model_record(
                 asr_target,
-                {
-                    "name": "ASR2",
-                    "kind": "qwen",
-                    "revision": spec["asr_sha256"]["model.safetensors"],
-                    "licence": "Apache-2.0",
-                    "release_date": "2026-01-28",
-                },
+                asr_identity,
             ),
         },
     )
@@ -530,6 +545,7 @@ def main():
     p = sub.add_parser("prepare")
     for name in ("repo", "checkpoint-plan", "public-input", "output"):
         p.add_argument("--" + name, required=True, type=Path)
+    p.add_argument("--asr-record", type=Path)
     p = sub.add_parser("run")
     p.add_argument("--plan", required=True, type=Path)
     for name in ("bake", "reference"):
@@ -539,7 +555,15 @@ def main():
     if args.command == "prepare":
         print(
             json.dumps(
-                prepare(args.repo, args.checkpoint_plan, args.public_input, args.output)
+                prepare(
+                    args.repo,
+                    args.checkpoint_plan,
+                    args.public_input,
+                    args.output,
+                    asr_record=json.loads(args.asr_record.read_text())
+                    if args.asr_record
+                    else None,
+                )
             )
         )
     elif args.command == "run":
