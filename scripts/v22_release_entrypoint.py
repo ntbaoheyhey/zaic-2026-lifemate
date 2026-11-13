@@ -87,6 +87,10 @@ def verify_release(directory, *, structure_only=False, qualification_only=False)
         raise ValueError("Conservative model parameter limit exceeded")
     if release["models"]["asr"]["kind"] not in {"qwen", "whisper"}:
         raise ValueError("Unknown ASR kind")
+    if release["status"] == "sealed":
+        from v22_release_reproduction import verify
+
+        verify(directory, release)
     return release
 
 
