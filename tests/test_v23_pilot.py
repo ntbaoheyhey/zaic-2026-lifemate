@@ -4,6 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from v22_continue import continuation
 from v22_training import fingerprint, sha
 from v23_pilot import configure, continue_passed_pilot, verdict
 
@@ -157,6 +158,46 @@ class PilotContinuationTests(unittest.TestCase):
                 self.assertRaisesRegex(ValueError, "verdict"),
             ):
                 continue_passed_pilot(self.plan, self.root, "long-job", decision)
+
+    def test_repeated_continuations_share_the_original_segment_budget(self):
+        first = continue_passed_pilot(self.plan, self.root, "long-job", self.decision)
+        original = copy.deepcopy(first)
+        atomic_json(self.root / "wall-result.json", {"elapsed_seconds": 7200})
+        second = continuation(first, self.root, "resumed-long-job")
+        self.assertEqual(first, original)
+        self.assertEqual(second["hard_wall_seconds"], 39600 - 4800 - 7200)
+        self.assertEqual(second["config"]["charged_seconds"], 51000)
+        self.assertEqual(second["resume"]["parent_job"], "long-job")
+        self.assertEqual(second["config"]["pool_pins"], first["config"]["pool_pins"])
+        self.assertEqual(
+            second["config"]["planned_updates"], first["config"]["planned_updates"]
+        )
+        atomic_json(self.root / "wall-result.json", {"elapsed_seconds": 3600})
+        third = continuation(second, self.root, "resumed-again")
+        self.assertEqual(third["hard_wall_seconds"], 39600 - 4800 - 7200 - 3600)
+        self.assertEqual(
+            third["pilot_continuation"]["continuation_elapsed_seconds"], 10800
+        )
+        atomic_json(self.root / "wall-result.json", {"elapsed_seconds": 24000})
+        with self.assertRaisesRegex(ValueError, "segment time cap"):
+            continuation(third, self.root, "over-budget")
+
+    def test_invalid_continuation_budget_cannot_add_time(self):
+        first = continue_passed_pilot(self.plan, self.root, "long-job", self.decision)
+        atomic_json(self.root / "wall-result.json", {"elapsed_seconds": 120})
+        for field, value in (
+            ("segment_seconds", 39601),
+            ("pilot_elapsed_seconds", -1),
+            ("continuation_elapsed_seconds", -1),
+            ("continuation_elapsed_seconds", float("nan")),
+        ):
+            invalid = copy.deepcopy(first)
+            invalid["pilot_continuation"][field] = value
+            with (
+                self.subTest(field=field, value=value),
+                self.assertRaisesRegex(ValueError, "budget"),
+            ):
+                continuation(invalid, self.root, "invalid")
 
     def test_changed_cursor_and_exhausted_budget_are_rejected(self):
         path = self.root / "fit/latest.json"
