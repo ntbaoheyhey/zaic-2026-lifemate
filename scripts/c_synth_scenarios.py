@@ -175,6 +175,11 @@ def banks_at(path):
             raise ValueError("Every selection bank needs 20 phrasings")
         if any(len(set(v)) < 20 for v in bank.get("mixed_actions", {}).values()):
             raise ValueError("Every mixed follow-up needs 20 phrasings")
+        if bank.get("quantity_corrections") and (
+            len(set(bank["quantity_corrections"])) < 20
+            or not bank.get("quantity_unit")
+        ):
+            raise ValueError("Quantity corrections need 20 phrasings and a unit")
         for variant in bank.get("ask_variants", []):
             if (
                 variant["tool"] not in bank["tools"]
@@ -756,6 +761,7 @@ def make_row(
         rg["args"] = g["reads"][0]["arguments"]
         remember(g["reads"], say(rg))
         calls = calls[len(g["reads"]) :]
+    correction_slots = []
     if family == "history_correction":
         prior = g["reads"]
         if not prior:
@@ -800,6 +806,30 @@ def make_row(
                 if app in ("pantry", "habit_tracker")
                 else "sole_result"
             )
+        quantity_key = next(
+            (key for key in ("quantity", "seats", "hours") if key in g["args"]),
+            None,
+        )
+        if quantity_key is not None and bank.get("quantity_corrections"):
+            current = g["args"][quantity_key]
+            row["meta"]["quantity_correction"] = {
+                "field": quantity_key,
+                "previous": oldq,
+                "current": current,
+            }
+            wrapper["request"] = rng.choice(bank["quantity_corrections"]).format(
+                old_q=oldq,
+                new_q=fields["q"],
+                unit=bank["quantity_unit"],
+                request=wrapper["request"],
+            )
+            correction_slots = [
+                str(oldq),
+                str(current),
+                fields["q"],
+                bank["quantity_unit"],
+                *bank["correction_logic_words"],
+            ]
     if family == "lookup_act":
         if not g["reads"]:
             rg = goal(app, app + "." + LOOKUP[app], state, v)
@@ -1153,5 +1183,5 @@ def make_row(
     row["meta"]["target_tool"] = target
     row["meta"]["locked_spoken_slots"] = [
         str(value) for key, value in fields.items() if key not in {"today", "day"}
-    ] + mixed_slots
+    ] + mixed_slots + correction_slots
     return row
