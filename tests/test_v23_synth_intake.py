@@ -21,13 +21,21 @@ from v23_synth_intake import (
 
 
 class SynthIntakeTests(unittest.TestCase):
-    def test_malformed_batch_feedback_does_not_block_the_next_batch(self):
+    def test_batch_names_preserve_sources_and_skip_malformed_entries(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             bus = root / "outputs/handoff/v22"
             bus.mkdir(parents=True)
             (bus / "C2A.json").write_text(
-                json.dumps({"synth_batches": [{"batch": "../bad"}, {}]})
+                json.dumps(
+                    {
+                        "synth_batches": [
+                            {"batch": "../bad"},
+                            {"batch": "c01"},
+                            {"batch": "b01"},
+                        ]
+                    }
+                )
             )
             (bus / "A2C.json").write_text("{}")
             (root / "empty.jsonl").write_text("")
@@ -66,14 +74,24 @@ class SynthIntakeTests(unittest.TestCase):
                 result = intake(root, root, root, 16384)
                 self.assertEqual(
                     [r["status"] for r in result["batches"]],
-                    ["REJECTED", "LOCAL_PASS_PENDING_PRIVATE_UPLOAD"],
+                    [
+                        "REJECTED",
+                        "LOCAL_PASS_PENDING_PRIVATE_UPLOAD",
+                        "LOCAL_PASS_PENDING_PRIVATE_UPLOAD",
+                    ],
                 )
-                self.assertEqual(result["batches"][1]["batch"], "b02")
+                self.assertEqual(
+                    [r["batch"] for r in result["batches"]], ["b01", "c01", "b01"]
+                )
+                self.assertEqual(
+                    [r["dataset_batch"] for r in result["batches"]],
+                    ["b01", "b02", "b03"],
+                )
                 self.assertEqual(
                     len(json.loads((bus / "A2C.json").read_text())["synth_feedback"]), 1
                 )
                 intake(root, root, root, 16384)
-                self.assertEqual(checked.call_count, 1)
+                self.assertEqual(checked.call_count, 2)
 
     def test_missing_request_is_a_batch_rejection(self):
         with self.assertRaisesRegex(TypeError, "Missing user"):
@@ -214,6 +232,8 @@ class SynthIntakeTests(unittest.TestCase):
                 check_entry(entry, root)
 
     def test_overlength_rows_are_counted_and_never_truncated(self):
+        self.row["validation_row"] = {"meta": {"family": "lookup_act"}}
+
         class Tokenizer:
             def encode(self, text, **_):
                 return list(range(len(text)))
@@ -248,6 +268,7 @@ class SynthIntakeTests(unittest.TestCase):
                 [long, self.row], [], set(), self.catalog, Tokenizer(), 80
             )
         self.assertEqual([r["id"] for r in retained], [self.row["id"]])
+        self.assertEqual(report["distribution"]["family"], {"lookup_act": 1})
         self.assertEqual(
             report["overlength_dropped"], [{"id": "long-one", "tokens": 124}]
         )
