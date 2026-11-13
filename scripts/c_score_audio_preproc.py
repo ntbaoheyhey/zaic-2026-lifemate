@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -23,17 +24,39 @@ def keep_checks(control, candidate, added_seconds):
     }
 
 
+def c5_against_baselines(control, shipping, candidate):
+    """The paired control cannot replace the actual shipping dev baseline."""
+    _, _, reduction, checks = assess(control, candidate)
+    _, _, shipping_reduction, shipping_checks = assess(shipping, candidate)
+    checks.update({"shipping_" + key: value for key, value in shipping_checks.items()})
+    return reduction, shipping_reduction, checks
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data-root", type=Path, required=True)
     p.add_argument("--probe", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--baseline-summary",
+        type=Path,
+        default=Path("outputs/handoff/v22/C/c1-summary.json"),
+    )
+    p.add_argument("--baseline-model", default="wpm_e4_dev")
     args = p.parse_args()
     if args.output.exists():
         raise ValueError("Never overwrite completed C1b scoring")
     runtime = json.loads((args.probe / "metrics.json").read_text())
     if runtime.get("status") != "complete" or set(runtime["variants"]) != set(VARIANTS):
         raise ValueError("All seven variants must complete within the single run")
+    retained = json.loads(args.baseline_summary.read_text())
+    source = retained["sources"][args.baseline_model]
+    if (
+        hashlib.sha256(Path(source["path"]).read_bytes()).hexdigest()
+        != source["sha256"]
+    ):
+        raise ValueError("Shipping baseline transcript source has changed")
+    shipping = retained["models"][args.baseline_model]
     rows = read_jsonl(args.data_root / "train/train.jsonl")
     train = {r["id"]: r for r in rows}
     lex = lexicons(
@@ -46,9 +69,15 @@ def main():
     dev = read_jsonl("outputs/handoff/v22/asr-data/asr_dev.jsonl")
     measured = {}
     for variant in VARIANTS:
+        path = args.probe / f"{variant}-transcripts.jsonl"
+        if (
+            hashlib.sha256(path.read_bytes()).hexdigest()
+            != runtime["variants"][variant]["sha256"]
+        ):
+            raise ValueError("Returned transcript differs from its GPU receipt")
         metric, _ = analyze(
             dev,
-            load_transcripts(args.probe / f"{variant}-transcripts.jsonl"),
+            load_transcripts(path),
             train,
             lex,
             variant,
@@ -68,7 +97,9 @@ def main():
             )
         added = sorted(increments)[int(0.95 * (len(increments) - 1))]
         checks = keep_checks(measured["none"], measured[variant], added)
-        _, _, reduction, c5_checks = assess(measured["none"], measured[variant])
+        reduction, shipping_reduction, c5_checks = c5_against_baselines(
+            measured["none"], shipping, measured[variant]
+        )
         results[variant] = {
             "metrics": measured[variant],
             "t4_seconds_per_clip": speeds["t4_seconds_per_clip"],
@@ -77,12 +108,18 @@ def main():
             "c1b_keep": variant != "none" and all(checks.values()),
             "c5_checks": c5_checks,
             "c5_focus_relative_reduction": reduction,
+            "shipping_focus_relative_reduction": shipping_reduction,
             "c5_dev_pass": variant != "none"
             and all(checks.values())
             and all(c5_checks.values()),
         }
     report = {
         "status": "complete",
+        "shipping_baseline": {
+            "name": args.baseline_model,
+            "metrics": shipping,
+            "source": source,
+        },
         "variants": results,
         "latency_estimate": "CPU preprocessing remains at measured host time; only CUDA decode is divided by2.5. Added p95<=1s is the preregistered meaning of small. A30 total30s proof remains required before adoption.",
         "public_test_authorized": False,

@@ -8,7 +8,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from c_audio_preproc import RATE, energy_profile, preprocess
 from c_profile_audio import trait_tags
-from c_score_audio_preproc import keep_checks
+from c_score_audio_preproc import c5_against_baselines, keep_checks
 
 
 class AudioPreprocessingTests(unittest.TestCase):
@@ -59,6 +59,27 @@ class AudioPreprocessingTests(unittest.TestCase):
         for changed in [{"cer": 0.068}, {"broken_arguments": 11}, {"empty": 1}]:
             self.assertFalse(all(keep_checks(base, candidate | changed, 0.5).values()))
         self.assertFalse(all(keep_checks(base, candidate, 1.01).values()))
+
+    def test_worse_paired_control_cannot_hide_shipping_regression(self):
+        def metric(cer, lost):
+            return {
+                "cer": cer,
+                "empty": 0,
+                "classes": {
+                    "E1": {"broken_arguments": lost},
+                    "E2": {},
+                    "E3": {},
+                },
+            }
+
+        reduction, shipping_reduction, checks = c5_against_baselines(
+            metric(0.09, 15), metric(0.07, 10), metric(0.08, 12)
+        )
+        self.assertGreaterEqual(reduction, 0.1)
+        self.assertLess(shipping_reduction, 0)
+        self.assertTrue(checks["cer_not_worse"])
+        self.assertFalse(checks["shipping_cer_not_worse"])
+        self.assertFalse(all(checks.values()))
 
 
 if __name__ == "__main__":
