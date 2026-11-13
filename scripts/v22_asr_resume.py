@@ -36,6 +36,52 @@ def read_parent(checkpoint, candidate, manifest, allow_weights_only=False):
     return {**record, "resume_mode": mode}
 
 
+def read_final_stage(checkpoint, manifest, revision):
+    """Start the approved all-train epochs 5-6 with a fresh optimizer.
+
+    This is a new schedule after a completed four-epoch fit, not an exact
+    optimizer resume. Verify the saved state even though only its weights
+    initialize the next stage. Final-fit evaluation never selects an epoch.
+    """
+    checkpoint = Path(checkpoint)
+    record = json.loads((checkpoint / "resume.json").read_text())
+    identity = record["identity"]
+    required = {
+        "candidate": "W-PM",
+        "mode": "final",
+        "revision": revision,
+        "manifest_sha256": manifest,
+        "train_clips": 5036,
+        "dev_clips": 534,
+        "epochs": 4,
+        "effective_batch": 16,
+        "learning_rate": 2e-5,
+        "world_size": 1,
+        "resume_mode": None,
+    }
+    if any(identity.get(k) != v for k, v in required.items()):
+        raise ValueError("Require the original four-epoch all-train W-PM fit")
+    if record.get("epoch") != 5 or record.get("cursor") != 0:
+        raise ValueError("Final stage must start after completed epoch four")
+    complete = json.loads((checkpoint.parent / "complete.json").read_text())
+    if complete.get("epochs") != 4 or complete.get("smoke_passed") is not True:
+        raise ValueError("Final stage parent did not complete its smoke and epochs")
+    pins = record["files_sha256"]
+    if "model.safetensors" not in pins or "train-state.pt" not in pins:
+        raise ValueError("Require the complete pinned final stage state")
+    for name, expected in pins.items():
+        path = (checkpoint / name).resolve()
+        if not path.is_relative_to(checkpoint.resolve()) or digest(path) != expected:
+            raise ValueError("Final stage artifact changed")
+    return {
+        **record,
+        "resume_mode": "final-epoch4-weights-fresh-optimizer",
+        "best_cer": float("inf"),
+        "shuffled": False,
+        "parent_resume_sha256": digest(checkpoint / "resume.json"),
+    }
+
+
 def save(checkpoint, model, processor, optimizer, scheduler, scaler, identity,
          *, epoch, cursor, step, best, skipped, order, smoke_done, coverage, shuffled=False):
     import numpy as np

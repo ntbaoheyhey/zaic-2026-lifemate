@@ -313,7 +313,16 @@ def train_replica(args, parallel):
     train_rows, dev = select_records(rows, args.mode, args.fold)
     resume = None
     resume_checkpoint = getattr(args, "resume_checkpoint", None)
-    if resume_checkpoint:
+    final_stage = getattr(args, "final_stage_continuation", False)
+    if final_stage:
+        from v22_asr_resume import read_final_stage
+
+        if (not resume_checkpoint or args.mode != "final" or args.candidate != "W-PM"
+                or args.epochs != 6 or args.lr_multiplier != 0.5
+                or parallel.world_size != 1):
+            raise ValueError("Final continuation requires W-PM epochs five-six at LR1e-5")
+        resume = read_final_stage(resume_checkpoint, manifest["clips_sha256"], args.revision)
+    elif resume_checkpoint:
         from v22_asr_resume import read_parent
 
         if args.mode != "screen" or args.candidate not in {"W-PM", "W-PL"} or parallel.world_size != 1:
@@ -441,6 +450,7 @@ def train_replica(args, parallel):
         "schedule_total_updates": total_updates,
         "resume_mode": resume["resume_mode"] if resume else None,
         "resume_epoch": first_epoch if resume else None,
+        "parent_resume_sha256": resume.get("parent_resume_sha256") if resume else None,
         "augmentation": not fallback,
         "autocast_weight_cache": False,
         "train_clips": len(train_rows),
@@ -478,13 +488,14 @@ def train_replica(args, parallel):
 
             train_rows, restored = restore(resume_checkpoint, optimizer, scheduler, scaler, train_rows)
             smoke_done, coverage = restored["smoke_done"], restored["coverage"]
-        # Retain the starting best even if all subsequent epochs regress.
-        import shutil
+        if not final_stage:
+            # Held-out continuation retains its starting best if later epochs regress.
+            import shutil
 
-        shutil.copytree(resume_checkpoint, output / "best")
-        parent_best = Path(resume_checkpoint).parent / "best.json"
-        if parent_best.exists():
-            shutil.copyfile(parent_best, output / "best.json")
+            shutil.copytree(resume_checkpoint, output / "best")
+            parent_best = Path(resume_checkpoint).parent / "best.json"
+            if parent_best.exists():
+                shutil.copyfile(parent_best, output / "best.json")
     for epoch in range(first_epoch, args.epochs + 1):
         if not (resume and epoch == first_epoch and resume.get("shuffled", False)):
             order_rng.shuffle(train_rows)
@@ -664,6 +675,7 @@ def main():
     parser.add_argument("--rendezvous")
     parser.add_argument("--lr-multiplier", type=float, default=1.0)
     parser.add_argument("--resume-checkpoint")
+    parser.add_argument("--final-stage-continuation", action="store_true")
     parser.add_argument("--allow-weights-only", action="store_true")
     parser.add_argument("--save-resume", action="store_true")
     parser.add_argument("--smoke-seconds", type=float, default=600)

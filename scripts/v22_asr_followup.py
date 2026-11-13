@@ -77,13 +77,22 @@ def digest(path):
 def validate(recipe, mode, seconds):
     if mode not in {"crossfit", "final"}:
         raise ValueError("Require a crossfit or final follow-up")
+    all_train = recipe.get("v23_all_train", False)
+    if type(all_train) is not bool or (all_train and (
+        mode != "final" or recipe["candidate"] != "W-PM"
+        or recipe["epochs"] not in (4, 6)
+        or recipe.get("public_selected_epoch") != recipe["epochs"]
+        or recipe.get("world_size", 1) != 1
+        or recipe.get("batch_size", 4) != 4
+    )):
+        raise ValueError("v23 all-train requires the public-selected W-PM schedule")
     finish = recipe.get("finish_fixed_epochs", False)
     if type(finish) is not bool or (finish and (
         mode != "crossfit" or recipe["candidate"] != "W-PM" or recipe["epochs"] != 4
     )):
         raise ValueError("Uncapped completion is the approved four-epoch W-PM crossfit")
     # Kaggle's session ceiling is not an experiment stopping rule.
-    cap = 43200 if finish else (18000 if mode == "crossfit" else 7200)
+    cap = 43200 if finish else (21600 if all_train else (18000 if mode == "crossfit" else 7200))
     if not 900 <= seconds <= cap:
         raise ValueError("Follow-up exceeds its physical GPU-hour budget")
     if recipe["candidate"] not in RECIPES or type(recipe["epochs"]) is not int:
@@ -138,7 +147,7 @@ def commands(root, recipe, mode, output, seconds):
             "--mode",
             mode,
             "--epochs",
-            str(recipe["epochs"]),
+            str(4 if recipe.get("v23_all_train") else recipe["epochs"]),
             "--max-seconds",
             str(seconds - (480 if mode == "final" else 180)),
             "--smoke-seconds",
@@ -148,6 +157,8 @@ def commands(root, recipe, mode, output, seconds):
             command += ["--fold", str(fold)]
         if recipe.get("finish_fixed_epochs", False):
             command.append("--finish-fixed-epochs")
+        if recipe.get("v23_all_train"):
+            command.append("--save-resume")
         if "batch_size" in recipe:
             command += ["--batch-size", str(recipe["batch_size"])]
         if world_size > 1:
@@ -234,7 +245,7 @@ def final_commands(root, output, recipe, sanity, expected):
         "-u",
         str(root / "scripts/v22_asr_export.py"),
         "--final",
-        str(output / "final"),
+        str(output / ("final-six" if recipe.get("v23_all_train") and recipe["epochs"] == 6 else "final")),
         "--selection",
         str(root / "final-selection.json"),
         "--output",
@@ -258,6 +269,28 @@ def final_commands(root, output, recipe, sanity, expected):
             str(output / "public-sanity"),
         ],
     ]
+
+
+def final_continuation_command(root, output, recipe, seconds):
+    """Keep the four-epoch LR2e-5 schedule, then reset to two epochs at LR1e-5."""
+    validate(recipe, "final", 21600)
+    if not recipe.get("v23_all_train") or recipe["epochs"] != 6:
+        raise ValueError("Only the public-selected six-epoch all-train schedule continues")
+    root, output = Path(root), Path(output)
+    command = [
+        sys.executable, "-u", str(root / "scripts/v22_asr_train.py"),
+        "--data", str(root / "data"), "--output", str(output / "final-six"),
+        "--candidate", "W-PM", "--revision", recipe["revision"],
+        "--mode", "final", "--epochs", "6", "--batch-size", "4",
+        "--lr-multiplier", "0.5", "--resume-checkpoint", str(output / "final/latest"),
+        "--final-stage-continuation", "--save-resume",
+        "--max-seconds", str(seconds), "--smoke-seconds", "600",
+    ]
+    env = dict(os.environ, CUDA_VISIBLE_DEVICES="0",
+               PYTHONPATH=os.pathsep.join([str(root / "scripts"), str(root / "src")]),
+               OMP_NUM_THREADS="2", TOKENIZERS_PARALLELISM="false",
+               PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True")
+    return command, env
 
 
 def run(root, seconds):
@@ -311,7 +344,29 @@ def run(root, seconds):
         if any(codes.values()):
             raise RuntimeError("A fixed-epoch follow-up failed; inspect retained logs")
         names = codes if mode == "crossfit" else ("final",)
-        require_completion(output, names, recipe["epochs"])
+        first_epochs = 4 if recipe.get("v23_all_train") else recipe["epochs"]
+        require_completion(output, names, first_epochs)
+        if recipe.get("v23_all_train") and recipe["epochs"] == 6:
+            command, env = final_continuation_command(
+                root, output, recipe, max(1, deadline - time.monotonic() - 480)
+            )
+            log = (output / "final-six.log").open("x")
+            process = subprocess.Popen(command, env=env, stdout=log,
+                                       stderr=subprocess.STDOUT, start_new_session=True)
+            running.append(("final-six", process, log))
+            while process.poll() is None:
+                if time.monotonic() >= deadline:
+                    raise TimeoutError("Preserve incomplete final stage; no export")
+                for receipt in ("smoke.json", "progress.json", "complete.json"):
+                    path = output / "final-six" / receipt
+                    if path.exists():
+                        print("final-six", receipt, path.read_text(), flush=True)
+                time.sleep(30)
+            codes["final-six"] = process.returncode
+            (output / "processes.json").write_text(json.dumps(codes))
+            if process.returncode:
+                raise RuntimeError("Final stage failed; inspect retained logs")
+            require_completion(output, ("final-six",), 6)
         if mode == "final":
             from v22_asr_sanity import MANIFEST, verify
 
@@ -383,6 +438,7 @@ def prepare(repo, parent, recipe, mode, output, seconds, *, public_root=None):
         name: (repo / name).read_bytes()
         for name in (
             "scripts/v22_asr_train.py",
+            "scripts/v22_asr_resume.py",
             "scripts/v22_asr_parallel.py",
             "scripts/v22_asr_followup.py",
             "scripts/v22_asr_notebook.py",
