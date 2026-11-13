@@ -13,7 +13,9 @@ from v22_jobs import digest
 from v22_training import fingerprint, training_epoch_rows
 
 
-def refresh_noisy_pools(plan, replacements, shared_inputs=None, *, provenance=None):
+def refresh_noisy_pools(
+    plan, replacements, shared_inputs=None, *, provenance=None, seed=None
+):
     """Replace noise, retaining recipe, clean/replay data and optimizer schedule."""
     if set(replacements) - {"NOISY_DEV", "NOISY_ALL"}:
         raise ValueError("Only noisy pools may change at this segment boundary")
@@ -23,6 +25,10 @@ def refresh_noisy_pools(plan, replacements, shared_inputs=None, *, provenance=No
     result = expand_assets(copy.deepcopy(plan), shared_inputs)
     config = result["config"]
     old_config = copy.deepcopy(config)
+    if seed is not None:
+        if type(seed) is not int:
+            raise ValueError("The declared training seed must be an integer")
+        config["arm"]["seed"] = seed
     old_pools = {
         name: [
             json.loads(line)
@@ -57,7 +63,7 @@ def refresh_noisy_pools(plan, replacements, shared_inputs=None, *, provenance=No
         result["files"][path] = base64.b64encode(payload).decode()
         result["pins"][path] = config["pool_pins"][name] = pin
         changed.append(name)
-    if not changed:
+    if not changed and config["arm"] == old_config["arm"]:
         return copy.deepcopy(plan)
     config["noisy_pool_provenance"] = copy.deepcopy(provenance or {})
     if result.get("resume"):
@@ -83,8 +89,9 @@ def refresh_noisy_pools(plan, replacements, shared_inputs=None, *, provenance=No
             "keys": [list(k) for k in prefix + suffix],
         }
         config["noisy_pool_transition"] = {
-            "from_fingerprint": fingerprint(config["arm"], old_config["pool_pins"]),
+            "from_fingerprint": fingerprint(old_config["arm"], old_config["pool_pins"]),
             "to_fingerprint": fingerprint(config["arm"], config["pool_pins"]),
+            "from_arm": old_config["arm"],
             "from_pool_pins": old_config["pool_pins"],
             "from_position": before,
             "to_position": after,

@@ -163,6 +163,45 @@ class NoisySwitchTests(unittest.TestCase):
         self.assertNotIn("resume", following)
         self.assertNotIn("noisy_pool_transition", following["config"])
 
+    def test_declared_seed_preserves_consumed_sources_and_optimizer_progress(self):
+        following = refresh_noisy_pools(
+            self.plan, {"NOISY_DEV": encoded(self.new_rows)}, seed=3
+        )
+        config = following["config"]
+        saved = {
+            **self.position,
+            "fingerprint": fingerprint(
+                self.plan["config"]["arm"], self.plan["config"]["pool_pins"]
+            ),
+            "updates": 42,
+        }
+        state = resumed_state(config, saved)
+        self.assertEqual(config["arm"]["seed"], 3)
+        self.assertEqual(state["updates"], 42)
+        self.assertEqual(state["sources_seen"], saved["sources_seen"])
+        self.assertEqual(config["planned_updates"], 800)
+        pools = {**self.pools, "NOISY_DEV": self.new_rows}
+        rows = training_epoch_rows(config, pools, state["epoch"])
+        consumed = {
+            (r["dataset"], r["id"]) for r in self.old_rows[: self.position["cursor"]]
+        }
+        self.assertFalse(
+            consumed & {(r["dataset"], r["id"]) for r in rows[state["cursor"] :]}
+        )
+        self.assertEqual(resumed_state(config, state), state)
+        normal = copy.deepcopy(config)
+        normal.pop("epoch_order_override")
+        self.assertEqual(
+            training_epoch_rows(config, pools, 2), training_epoch_rows(normal, pools, 2)
+        )
+        changed = copy.deepcopy(config)
+        changed["arm"]["gradient_accumulation"] = 2
+        changed["noisy_pool_transition"]["to_fingerprint"] = fingerprint(
+            changed["arm"], changed["pool_pins"]
+        )
+        with self.assertRaises(ValueError):
+            resumed_state(changed, saved)
+
     def test_undeclared_changes_and_heldout_or_test_ancestry_are_rejected(self):
         with self.assertRaises(ValueError):
             refresh_noisy_pools(self.plan, {"GOLD_DEV": b"{}\n"})
