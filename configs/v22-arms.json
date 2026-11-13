@@ -164,5 +164,21 @@
     "final_all_data": false,
     "time_cap_hours": 22,
     "requires": "A6.done"
+  },
+  "F4-lr-half": {
+    "init": "C2-best",
+    "datasets": {
+      "GOLD_ALL": "all",
+      "NOISY_ALL": "all",
+      "REPLAY_PUBLIC": 450,
+      "REPLAY_MASKED": 250
+    },
+    "epochs": null,
+    "learning_rate": 1.25e-05,
+    "gradient_accumulation": 4,
+    "warmup_ratio": 0.03,
+    "seed": 2026,
+    "final_all_data": true,
+    "time_cap_hours": 22
   }
 }
