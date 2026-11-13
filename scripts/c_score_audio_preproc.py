@@ -32,11 +32,35 @@ def c5_against_baselines(control, shipping, candidate):
     return reduction, shipping_reduction, checks
 
 
+def completed_variants(runtime, *, allow_partial=False):
+    """A terminal timeboxed run may retain complete variants, never partial clips."""
+    names = set(runtime.get("variants", {}))
+    if "none" not in names or not names <= set(VARIANTS):
+        raise ValueError("Require the paired none control and known variants")
+    if not allow_partial and (
+        runtime.get("status") != "complete" or names != set(VARIANTS)
+    ):
+        raise ValueError(
+            "All seven variants must complete, or explicitly allow a terminal partial run"
+        )
+    for name in names:
+        if runtime["variants"][name].get("clips") != 534:
+            raise ValueError(
+                "Every scored variant must have a receipt for all534 clips"
+            )
+    return [name for name in VARIANTS if name in names]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data-root", type=Path, required=True)
     p.add_argument("--probe", type=Path, required=True)
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--allow-partial",
+        action="store_true",
+        help="After B confirms the run ended, score only complete receipted variants with a paired control",
+    )
     p.add_argument(
         "--baseline-summary",
         type=Path,
@@ -47,8 +71,7 @@ def main():
     if args.output.exists():
         raise ValueError("Never overwrite completed C1b scoring")
     runtime = json.loads((args.probe / "metrics.json").read_text())
-    if runtime.get("status") != "complete" or set(runtime["variants"]) != set(VARIANTS):
-        raise ValueError("All seven variants must complete within the single run")
+    variants = completed_variants(runtime, allow_partial=args.allow_partial)
     retained = json.loads(args.baseline_summary.read_text())
     source = retained["sources"][args.baseline_model]
     if (
@@ -67,8 +90,13 @@ def main():
         ],
     )
     dev = read_jsonl("outputs/handoff/v22/asr-data/asr_dev.jsonl")
+    sources = {row["source_id"] for row in dev}
     measured = {}
-    for variant in VARIANTS:
+    for variant in variants:
+        if set(runtime["variants"][variant]["sample_times"]) != sources:
+            raise ValueError(
+                "Runtime timing coverage must match all development sources"
+            )
         path = args.probe / f"{variant}-transcripts.jsonl"
         if (
             hashlib.sha256(path.read_bytes()).hexdigest()
@@ -85,7 +113,7 @@ def main():
         measured[variant] = metric
     control_times = runtime["variants"]["none"]["sample_times"]
     results = {}
-    for variant in VARIANTS:
+    for variant in variants:
         speeds = runtime["variants"][variant]
         increments = []
         for sid, t in speeds["sample_times"].items():
@@ -114,7 +142,13 @@ def main():
             and all(c5_checks.values()),
         }
     report = {
-        "status": "complete",
+        "status": "complete"
+        if runtime.get("status") == "complete" and set(variants) == set(VARIANTS)
+        else "partial",
+        "unmeasured_variants": [v for v in VARIANTS if v not in measured],
+        "runtime_receipt_sha256": hashlib.sha256(
+            (args.probe / "metrics.json").read_bytes()
+        ).hexdigest(),
         "shipping_baseline": {
             "name": args.baseline_model,
             "metrics": shipping,

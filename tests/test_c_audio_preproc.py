@@ -6,9 +6,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from c_audio_preproc import RATE, energy_profile, preprocess
+from c_audio_preproc import RATE, VARIANTS, energy_profile, preprocess
 from c_profile_audio import trait_tags
-from c_score_audio_preproc import c5_against_baselines, keep_checks
+from c_score_audio_preproc import c5_against_baselines, completed_variants, keep_checks
 
 
 class AudioPreprocessingTests(unittest.TestCase):
@@ -80,6 +80,28 @@ class AudioPreprocessingTests(unittest.TestCase):
         self.assertTrue(checks["cer_not_worse"])
         self.assertFalse(checks["shipping_cer_not_worse"])
         self.assertFalse(all(checks.values()))
+
+    def test_terminal_partial_run_keeps_only_complete_receipted_variants(self):
+        runtime = {"variants": {"none": {"clips": 534}, "trim": {"clips": 534}}}
+        with self.assertRaises(ValueError):
+            completed_variants(runtime)
+        self.assertEqual(
+            completed_variants(runtime, allow_partial=True), ["none", "trim"]
+        )
+        for variants in [
+            {"trim": {"clips": 534}},
+            {"none": {"clips": 533}},
+            {"none": {"clips": 534}, "unknown": {"clips": 534}},
+        ]:
+            with self.assertRaises(ValueError):
+                completed_variants({"variants": variants}, allow_partial=True)
+
+    def test_complete_run_keeps_all_preregistered_variants(self):
+        runtime = {
+            "status": "complete",
+            "variants": {name: {"clips": 534} for name in VARIANTS},
+        }
+        self.assertEqual(completed_variants(runtime), list(VARIANTS))
 
 
 if __name__ == "__main__":
