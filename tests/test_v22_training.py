@@ -8,7 +8,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 from v22_evaluate import pending_panels, retained_checkpoints, selected_ids
-from v22_prepare import evaluation_assets
+from v22_prepare import evaluation_assets, selected_asr
 from v22_resume import locate_resume
 from v22_training import (
     batch_positions,
@@ -26,6 +26,55 @@ from lifemate.run_io import atomic_json
 
 
 class V22TrainingTests(unittest.TestCase):
+    def test_selected_asr_replaces_metadata_and_pins_without_reading_weights(self):
+        from v22_jobs import digest
+        from v208_g1_eval_worker import stage_asr
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            metadata, mount = root / "metadata", root / "mount"
+            metadata.mkdir()
+            mount.mkdir()
+            payloads = {
+                "config.json": b'{"model_type":"whisper"}',
+                "preprocessor_config.json": b'{"sampling_rate":16000}',
+                "vocab.json": b"{}",
+            }
+            pins = {name: digest(value) for name, value in payloads.items()}
+            for name, value in payloads.items():
+                (metadata / name).write_bytes(value)
+                (mount / name).write_bytes(value)
+            (mount / "model.safetensors").write_bytes(b"fixture remote weights")
+            pins["model.safetensors"] = sha(mount / "model.safetensors")
+            record = root / "record.json"
+            atomic_json(
+                record, {"name": "W-PM", "kind": "whisper", "files_sha256": pins}
+            )
+            original = {"asr_sha256": {"old": "pin"}, "controller": {"timeout": 30}}
+            assets = {
+                "asr/chat_template.jinja": b"stale",
+                "g1-evaluation/audio.jsonl": b"[]",
+            }
+            updated, spec, settings = selected_asr(assets, original, record, metadata)
+            self.assertEqual(original["asr_sha256"], {"old": "pin"})
+            self.assertEqual(spec["asr_sha256"], pins)
+            self.assertEqual(spec["controller"], original["controller"])
+            self.assertEqual(settings["asr_name"], "W-PM")
+            self.assertEqual(settings["asr_kind"], "whisper")
+            self.assertNotIn("asr/chat_template.jinja", updated)
+            self.assertNotIn("asr/model.safetensors", updated)
+            self.assertEqual(updated["g1-evaluation/audio.jsonl"], b"[]")
+            stage = root / "stage"
+            for name, value in updated.items():
+                path = stage / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(value)
+            staged = stage_asr(mount, stage / "asr", spec["asr_sha256"])
+            self.assertTrue((staged / "model.safetensors").is_symlink())
+            (metadata / "config.json").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "differs from B's"):
+                selected_asr(assets, original, record, metadata)
+
     def test_training_input_preserves_measured_asr_metadata(self):
         from v208_g1_eval_worker import stage_asr
 
