@@ -535,6 +535,14 @@ def generate(args):
                 from c_synth_exclusions import make_row
 
                 row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if (
+                getattr(args, "resolved_choice", False)
+                and family == "history_correction"
+                and banks[app].get("resolved_choice")
+            ):
+                from c_synth_resolved_choice import make_row
+
+                row = make_row(CATALOG, banks, app, sid, seed, templates)
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -542,6 +550,7 @@ def generate(args):
                 and family == "history_correction"
                 and seed % 2 == 0
                 and not row["meta"].get("executed_history")
+                and not row["meta"].get("resolved_candidate_choice")
             ):
                 from c_synth_clarifications import clarify
 
@@ -564,6 +573,7 @@ def generate(args):
                 family == "history_correction"
                 and not row["meta"].get("date_correction")
                 and not row["meta"].get("executed_history")
+                and not row["meta"].get("resolved_candidate_choice")
                 and app not in ("public_transit", "stocks", "translator")
             ):
                 group = "contrast-" + sid
@@ -676,6 +686,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--resolved-choice",
+        action="store_true",
+        help="Resolve a historical multi-match question using the final explicit choice",
+    )
     p.add_argument(
         "--candidate-choice",
         action="store_true",

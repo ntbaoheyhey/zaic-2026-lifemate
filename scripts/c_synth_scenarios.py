@@ -164,6 +164,19 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        resolved = bank.get("resolved_choice")
+        if resolved and (
+            any(
+                len(set(resolved.get(k, []))) < 20
+                for k in ("answers", "pending", "corrections")
+            )
+            or not resolved.get("question")
+            or not resolved.get("waiting_reply")
+            or not resolved.get("logic_words")
+        ):
+            raise ValueError(
+                "Resolved choices require twenty forms and protected logic"
+            )
         choice = bank.get("candidate_choice")
         if choice and (
             len(set(choice.get("phrases", []))) < 20 or not choice.get("logic_words")
