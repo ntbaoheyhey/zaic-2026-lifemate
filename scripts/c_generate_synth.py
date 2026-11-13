@@ -106,6 +106,16 @@ def safe_noise(row, confusions, seed):
     locked.update(
         [
             "không",
+            "phải",
+            "có",
+            "và",
+            "hoặc",
+            "hay",
+            "mà",
+            "khi",
+            "vẫn",
+            "mới",
+            "nào",
             "hổng",
             "chưa",
             "chẳng",
@@ -582,6 +592,27 @@ def generate(args):
                 from c_synth_status_guard import make_row
 
                 row = make_row(CATALOG, banks, app, sid, seed, templates)
+            if (
+                getattr(args, "joined_booking", False)
+                and family == "conditions"
+                and banks[app].get("joined_booking")
+            ):
+                from c_synth_joined_booking import CASES, make_row
+
+                joined_count = sum(
+                    r["meta"].get("condition_kind") == "observed_trip_booking_join"
+                    for r in rows
+                )
+                row = make_row(
+                    CATALOG,
+                    banks,
+                    app,
+                    sid,
+                    seed,
+                    templates,
+                    case=CASES[(joined_count // 2) % len(CASES)],
+                    known=bool(joined_count % 2),
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -729,6 +760,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--joined-booking",
+        action="store_true",
+        help="Join observed trip search and booked tickets before selective cancellation",
+    )
     p.add_argument(
         "--status-guard",
         action="store_true",

@@ -101,6 +101,29 @@ class AlertNoiseTests(unittest.TestCase):
         self.assertFalse(self.generator.safe_noise(row, confusions, 3200000))
         self.assertNotIn("audio_text_asr", row)
 
+    def test_exclusion_existence_and_boolean_links_survive_noise(self):
+        for original, replacement in (
+            ("phải", "thay"),
+            ("có", "coi"),
+            ("và", "hoặc"),
+            ("hoặc", "và"),
+            ("mà", "rứa"),
+            ("khi", ""),
+        ):
+            with self.subTest(original=original, replacement=replacement):
+                row = {
+                    "audio_text": f"Mình chỉ chọn điều kiện {original} phù hợp nha.",
+                    "label": {"tool_calls": []},
+                    "meta": {"family": "conditions"},
+                    "environment": {},
+                }
+                patterns = {
+                    "patterns": [{"from": original, "to": replacement,
+                                  "weight": 1, "type": "substitution"}]
+                }
+                self.assertFalse(self.generator.safe_noise(row, patterns, 3604167))
+                self.assertNotIn("audio_text_asr", row)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -164,6 +164,13 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        joined = bank.get("joined_booking")
+        if joined and (
+            any(len(set(joined.get(view, []))) < 20 for view in ("known", "unknown"))
+            or not joined.get("history_request")
+            or not joined.get("logic_words")
+        ):
+            raise ValueError("Booking joins require twenty forms per history view")
         for status in bank.get("status_guard", {}).values():
             if (
                 any(
