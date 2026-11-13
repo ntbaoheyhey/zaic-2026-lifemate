@@ -453,8 +453,28 @@ if __name__ == "__main__":
     main()
 
 
-def spoken_task(catalog, banks, app, family, sid, seed, templates=None, paired=False):
+def spoken_task(
+    catalog,
+    banks,
+    app,
+    family,
+    sid,
+    seed,
+    templates=None,
+    paired=False,
+    target_tool=None,
+):
     """C13 wording/behaviour extension; retain U2's fixture source and solver boundary."""
     from c_synth_scenarios import make_row
 
-    return make_row(catalog, banks, app, family, sid, seed, templates, paired=paired)
+    return make_row(
+        catalog,
+        banks,
+        app,
+        family,
+        sid,
+        seed,
+        templates,
+        paired=paired,
+        target_tool=target_tool,
+    )

@@ -106,6 +106,22 @@ class SpokenTasksTests(unittest.TestCase):
         self.assertEqual(row["label"], changed["label"])
         self.assertEqual(row["state_hash_final"], changed["state_hash_final"])
 
+    def test_coverage_override_replays_every_tool(self):
+        for app, bank in self.banks.items():
+            for tool in bank["tools"]:
+                row = self.s.make_row(
+                    self.catalog,
+                    self.banks,
+                    app,
+                    "single",
+                    "syn-c-c99-000001",
+                    1420000,
+                    self.templates,
+                    target_tool=tool,
+                )
+                self.assertEqual(row["label"]["tool_calls"][-1]["name"], tool)
+                self.assertTrue(self.v.worker((row, "teammate"))["pass"])
+
     def test_bit_distance_matches_dynamic_programming(self):
         rng = random.Random(4)
         for _ in range(250):

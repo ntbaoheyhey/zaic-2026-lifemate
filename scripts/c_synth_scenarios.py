@@ -309,16 +309,21 @@ def fixture(templates, app, sid, rng):
         f["holdings"][0]["quantity"] = rng.randint(20, 50) * 10
         values["q"] = rng.randint(1, 9) * 10
     elif app == "translator":
-        # Compositional numerical phrases have a known literal translation.
-        n = rng.randint(11, 499)
-        text = f"Tôi mang theo {n} chiếc bút"
+        # Invented literal pairs diversify content as well as the command frame.
+        n = rng.randint(2, 20)
+        pairs = TRANSLATIONS + [
+            (f"Tôi mang theo {n} chiếc bút", f"I brought {n} pens"),
+            (f"Tôi có {n} quyển vở", f"I have {n} notebooks"),
+            (f"Chúng tôi cần {n} chiếc ghế", f"We need {n} chairs"),
+            (f"Có {n} quả cam trong giỏ", f"There are {n} oranges in the basket"),
+            (f"Hẹn gặp lại sau {n} ngày", f"See you in {n} days"),
+            (f"Tôi mua {n} tấm vé", f"I bought {n} tickets"),
+            (f"Tôi đi bộ {n} phút mỗi ngày", f"I walk for {n} minutes every day"),
+            (f"Đặt {n} chiếc cốc lên bàn", f"Put {n} cups on the table"),
+        ]
         f["dictionary"] = [
-            {"text": text, "to_lang": "en", "translation": f"I brought {n} pens"},
-            {
-                "text": f"Tôi có {n + 1} quyển vở",
-                "to_lang": "en",
-                "translation": f"I have {n + 1} notebooks",
-            },
+            {"text": text, "to_lang": "en", "translation": translation}
+            for text, translation in rng.sample(pairs, 2)
         ]
     elif app == "habit_tracker":
         names = rng.sample(HABITS, 2)
@@ -519,7 +524,17 @@ def spoken_fields(v, g, rng, relative=False):
     }
 
 
-def make_row(catalog, banks, app, family, sid, seed, templates=None, paired=False):
+def make_row(
+    catalog,
+    banks,
+    app,
+    family,
+    sid,
+    seed,
+    templates=None,
+    paired=False,
+    target_tool=None,
+):
     import sys
 
     from c_synth_intake import PACK
@@ -536,6 +551,12 @@ def make_row(catalog, banks, app, family, sid, seed, templates=None, paired=Fals
     target = app + "." + ACTION[app]
     if family in ("single", "mixed"):
         target = rng.choice(tools)
+        if target_tool is not None:
+            if target_tool not in tools:
+                raise ValueError("Target tool must belong to the selected app")
+            target = target_tool
+    elif target_tool is not None:
+        raise ValueError("Tool coverage overrides apply only to single/mixed families")
     if family == "date_time" and app == "grocery":
         target = "grocery.checkout"
     if family == "conditions" and app == "translator":

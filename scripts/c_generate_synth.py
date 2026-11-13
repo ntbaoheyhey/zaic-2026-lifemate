@@ -298,12 +298,24 @@ def generate(args):
         },
     )
     banks = banks_at(args.banks)
+    (out / "banks").mkdir()
+    for path in args.banks.glob("*.yaml"):
+        shutil.copy2(path, out / "banks" / path.name)
     templates = blueprints(CATALOG)
     rng = random.Random(args.seed)
     previous = [
         r for p in (SYNTH / "accepted").glob("*-sources.jsonl") for r in load_rows(p)
     ]
     index = TextIndex(r["audio_text"] for r in previous)
+    tool_counts = Counter()
+    for path in (SYNTH / "accepted").glob("synth-*-accepted.jsonl"):
+        for delivered in load_rows(path):
+            if delivered.get("view") == "clean":
+                tool_counts.update(
+                    c["name"]
+                    for c in delivered["validation_row"]["label"]["tool_calls"]
+                )
+    all_tools = [tool for bank in banks.values() for tool in bank["tools"]]
     quotas = {f: round(args.count * share / 100) for f, share in FAMILIES.items()}
     quotas["single"] += args.count - sum(quotas.values())
     plan = [f for f, n in quotas.items() for _ in range(n)]
@@ -328,6 +340,13 @@ def generate(args):
                 key=lambda a: (family_apps[family][a], counts[a], rng.random()),
             )
         )
+        target_tool = None
+        if args.coverage_first and family in ("single", "mixed"):
+            least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
+            # A margin above forty protects the requested floor after holdout.
+            if tool_counts[least] < 55:
+                app = least.split(".")[0]
+                target_tool = least
         for retry in range(1000):
             seed = args.seed + attempt
             sid = f"syn-c-{args.batch}-{args.offset + attempt:06d}"
@@ -343,6 +362,7 @@ def generate(args):
                 seed,
                 templates,
                 paired=bool(pair) or family in ("ask", "history_correction"),
+                target_tool=target_tool,
             )
             if pair and retry == 0:
                 row["meta"]["contrast_group"] = pair["group"]
@@ -355,6 +375,7 @@ def generate(args):
                 continue
             index.add(row["audio_text"])
             rows.append(row)
+            tool_counts.update(c["name"] for c in row["label"]["tool_calls"])
             counts[app] += 1
             family_apps[family][app] += 1
             if family == "ask" or (
@@ -455,6 +476,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--coverage-first",
+        action="store_true",
+        help="Prioritize tools with fewer than 55 clean training examples in single/mixed families",
+    )
     generate(p.parse_args())
 
 
