@@ -11,9 +11,65 @@ from pathlib import Path
 from v22_data import decode_plan, validate_sources
 from v22_jobs import digest, seal
 from v22_training import epoch_rows, load_arm, planned_updates
+from v208_public_worker import ASR_METADATA_NAMES
 
 
-def prepare(repo, root, output, arm_name, *, smoke=False, init_spec_path=None):
+def evaluation_assets(baseline):
+    return {
+        name: base64.b64decode(value)
+        for name, value in baseline["files"].items()
+        if name.startswith(("g1-evaluation/", "asr/"))
+    }
+
+
+def selected_asr(assets, spec, record_path, metadata_path):
+    """Use B's pinned model record without copying any ASR weights to the Mac."""
+    record = json.loads(Path(record_path).read_text())
+    pins = record["files_sha256"]
+    if (
+        not record.get("name")
+        or record.get("kind") not in {"qwen", "whisper"}
+        or "config.json" not in pins
+        or not any(name.endswith(".safetensors") for name in pins)
+        or any(Path(name).name != name for name in pins)
+    ):
+        raise ValueError("Selected ASR needs its name, runtime kind and model pins")
+    metadata = {}
+    for name, expected in pins.items():
+        if name in ASR_METADATA_NAMES:
+            content = (Path(metadata_path) / name).read_bytes()
+            if digest(content) != expected:
+                raise ValueError("Selected ASR metadata differs from B's model record")
+            metadata["asr/" + name] = content
+    result = {
+        name: value for name, value in assets.items() if not name.startswith("asr/")
+    }
+    result.update(metadata)
+    spec = copy.deepcopy(spec)
+    spec["asr_sha256"] = pins
+    return (
+        result,
+        spec,
+        {
+            "asr_name": record["name"],
+            "asr_kind": record["kind"],
+            "asr_source_record_sha256": digest(Path(record_path).read_bytes()),
+        },
+    )
+
+
+def prepare(
+    repo,
+    root,
+    output,
+    arm_name,
+    *,
+    smoke=False,
+    init_spec_path=None,
+    shared_inputs=None,
+    asr_record=None,
+    asr_metadata=None,
+):
     repo, root, output = map(Path, (repo, root, output))
     code = Path(__file__).resolve().parents[1]
     arm = load_arm(code / "configs/v22-arms.json", arm_name)
@@ -39,11 +95,12 @@ def prepare(repo, root, output, arm_name, *, smoke=False, init_spec_path=None):
     )
     h20_ids = probe["panels"]["h20"]
     assert set(h20_ids) <= set(manifest["panels"]["H150"])
-    files = {
-        name: base64.b64decode(value)
-        for name, value in baseline["files"].items()
-        if name.startswith("g1-evaluation/")
-    }
+    files = evaluation_assets(baseline)
+    asr = {"asr_name": "ASR2", "asr_kind": "qwen"}
+    if (asr_record is None) != (asr_metadata is None):
+        raise ValueError("Provide both the selected ASR record and its metadata")
+    if asr_record is not None:
+        files, eval_spec, asr = selected_asr(files, eval_spec, asr_record, asr_metadata)
     # Code snapshots contain no credentials, local state, weights or outputs.
     for pattern in ("scripts/*.py", "src/lifemate/**/*.py"):
         for path in code.glob(pattern):
@@ -74,7 +131,8 @@ def prepare(repo, root, output, arm_name, *, smoke=False, init_spec_path=None):
         ),
         "evaluation_spec": eval_spec,
         "h20_ids": h20_ids,
-        "asr_name": "ASR2",
+        **asr,
+        "batch_all_sample_clips": True,
         "watchdog_seconds": 50,
     }
     if smoke:
@@ -118,6 +176,10 @@ def prepare(repo, root, output, arm_name, *, smoke=False, init_spec_path=None):
         files={name: base64.b64encode(value).decode() for name, value in files.items()},
         pins={name: digest(value) for name, value in files.items()},
     )
+    if shared_inputs:
+        from v22_assets import externalize
+
+        plan = externalize(plan, shared_inputs)
     report = seal(plan, (code / "scripts/v22_worker.py").read_bytes(), output)
     audit = {
         **report,
@@ -144,6 +206,9 @@ def main():
     parser.add_argument("--arm", required=True)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--init-spec", type=Path)
+    parser.add_argument("--shared-inputs", type=Path)
+    parser.add_argument("--asr-record", type=Path)
+    parser.add_argument("--asr-metadata", type=Path)
     args = parser.parse_args()
     print(
         json.dumps(
@@ -154,6 +219,9 @@ def main():
                 args.arm,
                 smoke=args.smoke,
                 init_spec_path=args.init_spec,
+                shared_inputs=args.shared_inputs,
+                asr_record=args.asr_record,
+                asr_metadata=args.asr_metadata,
             )
         )
     )

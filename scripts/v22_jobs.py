@@ -1,6 +1,7 @@
 """Seal a v22 notebook input without arm-specific recipe contracts."""
 
 import hashlib
+import inspect
 import json
 import zlib
 from pathlib import Path
@@ -15,6 +16,12 @@ def seal(plan, worker, output):
     raw = json.dumps(plan).encode()
     packed = zlib.compress(raw, 9)
     cap = plan["hard_wall_seconds"]
+    shared = ""
+    if plan.get("external_assets"):
+        from v22_assets import expand_assets
+
+        shared = inspect.getsource(expand_assets)
+        shared += "\nraw=json.dumps(expand_assets(json.loads(raw),Path('/kaggle/input'))).encode()\n"
     code = f"""import hashlib,json,os,signal,subprocess,sys,time,zlib
 from pathlib import Path
 started=time.monotonic()
@@ -24,6 +31,7 @@ raw=zlib.decompress(matches[0].read_bytes())
 worker_bytes=(matches[0].parent/'v22-worker.py').read_bytes()
 if hashlib.sha256(raw).hexdigest()!={digest(raw)!r}:raise ValueError('Plan changed')
 if hashlib.sha256(worker_bytes).hexdigest()!={digest(worker)!r}:raise ValueError('Worker changed')
+{shared}
 plan=Path('/kaggle/working/v22-plan.json');plan.write_bytes(raw)
 worker=Path('/kaggle/working/v22-worker.py');worker.write_bytes(worker_bytes)
 process=subprocess.Popen([sys.executable,str(worker),'--plan',str(plan)],start_new_session=True)
@@ -78,6 +86,7 @@ if code:raise RuntimeError('Preserve partial v22 evidence')
         "worker_file": "v22-worker.py",
         "file_pins": len(plan["pins"]),
         "single_gpu_per_process": True,
+        "external_assets": plan.get("external_assets", []),
     }
     (output / "preflight.json").write_text(json.dumps(report, indent=2) + "\n")
     return report

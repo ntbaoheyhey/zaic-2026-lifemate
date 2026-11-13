@@ -31,6 +31,7 @@ BOOLEAN_FLAGS = (
     "recheck_empty_done",
     "compact_tool_spec",
     "normalize_arguments",
+    "rationale",
     "ask_policy_fix",
     "block_repeated_calls",
     "asr_aware_prompt",
@@ -175,6 +176,7 @@ def runtime_config(config, *, measurement_budget=False):
         for k in (
             "compact_tool_spec",
             "normalize_arguments",
+            "rationale",
             "ask_policy_fix",
             "asr_aware_prompt",
             "batch_grounded_reads",

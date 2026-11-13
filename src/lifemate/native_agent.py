@@ -398,6 +398,7 @@ def run_agent(
     recheck_empty_done=False,
     compact_tool_spec=False,
     normalize_arguments=False,
+    rationale=False,
     ask_policy_fix=False,
     block_repeated_calls=False,
     soft_stop_seconds=0.0,
@@ -647,14 +648,23 @@ def run_agent(
         if soft_stop_requested:
             base_event["soft_stop_requested"] = True
         try:
+            parsed_reply, reasoning = reply, ""
+            if rationale:
+                from .rationale import separate_rationale
+
+                parsed_reply, reasoning = separate_rationale(reply)
             plan, preamble = parse_native_plan(
-                reply,
+                parsed_reply,
                 catalog,
                 normalize_arguments=normalize_arguments,
                 protocol=protocol,
             )
             if not plan and getattr(backend, "last_finish_reason", None) == "length":
                 raise ValueError("Truncated assistant text is not a completion signal")
+            if reasoning:
+                # Retain prior generated reasons in context, as in rationale SFT.
+                # Only the text after the closing tag reaches the tool parser.
+                preamble = reasoning + ("\n" + preamble if preamble else "")
         except (ValueError, TypeError) as error:
             trace.append({**base_event, "validation_error": str(error)})
             messages.append(

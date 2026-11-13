@@ -33,6 +33,7 @@ def run_sample(
     recheck_empty_done=False,
     compact_tool_spec=False,
     normalize_arguments=False,
+    rationale=False,
     argument_repair_rules=None,
     visible_grounding=False,
     contact_ambiguity_guard=False,
@@ -145,6 +146,8 @@ def run_sample(
         raise ValueError("latency controls support native only")
     if normalize_arguments and controller != "native":
         raise ValueError("normalize-arguments supports native only")
+    if rationale and controller != "native":
+        raise ValueError("Rationale targets require the native controller")
     if argument_repair_rules is not None and controller != "native":
         raise ValueError("argument repair supports native only")
     if compact_tool_spec and controller != "native":
@@ -249,6 +252,8 @@ def run_sample(
             options["recheck_empty_done"] = True
         if normalize_arguments:
             options["normalize_arguments"] = True
+        if rationale:
+            options["rationale"] = True
         if argument_repair_rules is not None:
             options["argument_repair_rules"] = argument_repair_rules
         if visible_grounding:
