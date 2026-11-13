@@ -13,19 +13,25 @@ def externalize(plan, directory):
     directory = Path(directory)
     directory.mkdir(parents=True, exist_ok=True)
     groups = defaultdict(dict)
+    retained = {}
     for name, encoded in plan["files"].items():
+        content = base64.b64decode(encoded, validate=True)
+        if hashlib.sha256(content).hexdigest() != plan["pins"][name]:
+            raise ValueError("Shared input content differs from its pin")
+        # Segment preparation needs this small entry after staging is removed.
+        # Keep it in the sealed control plan so continuations remain self-contained.
+        if name == "scripts/v22_worker.py":
+            retained[name] = encoded
+            continue
         if name.startswith("pools/"):
             group = Path(name).stem
         elif name.startswith(("scripts/", "src/")):
             group = "code"
         else:
             group = "evaluation"
-        content = base64.b64decode(encoded, validate=True)
-        if hashlib.sha256(content).hexdigest() != plan["pins"][name]:
-            raise ValueError("Shared input content differs from its pin")
         groups[group][name] = encoded
     result = copy.deepcopy(plan)
-    result["files"] = {}
+    result["files"] = retained
     result["external_assets"] = []
     for group, entries in sorted(groups.items()):
         payload = zlib.compress(json.dumps(entries, sort_keys=True).encode(), 9)

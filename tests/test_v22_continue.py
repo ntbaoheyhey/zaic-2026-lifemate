@@ -1,10 +1,13 @@
+import base64
 import copy
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from v22_continue import continuation
+from v22_assets import expand_assets, externalize
+from v22_continue import continuation, prepare
 from v22_training import fingerprint, sha
 
 from lifemate.run_io import atomic_json
@@ -69,6 +72,30 @@ class ContinuationTests(unittest.TestCase):
         atomic_json(path, latest)
         with self.assertRaisesRegex(ValueError, "cursor"):
             continuation(self.plan, self.root, "repeated-sources")
+
+    def test_shared_input_can_prepare_the_next_segment_without_old_staging(self):
+        worker = b"pass\n"
+        payloads = {"scripts/v22_worker.py": worker, "pools/GOLD_DEV.jsonl": b"{}\n"}
+        self.plan.update(
+            authorization="USER-APPROVED v22-A",
+            training=True,
+            hard_wall_seconds=39600,
+            files={k: base64.b64encode(v).decode() for k, v in payloads.items()},
+            pins={k: hashlib.sha256(v).hexdigest() for k, v in payloads.items()},
+        )
+        assets = self.root / "shared"
+        shared = externalize(self.plan, assets)
+        path = self.root / "parent-plan.json"
+        atomic_json(path, shared)
+        output = self.root / "second-segment"
+        result = prepare(path, self.root, output)
+        self.assertTrue(result["passed"])
+        self.assertFalse(result["weights_downloaded"])
+        following = json.loads((output / "plan.local.json").read_text())
+        self.assertEqual(following["external_assets"], shared["external_assets"])
+        self.assertEqual(expand_assets(following, assets)["files"], self.plan["files"])
+        self.assertEqual((output / "input/v22-worker.py").read_bytes(), worker)
+        self.assertEqual(following["resume"]["next_position"]["cursor"], 30)
 
     def test_collapse_history_survives_notebook_boundaries(self):
         self.plan["config"]["prior_probes"] = [
