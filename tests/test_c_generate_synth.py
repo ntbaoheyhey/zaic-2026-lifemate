@@ -205,6 +205,23 @@ class SpokenTasksTests(unittest.TestCase):
         self.assertFalse(self.g.safe_noise(row, conf, 1000000))
         self.assertNotIn("audio_text_asr", row)
 
+    def test_noise_preserves_action_direction_and_condition_outcome(self):
+        cases = [
+            ("Cho đặt chỗ vào ngày mai", "vào", "khỏi"),
+            ("Cho đặt một chỗ nhé", "cho", "chả"),
+            ("Bỏ đơn hàng đang giao", "bỏ", "bật"),
+            ("Nếu bãi trống thì đặt nhé", "trống", "đóng"),
+            ("Không đúng thì thôi", "thôi", "đi"),
+            ("Nếu giá từ đó trở lên thì mua", "lên", ""),
+        ]
+        for text, before, after in cases:
+            with self.subTest(text=text):
+                row = self.row("parking", "lookup_act")
+                row["audio_text"] = text
+                conf = {"patterns": [{"from": before, "to": after, "weight": 100}]}
+                self.assertFalse(self.g.safe_noise(row, conf, 1000000))
+                self.assertNotIn("audio_text_asr", row)
+
 
 if __name__ == "__main__":
     unittest.main()

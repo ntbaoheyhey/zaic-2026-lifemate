@@ -10,6 +10,7 @@ Every delivered batch passes C8 replay, schema/enum checks, state/effect checks,
 | c02 | 1799 | 2374 | 1699 | 675 | 100 | 20/20 | Delivered |
 | c03 | 1799 | 2379 | 1699 | 680 | 100 | 20/20 | Delivered |
 | c04 | 1596 | 2087 | 1496 | 591 | 100 | 20/20 | Delivered after noise correction |
+| c05 | 2199 | 2937 | 2099 | 838 | 100 | 20/20 | Delivered after direction/condition noise correction |
 
 C01 covers all nine requested families with their exact source proportions. Its complete generation and replay took 20.02 seconds, so the initial run finished before the requested ten-minute observation. No ten-minute rate is claimed. The delivered, manually audited 1542 rows already exceed the 1000-row deadline.
 
@@ -20,3 +21,7 @@ Validation: eight generator tests, seven intake tests and two U2 tests; targeted
 C03 adds varied everyday literal translation fixtures. One candidate was excluded by the strict leakage comparison before handoff; no denied text was retained. C04 uses an explicit coverage-priority sampler inside the existing single/mixed quotas. All 34 tools now have at least 52 independent clean training examples after holdout. Per-run bank snapshots preserve exact generation inputs.
 
 C04's initial audit was 19/20: one train-confusion insertion introduced a group of vehicles into a singular parking request. Three affected noisy views were removed before restaging; their clean requests and solver labels were retained. A fresh selected audit passed 20/20. Two noisy views from earlier deliveries are listed in `C2A.synth_quality_exclusions` for A to exclude; the original checksummed deliveries remain immutable. The noise filter now protects grouping and quantity words. Independent regression checks cover this insertion, missing-recipe clarification and near-duplicate comparison against a prior noisy view. Targeted tests: 21 passed; Ruff passed.
+
+C05 adds 136 independently authored tool phrasings and 40 family frames, plus explicit no-action wording. Its initial random audit was 19/20: a noisy preposition changed the reservation time wording into a removal expression. The correction regenerates only noisy views, locking direction, polarity, action and condition terms. All clean requests, environments and solver labels remain unchanged. Corrected C8 replay passes all 2200 source rows; intake rejects one prior near-duplicate. A fresh checksum-selected audit passes 20/20 across clean/noisy wording, histories and state effects. The 100-source holdout retains contrast-group separation. Twelve generator tests, including independent direction/polarity/cancellation/condition regressions, and targeted Ruff pass.
+
+The same issue prompted a conservative review of prior noisy views. `C2A.synth_quality_exclusions` now contains 255 noisy training row IDs across C01-C04, including the earlier two quantity flags. Some flags are ambiguous rather than proven incorrect; they are excluded before training. Clean parents, holdouts and original checksummed deliveries remain intact. Gross deliveries total 11319 training rows; 11064 remain after applying all listed exclusions. This is an auditable exclusion manifest, not a measured error rate.
