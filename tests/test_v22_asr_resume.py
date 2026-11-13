@@ -42,7 +42,8 @@ class ResumeTests(unittest.TestCase):
                         "manifest_sha256": "fixture", "train_clips": 4502}
             save(path, model, Processor(), optimizer, scheduler, scaler, identity,
                  epoch=5, cursor=16, step=1129, best=0.0663, skipped=0,
-                 order=rows, smoke_done=True, coverage={"encoder": True}, shuffled=True)
+                 order=rows, smoke_done=True, coverage={"encoder": True}, shuffled=True,
+                 augmentation_state={"fixture": "dedicated generator state"})
             random_expected = random.random()
             tensor_expected = torch.rand(3)
             update()
@@ -54,6 +55,7 @@ class ResumeTests(unittest.TestCase):
             reordered, state = restore(path, optimizer, scheduler, scaler, rows[::-1])
             self.assertEqual(reordered, rows)
             self.assertTrue(state["smoke_done"])
+            self.assertEqual(state["augmentation_state"], {"fixture": "dedicated generator state"})
             self.assertEqual(random.random(), random_expected)
             self.assertTrue(torch.equal(torch.rand(3), tensor_expected))
             update()

@@ -110,20 +110,26 @@ def read_audio(path, speed=1.0):
 
 
 class Collator:
-    def __init__(self, processor, root, qwen, decoder_start=None, augmentation=True):
+    def __init__(self, processor, root, qwen, decoder_start=None, augmentation=True,
+                 waveform_augmentation=None):
         self.processor, self.root, self.qwen = processor, Path(root), qwen
         self.decoder_start = decoder_start
         self.augmentation = augmentation
+        self.waveform_augmentation = waveform_augmentation
 
     def __call__(self, rows, training=True, labels=True):
 
         audios = [
             read_audio(
                 self.root / r["audio"],
-                random.choice([0.9, 1.0, 1.1]) if training and self.augmentation else 1,
+                random.choice([0.9, 1.0, 1.1])
+                if training and self.augmentation and self.waveform_augmentation is None
+                else 1,
             )
             for r in rows
         ]
+        if training and self.waveform_augmentation is not None:
+            audios = [self.waveform_augmentation(audio) for audio in audios]
         if not self.qwen:
             batch = dict(
                 self.processor.feature_extractor(
@@ -288,6 +294,19 @@ def train_replica(args, parallel):
     )
 
     started = time.monotonic()
+    augmentation_profile = None
+    if getattr(args, "augmentation_profile", None):
+        from v23_asr_augmentation import load_profile, validate_arguments
+
+        validate_arguments(args)
+        augmentation_profile = load_profile(
+            args.augmentation_profile,
+            receipt_path=Path(args.output) / "augmentation-receipts.jsonl",
+        )
+        # Whisper's model-side SpecAugment uses the NumPy global RNG.
+        import numpy as np
+
+        np.random.seed(2026)
     if args.candidate == "ASR2" and args.mode != "crossfit":
         raise ValueError("The unchanged ASR2 recipe is only a crossfit fallback")
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
@@ -331,6 +350,10 @@ def train_replica(args, parallel):
                              getattr(args, "allow_weights_only", False))
         if not resume["epoch"] <= args.epochs <= 8:
             raise ValueError("Require remaining approved epochs")
+    if resume and resume["identity"].get("augmentation_profile") != (
+        augmentation_profile.identity if augmentation_profile else None
+    ):
+        raise ValueError("Exact resume cannot add, remove or change augmentation")
     repo, lr, default_batch = RECIPES[args.candidate]
     lr *= args.lr_multiplier
     batch_size = args.batch_size or default_batch
@@ -388,6 +411,9 @@ def train_replica(args, parallel):
         model.config.mask_time_prob = 0.05
         model.config.mask_time_length = 10
         model.config.mask_feature_prob = 0.0
+        if augmentation_profile:
+            for name, value in augmentation_profile.identity["specaugment"].items():
+                setattr(model.config, name, value)
         model.generation_config.forced_decoder_ids = None
         optimizer_name = (
             "Adafactor fixed LR; factored states fit full FP32 parameters on T4"
@@ -433,6 +459,7 @@ def train_replica(args, parallel):
         qwen,
         getattr(model.config, "decoder_start_token_id", None),
         augmentation=args.candidate != "ASR2",
+        waveform_augmentation=augmentation_profile,
     )
     identity = {
         "candidate": args.candidate,
@@ -468,6 +495,8 @@ def train_replica(args, parallel):
             "\n".join(sorted({r["source_id"] for r in dev})).encode()
         ).hexdigest(),
     }
+    if augmentation_profile:
+        identity["augmentation_profile"] = augmentation_profile.identity
     if parallel.primary:
         atomic_json(output / "identity.json", identity)
         print(json.dumps(identity), flush=True)
@@ -488,6 +517,8 @@ def train_replica(args, parallel):
 
             train_rows, restored = restore(resume_checkpoint, optimizer, scheduler, scaler, train_rows)
             smoke_done, coverage = restored["smoke_done"], restored["coverage"]
+            if augmentation_profile:
+                augmentation_profile.load_state_dict(restored.get("augmentation_state"))
         if not final_stage:
             # Held-out continuation retains its starting best if later epochs regress.
             import shutil
@@ -507,7 +538,8 @@ def train_replica(args, parallel):
 
                         save(output / "latest", model, processor, optimizer, scheduler, scaler, identity,
                              epoch=epoch, cursor=start, step=step, best=best, skipped=skipped,
-                             order=train_rows, smoke_done=smoke_done, coverage=coverage, shuffled=True)
+                             order=train_rows, smoke_done=smoke_done, coverage=coverage, shuffled=True,
+                             augmentation_state=augmentation_profile.state_dict() if augmentation_profile else None)
                     atomic_json(
                         output / "budget-stop.json",
                         {
@@ -636,7 +668,8 @@ def train_replica(args, parallel):
 
             save(output / "latest", model, processor, optimizer, scheduler, scaler, identity,
                  epoch=epoch + 1, cursor=0, step=step, best=best, skipped=skipped,
-                 order=train_rows, smoke_done=smoke_done, coverage=coverage)
+                 order=train_rows, smoke_done=smoke_done, coverage=coverage,
+                 augmentation_state=augmentation_profile.state_dict() if augmentation_profile else None)
             if improved:
                 import shutil
 
@@ -678,6 +711,7 @@ def main():
     parser.add_argument("--final-stage-continuation", action="store_true")
     parser.add_argument("--allow-weights-only", action="store_true")
     parser.add_argument("--save-resume", action="store_true")
+    parser.add_argument("--augmentation-profile")
     parser.add_argument("--smoke-seconds", type=float, default=600)
     parser.add_argument("--max-seconds", type=float, default=13500)
     parser.add_argument("--finish-fixed-epochs", action="store_true")

@@ -83,7 +83,8 @@ def read_final_stage(checkpoint, manifest, revision):
 
 
 def save(checkpoint, model, processor, optimizer, scheduler, scaler, identity,
-         *, epoch, cursor, step, best, skipped, order, smoke_done, coverage, shuffled=False):
+         *, epoch, cursor, step, best, skipped, order, smoke_done, coverage,
+         shuffled=False, augmentation_state=None):
     import numpy as np
     import torch
 
@@ -100,6 +101,8 @@ def save(checkpoint, model, processor, optimizer, scheduler, scaler, identity,
              "cuda_rng": torch.cuda.get_rng_state_all() if torch.cuda.is_available() else [],
              "order": [r["clip"] for r in order], "smoke_done": smoke_done,
              "coverage": coverage}
+    if augmentation_state is not None:
+        state["augmentation_state"] = augmentation_state
     torch.save(state, staging / "train-state.pt")
     record = {"format": "v22-asr-exact-resume", "identity": identity,
               "epoch": epoch, "cursor": cursor, "step": step, "best_cer": best,
