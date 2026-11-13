@@ -47,10 +47,12 @@ def build_forbidden(train, specs, public):
 
 
 def scan_text(text, forbidden):
+    # Decode literal Unicode escapes so JSON serialization cannot hide matches.
+    decoded = re.sub(r"\\u([0-9a-fA-F]{4})", lambda m: chr(int(m[1], 16)), text)
     # Only counts/hashes leave the quarantine boundary, never matched strings.
     return {
-        "public_ids": len(re.findall(r"public_\d+", text, flags=re.IGNORECASE)),
-        "exclusive_sixgrams": len(grams(text) & forbidden),
+        "public_ids": len(re.findall(r"public_\d+", decoded, flags=re.IGNORECASE)),
+        "exclusive_sixgrams": len(grams(decoded) & forbidden),
     }
 
 
@@ -99,6 +101,9 @@ def main():
             for s in changed + new
             if s.startswith(("scripts/", "src/", "tests/"))
         ]
+        paths += list(Path("scripts").glob("c_*.py"))
+        paths += list(Path("tests").glob("test_c_*.py"))
+        paths += list(Path("src/lifemate").glob("c_*.py"))
         paths += [
             p
             for p in Path("outputs/handoff/v22/C").rglob("*")

@@ -4,6 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from c_analyze_public import suspects
 from c_asr_common import (
     align,
     broken_slots,
@@ -76,9 +77,19 @@ class LaneCAnalysisTests(unittest.TestCase):
             lattice_has_slot(21, "hai mươi mốt", "hai mươi mốt", "hai mươi hai")
         )
 
+    def test_public_missing_log_is_distinct_from_empty(self):
+        missing = suspects(None, "hello", LEX, set(), set(), 2, 1)
+        empty = suspects("", "hello", LEX, set(), set(), 2, 1)
+        self.assertIsNone(missing["disagreement"])
+        self.assertIn("unlogged_transcript", missing["signals"])
+        self.assertIn("observed_empty_wpm", empty["signals"])
+        self.assertIsNotNone(empty["disagreement"])
+
     def test_guard_ids_exclusive_grams_and_quarantine(self):
         phrase = "unseen sentinel phrase with six tokens"
         self.assertEqual(scan_text(phrase, grams(phrase))["exclusive_sixgrams"], 1)
+        escaped = "".join(f"\\u{ord(c):04x}" for c in phrase)
+        self.assertEqual(scan_text(escaped, grams(phrase))["exclusive_sixgrams"], 1)
         identifier = "public_" + str(42)
         self.assertEqual(scan_text(identifier, set())["public_ids"], 1)
         with tempfile.TemporaryDirectory() as td:
