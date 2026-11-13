@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 
 from v22_assets import expand_assets, externalize
-from v22_continue import continuation, prepare
+from v22_continue import continuation, prepare, refresh_evaluation_asr
+from v22_resume import locate_resume
 from v22_training import fingerprint, sha
 
 from lifemate.run_io import atomic_json
@@ -108,6 +109,129 @@ class ContinuationTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "probe stop"):
             continuation(self.plan, self.root, "closed-arm")
+
+    def asr_fixture(self):
+        metadata = self.root / "selected-asr"
+        metadata.mkdir()
+        values = {
+            "config.json": b'{"model_type":"whisper"}',
+            "preprocessor_config.json": b'{"feature_size":80}',
+        }
+        for name, value in values.items():
+            (metadata / name).write_bytes(value)
+        record = self.root / "selected-asr.json"
+        atomic_json(
+            record,
+            {
+                "name": "selected-ASR",
+                "kind": "whisper",
+                "files_sha256": {
+                    **{k: hashlib.sha256(v).hexdigest() for k, v in values.items()},
+                    "model.safetensors": "retained-remotely",
+                },
+            },
+        )
+        payloads = {
+            "scripts/v22_worker.py": b"pass\n",
+            "pools/GOLD_DEV.jsonl": b"unchanged training sources\n",
+            "asr/config.json": b"old config",
+            "asr/chat_template.jinja": b"old template",
+            "g1-evaluation/manifest.json": b"unchanged evaluation panel",
+        }
+        plan = copy.deepcopy(self.plan)
+        plan.update(
+            authorization="USER-APPROVED v22-A",
+            training=True,
+            hard_wall_seconds=39600,
+            init_spec={"adapter": "unchanged-LLM"},
+            files={k: base64.b64encode(v).decode() for k, v in payloads.items()},
+            pins={k: hashlib.sha256(v).hexdigest() for k, v in payloads.items()},
+        )
+        plan["config"].update(
+            asr_name="ASR2",
+            asr_kind="qwen",
+            evaluation_spec={"adapter": "unchanged-LLM", "asr_sha256": {}},
+        )
+        return plan, record, metadata
+
+    def test_asr_change_preserves_exact_resume_and_all_training_assets(self):
+        plan, record, metadata = self.asr_fixture()
+        for shared in (False, True):
+            with self.subTest(shared=shared):
+                assets = self.root / "shared"
+                parent = externalize(plan, assets) if shared else plan
+                original = copy.deepcopy(parent)
+                path = self.root / "parent-plan.json"
+                atomic_json(path, parent)
+                output = self.root / ("shared-next" if shared else "inline-next")
+                prepare(
+                    path,
+                    self.root,
+                    output,
+                    asr_record=record,
+                    asr_metadata=metadata,
+                    shared_inputs=assets if shared else None,
+                )
+                following = json.loads((output / "plan.local.json").read_text())
+                expected = continuation(parent, self.root, output.name)
+                self.assertEqual(following["resume"], expected["resume"])
+                self.assertEqual(following["init_spec"], parent["init_spec"])
+                changed = {
+                    "asr_name",
+                    "asr_kind",
+                    "asr_source_record_sha256",
+                    "evaluation_spec",
+                }
+                self.assertEqual(
+                    {k: v for k, v in following["config"].items() if k not in changed},
+                    {k: v for k, v in expected["config"].items() if k not in changed},
+                )
+                expanded = expand_assets(following, assets) if shared else following
+                for name, value in plan["files"].items():
+                    if not name.startswith("asr/"):
+                        self.assertEqual(expanded["files"][name], value)
+                        self.assertEqual(expanded["pins"][name], plan["pins"][name])
+                self.assertNotIn("asr/chat_template.jinja", expanded["files"])
+                self.assertNotIn("asr/model.safetensors", expanded["files"])
+                self.assertEqual(following["config"]["asr_kind"], "whisper")
+                self.assertEqual(
+                    base64.b64decode(expanded["files"]["asr/config.json"]),
+                    (metadata / "config.json").read_bytes(),
+                )
+                self.assertEqual(
+                    locate_resume(
+                        self.root / "fit", following["resume"], following["config"]
+                    ),
+                    self.checkpoint.resolve(),
+                )
+                self.assertEqual(parent, original)
+                if shared:
+                    self.assertEqual(
+                        expand_assets(parent, assets)["files"], plan["files"]
+                    )
+
+    def test_asr_refresh_requires_available_pinned_metadata_and_shared_assets(self):
+        plan, record, metadata = self.asr_fixture()
+        original = copy.deepcopy(plan)
+        refresh_evaluation_asr(plan, record, metadata)
+        self.assertEqual(plan, original)
+        assets = self.root / "shared"
+        shared = externalize(plan, assets)
+        with self.assertRaisesRegex(ValueError, "shared inputs"):
+            refresh_evaluation_asr(shared, record, metadata)
+        (metadata / "config.json").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError, "differs from B's"):
+            refresh_evaluation_asr(plan, record, metadata)
+        with self.assertRaisesRegex(ValueError, "both"):
+            prepare(
+                self.root / "absent-plan.json",
+                self.root,
+                self.root / "unused",
+                asr_record=record,
+            )
+        plan["files"]["pools/GOLD_DEV.jsonl"] = base64.b64encode(b"changed").decode()
+        with self.assertRaisesRegex(ValueError, "sealed pin"):
+            refresh_evaluation_asr(plan, record, metadata)
 
 
 if __name__ == "__main__":
