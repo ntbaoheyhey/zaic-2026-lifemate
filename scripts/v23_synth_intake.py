@@ -247,7 +247,7 @@ def validate_batch(rows, hold, reference_keys, catalog, tokenizer, max_tokens=16
                 }
             )
             counts["app"].update(apps)
-            meta = row.get("meta", {})
+            meta = row.get("meta", row.get("validation_row", {}).get("meta", {}))
             counts["family"][row.get("family", meta.get("family", "unspecified"))] += 1
             counts["view"][view_name(row)] += 1
             counts["n_calls"][len(calls)] += 1
@@ -322,7 +322,7 @@ def intake(repo, root, tokenizer_path, max_tokens):
         declared = (
             entry.get("batch", default_batch) if isinstance(entry, dict) else None
         )
-        valid_name = isinstance(declared, str) and re.fullmatch(r"b\d+", declared)
+        valid_name = isinstance(declared, str) and re.fullmatch(r"[bc]\d+", declared)
         batch = declared if valid_name else default_batch
         entry_pin = hashlib.sha256(
             json.dumps(entry, sort_keys=True).encode()
@@ -341,12 +341,13 @@ def intake(repo, root, tokenizer_path, max_tokens):
         stamp = datetime.now(timezone.utc).isoformat()
         report = {
             "batch": batch,
+            "dataset_batch": default_batch,
             "input_sha256": entry.get("sha256") if isinstance(entry, dict) else None,
             "time": stamp,
         }
         try:
             if not isinstance(entry, dict) or not valid_name:
-                raise ValueError("Require a batch object and an optional bNN name")
+                raise ValueError("Require a batch object and an optional bNN/cNN name")
             rows, hold, hold_pin = check_entry(entry, repo)
             clean, tokens, previews, detail = validate_batch(
                 rows, hold, reference, catalog, tokenizer, max_tokens
