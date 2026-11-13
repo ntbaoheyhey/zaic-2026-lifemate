@@ -8,6 +8,7 @@ from pathlib import Path
 
 from v20_g1_evaluate import sha
 from v22_release_entrypoint import BASE, configuration
+from v22_release_guideline import TOOLING, write_files
 
 
 def prepare(repo, output, packages, controller):
@@ -24,6 +25,7 @@ def prepare(repo, output, packages, controller):
         target = output / "package" / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(repo / name, target)
+    required_files = write_files(output)
     packages = {
         k: v
         for k, v in packages.items()
@@ -39,25 +41,35 @@ def prepare(repo, output, packages, controller):
         "clock_assumption": "model initialization before sample dispatch",
         "controller": config,
         "packages": packages,
+        "tooling_packages": TOOLING,
+        "training_reproduction": "pending-frozen-selection",
         "source_sha256": {
             str(p.relative_to(output)): sha(p)
             for p in sorted((output / "package").rglob("*.py"))
         },
     }
+    release["source_sha256"].update(
+        {name: sha(output / name) for name in required_files}
+    )
     (output / "release.json").write_text(json.dumps(release, indent=2) + "\n")
     (output / "runtime-requirements.txt").write_text(
-        "".join(f"{k}=={v}\n" for k, v in sorted(packages.items()))
+        "".join(f"{k}=={v}\n" for k, v in sorted({**packages, **TOOLING}.items()))
     )
     (output / "Dockerfile").write_text("""ARG RUNTIME_IMAGE
 FROM --platform=linux/amd64 ${RUNTIME_IMAGE}
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false CUDA_VISIBLE_DEVICES=0 LIFEMATE_DATA_ROOT=/data
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONHASHSEED=2026 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 TOKENIZERS_PARALLELISM=false CUDA_VISIBLE_DEVICES=0 LIFEMATE_DATA_ROOT=/data
 WORKDIR /opt/lifemate
 COPY runtime-requirements.txt ./
 RUN python -m pip install --no-cache-dir --only-binary=:all: -r runtime-requirements.txt
 COPY package/ package/
 COPY release.json ./
-RUN mkdir -p /result
-ENTRYPOINT ["python", "/opt/lifemate/package/scripts/v22_release_entrypoint.py", "--output", "/result/submission.jsonl"]
+COPY predict.sh start_jupyter.sh predict_notebook.ipynb README.md ./
+COPY training_code/ training_code/
+RUN mkdir -p /result && ln -s /opt/lifemate /code
+WORKDIR /code
+EXPOSE 9777
+ENTRYPOINT []
+CMD ["bash", "/code/predict.sh"]
 """)
     return {
         "status": "source-only",

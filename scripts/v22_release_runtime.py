@@ -236,11 +236,14 @@ class ReleaseStore:
     is never silently replayed against a fresh environment.
     """
 
-    def __init__(self, output, metadata, rows):
+    def __init__(self, output, metadata, rows, *, include_time=False):
         self.output = Path(output)
         self.meta_path = self.output.with_suffix(".run.json")
         self.attempts = self.output.with_suffix(".watchdog")
-        self.metadata = metadata
+        self.metadata = dict(metadata)
+        self.include_time = include_time
+        if include_time:
+            self.metadata["output_time_unit"] = "milliseconds"
         self.rows = rows
         self.completed = []
         self.outcomes = []
@@ -284,6 +287,15 @@ class ReleaseStore:
             raise ValueError("Completed results must be an ordered input prefix")
         if set(pred) != {"id", "tool_calls", "state_hash"} or not pred["state_hash"]:
             raise ValueError("Completed output lacks official state or fields")
+        if self.include_time:
+            seconds = trace.get("elapsed_seconds")
+            if (
+                not isinstance(seconds, (int, float))
+                or isinstance(seconds, bool)
+                or not math.isfinite(seconds)
+                or seconds < 0
+            ):
+                raise ValueError("Notebook output requires observed sample time")
         self.completed.append(expected)
         self.outcomes.append(outcome)
 
@@ -292,9 +304,18 @@ class ReleaseStore:
             ("prediction", self.output),
             ("trace", self.output.with_suffix(".traces.jsonl")),
         ):
+            records = [r[key] for r in self.outcomes]
+            if key == "prediction" and self.include_time:
+                records = [
+                    {
+                        **r["prediction"],
+                        "time": int(r["trace"]["elapsed_seconds"] * 1000),
+                    }
+                    for r in self.outcomes
+                ]
             payload = "".join(
-                json.dumps(r[key], ensure_ascii=False, allow_nan=False) + "\n"
-                for r in self.outcomes
+                json.dumps(row, ensure_ascii=False, allow_nan=False) + "\n"
+                for row in records
             ).encode()
             atomic_bytes(path, payload)
 

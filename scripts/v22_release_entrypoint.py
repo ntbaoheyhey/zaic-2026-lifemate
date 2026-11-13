@@ -90,7 +90,84 @@ def verify_release(directory, *, structure_only=False, qualification_only=False)
     return release
 
 
-def run(
+def select_rows(layout, root, release, limit, qualification_only):
+    rows = visible_rows(layout, root, limit=limit)
+    if not rows:
+        raise ValueError("No selected input samples")
+    ids_hash = hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest()
+    if qualification_only and (
+        layout["split"] != "public_test"
+        or len(rows) != 20
+        or release["qualification_ids_sha256"] != ids_hash
+    ):
+        raise ValueError("Qualification requires its twenty fixed public IDs")
+    return rows, ids_hash
+
+
+class ReleaseSession:
+    """The CLI and timing notebook share one model worker and output writer."""
+
+    def __init__(self, watchdog, output, metadata, selection):
+        self.watchdog = watchdog
+        self.output = output
+        self.metadata = metadata
+        self.selection = selection
+        self.rows = None
+
+    def load(self):
+        """Load models outside every sample's clock, as in the official notebook."""
+        self.watchdog.start()
+        result = {"model_load_seconds": list(self.watchdog.load_seconds)}
+        print(json.dumps(result), flush=True)
+        return result
+
+    def read_samples(self):
+        rows, ids_hash = select_rows(**self.selection)
+        self.rows = rows
+        self.metadata.update(samples=len(rows), selection_sha256=ids_hash)
+        return rows
+
+    def predict(self, *, include_time=False):
+        try:
+            if self.rows is None:
+                self.read_samples()
+            with ReleaseStore(
+                self.output, self.metadata, self.rows, include_time=include_time
+            ) as store:
+                for index, row in enumerate(self.rows):
+                    if index < len(store.completed):
+                        continue
+                    if self.watchdog.process is None:
+                        self.load()
+                    outcome = self.watchdog.run(row, store.attempts / f"{index:06d}")
+                    store.append(outcome)
+                    print(
+                        json.dumps(
+                            {
+                                "id": row["id"],
+                                "predict_ms": int(
+                                    outcome["trace"]["elapsed_seconds"] * 1000
+                                ),
+                                "timed_out": bool(outcome["trace"].get("timed_out")),
+                            }
+                        ),
+                        flush=True,
+                    )
+        finally:
+            self.close()
+        return {
+            "status": "complete",
+            "samples": len(self.rows),
+            "cpu_smoke": self.metadata["cpu_smoke"],
+            "watchdog_seconds": self.watchdog.seconds,
+            "model_load_seconds": self.watchdog.load_seconds,
+        }
+
+    def close(self):
+        self.watchdog.close(final=True)
+
+
+def prepare_session(
     directory,
     input_directory,
     output,
@@ -110,6 +187,7 @@ def run(
         TRANSFORMERS_OFFLINE="1",
         TOKENIZERS_PARALLELISM="false",
         HF_HUB_DISABLE_TELEMETRY="1",
+        PYTHONHASHSEED="2026",
     )
     if limit is not None and (type(limit) is not int or limit <= 0):
         raise ValueError("--limit must be positive")
@@ -128,17 +206,15 @@ def run(
         raise ValueError("Output must be outside the supplied input")
     layout = input_layout(input_directory, split)
     root = runtime_root(layout, output.parent / ".runtime-input")
-    rows = visible_rows(layout, root, limit=(limit or 3) if structure_only else limit)
-    if not rows:
-        raise ValueError("No selected input samples")
-    ids_hash = hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest()
-    if qualification_only and (
-        layout["split"] != "public_test"
-        or len(rows) != 20
-        or release["qualification_ids_sha256"] != ids_hash
-    ):
-        raise ValueError("Qualification requires its twenty fixed public IDs")
+    selection = {
+        "layout": layout,
+        "root": root,
+        "release": release,
+        "limit": (limit or 3) if structure_only else limit,
+        "qualification_only": qualification_only,
+    }
     if structure_only:
+        rows, _ = select_rows(**selection)
         return {
             "status": "structural-pass",
             "samples": len(rows),
@@ -168,8 +244,6 @@ def run(
     metadata = {
         "release_sha256": sha(Path(directory) / "release.json"),
         "input_sha256": sha(layout["input"]),
-        "selection_sha256": ids_hash,
-        "samples": len(rows),
         "split": layout["split"],
         "cpu_smoke": cpu_smoke,
         "cpu_watchdog": cpu_watchdog if cpu_smoke else None,
@@ -181,21 +255,14 @@ def run(
         seconds=cpu_watchdog if cpu_smoke else 30,
         cpu_smoke=cpu_smoke,
     )
-    try:
-        with ReleaseStore(output, metadata, rows) as store:
-            for index, row in enumerate(rows):
-                if index < len(store.completed):
-                    continue
-                store.append(watchdog.run(row, store.attempts / f"{index:06d}"))
-    finally:
-        watchdog.close(final=True)
-    return {
-        "status": "complete",
-        "samples": len(rows),
-        "cpu_smoke": cpu_smoke,
-        "watchdog_seconds": watchdog.seconds,
-        "model_load_seconds": watchdog.load_seconds,
-    }
+    return ReleaseSession(watchdog, output, metadata, selection)
+
+
+def run(directory, input_directory, output, **options):
+    session = prepare_session(directory, input_directory, output, **options)
+    if isinstance(session, dict):
+        return session
+    return session.predict()
 
 
 def main():

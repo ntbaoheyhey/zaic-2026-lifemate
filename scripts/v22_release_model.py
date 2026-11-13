@@ -8,6 +8,22 @@ from lifemate.backends import TransformersBackend
 from lifemate.data import tools_from_catalog
 
 
+def seed_everything(seed=2026):
+    import os
+    import random
+
+    import numpy as np
+    import torch
+
+    os.environ["PYTHONHASHSEED"] = str(seed)
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
+
+
 class MergedBackend(TransformersBackend):
     def __init__(self, model, *, cpu=False):
         import torch
@@ -51,6 +67,7 @@ class ReleaseSample:
     def __init__(self, settings):
         import torch
 
+        seed_everything()
         self.root = Path(settings["root"])
         self.split = settings["split"]
         self.config = settings["config"]
