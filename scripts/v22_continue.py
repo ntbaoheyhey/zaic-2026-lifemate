@@ -6,6 +6,7 @@ import argparse
 import base64
 import copy
 import json
+import math
 from pathlib import Path
 
 from v22_assets import expand_assets, externalize
@@ -52,6 +53,25 @@ def continuation(parent_plan, collected, job):
     remaining = config["arm"]["time_cap_hours"] * 3600 - charged
     if remaining <= 0:
         raise ValueError("Arm has reached its time cap")
+    if budget := plan.get("pilot_continuation"):
+        cap = budget["segment_seconds"]
+        elapsed = wall["elapsed_seconds"]
+        pilot_elapsed = budget["pilot_elapsed_seconds"]
+        continued_elapsed = budget.get("continuation_elapsed_seconds", 0)
+        if (
+            type(cap) is not int
+            or not 0 < cap <= 39600
+            or any(
+                not math.isfinite(value) or value < 0
+                for value in (elapsed, pilot_elapsed, continued_elapsed)
+            )
+        ):
+            raise ValueError("Invalid pilot continuation budget")
+        continued_elapsed += elapsed
+        remaining = min(remaining, cap - pilot_elapsed - continued_elapsed)
+        if remaining < 1:
+            raise ValueError("Pilot continuation has reached its segment time cap")
+        budget["continuation_elapsed_seconds"] = continued_elapsed
     parent_job = plan["job"]
     config.update(job=job, prior_probes=history, charged_seconds=charged)
     plan.update(
