@@ -171,6 +171,8 @@ def banks_at(path):
             raise ValueError("Every price-condition bank needs 20 phrasings")
         if bank.get("history_references") and len(set(bank["history_references"])) < 20:
             raise ValueError("Every history-reference bank needs 20 phrasings")
+        if bank.get("selection_phrases") and len(set(bank["selection_phrases"])) < 20:
+            raise ValueError("Every selection bank needs 20 phrasings")
         for variant in bank.get("ask_variants", []):
             if (
                 variant["tool"] not in bank["tools"]
@@ -624,6 +626,10 @@ def make_row(
     rng = random.Random(seed)
     state, ctx, v = fixture(templates or blueprints(catalog), app, sid, rng)
     bank = banks[app]
+    if family == "conditions" and bank.get("selection_phrases") and rng.random() < 0.6:
+        from c_synth_selection import choice_row
+
+        return choice_row(state, ctx, v, bank, app, sid, seed, rng)
     tools = list(bank["tools"])
     history = []
     read_uses = []
