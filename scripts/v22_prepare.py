@@ -88,6 +88,8 @@ def prepare(
         "evaluation_spec": eval_spec,
         "h20_ids": h20_ids,
         "asr_name": "ASR2",
+        "asr_kind": "qwen",
+        "batch_all_sample_clips": True,
         "watchdog_seconds": 50,
     }
     if smoke:

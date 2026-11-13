@@ -45,8 +45,9 @@ def selected_ids(config, panel, manifest):
 def evaluate(config, checkpoint, panel, destination):
     from submission_entrypoint import runtime_config
     from submission_runtime import HardWatchdog, run_guarded_samples
-    from v20_g1_evaluate import G1AudioSample, G1GoldSample, evaluation_rows
+    from v20_g1_evaluate import G1GoldSample, evaluation_rows
     from v20_score_g0 import collect_panel, rollout_metric
+    from v22_asr_task_eval import PairedASRSample
     from v22_measurement import at_budget
 
     from lifemate.data import load_runtime, read_jsonl, tools_from_catalog
@@ -76,10 +77,11 @@ def evaluate(config, checkpoint, panel, destination):
     }
     if panel == "A152":
         settings["asr_model"] = config["asr_model"]
+        settings["asr_kind"] = config.get("asr_kind", "qwen")
     destination.mkdir(parents=True, exist_ok=True)
     prediction = destination / (panel + ".jsonl")
     watchdog = HardWatchdog(
-        G1AudioSample if panel == "A152" else G1GoldSample,
+        PairedASRSample if panel == "A152" else G1GoldSample,
         settings,
         startup=600,
         seconds=seconds,
@@ -87,7 +89,13 @@ def evaluate(config, checkpoint, panel, destination):
     )
     with RunStore(
         prediction,
-        {"panel": panel, "watchdog_seconds": seconds, "status": "running"},
+        {
+            "panel": panel,
+            "watchdog_seconds": seconds,
+            "status": "running",
+            "batch_all_sample_clips": mode == "audio",
+            "asr_kind": settings.get("asr_kind"),
+        },
         ids,
         resume=False,
     ) as store:
@@ -114,6 +122,8 @@ def evaluate(config, checkpoint, panel, destination):
         "sources_seen": record["state"]["sources_seen"],
         "panel": panel,
         "asr": config["asr_name"] if mode == "audio" else "gold",
+        "asr_kind": settings.get("asr_kind"),
+        "batch_all_sample_clips": mode == "audio",
         "empty": sum(not p["tool_calls"] for p in measured["predictions"].values()),
         **at_budget(score, seconds),
         "at_30": at_budget(score, 30),
