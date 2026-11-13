@@ -26,6 +26,35 @@ def recipe(candidate="W-PM"):
 
 
 class FollowupTests(unittest.TestCase):
+    def test_final_replicas_share_one_output_and_have_one_gpu_each(self):
+        selected = {**recipe(), "world_size": 2}
+        runs = commands("source", selected, "final", "out", 7200)
+        self.assertEqual([name for name, _, _ in runs], ["final", "final-rank1"])
+        for rank, (_, command, env) in enumerate(runs):
+            self.assertEqual(env["CUDA_VISIBLE_DEVICES"], str(rank))
+            self.assertEqual(command[command.index("--world-size") + 1], "2")
+            self.assertEqual(command[command.index("--rank") + 1], str(rank))
+            self.assertEqual(command[command.index("--output") + 1], "out/final")
+            self.assertEqual(command[command.index("--epochs") + 1], "2")
+        self.assertEqual(
+            runs[0][1][runs[0][1].index("--rendezvous") + 1],
+            runs[1][1][runs[1][1].index("--rendezvous") + 1],
+        )
+        for candidate, mode, batch in (
+            ("W-PM", "crossfit", 4),
+            ("Q-X", "final", 4),
+            ("W-PM", "final", 16),
+        ):
+            with (
+                self.subTest(candidate=candidate, mode=mode),
+                self.assertRaises(ValueError),
+            ):
+                validate(
+                    {**recipe(candidate), "world_size": 2, "batch_size": batch},
+                    mode,
+                    7200,
+                )
+
     def test_final_qwen_stages_pinned_metadata_without_model_tensors(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

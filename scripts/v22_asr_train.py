@@ -255,6 +255,23 @@ def evaluate(model, processor, collate, rows, output, qwen, beams=1):
 
 
 def train(args):
+    from v22_asr_parallel import FinalParallel
+
+    world_size = getattr(args, "world_size", 1)
+    if world_size != 1 and (
+        args.mode != "final" or not args.candidate.startswith("W-")
+    ):
+        raise ValueError("Parallel fitting is only for the final Whisper recipe")
+    parallel = FinalParallel(
+        getattr(args, "rank", 0), world_size, getattr(args, "rendezvous", None)
+    )
+    try:
+        return train_replica(args, parallel)
+    finally:
+        parallel.close()
+
+
+def train_replica(args, parallel):
     import torch
     from transformers import (
         Adafactor,
@@ -271,11 +288,13 @@ def train(args):
         raise ValueError("The unchanged ASR2 recipe is only a crossfit fallback")
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise RuntimeError("Expose exactly one CUDA GPU per ASR process")
-    random.seed(2026)
+    random.seed(2026 + parallel.rank)
     torch.manual_seed(2026)
     torch.set_num_threads(2)
     output = Path(args.output)
-    output.mkdir(parents=True, exist_ok=False)
+    if parallel.primary:
+        output.mkdir(parents=True, exist_ok=False)
+    parallel.barrier()
     data = Path(args.data)
     manifest = json.loads((data / "manifest.json").read_text())
     with (data / "clips.jsonl").open("rb") as handle:
@@ -292,8 +311,10 @@ def train(args):
     lr *= args.lr_multiplier
     batch_size = args.batch_size or default_batch
     effective_batch = 8 if args.candidate == "ASR2" else 16
-    if effective_batch % batch_size:
+    if effective_batch % (batch_size * parallel.world_size):
         raise ValueError("Microbatch must divide the declared effective batch")
+    if len(train_rows) % parallel.world_size:
+        raise ValueError("Do not pad or omit final-fit clips across replicas")
     qwen = args.candidate in {"Q-X", "ASR2"}
     initial_weights = None
     if qwen:
@@ -349,7 +370,8 @@ def train(args):
     model.gradient_checkpointing_enable(
         gradient_checkpointing_kwargs={"use_reentrant": False}
     )
-    processor.save_pretrained(output / "processor")
+    if parallel.primary:
+        processor.save_pretrained(output / "processor")
     parameters = [p for p in model.parameters() if p.requires_grad]
     optimizer = (
         torch.optim.AdamW(
@@ -391,6 +413,7 @@ def train(args):
         "learning_rate": lr,
         "batch_size": batch_size,
         "effective_batch": effective_batch,
+        "world_size": parallel.world_size,
         "optimizer": optimizer_name,
         "scheduler": "cosine-5pct-warmup" if fallback else "linear-10pct-warmup",
         "augmentation": not fallback,
@@ -410,41 +433,56 @@ def train(args):
             "\n".join(sorted({r["source_id"] for r in dev})).encode()
         ).hexdigest(),
     }
-    atomic_json(output / "identity.json", identity)
-    print(json.dumps(identity), flush=True)
+    if parallel.primary:
+        atomic_json(output / "identity.json", identity)
+        print(json.dumps(identity), flush=True)
     best, step, skipped, smoke_done = float("inf"), 0, 0, False
     coverage = {"encoder": False, "decoder": False}
     required_coverage = {"decoder"} if args.candidate == "ASR2" else set(coverage)
     model.train()
+    training_model = parallel.wrap(model)
+    # Keep the same global order on both replicas despite different augmentations.
+    order_rng = random.Random(2026) if parallel.world_size > 1 else random
     optimizer.zero_grad(set_to_none=True)
     for epoch in range(1, args.epochs + 1):
-        random.shuffle(train_rows)
+        order_rng.shuffle(train_rows)
         for start in range(0, len(train_rows), effective_batch):
-            if time.monotonic() - started > args.max_seconds:
-                atomic_json(
-                    output / "budget-stop.json",
-                    {
-                        "epoch": epoch,
-                        "step": step,
-                        "elapsed": time.monotonic() - started,
-                        "best_cer": best if math.isfinite(best) else None,
-                    },
-                )
+            if parallel.flag(time.monotonic() - started > args.max_seconds):
+                if parallel.primary:
+                    atomic_json(
+                        output / "budget-stop.json",
+                        {
+                            "epoch": epoch,
+                            "step": step,
+                            "elapsed": time.monotonic() - started,
+                            "best_cer": best if math.isfinite(best) else None,
+                        },
+                    )
                 return
             chunk = train_rows[start : start + effective_batch]
+            from v22_asr_parallel import partition
+
+            local_chunk = partition(chunk, parallel.rank, parallel.world_size)
             losses = []
-            for offset in range(0, len(chunk), batch_size):
-                micro = chunk[offset : offset + batch_size]
+            for offset in range(0, len(local_chunk), batch_size):
+                micro = local_chunk[offset : offset + batch_size]
                 batch = {k: v.cuda() for k, v in collate(micro).items()}
                 # Full FP32 parameters and gradients already occupy about 12 GB
                 # for large Whisper. Do not retain another FP16 weight copy
                 # across checkpointed layers and accumulation microbatches.
-                with torch.autocast("cuda", dtype=torch.float16, cache_enabled=False):
-                    loss = model(**batch).loss
-                if not torch.isfinite(loss):
-                    raise FloatingPointError("Non-finite ASR training loss")
-                losses.append(float(loss.detach()))
-                scaler.scale(loss * len(micro) / len(chunk)).backward()
+                with parallel.accumulation(
+                    training_model, offset + batch_size >= len(local_chunk)
+                ):
+                    with torch.autocast(
+                        "cuda", dtype=torch.float16, cache_enabled=False
+                    ):
+                        loss = training_model(**batch).loss
+                    if not torch.isfinite(loss):
+                        raise FloatingPointError("Non-finite ASR training loss")
+                    losses.append(float(loss.detach()))
+                    # DDP averages ranks; recover the original global-batch weight.
+                    weight = len(micro) * parallel.world_size / len(chunk)
+                    scaler.scale(loss * weight).backward()
             scaler.unscale_(optimizer)
             for name, p in (
                 []
@@ -480,27 +518,37 @@ def train(args):
                 "gradient_coverage": coverage,
                 "peak_gib": torch.cuda.max_memory_allocated() / 1024**3,
             }
-            if step % 10 == 0:
+            if step % 10 == 0 and parallel.primary:
                 atomic_json(output / "progress.json", progress)
                 print(json.dumps(progress), flush=True)
-            if not smoke_done and elapsed >= args.smoke_seconds and step >= 2:
-                smoke = evaluate(
-                    model,
-                    processor,
-                    collate,
-                    dev[:8],
-                    output / "smoke-transcripts.jsonl",
-                    qwen,
-                )
-                if not all(coverage[k] for k in required_coverage) or smoke["empty"]:
-                    raise ValueError(
-                        "Smoke failed encoder/decoder gradients or non-empty decoding"
+            if parallel.flag(
+                not smoke_done and elapsed >= args.smoke_seconds and step >= 2
+            ):
+                if parallel.primary:
+                    smoke = evaluate(
+                        model,
+                        processor,
+                        collate,
+                        dev[:8],
+                        output / "smoke-transcripts.jsonl",
+                        qwen,
                     )
-                atomic_json(
-                    output / "smoke.json", {"passed": True, **progress, **smoke}
-                )
+                    if (
+                        not all(coverage[k] for k in required_coverage)
+                        or smoke["empty"]
+                    ):
+                        raise ValueError(
+                            "Smoke failed encoder/decoder gradients or non-empty decoding"
+                        )
+                    atomic_json(
+                        output / "smoke.json", {"passed": True, **progress, **smoke}
+                    )
+                parallel.barrier()
                 smoke_done = True
         if not evaluation_epoch(args.mode, epoch, args.epochs):
+            continue
+        if not parallel.primary:
+            parallel.barrier()
             continue
         metric = evaluate(
             model,
@@ -523,15 +571,18 @@ def train(args):
             )
             processor.save_pretrained(output / "best")
             atomic_json(output / "best.json", {**identity, **metric})
-    atomic_json(
-        output / "complete.json",
-        {
-            "epochs": args.epochs,
-            "best_cer": best,
-            "elapsed": time.monotonic() - started,
-            "smoke_passed": smoke_done,
-        },
-    )
+        parallel.barrier()
+    if parallel.primary:
+        atomic_json(
+            output / "complete.json",
+            {
+                "epochs": args.epochs,
+                "best_cer": best,
+                "elapsed": time.monotonic() - started,
+                "smoke_passed": smoke_done,
+            },
+        )
+    parallel.barrier()
 
 
 def main():
@@ -548,6 +599,9 @@ def main():
     parser.add_argument("--crossfit-base-only", action="store_true")
     parser.add_argument("--epochs", type=int, default=8)
     parser.add_argument("--batch-size", type=int)
+    parser.add_argument("--world-size", type=int, choices=[1, 2], default=1)
+    parser.add_argument("--rank", type=int, choices=[0, 1], default=0)
+    parser.add_argument("--rendezvous")
     parser.add_argument("--lr-multiplier", type=float, default=1.0)
     parser.add_argument("--smoke-seconds", type=float, default=600)
     parser.add_argument("--max-seconds", type=float, default=13500)

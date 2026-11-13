@@ -97,13 +97,23 @@ def validate(recipe, mode, seconds):
     effective = 8 if recipe["candidate"] == "ASR2" else 16
     if type(batch) is not int or batch < 1 or effective % batch:
         raise ValueError("Microbatch must preserve the selected effective batch")
+    world_size = recipe.get("world_size", 1)
+    if type(world_size) is not int or world_size not in (1, 2):
+        raise ValueError("Require one or two training replicas")
+    if world_size == 2 and (
+        mode != "final"
+        or not recipe["candidate"].startswith("W-")
+        or effective % (batch * world_size)
+    ):
+        raise ValueError("Two replicas require a final Whisper fit and global batch 16")
 
 
 def commands(root, recipe, mode, output, seconds):
     validate(recipe, mode, seconds)
     root, output = Path(root), Path(output)
     candidate = recipe["candidate"]
-    folds = (0, 1) if mode == "crossfit" else (None,)
+    world_size = recipe.get("world_size", 1)
+    folds = (0, 1) if mode == "crossfit" else (None,) * world_size
     result = []
     for gpu, fold in enumerate(folds):
         name = f"fold{fold}" if fold is not None else "final"
@@ -132,6 +142,17 @@ def commands(root, recipe, mode, output, seconds):
             command += ["--fold", str(fold)]
         if "batch_size" in recipe:
             command += ["--batch-size", str(recipe["batch_size"])]
+        if world_size > 1:
+            command += [
+                "--world-size",
+                str(world_size),
+                "--rank",
+                str(gpu),
+                "--rendezvous",
+                (output / "final-rendezvous").resolve().as_uri(),
+            ]
+            if gpu:
+                name += f"-rank{gpu}"
         if candidate in {"Q-X", "ASR2"}:
             command += [
                 "--qwen-model",
@@ -266,6 +287,8 @@ def run(root, seconds):
             )
             running.append((name, process, log))
         while any(p.poll() is None for _, p, _ in running):
+            if any(p.poll() not in (None, 0) for _, p, _ in running):
+                raise RuntimeError("A training process failed; stop its paired process")
             if time.monotonic() >= deadline:
                 raise TimeoutError("Preserve partial fold outputs; no partial delivery")
             for name, _, _ in running:
@@ -278,7 +301,8 @@ def run(root, seconds):
         (output / "processes.json").write_text(json.dumps(codes))
         if any(codes.values()):
             raise RuntimeError("A fixed-epoch follow-up failed; inspect retained logs")
-        require_completion(output, codes, recipe["epochs"])
+        names = codes if mode == "crossfit" else ("final",)
+        require_completion(output, names, recipe["epochs"])
         if mode == "final":
             from v22_asr_sanity import MANIFEST, verify
 
@@ -350,6 +374,7 @@ def prepare(repo, parent, recipe, mode, output, seconds, *, public_root=None):
         name: (repo / name).read_bytes()
         for name in (
             "scripts/v22_asr_train.py",
+            "scripts/v22_asr_parallel.py",
             "scripts/v22_asr_followup.py",
             "scripts/v22_asr_notebook.py",
             "scripts/v22_asr_export.py",

@@ -69,6 +69,7 @@ def prepare(repo, data, pins, job, candidates, seconds=10800):
     shutil.copytree(data, bundle / "data", copy_function=os.link)
     for name in [
         "scripts/v22_asr_train.py",
+        "scripts/v22_asr_parallel.py",
         "scripts/v22_asr_notebook.py",
         "scripts/train_asr_lora_cuda.py",
         "scripts/export_completed_asr_lora.py",
