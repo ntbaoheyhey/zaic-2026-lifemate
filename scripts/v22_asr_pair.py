@@ -262,6 +262,7 @@ def run_commands(runs, environment, deadline, output):
 def run(plan, stage, started):
     from v20_g1_evaluate import evaluation_rows, verify_fit_checkpoint
     from v20_model_download import download_model
+    from v22_asr_eval_export import export_for_eval
     from v208_g1_eval_worker import locate_training, stage_asr
 
     if (
@@ -284,17 +285,12 @@ def run(plan, stage, started):
     download_model(plan["model"], base, min(deadline - 2400, time.monotonic() + 900))
     verify_fit_checkpoint(training, base, spec)
     evaluation_rows(stage / "g1-evaluation", "audio", spec)
-    candidate = source
-    if selected["kind"] == "qwen":
-        candidate = stage / "candidate-asr"
-        qwen_merge(control, source, candidate)
+    candidate = work / "asr-eval" / selected["name"]
+    exported = export_for_eval(source, selected, candidate, qwen_base=control)
     receipt = {
         "asr_candidate": selected,
-        "checkpoint_sha256": {
-            str(p.relative_to(source)): digest(p)
-            for p in source.rglob("*")
-            if p.is_file()
-        },
+        "checkpoint_sha256": exported["checkpoint_sha256"],
+        "inference_export_sha256": digest(candidate / "export.json"),
         "spec_sha256": digest(stage / "spec.json"),
         "single_gpu_per_process": True,
         "asr_mode": "sample-batched",
@@ -304,16 +300,11 @@ def run(plan, stage, started):
     runs = commands(stage, training, base, control, candidate, selected, work)
     if second := plan.get("asr_second"):
         source2 = locate_candidate(inputs, second)
-        candidate2 = source2
-        if second["kind"] == "qwen":
-            candidate2 = stage / "second-asr"
-            qwen_merge(control, source2, candidate2)
+        candidate2 = work / "asr-eval" / second["name"]
+        exported2 = export_for_eval(source2, second, candidate2, qwen_base=control)
         receipt["asr_second"] = second
-        receipt["second_checkpoint_sha256"] = {
-            str(p.relative_to(source2)): digest(p)
-            for p in source2.rglob("*")
-            if p.is_file()
-        }
+        receipt["second_checkpoint_sha256"] = exported2["checkpoint_sha256"]
+        receipt["second_inference_export_sha256"] = digest(candidate2 / "export.json")
         (work / "pair-provenance.json").write_text(json.dumps(receipt, indent=2) + "\n")
         gpu, _, command = commands(
             stage, training, base, control, candidate2, second, work
