@@ -222,6 +222,65 @@ class SpokenTasksTests(unittest.TestCase):
                 self.assertFalse(self.g.safe_noise(row, conf, 1000000))
                 self.assertNotIn("audio_text_asr", row)
 
+    def test_missing_slot_variants_name_the_blocked_tool_and_replay_without_effect(
+        self,
+    ):
+        variants = {
+            "parking": (
+                "parking.reserve",
+                "from_time",
+                "Đặt bãi {place} trong {q} giờ, chưa biết lúc bắt đầu.",
+            ),
+            "train_bus_tickets": (
+                "train_bus_tickets.search",
+                "date",
+                "Mình muốn đi từ {origin} tới {destination}, chưa chọn ngày đi.",
+            ),
+            "translator": (
+                "translator.translate",
+                "text",
+                "Dịch sang tiếng Anh, mình chưa gửi đoạn cần dịch.",
+            ),
+            "grocery": (
+                "grocery.add_to_cart",
+                "product_id",
+                "Cho {q} hộp vào giỏ đi chợ, mình chưa chọn món.",
+            ),
+        }
+        for app, (tool, slot, text) in variants.items():
+            banks = copy.deepcopy(self.banks)
+            banks[app]["ask_variants"] = [
+                {"tool": tool, "slot": slot, "phrases": [text] * 20}
+            ]
+            found = []
+            for seed in range(1600000, 1600020):
+                row = self.s.make_row(
+                    self.catalog,
+                    banks,
+                    app,
+                    "ask",
+                    "syn-c-c99-000003",
+                    seed,
+                    self.templates,
+                )
+                if row["meta"].get("ask_variant"):
+                    found.append(row)
+                    self.assertEqual(
+                        row["label"]["tool_calls"],
+                        [
+                            {
+                                "name": "sys.ask_missing_info",
+                                "arguments": {"tool_name": tool, "params": [slot]},
+                            }
+                        ],
+                    )
+                    self.assertTrue(self.v.worker((row, "teammate"))["pass"])
+                    if slot == "from_time":
+                        self.assertNotIn("ngày", row["audio_text"])
+                    if slot == "date":
+                        self.assertNotRegex(row["audio_text"], r"\d{1,2}/\d{1,2}")
+            self.assertTrue(found, app)
+
 
 if __name__ == "__main__":
     unittest.main()

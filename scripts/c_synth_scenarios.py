@@ -158,6 +158,15 @@ def banks_at(path):
         for group in (bank["tools"], bank["families"], bank.get("missing_slots", {})):
             if any(len(set(v)) < 20 for v in group.values()):
                 raise ValueError("Every tool/family needs 20 distinct phrasings")
+        for variant in bank.get("ask_variants", []):
+            if (
+                variant["tool"] not in bank["tools"]
+                or not variant["slot"]
+                or len(set(variant["phrases"])) < 20
+            ):
+                raise ValueError(
+                    "Every missing-slot variant needs a tool, slot and 20 phrasings"
+                )
     return banks
 
 
@@ -932,6 +941,16 @@ def make_row(
         missing_phrasings = bank.get("missing_slots", {}).get(slot)
         if missing_phrasings:
             wrapper["missing"] = rng.choice(missing_phrasings).format(**missing_fields)
+        variants = bank.get("ask_variants", [])
+        if variants and rng.random() < 0.5:
+            variant = rng.choice(variants)
+            target, slot = variant["tool"], variant["slot"]
+            if slot not in SPECS[target]["parameters"].get("required", []):
+                raise ValueError(
+                    "A missing-slot variant must name a required tool argument"
+                )
+            wrapper["missing"] = rng.choice(variant["phrases"]).format(**fields)
+            row["meta"]["ask_variant"] = "required_slot_omitted"
         calls = [call("sys.ask_missing_info", tool_name=target, params=[slot])]
         row["meta"]["contrast"] = "missing_slot_ask"
         row["meta"]["missing_slot"] = slot
