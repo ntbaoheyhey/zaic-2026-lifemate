@@ -71,13 +71,16 @@ def resumed_state(config, saved):
 
         return resume_synth_state(config, state)
     transition = config.get("noisy_pool_transition", {})
+    source_arm = transition.get("from_arm", config["arm"])
     if (
         transition.get("to_fingerprint") != expected
         or state["fingerprint"] != transition.get("from_fingerprint")
         or {k: state[k] for k in ("epoch", "cursor", "sources_seen")}
         != transition.get("from_position")
-        or fingerprint(config["arm"], transition.get("from_pool_pins", {}))
+        or fingerprint(source_arm, transition.get("from_pool_pins", {}))
         != state["fingerprint"]
+        or {k: v for k, v in source_arm.items() if k != "seed"}
+        != {k: v for k, v in config["arm"].items() if k != "seed"}
     ):
         raise ValueError("Exact resume requires the same arm and input hashes")
     state.update(transition["to_position"], fingerprint=expected)
