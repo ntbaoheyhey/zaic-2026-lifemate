@@ -370,6 +370,11 @@ def restore_checkpoint(path, args, plan):
                         "group": group,
                     }
                 )
+                if row["meta"].get("candidate_choice"):
+                    pending[-1].update(
+                        kind="candidate_choice",
+                        fixture_id=row["meta"]["fixture_source_id"],
+                    )
     return rows, attempt, pending
 
 
@@ -487,6 +492,23 @@ def generate(args):
                 paired=bool(pair) or family in ("ask", "history_correction"),
                 target_tool=target_tool,
             )
+            choice_pair = pair and pair.get("kind") == "candidate_choice"
+            if getattr(args, "candidate_choice", False) and (
+                (family == "ask" and banks[app].get("candidate_choice")) or choice_pair
+            ):
+                from c_synth_disambiguation import make_row
+
+                row = make_row(
+                    CATALOG,
+                    banks,
+                    app,
+                    sid,
+                    pair["seed"] if choice_pair else seed,
+                    templates,
+                    specified=bool(choice_pair),
+                    fixture_sid=pair["fixture_id"] if choice_pair else sid,
+                    wording_seed=seed,
+                )
             if (
                 getattr(args, "date_corrections", False)
                 and family == "history_correction"
@@ -514,7 +536,7 @@ def generate(args):
 
                 row = make_row(CATALOG, banks, app, sid, seed, templates)
             if args.richer_context:
-                enrich_context(row, CATALOG, banks, seed)
+                enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
                 args.clarifications
                 and family == "history_correction"
@@ -524,7 +546,7 @@ def generate(args):
                 from c_synth_clarifications import clarify
 
                 clarify(row, banks[app], seed)
-            if pair and retry == 0:
+            if pair and (retry == 0 or choice_pair):
                 row["meta"]["contrast_group"] = pair["group"]
             result = worker((row, "teammate"))
             if not result["pass"]:
@@ -547,6 +569,11 @@ def generate(args):
                 group = "contrast-" + sid
                 row["meta"]["contrast_group"] = group
                 pending.append({"app": app, "seed": seed, "group": group})
+                if row["meta"].get("candidate_choice"):
+                    pending[-1].update(
+                        kind="candidate_choice",
+                        fixture_id=row["meta"]["fixture_source_id"],
+                    )
             break
         else:
             checkpoint(out / "checkpoint.jsonl", rows)
@@ -649,6 +676,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--candidate-choice",
+        action="store_true",
+        help="Pair ambiguous search results with a fully specified grounded action",
+    )
     p.add_argument(
         "--resume-from",
         type=Path,

@@ -164,19 +164,30 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        choice = bank.get("candidate_choice")
+        if choice and (
+            len(set(choice.get("phrases", []))) < 20 or not choice.get("logic_words")
+        ):
+            raise ValueError(
+                "Candidate choices require twenty phrases and protected logic"
+            )
         executed = bank.get("executed_history")
         if executed and (
             len(set(executed.get("answers", []))) < 20
             or not executed.get("completed_reply")
             or not executed.get("logic_words")
         ):
-            raise ValueError("Executed history requires twenty answers and protected logic")
+            raise ValueError(
+                "Executed history requires twenty answers and protected logic"
+            )
         exclusions = bank.get("list_exclusions")
         if exclusions and (
             len(set(exclusions.get("phrases", []))) < 20
             or not exclusions.get("logic_words")
         ):
-            raise ValueError("List exclusions require twenty phrases and protected logic")
+            raise ValueError(
+                "List exclusions require twenty phrases and protected logic"
+            )
         date_corrections = bank.get("date_corrections")
         if date_corrections and any(
             len(set(date_corrections[key])) < 20 for key in ("pending", "answers")
@@ -188,7 +199,9 @@ def banks_at(path):
             or sum(len(set(v)) for v in temporal["clock"].values()) < 20
             or len(temporal["weekdays"]) != 7
         ):
-            raise ValueError("Spoken time requires twenty clock forms and seven weekdays")
+            raise ValueError(
+                "Spoken time requires twenty clock forms and seven weekdays"
+            )
         clarification = bank.get("clarification")
         if clarification and (
             clarification.get("tool") not in bank["tools"]
@@ -199,7 +212,9 @@ def banks_at(path):
                 for key in ("requests", "answers")
             )
         ):
-            raise ValueError("Clarifications need a tool, slot and 20 request/answer forms")
+            raise ValueError(
+                "Clarifications need a tool, slot and 20 request/answer forms"
+            )
         for group in (bank["tools"], bank["families"], bank.get("missing_slots", {})):
             if any(len(set(v)) < 20 for v in group.values()):
                 raise ValueError("Every tool/family needs 20 distinct phrasings")
@@ -212,8 +227,7 @@ def banks_at(path):
         if any(len(set(v)) < 20 for v in bank.get("mixed_actions", {}).values()):
             raise ValueError("Every mixed follow-up needs 20 phrasings")
         if bank.get("quantity_corrections") and (
-            len(set(bank["quantity_corrections"])) < 20
-            or not bank.get("quantity_unit")
+            len(set(bank["quantity_corrections"])) < 20 or not bank.get("quantity_unit")
         ):
             raise ValueError("Quantity corrections need 20 phrasings and a unit")
         for variant in bank.get("ask_variants", []):
@@ -723,8 +737,7 @@ def make_row(
     fields = spoken_fields(v, g, rng, relative=family == "date_time")
     if family == "date_time" and app == "grocery":
         g["args"]["delivery_time"] = (
-            v["day"].isoformat()
-            + f"T{v['hour']:02d}:{v.get('minute', 0):02d}:00+07:00"
+            v["day"].isoformat() + f"T{v['hour']:02d}:{v.get('minute', 0):02d}:00+07:00"
         )
         fields["delivery"] = f", vào {fields['when']}"
 
@@ -1227,7 +1240,9 @@ def make_row(
     row["label"]["tool_results"] = results
     row["state_hash_final"] = env.get_state_hash()
     row["meta"]["target_tool"] = target
-    row["meta"]["locked_spoken_slots"] = [
-        str(value) for key, value in fields.items() if key not in {"today", "day"}
-    ] + mixed_slots + correction_slots
+    row["meta"]["locked_spoken_slots"] = (
+        [str(value) for key, value in fields.items() if key not in {"today", "day"}]
+        + mixed_slots
+        + correction_slots
+    )
     return row

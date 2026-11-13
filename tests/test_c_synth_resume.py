@@ -58,6 +58,17 @@ class ResumeTests(unittest.TestCase):
         _, _, pending = self.restore(rows, ["ask", "lookup_act", "single"])
         self.assertEqual(pending, [])
 
+    def test_ambiguous_search_keeps_shared_fixture_identity_on_resume(self):
+        row = self.row(7, "ask", 2700007)
+        row["meta"].update(
+            contrast_group="contrast-ambiguous",
+            candidate_choice=True,
+            fixture_source_id=row["id"],
+        )
+        _, _, pending = self.restore([row], ["ask", "lookup_act"])
+        self.assertEqual(pending[0]["kind"], "candidate_choice")
+        self.assertEqual(pending[0]["fixture_id"], row["id"])
+
     def test_foreign_seed_namespace_duplicate_and_family_fail_closed(self):
         original = self.row(7, "ask", 2700007)
         for key, value in (
