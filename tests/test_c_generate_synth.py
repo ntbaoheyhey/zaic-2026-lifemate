@@ -1,0 +1,151 @@
+"""Independent correctness checks for the CPU U2 spoken extension."""
+
+import copy
+import importlib
+import random
+import unittest
+from pathlib import Path
+
+
+class SpokenTasksTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(__file__).resolve().parents[1]
+        if not (cls.root / "outputs/handoff/v22/synth/pack-v1/synthlib.py").exists():
+            raise unittest.SkipTest("Optional C pack absent")
+        cls.s = importlib.import_module("c_synth_scenarios")
+        cls.g = importlib.import_module("c_generate_synth")
+        cls.v = importlib.import_module("validate_synth")
+        cls.i = importlib.import_module("c_synth_intake")
+        cls.banks = cls.s.banks_at(cls.root / "work/c-synth/banks")
+        cls.catalog = importlib.import_module("synthlib").CATALOG
+        cls.templates = cls.s.blueprints(cls.catalog)
+
+    def row(self, app, family, seed=1045600):
+        return self.s.make_row(
+            self.catalog,
+            self.banks,
+            app,
+            family,
+            "syn-c-c99-000001",
+            seed,
+            self.templates,
+            paired=True,
+        )
+
+    def test_all_tools_and_behaviours_replay(self):
+        tools = set()
+        for i in range(1200):
+            app = self.s.APPS[i % 11]
+            family = list(self.s.FAMILIES)[(i // 11) % 9]
+            if family == "date_time":
+                app = self.s.DATE_APPS[i % 4]
+            row = self.row(app, family, 1040000 + i)
+            outcome = self.v.worker((row, "teammate"))
+            self.assertTrue(outcome["pass"], (app, family, outcome))
+            tools.update(c["name"] for c in row["label"]["tool_calls"])
+        expected = {t for b in self.banks.values() for t in b["tools"]}
+        self.assertTrue(expected <= tools, expected - tools)
+
+    def test_known_history_missing_slot_and_unknown_id_contrasts(self):
+        for app in (
+            "grocery",
+            "pantry",
+            "event_tickets",
+            "parking",
+            "train_bus_tickets",
+        ):
+            known = self.row(app, "history_correction")
+            unknown = self.row(app, "lookup_act")
+            missing = self.row(app, "ask")
+            self.assertEqual(
+                known["label"]["tool_calls"], unknown["label"]["tool_calls"][-1:]
+            )
+            self.assertEqual(
+                missing["label"]["tool_calls"][0]["name"], "sys.ask_missing_info"
+            )
+            self.assertTrue(known["history"][1]["tool_results"])
+            self.assertGreater(
+                len(unknown["label"]["tool_calls"]), len(known["label"]["tool_calls"])
+            )
+
+    def test_conditions_include_failure_without_write(self):
+        for app in (
+            "grocery",
+            "recipes",
+            "parking",
+            "pantry",
+            "train_bus_tickets",
+            "event_tickets",
+        ):
+            decisions = set()
+            for seed in range(1050000, 1050020):
+                row = self.row(app, "conditions", seed)
+                decision = row["meta"]["condition_decision"]
+                decisions.add(decision)
+                self.assertEqual(len(row["label"]["tool_calls"]), 2 if decision else 1)
+            self.assertEqual(decisions, {False, True})
+
+    def test_wording_mutations_do_not_change_solver(self):
+        row = self.row("parking", "date_time")
+        banks = copy.deepcopy(self.banks)
+        banks["parking"]["tools"]["parking.reserve"] = [
+            "Different wording {q} {place} {when}"
+        ] * 20
+        changed = self.s.make_row(
+            self.catalog,
+            banks,
+            "parking",
+            "date_time",
+            row["id"],
+            1045600,
+            self.templates,
+            paired=True,
+        )
+        self.assertNotEqual(row["audio_text"], changed["audio_text"])
+        self.assertEqual(row["label"], changed["label"])
+        self.assertEqual(row["state_hash_final"], changed["state_hash_final"])
+
+    def test_bit_distance_matches_dynamic_programming(self):
+        rng = random.Random(4)
+        for _ in range(250):
+            a = "".join(rng.choices("abcđỡ", k=rng.randrange(25)))
+            b = "".join(rng.choices("abcđỡ", k=rng.randrange(25)))
+            self.assertEqual(
+                self.g.bit_distance(a, b), self.g.apply_confusions.distance(a, b)
+            )
+
+    def test_noise_cannot_introduce_temporal_or_negation_slots(self):
+        row = self.row("parking", "date_time")
+        conf = {
+            "patterns": [
+                {"from": "giờ", "to": "tháng", "weight": 100},
+                {"from": "", "to": "không", "left_context": "đặt", "weight": 100},
+            ]
+        }
+        self.assertFalse(self.g.safe_noise(row, conf, 1000000))
+        self.assertNotIn("audio_text_asr", row)
+
+    def test_scenario_dedupe_ignores_id_renaming(self):
+        row = self.row("grocery", "lookup_act")
+        other = copy.deepcopy(row)
+        text = self.i.canonical(other).replace("syn-c-c99-000001", "syn-s1-111111")
+        other = __import__("json").loads(text)
+        self.assertEqual(self.i.scenario_key(row), self.i.scenario_key(other))
+        kept, rejected = self.i.filter_candidates(
+            [other], [row], (set(), set(), set(), set()), set()
+        )
+        self.assertFalse(kept)
+        self.assertTrue(rejected)
+
+    def test_noise_does_not_insert_inside_literal_content(self):
+        row = self.row("translator", "single")
+        conf = {
+            "patterns": [{"from": "", "to": "ạ", "left_context": "theo", "weight": 100}]
+        }
+        self.assertFalse(self.g.safe_noise(row, conf, 1000001))
+        self.assertNotIn("audio_text_asr", row)
+
+
+if __name__ == "__main__":
+    unittest.main()

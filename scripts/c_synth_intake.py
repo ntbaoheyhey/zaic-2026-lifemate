@@ -114,10 +114,24 @@ def holdout(rows, count=100, seed=""):
         allocation[app] += 1
     held = set()
     for app, group in sorted(groups.items()):
+        # Keep clean/noisy parents AND paired contrast scenarios in one split.
+        units = defaultdict(list)
+        for row in group:
+            units[row.get("meta", {}).get("contrast_group", row["id"])].append(row)
         ordered = sorted(
-            group, key=lambda r: hashlib.sha256((seed + r["id"]).encode()).hexdigest()
+            units, key=lambda k: hashlib.sha256((seed + k).encode()).hexdigest()
         )
-        held.update(r["id"] for r in ordered[: allocation[app]])
+        choices = {0: []}
+        for key in ordered:
+            size = len(units[key])
+            for used, chosen in list(choices.items()):
+                if used + size <= allocation[app]:
+                    choices.setdefault(used + size, chosen + [key])
+        if allocation[app] not in choices:
+            raise ValueError(
+                "Cannot satisfy app-stratified holdout without splitting a contrast group"
+            )
+        held.update(r["id"] for key in choices[allocation[app]] for r in units[key])
     return [r for r in rows if r["id"] not in held], [
         r for r in rows if r["id"] in held
     ]
@@ -204,16 +218,82 @@ def reference_texts():
     return texts
 
 
-def filter_candidates(rows, previous, detector, references):
+def scenario_key(row):
+    """ID-renaming-invariant full environment and label duplicate key."""
+    state = row.get("environment", row.get("initial_state", {}))
+    actions = row.get("label", {}).get("tool_calls", row.get("reference_calls", []))
+    ids = {}
+
+    def inventory(v):
+        if isinstance(v, dict):
+            if isinstance(v.get("id"), str):
+                ids.setdefault(v["id"], f"entity-{len(ids)}")
+            for child in v.values():
+                inventory(child)
+        elif isinstance(v, list):
+            for child in v:
+                inventory(child)
+
+    inventory(state)
+
+    def rename(v):
+        if isinstance(v, str):
+            return ids.get(v, v)
+        if isinstance(v, list):
+            return [rename(x) for x in v]
+        if isinstance(v, dict):
+            return {k: rename(x) for k, x in v.items()}
+        return v
+
+    return hashlib.sha256(
+        canonical(rename({"environment": state, "calls": actions})).encode()
+    ).hexdigest()
+
+
+def reference_scenarios():
+    manifest = BASE.parent / "v20/g2-accepted-assembly-04/manifest.json"
+    result = set()
+    if not manifest.exists():
+        raise ValueError("Missing REPLAY assembly04 manifest")
+    for name, pin in json.loads(manifest.read_text())["assets_sha256"].items():
+        if not name.endswith("tasks.json"):
+            continue
+        path = ROOT / name
+        if sha(path) != pin:
+            raise ValueError("REPLAY tasks pin changed")
+        for task in json.loads(path.read_text()):
+            result.add(scenario_key(task))
+    return result
+
+
+def filter_candidates(rows, previous, detector, references, scenarios=()):
     prior_ids = {r["id"] for r in previous}
-    prior_text = {normalize(r["audio_text"]) for r in previous}
+    prior_scenarios = {scenario_key(r) for r in previous} | set(scenarios)
+    within_scenarios = set()
+    prior_text = {
+        normalize(r[key])
+        for r in previous
+        for key in ("audio_text", "audio_text_asr")
+        if r.get(key)
+    }
+    within_text = set()
     filtered, rejects = [], []
     for row in rows:
         text = normalize(row["audio_text"])
+        views = {text}
+        if row.get("audio_text_asr"):
+            views.add(normalize(row["audio_text_asr"]))
         reason = leak_reason(row, detector)
-        if not reason and (row["id"] in prior_ids or text in prior_text):
+        if not reason and (row["id"] in prior_ids or views & prior_text):
             reason = "PRIOR_BATCH_DUPLICATE"
-        if not reason and text in references:
+        if not reason and views & within_text:
+            reason = "WITHIN_BATCH_VIEW_DUPLICATE"
+        if not reason and (
+            scenario_key(row) in prior_scenarios
+            or scenario_key(row) in within_scenarios
+        ):
+            reason = "LABEL_INITIAL_STATE_DUPLICATE"
+        if not reason and views & references:
             reason = "TRAINING_POOL_DUPLICATE"
         if not reason and any(
             len(set(text.split()) & set(old.split()))
@@ -227,6 +307,8 @@ def filter_candidates(rows, previous, detector, references):
             rejects.append({"id": row["id"], "reason": reason})
         else:
             filtered.append(row)
+            within_scenarios.add(scenario_key(row))
+            within_text.update(views)
     return filtered, rejects
 
 
@@ -241,8 +323,8 @@ def stage(args):
         2026, 11, 15, 8, tzinfo=ZoneInfo("Asia/Ho_Chi_Minh")
     ):
         raise ValueError("C12 cutoff reached; do not start a new batch")
-    if not re.fullmatch(r"b\d{2,}", args.batch):
-        raise ValueError("Batch name must be bNN")
+    if not re.fullmatch(r"[bc]\d{2,}", args.batch):
+        raise ValueError("Batch name must be bNN or cNN")
     if sha(args.input) != args.sha256.lower():
         raise ValueError("Teammate checksum mismatch")
     target = SYNTH / "staged" / args.batch
@@ -276,6 +358,9 @@ def stage(args):
         if result["pass"]:
             candidate = row if args.format == "teammate" else row["validation_row"]
             if candidate["id"] not in {r["id"] for r in accepted}:
+                candidate.setdefault("meta", {})["source"] = (
+                    "C" if args.batch.startswith("c") else "S1"
+                )
                 accepted.append(candidate)
     detector = local_forbidden()
     previous = [
@@ -284,7 +369,7 @@ def stage(args):
         for r in load_rows(path)
     ]
     filtered, extra_rejects = filter_candidates(
-        accepted, previous, detector, reference_texts()
+        accepted, previous, detector, reference_texts(), reference_scenarios()
     )
     target.mkdir(parents=True)
     (target / "source.jsonl").write_bytes(payload)
@@ -314,9 +399,12 @@ def stage(args):
     ]
     receipt = {
         "batch": args.batch,
+        "source": "C" if args.batch.startswith("c") else "S1",
         "time": now(),
         "input_sha256": args.sha256.lower(),
-        "checksum_verified_against": "teammate message or manifest supplied via --sha256",
+        "checksum_verified_against": "C generation receipt"
+        if args.batch.startswith("c")
+        else "teammate message or manifest supplied via --sha256",
         "input_name": args.input.name,
         "validation_pins": validation_pins(),
         "source_sha256": sha(target / "source.jsonl"),
@@ -346,8 +434,8 @@ def stage(args):
 
 
 def finalize(args):
-    if not re.fullmatch(r"b\d{2,}", args.batch):
-        raise ValueError("Batch name must be bNN")
+    if not re.fullmatch(r"[bc]\d{2,}", args.batch):
+        raise ValueError("Batch name must be bNN or cNN")
     target = SYNTH / "staged" / args.batch
     if (target / "final.json").exists():
         entry = json.loads((target / "final.json").read_text())
@@ -437,6 +525,7 @@ def finalize(args):
     clean = sum(r["kind"] == "program" for r in converted)
     entry = {
         "batch": args.batch,
+        "source": "C" if args.batch.startswith("c") else "S1",
         "path": str(train_path.relative_to(ROOT)),
         "rows": len(converted),
         "clean": clean,
@@ -462,6 +551,16 @@ def finalize(args):
         "semantic_reject_ids": sorted(bad_ids),
         "accepted_sources": len(accepted_sources),
         "hold_has_validation_rows": True,
+        "row_sources": [
+            {
+                "id": r["id"],
+                "source": receipt.get("source", "S1"),
+                "view": r.get("view", "clean"),
+                "split": split,
+            }
+            for split, group in (("train", converted), ("hold", held_rows))
+            for r in group
+        ],
         "validation_pins_sha256": hashlib.sha256(
             canonical(receipt["validation_pins"]).encode()
         ).hexdigest(),
@@ -482,7 +581,11 @@ def finalize(args):
     log(
         f"{args.batch}: delivered {len(converted)} rows ({clean} clean, {len(converted) - clean} noisy); hold100; audit {correct}/20; leak pass."
     )
-    print(json.dumps(entry, ensure_ascii=False))
+    print(
+        json.dumps(
+            {k: v for k, v in entry.items() if k != "row_sources"}, ensure_ascii=False
+        )
+    )
 
 
 def main():

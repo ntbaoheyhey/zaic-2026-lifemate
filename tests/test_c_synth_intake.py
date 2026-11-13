@@ -27,6 +27,7 @@ class SynthIntakeTests(unittest.TestCase):
             row = copy.deepcopy(self.example)
             row["id"] = f"fixture-source-{i:04d}"
             row["audio_text"] = f"fixture request {i}"
+            row["environment"]["_meta"]["current_time"] = f"fixture-time-{i}"
             row["audio_text_asr"] = f"fixture noisy request {i}"
             row.setdefault("meta", {})["app"] = apps[i % len(apps)]
             rows.append(row)
@@ -103,6 +104,22 @@ class SynthIntakeTests(unittest.TestCase):
             },
         )
         return base, synth, target, rows
+
+    def test_noisy_view_is_deduped_against_train_and_prior_views(self):
+        rows = self.rows(3)
+        rows[1]["audio_text_asr"] = rows[0]["audio_text_asr"]
+        rows[2]["audio_text_asr"] = "known train utterance"
+        kept, rejected = self.m.filter_candidates(
+            rows[1:],
+            [rows[0]],
+            (set(), set(), set(), set()),
+            {"known train utterance"},
+        )
+        self.assertFalse(kept)
+        self.assertEqual(
+            {r["reason"] for r in rejected},
+            {"PRIOR_BATCH_DUPLICATE", "TRAINING_POOL_DUPLICATE"},
+        )
 
     def test_finalize_excludes_known_bad_and_keeps_noisy_twins_together(self):
         m = self.m
