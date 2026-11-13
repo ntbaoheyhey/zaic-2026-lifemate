@@ -164,6 +164,13 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        temporal = bank.get("spoken_time")
+        if temporal and (
+            set(temporal["clock"]) != {"exact", "half", "quarter_to"}
+            or sum(len(set(v)) for v in temporal["clock"].values()) < 20
+            or len(temporal["weekdays"]) != 7
+        ):
+            raise ValueError("Spoken time requires twenty clock forms and seven weekdays")
         clarification = bank.get("clarification")
         if clarification and (
             clarification.get("tool") not in bank["tools"]
@@ -480,7 +487,8 @@ def goal(app, tool, state, v, index=0):
         elif tool.endswith("reserve"):
             args = {
                 "lot_id": record["id"],
-                "from_time": v["day"].isoformat() + f"T{v['hour']:02d}:00:00+07:00",
+                "from_time": v["day"].isoformat()
+                + f"T{v['hour']:02d}:{v.get('minute', 0):02d}:00+07:00",
                 "hours": q,
             }
             reads = [call("parking.find", near=v["place"])]
@@ -597,6 +605,8 @@ def spoken_fields(v, g, rng, relative=False):
             daytext = {-1: "hôm qua", 0: "hôm nay", 1: "ngày mai", 2: "ngày mốt"}[delta]
         elif delta > 0:
             daytext = f"{num(delta, rng)} ngày nữa"
+    daytext = v.get("spoken_day", daytext)
+    clock = v.get("spoken_clock", f"{v['hour']} giờ")
     return {
         **v,
         **g["fields"],
@@ -604,7 +614,7 @@ def spoken_fields(v, g, rng, relative=False):
         "amount": str(v["amount"]),
         "price": str(v["price"]),
         "day": daytext,
-        "when": f"{v['hour']} giờ {daytext}",
+        "when": f"{clock} {daytext}",
         "side": "mua" if v["side"] == "buy" else "bán",
         "price_kind": "theo giá thị trường",
         "direction": "vượt" if v["direction"] == "above" else "xuống dưới",
@@ -644,6 +654,10 @@ def make_row(
     rng = random.Random(seed)
     state, ctx, v = fixture(templates or blueprints(catalog), app, sid, rng)
     bank = banks[app]
+    if family == "date_time" and bank.get("spoken_time"):
+        from c_synth_time import configure
+
+        v = configure(v, bank, seed)
     if family == "conditions" and bank.get("selection_phrases") and rng.random() < 0.6:
         from c_synth_selection import choice_row
 
@@ -691,7 +705,8 @@ def make_row(
     fields = spoken_fields(v, g, rng, relative=family == "date_time")
     if family == "date_time" and app == "grocery":
         g["args"]["delivery_time"] = (
-            v["day"].isoformat() + f"T{v['hour']:02d}:00:00+07:00"
+            v["day"].isoformat()
+            + f"T{v['hour']:02d}:{v.get('minute', 0):02d}:00+07:00"
         )
         fields["delivery"] = f", vào {fields['when']}"
 
@@ -736,6 +751,8 @@ def make_row(
             "read_uses": read_uses,
         },
     }
+    if "temporal_variant" in v:
+        row["meta"]["temporal_variant"] = v["temporal_variant"]
 
     def report(i, why):
         read_uses.append({"call": i, "purpose": "report", "explanation": why})
