@@ -25,6 +25,7 @@ class KagglePublicShardTests(unittest.TestCase):
             (data / "audio").mkdir(parents=True)
             (data / "zaic_tools").mkdir()
             (data / "zaic_tools/__init__.py").write_text("# synthetic runtime\n")
+            (data / "zaic_tools/.DS_Store").write_bytes(b"Finder metadata")
             rows = []
             for i in range(4):
                 sid = f"synthetic-{i}"
@@ -33,6 +34,7 @@ class KagglePublicShardTests(unittest.TestCase):
                 state = data / "public_test_environment" / sid / "state.json"
                 state.parent.mkdir(parents=True)
                 state.write_text('{"opaque":true}')
+                (state.parent / ".DS_Store").write_bytes(b"Finder metadata")
             (data / "public_test.jsonl").write_text(
                 "".join(json.dumps(row) + "\n" for row in rows)
             )
@@ -52,6 +54,8 @@ class KagglePublicShardTests(unittest.TestCase):
                     root / "source", root / "subset", ["synthetic-3", "synthetic-0"]
                 )
             self.assertEqual(subset["samples"], 2)
+            for prepared in ("shard", "full", "subset"):
+                self.assertEqual(list((root / prepared).rglob(".DS_Store")), [])
             self.assertEqual(
                 sorted(p.name for p in (root / "subset/public_test/audio").iterdir()),
                 ["0.wav", "3.wav"],

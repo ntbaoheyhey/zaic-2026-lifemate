@@ -96,14 +96,18 @@ def _prepare_public(root, output, index, selected_ids=None):
     shutil.copytree(
         source / "zaic_tools",
         target / "zaic_tools",
-        ignore=shutil.ignore_patterns("__pycache__", "*.pyc"),
+        ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
     )
     for ref, path in audio.items():
         destination = target / ref
         destination.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(path, destination)
     for sid, directory in environments.items():
-        shutil.copytree(directory, target / "public_test_environment" / sid)
+        shutil.copytree(
+            directory,
+            target / "public_test_environment" / sid,
+            ignore=shutil.ignore_patterns(".DS_Store"),
+        )
     return {
         "index": 0 if index is None else index,
         "count": 1 if index is None else 2,
