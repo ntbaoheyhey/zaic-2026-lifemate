@@ -21,7 +21,16 @@ def evaluation_assets(baseline):
     }
 
 
-def prepare(repo, root, output, arm_name, *, smoke=False, init_spec_path=None):
+def prepare(
+    repo,
+    root,
+    output,
+    arm_name,
+    *,
+    smoke=False,
+    init_spec_path=None,
+    shared_inputs=None,
+):
     repo, root, output = map(Path, (repo, root, output))
     code = Path(__file__).resolve().parents[1]
     arm = load_arm(code / "configs/v22-arms.json", arm_name)
@@ -122,6 +131,10 @@ def prepare(repo, root, output, arm_name, *, smoke=False, init_spec_path=None):
         files={name: base64.b64encode(value).decode() for name, value in files.items()},
         pins={name: digest(value) for name, value in files.items()},
     )
+    if shared_inputs:
+        from v22_assets import externalize
+
+        plan = externalize(plan, shared_inputs)
     report = seal(plan, (code / "scripts/v22_worker.py").read_bytes(), output)
     audit = {
         **report,
@@ -148,6 +161,7 @@ def main():
     parser.add_argument("--arm", required=True)
     parser.add_argument("--smoke", action="store_true")
     parser.add_argument("--init-spec", type=Path)
+    parser.add_argument("--shared-inputs", type=Path)
     args = parser.parse_args()
     print(
         json.dumps(
@@ -158,6 +172,7 @@ def main():
                 args.arm,
                 smoke=args.smoke,
                 init_spec_path=args.init_spec,
+                shared_inputs=args.shared_inputs,
             )
         )
     )
