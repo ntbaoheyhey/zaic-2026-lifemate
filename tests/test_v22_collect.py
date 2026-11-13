@@ -1,10 +1,36 @@
+import json
 import re
+import tempfile
 import unittest
+from pathlib import Path
 
-from v22_collect import LIGHT_PATTERN, light_output
+from v22_collect import LIGHT_PATTERN, collect, light_output
 
 
 class CollectionTests(unittest.TestCase):
+    def test_collection_accepts_lane_a_versions_and_rejects_other_lanes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            claims = root / "outputs/handoff/kaggle-claims.json"
+            claims.parent.mkdir(parents=True)
+            receipt = root / "outputs/kaggle/fixture/collected/collection.json"
+            receipt.parent.mkdir(parents=True)
+            receipt.write_text(
+                json.dumps({"job": "fixture", "remote_status": "COMPLETE"})
+            )
+            for session in ("V22A", "V23A", "V22B", "V23B", "V23C"):
+                with self.subTest(session=session):
+                    claims.write_text(
+                        json.dumps({"claims": [{"job": "fixture", "session": session}]})
+                    )
+                    if session in {"V22A", "V23A"}:
+                        self.assertEqual(
+                            collect(root, "fixture")["remote_status"], "COMPLETE"
+                        )
+                    else:
+                        with self.assertRaisesRegex(ValueError, "Only this session"):
+                            collect(root, "fixture")
+
     def test_light_filter_keeps_evidence_and_excludes_model_tensors(self):
         for name in (
             "teacher/reasons.jsonl",

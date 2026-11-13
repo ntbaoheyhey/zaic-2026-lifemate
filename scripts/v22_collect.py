@@ -56,7 +56,7 @@ def collect(repo, job):
     claims_path = repo / "outputs/handoff/kaggle-claims.json"
     claims = json.loads(claims_path.read_text())["claims"]
     claim = next(c for c in claims if c["job"] == job)
-    if claim["session"] != "V22A" or Path(job).name != job:
+    if claim["session"] not in {"V22A", "V23A"} or Path(job).name != job:
         raise ValueError("Only this session's jobs can be collected")
     destination = repo / "outputs/kaggle" / job / "collected"
     receipt = destination / "collection.json"
