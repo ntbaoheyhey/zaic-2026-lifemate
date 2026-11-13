@@ -307,6 +307,17 @@ def train_replica(args, parallel):
         json.loads(line) for line in (data / "clips.jsonl").read_text().splitlines()
     ]
     train_rows, dev = select_records(rows, args.mode, args.fold)
+    resume = None
+    resume_checkpoint = getattr(args, "resume_checkpoint", None)
+    if resume_checkpoint:
+        from v22_asr_resume import read_parent
+
+        if args.mode != "screen" or args.candidate not in {"W-PM", "W-PL"} or parallel.world_size != 1:
+            raise ValueError("Continuation is for the two approved held-out Whisper arms")
+        resume = read_parent(resume_checkpoint, args.candidate, manifest["clips_sha256"],
+                             getattr(args, "allow_weights_only", False))
+        if not resume["epoch"] <= args.epochs <= 8:
+            raise ValueError("Require remaining approved epochs")
     repo, lr, default_batch = RECIPES[args.candidate]
     lr *= args.lr_multiplier
     batch_size = args.batch_size or default_batch
@@ -349,12 +360,14 @@ def train_replica(args, parallel):
         )
         optimizer_name = "AdamW"
     else:
+        source = resume_checkpoint or repo
+        options = {"local_files_only": True} if resume else {"revision": args.revision}
         processor = WhisperProcessor.from_pretrained(
-            repo, revision=args.revision, language="vi", task="transcribe"
+            source, **options, language="vi", task="transcribe"
         )
         model = WhisperForConditionalGeneration.from_pretrained(
-            repo,
-            revision=args.revision,
+            source,
+            **options,
             dtype=torch.float32,
             attn_implementation="sdpa",
         ).cuda()
@@ -387,7 +400,12 @@ def train_replica(args, parallel):
         )
     )
     updates_per_epoch = math.ceil(len(train_rows) / effective_batch)
-    total_updates = args.epochs * updates_per_epoch
+    first_epoch = resume["epoch"] if resume else 1
+    total_updates = (args.epochs - first_epoch + 1) * updates_per_epoch
+    if resume and resume["resume_mode"] == "exact":
+        if resume["identity"]["learning_rate"] != lr or resume["identity"]["epochs"] != args.epochs:
+            raise ValueError("Exact resume cannot silently change LR or epoch target")
+        total_updates = resume["identity"]["schedule_total_updates"]
     fallback = args.candidate == "ASR2"
     scheduler_factory = (
         get_cosine_schedule_with_warmup if fallback else get_linear_schedule_with_warmup
@@ -416,6 +434,9 @@ def train_replica(args, parallel):
         "world_size": parallel.world_size,
         "optimizer": optimizer_name,
         "scheduler": "cosine-5pct-warmup" if fallback else "linear-10pct-warmup",
+        "schedule_total_updates": total_updates,
+        "resume_mode": resume["resume_mode"] if resume else None,
+        "resume_epoch": first_epoch if resume else None,
         "augmentation": not fallback,
         "autocast_weight_cache": False,
         "train_clips": len(train_rows),
@@ -444,11 +465,34 @@ def train_replica(args, parallel):
     # Keep the same global order on both replicas despite different augmentations.
     order_rng = random.Random(2026) if parallel.world_size > 1 else random
     optimizer.zero_grad(set_to_none=True)
-    for epoch in range(1, args.epochs + 1):
-        order_rng.shuffle(train_rows)
-        for start in range(0, len(train_rows), effective_batch):
+    cursor = 0
+    if resume:
+        best, step, skipped = resume["best_cer"], resume["step"], resume.get("skipped", 0)
+        cursor = resume["cursor"]
+        if resume["resume_mode"] == "exact":
+            from v22_asr_resume import restore
+
+            train_rows, restored = restore(resume_checkpoint, optimizer, scheduler, scaler, train_rows)
+            smoke_done, coverage = restored["smoke_done"], restored["coverage"]
+        # Retain the starting best even if all subsequent epochs regress.
+        import shutil
+
+        shutil.copytree(resume_checkpoint, output / "best")
+        parent_best = Path(resume_checkpoint).parent / "best.json"
+        if parent_best.exists():
+            shutil.copyfile(parent_best, output / "best.json")
+    for epoch in range(first_epoch, args.epochs + 1):
+        if not (resume and epoch == first_epoch and resume.get("shuffled", False)):
+            order_rng.shuffle(train_rows)
+        for start in range(cursor if epoch == first_epoch else 0, len(train_rows), effective_batch):
             if parallel.flag(time.monotonic() - started > args.max_seconds):
                 if parallel.primary:
+                    if getattr(args, "save_resume", False):
+                        from v22_asr_resume import save
+
+                        save(output / "latest", model, processor, optimizer, scheduler, scaler, identity,
+                             epoch=epoch, cursor=start, step=step, best=best, skipped=skipped,
+                             order=train_rows, smoke_done=smoke_done, coverage=coverage, shuffled=True)
                     atomic_json(
                         output / "budget-stop.json",
                         {
@@ -564,13 +608,25 @@ def train_replica(args, parallel):
         with (output / "metrics.jsonl").open("a") as handle:
             handle.write(json.dumps(metric) + "\n")
         print(json.dumps(metric), flush=True)
-        if metric["cer"] < best:
+        improved = metric["cer"] < best
+        if improved:
             best = metric["cer"]
             model.save_pretrained(
                 output / "best", safe_serialization=True, max_shard_size="4GB"
             )
             processor.save_pretrained(output / "best")
             atomic_json(output / "best.json", {**identity, **metric})
+        if getattr(args, "save_resume", False):
+            from v22_asr_resume import save
+
+            save(output / "latest", model, processor, optimizer, scheduler, scaler, identity,
+                 epoch=epoch + 1, cursor=0, step=step, best=best, skipped=skipped,
+                 order=train_rows, smoke_done=smoke_done, coverage=coverage)
+            if improved:
+                import shutil
+
+                # The resume hashes cover the exact saved model bytes as well.
+                shutil.copytree(output / "latest", output / "best", dirs_exist_ok=True)
         parallel.barrier()
     if parallel.primary:
         atomic_json(
@@ -603,6 +659,9 @@ def main():
     parser.add_argument("--rank", type=int, choices=[0, 1], default=0)
     parser.add_argument("--rendezvous")
     parser.add_argument("--lr-multiplier", type=float, default=1.0)
+    parser.add_argument("--resume-checkpoint")
+    parser.add_argument("--allow-weights-only", action="store_true")
+    parser.add_argument("--save-resume", action="store_true")
     parser.add_argument("--smoke-seconds", type=float, default=600)
     parser.add_argument("--max-seconds", type=float, default=13500)
     args = parser.parse_args()
