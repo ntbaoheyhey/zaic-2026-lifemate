@@ -1,0 +1,97 @@
+import json
+import tempfile
+import unittest
+from pathlib import Path
+
+from v22_asr_followup import commands, prepare, require_completion, validate
+
+
+def recipe(candidate="W-PM"):
+    return {
+        "candidate": candidate,
+        "epochs": 2,
+        "revision": "released-revision",
+        "promoted": candidate != "ASR2",
+        "decision_sha256": "paired-result-hash",
+    }
+
+
+class FollowupTests(unittest.TestCase):
+    def test_two_folds_have_separate_gpus_outputs_and_fixed_epochs(self):
+        runs = commands("source", recipe(), "crossfit", "out", 18000)
+        self.assertEqual([name for name, _, _ in runs], ["fold0", "fold1"])
+        for fold, (_, command, env) in enumerate(runs):
+            self.assertEqual(env["CUDA_VISIBLE_DEVICES"], str(fold))
+            self.assertEqual(command[command.index("--fold") + 1], str(fold))
+            self.assertEqual(command[command.index("--epochs") + 1], "2")
+            self.assertIn(str(Path("out") / f"fold{fold}"), command)
+        final = commands("source", recipe(), "final", "out", 7200)
+        self.assertEqual(len(final), 1)
+        self.assertNotIn("--fold", final[0][1])
+
+    def test_qwen_crossfit_cannot_reuse_the_full_train_asr2_initialization(self):
+        for candidate in ("Q-X", "ASR2"):
+            for _, command, _ in commands(
+                "source", recipe(candidate), "crossfit", "out", 18000
+            ):
+                self.assertIn("--crossfit-base-only", command)
+                self.assertIn(str(Path("source/asr-base")), command)
+                self.assertNotIn(str(Path("source/asr2")), command)
+        command = commands("source", recipe("Q-X"), "final", "out", 7200)[0][1]
+        self.assertIn(str(Path("source/asr2")), command)
+
+    def test_promotion_and_budget_cannot_be_bypassed(self):
+        for selected, mode, seconds in (
+            ({**recipe(), "promoted": False}, "crossfit", 18000),
+            (recipe("ASR2"), "final", 7200),
+            ({**recipe("ASR2"), "epochs": 3}, "crossfit", 18000),
+            (recipe(), "crossfit", 18001),
+            (recipe(), "final", 7201),
+        ):
+            with (
+                self.subTest(mode=mode, seconds=seconds),
+                self.assertRaises(ValueError),
+            ):
+                validate(selected, mode, seconds)
+
+    def test_budget_stop_without_completion_is_not_a_finished_fold(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name in ("fold0", "fold1"):
+                (root / name).mkdir()
+                (root / name / "budget-stop.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "partial outputs"):
+                require_completion(root, ("fold0", "fold1"), 2)
+            for name in ("fold0", "fold1"):
+                (root / name / "complete.json").write_text(
+                    json.dumps({"epochs": 2, "smoke_passed": True})
+                )
+            require_completion(root, ("fold0", "fold1"), 2)
+
+    def test_preparation_reuses_private_audio_without_copying_weights(self):
+        repo = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as temporary:
+            parent = Path(temporary) / "parent"
+            (parent / "kernel").mkdir(parents=True)
+            (parent / "preflight.json").write_text(
+                json.dumps({"source_sha256": "pinned-input"})
+            )
+            (parent / "kernel/kernel-metadata.json").write_text(
+                json.dumps({"dataset_sources": ["private-original-input"]})
+            )
+            output = Path(temporary) / "followup"
+            result = prepare(repo, parent, recipe(), "crossfit", output, 18000)
+            self.assertEqual(result["source_dataset"], "private-original-input")
+            self.assertFalse(result["new_local_weights"])
+            self.assertFalse(result["public_or_private_test_included"])
+            self.assertEqual(result["physical_gpu_hour_cap"], 10)
+            notebook = json.loads((output / "kernel/notebook.ipynb").read_text())
+            code = "".join(notebook["cells"][0]["source"])
+            compile(code, "followup", "exec")
+            self.assertIn("str(root/'scripts/v22_asr_followup.py')", code)
+            with self.assertRaisesRegex(ValueError, "Never replace"):
+                prepare(repo, parent, recipe(), "crossfit", output, 18000)
+
+
+if __name__ == "__main__":
+    unittest.main()

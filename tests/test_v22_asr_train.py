@@ -1,6 +1,6 @@
 import unittest
 
-from v22_asr_train import qwen_modules, select_records
+from v22_asr_train import adapter_recipe, qwen_modules, select_records
 
 
 class TrainTests(unittest.TestCase):
@@ -34,6 +34,15 @@ class TrainTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             qwen_modules([decoder])
+
+    def test_fallback_retains_asr2_decoder_recipe(self):
+        encoder = "model.audio_tower.layers.0.fc1"
+        decoder = "model.language_model.layers.2.self_attn.q_proj"
+        recipe = adapter_recipe("ASR2", [encoder, decoder, "lm_head"])
+        self.assertEqual(
+            recipe, {"r": 8, "lora_alpha": 16, "target_modules": [decoder]}
+        )
+        self.assertEqual(adapter_recipe("Q-X", [encoder, decoder])["r"], 64)
 
 
 if __name__ == "__main__":

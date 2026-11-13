@@ -35,7 +35,7 @@ def fixture(candidate="W-PM"):
             "epochs": 2,
             "learning_rate": 2e-5,
             "initial_weights_sha256": (
-                QWEN_PRETRAINED_NATIVE_SHA256 if candidate == "Q-X" else None
+                QWEN_PRETRAINED_NATIVE_SHA256 if candidate in {"Q-X", "ASR2"} else None
             ),
             "manifest_sha256": "manifest",
             "train_clips": len(train),
@@ -44,9 +44,7 @@ def fixture(candidate="W-PM"):
             "evaluation_sources_sha256": source_digest(test),
         }
         complete = {"epochs": 2, "smoke_passed": True}
-        transcripts = [
-            {**r, "text": "abce", "elapsed_seconds": 0.3} for r in test
-        ]
+        transcripts = [{**r, "text": "abce", "elapsed_seconds": 0.3} for r in test]
         folds[fold] = (identity, complete, transcripts)
     return rows, folds
 
@@ -107,12 +105,13 @@ class CrossfitTests(unittest.TestCase):
     def test_in_domain_initialisation_cannot_be_labelled_crossfit(self):
         require_crossfit_base("crossfit", True, QWEN_PRETRAINED_NATIVE_SHA256)
         require_crossfit_base("screen", True, "asr2")
-        rows, folds = fixture("Q-X")
-        verify(rows, "manifest", folds, 0.3)
-        for fold in folds.values():
-            fold[0]["initial_weights_sha256"] = "asr2"
-        with self.assertRaisesRegex(ValueError, "in-domain"):
+        for candidate in ("Q-X", "ASR2"):
+            rows, folds = fixture(candidate)
             verify(rows, "manifest", folds, 0.3)
+            for fold in folds.values():
+                fold[0]["initial_weights_sha256"] = "asr2"
+            with self.assertRaisesRegex(ValueError, "in-domain"):
+                verify(rows, "manifest", folds, 0.3)
 
     def test_suspiciously_clean_transcripts_block_delivery(self):
         rows, folds = fixture()

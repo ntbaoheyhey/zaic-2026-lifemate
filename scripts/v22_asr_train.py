@@ -20,6 +20,7 @@ RECIPES = {
     "W-PM": ("vinai/PhoWhisper-medium", 2e-5, 4),
     "W-T": ("openai/whisper-large-v3-turbo", 2e-5, 4),
     "Q-X": ("Qwen/Qwen3-ASR-0.6B", 1e-4, 4),
+    "ASR2": ("Qwen/Qwen3-ASR-0.6B", 1e-4, 1),
 }
 
 # Audited native rename of the released pretrained model, before any LifeMate fit.
@@ -71,6 +72,16 @@ def qwen_modules(names):
     return selected
 
 
+def adapter_recipe(candidate, names):
+    if candidate == "ASR2":
+        from train_asr_lora_cuda import decoder_modules
+
+        return {"r": 8, "lora_alpha": 16, "target_modules": decoder_modules(names)}
+    if candidate == "Q-X":
+        return {"r": 64, "lora_alpha": 128, "target_modules": qwen_modules(names)}
+    raise ValueError("Unknown Qwen adaptation recipe")
+
+
 def read_audio(path, speed=1.0):
     import numpy as np
 
@@ -95,16 +106,17 @@ def read_audio(path, speed=1.0):
 
 
 class Collator:
-    def __init__(self, processor, root, qwen, decoder_start=None):
+    def __init__(self, processor, root, qwen, decoder_start=None, augmentation=True):
         self.processor, self.root, self.qwen = processor, Path(root), qwen
         self.decoder_start = decoder_start
+        self.augmentation = augmentation
 
     def __call__(self, rows, training=True, labels=True):
 
         audios = [
             read_audio(
                 self.root / r["audio"],
-                random.choice([0.9, 1.0, 1.1]) if training else 1,
+                random.choice([0.9, 1.0, 1.1]) if training and self.augmentation else 1,
             )
             for r in rows
         ]
@@ -161,7 +173,7 @@ class Collator:
                 prompts["input_ids"],
                 prompts["attention_mask"],
             )
-        if training:
+        if training and self.augmentation:
             features = batch["input_features"].clone()
             # Qwen packs features along its final time axis; mask only that axis.
             width = features.shape[-1]
@@ -250,10 +262,13 @@ def train(args):
         AutoProcessor,
         WhisperForConditionalGeneration,
         WhisperProcessor,
+        get_cosine_schedule_with_warmup,
         get_linear_schedule_with_warmup,
     )
 
     started = time.monotonic()
+    if args.candidate == "ASR2" and args.mode != "crossfit":
+        raise ValueError("The unchanged ASR2 recipe is only a crossfit fallback")
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise RuntimeError("Expose exactly one CUDA GPU per ASR process")
     random.seed(2026)
@@ -276,9 +291,10 @@ def train(args):
     repo, lr, default_batch = RECIPES[args.candidate]
     lr *= args.lr_multiplier
     batch_size = args.batch_size or default_batch
-    if 16 % batch_size:
-        raise ValueError("Microbatch must divide effective batch 16")
-    qwen = args.candidate == "Q-X"
+    effective_batch = 8 if args.candidate == "ASR2" else 16
+    if effective_batch % batch_size:
+        raise ValueError("Microbatch must divide the declared effective batch")
+    qwen = args.candidate in {"Q-X", "ASR2"}
     initial_weights = None
     if qwen:
         if not args.qwen_model:
@@ -301,15 +317,13 @@ def train(args):
             attn_implementation="sdpa",
             local_files_only=True,
         ).cuda()
-        modules = qwen_modules([n for n, _ in model.named_modules()])
+        adapter = adapter_recipe(args.candidate, [n for n, _ in model.named_modules()])
         model = get_peft_model(
             model,
             LoraConfig(
-                r=64,
-                lora_alpha=128,
                 lora_dropout=0.05,
-                target_modules=modules,
                 bias="none",
+                **adapter,
             ),
         )
         optimizer_name = "AdamW"
@@ -338,7 +352,9 @@ def train(args):
     processor.save_pretrained(output / "processor")
     parameters = [p for p in model.parameters() if p.requires_grad]
     optimizer = (
-        torch.optim.AdamW(parameters, lr=lr)
+        torch.optim.AdamW(
+            parameters, lr=lr, weight_decay=0 if args.candidate == "ASR2" else 0.01
+        )
         if qwen
         else Adafactor(
             parameters,
@@ -348,14 +364,22 @@ def train(args):
             warmup_init=False,
         )
     )
-    updates_per_epoch = math.ceil(len(train_rows) / 16)
+    updates_per_epoch = math.ceil(len(train_rows) / effective_batch)
     total_updates = args.epochs * updates_per_epoch
-    scheduler = get_linear_schedule_with_warmup(
-        optimizer, math.ceil(total_updates * 0.1), total_updates
+    fallback = args.candidate == "ASR2"
+    scheduler_factory = (
+        get_cosine_schedule_with_warmup if fallback else get_linear_schedule_with_warmup
+    )
+    scheduler = scheduler_factory(
+        optimizer, math.ceil(total_updates * (0.05 if fallback else 0.1)), total_updates
     )
     scaler = torch.amp.GradScaler("cuda", init_scale=128)
     collate = Collator(
-        processor, data, qwen, getattr(model.config, "decoder_start_token_id", None)
+        processor,
+        data,
+        qwen,
+        getattr(model.config, "decoder_start_token_id", None),
+        augmentation=args.candidate != "ASR2",
     )
     identity = {
         "candidate": args.candidate,
@@ -366,8 +390,10 @@ def train(args):
         "epochs": args.epochs,
         "learning_rate": lr,
         "batch_size": batch_size,
-        "effective_batch": 16,
+        "effective_batch": effective_batch,
         "optimizer": optimizer_name,
+        "scheduler": "cosine-5pct-warmup" if fallback else "linear-10pct-warmup",
+        "augmentation": not fallback,
         "autocast_weight_cache": False,
         "train_clips": len(train_rows),
         "dev_clips": len(dev),
@@ -388,11 +414,12 @@ def train(args):
     print(json.dumps(identity), flush=True)
     best, step, skipped, smoke_done = float("inf"), 0, 0, False
     coverage = {"encoder": False, "decoder": False}
+    required_coverage = {"decoder"} if args.candidate == "ASR2" else set(coverage)
     model.train()
     optimizer.zero_grad(set_to_none=True)
     for epoch in range(1, args.epochs + 1):
         random.shuffle(train_rows)
-        for start in range(0, len(train_rows), 16):
+        for start in range(0, len(train_rows), effective_batch):
             if time.monotonic() - started > args.max_seconds:
                 atomic_json(
                     output / "budget-stop.json",
@@ -404,7 +431,7 @@ def train(args):
                     },
                 )
                 return
-            chunk = train_rows[start : start + 16]
+            chunk = train_rows[start : start + effective_batch]
             losses = []
             for offset in range(0, len(chunk), batch_size):
                 micro = chunk[offset : offset + batch_size]
@@ -412,16 +439,18 @@ def train(args):
                 # Full FP32 parameters and gradients already occupy about 12 GB
                 # for large Whisper. Do not retain another FP16 weight copy
                 # across checkpointed layers and accumulation microbatches.
-                with torch.autocast(
-                    "cuda", dtype=torch.float16, cache_enabled=False
-                ):
+                with torch.autocast("cuda", dtype=torch.float16, cache_enabled=False):
                     loss = model(**batch).loss
                 if not torch.isfinite(loss):
                     raise FloatingPointError("Non-finite ASR training loss")
                 losses.append(float(loss.detach()))
                 scaler.scale(loss * len(micro) / len(chunk)).backward()
             scaler.unscale_(optimizer)
-            for name, p in [] if all(coverage.values()) else model.named_parameters():
+            for name, p in (
+                []
+                if all(coverage[k] for k in required_coverage)
+                else model.named_parameters()
+            ):
                 if (
                     p.grad is not None
                     and torch.isfinite(p.grad).all()
@@ -463,7 +492,7 @@ def train(args):
                     output / "smoke-transcripts.jsonl",
                     qwen,
                 )
-                if not all(coverage.values()) or smoke["empty"]:
+                if not all(coverage[k] for k in required_coverage) or smoke["empty"]:
                     raise ValueError(
                         "Smoke failed encoder/decoder gradients or non-empty decoding"
                     )

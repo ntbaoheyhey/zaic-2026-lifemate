@@ -49,7 +49,7 @@ def verify(rows, manifest_hash, folds, reference_cer):
             )
         require_crossfit_base(
             "crossfit",
-            identity["candidate"] == "Q-X",
+            identity["candidate"] in {"Q-X", "ASR2"},
             identity["initial_weights_sha256"],
         )
         transcript_traces(test, transcripts)

@@ -1,0 +1,290 @@
+"""Fixed-epoch crossfit or final ASR jobs using the original private audio input."""
+
+import argparse
+import base64
+import hashlib
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+from v22_asr_train import QWEN_PRETRAINED_NATIVE_SHA256, RECIPES
+
+
+def digest(path):
+    with Path(path).open("rb") as handle:
+        return hashlib.file_digest(handle, "sha256").hexdigest()
+
+
+def validate(recipe, mode, seconds):
+    if mode not in {"crossfit", "final"}:
+        raise ValueError("Require a crossfit or final follow-up")
+    cap = 18000 if mode == "crossfit" else 7200
+    if not 900 <= seconds <= cap:
+        raise ValueError("Follow-up exceeds its physical GPU-hour budget")
+    if recipe["candidate"] not in RECIPES or type(recipe["epochs"]) is not int:
+        raise ValueError("Require a known recipe and fixed epoch count")
+    if not 1 <= recipe["epochs"] <= 16:
+        raise ValueError("Require the completed selected epoch")
+    if recipe["candidate"] == "ASR2":
+        if mode != "crossfit" or recipe.get("promoted") is not False:
+            raise ValueError("ASR2 is only the unpromoted crossfit fallback")
+        if recipe["epochs"] != 2:
+            raise ValueError("ASR2 fallback uses its retained two-epoch recipe")
+    elif recipe.get("promoted") is not True:
+        raise ValueError("Do not launch a follow-up before B3 promotion")
+    if not recipe.get("decision_sha256") or not recipe.get("revision"):
+        raise ValueError("Pin the B3 decision and pretrained revision")
+
+
+def commands(root, recipe, mode, output, seconds):
+    validate(recipe, mode, seconds)
+    root, output = Path(root), Path(output)
+    candidate = recipe["candidate"]
+    folds = (0, 1) if mode == "crossfit" else (None,)
+    result = []
+    for gpu, fold in enumerate(folds):
+        name = f"fold{fold}" if fold is not None else "final"
+        command = [
+            sys.executable,
+            "-u",
+            str(root / "scripts/v22_asr_train.py"),
+            "--data",
+            str(root / "data"),
+            "--output",
+            str(output / name),
+            "--candidate",
+            candidate,
+            "--revision",
+            recipe["revision"],
+            "--mode",
+            mode,
+            "--epochs",
+            str(recipe["epochs"]),
+            "--max-seconds",
+            str(seconds - 180),
+            "--smoke-seconds",
+            "600",
+        ]
+        if fold is not None:
+            command += ["--fold", str(fold)]
+        if candidate in {"Q-X", "ASR2"}:
+            command += [
+                "--qwen-model",
+                str(root / ("asr-base" if mode == "crossfit" else "asr2")),
+            ]
+            if mode == "crossfit":
+                command.append("--crossfit-base-only")
+        env = dict(
+            os.environ,
+            CUDA_VISIBLE_DEVICES=str(gpu),
+            PYTHONPATH=os.pathsep.join([str(root / "scripts"), str(root / "src")]),
+            OMP_NUM_THREADS="2",
+            TOKENIZERS_PARALLELISM="false",
+            PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
+        )
+        result.append((name, command, env))
+    return result
+
+
+def pristine_qwen(root):
+    from huggingface_hub import snapshot_download
+    from prepare_asr_hf import convert
+
+    source = root / "asr-pretrained-original"
+    pin = {
+        "repo_id": "Qwen/Qwen3-ASR-0.6B",
+        "revision": "5eb144179a02acc5e5ba31e748d22b0cf3e303b0",
+        "base_parameter_count": 938008576,
+        "license": "Apache-2.0",
+    }
+    snapshot_download(
+        pin["repo_id"],
+        revision=pin["revision"],
+        local_dir=source,
+        allow_patterns=["*.json", "*.txt", "*.jinja", "*.safetensors"],
+    )
+    (source / "download-manifest.json").write_text(json.dumps(pin))
+    target = root / "asr-base"
+    convert(
+        source,
+        target,
+        {
+            "base_model": pin["repo_id"],
+            "base_revision": pin["revision"],
+            "base_parameter_count": pin["base_parameter_count"],
+        },
+    )
+    if digest(target / "model.safetensors") != QWEN_PRETRAINED_NATIVE_SHA256:
+        raise ValueError(
+            "The crossfit initialization is not the audited pretrained base"
+        )
+
+
+def require_completion(output, names, epochs):
+    for name in names:
+        path = Path(output) / name / "complete.json"
+        if not path.exists():
+            raise ValueError(
+                "Fixed epoch did not complete; partial outputs cannot ship"
+            )
+        receipt = json.loads(path.read_text())
+        if receipt.get("epochs") != epochs or receipt.get("smoke_passed") is not True:
+            raise ValueError("Follow-up epoch or smoke receipt differs from the recipe")
+
+
+def run(root, seconds):
+    started = time.monotonic()
+    root = Path(root).resolve()
+    config = json.loads((root / "followup.json").read_text())
+    recipe, mode = config["recipe"], config["mode"]
+    validate(recipe, mode, config["hard_wall_seconds"])
+    expected = json.loads((root / "v22-asr-root.json").read_text())["files_sha256"]
+    for name, value in expected.items():
+        path = (root / name).resolve()
+        if not path.is_relative_to(root) or digest(path) != value:
+            raise ValueError("Follow-up input changed")
+    if recipe["candidate"] in {"Q-X", "ASR2"}:
+        if mode == "crossfit":
+            pristine_qwen(root)
+        else:
+            matches = list(Path("/kaggle/input").rglob("v22-asr2-301ea95a.safetensors"))
+            if (
+                len(matches) != 1
+                or digest(matches[0])
+                != "301ea95a2011dbf68e61e7cb5d41502c22294a279cd2eb3577a60ee94ca555bf"
+            ):
+                raise ValueError("Final Q-X requires the immutable ASR2 initialization")
+            (root / "asr2/model.safetensors").symlink_to(matches[0])
+    output = Path("/kaggle/working/asr-followup")
+    output.mkdir(exist_ok=False)
+    (output / "recipe.json").write_text(json.dumps(config, indent=2))
+    deadline, running = started + seconds, []
+    try:
+        for name, command, env in commands(root, recipe, mode, output, seconds):
+            log = (output / (name + ".log")).open("x")
+            process = subprocess.Popen(
+                command,
+                env=env,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                start_new_session=True,
+            )
+            running.append((name, process, log))
+        while any(p.poll() is None for _, p, _ in running):
+            if time.monotonic() >= deadline:
+                raise TimeoutError("Preserve partial fold outputs; no partial delivery")
+            for name, _, _ in running:
+                for receipt in ("smoke.json", "progress.json", "complete.json"):
+                    path = output / name / receipt
+                    if path.exists():
+                        print(name, receipt, path.read_text(), flush=True)
+            time.sleep(30)
+        codes = {name: p.returncode for name, p, _ in running}
+        (output / "processes.json").write_text(json.dumps(codes))
+        if any(codes.values()):
+            raise RuntimeError("A fixed-epoch follow-up failed; inspect retained logs")
+        require_completion(output, codes, recipe["epochs"])
+    finally:
+        for _, process, log in running:
+            if process.poll() is None:
+                os.killpg(process.pid, signal.SIGKILL)
+            process.wait()
+            log.close()
+
+
+def prepare(repo, parent, recipe, mode, output, seconds):
+    from v22_asr_prepare import notebook_source
+
+    validate(recipe, mode, seconds)
+    repo, parent, output = map(Path, (repo, parent, output))
+    if output.exists():
+        raise ValueError("Never replace an existing follow-up job")
+    pre = json.loads((parent / "preflight.json").read_text())
+    source = notebook_source(pre["source_sha256"], [recipe["candidate"]], seconds)
+    config = {"recipe": recipe, "mode": mode, "hard_wall_seconds": seconds}
+    files = {
+        name: (repo / name).read_bytes()
+        for name in (
+            "scripts/v22_asr_train.py",
+            "scripts/v22_asr_followup.py",
+            "scripts/train_asr_lora_cuda.py",
+            "scripts/prepare_asr_hf.py",
+            "scripts/count_model_tensors.py",
+            "scripts/export_completed_asr_lora.py",
+        )
+    }
+    for name, data in files.items():
+        compile(data, name, "exec")
+    files["followup.json"] = json.dumps(config).encode()
+    encoded = {name: base64.b64encode(data).decode() for name, data in files.items()}
+    patch = f"""import base64
+updates={encoded!r}
+hashes=json.loads((root/'v22-asr-root.json').read_text())['files_sha256']
+for name,encoded in updates.items():
+    target=root/name
+    if name in hashes and hashlib.sha256(target.read_bytes()).hexdigest()!=hashes[name]:raise ValueError('Original input changed')
+    data=base64.b64decode(encoded,validate=True)
+    target.write_bytes(data)
+    hashes[name]=hashlib.sha256(data).hexdigest()
+(root/'v22-asr-root.json').write_text(json.dumps({{'files_sha256':hashes}}))
+"""
+    anchor = "os.environ.update(HF_HUB_DISABLE_XET="
+    source = source.replace(anchor, patch + anchor).replace(
+        "str(root/'scripts/v22_asr_notebook.py')",
+        "str(root/'scripts/v22_asr_followup.py')",
+    )
+    compile(source, "followup-notebook", "exec")
+    (output / "kernel").mkdir(parents=True)
+    notebook = {
+        "cells": [
+            {
+                "cell_type": "code",
+                "metadata": {},
+                "outputs": [],
+                "execution_count": None,
+                "source": source.splitlines(True),
+            }
+        ],
+        "metadata": {
+            "kernelspec": {
+                "display_name": "Python 3",
+                "language": "python",
+                "name": "python3",
+            }
+        },
+        "nbformat": 4,
+        "nbformat_minor": 5,
+    }
+    target = output / "kernel/notebook.ipynb"
+    target.write_text(json.dumps(notebook, indent=2) + "\n")
+    receipt = {
+        "authorization": "USER-APPROVED v22-B",
+        "training": True,
+        "mode": mode,
+        "recipe": recipe,
+        "hard_wall_seconds": seconds,
+        "estimate_hours": seconds / 3600,
+        "physical_gpu_hour_cap": seconds * 2 / 3600,
+        "source_dataset": json.loads(
+            (parent / "kernel/kernel-metadata.json").read_text()
+        )["dataset_sources"][0],
+        "source_sha256": pre["source_sha256"],
+        "notebook_sha256": digest(target),
+        "public_or_private_test_included": False,
+        "new_local_weights": False,
+    }
+    (output / "preflight.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    return receipt
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", required=True, type=Path)
+    parser.add_argument("--max-seconds", required=True, type=float)
+    parser.add_argument("--candidate", action="append")
+    args = parser.parse_args()
+    run(args.root, args.max_seconds)
