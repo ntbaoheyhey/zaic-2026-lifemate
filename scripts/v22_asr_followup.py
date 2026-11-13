@@ -38,6 +38,10 @@ def validate(recipe, mode, seconds):
         raise ValueError("Do not launch a follow-up before B3 promotion")
     if not recipe.get("decision_sha256") or not recipe.get("revision"):
         raise ValueError("Pin the B3 decision and pretrained revision")
+    batch = recipe.get("batch_size", RECIPES[recipe["candidate"]][2])
+    effective = 8 if recipe["candidate"] == "ASR2" else 16
+    if type(batch) is not int or batch < 1 or effective % batch:
+        raise ValueError("Microbatch must preserve the selected effective batch")
 
 
 def commands(root, recipe, mode, output, seconds):
@@ -71,6 +75,8 @@ def commands(root, recipe, mode, output, seconds):
         ]
         if fold is not None:
             command += ["--fold", str(fold)]
+        if "batch_size" in recipe:
+            command += ["--batch-size", str(recipe["batch_size"])]
         if candidate in {"Q-X", "ASR2"}:
             command += [
                 "--qwen-model",

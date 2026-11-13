@@ -23,6 +23,19 @@ def recipe(candidate="W-PM"):
 
 
 class FollowupTests(unittest.TestCase):
+    def test_memory_adjustment_preserves_epochs_split_and_effective_batch(self):
+        selected = {**recipe(), "batch_size": 8}
+        for mode, seconds in (("crossfit", 18000), ("final", 7200)):
+            for _, command, _ in commands("source", selected, mode, "out", seconds):
+                self.assertEqual(command[command.index("--batch-size") + 1], "8")
+                self.assertEqual(command[command.index("--epochs") + 1], "2")
+                self.assertNotIn("--lr-multiplier", command)
+        for batch in (0, 3, 32, True, "8"):
+            with self.subTest(batch=batch), self.assertRaises(ValueError):
+                validate({**recipe(), "batch_size": batch}, "final", 7200)
+        with self.assertRaises(ValueError):
+            validate({**recipe("ASR2"), "batch_size": 16}, "crossfit", 18000)
+
     def test_two_folds_have_separate_gpus_outputs_and_fixed_epochs(self):
         runs = commands("source", recipe(), "crossfit", "out", 18000)
         self.assertEqual([name for name, _, _ in runs], ["fold0", "fold1"])
