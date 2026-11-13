@@ -173,6 +173,8 @@ def banks_at(path):
             raise ValueError("Every history-reference bank needs 20 phrasings")
         if bank.get("selection_phrases") and len(set(bank["selection_phrases"])) < 20:
             raise ValueError("Every selection bank needs 20 phrasings")
+        if any(len(set(v)) < 20 for v in bank.get("mixed_actions", {}).values()):
+            raise ValueError("Every mixed follow-up needs 20 phrasings")
         for variant in bank.get("ask_variants", []):
             if (
                 variant["tool"] not in bank["tools"]
@@ -1074,8 +1076,15 @@ def make_row(
         row["meta"]["missing_slot"] = slot
     if family == "empty":
         calls = []
+    mixed_slots = []
+    if family == "mixed" and bank.get("mixed_actions") and rng.random() < 0.8:
+        from c_synth_mixed import followup
+
+        action, wrapper["second"], mixed_slots = followup(state, ctx, bank, v, rng)
+        calls.append(action)
+        row["meta"]["mixed_old_tool"] = action["name"]
     # Translator read -> action is saving the real translation to an old-app note.
-    if (family == "lookup_act" and app == "translator") or family == "mixed":
+    elif (family == "lookup_act" and app == "translator") or family == "mixed":
         if app == "translator" and family == "lookup_act":
             calls = [call(g["tool"], **g["args"])]
             report(
@@ -1144,5 +1153,5 @@ def make_row(
     row["meta"]["target_tool"] = target
     row["meta"]["locked_spoken_slots"] = [
         str(value) for key, value in fields.items() if key not in {"today", "day"}
-    ]
+    ] + mixed_slots
     return row
