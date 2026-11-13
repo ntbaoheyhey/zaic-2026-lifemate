@@ -89,9 +89,8 @@ def verdict(arm, measured, control=None, *, reference_h20=None):
         if arm == "F4w":
             checks["h20"] = measured["H20"]["value"] >= control["H20"]["value"] - 10
         else:
-            checks["synth_hold"] = (
-                measured["SYNTH_HOLD"]["value"] >= control["SYNTH_HOLD"]["value"] + 10
-            )
+            # User amendment: the original control + 10 exceeded the score ceiling.
+            checks["synth_hold"] = measured["SYNTH_HOLD"]["value"] >= 91.8
     else:
         if reference_h20 is None:
             return {"status": "INCOMPLETE", "value": None}
