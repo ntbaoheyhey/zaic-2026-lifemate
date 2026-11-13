@@ -125,6 +125,49 @@ class SecondaryClarificationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Only a required slot"):
             self.row("stocks", False, banks=banks)
 
+    def test_missing_symbol_is_not_inferred_from_the_available_portfolio(self):
+        root = Path(__file__).resolve().parents[1]
+        path = root / "work/c-synth/c31-banks/stocks.yaml"
+        if not path.exists():
+            self.skipTest("Optional C symbol clarification bank absent")
+        banks = copy.deepcopy(self.banks)
+        banks["stocks"] = json.loads(path.read_text())
+        config = banks["stocks"]["secondary_clarification"]
+        config["slots"] = {"symbol": config["slots"]["symbol"]}
+        for seed in range(4100000, 4100020):
+            missing = self.row("stocks", False, seed, banks)
+            resolved = self.row("stocks", True, seed, banks)
+            symbol = resolved["label"]["tool_calls"][0]["arguments"]["symbol"]
+            self.assertNotIn(symbol, missing["audio_text"])
+            self.assertIn(symbol, resolved["audio_text"])
+            self.assertEqual(
+                missing["label"]["tool_calls"],
+                [{"name": "sys.ask_missing_info", "arguments": {
+                    "tool_name": "stocks.set_price_alert", "params": ["symbol"]
+                }}],
+            )
+            self.assertEqual(resolved["history"][-2]["audio_text"], missing["audio_text"])
+            self.assertEqual(resolved["environment"], missing["environment"])
+            self.assertEqual(len(resolved["label"]["tool_calls"]), 1)
+            for row in (missing, resolved):
+                outcome = self.validator.worker((row, "teammate"))
+                self.assertTrue(outcome["pass"], outcome)
+            env, before, _ = self.runtime.replay(missing)
+            self.assertEqual(before, env.get_state())
+            env, before, _ = self.runtime.replay(resolved)
+            self.assertNotEqual(before, env.get_state())
+
+    def test_focus_cannot_silently_route_to_the_primary_solver(self):
+        with tempfile.TemporaryDirectory() as folder:
+            args = SimpleNamespace(
+                batch="c99", seed=4100000, jobs=2,
+                secondary_focus=True, secondary_clarification=False,
+                output=Path(folder) / "never-created",
+            )
+            with self.assertRaisesRegex(ValueError, "requires the secondary"):
+                self.generator.generate(args)
+            self.assertFalse(args.output.exists())
+
     def test_resume_preserves_pending_secondary_pair(self):
         row = self.row("stocks", False)
         with tempfile.TemporaryDirectory() as folder:

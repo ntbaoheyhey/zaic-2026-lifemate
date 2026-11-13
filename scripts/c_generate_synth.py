@@ -407,6 +407,10 @@ def generate(args):
         raise ValueError("Mac disk floor")
     if not 1 <= args.jobs <= 4:
         raise ValueError("At most four CPU workers")
+    if getattr(args, "secondary_focus", False) and not getattr(
+        args, "secondary_clarification", False
+    ):
+        raise ValueError("Secondary focus requires the secondary clarification solver")
     coverage_target = getattr(args, "coverage_target", 55)
     if coverage_target < 0:
         raise ValueError("Coverage target must be nonnegative")
@@ -474,6 +478,12 @@ def generate(args):
     rate_written = False
     for family in plan[resumed_sources:]:
         possible = DATE_APPS if family == "date_time" else APPS
+        if getattr(args, "secondary_focus", False) and family in (
+            "ask", "history_correction"
+        ):
+            possible = [app for app in APPS if banks[app].get("secondary_clarification")]
+            if not possible:
+                raise ValueError("Secondary focus requires authored slot banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -848,6 +858,11 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--secondary-focus",
+        action="store_true",
+        help="Keep family quotas while focusing ask/history rows on secondary slots",
+    )
     p.add_argument(
         "--secondary-clarification",
         action="store_true",
