@@ -88,6 +88,9 @@ def export(final, selection_path, output, qwen_base=None):
         raise ValueError("Final conservative parameter total exceeds 6B")
     record.update(
         status="EXPORTED_SANITY_PENDING",
+        files_bytes={
+            name: (output / name).stat().st_size for name in record["files_sha256"]
+        },
         epochs=selection["epochs"],
         final_dev_cer=receipts["best"]["cer"],
         heldout_dev_cer=selection["screen_cer"],
