@@ -42,6 +42,15 @@ APPS = (
     "habit_tracker",
 )
 DATE_APPS = ("grocery", "parking", "train_bus_tickets", "habit_tracker")
+PRICE_PATHS = {
+    "grocery": ["products", 0, "price"],
+    "ecommerce": ["products", 0, "price"],
+    "parking": ["lots", 0, "price_per_hour"],
+    "train_bus_tickets": ["trips", 0, "price"],
+    "event_tickets": ["events", 0, "price"],
+    "stocks": ["quote", "price"],
+    "public_transit": ["routes", 0, "fare"],
+}
 WORDS = ("không", "một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười")
 TOPICS = dict(
     zip(
@@ -158,6 +167,8 @@ def banks_at(path):
         for group in (bank["tools"], bank["families"], bank.get("missing_slots", {})):
             if any(len(set(v)) < 20 for v in group.values()):
                 raise ValueError("Every tool/family needs 20 distinct phrasings")
+        if bank.get("price_conditions") and len(set(bank["price_conditions"])) < 20:
+            raise ValueError("Every price-condition bank needs 20 phrasings")
         for variant in bank.get("ask_variants", []):
             if (
                 variant["tool"] not in bank["tools"]
@@ -803,9 +814,33 @@ def make_row(
                 ),
             }
             path, op, threshold, predicate = settings[app]
+            price_gate = bool(bank.get("price_conditions")) and app in PRICE_PATHS
+            price_gate = price_gate and rng.random() < 0.5
+            if price_gate:
+                path, op = PRICE_PATHS[app], "gte"
+                actual_price = probe
+                for key in path:
+                    actual_price = actual_price[key]
+                # Includes equality so the strict upper bound is exercised.
+                threshold = actual_price + rng.choice((-1000, 0, 1000))
+                item = g["fields"].get("item", "")
+                price_subject = {
+                    "grocery": "giá mỗi hộp " + item,
+                    "ecommerce": "giá mỗi cái " + item,
+                    "parking": "phí một giờ ở bãi " + v["place"],
+                    "train_bus_tickets": "giá một ghế của chuyến vừa tìm",
+                    "event_tickets": "giá một vé " + item,
+                    "stocks": "giá mã " + v["symbol"],
+                    "public_transit": "giá vé tuyến vừa tìm",
+                }[app]
+                predicate = rng.choice(bank["price_conditions"]).format(
+                    price_subject=price_subject, limit=threshold
+                )
+                row["meta"]["condition_kind"] = "strict_unit_price_ceiling"
             # Half the capacity/stock cases deliberately fail, exercising read-stop.
             if (
-                app
+                not price_gate
+                and app
                 in (
                     "grocery",
                     "ecommerce",
@@ -831,11 +866,12 @@ def make_row(
             for key in path:
                 value = value[key]
             decision = value == threshold if op == "eq" else value >= threshold
-            if app == "public_transit":
+            action_allowed = not decision if price_gate else decision
+            if app == "public_transit" and not price_gate:
                 predicate = f"giá vé từ {threshold} đồng trở lên"
-            if app == "stocks":
+            if app == "stocks" and not price_gate:
                 predicate = f"giá mã {v['symbol']} từ {threshold} đồng trở lên"
-            calls = [read] + ([call(g["tool"], **g["args"])] if decision else [])
+            calls = [read] + ([call(g["tool"], **g["args"])] if action_allowed else [])
             read_uses.append(
                 {
                     "call": 0,
@@ -844,11 +880,17 @@ def make_row(
                     "op": op,
                     "value": threshold,
                     "decision": decision,
-                    "explanation": "The request authorizes the action only when this predicate is true.",
+                    "action_when": not price_gate,
+                    "explanation": (
+                        "Price at or above the strict ceiling excludes the action. "
+                        "Act only when this observed gte predicate is false."
+                        if price_gate
+                        else "The request authorizes the action only when this predicate is true."
+                    ),
                 }
             )
             wrapper.update(lookup=say(rg), predicate=predicate)
-            row["meta"]["condition_decision"] = decision
+            row["meta"]["condition_decision"] = action_allowed
     if family == "multi_item":
         if app in ("parking", "train_bus_tickets"):
             # Two separately named reservations; generated quantity differs.

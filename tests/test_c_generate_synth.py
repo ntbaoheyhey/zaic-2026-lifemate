@@ -106,6 +106,37 @@ class SpokenTasksTests(unittest.TestCase):
         self.assertEqual(row["label"], changed["label"])
         self.assertEqual(row["state_hash_final"], changed["state_hash_final"])
 
+    def test_strict_price_ceiling_excludes_equality_and_above(self):
+        for app in self.s.PRICE_PATHS:
+            outcomes = set()
+            for seed in range(1700000, 1700080):
+                row = self.row(app, "conditions", seed)
+                if row["meta"].get("condition_kind") != "strict_unit_price_ceiling":
+                    continue
+                use = row["meta"]["read_uses"][0]
+                value = row["label"]["tool_results"][0]
+                for part in use["path"]:
+                    value = value[part]
+                difference = value - use["value"]
+                outcomes.add((difference > 0) - (difference < 0))
+                should_act = difference < 0
+                self.assertEqual(
+                    len(row["label"]["tool_calls"]), 2 if should_act else 1
+                )
+                self.assertEqual(row["meta"]["condition_decision"], should_act)
+                self.assertEqual(use["decision"], not should_act)
+                self.assertFalse(use["action_when"])
+                self.assertTrue(self.v.worker((row, "teammate"))["pass"])
+            self.assertEqual(outcomes, {-1, 0, 1}, app)
+
+    def test_noise_preserves_price_comparison(self):
+        for before, after in (("thấp", "cao"), ("bằng", ""), ("giá", "giờ")):
+            row = self.row("parking", "conditions")
+            row["audio_text"] = "Chỉ đặt nếu giá thấp hơn mức đó, bằng thì thôi."
+            conf = {"patterns": [{"from": before, "to": after, "weight": 100}]}
+            self.assertFalse(self.g.safe_noise(row, conf, 1000000))
+            self.assertNotIn("audio_text_asr", row)
+
     def test_coverage_override_replays_every_tool(self):
         for app, bank in self.banks.items():
             for tool in bank["tools"]:

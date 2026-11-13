@@ -244,6 +244,18 @@ def safe_noise(row, confusions, seed):
             "ký",
             "thanh",
             "toán",
+            "giá",
+            "phí",
+            "chạm",
+            "quá",
+            "vượt",
+            "bằng",
+            "tối",
+            "đa",
+            "hạn",
+            "mức",
+            "thấp",
+            "cao",
         ]
     )
 
