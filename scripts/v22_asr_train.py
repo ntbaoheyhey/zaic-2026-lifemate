@@ -294,6 +294,10 @@ def train_replica(args, parallel):
     )
 
     started = time.monotonic()
+    if getattr(args, "wpl_all_stage", None):
+        from v23_asr_wpl import validate_stage
+
+        validate_stage(args)
     augmentation_profile = None
     if getattr(args, "augmentation_profile", None):
         from v23_asr_augmentation import load_profile, validate_arguments
@@ -334,7 +338,12 @@ def train_replica(args, parallel):
     resume = None
     resume_checkpoint = getattr(args, "resume_checkpoint", None)
     final_stage = getattr(args, "final_stage_continuation", False)
-    if final_stage:
+    wpl_stage = getattr(args, "wpl_all_stage", None)
+    if wpl_stage and resume_checkpoint:
+        from v23_asr_wpl import parent
+
+        resume = parent(resume_checkpoint, manifest["clips_sha256"], args.revision, wpl_stage)
+    elif final_stage:
         from v22_asr_resume import read_final_stage
 
         if (not resume_checkpoint or args.mode != "final" or args.candidate != "W-PM"
@@ -498,6 +507,8 @@ def train_replica(args, parallel):
     }
     if augmentation_profile:
         identity["augmentation_profile"] = augmentation_profile.identity
+    if wpl_stage:
+        identity["wpl_all_stage"] = wpl_stage
     if parallel.primary:
         atomic_json(output / "identity.json", identity)
         print(json.dumps(identity), flush=True)
@@ -520,7 +531,7 @@ def train_replica(args, parallel):
             smoke_done, coverage = restored["smoke_done"], restored["coverage"]
             if augmentation_profile:
                 augmentation_profile.load_state_dict(restored.get("augmentation_state"))
-        if not final_stage:
+        if not final_stage and args.mode == "screen":
             # Held-out continuation retains its starting best if later epochs regress.
             import shutil
 
@@ -621,7 +632,7 @@ def train_replica(args, parallel):
                         model,
                         processor,
                         collate,
-                        dev[:8],
+                        train_rows[:20] if wpl_stage else dev[:8],
                         output / "smoke-transcripts.jsonl",
                         qwen,
                     )
@@ -637,6 +648,15 @@ def train_replica(args, parallel):
                     )
                 parallel.barrier()
                 smoke_done = True
+        if wpl_stage == "initial" and epoch == 1:
+            from v22_asr_resume import save
+
+            save(output / "latest", model, processor, optimizer, scheduler, scaler, identity,
+                 epoch=2, cursor=0, step=step, best=best, skipped=skipped,
+                 order=train_rows, smoke_done=smoke_done, coverage=coverage)
+            atomic_json(output / "stage-complete.json",
+                        {"epoch": 1, "schedule_epochs": 8, "smoke_passed": smoke_done})
+            return
         if not evaluation_epoch(args.mode, epoch, args.epochs):
             continue
         if not parallel.primary:
@@ -710,6 +730,7 @@ def main():
     parser.add_argument("--lr-multiplier", type=float, default=1.0)
     parser.add_argument("--resume-checkpoint")
     parser.add_argument("--final-stage-continuation", action="store_true")
+    parser.add_argument("--wpl-all-stage", choices=["initial", "continuation"])
     parser.add_argument("--allow-weights-only", action="store_true")
     parser.add_argument("--save-resume", action="store_true")
     parser.add_argument("--augmentation-profile")

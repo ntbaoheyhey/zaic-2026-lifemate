@@ -12,7 +12,7 @@ def digest(path):
         return hashlib.file_digest(handle, "sha256").hexdigest()
 
 
-def read_parent(checkpoint, candidate, manifest, allow_weights_only=False):
+def read_parent(checkpoint, candidate, manifest, allow_weights_only=False, *, mode="screen"):
     checkpoint = Path(checkpoint)
     receipt = checkpoint / "resume.json"
     if receipt.exists():
@@ -22,18 +22,19 @@ def read_parent(checkpoint, candidate, manifest, allow_weights_only=False):
             if not path.is_relative_to(checkpoint.resolve()) or digest(path) != expected:
                 raise ValueError("Exact resume artifact changed")
         identity = record["identity"]
-        mode = "exact"
+        resume_mode = "exact"
     else:
-        if not allow_weights_only:
+        if not allow_weights_only or mode != "screen":
             raise ValueError("Legacy checkpoint has no exact resume state")
         identity = json.loads((checkpoint.parent / "best.json").read_text())
         record = {"identity": identity, "epoch": identity["epoch"] + 1,
                   "cursor": 0, "step": identity["step"], "best_cer": identity["cer"]}
-        mode = "legacy-best-weights-fresh-optimizer"
-    if (identity["candidate"] != candidate or identity["mode"] != "screen"
-            or identity["manifest_sha256"] != manifest or identity["train_clips"] != 4502):
+        resume_mode = "legacy-best-weights-fresh-optimizer"
+    expected_clips = {"screen": 4502, "final": 5036}.get(mode)
+    if (not expected_clips or identity["candidate"] != candidate or identity["mode"] != mode
+            or identity["manifest_sha256"] != manifest or identity["train_clips"] != expected_clips):
         raise ValueError("Resume candidate or train/dev manifest changed")
-    return {**record, "resume_mode": mode}
+    return {**record, "resume_mode": resume_mode}
 
 
 def read_final_stage(checkpoint, manifest, revision):
