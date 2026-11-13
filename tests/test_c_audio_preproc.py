@@ -1,0 +1,65 @@
+import shutil
+import sys
+import unittest
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+from c_audio_preproc import RATE, energy_profile, preprocess
+from c_profile_audio import trait_tags
+from c_score_audio_preproc import keep_checks
+
+
+class AudioPreprocessingTests(unittest.TestCase):
+    def tone(self, frequency=440, seconds=4):
+        return (
+            0.01 * np.sin(2 * np.pi * frequency * np.arange(seconds * RATE) / RATE)
+        ).astype(np.float32)
+
+    def test_default_identity_trim_and_silence(self):
+        x = np.r_[np.zeros(RATE), self.tone(), np.zeros(RATE)]
+        self.assertIs(preprocess(x)[0], x)
+        p = energy_profile(x)
+        self.assertAlmostEqual(p["leading_silence_seconds"], 1, delta=0.02)
+        trimmed, _ = preprocess(x, variant="trim")
+        self.assertAlmostEqual(len(trimmed) / RATE, 4.3, delta=0.03)
+        self.assertEqual(len(preprocess(np.zeros(RATE), variant="trim")[0]), RATE)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg required for DSP smoke")
+    def test_loudness_target_peak_and_pitch_preserving_tempo(self):
+        x = self.tone()
+        norm, metadata = preprocess(x, variant="loudnorm")
+        self.assertAlmostEqual(float(metadata["output_i"]), -20, delta=0.3)
+        self.assertLessEqual(np.max(np.abs(norm)), 10 ** (-1 / 20) + 0.01)
+        slow, _ = preprocess(x, variant="stretch09")
+        self.assertAlmostEqual(len(slow) / len(x), 1 / 0.9, delta=0.02)
+        frequencies = np.fft.rfftfreq(len(slow), 1 / RATE)
+        peak = frequencies[np.argmax(np.abs(np.fft.rfft(slow)))]
+        self.assertAlmostEqual(peak, 440, delta=2)
+
+    def test_highpass_and_mild_denoise_finite(self):
+        x = self.tone(20)
+        filtered, _ = preprocess(x, variant="highpass80")
+        self.assertLess(np.std(filtered), np.std(x) / 10)
+        cleaned, _ = preprocess(self.tone(), variant="denoise")
+        self.assertEqual(len(cleaned), len(self.tone()))
+        self.assertTrue(np.isfinite(cleaned).all())
+
+    def test_trait_tags_are_train_lexicon_limited(self):
+        self.assertTrue(trait_tags("dùm tôi nhé", {"dùm"})["regional"])
+        self.assertFalse(trait_tags("dùm tôi nhé", set())["regional"])
+        self.assertTrue(trait_tags("à không, đổi lại", set())["disfluent"])
+        self.assertTrue(trait_tags("đặt đặt giúp", set())["disfluent"])
+
+    def test_preprocess_keep_gate_is_not_cer_only(self):
+        base = {"cer": 0.07, "broken_arguments": 10, "empty": 0}
+        candidate = {**base, "cer": 0.067}
+        self.assertTrue(all(keep_checks(base, candidate, 0.5).values()))
+        for changed in [{"cer": 0.068}, {"broken_arguments": 11}, {"empty": 1}]:
+            self.assertFalse(all(keep_checks(base, candidate | changed, 0.5).values()))
+        self.assertFalse(all(keep_checks(base, candidate, 1.01).values()))
+
+
+if __name__ == "__main__":
+    unittest.main()
