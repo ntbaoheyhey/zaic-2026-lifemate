@@ -6,9 +6,10 @@ as a distinct new account, acc21. All 21 pool identities were checked live and a
 distinct. The four ignored account maps are synchronized. Credentials remain in
 0700 directories with 0600 token files outside Git.
 
-Acc21 had 24.509935 GPU hours available before its private, no-data CUDA/Internet
-probe. Runtime readiness remains pending collection; authentication and quota alone
-do not establish GPU readiness. Existing accounts and their jobs are preserved.
+Acc21 passed the private, no-data T4x2/CUDA/Internet probe with verified competition
+group Editor access. It consumed 0.007385 GPU hours, below the 0.1-hour cap, leaving
+24.502551 GPU hours at 14:39 VN. Fresh inventory, quota and source-access checks
+still apply before each launch. Existing accounts and their jobs are preserved.
 The shared selector and poller now accept acc21; seven targeted tests and Ruff pass.
 Registration evidence: `outputs/handoff/v22/account-pool-addition-20261113.json`.
 
