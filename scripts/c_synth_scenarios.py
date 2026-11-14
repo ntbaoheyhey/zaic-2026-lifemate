@@ -164,6 +164,17 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        prices = bank.get("product_price_filters")
+        if prices:
+            from c_synth_product_price_filters import CAPS
+
+            if (
+                any(len(set(prices.get(mode, []))) < 20 for mode in ("all", "capped"))
+                or set(prices.get("spoken_amounts", {})) != {str(v) for v in CAPS}
+                or not all(prices["spoken_amounts"].values())
+                or not prices.get("logic_words")
+            ):
+                raise ValueError("Product price filters require twenty forms and authored money words")
         departures = bank.get("departure_routes")
         if departures and (
             any(len(set(departures.get(mode, []))) < 20 for mode in ("all", "filtered"))

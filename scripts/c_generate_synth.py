@@ -415,6 +415,7 @@ def generate(args):
         raise ValueError("At most four CPU workers")
     if sum(bool(getattr(args, name, False)) for name in (
         "stock_order_prices", "optional_checkout", "translation_languages", "departure_routes",
+        "product_price_filters",
     )) > 1:
         raise ValueError("Choose one focused single-call scenario per batch")
     if getattr(args, "secondary_focus", False) and not getattr(
@@ -510,6 +511,10 @@ def generate(args):
             possible = ["public_transit"]
             if not banks["public_transit"].get("departure_routes"):
                 raise ValueError("Departure filters require authored route banks")
+        if getattr(args, "product_price_filters", False) and family == "single":
+            possible = ["ecommerce"]
+            if not banks["ecommerce"].get("product_price_filters"):
+                raise ValueError("Product price filters require authored banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -535,6 +540,7 @@ def generate(args):
                 or getattr(args, "stock_order_prices", False)
                 or getattr(args, "translation_languages", False)
                 or getattr(args, "departure_routes", False)
+                or getattr(args, "product_price_filters", False)
             )
         ):
             least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
@@ -798,6 +804,23 @@ def generate(args):
                     ),
                     wording_seed=seed,
                 )
+            if getattr(args, "product_price_filters", False) and family == "single":
+                from c_synth_product_price_filters import make_row
+
+                previous_prices = [r for r in rows if r["meta"].get("product_price_filters")]
+                price_filter = bool(len(previous_prices) % 2)
+                previous_all = previous_prices[-1] if price_filter else None
+                row = make_row(
+                    CATALOG, banks, app, sid,
+                    previous_all["meta"]["seed"] if price_filter else seed,
+                    templates, price_filter=price_filter,
+                    price_case=len(previous_prices) // 2 % 3,
+                    fixture_sid=(
+                        previous_all["meta"]["product_price_filters"]["fixture_id"]
+                        if price_filter else sid
+                    ),
+                    wording_seed=seed,
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -962,6 +985,10 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--product-price-filters", action="store_true",
+        help="Use the single quota for unbounded/inclusive-price product search pairs",
+    )
     p.add_argument(
         "--departure-routes", action="store_true",
         help="Use the single quota for all-routes/explicit-route departure pairs",
