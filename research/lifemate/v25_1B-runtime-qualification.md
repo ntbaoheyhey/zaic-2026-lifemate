@@ -1,0 +1,35 @@
+# S1 runtime qualification checkpoint
+
+Recorded 14 November 2026 at 22:33 VN. S1 still uses F5-c1646 alpha1 and
+W-PL all5036 epoch 4, the stack with a measured public score of 52.35.
+
+The original frozen source (`f6e0a694`) matched all 317 research predictions
+on its first P50 shard. Its independently executed notebook also matched
+all 317 predictions on that shard. These are partial-panel measurements,
+not full-634 qualification or permission to seal an image.
+
+The original P30 comparison failed on five strict call prefixes whose
+original P50 duration was below 27 seconds. Comparing the entire independent
+notebook repeat still left one such discrepancy. Both complete measurements
+and the original failed gate are retained; no favourable rows or repeats
+replace the registered comparison.
+
+C independently reproduced a generic admission bug: the controller could
+reject a feasible short next action using an estimate based on earlier
+steps. Commit `2eba07d5` uses the measured remaining deadline instead, while
+retaining the 27-second internal and 30-second hard limits. The full suite
+passed 2,132 tests with 48 skips, and Ruff passed. C's corrected-source
+review passed 14 controlled checks and 105 checks across 13 affected cases.
+These checks use CPU fixtures and do not establish GPU quality or latency.
+
+Two complete paired P50/P30 shards and one full notebook shard have been
+submitted for the corrected frozen source. Each paired shard runs both
+limits on the same GPU. Model weights, sample order and acceptance rules
+remain unchanged. Complete GPU qualification, final image smoke testing,
+archive verification and C's independent tar GO are still pending.
+
+The v25.1 policy freezes ASR and reserves no ASR portal slots. A Docker
+prediction file requests T2-5 only if more than three of 634 P50 predictions
+still differ after diagnosis and a timely repair is impossible. Sunday has
+one solution test for verified S1; Monday has one for a verified final image.
+The user performs the uploads and reports the organisers' result.
