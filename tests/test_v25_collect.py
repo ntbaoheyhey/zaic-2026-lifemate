@@ -62,6 +62,20 @@ class CollectionTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "escaped"):
                 light_output(api, "owner/kernel/1", root)
 
+    def test_accepts_only_the_sdk_appended_log_for_the_exact_notebook(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            api = Mock()
+            api.kernels_output.return_value = ([str(root / "kernel.log")], None)
+            self.assertEqual(
+                light_output(api, "owner/kernel/1", root),
+                [(root / "kernel.log").resolve()],
+            )
+            for name in ("other.log", "nested/kernel.log", "../kernel.log"):
+                api.kernels_output.return_value = ([str(root / name)], None)
+                with self.assertRaisesRegex(ValueError, "escaped"):
+                    light_output(api, "owner/kernel/1", root)
+
     def fixture(self, root, *, shared=False):
         claims = root / "outputs/handoff/kaggle-claims.json"
         claims.parent.mkdir(parents=True)
@@ -135,6 +149,28 @@ class CollectionTests(unittest.TestCase):
             target.write_text("changed")
             with self.assertRaisesRegex(ValueError, "evidence changed"):
                 collect(root, "v25d-fixture", api=api)
+
+    def test_terminal_collection_supports_shared_output_symlink(self):
+        with tempfile.TemporaryDirectory() as directory:
+            base = Path(directory).resolve()
+            shared, worktree = base / "shared", base / "worktree"
+            shared.mkdir()
+            worktree.mkdir()
+            _, api, _ = self.fixture(shared)
+            (worktree / "outputs").symlink_to(
+                shared / "outputs", target_is_directory=True
+            )
+            api.kernels_status.return_value.status = "COMPLETE"
+
+            def download(kernel, destination, **kwargs):
+                target = Path(destination) / "kp1-on.jsonl"
+                target.write_text("{}\n")
+                return [str(target.resolve())], None
+
+            api.kernels_output.side_effect = download
+            result = collect(worktree, "v25d-fixture", api=api)
+            self.assertEqual(set(result["files_sha256"]), {"kp1-on.jsonl"})
+            self.assertEqual(collect(worktree, "v25d-fixture", api=api), result)
 
 
 if __name__ == "__main__":

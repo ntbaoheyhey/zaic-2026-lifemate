@@ -51,6 +51,9 @@ def owned_claim(document, job):
 
 def light_output(api, kernel, destination):
     destination = Path(destination).resolve()
+    # Kaggle always appends the notebook log outside file_pattern filtering.
+    # Accept only this exact notebook's root log, retaining all other guards.
+    notebook_log = kernel.split("/")[1] + ".log"
     paths, token, seen = set(), None, set()
     while True:
         files, token = api.kernels_output(
@@ -64,9 +67,10 @@ def light_output(api, kernel, destination):
         )
         for item in files:
             path = Path(item).resolve()
-            if not path.is_relative_to(destination) or not re.fullmatch(
-                LIGHT_PATTERN, str(path.relative_to(destination))
-            ):
+            if not path.is_relative_to(destination):
+                raise ValueError("Output escaped the lane D evidence allowlist")
+            relative = str(path.relative_to(destination))
+            if relative != notebook_log and not re.fullmatch(LIGHT_PATTERN, relative):
                 raise ValueError("Output escaped the lane D evidence allowlist")
             paths.add(path)
         if not token:
@@ -102,7 +106,7 @@ def collect(repo, job, *, api=None, at=None):
     repo = Path(repo).resolve()
     path = repo / "outputs/handoff/kaggle-claims.json"
     claim = owned_claim(json.loads(path.read_text()), job)
-    destination = repo / "outputs/kaggle" / job / "collected"
+    destination = (repo / "outputs/kaggle" / job / "collected").resolve()
     receipt = destination / "collection.json"
     if receipt.exists():
         result = json.loads(receipt.read_text())
