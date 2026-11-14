@@ -278,6 +278,8 @@ def safe_noise(row, confusions, seed):
             "mức",
             "thấp",
             "cao",
+            "giảm",
+            "tăng",
         ]
     )
 
@@ -538,6 +540,8 @@ def generate(args):
         )
         if portfolio_mode and not banks["stocks"].get(portfolio_mode):
             raise ValueError("Portfolio quantities require authored wording banks")
+        if getattr(args, "pantry_reserve", False) and not banks["pantry"].get("pantry_reserve"):
+            raise ValueError("Pantry reserves require authored wording banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -907,6 +911,21 @@ def generate(args):
                     known=bool(count % 2) if family == "conditions" else family == "history_correction",
                     reserve_mode=RESERVE_MODES[count % 3] if portfolio_mode == "portfolio_reserve" else None,
                 )
+            if (
+                getattr(args, "pantry_reserve", False)
+                and app == "pantry"
+                and family in ("lookup_act", "history_correction", "conditions")
+                and pair is None
+            ):
+                from c_synth_pantry_reserve import CASES, make_row
+
+                count = sum(r["meta"].get("pantry_reserve") is not None
+                            and r["meta"]["family"] == family for r in rows)
+                row = make_row(
+                    CATALOG, banks, app, sid, seed, templates, family=family,
+                    case=CASES[(count // 2) % len(CASES)],
+                    known=bool(count % 2) if family == "conditions" else family == "history_correction",
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -916,6 +935,7 @@ def generate(args):
                 and not row["meta"].get("executed_history")
                 and not row["meta"].get("session_closure")
                 and not row["meta"].get("portfolio_quantity")
+                and not row["meta"].get("pantry_reserve")
                 and not row["meta"].get("resolved_candidate_choice")
                 and not row["meta"].get("progressive_clarification")
                 and not row["meta"].get("secondary_clarification")
@@ -959,6 +979,7 @@ def generate(args):
                     and not row["meta"].get("date_correction")
                     and not row["meta"].get("executed_history")
                     and not row["meta"].get("session_closure")
+                    and not row["meta"].get("pantry_reserve")
                     and not row["meta"].get("resolved_candidate_choice")
                     and app not in ("public_transit", "stocks", "translator")
                 )
@@ -1068,6 +1089,10 @@ def generate(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--batch", required=True)
+    p.add_argument(
+        "--pantry-reserve", action="store_true",
+        help="Record only the observed quantity above a requested pantry reserve",
+    )
     p.add_argument(
         "--portfolio-reserve", action="store_true",
         help="Sell only the observed quantity above an explicit requested retention floor",
