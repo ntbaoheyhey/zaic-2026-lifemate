@@ -4,7 +4,7 @@ import json
 import shutil
 from pathlib import Path
 
-from v22_training import resumed_state, sha
+from v22_training import fingerprint, sha
 
 
 def locate_resume(input_root, contract, config, *, flat_destination=None):
@@ -17,9 +17,18 @@ def locate_resume(input_root, contract, config, *, flat_destination=None):
         raise ValueError("Require one retained exact-resume receipt")
     path = candidates[0]
     receipt = json.loads(path.read_text())
-    resumed_state(
-        config, {"fingerprint": receipt["fingerprint"], **receipt["next_position"]}
-    )
+    # The original sealed trainer predates noisy/synthetic pool transitions.
+    # Its unchanged-data resumes need only the original fingerprint contract.
+    if receipt["fingerprint"] != fingerprint(config["arm"], config["pool_pins"]):
+        try:
+            from v22_training import resumed_state
+        except ImportError:
+            raise ValueError(
+                "Exact resume requires the same arm and input hashes"
+            ) from None
+        resumed_state(
+            config, {"fingerprint": receipt["fingerprint"], **receipt["next_position"]}
+        )
     if receipt["next_position"] != contract["next_position"]:
         raise ValueError("Continuation source cursor changed")
     root = path.parent.resolve()
