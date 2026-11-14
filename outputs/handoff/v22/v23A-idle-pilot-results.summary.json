@@ -1,6 +1,6 @@
 {
   "session": "A",
-  "time": "2026-11-14T11:33:35.121844+07:00",
+  "time": "2026-11-14T11:49:39.379336+07:00",
   "authority": "Merged v23-A current-state authorization and section8; original numeric gates unchanged",
   "measurements": [
     {
@@ -96,11 +96,106 @@
         "checkpoint": "c00000120",
         "sources_seen": 120
       }
+    },
+    {
+      "session": "A",
+      "time": "2026-11-14T11:43:17.211772+07:00",
+      "checkpoint": "F5syn-c1766",
+      "arm": "F5syn",
+      "sources_seen": 1766,
+      "metric": "pilot_verdict",
+      "value": "pass",
+      "checks": {
+        "audio": true,
+        "empty": true,
+        "synth_hold": true
+      },
+      "timeouts": 0,
+      "empty": 11,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "job": "v23a-p-f5syn-01",
+      "control_job": "v23a-p-f5-ctl-01",
+      "measurements": {
+        "SYNTH_HOLD": {
+          "value": 95.5,
+          "empty": 2,
+          "timeouts": 0,
+          "sources_seen": 1766
+        },
+        "A152": {
+          "value": 76.22076023391813,
+          "empty": 11,
+          "timeouts": 0,
+          "sources_seen": 1766
+        },
+        "H20": {
+          "value": 53.33333333333333,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 1766
+        }
+      },
+      "control_measurements": {
+        "SYNTH_HOLD": {
+          "value": 92.0,
+          "empty": 2,
+          "timeouts": 0,
+          "sources_seen": 1766
+        },
+        "A152": {
+          "value": 71.28759398496241,
+          "empty": 13,
+          "timeouts": 0,
+          "sources_seen": 1766
+        },
+        "H20": {
+          "value": 63.33333333333333,
+          "empty": 1,
+          "timeouts": 0,
+          "sources_seen": 1766
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v23a-p-f5syn-01/collected/collection.json",
+        "checkpoint": "c00001766",
+        "sources_seen": 1766
+      }
     }
   ],
-  "F5syn": "Collected; SYNTH_HOLD95.5/A15276.22076023391813/11empty/0timeouts; verdict pending matched F5 control.",
+  "F5syn": "PASS against matched F5 control at c1766; exact continuation running; fixed training snapshot, optimizer, RNG and cosine retained; pilot plus continuation at most11hours.",
   "D2_seed2": "Running its registered120-source pilot; no verdict",
   "training_code_changed": false,
   "public_best": 52.35,
-  "public_score_only_for_ranking": true
+  "public_score_only_for_ranking": true,
+  "continuations": [
+    {
+      "arm": "D1-seed2",
+      "job": "v23a-d1-seed2-pilot-continue-01",
+      "remote_status": "RUNNING",
+      "expected_end": "2026-11-14T21:24:31.407334+07:00"
+    },
+    {
+      "arm": "D5-seed2",
+      "job": "v23a-d5-seed2-pilot-continue-01",
+      "remote_status": "RUNNING",
+      "expected_end": "2026-11-14T21:36:58.762675+07:00"
+    },
+    {
+      "arm": "F5syn",
+      "job": "v23a-f5syn-pilot-continue-01",
+      "remote_status": "RUNNING",
+      "expected_end": "2026-11-14T21:31:29.297437+07:00"
+    }
+  ],
+  "public_measurement_readiness": {
+    "F5syn_first_sources": 3086,
+    "F5syn_final_required": true,
+    "source_only_ASR_memory_repair_commit": "4166941fc487532b50f068b4171f808f44b58f11",
+    "source_only_ASR_memory_repair_sha256": "686c53804952432edce43541849fc700927eaf59b033a1faa2a930877bb7db11",
+    "existing_measurements_and_training_preserved": true,
+    "targeted_tests_passed": 4,
+    "ruff_passed": true,
+    "public_helper_wait_path_passed": true
+  }
 }
