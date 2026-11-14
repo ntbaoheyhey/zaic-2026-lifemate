@@ -1,0 +1,220 @@
+"""Memory-only parser fixtures; no image is built or saved."""
+
+import gzip
+import hashlib
+import io
+import json
+import tarfile
+import unittest
+
+from tar_inspect import inspect_archive, unlisted_weights, weight_checks
+
+
+def archive(entries):
+    stream = io.BytesIO()
+    with tarfile.open(fileobj=stream, mode="w", format=tarfile.USTAR_FORMAT) as out:
+        for name, content in entries:
+            info = tarfile.TarInfo(name)
+            info.size = len(content)
+            out.addfile(info, io.BytesIO(content))
+    return stream.getvalue()
+
+
+class StreamingInspectionTests(unittest.TestCase):
+    def test_manifest_order_whiteouts_and_deleted_text_are_checked(self):
+        base = archive(
+            [
+                ("code/obsolete.txt", b"/home/example/old"),
+                ("code/start_jupyter.sh", b"start"),
+                ("code/training_code/README.md", b"training description"),
+            ]
+        )
+        top = archive(
+            [
+                ("code/.wh.obsolete.txt", b""),
+                ("code/predict.sh", b"predict"),
+                ("code/predict_notebook.ipynb", b"{}"),
+            ]
+        )
+        manifest = [
+            {"Config": "config.json", "Layers": ["base/layer.tar", "top/layer.tar"]}
+        ]
+        outer = archive(
+            [
+                ("top/layer.tar", top),
+                ("base/layer.tar", base),
+                ("manifest.json", json.dumps(manifest).encode()),
+            ]
+        )
+        result = inspect_archive(io.BytesIO(outer))
+        self.assertTrue(all(result["required"].values()))
+        self.assertNotIn("code/obsolete.txt", result["final_files"])
+        self.assertEqual(result["candidates"][0]["text_match_counts"], {"host_path": 1})
+
+    def test_missing_layer_cannot_produce_a_clean_report(self):
+        outer = archive([("manifest.json", b'[{"Layers":["missing/layer.tar"]}]')])
+        with self.assertRaisesRegex(ValueError, "uninspected"):
+            inspect_archive(io.BytesIO(outer))
+
+    def test_traversal_is_rejected_without_extracting(self):
+        with self.assertRaisesRegex(ValueError, "traversal"):
+            inspect_archive(io.BytesIO(archive([("../escape", b"x")])))
+
+    def test_opaque_directory_keeps_current_layer_children(self):
+        base = archive([("code/folder/old.txt", b"old")])
+        top = archive(
+            [("code/folder/new.txt", b"new"), ("code/folder/.wh..wh..opq", b"")]
+        )
+        manifest = [{"Layers": ["base/layer.tar", "top/layer.tar"]}]
+        outer = archive(
+            [
+                ("base/layer.tar", base),
+                ("top/layer.tar", top),
+                ("manifest.json", json.dumps(manifest).encode()),
+            ]
+        )
+        result = inspect_archive(io.BytesIO(outer))
+        self.assertNotIn("code/folder/old.txt", result["final_files"])
+        self.assertIn("code/folder/new.txt", result["final_files"])
+
+    def test_compressed_oci_blob_and_its_crc(self):
+        raw = archive([("code/predict.sh", b"predict")])
+        name = "blobs/sha256/" + "a" * 64
+        manifest = json.dumps([{"Layers": [name]}]).encode()
+        blob = gzip.compress(raw)
+        outer = archive([(name, blob), ("manifest.json", manifest)])
+        result = inspect_archive(io.BytesIO(outer))
+        self.assertTrue(result["required"]["code/predict.sh"])
+        broken = blob[:-8] + bytes([blob[-8] ^ 1]) + blob[-7:]
+        outer = archive([(name, broken), ("manifest.json", manifest)])
+        with self.assertRaises(gzip.BadGzipFile):
+            inspect_archive(io.BytesIO(outer))
+
+    def test_image_identity_and_environment_are_scanned_without_exposing_values(self):
+        config = json.dumps(
+            {
+                "architecture": "amd64",
+                "os": "linux",
+                "rootfs": {},
+                "config": {"Env": ["HF_TOKEN=" + "invented" * 3]},
+            }
+        ).encode()
+        layer = archive([("code/predict.sh", b"predict")])
+        manifest = [{"Config": "config.json", "Layers": ["base/layer.tar"]}]
+        result = inspect_archive(
+            io.BytesIO(
+                archive(
+                    [
+                        ("config.json", config),
+                        ("base/layer.tar", layer),
+                        ("manifest.json", json.dumps(manifest).encode()),
+                    ]
+                )
+            )
+        )
+        self.assertEqual(
+            result["image_id"], "sha256:" + hashlib.sha256(config).hexdigest()
+        )
+        self.assertEqual(
+            result["candidates"][0]["text_match_counts"], {"credential_assignment": 1}
+        )
+        self.assertNotIn("invented", json.dumps(result))
+
+    def test_root_opaque_layer_removes_earlier_required_files(self):
+        base = archive([("code/predict.sh", b"predict")])
+        top = archive([(".wh..wh..opq", b""), ("code/new.txt", b"new")])
+        manifest = [{"Layers": ["base/layer.tar", "top/layer.tar"]}]
+        result = inspect_archive(
+            io.BytesIO(
+                archive(
+                    [
+                        ("base/layer.tar", base),
+                        ("top/layer.tar", top),
+                        ("manifest.json", json.dumps(manifest).encode()),
+                    ]
+                )
+            )
+        )
+        self.assertFalse(result["required"]["code/predict.sh"])
+        self.assertIn("code/new.txt", result["final_files"])
+
+    def test_weight_manifest_cannot_pass_missing_size_or_wrong_contents(self):
+        pin = hashlib.sha256(b"weight").hexdigest()
+        release = {
+            "models": {
+                "llm": {
+                    "files_sha256": {"model.safetensors": pin},
+                    "files_bytes": {"model.safetensors": 6},
+                }
+            }
+        }
+        path = "code/package/models/llm/model.safetensors"
+        entry = {"type": "file", "size": 6, "sha256": pin}
+        self.assertTrue(weight_checks(release, {path: entry})[path]["pass"])
+        self.assertFalse(
+            weight_checks(release, {path: {**entry, "sha256": "0" * 64}})[path]["pass"]
+        )
+        del release["models"]["llm"]["files_bytes"]
+        self.assertFalse(weight_checks(release, {path: entry})[path]["pass"])
+
+    def test_deleted_base_cache_weights_still_need_review(self):
+        cached = "root/.cache/huggingface/hub/model/model.safetensors"
+        expected = "code/package/models/llm/model.safetensors"
+        base = archive([(cached, b"base"), (expected, b"tuned")])
+        top = archive([("root/.cache/.wh.huggingface", b"")])
+        manifest = [{"Layers": ["base/layer.tar", "top/layer.tar"]}]
+        result = inspect_archive(
+            io.BytesIO(
+                archive(
+                    [
+                        ("base/layer.tar", base),
+                        ("top/layer.tar", top),
+                        ("manifest.json", json.dumps(manifest).encode()),
+                    ]
+                )
+            )
+        )
+        self.assertNotIn(cached, result["final_files"])
+        self.assertIn(expected, result["final_files"])
+        self.assertEqual(
+            unlisted_weights(
+                result["candidates"],
+                {expected: {"expected_sha256": hashlib.sha256(b"tuned").hexdigest()}},
+            ),
+            [
+                {
+                    "layer": "base/layer.tar",
+                    "path": cached,
+                    "sha256": hashlib.sha256(b"base").hexdigest(),
+                    "reason": "unlisted_path",
+                }
+            ],
+        )
+
+    def test_overwritten_weight_at_expected_path_is_not_hidden(self):
+        path = "code/package/models/llm/model.safetensors"
+        candidates = [
+            {
+                "path": path,
+                "layer": "base/layer.tar",
+                "flags": ["possible_model_weights"],
+                "sha256": hashlib.sha256(b"base").hexdigest(),
+            },
+            {
+                "path": path,
+                "layer": "top/layer.tar",
+                "flags": ["possible_model_weights"],
+                "sha256": hashlib.sha256(b"tuned").hexdigest(),
+            },
+        ]
+        flagged = unlisted_weights(
+            candidates,
+            {path: {"expected_sha256": hashlib.sha256(b"tuned").hexdigest()}},
+        )
+        self.assertEqual(len(flagged), 1)
+        self.assertEqual(flagged[0]["reason"], "different_layer_weight")
+        self.assertEqual(flagged[0]["layer"], "base/layer.tar")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,357 @@
+"""Stream an existing Docker save archive without extraction, loading or building."""
+
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import io
+import json
+import re
+import tarfile
+from pathlib import Path, PurePosixPath
+
+REQUIRED = (
+    "code/predict.sh",
+    "code/predict_notebook.ipynb",
+    "code/start_jupyter.sh",
+    "code/training_code/README.md",
+)
+TEXT_SUFFIXES = {
+    ".py",
+    ".sh",
+    ".json",
+    ".jsonl",
+    ".md",
+    ".txt",
+    ".yaml",
+    ".yml",
+    ".toml",
+    ".ipynb",
+    ".env",
+}
+PATTERNS = {
+    "host_path": re.compile(rb"/(?:Users|home)/[A-Za-z][^\s\"']+"),
+    "email": re.compile(rb"[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}"),
+    "credential_assignment": re.compile(
+        rb"(?i)(?:KAGGLE_KEY|HF_TOKEN|OPENAI_API_KEY|access_token|api_key)[\s\"']*[:=][\s\"']*[A-Za-z0-9_-]{16,}"
+    ),
+    "test_id": re.compile(rb"\b(?:public|private)_\d{3,}\b"),
+}
+
+
+def safe_name(name):
+    path = PurePosixPath(name)
+    if ".." in path.parts:
+        raise ValueError("Archive path traversal")
+    return str(path).lstrip("/")
+
+
+class Prefixed:
+    def __init__(self, head, stream):
+        self.head, self.stream = io.BytesIO(head), stream
+
+    def read(self, size=-1):
+        first = self.head.read(size)
+        return first + self.stream.read(-1 if size < 0 else size - len(first))
+
+
+def scan_content(source, *, text=False):
+    digest, counts, tail = hashlib.sha256(), {}, b""
+    while block := source.read(1024 * 1024):
+        digest.update(block)
+        if text:
+            chunk = tail + block
+            for label, pattern in PATTERNS.items():
+                count = sum(
+                    match.end() > len(tail) for match in pattern.finditer(chunk)
+                )
+                counts[label] = counts.get(label, 0) + count
+            tail = chunk[-512:]
+    return digest.hexdigest(), {k: v for k, v in counts.items() if v}
+
+
+def inspect_archive(stream):
+    """Collect per-layer metadata; overlay in manifest order, not tar order."""
+    layers, manifest, candidates, skipped, configurations = {}, None, [], [], {}
+    with tarfile.open(fileobj=stream, mode="r|") as outer:
+        for member in outer:
+            name = safe_name(member.name)
+            if not member.isfile():
+                continue
+            content = outer.extractfile(member)
+            if name == "manifest.json":
+                if member.size > 4_000_000:
+                    raise ValueError("Oversized image manifest")
+                manifest = json.load(content)
+                continue
+            if not (
+                name.endswith(("/layer.tar", ".json"))
+                or name.startswith("blobs/sha256/")
+            ):
+                continue
+            head = content.read(512)
+            if head.lstrip().startswith((b"{", b"[")):
+                if member.size > 16_000_000:
+                    raise ValueError("Oversized image configuration")
+                raw = head + content.read()
+                pin, counts = scan_content(io.BytesIO(raw), text=True)
+                parsed = json.loads(raw)
+                if isinstance(parsed, dict) and "rootfs" in parsed:
+                    configurations[name] = {
+                        "sha256": pin,
+                        "architecture": parsed.get("architecture"),
+                        "os": parsed.get("os"),
+                    }
+                if counts:
+                    candidates.append(
+                        {
+                            "layer": None,
+                            "path": name,
+                            "flags": [],
+                            "text_match_counts": counts,
+                            "scope": "image_configuration",
+                        }
+                    )
+                continue  # OCI configuration/index; layer order comes from manifest.
+            if not (head[257:262] == b"ustar" or head.startswith(b"\x1f\x8b")):
+                skipped.append(
+                    {"member": name, "reason": "Unrecognized layer encoding"}
+                )
+                continue
+            changes = []
+            layer_stream = Prefixed(head, content)
+            if head.startswith(b"\x1f\x8b"):
+                layer_stream = gzip.GzipFile(fileobj=layer_stream)
+            with tarfile.open(fileobj=layer_stream, mode="r|") as layer:
+                for entry in layer:
+                    path = safe_name(entry.name)
+                    changes.append(
+                        {
+                            "path": path,
+                            "size": entry.size,
+                            "type": "file"
+                            if entry.isfile()
+                            else "directory"
+                            if entry.isdir()
+                            else "link",
+                            "link": entry.linkname
+                            if entry.issym() or entry.islnk()
+                            else None,
+                        }
+                    )
+                    flags = []
+                    if re.search(
+                        r"(?:^|/)(?:public_test|private_test)(?:/|\.jsonl$)", path
+                    ) or path.endswith(".wav"):
+                        flags.append("test_or_audio_file")
+                    if path.endswith(
+                        ("submission.jsonl", "train-state.pt", "optimizer.pt")
+                    ):
+                        flags.append("run_output_or_training_state")
+                    if PurePosixPath(path).name in {
+                        "train.jsonl",
+                        "training.jsonl",
+                        "gold.jsonl",
+                        "messages.jsonl",
+                        "scoring.jsonl",
+                        "synth-hold.jsonl",
+                    }:
+                        flags.append("possible_training_data")
+                    if PurePosixPath(path).name.lower() in {
+                        "kaggle.json",
+                        ".env",
+                        "credentials.json",
+                    }:
+                        flags.append("credential_filename")
+                    if path.startswith("code/") and re.search(
+                        r"(?:^|/)(?:base|base-model|base_model)(?:/|$)", path
+                    ):
+                        flags.append("possible_base_model_copy")
+                    # Build caches and deleted lower layers can retain a base model
+                    # even when the final application tree looks correct.
+                    if entry.isfile() and (
+                        path.endswith((".safetensors", ".gguf", ".onnx"))
+                        or re.search(r"(?:^|/)pytorch_model(?:-[^/]+)?\.bin$", path)
+                        or (
+                            path.endswith((".bin", ".pt", ".pth"))
+                            and entry.size >= 100 * 1024 * 1024
+                        )
+                    ):
+                        flags.append("possible_model_weights")
+                    counts = {}
+                    if entry.isfile():
+                        pin, counts = scan_content(
+                            layer.extractfile(entry),
+                            text=PurePosixPath(path).suffix.lower() in TEXT_SUFFIXES,
+                        )
+                        changes[-1]["sha256"] = pin
+                    if flags or counts:
+                        candidates.append(
+                            {
+                                "layer": name,
+                                "path": path,
+                                "flags": flags,
+                                "text_match_counts": counts,
+                                "sha256": changes[-1].get("sha256"),
+                                "size": entry.size,
+                                "scope": "code"
+                                if path.startswith("code/")
+                                else "system_or_vendor",
+                            }
+                        )
+            # Exhaust compressed layers to validate their gzip CRC without extraction.
+            while layer_stream.read(1024 * 1024):
+                pass
+            layers[name] = changes
+    if not isinstance(manifest, list) or len(manifest) != 1:
+        raise ValueError("Require a single-image Docker save manifest")
+    image = manifest[0]
+    ordered = image.get("Layers", [])
+    if not ordered or any(name not in layers for name in ordered):
+        raise ValueError("Image manifest references a missing or uninspected layer")
+    final = {}
+    for name in ordered:
+        changes = layers[name]
+        # Whiteouts affect older layers, never regular files in this same layer.
+        for entry in changes:
+            path = PurePosixPath(entry["path"])
+            if path.name == ".wh..wh..opq":
+                prefix = "" if str(path.parent) == "." else str(path.parent) + "/"
+                final = {p: v for p, v in final.items() if not p.startswith(prefix)}
+            elif path.name.startswith(".wh."):
+                removed = str(path.with_name(path.name[4:]))
+                final = {
+                    p: v
+                    for p, v in final.items()
+                    if p != removed and not p.startswith(removed + "/")
+                }
+        for entry in changes:
+            if not PurePosixPath(entry["path"]).name.startswith(".wh."):
+                if entry["type"] != "directory":
+                    prefix = entry["path"] + "/"
+                    final = {p: v for p, v in final.items() if not p.startswith(prefix)}
+                final[entry["path"]] = entry
+    config = configurations.get(image.get("Config"), {})
+    return {
+        "manifest": image,
+        "layer_count": len(ordered),
+        "final_files": final,
+        "candidates": candidates,
+        "unrecognized_blobs": skipped,
+        "image_config": config,
+        "image_id": "sha256:" + config["sha256"] if config else None,
+        "required": {
+            name: final.get(name, {}).get("type") == "file" for name in REQUIRED
+        },
+        "scan_scope": "All image layers including deleted content; text matches are review candidates, not automatic verdicts",
+    }
+
+
+def weight_checks(release, final):
+    checks = {}
+    for component, model in release["models"].items():
+        sizes, pins = model.get("files_bytes", {}), model.get("files_sha256", {})
+        for filename in sorted(set(sizes) | set(pins)):
+            path = "code/package/models/" + component + "/" + filename
+            entry, expected = final.get(path, {}), sizes.get(filename)
+            checks[path] = {
+                "expected_bytes": expected,
+                "actual_bytes": entry.get("size"),
+                "expected_sha256": pins.get(filename),
+                "actual_sha256": entry.get("sha256"),
+                "pass": entry.get("type") == "file"
+                and type(expected) is int
+                and entry.get("size") == expected
+                and pins.get(filename) is not None
+                and entry.get("sha256") == pins[filename],
+            }
+    return checks
+
+
+def unlisted_weights(candidates, checks):
+    """Keep all layer occurrences; a later whiteout does not erase archived bytes."""
+    return [
+        {
+            "layer": row["layer"],
+            "path": row["path"],
+            "sha256": row["sha256"],
+            "reason": "unlisted_path"
+            if row["path"] not in checks
+            else "different_layer_weight",
+        }
+        for row in candidates
+        if "possible_model_weights" in row["flags"]
+        and (
+            row["path"] not in checks
+            or row["sha256"] != checks[row["path"]].get("expected_sha256")
+        )
+    ]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--expected-md5", required=True)
+    parser.add_argument("--expected-sha256", required=True)
+    parser.add_argument("--release", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    if not args.output.resolve().is_relative_to(
+        Path("outputs/handoff/v22/C/analysis-public").resolve()
+    ):
+        parser.error(
+            "Raw archive names must remain in C/analysis-public; export only reviewed aggregates"
+        )
+    if not re.fullmatch(r"[a-fA-F0-9]{32}", args.expected_md5) or not re.fullmatch(
+        r"[a-fA-F0-9]{64}", args.expected_sha256
+    ):
+        parser.error("Supply exact hashes from B's CHECKSUMS.txt")
+    md5, sha256 = hashlib.md5(usedforsecurity=False), hashlib.sha256()
+    with args.archive.open("rb") as source:
+        while chunk := source.read(4 * 1024 * 1024):
+            md5.update(chunk)
+            sha256.update(chunk)
+    with gzip.open(args.archive, "rb") as source:
+        report = inspect_archive(source)
+        while source.read(1024 * 1024):
+            pass  # Validate outer gzip trailer/CRC too.
+    release = json.loads(args.release.read_text())
+    weights = weight_checks(release, report["final_files"])
+    report.update(
+        archive_bytes=args.archive.stat().st_size,
+        md5=md5.hexdigest(),
+        sha256=sha256.hexdigest(),
+        md5_matches=md5.hexdigest() == args.expected_md5.lower(),
+        sha256_matches=sha256.hexdigest() == args.expected_sha256.lower(),
+        gzip_crc="pass",
+        weights=weights,
+        unlisted_model_weights=unlisted_weights(report["candidates"], weights),
+        weights_size_manifest_present=bool(weights)
+        and all(type(r["expected_bytes"]) is int for r in weights.values()),
+        release_sha256=hashlib.sha256(args.release.read_bytes()).hexdigest(),
+        files_extracted=0,
+        docker_load_performed=False,
+        verdict="NOT_ISSUED_REQUIRES_C23_RUNTIME_AND_MANUAL_REVIEW",
+    )
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2) + "\n")
+    print(
+        json.dumps(
+            {
+                key: report[key]
+                for key in [
+                    "archive_bytes",
+                    "layer_count",
+                    "md5_matches",
+                    "sha256_matches",
+                    "required",
+                    "verdict",
+                ]
+            }
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()

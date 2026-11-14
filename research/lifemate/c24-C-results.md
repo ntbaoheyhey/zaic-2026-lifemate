@@ -9,3 +9,5 @@ C24 draft supplement: seven LLM stages and three ASR training/export stages are 
 Validation: 68 indexed dossier files verify, three evidence-integrity tests and targeted Ruff pass, and the 72-file strict handoff scan reports zero violations. The draft correctly fails the production reproduction validator because frozen merged LLM hashes are missing; five F5 resource version/membership mappings also remain open. No training, model download, image build, image load or upload was performed.
 
 Shared evidence: `outputs/handoff/v22/C/c24-dag-verification.json`, `outputs/handoff/v22/C/c24-dag-handoff-leak-check.json`, and `outputs/handoff/v22/C/reproduction-dossier/manifest.json`.
+
+C23 preparation now has ten parser tests including deleted cached weights and overwritten lower-layer weights at an expected inference path; all pass with Ruff. No real tar was inspected. C20 hard-example intake preflight maps all 5000 mining IDs to the original 49 accepted batches and validates 5000/5000 labels in 41.62 seconds on one CPU worker. Measured failures and the eventual stratified pack remain pending. Strict source/report scan passed.
