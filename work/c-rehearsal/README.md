@@ -160,3 +160,15 @@ publication. Snapshots and the chronological report remain in
 `C/analysis-public`; the scan receipt stays in C. Without `--publish`, the
 command only stages and scans. Preserve failed receipts, and inspect excluded
 files instead of silently calling an incomplete inventory current.
+
+For a causal check of next-step admission, run `step_admission.py` with the frozen
+`--context`, original train `--kit-root` and a fresh `--directory`. It uses the
+real controller and ToolEnv with invented notes and a local controlled clock.
+Two cases reach the same state at 19 seconds, with 8 seconds remaining, but differ
+in the duration of the previous step. The checks establish whether the estimate
+can discard a valid action taking 0.5 seconds; they also cover cold-prefill compensation,
+a generation that reaches the soft deadline and a fresh sample. All supported
+controller options come from the pinned release. The logical hard limit of 30
+seconds and soft limit of 27 seconds remain unchanged; this is not a watchdog, model,
+latency, GPU or image qualification. Source and imported-module hashes are
+verified before and after execution. Preserve failed harness receipts separately.
