@@ -530,7 +530,6 @@ def run_agent(
     asked_targets = set()
     executed_signatures = set()
     soft_stop_requested = False
-    previous_step_started = None
     contact_observations = []
     appliance_observations = []
     light_observations = []
@@ -563,33 +562,6 @@ def run_agent(
                     }
                 )
                 break
-        if soft_deadline is not None and previous_step_started is not None:
-            current = time.monotonic()
-            estimate = max(0.0, current - previous_step_started)
-            prefill = getattr(backend, "last_prefill_seconds", None)
-            if (
-                getattr(backend, "prefix_cache", None) is not None
-                and not getattr(backend, "last_cached_tokens", 0)
-                and isinstance(prefill, (int, float))
-                and math.isfinite(prefill)
-                and prefill >= 0
-            ):
-                # Cold prefill is cached for the next step. Do not predict that
-                # entire first-turn cost again and discard a feasible action.
-                estimate = max(0.0, estimate - prefill)
-            remaining = deadline - current
-            if estimate > remaining:
-                reason = "soft_deadline"
-                trace.append(
-                    {
-                        "step": step,
-                        "not_executed": "predicted next step exceeds soft budget",
-                        "remaining_seconds": remaining,
-                        "estimated_step_seconds": estimate,
-                        "executed_call_count": len(env.get_tool_calls()),
-                    }
-                )
-                break
         if (
             soft_stop_seconds
             and not soft_stop_requested
@@ -603,11 +575,11 @@ def run_agent(
             )
             soft_stop_requested = True
         try:
-            if soft_deadline is not None:
-                previous_step_started = time.monotonic()
-                if previous_step_started >= deadline:
-                    reason = "soft_deadline"
-                    break
+            if soft_deadline is not None and time.monotonic() >= deadline:
+                reason = "soft_deadline"
+                break
+            # A long previous reply does not predict the next reply's length.
+            # Let generation use the remaining budget and enforce its deadline.
             # An admitted step keeps the control token budget. A fixed T4 token
             # rate would truncate valid responses on faster GPUs such as A30.
             reply = backend.complete(

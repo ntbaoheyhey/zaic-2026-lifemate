@@ -164,8 +164,38 @@ def mount_alias(alias, target):
         alias.symlink_to(target, target_is_directory=True)
 
 
-def parity(plan, inputs, work, temp, deadline):
-    release = pinned_file(inputs, "release.json", plan["qualified_release_sha256"]).parent
+def qualification_release(plan, inputs, source, temp):
+    """Reuse exact merged weights when a diagnosed source fix needs new parity."""
+    prior_pin = plan.get("reused_model_release_sha256")
+    if prior_pin is None:
+        return pinned_file(inputs, "release.json", plan["qualified_release_sha256"]).parent
+    from v20_g1_evaluate import verify_files
+
+    source = Path(source)
+    if digest(source / "release.json") != plan["qualified_release_sha256"]:
+        raise ValueError("Corrected source release differs from the registered pin")
+    current = json.loads((source / "release.json").read_text())
+    prior_root = pinned_file(inputs, "release.json", prior_pin).parent
+    prior = json.loads((prior_root / "release.json").read_text())
+    unchanged = ("models", "base_model", "checkpoint_spec_sha256", "reference_public_sha256",
+                 "qualification_panel", "controller", "packages", "tooling_packages",
+                 "watchdog_seconds", "internal_seconds", "context_limit")
+    if (current.get("status") != "qualification" or prior.get("status") != "qualification"
+            or current.get("source_commit") != plan["source_commit"]
+            or any(current.get(key) != prior.get(key) for key in unchanged)
+            or set(current.get("models", {})) != {"llm", "asr"}):
+        raise ValueError("Source correction changed the pinned weights or inference contract")
+    verify_files(source, current["source_sha256"])
+    release = Path(temp) / "release"
+    shutil.copytree(source, release)
+    # Copy into temporary qualification storage, never export another model copy.
+    # The real entrypoint verifies every tensor hash and count before inference.
+    shutil.copytree(prior_root / "package/models", release / "package/models")
+    return release
+
+
+def parity(plan, inputs, work, temp, deadline, *, source=None):
+    release = qualification_release(plan, inputs, source, temp)
     record = json.loads((release / "release.json").read_text())
     if record["status"] != "qualification" or record["source_commit"] != plan["source_commit"]:
         raise ValueError("Merged source identity differs from the frozen parity job")
@@ -212,7 +242,7 @@ def main():
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
     if (plan["authorization"] != "USER-APPROVED v24-B" or plan["training"] is not False
-            or plan["mode"] not in {"merge", "p50", "p30", "notebook"}):
+            or plan["mode"] not in {"merge", "p50", "p30", "notebook", "paired"}):
         raise ValueError("Require an authorized inference-only packaging job")
     import torch
 
@@ -228,8 +258,17 @@ def main():
                "visible_devices": torch.cuda.device_count(), "mode": plan["mode"]})
     if plan["mode"] == "merge":
         merge(plan, args.source, inputs, work, temp, deadline)
+    elif plan["mode"] == "paired":
+        # Both complete ordered halves use the same single physical GPU.
+        # Keep both measurements, even if the strict parity predicate fails.
+        for mode, seconds in (("p50", 50), ("p30", 30)):
+            phase_work, phase_temp = work / mode, temp / mode
+            phase_work.mkdir()
+            phase_temp.mkdir()
+            parity({**plan, "mode": mode, "seconds": seconds}, inputs,
+                   phase_work, phase_temp, deadline, source=args.source)
     else:
-        parity(plan, inputs, work, temp, deadline)
+        parity(plan, inputs, work, temp, deadline, source=args.source)
     print(json.dumps({"status": "COMPLETE", "mode": plan["mode"],
                       "worker_seconds": time.monotonic() - started}), flush=True)
 

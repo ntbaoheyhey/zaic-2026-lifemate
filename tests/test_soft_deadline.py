@@ -132,23 +132,56 @@ class SoftDeadlineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             runtime_config({"controller": "baseline", "soft_deadline_seconds": 24})
 
-    def test_predicts_next_step_from_current_gpu_and_keeps_completed_calls(self):
-        clock = [0.0]
+    def test_short_next_action_is_admitted_after_a_long_previous_reply(self):
+        clock, deadlines = [0.0], []
+        durations = iter([14, 2, 1])
+
+        class Backend(NativeBackend):
+            prefix_cache = object()
+            last_cached_tokens = 256
+            last_prefill_seconds = 10.0
+
+            def complete(self, *args, **kwargs):
+                clock[0] += next(durations)
+                deadlines.append(kwargs["deadline"])
+                return super().complete(*args, **kwargs)
+
+        backend = Backend([xml("light.list"), xml("light.set", id="l1", power="on"), "Done"])
+        env = FakeEnv()
+        with patch("time.monotonic", side_effect=lambda: clock[0]):
+            pred, trace = run_agent(
+                item(), CATALOG, env, backend, soft_deadline=27, min_generation_seconds=3
+            )
+        self.assertEqual(len(backend.messages), 3)
+        self.assertEqual(len(pred["tool_calls"]), 2)
+        self.assertEqual(pred["state_hash"], env.get_state_hash())
+        self.assertEqual(trace["stop_reason"], "final_text")
+        self.assertEqual(clock[0], 17)
+        self.assertEqual(deadlines, [27, 27, 27])
+        self.assertFalse(trace["timed_out"])
+
+    def test_overlong_next_reply_stops_at_deadline_and_keeps_completed_calls(self):
+        clock, deadlines = [0.0], []
 
         class Backend(NativeBackend):
             def complete(self, *args, **kwargs):
-                clock[0] += 14
+                deadlines.append(kwargs["deadline"])
+                if len(deadlines) == 2:
+                    clock[0] = kwargs["deadline"]
+                    raise TimeoutError("generation deadline")
+                clock[0] = 14
                 return super().complete(*args, **kwargs)
 
-        backend = Backend([xml("light.list"), "must not generate"])
-        env = FakeEnv()
+        backend, env = Backend([xml("light.list")]), FakeEnv()
         with patch("time.monotonic", side_effect=lambda: clock[0]):
-            pred, trace = run_agent(item(), CATALOG, env, backend, soft_deadline=27.5)
-        self.assertEqual(len(backend.messages), 1)
+            pred, trace = run_agent(
+                item(), CATALOG, env, backend, soft_deadline=27, min_generation_seconds=3
+            )
+        self.assertEqual(deadlines, [27, 27])
         self.assertEqual(len(pred["tool_calls"]), 1)
+        self.assertEqual(pred["state_hash"], env.get_state_hash())
         self.assertEqual(trace["stop_reason"], "soft_deadline")
-        self.assertEqual(trace["trace"][-1]["estimated_step_seconds"], 14)
-        self.assertEqual(trace["trace"][-1]["remaining_seconds"], 13.5)
+        self.assertEqual(clock[0], 27)
         self.assertFalse(trace["timed_out"])
 
     def test_fast_cached_step_keeps_full_tokens_even_near_soft_boundary(self):
