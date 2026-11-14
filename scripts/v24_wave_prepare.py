@@ -1,0 +1,195 @@
+"""Seal a W2a child only after collecting its parent's exact final checkpoint."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import copy
+import json
+from pathlib import Path
+
+from v22_assets import expand_assets, externalize
+from v22_jobs import digest, seal
+from v22_training import fingerprint
+from v23_synth_hold import accepted_hold_assets
+from v24_mining_prepare import file_sha
+from v24_wave import configure
+
+from lifemate.run_io import atomic_json
+
+
+def final_parent(parent, collected):
+    collected = Path(collected)
+    collection = json.loads((collected / "collection.json").read_text())
+    if collection["job"] != parent["job"] or collection["remote_status"] not in {
+        "COMPLETE",
+        "ERROR",
+    }:
+        raise ValueError("Collect a terminal parent before preparing its child")
+
+    def checked(name):
+        path = (collected / name).resolve()
+        if not path.is_relative_to(collected.resolve()) or file_sha(path) != collection[
+            "files_sha256"
+        ].get(name):
+            raise ValueError("Collected parent receipt changed")
+        return json.loads(path.read_text())
+
+    latest = checked("fit/latest.json")
+    checkpoint = latest["checkpoint"]
+    if Path(checkpoint).name != checkpoint:
+        raise ValueError("Invalid parent checkpoint name")
+    prefix = "fit/checkpoints/" + checkpoint + "/"
+    record = checked(prefix + "training.json")
+    receipt = checked(prefix + "resume-receipt.json")
+    queue = checked("fit/evaluation-queue/" + checkpoint + ".json")
+    position = {key: latest[key] for key in ("epoch", "cursor", "sources_seen")}
+    expected = fingerprint(parent["config"]["arm"], parent["config"]["pool_pins"])
+    if (
+        not queue["final"]
+        or queue["sources_seen"] != position["sources_seen"]
+        or receipt["next_position"] != position
+        or receipt["fingerprint"] != expected
+        or record["state"]["fingerprint"] != expected
+        or any(record["state"][key] != value for key, value in position.items())
+        or receipt["files_sha256"]["training.json"]
+        != file_sha(collected / prefix / "training.json")
+        or not {"optimizer.pt", "adapter/adapter_model.safetensors"}
+        <= set(receipt["files_sha256"])
+    ):
+        raise ValueError("Require the exact final adapter, optimizer and source cursor")
+    return record["state"], {
+        "parent_job": parent["job"],
+        "receipt_sha256": file_sha(collected / prefix / "resume-receipt.json"),
+        "next_position": position,
+    }
+
+
+def prepare(
+    repo,
+    parent_plan,
+    collected,
+    shared_inputs,
+    output,
+    arm,
+    *,
+    resample=None,
+    sources=3600,
+):
+    repo, output, shared_inputs = Path(repo), Path(output), Path(shared_inputs)
+    if output.exists():
+        raise ValueError("Preserve an existing frozen wave plan")
+    parent = json.loads(Path(parent_plan).read_text())
+    state, resume = final_parent(parent, collected)
+    expanded = expand_assets(parent, shared_inputs)
+    payloads = {
+        name: base64.b64decode(value) for name, value in expanded["files"].items()
+    }
+    config = parent["config"]
+    pools = {
+        name: [json.loads(line) for line in payloads[path].splitlines()]
+        for name, path in config["pools"].items()
+    }
+    pins = copy.deepcopy(config["pool_pins"])
+    for name, path in config["pools"].items():
+        if digest(payloads[path]) != pins[name]:
+            raise ValueError("Parent pool changed before wave preparation")
+    share = 0.5 if arm == "F5-S50" else 0.3 if "syn" in arm else None
+    report = None
+    if share is not None:
+        if resample is None:
+            raise ValueError("Synthetic waves require a reviewed resample")
+        resample = Path(resample)
+        report = json.loads((resample / "report.json").read_text())
+        if (
+            report["status"] != "PASS"
+            or report["rendered_examples"] != 5
+            or report["test_source_count"]
+            or report["train_replay_text_duplicates"]
+            or not report.get("render_review_pass")
+        ):
+            raise ValueError("Finish the leak check and five-row renderer review")
+        for name, pin in report["files_sha256"].items():
+            if file_sha(resample / name) != pin:
+                raise ValueError("Reviewed resample changed")
+        raw = (resample / "training.jsonl").read_bytes()
+        payloads["pools/SYNTH.jsonl"] = raw
+        pools["SYNTH"] = [json.loads(line) for line in raw.splitlines()]
+        pins["SYNTH"] = digest(raw)
+    child = configure(
+        config, state, arm, pools, pins, sources=sources, synth_share=share
+    )
+    child["job"] = output.name
+    if report is not None:
+        child["pools"]["SYNTH"] = "pools/SYNTH.jsonl"
+        child["synth_batch_snapshot"] = report["batches"]
+        child["synth_resample_report_sha256"] = file_sha(resample / "report.json")
+    if not child.get("synth_hold_bundle"):
+        data = json.loads((repo / "outputs/handoff/v22/datasets.json").read_text())
+        batch = data["synth_batches"][0]
+        hold = repo / batch["hold"]
+        if file_sha(hold) != batch["files_sha256"][hold.name]:
+            raise ValueError("The fixed first-batch hold changed")
+        payloads.update(
+            accepted_hold_assets(
+                repo, [json.loads(line) for line in hold.read_text().splitlines()]
+            )
+        )
+        child.update(
+            synth_hold_bundle="synth-hold",
+            synth_hold_manifest_sha256=digest(payloads["synth-hold/manifest.json"]),
+        )
+    # Only worker implementation changes; natural data and evaluation ASR stay pinned.
+    for name in (
+        "v22_training.py",
+        "v22_worker.py",
+        "v22_evaluate.py",
+        "v22_resume.py",
+        "v24_wave.py",
+    ):
+        payloads["scripts/" + name] = Path(__file__).with_name(name).read_bytes()
+    plan = copy.deepcopy(parent)
+    for key in ("pilot", "pilot_continuation"):
+        plan.pop(key, None)
+    plan.update(
+        job=output.name,
+        authorization="USER-APPROVED v24-A W2a",
+        training=True,
+        smoke=False,
+        hard_wall_seconds=32400,
+        config=child,
+        resume=resume,
+        files={
+            name: base64.b64encode(value).decode() for name, value in payloads.items()
+        },
+        pins={name: digest(value) for name, value in payloads.items()},
+    )
+    plan = externalize(plan, shared_inputs)
+    preflight = seal(plan, payloads["scripts/v22_worker.py"], output)
+    preflight.update(
+        passed=True,
+        required_quota_hours=9.7,
+        parent_job=parent["job"],
+        parent_plan_sha256=file_sha(parent_plan),
+        resume=resume,
+        wave_pilot=child["wave_pilot"],
+        natural_pools_unchanged=True,
+        evaluation_asr_unchanged=True,
+        weights_downloaded=False,
+    )
+    atomic_json(output / "cpu-preflight.json", preflight)
+    return preflight
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ("repo", "parent-plan", "collected", "shared-inputs", "output"):
+        parser.add_argument("--" + name, type=Path, required=True)
+    parser.add_argument("--arm", required=True)
+    parser.add_argument("--resample", type=Path)
+    parser.add_argument("--sources", type=int, default=3600)
+    print(json.dumps(prepare(**vars(parser.parse_args()))))
+
+
+if __name__ == "__main__":
+    main()

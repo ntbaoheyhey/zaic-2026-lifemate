@@ -4,7 +4,7 @@ import time
 import unittest
 from pathlib import Path
 
-from v22_training import fingerprint, probe_stop, resumed_state
+from v22_training import checkpoint_due, fingerprint, probe_stop, resumed_state
 from v24_wave import configure, verdict, wait_for_pilot
 
 
@@ -80,6 +80,14 @@ class V24WaveTests(unittest.TestCase):
         bad = {**self.state, "attempted_updates": 1601}
         with self.assertRaises(ValueError):
             resumed_state(config, bad)
+
+    def test_epoch_boundary_cannot_precede_the_wave_pilot(self):
+        config = self.configured()
+        self.assertFalse(checkpoint_due(config, 3100, epoch_end=True))
+        self.assertFalse(checkpoint_due(config, 3726, epoch_end=False))
+        self.assertTrue(checkpoint_due(config, 3727, epoch_end=False))
+        self.assertTrue(checkpoint_due(config, 4447, epoch_end=False))
+        self.assertTrue(checkpoint_due(self.config, 3100, epoch_end=True))
 
     def test_fifty_percent_resamples_synth_without_changing_natural_pins(self):
         config = self.configured("F5-S50", 0.5)

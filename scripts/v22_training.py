@@ -112,6 +112,15 @@ def batch_positions(cursor, count, accumulation, sources_seen, checkpoint_interv
     return list(range(cursor, min(count, cursor + accumulation, cursor + remaining)))
 
 
+def checkpoint_due(config, sources_seen, *, epoch_end):
+    interval = config.get("checkpoint_interval", 480)
+    offset = config.get("checkpoint_source_offset", 0)
+    # A wave's first checkpoint is its 720-source pilot, even across an epoch.
+    return (sources_seen - offset) % interval == 0 or (
+        epoch_end and not config.get("wave_pilot")
+    )
+
+
 def sha(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -439,7 +448,7 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
             state["cursor"] = 0
             rows = training_epoch_rows(config, pools, state["epoch"])
         state["training_seconds"] = initial_seconds + time.monotonic() - started
-        if epoch_end or (state["sources_seen"] - offset) % interval == 0:
+        if checkpoint_due(config, state["sources_seen"], epoch_end=epoch_end):
             save_checkpoint(
                 model,
                 optimizer,
