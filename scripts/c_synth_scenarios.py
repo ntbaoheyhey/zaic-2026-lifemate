@@ -164,6 +164,12 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        prices = bank.get("stock_order_prices")
+        if prices and (
+            any(len(set(prices.get(mode, []))) < 20 for mode in ("market", "limit"))
+            or not prices.get("logic_words")
+        ):
+            raise ValueError("Stock prices need twenty forms per order mode")
         checkout = bank.get("optional_checkout")
         if checkout and (
             any(len(set(checkout.get(mode, []))) < 20

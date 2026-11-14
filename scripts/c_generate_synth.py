@@ -407,6 +407,8 @@ def generate(args):
         raise ValueError("Mac disk floor")
     if not 1 <= args.jobs <= 4:
         raise ValueError("At most four CPU workers")
+    if getattr(args, "stock_order_prices", False) and getattr(args, "optional_checkout", False):
+        raise ValueError("Choose one focused single-call scenario per batch")
     if getattr(args, "secondary_focus", False) and not getattr(
         args, "secondary_clarification", False
     ):
@@ -488,6 +490,10 @@ def generate(args):
             possible = [app for app in APPS if banks[app].get("optional_checkout")]
             if not possible:
                 raise ValueError("Optional checkout requires authored presence banks")
+        if getattr(args, "stock_order_prices", False) and family == "single":
+            possible = ["stocks"]
+            if not banks["stocks"].get("stock_order_prices"):
+                raise ValueError("Stock prices require authored mode banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -508,7 +514,10 @@ def generate(args):
         )
         target_tool = None
         if args.coverage_first and family in ("single", "mixed") and not (
-            getattr(args, "optional_checkout", False) and family == "single"
+            family == "single" and (
+                getattr(args, "optional_checkout", False)
+                or getattr(args, "stock_order_prices", False)
+            )
         ):
             least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
             # Select only the scenario; wording never determines its calls.
@@ -719,6 +728,22 @@ def generate(args):
                     ),
                     wording_seed=seed,
                 )
+            if getattr(args, "stock_order_prices", False) and family == "single":
+                from c_synth_stock_order_prices import make_row
+
+                previous_prices = [r for r in rows if r["meta"].get("stock_order_prices")]
+                limited = bool(len(previous_prices) % 2)
+                previous_market = previous_prices[-1] if limited else None
+                row = make_row(
+                    CATALOG, banks, app, sid,
+                    previous_market["meta"]["seed"] if limited else seed,
+                    templates, limited=limited,
+                    fixture_sid=(
+                        previous_market["meta"]["stock_order_prices"]["fixture_id"]
+                        if limited else sid
+                    ),
+                    wording_seed=seed,
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -883,6 +908,10 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--stock-order-prices", action="store_true",
+        help="Use the single quota for paired market and explicit limit-price orders",
+    )
     p.add_argument(
         "--optional-checkout", action="store_true",
         help="Use the single quota for paired omitted/explicit checkout fields",
