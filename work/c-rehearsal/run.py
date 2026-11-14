@@ -59,35 +59,39 @@ def scaling(entry, target, directory):
 
     import v22_release_runtime as runtime
 
-    original = runtime.atomic_bytes
+    original = runtime.json.dumps
     measurements = []
     for n in (100, 500, 2000):
         observed = {"serialized_bytes": 0}
 
-        def counted(path, payload, observed=observed):
-            observed["serialized_bytes"] += len(payload)
-            return original(path, payload)
+        def counted(value, *args, observed=observed, **kwargs):
+            payload = original(value, *args, **kwargs)
+            observed["serialized_bytes"] += len(payload.encode("utf-8"))
+            return payload
 
-        runtime.atomic_bytes = counted
         rows = [{"id": f"rehearsal_{i:04d}"} for i in range(n)]
         started = time.monotonic()
         tracemalloc.start()
-        with runtime.ReleaseStore(
-            directory / "result" / f"scale-{n}.jsonl", {}, rows
-        ) as store:
-            for row in rows:
-                store.append(
-                    {
-                        "prediction": {
-                            "id": row["id"],
-                            "tool_calls": [],
-                            "state_hash": "a" * 64,
-                        },
-                        "trace": {"id": row["id"], "elapsed_seconds": 0.001},
-                    }
-                )
-        _, peak = tracemalloc.get_traced_memory()
-        tracemalloc.stop()
+        runtime.json.dumps = counted
+        try:
+            with runtime.ReleaseStore(
+                directory / "result" / f"scale-{n}.jsonl", {}, rows
+            ) as store:
+                for row in rows:
+                    store.append(
+                        {
+                            "prediction": {
+                                "id": row["id"],
+                                "tool_calls": [],
+                                "state_hash": "a" * 64,
+                            },
+                            "trace": {"id": row["id"], "elapsed_seconds": 0.001},
+                        }
+                    )
+            _, peak = tracemalloc.get_traced_memory()
+        finally:
+            runtime.json.dumps = original
+            tracemalloc.stop()
         measurements.append(
             {
                 "samples": n,
@@ -96,11 +100,14 @@ def scaling(entry, target, directory):
                 **observed,
             }
         )
-    runtime.atomic_bytes = original
     target.update(scaling=measurements)
+    target["serialization_measurement"] = (
+        "Count UTF-8 JSON serialization bytes for both atomic rewrites and direct "
+        "appends; excludes newline bytes. The probe restores json.dumps on failure."
+    )
     small, large = measurements[0], measurements[-1]
     target["checks"]["linear_serialization"] = (
-        large["serialized_bytes"] / small["serialized_bytes"] <= 30
+        0 < large["serialized_bytes"] <= small["serialized_bytes"] * 30
     )
     target["checks"]["flat_writer_memory"] = (
         large["peak_python_bytes"] <= small["peak_python_bytes"] * 2

@@ -14,6 +14,8 @@ For B's explicitly requested pre-freeze source check, add `--source outputs/../.
 
 The real entrypoint, WAV reader, controller, ToolEnv, watchdog and durable writer execute. Stub acoustic feature extraction and model generation keep the run CPU-only. Context tests use reversible, controlled tokens with the actual release overflow reducer; they do not establish real tokenizer behavior or model quality. The script uses `nice -n 10`; it runs one case at a time with one model worker and single-threaded numerical libraries.
 
+The writer scaling probe counts UTF-8 JSON serialization bytes for both atomic rewrites and direct appends, excluding newline bytes. Memory and throughput assertions remain separate: linear appends can still retain growing memory. The end-to-end RSS includes rehearsal instrumentation and does not identify individual production allocations.
+
 Results and observations stay under the lane C handoff directory. A nonzero exit indicates at least one failed assertion. Keep original failed receipts, distinguish harness failures from product failures, and send confirmed product defects through `C2B.json` after a passing `c_check_no_public_leak.py` scan. Do not mark C21 complete until the frozen-source pass. Timeouts use the full production watchdog; the separate `hook_check.py` is only a one-second wiring check.
 
 Support checks:
