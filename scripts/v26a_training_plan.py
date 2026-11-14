@@ -127,6 +127,7 @@ def training_config(job, arm_name, report, spec):
         "planned_updates": record["rows"] // 4,
         "initial_loss_scale": 256.0,
         "strict_nonfinite_gradients": True,
+        "activation_cpu_offload": True,
         "charged_seconds": 0,
         "evaluation_spec": copy.deepcopy(spec),
         "probe_score_drop_stop": False,
