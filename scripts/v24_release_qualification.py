@@ -17,6 +17,9 @@ def panel_contract(rows):
         "split": "public_test",
         "samples": 634,
         "ids_sha256": ids_sha256(rows),
+        "rows_sha256": hashlib.sha256(
+            json.dumps(rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        ).hexdigest(),
         "shards": [
             {"index": index, "start": start, "samples": 317,
              "ids_sha256": ids_sha256(rows[start:start + 317])}

@@ -4,7 +4,11 @@ import argparse
 import hashlib
 import json
 import math
+import subprocess
+import sys
 from pathlib import Path
+
+from v24_release_qualification import ids_sha256
 
 from lifemate.run_io import atomic_json
 
@@ -150,6 +154,114 @@ def notebook_shard(cli, notebook, panel):
     raise ValueError("Notebook inputs differ from either complete ordered public shard")
 
 
+def run_binding(path, rows, release_sha256, *, seconds, shard):
+    record = json.loads(Path(path).read_text())
+    expected = {
+        "release_sha256": release_sha256, "split": "public_test",
+        "cpu_smoke": False, "qualification_only": True,
+        "qualification_shard": shard, "samples": 317,
+        "selection_sha256": ids_sha256(rows),
+        "watchdog_seconds": seconds, "internal_seconds": 0 if seconds == 50 else 27,
+        "output_time_unit": "milliseconds",
+    }
+    if len(rows) != 317 or any(
+        type(record.get(key)) is not type(value) or record.get(key) != value
+        for key, value in expected.items()
+    ):
+        raise ValueError("Runtime receipt does not bind this complete GPU shard and frozen release")
+    return expected
+
+
+def notebook_execution(source, executed, expected_sha256):
+    if hashlib.sha256(Path(source).read_bytes()).hexdigest() != expected_sha256:
+        raise ValueError("Notebook source differs from the frozen release")
+    original, result = (json.loads(Path(path).read_text()) for path in (source, executed))
+    original_cells = [cell for cell in original["cells"] if cell["cell_type"] == "code"]
+    executed_cells = [cell for cell in result["cells"] if cell["cell_type"] == "code"]
+    if (len(original_cells) != 4 or len(executed_cells) != 4
+            or any("".join(a["source"]) != "".join(b["source"])
+                   for a, b in zip(original_cells, executed_cells, strict=True))
+            or [cell.get("execution_count") for cell in executed_cells] != [1, 2, 3, 4]
+            or any(output.get("output_type") == "error"
+                   for cell in executed_cells for output in cell.get("outputs", []))):
+        raise ValueError("Require all four unchanged notebook cells executed once without errors")
+    return {"source_sha256": expected_sha256, "cells_executed": 4,
+            "executed_sha256": hashlib.sha256(Path(executed).read_bytes()).hexdigest(),
+            "all_cells_unchanged": True}
+
+
+def bind_qualification(args, report, p50, p30, cli, notebook):
+    """Bind measured output to frozen-source runs, then invoke the supplied kit."""
+    release = json.loads(args.qualified_release.read_text())
+    release_sha = hashlib.sha256(args.qualified_release.read_bytes()).hexdigest()
+    if (release.get("status") != "qualification"
+            or release.get("source_commit") != args.source_commit
+            or release.get("reference_public_sha256") != report["files_sha256"]["reference"]
+            or release.get("qualification_panel", {}).get("ids_sha256") != ids_sha256(p50)):
+        raise ValueError("Qualification source, reference or complete public panel changed")
+    receipt_paths = {}
+    for mode, panel, paths in (("p50", p50, args.p50_runs), ("p30", p30, args.p30_runs)):
+        for index, path in enumerate(paths):
+            run_binding(path, panel[index * 317:(index + 1) * 317], release_sha,
+                        seconds=50 if mode == "p50" else 30, shard=index)
+            receipt_paths[f"{mode}_run_{index}"] = path
+    shard = report["notebook"]["shard_index"]
+    start = shard * 317
+    mode = next((mode for mode, panel in (("p50", p50), ("p30", p30))
+                 if cli == panel[start:start + 317]), None)
+    if mode is None:
+        raise ValueError("Notebook CLI reference is not an actual complete P50/P30 shard")
+    seconds = 50 if mode == "p50" else 30
+    for label, path, rows in (("notebook_run", args.notebook_run, notebook),
+                              ("notebook_cli_run", args.notebook_cli_run, cli)):
+        run_binding(path, rows, release_sha, seconds=seconds, shard=shard)
+        receipt_paths[label] = path
+    # Both executions must derive their time from their own runtime traces.
+    for label, output in (("notebook", args.notebook), ("notebook_cli", args.notebook_cli)):
+        trace_path = output.with_suffix(".traces.jsonl")
+        traces = [json.loads(line) for line in trace_path.read_text().splitlines()]
+        rows = notebook if label == "notebook" else cli
+        aligned(rows, traces, 317)
+        for row, trace in zip(rows, traces, strict=True):
+            elapsed = trace.get("elapsed_seconds")
+            if (type(elapsed) not in (float, int) or not math.isfinite(elapsed)
+                    or not 0 <= elapsed <= seconds or int(elapsed * 1000) != row["time"]
+                    or trace.get("watchdog_seconds") != seconds):
+                raise ValueError("Notebook/CLI time is not independently measured under its watchdog")
+        receipt_paths[label + "_traces"] = trace_path
+    report["notebook_execution"] = notebook_execution(
+        args.notebook_source, args.executed_notebook,
+        release["source_sha256"]["predict_notebook.ipynb"],
+    )
+    receipt_paths.update(notebook_source=args.notebook_source,
+                         executed_notebook=args.executed_notebook)
+    report["runtime_binding"] = {"status": "PASS", "release_sha256": release_sha,
+                                 "notebook_mode": mode, "gpu_measurement": True}
+    report["files_sha256"].update(
+        {key: hashlib.sha256(path.read_bytes()).hexdigest() for key, path in receipt_paths.items()}
+    )
+    report["kit_validation"] = {}
+    for label, path in (("p50", args.p50), ("p30", args.p30), ("notebook", args.notebook)):
+        validation = subprocess.run(
+            [sys.executable, "-m", "zaic_tools", "--split", "public_test",
+             "--root", str(args.data_root.resolve()), "--validate", str(path.resolve())],
+            cwd=args.data_root.resolve() / "public_test",
+            capture_output=True, text=True, check=False, timeout=120,
+        )
+        log = args.output.parent / (args.output.stem + "-" + label + "-kit.log")
+        log.write_text(validation.stdout + validation.stderr)
+        report["kit_validation"][label] = {
+            "exit_code": validation.returncode,
+            "log_sha256": hashlib.sha256(log.read_bytes()).hexdigest(),
+            "prediction_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+        }
+    passed = (report["p50"]["all_identical"] and report["p30"]["production_evidence_pass"]
+              and report["notebook"]["all_predictions_identical"]
+              and all(v["exit_code"] == 0 for v in report["kit_validation"].values()))
+    report.update(format="v24-full634-parity", status="PASS" if passed else "FAIL",
+                  qualified_release_sha256=release_sha)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("reference", "p50", "p30", "output"):
@@ -158,6 +270,11 @@ def main():
     parser.add_argument("--p30-traces", type=Path, required=True)
     parser.add_argument("--notebook", type=Path)
     parser.add_argument("--notebook-cli", type=Path)
+    parser.add_argument("--qualified-release", type=Path)
+    parser.add_argument("--p50-runs", type=Path, nargs=2)
+    parser.add_argument("--p30-runs", type=Path, nargs=2)
+    for name in ("notebook-run", "notebook-cli-run", "notebook-source", "executed-notebook", "data-root"):
+        parser.add_argument("--" + name, type=Path)
     args = parser.parse_args()
     if args.output.exists():
         raise ValueError("Never overwrite a parity receipt")
@@ -178,6 +295,12 @@ def main():
         report["notebook"] = notebook_shard(cli, notebook, p50)
         paths.update(notebook=args.notebook, notebook_cli=args.notebook_cli)
     report["files_sha256"] = {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in paths.items()}
+    binding = [args.qualified_release, args.p50_runs, args.p30_runs, args.notebook_run,
+               args.notebook_cli_run, args.notebook_source, args.executed_notebook, args.data_root]
+    if any(binding):
+        if not all(binding) or not args.notebook:
+            raise ValueError("Sealable parity requires every frozen runtime, notebook and kit receipt")
+        bind_qualification(args, report, p50, p30, cli, notebook)
     atomic_json(args.output, report)
     print(json.dumps({"p50_identical": report["p50"]["identical"],
                       "p30_deadline_prefixes": len(report["p30"]["deadline_prefixes"]),

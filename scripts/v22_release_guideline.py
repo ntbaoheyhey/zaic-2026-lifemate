@@ -76,7 +76,8 @@ exec python /code/package/scripts/v22_release_entrypoint.py "$@"
         "start_jupyter.sh": """#!/bin/sh
 set -eu
 cd /code
-exec jupyter lab --port 9777 --ip 0.0.0.0 --IdentityProvider.token=zac2026 --allow-root --no-browser --ServerApp.root_dir=/code
+LIFEMATE_JUPYTER_PASSWORD_HASH="$(python -c 'from jupyter_server.auth import passwd; print(passwd("zac2026"))')"
+exec jupyter lab --port 9777 --ip 0.0.0.0 --IdentityProvider.token=zac2026 --PasswordIdentityProvider.hashed_password="$LIFEMATE_JUPYTER_PASSWORD_HASH" --allow-root --no-browser --ServerApp.root_dir=/code
 """,
         "predict_notebook.ipynb": json.dumps(notebook(), indent=2) + "\n",
         "README.md": """# LifeMate frozen solution
@@ -96,7 +97,7 @@ independent process watchdog stops sample execution at 30 seconds.
 licences, release dates, file hashes, dependency versions and controller settings.
 Only inference weights are embedded. No external model is used at inference.
 
-For timing, run `bash /code/start_jupyter.sh`, open port 9777 with token `zac2026`,
+For timing, run `bash /code/start_jupyter.sh`, open port 9777 with token or password `zac2026`,
 and run all cells of `predict_notebook.ipynb`. Separate cells fix seeds, load models,
 read test cases and execute the same agent. The notebook writes
 `/result/jupyter_submission.jsonl`, including integer milliseconds in `time`.

@@ -46,7 +46,8 @@ class PublicQualificationTests(unittest.TestCase):
     def test_partial_reordered_or_changed_panels_cannot_qualify(self):
         for rows in (self.rows[:317], list(reversed(self.rows)),
                      self.rows[:-1] + [{"id": "replacement", "audio": "audio/fixture.wav"}],
-                     self.rows[:-1] + [self.rows[0]]):
+                     self.rows[:-1] + [self.rows[0]],
+                     [dict(self.rows[0], audio="audio/changed.wav"), *self.rows[1:]]):
             with self.subTest(rows=len(rows)):
                 self.layout["input"].write_text("".join(json.dumps(row) + "\n" for row in rows))
                 with self.assertRaises(ValueError):
