@@ -29,3 +29,19 @@ C_REHEARSAL_SOURCE=outputs/../.worktrees/ship \
 ```
 
 Set `C_REHEARSAL_PYTHON` to an existing CPU Python environment with Torch and Transformers. The launcher otherwise locates the existing ASR environment relative to the shared output root. Public comparisons use `public_diff.py` and write only into `C/analysis-public`; their inputs never supply rehearsal fixtures or training examples.
+
+For the four v25 tool-card groups, run the independent function harness against D's source, then B's integrated source. Both paths must be supplied explicitly; neither tree is modified:
+
+```sh
+nice -n 10 "$C_REHEARSAL_PYTHON" work/c-rehearsal/tool_cards_check.py \
+  --source "$CARD_SOURCE" --tokenizer "$LOCAL_TOKENIZER" \
+  --directory outputs/handoff/v22/C/tool-cards-rehearsal/NEW
+```
+
+The receipt records source/tokenizer hashes, missing-file and option-off behavior, schema fallback (including nested changes), unknown tools, and native-tokenizer overflow. The overflow assertion preserves every organiser schema and every message, and checks that the largest cards disappear first. Function tests do not establish end-to-end model or Docker behavior; repeat the release entrypoint checks after B integrates the hook.
+
+For D's public files, take the explicit no-cards twin from `PUBLIC.md` and pass both `--no-cards-twin` and `--no-cards-twin-sha256` to `public_diff.py`, alongside `--best`. Its `no_cards_twin` comparison includes the same new-app/old-app split as the BEST comparison. Keep all results in `C/analysis-public`. Missing twin metadata is a handoff question for D, not a reason to guess a baseline.
+
+Hard-example staging does not publish data. After the original-label validator, manual audit and strict scan have passed, call `hard_examples.publish_handoff(root, entry, leak_receipt)` to write exactly the same entry to `C2A.json` and `C2D.json`. It checks pack hash, row count, deadline and exact scanner coverage, preserves unrelated bus fields, and can safely complete an interrupted pair by repeating the call. Do not publish after the deadline.
+
+The C26 review procedure is in `v25-review.md`. A rehearsal result or a scanner pass alone never substitutes for a cards/data review verdict.

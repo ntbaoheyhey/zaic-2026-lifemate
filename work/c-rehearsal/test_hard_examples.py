@@ -4,12 +4,15 @@ import copy
 import json
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
+from unittest.mock import patch
 
 from hard_examples import (
     digest,
     measured_failures,
     original_rows,
+    publish_handoff,
     source_jobs,
     stratified,
 )
@@ -29,6 +32,51 @@ def outcome(sid, passed):
 
 
 class HardExampleTests(unittest.TestCase):
+    def test_dual_handoff_preserves_bus_fields_and_requires_exact_leak_pin(self):
+        with (
+            tempfile.TemporaryDirectory() as tmp,
+            patch("hard_examples.datetime") as clock,
+        ):
+            clock.now.return_value = datetime.fromisoformat("2026-11-14T15:00:00+07:00")
+            root = Path(tmp)
+            bus = root / "outputs/handoff/v22"
+            path = bus / "C/hard-examples.jsonl"
+            path.parent.mkdir(parents=True)
+            path.write_text('{"id":"syn-invented-a"}\n')
+            entry = {
+                "path": str(path.relative_to(root)),
+                "rows": 1,
+                "sha256": digest(path),
+                "leak_check": "pass",
+                "time": "2026-11-14T15:00:00+07:00",
+            }
+            receipt = root / "leak.json"
+            receipt.write_text(json.dumps({"leak_check": "pass", "files": []}))
+            for name in ["C2A.json", "C2D.json"]:
+                (bus / name).write_text('{"unrelated":{"keep":true}}\n')
+            with self.assertRaises(ValueError):
+                publish_handoff(root, entry, receipt)
+            self.assertNotIn(
+                "hard_examples", json.loads((bus / "C2A.json").read_text())
+            )
+            receipt.write_text(
+                json.dumps(
+                    {
+                        "leak_check": "pass",
+                        "files": [{"path": entry["path"], "sha256": entry["sha256"]}],
+                    }
+                )
+            )
+            publish_handoff(root, entry, receipt)
+            publish_handoff(root, entry, receipt)
+            for name in ["C2A.json", "C2D.json"]:
+                value = json.loads((bus / name).read_text())
+                self.assertEqual(value["hard_examples"], entry)
+                self.assertEqual(value["unrelated"], {"keep": True})
+            path.write_text('{"id":"syn-invented-b"}\n')
+            with self.assertRaises(ValueError):
+                publish_handoff(root, entry, receipt)
+
     def original_fixture(self, root):
         row = {
             "id": "syn-example-a",

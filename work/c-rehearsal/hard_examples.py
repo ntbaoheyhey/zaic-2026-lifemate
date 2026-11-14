@@ -1,6 +1,6 @@
 """Stage measured synthetic failures using immutable, validated original labels.
 
-This prepares a local candidate only. The strict leak check and C2A handoff are
+This prepares a local candidate only. The strict leak check and C2A/C2D handoff are
 separate, mandatory steps. Missing measurements never become failed examples.
 """
 
@@ -30,6 +30,47 @@ def pinned(path, expected):
     if not re.fullmatch(r"[a-f0-9]{64}", expected) or digest(path) != expected:
         raise ValueError("Input SHA256 differs from the supplied handoff pin")
     return Path(path)
+
+
+def publish_handoff(root, entry, leak_receipt):
+    """Publish the same reviewed hard pack to A and D, preserving their buses.
+
+    Call only after the manual audit and strict leak check. A scanner pass by
+    itself does not authorize a new pack: the staging validator and source
+    provenance remain mandatory.
+    """
+    if datetime.now(DEADLINE.tzinfo) >= DEADLINE:
+        raise ValueError("Hard-example delivery deadline has passed")
+    if entry.get("leak_check") != "pass" or not entry.get("time"):
+        raise ValueError("Require an explicitly reviewed, timestamped handoff")
+    root = Path(root).resolve()
+    path = (root / entry["path"]).resolve()
+    if not path.is_relative_to(root / "outputs/handoff/v22/C"):
+        raise ValueError("Hard examples must be a C-owned pack")
+    pinned(path, entry["sha256"])
+    if type(entry.get("rows")) is not int or not 0 < entry["rows"] <= 3000:
+        raise ValueError("Invalid hard-example row count")
+    if sum(1 for _ in read_rows(path)) != entry["rows"]:
+        raise ValueError("Hard-example row count differs from the handoff")
+    receipt = json.loads(Path(leak_receipt).read_text())
+    if receipt.get("leak_check") != "pass" or not any(
+        (root / item["path"]).resolve() == path and item["sha256"] == entry["sha256"]
+        for item in receipt.get("files", [])
+    ):
+        raise ValueError("Strict leak receipt does not cover these exact bytes")
+    pending = []
+    for name in ["C2A.json", "C2D.json"]:
+        bus = root / "outputs/handoff/v22" / name
+        value = json.loads(bus.read_text()) if bus.exists() else {"session": "C"}
+        value["hard_examples"] = entry
+        value["updated_at"] = entry["time"]
+        pending.append((bus, json.dumps(value, indent=2) + "\n"))
+    # Both payloads are prepared before any mutation. Each replacement is atomic;
+    # an interrupted pair can be completed by repeating this idempotent operation.
+    for bus, value in pending:
+        temporary = bus.with_suffix(".json.tmp")
+        temporary.write_text(value)
+        temporary.replace(bus)
 
 
 def read_rows(path):
