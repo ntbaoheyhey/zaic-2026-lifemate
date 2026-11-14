@@ -77,3 +77,20 @@ attempt. The previous local processes stopped before any review or build,
 and their receipts remain preserved. The other running shard continues.
 The user has API access only; exact session control was resolved through
 the authenticated API without requiring a browser or account login.
+
+At 01:30 VN on 15 November, corrected paired shard zero passed its partial
+review. All collection hashes and runtime bindings match the frozen source.
+P50 matches the scored research file on 317 of 317 tool-call and state-hash
+predictions. P30 retains 282 identical predictions and 35 strict deadline
+prefixes, each confirmed by its trace and a P50 duration above 27 seconds.
+There are zero unexpected differences or production-evidence failures.
+The executed notebook matches all 317 CLI predictions; each execution keeps
+its independently measured milliseconds. All three outputs pass the kit.
+
+P50 T4 median, p95 and maximum are 15.780, 31.334 and 41.544 seconds;
+36 samples exceed 27 seconds and 21 exceed 30 seconds. P30 maximum is
+27.365 seconds, with 36 above 27 seconds and none above 30 seconds.
+These are measurements of one complete ordered shard, not the full panel.
+Shard one remains queued. Full-634 qualification, image sealing and C GO
+remain pending; the existing collector and continuation stay unchanged.
+No inference source, weights, sample selection or acceptance rule changed.
