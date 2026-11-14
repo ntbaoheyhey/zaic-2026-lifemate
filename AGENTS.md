@@ -1,3 +1,7 @@
+# LifeMate — lane B v25 amendment
+- The user-authorized v25 follow-up supersedes every one-job-per-account line below. Read the shared measured `outputs/handoff/kaggle-concurrency.json`: one GPU session per owned account until it records `gpu_batch_concurrent: 2`, then at most two with live quota covering remaining active budgets plus the new job plus 1.0 hour. Preserve lane ownership, release times, live inventory checks and the shared claim lock.
+- S1 remains the exact 52.35 stack and original timeline. Cards integration is default-off, for S2 only after S1 handoff. S2 and its pre-build require a different stack at 52.85 or better. Follow the merged v24-B prompt for the late S3 challenger and unchanged Monday 18:00 freeze.
+
 # LifeMate — v21 single session
 - The user's `research/lifemate/codex-v21.md` supersedes every v20 rule below.
 - Read v21, V21-NOW, relevant existing BOARD rows, shared claims, and latest RESULTS/FINDINGS at every start.

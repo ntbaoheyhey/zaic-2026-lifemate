@@ -3,12 +3,31 @@ import os
 import tempfile
 import time
 import unittest
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from kaggle_claims import edit_claims, eligible_accounts
+from kaggle_claims import (
+    edit_claims,
+    eligible_accounts,
+    gpu_batch_limit,
+    inventory_jobs,
+    mark_overlap,
+    quota_usage,
+    remaining_claim_hours,
+)
 
 
 class KaggleClaimTests(unittest.TestCase):
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.concurrency_path = Path(folder.name) / "concurrency.json"
+
+    def eligible(self, *args, **kwargs):
+        return eligible_accounts(
+            *args, concurrency_path=self.concurrency_path, **kwargs
+        )
+
     def test_locked_atomic_update_preserves_other_session_and_aborts_on_error(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "kaggle-claims.json"
@@ -61,11 +80,11 @@ class KaggleClaimTests(unittest.TestCase):
             "claims": [{"account": "acc6", "session": "C", "status": "unavailable"}]
         }
         self.assertEqual(
-            eligible_accounts(document, "B", estimates, observations), ["acc8", "acc1"]
+            self.eligible(document, "B", estimates, observations), ["acc8", "acc1"]
         )
-        observations["acc1"]["gpu_hours_remaining"] = 4.99
+        observations["acc1"]["gpu_hours_remaining"] = 2.99
         self.assertEqual(
-            eligible_accounts(document, "B", estimates, observations), ["acc8"]
+            self.eligible(document, "B", estimates, observations), ["acc8"]
         )
 
     def test_more_than_four_jobs_preserve_per_account_readiness_checks(self):
@@ -79,7 +98,7 @@ class KaggleClaimTests(unittest.TestCase):
         }
         observations["acc7"]["inventory_idle"] = False
         observations["acc8"]["gpu_verified"] = False
-        observations["acc9"]["gpu_hours_remaining"] = 4.99
+        observations["acc9"]["gpu_hours_remaining"] = 2.99
         estimates = {account: 2 for account in observations}
         for session in ("R", "B", "V20"):
             with self.subTest(session=session):
@@ -98,7 +117,7 @@ class KaggleClaimTests(unittest.TestCase):
                     ]
                 }
                 self.assertEqual(
-                    eligible_accounts(document, session, estimates, observations),
+                    self.eligible(document, session, estimates, observations),
                     [f"acc{i}" for i in range(11, 22)],
                 )
                 for account in (
@@ -118,5 +137,97 @@ class KaggleClaimTests(unittest.TestCase):
                         {"account": account, "session": session, "status": "claimed"}
                     )
                 self.assertEqual(
-                    eligible_accounts(document, session, estimates, observations), []
+                    self.eligible(document, session, estimates, observations), []
                 )
+
+    def test_two_sessions_require_measured_limit_live_inventory_and_combined_quota(
+        self,
+    ):
+        at = datetime(2026, 11, 14, 12, tzinfo=timezone.utc)
+        claim = {
+            "account": "acc1",
+            "session": "B",
+            "status": "running",
+            "job": "first",
+            "expected_end": (at + timedelta(hours=2)).isoformat(),
+        }
+        document = {"claims": [claim]}
+        estimates = {"acc1": 1.5}
+        observations = {
+            "acc1": {
+                "gpu_hours_remaining": 4.5,
+                "gpu_verified": True,
+                "inventory_verified": True,
+                "inventory_active_jobs": ["first"],
+            }
+        }
+        self.assertEqual(
+            self.eligible(document, "B", estimates, observations, at=at), []
+        )
+        self.concurrency_path.write_text(json.dumps({"gpu_batch_concurrent": 2}))
+        self.assertEqual(
+            self.eligible(document, "B", estimates, observations, at=at), ["acc1"]
+        )
+        observations["acc1"]["gpu_hours_remaining"] = 4.499999
+        self.assertEqual(
+            self.eligible(document, "B", estimates, observations, at=at), []
+        )
+        observations["acc1"]["gpu_hours_remaining"] = 4.5
+        observations["acc1"]["inventory_active_jobs"].append("unclaimed")
+        self.assertEqual(
+            self.eligible(document, "B", estimates, observations, at=at), []
+        )
+        observations["acc1"]["inventory_active_jobs"] = ["first", "second"]
+        document["claims"].append({**claim, "job": "second"})
+        self.assertEqual(
+            self.eligible(document, "B", estimates, observations, at=at), []
+        )
+
+    def test_invalid_receipt_cannot_enable_concurrency(self):
+        self.assertEqual(gpu_batch_limit(self.concurrency_path), 1)
+        for value in (None, True, "2", 0, 3):
+            self.concurrency_path.write_text(
+                json.dumps({"gpu_batch_concurrent": value})
+            )
+            with self.assertRaises(ValueError):
+                gpu_batch_limit(self.concurrency_path)
+
+    def test_remaining_budget_requires_known_timezone_or_conservative_estimate(self):
+        at = datetime(2026, 11, 14, 12, tzinfo=timezone.utc)
+        self.assertEqual(remaining_claim_hours({"gpu_hours_estimate": 3}, at=at), 3)
+        self.assertEqual(remaining_claim_hours({"gpu_enabled": False}, at=at), 0)
+        with self.assertRaises(ValueError):
+            remaining_claim_hours({"expected_end": "2026-11-14T13:00:00"}, at=at)
+        self.assertEqual(remaining_claim_hours({}, at=at), float("inf"))
+
+    def test_shared_quota_delta_is_never_reported_as_individual_job_usage(self):
+        claim = {"quota_at_claim": 10}
+        self.assertEqual(quota_usage(claim, 8)["gpu_hours_actual"], 2)
+        self.assertIsNone(quota_usage(claim, 30)["gpu_hours_actual"])
+        shared = quota_usage({**claim, "overlap_jobs": ["other"]}, 8)
+        self.assertEqual(shared["account_quota_hours_delta"], 2)
+        self.assertIsNone(shared["gpu_hours_actual"])
+        self.assertIsNone(shared["physical_gpu_hours_actual"])
+
+    def test_live_inventory_rejects_unknown_stale_or_other_lane_jobs(self):
+        first = {
+            "account": "acc1",
+            "job": "first",
+            "kernel_slug": "owner/first",
+            "session": "B",
+            "status": "running",
+        }
+        document = {"claims": [first]}
+        self.assertEqual(
+            inventory_jobs(document, "acc1", ["owner/first"], sessions={"B"}),
+            ["first"],
+        )
+        for refs in ([], ["owner/first", "owner/unknown"]):
+            with self.assertRaises(ValueError):
+                inventory_jobs(document, "acc1", refs, sessions={"B"})
+        with self.assertRaises(ValueError):
+            inventory_jobs(document, "acc1", ["owner/first"], sessions={"other"})
+        second = {**first, "job": "second"}
+        mark_overlap(document, second)
+        self.assertEqual(first["overlap_jobs"], ["second"])
+        self.assertEqual(second["overlap_jobs"], ["first"])

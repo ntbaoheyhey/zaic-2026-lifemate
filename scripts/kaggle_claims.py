@@ -1,9 +1,11 @@
 """Serialize shared Kaggle reservations with the v7.2 mkdir lock protocol."""
 
 import json
+import math
 import shutil
 import time
 from contextlib import contextmanager
+from datetime import datetime, timezone
 from pathlib import Path
 
 from autopilot_state import atomic_write, now
@@ -58,29 +60,123 @@ def edit_claims(
         lock.rmdir()
 
 
-def eligible_accounts(document, session, estimates, observations):
-    """Rank idle accounts without a global or per-session concurrency cap.
+def gpu_batch_limit(path="outputs/handoff/kaggle-concurrency.json"):
+    """Keep one session until the shared measured concurrency receipt exists."""
+    if not Path(path).exists():
+        return 1
+    value = json.loads(Path(path).read_text()).get("gpu_batch_concurrent")
+    if type(value) is not int or value not in (1, 2):
+        raise ValueError("Invalid measured GPU concurrency limit")
+    return value
 
-    ``session`` remains accepted for callers; claims from every session block
-    their account, and fresh inventory, GPU verification and quota still apply.
-    """
-    blocked = {
-        c["account"]
+
+def remaining_claim_hours(claim, *, at=None):
+    """Use the remaining registered wall budget, in the quota API's hour units."""
+    if claim.get("gpu_enabled") is False:
+        return 0.0
+    at = at or datetime.now(timezone.utc)
+    if claim.get("expected_end"):
+        end = datetime.fromisoformat(claim["expected_end"])
+        if end.tzinfo is None:
+            raise ValueError("Claim deadline must include its timezone")
+        return max(0.0, (end - at).total_seconds() / 3600)
+    hours = claim.get("gpu_hours_estimate", math.inf)
+    if not isinstance(hours, (int, float)) or hours < 0 or math.isnan(hours):
+        raise ValueError("Invalid active GPU-hour estimate")
+    return hours
+
+
+def quota_usage(claim, remaining):
+    """Do not attribute shared account consumption to one overlapping session."""
+    delta = claim["quota_at_claim"] - remaining
+    overlap = bool(claim.get("overlap_jobs"))
+    actual = delta if delta >= 0 and not overlap else None
+    return {
+        "account_quota_hours_delta": delta,
+        "gpu_hours_actual": actual,
+        "physical_gpu_hours_actual": 2 * actual if actual is not None else None,
+        "usage_crossed_quota_reset": delta < 0,
+        "usage_overlaps_other_jobs": overlap,
+    }
+
+
+def inventory_jobs(document, account, live_active_refs, *, sessions):
+    """Reconcile every live session with an owned active claim before admission."""
+    busy = [
+        c
         for c in document["claims"]
-        if c.get("status") in BUSY | {"unavailable"}
+        if c["account"] == account and c.get("status") in BUSY
+    ]
+    if any(c.get("session") not in sessions for c in busy):
+        raise ValueError("Another lane still owns an active account claim")
+    if any(not c.get("kernel_slug") for c in busy):
+        raise ValueError("Unreconciled active claim has no kernel reference")
+    if set(live_active_refs) != {c["kernel_slug"] for c in busy}:
+        raise ValueError(
+            "Live inventory and active claims disagree; collect or reconcile first"
+        )
+    return [c["job"] for c in busy]
+
+
+def mark_overlap(document, claim):
+    """Record shared quota intervals on both claims while holding the claim lock."""
+    overlap = [
+        c
+        for c in document["claims"]
+        if c["account"] == claim["account"] and c.get("status") in BUSY
+    ]
+    claim["overlap_jobs"] = [c["job"] for c in overlap]
+    for current in overlap:
+        current.setdefault("overlap_jobs", []).append(claim["job"])
+
+
+def eligible_accounts(
+    document,
+    session,
+    estimates,
+    observations,
+    *,
+    concurrency_path="outputs/handoff/kaggle-concurrency.json",
+    at=None,
+):
+    """Rank accounts below the measured per-account session limit.
+
+    The caller supplies its owned accounts, fresh live inventory and quota before
+    reservation under the shared lock. Remaining quota excludes consumption but
+    includes reserved time: active budgets are accounted for exactly once here.
+    """
+    limit = gpu_batch_limit(concurrency_path)
+    at = at or datetime.now(timezone.utc)
+    blocked = {
+        c["account"] for c in document["claims"] if c.get("status") == "unavailable"
     }
     eligible = []
     for account in ACCOUNTS - blocked:
+        busy = [
+            c
+            for c in document["claims"]
+            if c["account"] == account and c.get("status") in BUSY
+        ]
+        if len(busy) >= limit:
+            continue
         evidence = observations.get(account, {})
         hours = estimates.get(account)
         remaining = evidence.get("gpu_hours_remaining")
+        inventory_ok = evidence.get("inventory_idle") is True
+        if busy:
+            inventory_ok = evidence.get("inventory_verified") is True and set(
+                evidence.get("inventory_active_jobs", [])
+            ) == {c["job"] for c in busy}
+        reserved = sum(remaining_claim_hours(c, at=at) for c in busy)
         if (
-            hours is not None
+            isinstance(hours, (int, float))
+            and math.isfinite(hours)
             and hours >= 0
-            and evidence.get("inventory_idle") is True
+            and inventory_ok
             and evidence.get("gpu_verified") is True
             and isinstance(remaining, (int, float))
-            and remaining >= hours + 3
+            and math.isfinite(remaining)
+            and remaining >= reserved + hours + 1.0
         ):
             eligible.append(account)
     return sorted(
