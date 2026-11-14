@@ -127,6 +127,11 @@ def main():
     parser.add_argument("--context", type=Path, required=True)
     parser.add_argument("--kit-root", type=Path, required=True)
     parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument(
+        "--expect-fixed",
+        action="store_true",
+        help="Require the feasible action to execute on a corrected frozen source",
+    )
     args = parser.parse_args()
     directory, context = args.directory.resolve(), args.context.resolve()
     directory.mkdir(parents=True, exist_ok=False)
@@ -175,34 +180,35 @@ def main():
     fresh = cases["fresh_sample"]
     stopped = long["trace"]["trace"][-1]
     admitted = balanced["invocations"][2]
+    long_before_third = (
+        long["invocations"][2]
+        if len(long["invocations"]) > 2
+        else {
+            "prior_state_hash": long["prediction"]["state_hash"],
+            "prior_calls": long["prediction"]["tool_calls"],
+            "started": long["sample_elapsed_seconds"],
+        }
+    )
     checks = {
         "all_scripted_calls_validate": all(
             "validation_error" not in event and "error" not in event
             for case in cases.values()
             for event in case["trace"]["trace"]
         ),
-        "long_previous_discards_third_action": len(long["prediction"]["tool_calls"])
-        == 2
-        and stopped.get("not_executed") == "predicted next step exceeds soft budget",
-        "same_state_before_third_action": long["prediction"]["state_hash"]
+        "same_state_before_third_action": long_before_third["prior_state_hash"]
         == admitted["prior_state_hash"],
-        "same_calls_before_third_action": long["prediction"]["tool_calls"]
+        "same_calls_before_third_action": long_before_third["prior_calls"]
         == admitted["prior_calls"],
-        "same_elapsed_before_third_action": long["sample_elapsed_seconds"]
+        "same_elapsed_before_third_action": long_before_third["started"]
         == admitted["started"]
         == 19.0,
-        "eight_seconds_remain_but_estimate_is_fourteen": stopped.get(
-            "remaining_seconds"
-        )
-        == 8.0
-        and stopped.get("estimated_step_seconds") == 14.0,
         "short_action_feasible_under_unchanged_bounds": len(
             balanced["prediction"]["tool_calls"]
         )
         == 3
         and balanced["sample_elapsed_seconds"] == 19.6
         and balanced["trace"]["stop_reason"] == "final_text",
-        "existing_cold_prefill_compensation_works": cold["prediction"]
+        "cold_prefill_case_preserves_actions": cold["prediction"]
         == balanced["prediction"]
         and cold["sample_elapsed_seconds"] == balanced["sample_elapsed_seconds"],
         "late_generation_still_stops_at_soft_deadline": len(
@@ -225,6 +231,31 @@ def main():
         "frozen_source_unchanged": digest(release_path) == release_pin
         and all(digest(context / name) == sha for name, sha in pins.items()),
     }
+    if args.expect_fixed:
+        checks.update(
+            long_previous_preserves_feasible_action=long["prediction"]
+            == balanced["prediction"]
+            and long["sample_elapsed_seconds"] == 19.6
+            and long["trace"]["stop_reason"] == "final_text",
+            no_previous_step_estimate_discards_actions=all(
+                event.get("not_executed")
+                != "predicted next step exceeds soft budget"
+                for case in cases.values()
+                for event in case["trace"]["trace"]
+            ),
+        )
+    else:
+        checks.update(
+            long_previous_discards_third_action=len(long["prediction"]["tool_calls"])
+            == 2
+            and stopped.get("not_executed")
+            == "predicted next step exceeds soft budget",
+            eight_seconds_remain_but_estimate_is_fourteen=stopped.get(
+                "remaining_seconds"
+            )
+            == 8.0
+            and stopped.get("estimated_step_seconds") == 14.0,
+        )
     imported = {
         name: str(Path(module.__file__).resolve().relative_to(context))
         for name, module in sys.modules.items()
@@ -242,7 +273,12 @@ def main():
         "cases": cases,
         "checks": checks,
         "pass": all(checks.values()),
-        "finding": "The previous-step estimate can discard a feasible short action.",
+        "expect_fixed": args.expect_fixed,
+        "finding": (
+            "Corrected source preserves feasible actions and enforced deadlines."
+            if args.expect_fixed
+            else "The previous-step estimate can discard a feasible short action."
+        ),
         "scope": "Invented inputs and timings, train kit schemas/runtime, unmodified frozen controller. Logical30s/27s bounds are preserved. No models, actual latency, process watchdog, GPU, image, public parity or score qualification is claimed.",
     }
     dump(directory / "report.json", report)

@@ -172,3 +172,8 @@ controller options come from the pinned release. The logical hard limit of 30
 seconds and soft limit of 27 seconds remain unchanged; this is not a watchdog, model,
 latency, GPU or image qualification. Source and imported-module hashes are
 verified before and after execution. Preserve failed harness receipts separately.
+For a corrected frozen context, add `--expect-fixed`: the same invented cases
+must now retain the third action after the long previous reply, while an
+overlong generation still stops at 27 seconds with its executed calls intact.
+Run affected real-watchdog cases separately; the controlled clock does not test
+process termination or elapsed wall time. Keep the original diagnosis receipts.
