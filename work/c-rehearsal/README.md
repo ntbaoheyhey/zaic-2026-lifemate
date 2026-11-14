@@ -88,6 +88,14 @@ Layer overlays use a path tree so adding files does not repeatedly scan the
 entire image inventory. Whiteouts still remove only older-layer content; deleted
 bytes remain in the separate all-layer scan for secrets, data and extra weights.
 
+Required paths and weight pins are resolved against the image metadata, including
+B's `/code` symlink to `/opt/lifemate`. Absolute links are rooted in the image;
+relative links, cycles, missing targets and deleted targets are handled without
+opening host files. Regular-file hardlinks retain the bytes present when created,
+even when a later layer overwrites or removes their original name. Required-path
+and weight reports retain their resolved archive paths. All-layer weight checks
+still flag old or extra payloads; resolving an alias does not clear them.
+
 `resource_membership.py` verifies a local upload inventory against the staged
 dataset files, sealed notebook pins and executed input provenance. It expands
 selected assets only in memory and exports hashes and counts. Its success does

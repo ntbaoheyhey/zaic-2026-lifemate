@@ -10,6 +10,7 @@ import io
 import json
 import re
 import tarfile
+from collections import deque
 from pathlib import Path, PurePosixPath
 
 REQUIRED = (
@@ -122,6 +123,21 @@ def overlay_layers(layers, ordered):
             path = PurePosixPath(entry["path"])
             if path.name.startswith(".wh."):
                 continue
+            if entry["type"] == "hardlink":
+                # Freeze the inode's bytes at creation. A later replacement or
+                # whiteout of the target must not change this directory entry.
+                target = node(PurePosixPath(safe_name(entry["link"])).parts)
+                linked = target.get(metadata, {}) if target is not None else {}
+                if linked.get("type") != "file":
+                    raise ValueError("Hardlink target is missing or not a regular file")
+                entry = {
+                    **entry,
+                    "type": "file",
+                    "size": linked["size"],
+                    "sha256": linked["sha256"],
+                    "hardlink_target": linked["path"],
+                    "content_path": linked.get("content_path", linked["path"]),
+                }
             current = node(path.parts, create=True)
             if entry["type"] != "directory":
                 current.clear()
@@ -134,6 +150,44 @@ def overlay_layers(layers, ordered):
             final[entry["path"]] = entry
         pending.extend(value for key, value in current.items() if key is not metadata)
     return final
+
+
+def resolve_image_path(final, name, *, max_links=40):
+    """Resolve container links in metadata only, never in the host filesystem."""
+    pending, current, links = deque(name.split("/")), [], 0
+    while pending:
+        part = pending.popleft()
+        if part in {"", "."}:
+            continue
+        if part == "..":
+            if current:
+                current.pop()
+            continue
+        current.append(part)
+        entry = final.get("/".join(current), {})
+        if entry.get("type") == "symlink":
+            links += 1
+            if links > max_links:
+                raise ValueError("Image link cycle or depth limit")
+            target = entry.get("link")
+            if not isinstance(target, str) or not target or "\0" in target:
+                raise ValueError("Invalid image link target")
+            if target.startswith("/"):
+                current = []
+            else:
+                current.pop()
+            pending.extendleft(reversed(target.split("/")))
+        elif pending and entry and entry.get("type") != "directory":
+            raise ValueError("Image path component is not a directory")
+    return "/".join(current)
+
+
+def resolved_entry(final, name):
+    try:
+        path = resolve_image_path(final, name)
+    except ValueError as error:
+        return {"resolution_error": str(error), "resolved_path": None}
+    return {**final.get(path, {}), "resolved_path": path}
 
 
 def inspect_archive(stream):
@@ -199,7 +253,11 @@ def inspect_archive(stream):
                             if entry.isfile()
                             else "directory"
                             if entry.isdir()
-                            else "link",
+                            else "symlink"
+                            if entry.issym()
+                            else "hardlink"
+                            if entry.islnk()
+                            else "special",
                             "link": entry.linkname
                             if entry.issym() or entry.islnk()
                             else None,
@@ -282,6 +340,14 @@ def inspect_archive(stream):
     if not ordered or any(name not in layers for name in ordered):
         raise ValueError("Image manifest references a missing or uninspected layer")
     final = overlay_layers(layers, ordered)
+    required_entries = {name: resolved_entry(final, name) for name in REQUIRED}
+    code_root = resolved_entry(final, "code").get("resolved_path")
+    for candidate in candidates:
+        if code_root and (
+            candidate["path"] == code_root
+            or candidate["path"].startswith(code_root + "/")
+        ):
+            candidate["scope"] = "code"
     config = configurations.get(image.get("Config"), {})
     return {
         "manifest": image,
@@ -292,8 +358,10 @@ def inspect_archive(stream):
         "image_config": config,
         "image_id": "sha256:" + config["sha256"] if config else None,
         "required": {
-            name: final.get(name, {}).get("type") == "file" for name in REQUIRED
+            name: entry.get("type") == "file"
+            for name, entry in required_entries.items()
         },
+        "required_resolution": required_entries,
         "scan_scope": "All image layers including deleted content; text matches are review candidates, not automatic verdicts",
     }
 
@@ -304,8 +372,11 @@ def weight_checks(release, final):
         sizes, pins = model.get("files_bytes", {}), model.get("files_sha256", {})
         for filename in sorted(set(sizes) | set(pins)):
             path = "code/package/models/" + component + "/" + filename
-            entry, expected = final.get(path, {}), sizes.get(filename)
+            entry, expected = resolved_entry(final, path), sizes.get(filename)
             checks[path] = {
+                "resolved_path": entry.get("resolved_path"),
+                "content_path": entry.get("content_path", entry.get("resolved_path")),
+                "resolution_error": entry.get("resolution_error"),
                 "expected_bytes": expected,
                 "actual_bytes": entry.get("size"),
                 "expected_sha256": pins.get(filename),
@@ -321,20 +392,25 @@ def weight_checks(release, final):
 
 def unlisted_weights(candidates, checks):
     """Keep all layer occurrences; a later whiteout does not erase archived bytes."""
+    allowed = {
+        row.get("content_path", row.get("resolved_path", path)): row.get("expected_sha256")
+        for path, row in checks.items()
+        if row.get("resolved_path", path) is not None
+    }
     return [
         {
             "layer": row["layer"],
             "path": row["path"],
             "sha256": row["sha256"],
             "reason": "unlisted_path"
-            if row["path"] not in checks
+            if row["path"] not in allowed
             else "different_layer_weight",
         }
         for row in candidates
         if "possible_model_weights" in row["flags"]
         and (
-            row["path"] not in checks
-            or row["sha256"] != checks[row["path"]].get("expected_sha256")
+            row["path"] not in allowed
+            or row["sha256"] != allowed[row["path"]]
         )
     ]
 
