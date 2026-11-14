@@ -12,30 +12,43 @@ def validate_stage(args):
     stage = getattr(args, "wpl_all_stage", None)
     if stage is None:
         return
+    if stage not in {"initial", "continuation", "low_lr"}:
+        raise ValueError("Unknown W-PL all-train stage")
     required = {"candidate": "W-PL", "mode": "final", "batch_size": 1,
-                "world_size": 1, "lr_multiplier": 1.0, "save_resume": True}
+                "world_size": 1, "lr_multiplier": 0.5 if stage == "low_lr" else 1.0,
+                "save_resume": True}
     if any(getattr(args, key, None) != value for key, value in required.items()):
         raise ValueError("W-PL all-train requires the original single-GPU batch1 recipe")
-    if args.epochs != (8 if stage == "initial" else 4):
-        raise ValueError("Keep the original eight-epoch LR schedule through epoch one")
+    if args.epochs != {"initial": 8, "continuation": 4, "low_lr": 6}[stage]:
+        raise ValueError("Keep the registered W-PL stage epoch target")
     if getattr(args, "augmentation_profile", None):
         raise ValueError("Do not change the public-winning W-PL augmentation")
-    if stage == "continuation" and not args.resume_checkpoint:
-        raise ValueError("W-PL stage two requires the completed first epoch")
+    if stage != "initial" and not args.resume_checkpoint:
+        raise ValueError("W-PL continuation requires its completed parent stage")
 
 
 def parent(checkpoint, manifest, revision, stage):
     record = read_parent(checkpoint, "W-PL", manifest, mode="final")
     identity = record["identity"]
+    previous = identity.get("wpl_all_stage")
     required = {"revision": revision, "batch_size": 1, "effective_batch": 16,
-                "world_size": 1, "learning_rate": 1e-5}
+                "world_size": 1,
+                "learning_rate": 5e-6 if previous == "low_lr" else 1e-5}
     if any(identity.get(k) != v for k, v in required.items()):
         raise ValueError("W-PL parent recipe changed")
-    previous = identity.get("wpl_all_stage")
     if stage == previous:
-        if identity["epochs"] != (8 if stage == "initial" else 4):
+        if identity["epochs"] != {"initial": 8, "continuation": 4, "low_lr": 6}[stage]:
             raise ValueError("W-PL exact-resume schedule changed")
         return record
+    if previous == "continuation" and stage == "low_lr":
+        complete = json.loads((Path(checkpoint).parent / "complete.json").read_text())
+        if (record["epoch"] != 5 or record["cursor"] != 0
+                or identity["epochs"] != 4 or complete.get("epochs") != 4
+                or not complete.get("smoke_passed")):
+            raise ValueError("W-PL low LR must follow completed all-train epoch four")
+        return {**record, "resume_mode": "wpl-epoch4-weights-fresh-optimizer",
+                "best_cer": float("inf"), "shuffled": False,
+                "parent_resume_sha256": digest(Path(checkpoint) / "resume.json")}
     if previous != "initial" or stage != "continuation":
         raise ValueError("Invalid W-PL stage transition")
     complete = json.loads((Path(checkpoint).parent / "stage-complete.json").read_text())

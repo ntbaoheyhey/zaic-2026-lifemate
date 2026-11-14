@@ -730,7 +730,7 @@ def main():
     parser.add_argument("--lr-multiplier", type=float, default=1.0)
     parser.add_argument("--resume-checkpoint")
     parser.add_argument("--final-stage-continuation", action="store_true")
-    parser.add_argument("--wpl-all-stage", choices=["initial", "continuation"])
+    parser.add_argument("--wpl-all-stage", choices=["initial", "continuation", "low_lr"])
     parser.add_argument("--allow-weights-only", action="store_true")
     parser.add_argument("--save-resume", action="store_true")
     parser.add_argument("--augmentation-profile")
