@@ -421,6 +421,22 @@ class SpokenTasksTests(unittest.TestCase):
         self.assertFalse(self.g.safe_noise(row, conf, 1000001))
         self.assertNotIn("audio_text_asr", row)
 
+    def test_noise_preserves_indefinite_and_missing_quantities(self):
+        for word in ("số", "lượng", "bao", "nhiêu", "vài", "mấy"):
+            for source, target in ((word, ""), ("", word), (word, "nha")):
+                with self.subTest(source=source, target=target):
+                    row = self.row("ecommerce", "ask")
+                    row["audio_text"] = (
+                        "Mình lấy một số cái bút, chưa chốt số lượng; "
+                        "bao nhiêu hay vài cái, mấy cái thì chưa quyết nha."
+                    )
+                    conf = {"patterns": [{
+                        "from": source, "to": target, "weight": 10,
+                        "left_context": "nha" if not source else "",
+                    }]}
+                    self.assertFalse(self.g.safe_noise(row, conf, 1000000))
+                    self.assertNotIn("audio_text_asr", row)
+
     def test_noise_cannot_introduce_group_quantity(self):
         row = self.row("parking", "lookup_act")
         row["audio_text"] = "Đăng ký gửi xe bãi An Bình vào 10 giờ ngày mai, một giờ."

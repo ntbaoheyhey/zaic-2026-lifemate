@@ -164,6 +164,17 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        languages = bank.get("translation_languages")
+        if languages:
+            codes = {"vi", "en", "ja", "ko", "zh", "fr"}
+            if (
+                any(len(set(languages.get(mode, []))) < 20 for mode in ("auto", "explicit"))
+                or not languages.get("logic_words")
+                or set(languages.get("names", {})) != codes
+                or not languages.get("examples")
+                or any(set(e) != codes or not all(e.values()) for e in languages["examples"])
+            ):
+                raise ValueError("Translation languages require authored forms and complete literal fixtures")
         prices = bank.get("stock_order_prices")
         if prices and (
             any(len(set(prices.get(mode, []))) < 20 for mode in ("market", "limit"))

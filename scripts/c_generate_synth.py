@@ -147,6 +147,12 @@ def safe_noise(row, confusions, seed):
             "mốt",
             "qua",
             "một",
+            "số",
+            "lượng",
+            "bao",
+            "nhiêu",
+            "vài",
+            "mấy",
             "hai",
             "ba",
             "bốn",
@@ -407,7 +413,9 @@ def generate(args):
         raise ValueError("Mac disk floor")
     if not 1 <= args.jobs <= 4:
         raise ValueError("At most four CPU workers")
-    if getattr(args, "stock_order_prices", False) and getattr(args, "optional_checkout", False):
+    if sum(bool(getattr(args, name, False)) for name in (
+        "stock_order_prices", "optional_checkout", "translation_languages",
+    )) > 1:
         raise ValueError("Choose one focused single-call scenario per batch")
     if getattr(args, "secondary_focus", False) and not getattr(
         args, "secondary_clarification", False
@@ -494,6 +502,10 @@ def generate(args):
             possible = ["stocks"]
             if not banks["stocks"].get("stock_order_prices"):
                 raise ValueError("Stock prices require authored mode banks")
+        if getattr(args, "translation_languages", False) and family == "single":
+            possible = ["translator"]
+            if not banks["translator"].get("translation_languages"):
+                raise ValueError("Translation languages require authored language banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -517,6 +529,7 @@ def generate(args):
             family == "single" and (
                 getattr(args, "optional_checkout", False)
                 or getattr(args, "stock_order_prices", False)
+                or getattr(args, "translation_languages", False)
             )
         ):
             least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
@@ -542,8 +555,10 @@ def generate(args):
                 target_tool=target_tool,
             )
             choice_pair = pair and pair.get("kind") == "candidate_choice"
-            if getattr(args, "candidate_choice", False) and (
-                (family == "ask" and banks[app].get("candidate_choice")) or choice_pair
+            if choice_pair or (
+                getattr(args, "candidate_choice", False)
+                and family == "ask"
+                and banks[app].get("candidate_choice")
             ):
                 from c_synth_disambiguation import make_row
 
@@ -744,6 +759,23 @@ def generate(args):
                     ),
                     wording_seed=seed,
                 )
+            if getattr(args, "translation_languages", False) and family == "single":
+                from c_synth_translation_languages import DIRECTIONS, make_row
+
+                previous_languages = [r for r in rows if r["meta"].get("translation_languages")]
+                explicit_source = bool(len(previous_languages) % 2)
+                previous_auto = previous_languages[-1] if explicit_source else None
+                row = make_row(
+                    CATALOG, banks, app, sid,
+                    previous_auto["meta"]["seed"] if explicit_source else seed,
+                    templates, explicit_source=explicit_source,
+                    direction_index=len(previous_languages) // 2 % len(DIRECTIONS),
+                    fixture_sid=(
+                        previous_auto["meta"]["translation_languages"]["fixture_id"]
+                        if explicit_source else sid
+                    ),
+                    wording_seed=seed,
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -908,6 +940,10 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--translation-languages", action="store_true",
+        help="Use the single quota for explicit/automatic source-language contrasts",
+    )
     p.add_argument(
         "--stock-order-prices", action="store_true",
         help="Use the single quota for paired market and explicit limit-price orders",
