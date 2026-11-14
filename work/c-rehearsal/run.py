@@ -795,6 +795,10 @@ def main():
     args = parser.parse_args()
     if args.kit_root is None:
         parser.error("Set --kit-root or LIFEMATE_DATA_ROOT to the train kit")
+    if args.tokenizer:
+        from tokenizer_files import validate_local_tokenizer
+
+        validate_local_tokenizer(args.tokenizer)
     if args.worker:
         args.case = args.case[0]
         result = worker(args)

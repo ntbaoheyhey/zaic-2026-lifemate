@@ -157,6 +157,9 @@ class LocalTokenizer:
     """Observe an existing tokenizer without replacing its rendering or decoding."""
 
     def __init__(self, path):
+        from tokenizer_files import validate_local_tokenizer
+
+        validate_local_tokenizer(path)
         from transformers import AutoTokenizer
 
         self.native = AutoTokenizer.from_pretrained(

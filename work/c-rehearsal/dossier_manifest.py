@@ -40,6 +40,96 @@ def stage_order(stages):
     return list(seen)
 
 
+def attach_executed_merge(draft, receipt, source_pins):
+    """Bind measured merge metadata without clearing other dossier blockers."""
+    result = copy.deepcopy(draft)
+    pending = result["pending_stages"]
+    if len(pending) != 1 or pending[0]["id"] != "f5-untied-merge":
+        raise ValueError("Expected exactly one pending F5 merge")
+    parent_id = pending[0]["depends_on"][0]
+    parent = next(s for s in result["stages"] if s["id"] == parent_id)
+    provenance = receipt["provenance"]
+    for name, expected in provenance["adapter_files_sha256"].items():
+        actual = parent["output_files_sha256"].get(
+            "fit/checkpoints/c00001646/adapter/" + name
+        )
+        if actual != expected:
+            raise ValueError("Merge adapter differs from the selected checkpoint")
+    llm = receipt["models"]["llm"]
+    if provenance["alpha"] != 1.0 or llm["alpha"] != 1.0:
+        raise ValueError("Merge scale differs from the selected checkpoint")
+    if receipt["training_performed"] or receipt["base_weights_exported"]:
+        raise ValueError("Expected inference-only merge")
+    if (
+        receipt["models"]["asr"]["files_sha256"]
+        != result["inference_files_sha256"]["asr"]
+    ):
+        raise ValueError("Merge changed the selected ASR export")
+    if set(llm["files_sha256"]) != set(llm["files_bytes"]) or any(
+        type(n) is not int or n <= 0 for n in llm["files_bytes"].values()
+    ):
+        raise ValueError("Incomplete merged output sizes")
+    if not source_pins:
+        raise ValueError("Missing measured merge source pins")
+    result["stages"].append(
+        {
+            "id": receipt["job"],
+            "component": "llm",
+            "description": "Executed alpha1 untied FP16 merge of the selected adapter; no training.",
+            "seed": receipt["seed"],
+            "depends_on": [parent_id],
+            "commands": [receipt["executed_worker_command"]],
+            "environment": receipt["environment"],
+            "source_commit": receipt["source_commit"],
+            "source_files_sha256": source_pins,
+            "source_availability": "pins_only_pending_complete_source_handoff",
+            "original_kernel_url": "https://www.kaggle.com/code/"
+            + receipt["kernel_slug"],
+            "recorded_kernel_version": receipt["notebook_version"],
+            "original_notebook_sha256": receipt["notebook_sha256"],
+            "resources": [
+                {
+                    "url": "https://huggingface.co/"
+                    + llm["name"]
+                    + "/tree/"
+                    + llm["revision"],
+                    "revision": llm["revision"],
+                    "files_sha256": provenance["base_files_sha256"],
+                    "instructions": "Use the pinned base and the preceding selected adapter, in the recorded notebook layout.",
+                }
+            ],
+            "output_files_sha256": {
+                "release/package/models/llm/" + n: h
+                for n, h in llm["files_sha256"].items()
+            },
+            "output_files_bytes": {
+                "release/package/models/llm/" + n: size
+                for n, size in llm["files_bytes"].items()
+            },
+            "provenance_receipt": "receipts/f5-executed-merge.json",
+            "reproduction_run_performed": False,
+            "local_weight_verification_pending_at_receipt": receipt[
+                "local_weight_verification_pending"
+            ],
+            "gpu_parity_pass_at_receipt": receipt["gpu_parity_pass"],
+        }
+    )
+    result["pending_stages"] = []
+    result["inference_files_sha256"]["llm"] = llm["files_sha256"]
+    result["unresolved_fields"] = [
+        s
+        for s in result["unresolved_fields"]
+        if not s.startswith("inference_files_sha256.llm:")
+    ]
+    result["validation_scope"] = (
+        "Eleven measured stages with executed merge output pins. Historical LLM source, "
+        "exact remote input versions and original data lineage remain unresolved. "
+        "No local model, image, GPU parity or independent reproduction qualification."
+    )
+    stage_order(result["stages"])
+    return result
+
+
 def asr_stages(dossier, supplement):
     chain = read(dossier / "receipts/asr-chain.json")
     exported = read(dossier / "receipts/asr-export.json")
@@ -219,7 +309,7 @@ def build(dossier, supplement):
             )
     stages.extend(asr_stages(dossier, supplement))
     stage_order(stages)
-    return {
+    draft = {
         "format": "v22-training-reproduction",
         "status": "draft_incomplete_not_attachable",
         "training_data_policy": "train-only",
@@ -248,6 +338,14 @@ def build(dossier, supplement):
         ],
         "validation_scope": "Field-compatible draft only. The production validator must reject the missing frozen LLM pins. No source scan, image check or GPU reproduction is implied.",
     }
+    merge_path = dossier / "receipts/f5-executed-merge.json"
+    if merge_path.exists():
+        merge = read(merge_path)
+        evidence = read(dossier / "receipts/f5-merge-verification.json")
+        if evidence["supplement_sha256"] != digest(merge_path):
+            raise ValueError("Merge receipt changed since verification")
+        draft = attach_executed_merge(draft, merge, evidence["source_files_sha256"])
+    return draft
 
 
 def index_dossier(dossier):

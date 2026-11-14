@@ -5,10 +5,92 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from dossier_manifest import digest, index_dossier, source_pins, stage_order
+from dossier_manifest import (
+    attach_executed_merge,
+    digest,
+    index_dossier,
+    source_pins,
+    stage_order,
+)
 
 
 class EvidenceIntegrityTests(unittest.TestCase):
+    def merge_inputs(self):
+        draft = {
+            "status": "draft_incomplete_not_attachable",
+            "pending_stages": [{"id": "f5-untied-merge", "depends_on": ["parent"]}],
+            "stages": [
+                {
+                    "id": "parent",
+                    "depends_on": [],
+                    "output_files_sha256": {
+                        "fit/checkpoints/c00001646/adapter/adapter.safetensors": "adapter-pin",
+                    },
+                }
+            ],
+            "inference_files_sha256": {
+                "asr": {"asr.safetensors": "asr-pin"},
+                "llm": {},
+            },
+            "unresolved_fields": [
+                "inference_files_sha256.llm: pending",
+                "source pending",
+            ],
+        }
+        receipt = {
+            "job": "merge-stage",
+            "seed": 2026,
+            "source_commit": "source-pin",
+            "executed_worker_command": ["python", "worker.py"],
+            "environment": {},
+            "kernel_slug": "fixture/merge",
+            "notebook_version": 1,
+            "notebook_sha256": "notebook-pin",
+            "training_performed": False,
+            "base_weights_exported": False,
+            "local_weight_verification_pending": True,
+            "gpu_parity_pass": False,
+            "provenance": {
+                "alpha": 1.0,
+                "adapter_files_sha256": {"adapter.safetensors": "adapter-pin"},
+                "base_files_sha256": {},
+            },
+            "models": {
+                "llm": {
+                    "alpha": 1.0,
+                    "name": "fixture/base",
+                    "revision": "revision-pin",
+                    "files_sha256": {"merged.safetensors": "merge-pin"},
+                    "files_bytes": {"merged.safetensors": 10},
+                },
+                "asr": {"files_sha256": {"asr.safetensors": "asr-pin"}},
+            },
+        }
+        return draft, receipt
+
+    def test_merge_pins_do_not_clear_missing_sources_or_claim_qualification(self):
+        draft, receipt = self.merge_inputs()
+        result = attach_executed_merge(draft, receipt, {"worker.py": "source-pin"})
+        self.assertEqual(result["status"], "draft_incomplete_not_attachable")
+        self.assertEqual(result["unresolved_fields"], ["source pending"])
+        self.assertFalse(result["stages"][-1]["reproduction_run_performed"])
+        self.assertFalse(result["stages"][-1]["gpu_parity_pass_at_receipt"])
+        self.assertEqual(draft["inference_files_sha256"]["llm"], {})
+        with self.assertRaises(ValueError):
+            attach_executed_merge(result, receipt, {"worker.py": "source-pin"})
+
+    def test_merge_of_a_different_adapter_is_rejected(self):
+        draft, receipt = self.merge_inputs()
+        receipt["provenance"]["adapter_files_sha256"]["adapter.safetensors"] = "foreign"
+        with self.assertRaisesRegex(ValueError, "adapter differs"):
+            attach_executed_merge(draft, receipt, {"worker.py": "source-pin"})
+
+    def test_merge_cannot_replace_the_selected_asr(self):
+        draft, receipt = self.merge_inputs()
+        receipt["models"]["asr"]["files_sha256"]["asr.safetensors"] = "foreign"
+        with self.assertRaisesRegex(ValueError, "changed the selected ASR"):
+            attach_executed_merge(draft, receipt, {"worker.py": "source-pin"})
+
     def test_reindex_has_no_hash_cycle_or_stale_content(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
