@@ -41,7 +41,16 @@ def all_assistant_labels(row):
 
 
 def render_trajectory(
-    messages, tools, tokenizer, context_limit=16384, *, supervision="all"
+    messages,
+    tools,
+    tokenizer,
+    context_limit=16384,
+    *,
+    supervision="all",
+    tool_cards=None,
+    card_dropout=0.0,
+    card_seed=2026,
+    row_key="",
 ):
     """Use inference prefixes to label every complete assistant turn, including EOS.
 
@@ -53,6 +62,23 @@ def render_trajectory(
     """
     if supervision not in {"all", "current"}:
         raise ValueError("Unknown assistant supervision objective")
+    from lifemate.tool_cards import (
+        apply_tool_cards,
+        cards_for_row,
+        fit_tool_cards,
+        load_tool_cards,
+    )
+
+    cards = cards_for_row(
+        load_tool_cards(tool_cards), row_key, dropout=card_dropout, seed=card_seed
+    )
+    tools = fit_tool_cards(
+        apply_tool_cards(tools, cards),
+        tokenizer,
+        messages,
+        context_limit=context_limit,
+        add_generation_prompt=False,
+    )
     text = render_chat(tokenizer, messages, tools=tools, add_generation_prompt=False)
     tokens = tokenizer.encode(text, add_special_tokens=False)
     if not tokens or len(tokens) > context_limit:

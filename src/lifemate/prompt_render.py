@@ -26,8 +26,19 @@ def render_chat(
     )
 
 
-def render_pair(messages, assistant, tools, tokenizer, *, context_limit=16384):
+def render_pair(
+    messages, assistant, tools, tokenizer, *, context_limit=16384, tool_cards=None
+):
     """Render one full assistant target, with an exact inference-prefix mask."""
+    from .tool_cards import apply_tool_cards, fit_tool_cards, load_tool_cards
+
+    tools = fit_tool_cards(
+        apply_tool_cards(tools, load_tool_cards(tool_cards)),
+        tokenizer,
+        [*messages, assistant],
+        context_limit=context_limit,
+        add_generation_prompt=False,
+    )
     prompt = render_chat(tokenizer, messages, tools=tools)
     full = render_chat(
         tokenizer, [*messages, assistant], tools=tools, add_generation_prompt=False

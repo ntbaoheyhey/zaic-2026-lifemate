@@ -25,6 +25,7 @@ from .referent_grounding import referent_grounding
 from .request_revision import request_revision
 from .requested_optional import requested_optional
 from .telemetry import generation_metrics
+from .tool_cards import apply_tool_cards, load_tool_cards
 
 SYSTEM = (
     CONTROL_SYSTEM.split("Mỗi lượt chỉ xuất MỘT JSON", 1)[0]
@@ -427,6 +428,7 @@ def run_agent(
     referent_grounding_prompt=False,
     phone_digit_grounding=False,
     payment_source_grounding=False,
+    tool_cards=None,
 ):
     if (
         not isinstance(soft_stop_seconds, (int, float))
@@ -509,6 +511,7 @@ def run_agent(
             }
             for tool in tools
         ]
+    tools = apply_tool_cards(tools, load_tool_cards(tool_cards))
     messages = build_messages(
         item,
         ask_policy_fix=ask_policy_fix,

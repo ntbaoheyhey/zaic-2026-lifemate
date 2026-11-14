@@ -6,6 +6,7 @@ import time
 from .numerics import FiniteLogits, cuda_dtype
 from .prompt_render import render_chat
 from .telemetry import reset_metrics
+from .tool_cards import fit_tool_cards
 
 
 class MLXBackend:
@@ -59,6 +60,13 @@ class MLXBackend:
         from mlx_lm import stream_generate
         from mlx_lm.models.cache import make_prompt_cache
 
+        tools = fit_tool_cards(
+            tools,
+            self.tokenizer,
+            messages,
+            context_limit=self.context_limit,
+            reserve_tokens=max_tokens,
+        )
         template_options = {} if tools is None else {"tools": tools}
         prompt = render_chat(
             self.tokenizer,
@@ -208,6 +216,13 @@ class TransformersBackend:
                     first_token_at.append(time.monotonic())
                 return time.monotonic() >= deadline
 
+        tools = fit_tool_cards(
+            tools,
+            self.tokenizer,
+            messages,
+            context_limit=self.context_limit,
+            reserve_tokens=max_tokens,
+        )
         template_options = {} if tools is None else {"tools": tools}
         tokens = render_chat(
             self.tokenizer,

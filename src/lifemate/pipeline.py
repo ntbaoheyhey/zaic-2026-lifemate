@@ -65,10 +65,13 @@ def run_sample(
     fewshot_token_budget=2048,
     tool_filter=None,
     tool_filter_mode=None,
+    tool_cards=None,
 ):
     """One existing environment; includes all history ASR in sample timing."""
     if controller not in {"baseline", "batch-reference", "batch-turns", "native"}:
         raise ValueError("Unknown controller")
+    if tool_cards is not None and controller != "native":
+        raise ValueError("Tool cards require the native controller")
     if asr_context_from_env and asr is None:
         raise ValueError("ASR environment context requires live ASR")
     if type(asr_current_auto_language) is not bool:
@@ -254,6 +257,8 @@ def run_sample(
             options["normalize_arguments"] = True
         if rationale:
             options["rationale"] = True
+        if tool_cards is not None:
+            options["tool_cards"] = tool_cards
         if argument_repair_rules is not None:
             options["argument_repair_rules"] = argument_repair_rules
         if visible_grounding:
