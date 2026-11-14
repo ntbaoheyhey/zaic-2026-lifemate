@@ -59,3 +59,20 @@ Counts describe synthetic data checks, not model accuracy.
   all 34 tools covered. Previous quality exclusions remain in force.
 - C13 footprint including all C2A bytes conservatively: 2,895,805,846 bytes
   before archival. Generation stayed on CPU at nice 10, with two validators.
+
+## Source archival — 14 November 2026, 09:12 VN
+
+- Generation and intake now read either plain or gzip-compressed source files.
+  Deduplication pins hash the decompressed bytes under the original logical
+  filename. Two representations of the same source fail closed.
+- Archived 41 completed source files losslessly, saving 254,318,819 bytes.
+  All 76,268 source rows and logical file hashes match the migration receipt.
+  The 82 delivered trainer/holdout artifacts retain their original hashes.
+- Targeted generator, resume, intake and delivery-guard tests: 41 passed;
+  targeted Ruff and the code leakage comparison passed.
+- Conservative C13 footprint is 2,619,680,762 bytes, including all C2A bytes
+  but excluding A-owned intake copies. Mac free space exceeds 264 GiB.
+- Evidence: `outputs/handoff/v22/C/c13-source-archive-migration.json` and
+  `outputs/handoff/v22/C/c13-source-archive-reverification.json`.
+- C43 resumes its retained checkpoint with the authored portfolio wording
+  expansion. No A/B artifacts, jobs, accounts or solution files changed.

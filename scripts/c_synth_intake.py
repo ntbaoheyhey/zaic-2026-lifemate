@@ -17,6 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from c_synth_delivery_guard import (
+    iter_sources,
     rejected_replacement,
     require_unchanged_sources,
     source_pins,
@@ -373,12 +374,7 @@ def stage(args):
                 )
                 accepted.append(candidate)
     detector = local_forbidden()
-    previous = [
-        r
-        for path in (SYNTH / "accepted").glob("*-sources.jsonl")
-        if path.name != f"{replaces}-sources.jsonl"
-        for r in load_rows(path)
-    ]
+    previous = list(iter_sources(SYNTH, exclude_batch=replaces))
     filtered, extra_rejects = filter_candidates(
         accepted, previous, detector, reference_texts(), reference_scenarios()
     )

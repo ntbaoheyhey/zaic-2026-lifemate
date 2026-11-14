@@ -2,6 +2,7 @@
 
 import argparse
 import copy
+import gzip
 import importlib
 import json
 import tempfile
@@ -86,6 +87,29 @@ class SynthIntakeTests(unittest.TestCase):
                 }
             ],
         )
+
+    def test_archived_sources_keep_clean_and_noisy_dedupe_decisions(self):
+        old, repeated, novel = self.rows(3)
+        repeated["audio_text"] = old["audio_text_asr"] + " nha"
+        repeated.pop("audio_text_asr")
+        novel["audio_text"] = "separate copper request"
+        novel.pop("audio_text_asr")
+        with tempfile.TemporaryDirectory() as folder:
+            synth = Path(folder)
+            path = synth / "accepted/c01-sources.jsonl"
+            self.m.write_rows(path, [old])
+            args = ([repeated, novel], (set(), set(), set(), set()), set())
+            before = self.m.filter_candidates(
+                args[0], list(self.m.iter_sources(synth)), args[1], args[2]
+            )
+            path.with_suffix(".jsonl.gz").write_bytes(gzip.compress(path.read_bytes()))
+            path.unlink()
+            after = self.m.filter_candidates(
+                args[0], list(self.m.iter_sources(synth)), args[1], args[2]
+            )
+            self.assertEqual(before, after)
+            self.assertEqual([r["id"] for r in after[0]], [novel["id"]])
+            self.assertEqual(after[1][0]["reason"], "PRIOR_BATCH_NEAR_DUPLICATE")
 
     def finalization_fixture(self, root, correct=18):
         m = self.m

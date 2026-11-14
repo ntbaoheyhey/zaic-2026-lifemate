@@ -2,16 +2,48 @@
 
 from __future__ import annotations
 
+import gzip
 import hashlib
 import json
 from pathlib import Path
 
 
+def source_paths(synth):
+    """Map logical source names to plain or losslessly archived deliveries."""
+    accepted = Path(synth) / "accepted"
+    paths = {}
+    for pattern in ("*-sources.jsonl", "*-sources.jsonl.gz"):
+        for path in accepted.glob(pattern):
+            name = path.name.removesuffix(".gz")
+            if name in paths:
+                raise ValueError("Duplicate source representations: " + name)
+            paths[name] = path
+    return dict(sorted(paths.items()))
+
+
+def iter_sources(synth, *, exclude_batch=None):
+    """Keep every delivered source in deduplication after archival."""
+    for name, path in source_paths(synth).items():
+        if name == f"{exclude_batch}-sources.jsonl":
+            continue
+        opener = gzip.open if path.suffix == ".gz" else open
+        with opener(path, "rt", encoding="utf-8") as stream:
+            for line in stream:
+                if line.strip():
+                    yield json.loads(line)
+
+
 def source_pins(synth):
-    return {
-        p.name: hashlib.sha256(p.read_bytes()).hexdigest()
-        for p in sorted((Path(synth) / "accepted").glob("*-sources.jsonl"))
-    }
+    """Pin logical bytes, so lossless compression preserves existing receipts."""
+    pins = {}
+    for name, path in source_paths(synth).items():
+        digest = hashlib.sha256()
+        opener = gzip.open if path.suffix == ".gz" else open
+        with opener(path, "rb") as stream:
+            for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(chunk)
+        pins[name] = digest.hexdigest()
+    return pins
 
 
 def require_unchanged_sources(synth, expected):

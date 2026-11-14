@@ -15,6 +15,7 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from c_synth_delivery_guard import iter_sources
 from c_synth_intake import PACK, SYNTH, canonical, load_rows, normalize, now, save, sha
 from c_synth_scenarios import APPS, DATE_APPS, FAMILIES, banks_at, enrich_context
 from c_synth_text_index import NearTextIndex
@@ -443,9 +444,7 @@ def generate(args):
         shutil.copy2(path, out / "banks" / path.name)
     templates = blueprints(CATALOG)
     rng = random.Random(args.seed)
-    previous = [
-        r for p in (SYNTH / "accepted").glob("*-sources.jsonl") for r in load_rows(p)
-    ]
+    previous = list(iter_sources(SYNTH))
     index = TextIndex(r["audio_text"] for r in previous)
     tool_counts = Counter()
     for path in (SYNTH / "accepted").glob("synth-*-accepted.jsonl"):
