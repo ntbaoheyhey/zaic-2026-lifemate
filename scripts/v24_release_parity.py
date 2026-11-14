@@ -62,8 +62,36 @@ def timing(rows):
             "over_30": sum(v > 30 for v in values)}
 
 
-def p30_comparison(p50, p30, *, expected=634):
+def production_evidence(p30, traces):
+    """Audit measured time and the actual parent-owned environment receipts."""
+    if traces is None:
+        return [{"reason": "missing_production_traces"}]
+    aligned(p30, traces, len(p30))
+    issues = []
+    for index, (row, trace) in enumerate(zip(p30, traces, strict=True)):
+        elapsed = trace.get("elapsed_seconds")
+        valid_time = (type(elapsed) in (int, float)
+                      and math.isfinite(elapsed) and elapsed >= 0)
+        reasons = []
+        if not valid_time or int(elapsed * 1000) != row["time"]:
+            reasons.append("time_not_derived_from_measured_elapsed")
+        if not valid_time or elapsed > 30:
+            reasons.append("hard_deadline_exceeded_or_unknown")
+        if trace.get("watchdog_seconds") != 30:
+            reasons.append("production_watchdog_not_30_seconds")
+        if trace.get("execution_error") is not False:
+            reasons.append("execution_error_or_unknown")
+        for flag in ("state_hash_known", "actual_calls_complete", "tool_completion_known"):
+            if trace.get(flag) is not True:
+                reasons.append(flag + "_not_confirmed")
+        if reasons:
+            issues.append({"index": index, "id": row["id"], "reasons": reasons})
+    return issues
+
+
+def p30_comparison(p50, p30, *, expected=634, traces=None):
     aligned(p50, p30, expected)
+    evidence_issues = production_evidence(p30, traces)
     prefixes, unexpected, identical = [], [], 0
     for index, (full, production) in enumerate(zip(p50, p30, strict=True)):
         if same_prediction(full, production):
@@ -72,16 +100,29 @@ def p30_comparison(p50, p30, *, expected=634):
         calls = production["tool_calls"]
         prefix = (len(calls) < len(full["tool_calls"])
                   and calls == full["tool_calls"][:len(calls)])
+        trace = traces[index] if traces is not None else {}
+        reason = trace.get("stop_reason")
+        deadline_confirmed = (
+            (reason == "soft_deadline" and trace.get("soft_deadline_reached") is True)
+            or (reason == "hard_timeout" and trace.get("watchdog_fired") is True)
+            or (reason == "timeout" and trace.get("timed_out") is True)
+            or (reason == "generation_budget_stop"
+                and any(event.get("not_executed") == "insufficient generation time"
+                        for event in trace.get("trace", []) if isinstance(event, dict)))
+        )
         entry = {"index": index, "id": full["id"], "p50_seconds": full["time"] / 1000,
                  "p30_seconds": production["time"] / 1000,
                  "p50_calls": len(full["tool_calls"]), "p30_calls": len(calls),
-                 "strict_call_prefix": prefix}
-        if prefix and full["time"] > 27000:
+                 "strict_call_prefix": prefix, "stop_reason": reason,
+                 "deadline_confirmed": deadline_confirmed}
+        if prefix and full["time"] > 27000 and deadline_confirmed:
             prefixes.append(entry)
         else:
             unexpected.append(entry)
     return {"samples": expected, "identical": identical, "deadline_prefixes": prefixes,
             "unexpected": unexpected, "only_permitted_call_differences": not unexpected,
+            "production_evidence_issues": evidence_issues,
+            "production_evidence_pass": not unexpected and not evidence_issues,
             "prefix_state_validation": "Required independently through the supplied ToolEnv/kit validator",
             "production_timing": timing(p30)}
 
@@ -102,6 +143,7 @@ def main():
     for key in ("reference", "p50", "p30", "output"):
         parser.add_argument("--" + key, type=Path, required=True)
     parser.add_argument("--source-commit", required=True)
+    parser.add_argument("--p30-traces", type=Path, required=True)
     parser.add_argument("--notebook", type=Path)
     parser.add_argument("--notebook-cli", type=Path)
     args = parser.parse_args()
@@ -110,9 +152,11 @@ def main():
     reference = read_rows(args.reference, timed=False)
     p50 = read_rows(args.p50, timed=True)
     p30 = read_rows(args.p30, timed=True)
-    paths = {"reference": args.reference, "p50": args.p50, "p30": args.p30}
+    traces = [json.loads(line) for line in args.p30_traces.read_text().splitlines()]
+    paths = {"reference": args.reference, "p50": args.p50, "p30": args.p30,
+             "p30_traces": args.p30_traces}
     report = {"source_commit": args.source_commit, "p50": p50_comparison(reference, p50),
-              "p50_t4_timing": timing(p50), "p30": p30_comparison(p50, p30),
+              "p50_t4_timing": timing(p50), "p30": p30_comparison(p50, p30, traces=traces),
               "rtx5090_timing_measured": False, "sealed": False}
     if bool(args.notebook) != bool(args.notebook_cli):
         raise ValueError("Supply both notebook and matching CLI shard paths")
