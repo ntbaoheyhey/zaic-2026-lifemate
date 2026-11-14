@@ -1,3 +1,9 @@
+# LifeMate — lane B v25.1 amendment
+- Follow `research/lifemate/codex-v25.1-B-slots.md` and the canonical v24-B prompt in the main repository. ASR is frozen at W-PL all5036 e4; no ASR portal slots. Preserve running jobs and the frozen S1 source.
+- A Docker public file may request T2-5 only when more than 3 of 634 samples differ after diagnosis and a timely fix is impossible. If its measured score is below its research file, S1 ships.
+- Sunday has one Docker test for sealed, fully verified S1 after C GO. Record the user's outcome in B2A.s1_portal_test; an organiser-side failure has first priority. Monday has one test for one sealed, full-634 P50-verified final image with C GO; otherwise S1 stands.
+- Keep the cards intake ready but integrate only if A2B.final_llm selects a cards model. A owns scored-model selection and the soup tie/card margin rules. S2 still requires a different scored stack at least 52.85; the Monday 18:00 freeze remains.
+
 # LifeMate — lane B v25 amendment
 - The user-authorized v25 follow-up supersedes every one-job-per-account line below. Read the shared measured `outputs/handoff/kaggle-concurrency.json`: one GPU session per owned account until it records `gpu_batch_concurrent: 2`, then at most two with live quota covering remaining active budgets plus the new job plus 1.0 hour. Preserve lane ownership, release times, live inventory checks and the shared claim lock.
 - S1 remains the exact 52.35 stack and original timeline. Cards integration is default-off, for S2 only after S1 handoff. S2 and its pre-build require a different stack at 52.85 or better. Follow the merged v24-B prompt for the late S3 challenger and unchanged Monday 18:00 freeze.
