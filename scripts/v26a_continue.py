@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import argparse
+import base64
+import copy
 import json
 import math
 import os
 import shutil
 from pathlib import Path
 
-from v22_assets import expand_assets
+from v22_assets import expand_assets, externalize
 from v22_continue import continuation
 from v22_jobs import seal
 from v26a_kaggle import current_review, sealed
@@ -18,6 +20,24 @@ from v26a_training_plan import load, sha
 from v26a_training_worker import validate
 
 from lifemate.run_io import atomic_json
+
+
+def cpu_offload_runtime(plan, source):
+    """Replace only the trainer source; retain exact resume and data bindings."""
+    result = copy.deepcopy(plan)
+    name = "scripts/v22_training.py"
+    previous = result["pins"][name]
+    path = Path(source) / name
+    result["files"][name] = base64.b64encode(path.read_bytes()).decode()
+    result["pins"][name] = sha(path)
+    result["config"]["activation_cpu_offload"] = True
+    result["training_memory_repair"] = {
+        "kind": "autograd_saved_tensors_on_cpu",
+        "source": name,
+        "previous_source_sha256": previous,
+        "source_sha256": result["pins"][name],
+    }
+    return result
 
 
 def resume_plan(parent, collected, job, pilot, baseline, mode, cap_hours):
@@ -68,6 +88,7 @@ def prepare(
     output,
     mode="continuation",
     cap_hours=11,
+    source=None,
 ):
     repo, parent_launch, pilot_score, parent_score, output = map(
         Path, (repo, parent_launch, pilot_score, parent_score, output)
@@ -113,14 +134,20 @@ def prepare(
     plan = resume_plan(
         parent, collected, output.parent.name, pilot, baseline, mode, cap_hours
     )
-    validate(expand_assets(plan, parent_launch.parent / "shared-assets"))
+    expanded = expand_assets(plan, parent_launch.parent / "shared-assets")
     assets = output.parent / "shared-assets"
-    assets.mkdir(parents=True, exist_ok=False)
-    for asset in plan.get("external_assets", []):
-        os.link(
-            parent_launch.parent / "shared-assets" / asset["name"],
-            assets / asset["name"],
-        )
+    if source is not None:
+        expanded = cpu_offload_runtime(expanded, source)
+        validate(expanded)
+        plan = externalize(expanded, assets)
+    else:
+        validate(expanded)
+        assets.mkdir(parents=True, exist_ok=False)
+        for asset in plan.get("external_assets", []):
+            os.link(
+                parent_launch.parent / "shared-assets" / asset["name"],
+                assets / asset["name"],
+            )
     pre = seal(plan, (parent_launch / "input/v22-worker.py").read_bytes(), output)
     pre.update(
         passed=True,
@@ -151,6 +178,7 @@ def main():
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--mode", choices=("mid", "continuation"), default="continuation")
     p.add_argument("--cap-hours", type=float, default=11)
+    p.add_argument("--source", type=Path, help="Trainer source for CPU tensor offload")
     print(json.dumps(prepare(**vars(p.parse_args()))))
 
 

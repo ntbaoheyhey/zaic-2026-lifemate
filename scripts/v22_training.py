@@ -9,12 +9,25 @@ import json
 import math
 import random
 import time
+from contextlib import nullcontext
 from pathlib import Path
 
 from v20_train_core import cosine_lr
 from v22_data import validate_sources
 
 from lifemate.run_io import atomic_json
+
+
+def training_saved_tensors(config):
+    """Move saved forward tensors without changing dtype or backward arithmetic."""
+    enabled = config.get("activation_cpu_offload", False)
+    if type(enabled) is not bool:
+        raise ValueError("Activation CPU offload must be an explicit boolean")
+    if not enabled:
+        return nullcontext()
+    import torch
+
+    return torch.autograd.graph.save_on_cpu(pin_memory=True)
 
 
 def load_arm(path, name):
@@ -406,7 +419,10 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
         for position in positions:
             row = rows[position]
             with disable_input_dtype_casting(model, active=True):
-                with torch.autocast("cuda", dtype=torch.float16):
+                with (
+                    training_saved_tensors(config),
+                    torch.autocast("cuda", dtype=torch.float16),
+                ):
                     logits, targets = assistant_logits(model, row)
                     loss = torch.nn.functional.cross_entropy(logits.float(), targets)
                 value = float(loss.detach())

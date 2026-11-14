@@ -31,6 +31,7 @@ def validate(plan):
         or arm["learning_rate"] != 1.25e-5
         or arm["time_cap_hours"] != 14
         or config.get("strict_nonfinite_gradients") is not True
+        or type(config.get("activation_cpu_offload", False)) is not bool
         or config["evaluation_spec"]["alpha"] != 1
         or config["evaluation_spec"]["controller"].get("date_table") is not True
         or any(
