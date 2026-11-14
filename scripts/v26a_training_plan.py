@@ -54,7 +54,11 @@ def approved_review(request, response, report, arm, report_pin):
     )
     if reviewed.tzinfo is None or requested.tzinfo is None or reviewed < requested:
         raise ValueError("C's final verdict predates the exact arm request")
-    if detail.get("arms_report_sha256", report_pin) != report_pin:
+    if (
+        detail.get("arms_report_sha256", report_pin) != report_pin
+        or detail.get("request_report_sha256", report_pin) != report_pin
+        or detail.get("request_time", request["time"]) != request["time"]
+    ):
         raise ValueError("C approved a different arm report")
     if "arms" in detail and arm not in detail["arms"]:
         raise ValueError("C's final GO excludes this arm")

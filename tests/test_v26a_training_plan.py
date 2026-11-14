@@ -47,6 +47,13 @@ class G1PlanTests(unittest.TestCase):
             {"updated_at": "2030-01-01T01:59:00+07:00"},
             {"g1_leak_verdict": {"verdict": "GO", "arms": ["G1a"]}},
             {"g1_leak_verdict": {"verdict": "GO", "arms_report_sha256": "other"}},
+            {"g1_leak_verdict": {"status": "GO", "request_report_sha256": "other"}},
+            {
+                "g1_leak_verdict": {
+                    "status": "GO",
+                    "request_time": "2030-01-01T01:00:00+07:00",
+                }
+            },
         ):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 approved_review(
@@ -56,6 +63,17 @@ class G1PlanTests(unittest.TestCase):
         changed["arms"]["G1c"]["training_sha256"] = "new-data"
         with self.assertRaises(ValueError):
             approved_review(request, response, changed, "G1c", "report-pin")
+        response["g1_leak_verdict"] = {
+            "status": "GO",
+            "time": response["updated_at"],
+            "arms": {"G1c": {}},
+            "request_report_sha256": "report-pin",
+            "request_time": request["time"],
+        }
+        self.assertEqual(
+            approved_review(request, response, report, "G1c", "report-pin")["verdict"],
+            "GO",
+        )
 
     def test_one_pass_preserves_arm_seed_and_bounds_the_training_schedule(self):
         _, _, report = self.review_fixture()
