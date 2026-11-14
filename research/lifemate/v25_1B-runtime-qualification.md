@@ -48,3 +48,18 @@ The corrected package and model layers are cached locally. The final image,
 CPU smoke, archive and independent tar verdict still require complete GPU
 qualification. The current runbook names the replacement pair explicitly;
 the cancelled attempt cannot be used as qualifying evidence.
+
+At 00:12 VN on 15 November, the corrected-source notebook was collected
+and all recorded file hashes were verified. Its complete ordered shard
+matches the scored research file on 317 of 317 predictions, comparing
+tool calls and state hashes. This is a notebook-to-reference measurement;
+the corrected CLI P50/P30 pairs and their notebook comparison remain
+pending. No full-634 qualification, final image or tar GO is claimed.
+
+The previous local collector and continuation had ended during a turn
+interruption before review or build. Their receipts were preserved and
+the same operations resumed after checking process liveness and operation
+hashes. Remote jobs, frozen inference source and gates were unchanged.
+The existing single lane-B schedule now explicitly reads the v25.1 slot
+policy. A's scored F4 candidate is recorded for later prebuild planning;
+S1 must be sealed and verified first.
