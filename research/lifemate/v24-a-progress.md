@@ -89,3 +89,11 @@ The authenticated F4-c live log reports a passing pilot at c6908: A152 78.9141 v
 F4-lr-half-c2752 public inference completed and passed the official validator for all 634 samples: 46 empty predictions, 81 final information requests, zero 50-second timeouts and 24 T4 samples above 30 seconds. It remains a reserve under v25.1. The Sunday four-final order remains F4, F4syn, F5, F5syn; C reports F4syn is 45.1104 percent identical to BEST.
 
 Kaggle inventory reads now retry HTTP 429 with bounded backoff before admission; writes are never retried by this helper. Fourteen targeted tests, the 2,026-test full suite (49 skipped), and Ruff passed. The tested training branch was merged into autopilot, preserving unrelated edits. BEST remains the publicly scored 52.35 stack.
+
+## v25.1 duplicate resolution and overnight queue
+
+The F5-S50 original was confirmed running, then its explicitly approved duplicate was cancelled by exact API session and collected at 22:30 VN. The collection reports zero GPU hours for the duplicate. No F5-c duplicate was pushed because its original had started. The F5-final public duplicate remains pending: neither public copy may be cancelled until one complete 634-sample file validates.
+
+At 22:47–22:49 VN all five W2a originals were confirmed running. All five now have preregistered final-public entries, including F5syn-c; terminal collection and a verified passing pilot remain required. The original F5-final public run is running, while its duplicate and F5syn-final public run remain queued at their latest checks. The existing exact-session stop window for F4syn-c requires no user login or browser access.
+
+C's latest hash-matched comparisons were incorporated into the public ledger: the F4/F4s soup is 46.2145 percent identical to BEST and F4-lr-half is 46.3722 percent. Neither is a scored near-duplicate. They remain reserves under the unchanged v25.1 four-final Sunday plan; no new public score is inferred.
