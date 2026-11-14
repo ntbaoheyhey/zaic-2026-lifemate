@@ -30,34 +30,49 @@ def public_spec(original, asr_pins, cards):
         raise ValueError("Require the unchanged alpha1 no-cards parent")
     if original["inference_transform"] != "untied-merge-cache-i10":
         raise ValueError("Keep the parent's merge and cache path")
-    if cards.get("path") != "cards.json" or set(cards) != {"path", "sha256"}:
+    if cards is not None and (
+        cards.get("path") != "cards.json" or set(cards) != {"path", "sha256"}
+    ):
         raise ValueError("Cards must use the pinned staging-relative path")
     result = copy.deepcopy(original)
     result["asr_sha256"] = copy.deepcopy(asr_pins)
-    result["controller"]["tool_cards"] = dict(cards)
+    if cards is not None:
+        result["controller"]["tool_cards"] = dict(cards)
     return result
 
 
 def validate_plan(plan):
+    arm = plan.get("public_arm", "K0")
+    cards = plan["tool_cards"]
+    expected = "USER-APPROVED v25-D " + arm + (" public" if arm != "K0" else "")
     if (
-        plan["authorization"] != "USER-APPROVED v25-D K0"
+        arm not in {"K0", "K1", "KB", "R1"}
+        or plan["authorization"] != expected
         or plan["training"] is not False
         or plan["hard_wall_seconds"] != 11520
         or plan["evaluation_labels_uploaded"] is not False
         or plan["final_states_uploaded"] is not False
         or plan["shards"] != [0, 1]
         or plan["samples"] != 634
-        or plan["tool_cards"]["path"] != "cards.json"
-        or plan["pins"].get("cards.json") != plan["tool_cards"]["sha256"]
+        or (cards is None and arm != "R1")
+        or (cards is not None and cards["path"] != "cards.json")
+        or (cards is not None and plan["pins"].get("cards.json") != cards["sha256"])
+        or (cards is None and "cards.json" in plan["pins"])
         or plan["config"]["evaluation_spec"]["alpha"] != 1
-        or plan["config"]["evaluation_spec"]["controller"].get("tool_cards")
-        != plan["tool_cards"]
+        or plan["config"]["evaluation_spec"]["controller"].get("tool_cards") != cards
+        or (
+            arm != "K0"
+            and plan.get("resume", {}).get("parent_job")
+            != plan["config"]["evaluation_spec"].get("job")
+        )
         or any("scoring" in n or n.startswith("pools/") for n in plan["pins"])
     ):
-        raise ValueError("K0 requires a pinned inference-only two-shard measurement")
+        raise ValueError("Require a pinned inference-only two-shard measurement")
 
 
-def prepare(repo, root, output):
+def prepare(
+    repo, root, output, *, source_launch=None, collected=None, measurement=None
+):
     from v22_assets import externalize
     from v22_jobs import seal
     from v208_public import V22_POLICY, fit_receipt, require_reference
@@ -108,9 +123,24 @@ def prepare(repo, root, output):
     original_path = repo / contract["spec"]
     if digest(original_path.read_bytes()) != contract["spec_sha256"]:
         raise ValueError("The scored parent spec changed")
-    spec = public_spec(load(original_path), selected["pins"], option)
+    checkpoint = None
+    if any(p is not None for p in (source_launch, collected, measurement)):
+        if any(p is None for p in (source_launch, collected, measurement)):
+            raise ValueError("Supply all three collected checkpoint inputs")
+        from v25_public_checkpoint import select_checkpoint
+
+        checkpoint = select_checkpoint(
+            repo, source_launch, collected, measurement, load(original_path), option
+        )
+        option = checkpoint["tool_cards"]
+    spec = public_spec(
+        checkpoint["spec"] if checkpoint else load(original_path),
+        selected["pins"],
+        option,
+    )
     paired = load(repo / "outputs/kaggle/v25d-kp2-01/launch/plan.local.json")
-    files["cards.json"] = cards
+    if option is not None:
+        files["cards.json"] = cards
     files["spec.json"] = (json.dumps(spec) + "\n").encode()
     reference = {
         "measurement_policy": V22_POLICY,
@@ -189,6 +219,15 @@ def prepare(repo, root, output):
         "files": {n: base64.b64encode(raw).decode() for n, raw in files.items()},
         "pins": {n: digest(raw) for n, raw in files.items()},
     }
+    if checkpoint:
+        plan.update(
+            public_arm=checkpoint["arm"],
+            authorization="USER-APPROVED v25-D " + checkpoint["arm"] + " public",
+            resume={
+                "parent_job": checkpoint["source"]["job"],
+                "receipt_sha256": checkpoint["source"]["receipt_sha256"],
+            },
+        )
     validate_plan(plan)
     plan = externalize(plan, output.parent / "shared-assets")
     pre = seal(plan, files["scripts/v25_public.py"], output)
@@ -206,6 +245,15 @@ def prepare(repo, root, output):
         slot_eligible=False,
         slot_gates="K-P1, K-P2, C review, kit validation and C comparison still required",
     )
+    if checkpoint:
+        pre.update(
+            required_private_datasets=[],
+            required_private_kernels=[checkpoint["source"]],
+            checkpoint_selection=checkpoint["evidence"],
+            public_arm=checkpoint["arm"],
+            twin="K1" if checkpoint["arm"] == "KB" else "A F5syn-c / F5-c",
+            slot_gates="Recorded arm gates, C review and complete validated public file",
+        )
     atomic_json(output / "cpu-preflight.json", pre)
     return pre
 
@@ -352,11 +400,24 @@ def main():
     parser.add_argument("--plan", type=Path)
     for name in ("repo", "root", "output"):
         parser.add_argument("--" + name, type=Path)
+    for name in ("source-launch", "collected", "measurement"):
+        parser.add_argument("--" + name, type=Path)
     args = parser.parse_args()
     if args.plan:
         run(load(args.plan))
     elif args.repo and args.root and args.output:
-        print(json.dumps(prepare(args.repo, args.root, args.output)))
+        print(
+            json.dumps(
+                prepare(
+                    args.repo,
+                    args.root,
+                    args.output,
+                    source_launch=args.source_launch,
+                    collected=args.collected,
+                    measurement=args.measurement,
+                )
+            )
+        )
     else:
         parser.error("Supply --plan or all of --repo, --root and --output")
 
