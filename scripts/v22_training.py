@@ -139,20 +139,53 @@ def probe_history(work, previous=()):
     return rows
 
 
-def planned_updates(arm, pools, excluded):
+def planned_updates(arm, pools, excluded, *, checkpoint_interval=480):
     """Count update boundaries, including checkpoint and epoch remainders."""
     sources, updates = 0, 0
-    for epoch in range(arm["epochs"] or 2):
+    budget = arm.get("source_budget")
+    epoch = 0
+    while epoch < (arm["epochs"] or (math.inf if budget else 2)):
         count = len(epoch_rows(arm, pools, epoch, excluded))
+        if count == 0:
+            raise ValueError("Training epoch is empty")
         cursor = 0
         while cursor < count:
             positions = batch_positions(
-                cursor, count, arm["gradient_accumulation"], sources
+                cursor,
+                count,
+                arm["gradient_accumulation"],
+                sources,
+                checkpoint_interval,
             )
+            if budget is not None:
+                positions = positions[: budget - sources]
+                if not positions:
+                    return updates
             cursor = positions[-1] + 1
             sources += len(positions)
             updates += 1
+        epoch += 1
     return updates
+
+
+def initial_adapter(config, resume):
+    """An explicit base initializer creates a fresh LoRA; resumes still restore it."""
+    if resume:
+        return Path(resume) / "adapter"
+    if config["arm"]["init"] == "base":
+        if config.get("init_adapter"):
+            raise ValueError("A base initialization cannot import a trained adapter")
+        return None
+    return Path(config["init_adapter"])
+
+
+def remaining_sources(arm, state, start_sources, segment_limit):
+    limits = []
+    if segment_limit is not None:
+        limits.append(segment_limit - (state["sources_seen"] - start_sources))
+    if arm.get("source_budget") is not None:
+        limits.append(arm["source_budget"] - state["sources_seen"])
+    return max(0, min(limits)) if limits else None
 
 
 def save_checkpoint(model, optimizer, scaler, state, config, work, *, epoch_end, final):
@@ -304,9 +337,9 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
             bias="none",
         ),
     )
-    restore_adapter(
-        model, Path(resume) / "adapter" if resume else Path(config["init_adapter"])
-    )
+    initializer = initial_adapter(config, resume)
+    if initializer is not None:
+        restore_adapter(model, initializer)
     align_adapter_inputs(model)
     model.gradient_checkpointing_enable(
         gradient_checkpointing_kwargs={"use_reentrant": False}
@@ -350,7 +383,7 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
         state.update(epoch=state["epoch"] + 1, cursor=0)
         rows = training_epoch_rows(config, pools, state["epoch"])
     schedule = config.get("planned_updates") or planned_updates(
-        arm, pools, set(config["excluded_ancestry"])
+        arm, pools, set(config["excluded_ancestry"]), checkpoint_interval=interval
     )
     stop, epoch_end = "segment-time-cap", False
     while arm["epochs"] is None or state["epoch"] < arm["epochs"]:
@@ -361,16 +394,20 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
             >= arm["time_cap_hours"] * 3600 - 150
         ):
             break
-        if (
-            max_sources is not None
-            and state["sources_seen"] - start_sources >= max_sources
-        ):
-            stop = "segment-source-limit"
+        remaining = remaining_sources(arm, state, start_sources, max_sources)
+        if remaining == 0:
+            stop = (
+                "source-budget-complete"
+                if state["sources_seen"] == arm.get("source_budget")
+                else "segment-source-limit"
+            )
             break
-        stop_reason = probe_stop(
-            probe_history(work, config.get("prior_probes", ())),
-            score_drop=config.get("probe_score_drop_stop", True),
-        )
+        stop_reason = None
+        if arm.get("probe_stops_enabled", True):
+            stop_reason = probe_stop(
+                probe_history(work, config.get("prior_probes", ())),
+                score_drop=config.get("probe_score_drop_stop", True),
+            )
         if stop_reason or state["nonfinite_loss"]:
             stop = stop_reason or "nonfinite-loss"
             break
@@ -381,10 +418,8 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
             state["sources_seen"] - offset,
             interval,
         )
-        if max_sources is not None:
-            positions = positions[
-                : max_sources - (state["sources_seen"] - start_sources)
-            ]
+        if remaining is not None:
+            positions = positions[:remaining]
         lr = cosine_lr(
             state["attempted_updates"] - config.get("lr_schedule_offset", 0),
             schedule,
