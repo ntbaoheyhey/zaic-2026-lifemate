@@ -64,6 +64,10 @@ def checked_collection(repo, job):
     else:
         if provenance["file_pins"] != plan["pins"]:
             raise ValueError("Public worker used another source")
+        if pre.get("input_manifest_bindings") and (
+            provenance.get("v26_input_bindings") != pre["input_manifest_bindings"]
+        ):
+            raise ValueError("Public worker differs from CPU manifest rebinding proof")
         raw = base64.b64decode(plan["files"]["spec.json"], validate=True)
         if (
             hashlib.sha256(raw).hexdigest() != plan["pins"]["spec.json"]

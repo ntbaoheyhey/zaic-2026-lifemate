@@ -168,7 +168,7 @@ def extract_input(archive, destination):
                 shutil.copyfileobj(source, output)
 
 
-def stage_public_input(input_root, destination, plan):
+def _stage_public_input(input_root, destination, plan):
     """Accept either exact archive bytes or Kaggle's expanded pinned files."""
     input_root, destination = Path(input_root), Path(destination)
     archives = [
@@ -218,6 +218,58 @@ def stage_public_input(input_root, destination, plan):
         target = destination / name
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(source, target)
+
+
+def bound_public_manifest(raw, plan):
+    """Rebind verified input metadata to an explicitly changed v26 contract."""
+    binding = plan.get("v26_input_binding")
+    if binding is None:
+        return raw
+    if (
+        plan.get("v26_authorization") != "USER-APPROVED v26-D D3"
+        or set(binding) != {"reference_sha256", "spec_sha256"}
+        or hashlib.sha256(raw).hexdigest() != plan["input_manifest_sha256"]
+    ):
+        raise ValueError("Require the pinned original v26 public input manifest")
+    manifest = json.loads(raw)
+    if (
+        any(manifest.get(key) != value for key, value in binding.items())
+        or manifest.get("training_eligible") is not False
+        or manifest.get("index") != plan["index"]
+        or manifest.get("samples") != 317
+        or manifest.get("count") != 2
+    ):
+        raise ValueError("Original public manifest does not match its source contract")
+    for key, name in (
+        ("reference_sha256", "reference.json"),
+        ("spec_sha256", "spec.json"),
+    ):
+        content = base64.b64decode(plan["files"][name], validate=True)
+        if hashlib.sha256(content).hexdigest() != plan["pins"][name]:
+            raise ValueError("Changed v26 contract is not pinned")
+        manifest[key] = plan["pins"][name]
+    return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def stage_public_input(input_root, destination, plan):
+    _stage_public_input(input_root, destination, plan)
+    path = Path(destination) / "manifest.json"
+    original = path.read_bytes()
+    bound = bound_public_manifest(original, plan)
+    if "v26_input_binding" not in plan:
+        return None
+    path.write_bytes(bound)
+    return {
+        "index": plan["index"],
+        "original_manifest_sha256": hashlib.sha256(original).hexdigest(),
+        "bound_manifest_sha256": hashlib.sha256(bound).hexdigest(),
+        "original_contract": plan["v26_input_binding"],
+        "bound_contract": {
+            "reference_sha256": plan["pins"]["reference.json"],
+            "spec_sha256": plan["pins"]["spec.json"],
+        },
+        "input_file_pins_unchanged": True,
+    }
 
 
 def run_commands(commands, deadline, env):
@@ -277,10 +329,14 @@ def main():
     spec = require_reference(reference, stage / "spec.json", stage)
     if plan["packages"] != reference["packages"] or plan["model"] != reference["model"]:
         raise ValueError("Public dependencies/base differ from the measured G1 run")
-    stage_public_input(Path("/kaggle/input"), stage / "public-input", plan)
+    input_bindings = [
+        stage_public_input(Path("/kaggle/input"), stage / "public-input", plan)
+    ]
     if "paired_shard" in plan:
-        stage_public_input(
-            Path("/kaggle/input"), stage / "public-input-p1", plan["paired_shard"]
+        input_bindings.append(
+            stage_public_input(
+                Path("/kaggle/input"), stage / "public-input-p1", plan["paired_shard"]
+            )
         )
     training = locate_training(
         "/kaggle/input", spec, flat_destination=stage / "retained-training"
@@ -343,6 +399,11 @@ def main():
                 "reference_sha256": sha(stage / "reference.json"),
                 "single_gpu_per_process": True,
                 "gpu_shards": 2 if "paired_shard" in plan else 1,
+                **(
+                    {"v26_input_bindings": input_bindings}
+                    if plan.get("v26_input_binding")
+                    else {}
+                ),
             },
             indent=2,
         )
