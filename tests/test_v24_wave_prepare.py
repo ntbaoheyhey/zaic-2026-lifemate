@@ -111,6 +111,53 @@ class WavePreparationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "optimizer"):
                 final_parent(parent, directory, "c00003007")
 
+    def test_cancelled_parent_uses_only_the_last_fully_saved_checkpoint(self):
+        for status in ("CANCELLED", "CANCEL_ACKNOWLEDGED"):
+            with (
+                self.subTest(status=status),
+                tempfile.TemporaryDirectory() as directory,
+            ):
+                root = Path(directory)
+                parent, state = self.fixture(root, final=False)
+                collection = json.loads((root / "collection.json").read_text())
+                collection["remote_status"] = status
+                (root / "collection.json").write_text(json.dumps(collection))
+                actual, resume = final_parent(parent, root)
+                self.assertEqual(actual, state)
+                self.assertEqual(resume["next_position"]["sources_seen"], 3007)
+                selection = select_final(parent, root)
+                self.assertEqual(selection["checkpoint"], "c00003007")
+                self.assertIn("Last fully saved", selection["selection_rule"])
+                self.assertIn("unsaved training tail", selection["selection_rule"])
+
+                parent["config"]["wave_pilot"] = {"sources": 720}
+                with (
+                    patch("v24_public_final.collected_wave_pilot", return_value=None),
+                    self.assertRaisesRegex(ValueError, "passing pilot"),
+                ):
+                    select_final(parent, root)
+                del parent["config"]["wave_pilot"]
+
+                collection["remote_status"] = "RUNNING"
+                (root / "collection.json").write_text(json.dumps(collection))
+                with self.assertRaisesRegex(ValueError, "terminal parent"):
+                    final_parent(parent, root)
+                collection["remote_status"] = status
+                (root / "collection.json").write_text(json.dumps(collection))
+
+                (root / "fit/latest.json").write_text("{}")
+                with self.assertRaisesRegex(ValueError, "receipt changed"):
+                    final_parent(parent, root)
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            parent, _ = self.fixture(root, final=False, optimizer=False)
+            collection = json.loads((root / "collection.json").read_text())
+            collection["remote_status"] = "CANCELLED"
+            (root / "collection.json").write_text(json.dumps(collection))
+            with self.assertRaisesRegex(ValueError, "optimizer"):
+                final_parent(parent, root)
+
     def test_public_selects_exact_final_and_checks_its_provenance(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

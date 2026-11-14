@@ -19,12 +19,15 @@ from lifemate.run_io import atomic_json
 
 
 def final_parent(parent, collected, checkpoint=None):
-    """Read the final checkpoint, or an explicitly selected retained checkpoint."""
+    """Read an exact saved checkpoint, including a cancelled run's latest save."""
     collected = Path(collected)
     collection = json.loads((collected / "collection.json").read_text())
+    cancelled = collection["remote_status"] in {"CANCELLED", "CANCEL_ACKNOWLEDGED"}
     if collection["job"] != parent["job"] or collection["remote_status"] not in {
         "COMPLETE",
         "ERROR",
+        "CANCELLED",
+        "CANCEL_ACKNOWLEDGED",
     }:
         raise ValueError("Collect a terminal parent before preparing its child")
 
@@ -51,7 +54,9 @@ def final_parent(parent, collected, checkpoint=None):
     }
     expected = fingerprint(parent["config"]["arm"], parent["config"]["pool_pins"])
     if (
-        (not selected and not queue["final"])
+        # API cancellation cannot mark the last durable checkpoint as final.
+        # All saved-position, optimizer, adapter and fingerprint checks still apply.
+        (not selected and not queue["final"] and not cancelled)
         or queue["sources_seen"] != position["sources_seen"]
         or receipt["next_position"] != position
         or receipt["fingerprint"] != expected

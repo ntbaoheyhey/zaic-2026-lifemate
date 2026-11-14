@@ -34,6 +34,12 @@ def select_final(parent, collected):
         collected / "fit/input-provenance.json"
     ):
         raise ValueError("Final checkpoint belongs to a different training input")
+    rule = "Exact final checkpoint; no development-score ranking"
+    if receipt["remote_status"] in {"CANCELLED", "CANCEL_ACKNOWLEDGED"}:
+        rule = (
+            "Last fully saved checkpoint after cancellation; "
+            "unsaved training tail is unavailable; no development-score ranking"
+        )
     return {
         "checkpoint": checkpoint,
         "sources_seen": state["sources_seen"],
@@ -41,7 +47,7 @@ def select_final(parent, collected):
         "resume_receipt_sha256": resume["receipt_sha256"],
         "collection_sha256": file_sha(collected / "collection.json"),
         "collection_status": receipt["remote_status"],
-        "selection_rule": "Exact final checkpoint; no development-score ranking",
+        "selection_rule": rule,
     }
 
 
