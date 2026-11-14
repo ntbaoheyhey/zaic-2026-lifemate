@@ -274,7 +274,40 @@ def stage_input(api, metadata, principals, owner, plan, launch, files, stage):
     dataset = owner + "/zaic26-" + plan["job"] + "-input"
     created = launch / "dataset-create.json"
     if created.exists() and load(created).get("ref") != "/datasets/" + dataset:
-        return reuse_private_input(api, metadata, owner, plan, launch, files)
+        try:
+            return reuse_private_input(api, metadata, owner, plan, launch, files)
+        except Exception as error:
+            if getattr(getattr(error, "response", None), "status_code", None) != 403:
+                raise
+            # Group sharing may grant organisers access without including this
+            # team account. Copy our already sealed local bytes, never alter the
+            # source ACL or recreate/overwrite the original resource.
+            copy_launch = launch / "input-copies" / owner
+            copy_launch.mkdir(parents=True, exist_ok=True)
+            result = stage_input(
+                api,
+                metadata,
+                principals,
+                owner,
+                plan,
+                copy_launch,
+                files,
+                stage.parent / ("input-" + owner),
+            )
+            atomic_json(
+                launch / "input-copy.json",
+                {
+                    "time": datetime.now().astimezone().isoformat(),
+                    "source_creation_receipt_sha256": sha(created),
+                    "destination": result,
+                    "reason": "Destination authenticated source read returned403",
+                    "files_sha256": {name: sha(path) for name, path in files.items()},
+                    "private_input_read_verified": True,
+                    "source_policy_changed": False,
+                    "creation_receipt_sha256": sha(copy_launch / "dataset-create.json"),
+                },
+            )
+            return result
     stage.mkdir(parents=True, exist_ok=True)
     for name, path in files.items():
         target = stage / name

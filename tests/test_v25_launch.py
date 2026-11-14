@@ -20,6 +20,57 @@ from v25_launch import (
 
 
 class DLaunchTests(unittest.TestCase):
+    def test_inaccessible_shared_input_copies_sealed_bytes_once_under_new_owner(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            launch, original_ref, files = self.private_input_fixture(root)
+            original = {p.name: p.read_bytes() for p in launch.iterdir()}
+            api = Mock()
+            destination = "destination/zaic26-v25d-fixture-input"
+            api.dataset_create_new.return_value.to_dict.return_value = {
+                "ref": "/datasets/" + destination,
+                "status": "Ok",
+            }
+            forbidden = RuntimeError("Private source unavailable to destination")
+            forbidden.response = Mock(status_code=403)
+
+            def read(_api, _metadata, ref, name, pin, output):
+                if ref == original_ref:
+                    raise forbidden
+                self.assertEqual(ref, destination)
+                self.assertEqual(pin, sha(files[name]))
+
+            with (
+                patch("v25_launch.read_dataset_file", side_effect=read),
+                patch(
+                    "v25_launch.wait_for_created_input",
+                    return_value=[{"status": "ready"}],
+                ),
+                patch("v25_launch.share_owned") as share,
+            ):
+                for _ in range(2):
+                    self.assertEqual(
+                        stage_input(
+                            api,
+                            Mock(),
+                            Mock(),
+                            "destination",
+                            {"job": "v25d-fixture"},
+                            launch,
+                            files,
+                            root / "stage",
+                        ),
+                        destination,
+                    )
+            api.dataset_create_new.assert_called_once()
+            self.assertFalse(api.dataset_create_new.call_args.kwargs["public"])
+            self.assertTrue(all(c.args[4] == destination for c in share.call_args_list))
+            for name, raw in original.items():
+                self.assertEqual((launch / name).read_bytes(), raw)
+            receipt = json.loads((launch / "input-copy.json").read_text())
+            self.assertFalse(receipt["source_policy_changed"])
+            self.assertTrue(receipt["private_input_read_verified"])
+
     def private_input_fixture(self, root):
         launch = root / "launch"
         launch.mkdir()
