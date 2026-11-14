@@ -97,3 +97,13 @@ The F5-S50 original was confirmed running, then its explicitly approved duplicat
 At 22:47–22:49 VN all five W2a originals were confirmed running. All five now have preregistered final-public entries, including F5syn-c; terminal collection and a verified passing pilot remain required. The original F5-final public run is running, while its duplicate and F5syn-final public run remain queued at their latest checks. The existing exact-session stop window for F4syn-c requires no user login or browser access.
 
 C's latest hash-matched comparisons were incorporated into the public ledger: the F4/F4s soup is 46.2145 percent identical to BEST and F4-lr-half is 46.3722 percent. Neither is a scored near-duplicate. They remain reserves under the unchanged v25.1 four-final Sunday plan; no new public score is inferred.
+
+## Sunday three-final public evidence
+
+The user reported F4-final 54.46, F4syn-final 53.99 and then explicitly associated 54.26000 with CN-3 F5-final. The exact local submission hashes match their retained official validation receipts. F4 remains the highest observed public score, +2.11 over the previous 52.35 baseline. F5-final improves over its same-line, same-ASR baseline by 1.91 points; all three scored finals exceed that baseline. These observations support continuation, without establishing a private-test gain.
+
+The no-SYNTH F4/F5 difference is only 0.20, and the only complete SYNTH pair, F4syn minus F4, is -0.47. Both are inside the 1.0 selection tie band. No reliable recipe winner or overall synthetic-data effect is established; the two-line main effects still require F5syn. The numeric leader was handed to B and D, while final model selection remains open.
+
+The three scores, comparisons and two remaining Sunday slots are recorded in the public ledger and handoffs. Under the v25.2 amendment, F5-final meets the 53.46 threshold, so CN-4 remains F5syn-final; CN-5 remains the F4 continuation after terminal collection and pilot verification. F5syn public inference was still queued at 00:19 VN.
+
+Uniform averaging of the two scored F4 finals was submitted at 00:21 VN as one private, challenge-group-shared paired-T4 public run with a four-hour cap. Fresh inventory, quota, source reads and input hashes passed admission. Its score is unknown. The validated F5 original's redundant copy was already cancelled and collected; no second score is inferred. F4syn-c self-stopped after its failed continuation pilot and was collected, so no user login or session ID is needed to stop it.
