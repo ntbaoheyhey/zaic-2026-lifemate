@@ -93,6 +93,25 @@ def summarize(tasks, outcomes):
     return summary
 
 
+def select_task(task, group):
+    """Select a fully measured task using the preregistered RFT weights."""
+    status = classify([group.get(str(i), {}).get("reward") for i in range(4)])
+    result = {"id": task["id"], "source_id": task["source_id"], "status": status}
+    if status == "fixable":
+        winner = min(
+            (i for i in range(1, 4) if group[str(i)]["reward"] == 1),
+            key=lambda i: (
+                group[str(i)]["trajectory_bytes"],
+                group[str(i)]["calls"],
+                i,
+            ),
+        )
+        result.update(rollout_index=winner, repeats=3)
+    elif status == "all_fail":
+        result.update(gold=True, repeats=2)
+    return result
+
+
 def score(tasks, launches, collected, output):
     if output.exists() or len(launches) != len(collected) or not launches:
         raise ValueError("Require paired sealed plans/results and a fresh report")
@@ -195,27 +214,13 @@ def score(tasks, launches, collected, output):
     for task in manifest["tasks"]:
         sid = task["id"]
         group = outcomes[sid]
-        status = classify([group.get(str(i), {}).get("reward") for i in range(4)])
         apps = sorted(
             {c["name"].split(".")[0] for c in labels[sid]["label"]["tool_calls"]}
         )
         app = task.get("app", "+".join(apps) or "no_call")
         groups["view:" + task["view"]].append(task)
         groups["app:" + app].append(task)
-        selection = {"id": sid, "source_id": task["source_id"], "status": status}
-        if status == "fixable":
-            winner = min(
-                (i for i in range(1, 4) if group[str(i)]["reward"] == 1),
-                key=lambda i: (
-                    group[str(i)]["trajectory_bytes"],
-                    group[str(i)]["calls"],
-                    i,
-                ),
-            )
-            selection.update(rollout_index=winner, repeats=3)
-        elif status == "all_fail":
-            selection.update(gold=True, repeats=2)
-        selections.append(selection)
+        selections.append(select_task(task, group))
     errors = Counter(
         group["0"]["error_type"] for group in outcomes.values() if "0" in group
     )
