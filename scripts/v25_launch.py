@@ -165,13 +165,19 @@ def read_dataset_file(api, metadata, ref, name, pin, destination):
 
 
 def dependencies(repo, api, metadata, plan, pre, launch):
+    from v25_r1_parent import verify_selection
+
+    selected_source = verify_selection(repo, plan, pre)
     datasets, kernels = [], []
     required = pre.get("required_private_datasets", [])
     for source in pre.get("required_private_kernels", []):
         from v25_collect import owned_claim
 
-        claim = owned_claim(
-            load(repo / "outputs/handoff/kaggle-claims.json"), source["job"]
+        document = load(repo / "outputs/handoff/kaggle-claims.json")
+        claim = (
+            next(row for row in document["claims"] if row["job"] == source["job"])
+            if selected_source == source
+            else owned_claim(document, source["job"])
         )
         if (
             claim["status"] not in {"done", "failed"}
@@ -183,8 +189,14 @@ def dependencies(repo, api, metadata, plan, pre, launch):
             raise ValueError("Require the collected lane D exact-state parent")
         ref = source["kernel_slug"]
         with api.build_kaggle_client() as client:
-            if not metadata(client, {"kind": "kernels", "ref": ref})["isPrivate"]:
+            detail = metadata(client, {"kind": "kernels", "ref": ref})
+            if not detail["isPrivate"]:
                 raise ValueError("Continuation source must remain private")
+            if (
+                selected_source == source
+                and detail.get("currentVersionNumber") != source["notebook_version"]
+            ):
+                raise ValueError("Selected parent kernel version changed")
         files, cursor = api.kernels_output(
             ref + "/" + str(source["notebook_version"]),
             str(launch / "source-read/continuation"),
@@ -438,6 +450,9 @@ def push(
     repo, account, api, metadata, principals, owner, plan, pre, launch, kernel, deadline
 ):
     bus = repo / "outputs/handoff/v22"
+    from v25_r1_parent import verify_selection
+
+    verify_selection(repo, plan, pre)
     released(bus, account, deadline=deadline)
     if (launch / "push-attempt.json").exists():
         raise ValueError("Reconcile an existing push; never submit the job twice")

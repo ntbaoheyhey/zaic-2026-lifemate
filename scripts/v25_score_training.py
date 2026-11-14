@@ -218,6 +218,11 @@ def score(launch, shared_inputs, collected, output, parent_report=None):
     parent, parent_data = None, None
     if parent_report is not None:
         parent_data = json.loads(parent_report.read_text())
+        if (
+            plan.get("parent_checkpoint") is not None
+            and parent_data.get("checkpoint") != plan["parent_checkpoint"]
+        ):
+            raise ValueError("Pilot baseline belongs to a different parent checkpoint")
         if parent_data["measurement_contract"] != contract:
             raise ValueError(
                 "Parent panels, ASR or controller differ; measure paired control"

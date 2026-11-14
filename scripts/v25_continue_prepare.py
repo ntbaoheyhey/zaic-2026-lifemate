@@ -164,14 +164,21 @@ def prepare(
         from v25_r1_inputs import attach
 
         config, files, pools, cards = attach(original, files, rft_mix, reward_gate, kp1)
-    parent, state, resume, dataset = exact_parent(repo)
+    selected = None
     if arm_name == "R1":
-        top = json.loads((repo / "outputs/handoff/v22/A2D.json").read_text()).get(
-            "top_llm"
-        )
-        if top and top.get("dataset_slug", top.get("slug")) != dataset:
+        from v25_r1_parent import selected_parent
+
+        selected = selected_parent(repo)
+    if selected is None:
+        parent, state, resume, dataset = exact_parent(repo)
+    else:
+        parent, state, resume, kernel_source, selection = selected
+        if (
+            parent["evaluation_spec"]["base_sha256"]
+            != config["evaluation_spec"]["base_sha256"]
+        ):
             raise ValueError(
-                "R1's best-scored parent changed; pin its exact state first"
+                "R1 parent and training reference use different base models"
             )
     config = configure(config, parent, state, pools, arm_name=arm_name)
     job = output.parent.name if output.name == "launch" else output.name
@@ -211,6 +218,8 @@ def prepare(
         files={k: base64.b64encode(v).decode() for k, v in files.items()},
         pins={k: digest(v) for k, v in files.items()},
     )
+    if arm_name == "R1":
+        plan["parent_checkpoint"] = selection["checkpoint"] if selected else "F5-c1646"
     plan = externalize(plan, output.parent / "shared-assets")
     report = seal(plan, files["scripts/v25_train_worker.py"], output)
     for name, raw in labels.items():
@@ -238,13 +247,16 @@ def prepare(
         source_budget_receipt=plan["source_budget_receipt"],
         total_arm_wall_seconds=total_seconds,
         local_scoring_sha256=checked["local_scoring_sha256"],
-        required_private_datasets=[dataset],
+        required_private_datasets=[] if selected else [dataset],
         evaluation_labels_uploaded=False,
         final_states_uploaded=False,
         card_pool_report_sha256=checked["card_pool_report_sha256"],
         weights_downloaded=False,
         pilot_execution="The first 720-source checkpoint ends segment one. Score on the Mac before an exact-state continuation; the same fresh cosine spans both segments.",
     )
+    if selected is not None:
+        report["required_private_kernels"] = [kernel_source]
+        report["r1_parent_selection"] = selection
     if rft_mix is not None:
         report["reward_mix_report_sha256"] = sha(rft_mix / "report.json")
         report["reward_gate_sha256"] = sha(reward_gate / "report.json")

@@ -7,10 +7,82 @@ from pathlib import Path
 from unittest.mock import patch
 
 from v22_jobs import digest
-from v25_score_training import evaluation_payloads, kb_verdicts, score_group
+from v22_training import fingerprint, sha
+from v25_score_training import evaluation_payloads, kb_verdicts, score, score_group
 
 
 class CardScoringTests(unittest.TestCase):
+    def test_pilot_cannot_use_scores_from_another_parent(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+
+            def write(path, value):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(value))
+
+            config = {
+                "arm_name": "R1",
+                "arm": {"seed": 2026},
+                "pool_pins": {},
+                "evaluation_spec": {
+                    "base_sha256": {},
+                    "asr_sha256": {},
+                    "evaluation_manifest_sha256": "fixture-panel",
+                    "controller": {},
+                },
+                "synth_hold_manifest_sha256": "fixture-synth",
+                "h20_ids": [],
+            }
+            plan = {
+                "job": "v25d-fixture-pilot",
+                "config": config,
+                "pins": {},
+                "tool_cards": None,
+                "parent_checkpoint": "F4-c3000",
+            }
+            launch, collected = root / "launch", root / "collected"
+            write(launch / "plan.local.json", plan)
+            write(
+                launch / "cpu-preflight.json",
+                {"plan_sha256": sha(launch / "plan.local.json")},
+            )
+            provenance = {
+                "job": plan["job"],
+                "file_pins": {},
+                "pool_pins": {},
+                "base_pins": {},
+                "arm": config["arm"],
+                "tool_cards": None,
+                "evaluation_labels_uploaded": False,
+                "final_states_uploaded": False,
+            }
+            checkpoint = collected / "fit/checkpoints/c00003720"
+            write(collected / "fit/input-provenance.json", provenance)
+            write(collected / "fit/latest.json", {"checkpoint": checkpoint.name})
+            write(checkpoint / "input-provenance.json", provenance)
+            write(
+                checkpoint / "training.json",
+                {"state": {"fingerprint": fingerprint(config["arm"], {})}},
+            )
+            write(
+                checkpoint / "resume-receipt.json",
+                {
+                    "files_sha256": {
+                        name: sha(checkpoint / name)
+                        for name in ("training.json", "input-provenance.json")
+                    }
+                },
+            )
+            parent = root / "wrong-parent.json"
+            write(parent, {"checkpoint": "F5-c1646"})
+            with (
+                patch("v25_score_training.local_panels") as panels,
+                self.assertRaisesRegex(ValueError, "different parent checkpoint"),
+            ):
+                score(launch, root, collected, root / "score", parent)
+            panels.assert_not_called()
+            self.assertFalse((root / "score").exists())
+
     def test_kb_uses_only_the_authorized_collapse_alarm_and_final_gate(self):
         parent = {"complete": True, "value": 80.0, "empty": 5}
         panels = {"on": {"A152": {"complete": True, "value": 60.0, "empty": 99}}}
