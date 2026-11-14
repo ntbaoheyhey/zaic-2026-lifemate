@@ -119,10 +119,22 @@ def runtime_config(config, *, measurement_budget=False):
         "min_generation_seconds",
         "soft_deadline_seconds",
         "fewshot_token_budget",
+        "tool_cards",
         *BOOLEAN_FLAGS,
     }
     if set(config) - allowed:
         raise ValueError("Unpackaged or unsupported controller option")
+    cards = config.get("tool_cards")
+    if cards is not None and (
+        not isinstance(cards, dict)
+        or set(cards) != {"path", "sha256"}
+        or not isinstance(cards["path"], str)
+        or not cards["path"]
+        or not isinstance(cards["sha256"], str)
+        or re.fullmatch(r"[0-9a-f]{64}", cards["sha256"]) is None
+        or config.get("controller", "native") != "native"
+    ):
+        raise ValueError("Tool cards require native inference and a path/SHA256 pin")
     result = {
         "controller": "native",
         "timeout": 30,

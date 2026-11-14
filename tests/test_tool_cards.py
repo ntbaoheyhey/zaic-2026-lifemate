@@ -47,6 +47,23 @@ def card_for(tool, text="Dùng đúng mục đã chọn."):
 
 
 class ToolCardsTests(unittest.TestCase):
+    def test_run_spec_preserves_the_pinned_option_and_rejects_unpinned_cards(self):
+        from submission_entrypoint import runtime_config
+
+        option = {"path": "cards-v1.json", "sha256": "a" * 64}
+        self.assertNotIn("tool_cards", runtime_config({}))
+        self.assertEqual(runtime_config({"tool_cards": option})["tool_cards"], option)
+        for invalid in (
+            "cards.json",
+            {"path": "cards.json"},
+            {"path": "", "sha256": "a" * 64},
+            {"path": "cards.json", "sha256": "invalid"},
+        ):
+            with self.assertRaises(ValueError):
+                runtime_config({"tool_cards": invalid})
+        with self.assertRaises(ValueError):
+            runtime_config({"controller": "baseline", "tool_cards": option})
+
     def setUp(self):
         self.tools = [
             {
