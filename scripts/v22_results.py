@@ -79,11 +79,91 @@ def collected_rows(plan, collected):
         if summary["checkpoint"] != path.parent.name:
             raise ValueError("Measurement names a different checkpoint")
         rows.extend(
-            measurement_rows(
-                summary, plan["config"], plan["job"], receipt["time"], pin
-            )
+            measurement_rows(summary, plan["config"], plan["job"], receipt["time"], pin)
         )
+    if plan["config"].get("wave_pilot"):
+        row = collected_wave_pilot(plan, collected, receipt)
+        if row is not None:
+            rows.append(row)
     return rows
+
+
+def collected_wave_pilot(plan, collected, receipt):
+    """Record the measured wave decision, separately from infrastructure gaps."""
+    from v24_wave import verdict
+
+    config = plan["config"]
+    wave = config["wave_pilot"]
+    path = collected / "fit/pilot-verdict.json"
+    if not path.exists():
+        return None
+    if receipt["remote_status"] not in {
+        "COMPLETE",
+        "ERROR",
+        "CANCELLED",
+        "CANCEL_ACKNOWLEDGED",
+    }:
+        raise ValueError("Collect a terminal wave before recording its pilot")
+
+    def checked(path):
+        pin = digest(path.read_bytes())
+        if receipt["files_sha256"].get(path.relative_to(collected).as_posix()) != pin:
+            raise ValueError("Collected pilot differs from its receipt")
+        return json.loads(path.read_text()), pin
+
+    decision, pin = checked(path)
+    checkpoint = decision["checkpoint"]
+    if not checkpoint.startswith("c") or not checkpoint[1:].isdigit():
+        raise ValueError("Invalid pilot checkpoint")
+    child = decision.get("measurements", {})
+    parent = decision.get("parent_measurements", {})
+    for summaries, folder, sources in (
+        (child, collected / "fit/evaluation" / checkpoint, int(checkpoint[1:])),
+        (parent, collected / "fit/parent-evaluation", wave["parent_sources"]),
+    ):
+        for panel, summary in summaries.items():
+            evidence, summary_pin = checked(folder / (panel + ".summary.json"))
+            if (
+                evidence != summary
+                or summary["panel"] != panel
+                or summary["sources_seen"] != sources
+                or summary["checkpoint"] != f"c{sources:08d}"
+            ):
+                raise ValueError("Pilot decision differs from its measured panels")
+            measurement_rows(summary, config, plan["job"], receipt["time"], summary_pin)
+    measured = verdict(
+        child,
+        parent,
+        synth=wave["synth"],
+        parent_sources=wave["parent_sources"],
+        pilot_sources=wave["sources"],
+    )
+    if (
+        measured["status"] != decision["status"]
+        or measured["value"] != decision["value"]
+        or measured.get("checks") != decision.get("checks")
+    ):
+        raise ValueError("Stored pilot decision differs from measured verdict")
+    audio = child.get("A152", {})
+    return {
+        "session": "A",
+        "time": receipt["time"],
+        "job": plan["job"],
+        "arm": config["arm_name"],
+        "checkpoint": f"{config['arm_name']}-c{int(checkpoint[1:])}",
+        "sources_seen": int(checkpoint[1:]),
+        "metric": "pilot_verdict",
+        "value": measured["value"],
+        "pilot_status": measured["status"],
+        "checks": measured.get("checks"),
+        "reason": decision.get("reason"),
+        "timeouts": audio.get("timeouts"),
+        "empty": audio.get("empty"),
+        "asr": config["asr_name"],
+        "watchdog": 50,
+        "parent_sources_seen": wave["parent_sources"],
+        "summary_sha256": pin,
+    }
 
 
 def identity(row):

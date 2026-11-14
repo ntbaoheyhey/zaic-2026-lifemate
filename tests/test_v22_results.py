@@ -6,6 +6,7 @@ from pathlib import Path
 
 from v22_jobs import digest
 from v22_results import append_results, collected_rows, measurement_rows
+from v24_wave import verdict
 
 
 class V22ResultsTests(unittest.TestCase):
@@ -97,4 +98,107 @@ class V22ResultsTests(unittest.TestCase):
             self.assertEqual(len(collected_rows(plan, root)), 2)
             summary.write_text(json.dumps({**self.summary, "value": 90}))
             with self.assertRaisesRegex(ValueError, "differs from its receipt"):
+                collected_rows(plan, root)
+
+    def wave_fixture(self, root, *, incomplete=False):
+        config = {
+            "arm_name": "F5-c",
+            "arm": {"final_all_data": True},
+            "asr_name": "W-PM",
+            "wave_pilot": {
+                "parent_sources": 1000,
+                "sources": 720,
+                "synth": False,
+            },
+        }
+        receipt = {
+            "job": "fixture-wave",
+            "time": "now",
+            "remote_status": "COMPLETE",
+            "files_sha256": {},
+        }
+
+        def write(name, value):
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(value))
+            receipt["files_sha256"][name] = digest(path.read_bytes())
+
+        parent, child = {}, {}
+        for rows, sources, folder in (
+            (parent, 1000, "fit/parent-evaluation"),
+            (child, 1720, "fit/evaluation/c00001720"),
+        ):
+            for panel, count in (("H20", 20), ("A152", 152), ("SYNTH_HOLD", 100)):
+                if incomplete and rows is child and panel == "SYNTH_HOLD":
+                    continue
+                summary = {
+                    **copy.deepcopy(self.summary),
+                    "checkpoint": f"c{sources:08d}",
+                    "arm": "F5-c",
+                    "sources_seen": sources,
+                    "panel": panel,
+                    "samples": count,
+                    "asr": "W-PM" if panel == "A152" else "gold",
+                    "value": 95 if panel == "SYNTH_HOLD" else 75,
+                    "final_all_data": True,
+                }
+                rows[panel] = summary
+                write(folder + "/" + panel + ".summary.json", summary)
+        decision = {
+            **verdict(child, parent, synth=False, parent_sources=1000),
+            "checkpoint": "c00001720",
+            "measurements": child,
+            "parent_measurements": parent,
+        }
+        if incomplete:
+            decision["reason"] = "pilot-evaluation-time-cap"
+        write("fit/pilot-verdict.json", decision)
+        (root / "collection.json").write_text(json.dumps(receipt))
+        return (
+            {"job": "fixture-wave", "config": config, "smoke": False},
+            receipt,
+            decision,
+        )
+
+    def test_wave_pilot_is_recorded_once_and_recomputed_from_pinned_panels(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plan, receipt, decision = self.wave_fixture(root)
+            rows = collected_rows(plan, root)
+            self.assertEqual(len(rows), 5)
+            self.assertEqual(rows[-1]["metric"], "pilot_verdict")
+            self.assertEqual(rows[-1]["value"], "pass")
+            self.assertEqual(rows[-1]["sources_seen"], 1720)
+            results = root / "RESULTS.jsonl"
+            self.assertEqual(append_results(results, rows), 5)
+            self.assertEqual(append_results(results, collected_rows(plan, root)), 0)
+            decision["value"] = "fail"
+            path = root / "fit/pilot-verdict.json"
+            path.write_text(json.dumps(decision))
+            receipt["files_sha256"]["fit/pilot-verdict.json"] = digest(
+                path.read_bytes()
+            )
+            (root / "collection.json").write_text(json.dumps(receipt))
+            with self.assertRaisesRegex(ValueError, "differs from measured verdict"):
+                collected_rows(plan, root)
+
+    def test_missing_pilot_evidence_is_not_a_measured_failure(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plan, _, _ = self.wave_fixture(root, incomplete=True)
+            row = collected_rows(plan, root)[-1]
+            self.assertEqual(row["pilot_status"], "INCOMPLETE")
+            self.assertIsNone(row["value"])
+            self.assertEqual(row["reason"], "pilot-evaluation-time-cap")
+
+    def test_pilot_parent_measurements_cannot_change_after_collection(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            plan, _, _ = self.wave_fixture(root)
+            path = root / "fit/parent-evaluation/A152.summary.json"
+            summary = json.loads(path.read_text())
+            summary["value"] += 1
+            path.write_text(json.dumps(summary))
+            with self.assertRaisesRegex(ValueError, "pilot differs from its receipt"):
                 collected_rows(plan, root)
