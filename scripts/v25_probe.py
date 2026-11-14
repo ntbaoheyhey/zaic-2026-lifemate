@@ -19,6 +19,18 @@ AUTHORIZATION = "USER-APPROVED v25-D D0 controlled two-session probe"
 CAP = 600 / 3600
 
 
+def quota_seconds(quota):
+    """The SDK's duration JSON drops whole days; retain total seconds instead."""
+    result = {
+        key: getattr(quota, key).total_seconds()
+        for key in ("time_used", "time_reserved", "total_time_allowed")
+    }
+    result["remaining_hours"] = (
+        result["total_time_allowed"] - result["time_used"] - result["time_reserved"]
+    ) / 3600
+    return result
+
+
 def probe_admission(document, evidence, job):
     """The D0 exception cannot admit training or arbitrary second sessions."""
     if job not in JOBS:
@@ -227,8 +239,10 @@ def main():
             print(json.dumps({"job": job, "submitted": True}), flush=True)
         return
     observations = [collect(repo, job, api=api) for job in JOBS]
+    quota = quota_seconds(api.quota_view().gpu_quota)
     with (bus / "v25D-probe-status.jsonl").open("a") as stream:
         for row in observations:
+            row["quota_seconds"] = quota
             stream.write(json.dumps(row) + "\n")
             print(json.dumps({k: row[k] for k in ("job", "time", "remote_status")}))
     if args.mode == "observe":
@@ -242,14 +256,14 @@ def main():
             {k: load(collected / ("probe-" + k + ".json")) for k in ("start", "end")}
         )
     overlap = measured_overlap(records)
-    quota = api.quota_view().gpu_quota.to_dict()
+    before = load(repo / "outputs/kaggle" / JOBS[0] / "launch/inventory.json")
     receipt = {
         "gpu_batch_concurrent": 2 if overlap > 0 else 1,
         "measured_at": datetime.now().astimezone().isoformat(),
-        "quota_before": load(
-            repo / "outputs/kaggle" / JOBS[0] / "launch/inventory.json"
-        )["quota"],
+        "quota_before": before["quota"],
+        "quota_before_remaining_hours": before["gpu_hours_remaining"],
         "quota_after": quota,
+        "quota_note": "Use numeric total seconds and remaining hours. Historical SDK duration JSON omits whole days; admission already uses total_seconds().",
         "gpu_overlap_seconds": overlap,
         "evidence": {
             "jobs": list(JOBS),

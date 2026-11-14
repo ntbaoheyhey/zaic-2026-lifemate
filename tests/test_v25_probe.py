@@ -1,11 +1,30 @@
 import copy
 import unittest
 from datetime import datetime, timedelta, timezone
+from types import SimpleNamespace
 
-from v25_probe import AUTHORIZATION, CAP, JOBS, measured_overlap, probe_admission
+from v25_probe import (
+    AUTHORIZATION,
+    CAP,
+    JOBS,
+    measured_overlap,
+    probe_admission,
+    quota_seconds,
+)
 
 
 class ControlledProbeTests(unittest.TestCase):
+    def test_quota_keeps_whole_days_and_charges_reserved_time(self):
+        quota = SimpleNamespace(
+            time_used=timedelta(hours=9.5),
+            time_reserved=timedelta(minutes=20),
+            total_time_allowed=timedelta(hours=30),
+        )
+        result = quota_seconds(quota)
+        self.assertEqual(result["total_time_allowed"], 108000)
+        self.assertEqual(result["time_reserved"], 1200)
+        self.assertAlmostEqual(result["remaining_hours"], 30 - 9.5 - 1 / 3)
+
     def setUp(self):
         self.now = datetime(2026, 11, 14, 10, tzinfo=timezone.utc)
         self.evidence = {
