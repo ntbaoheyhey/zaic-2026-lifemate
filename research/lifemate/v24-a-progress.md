@@ -19,3 +19,9 @@ Under v24, this D arm stops after collection. No public file or continuation is 
 C52 passes the 20/20 source audit and local leakage, tool-catalog, renderer and token-limit checks. All 1,533 rows are retained, with no test-source IDs, normalized-text overlap with train or replay, or overlength drops. Five rendered examples were reviewed, including masked historical assistant prose and unchanged clean/noisy call targets.
 
 The immutable private dataset is shared with the challenge group; downloaded bytes match every input hash. The dataset bus and C feedback now pin 50 accepted batches. C52 is eligible only for a selected W2b recipe. W2a keeps the existing 49-batch, 4,389-row resample. No GPU job was launched for this intake.
+
+## Measured hard-example pack
+
+The four synthetic mining shards measured 4,867 of the original 5,000 sources and identified 1,339 failures. C retained their original labels and passed its 20/20 audit. Local intake confirms matching hashes, no test-source IDs, no normalized-text overlap with train or replay, no holdout overlap, and no overlength drops. Five rendered examples preserve the intended call targets while masking historical assistant turns.
+
+The 1,339-row pack is pinned for a selected W2b recipe. It supersedes the smaller 669-row intake for that choice; running jobs and W2a data remain unchanged. The remaining 133 unobserved sources have a separate bounded inference job, with no measured rows repeated and no labels uploaded. These are synthetic mining observations, not public scores.
