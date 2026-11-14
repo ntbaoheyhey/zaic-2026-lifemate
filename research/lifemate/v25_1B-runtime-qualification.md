@@ -63,3 +63,17 @@ hashes. Remote jobs, frozen inference source and gates were unchanged.
 The existing single lane-B schedule now explicitly reads the v25.1 slot
 policy. A's scored F4 candidate is recorded for later prebuild planning;
 S1 must be sealed and verified first.
+
+At the registered 00:30 review, the second corrected shard-one attempt was
+still queued. Its exact API session was cancelled and terminal collection
+completed before an identical third attempt was submitted on an explicitly
+loaned idle account. Fresh live inventory and quota checks passed, including
+the runtime budget and reserve within the loan deadline. Source, weights,
+all ordered samples and both watchdog settings are unchanged. The initial
+observation of the replacement is queued; submission is not proof of running.
+
+The collector and strict packaging continuation now reference this third
+attempt. The previous local processes stopped before any review or build,
+and their receipts remain preserved. The other running shard continues.
+The user has API access only; exact session control was resolved through
+the authenticated API without requiring a browser or account login.
