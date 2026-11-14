@@ -32,7 +32,15 @@ OWNED = frozenset(
         "acc9",
     }
 )
-LIGHT = r"^(?:input-provenance|wall-result)[.]json$|^(?:install)[.]log$|^p[01]/(?:public|A152)(?:[.](?:traces|run))?[.]jsonl?$|^p[01]/(?:public|A152)[.]log$"
+LIGHT = (
+    r"^(?:input-provenance|wall-result|g1-spec)[.]json$|^(?:install)[.]log$"
+    r"|^p[01]/(?:public|A152)(?:[.](?:traces|run))?[.]jsonl?$"
+    r"|^p[01]/(?:public|A152)[.]log$"
+    r"|^fit/(?:latest|training-finished|input-provenance)[.]json$"
+    r"|^fit/training[.]log$"
+    r"|^fit/(?:segment-from-[0-9]+[.]json|training-from-[0-9]+[.]jsonl)$"
+    r"|^fit/checkpoints/c[0-9]+/(?:training|resume-receipt|input-provenance)[.]json$"
+)
 
 
 def load(path):
@@ -55,6 +63,7 @@ def require_account(repo, account):
 def sealed(launch):
     plan, pre = load(launch / "plan.local.json"), load(launch / "cpu-preflight.json")
     public = pre["panel"] == "public"
+    training = pre["panel"] == "G1_TRAIN"
     prefix = "public" if public else "v22"
     if (
         not re.fullmatch(r"v26a-[a-z0-9-]+", plan["job"])
@@ -62,16 +71,19 @@ def sealed(launch):
         or plan.get("v26_authorization", plan.get("authorization"))
         != "USER-APPROVED v26-A A3"
         or pre.get("passed") is not True
-        or plan.get("training") is not False
-        or not 0 < plan["hard_wall_seconds"] <= 11520
+        or plan.get("training") is not training
+        or not 0 < plan["hard_wall_seconds"] <= (14 * 3600 if training else 11520)
         or sha(launch / "plan.local.json") != pre["plan_sha256"]
         or sha(launch / "kernel/notebook.ipynb") != pre["notebook_sha256"]
         or sha(launch / f"input/{prefix}-worker.py") != pre["worker_sha256"]
         or zlib.decompress((launch / f"input/{prefix}-plan.zlib").read_bytes())
         != (launch / "plan.local.json").read_bytes()
-        or any("scoring" in n or n.startswith("pools/") for n in plan["pins"])
+        or any(
+            "scoring" in n or (not training and n.startswith("pools/"))
+            for n in plan["pins"]
+        )
     ):
-        raise ValueError("Require the unchanged v26 A inference-only measurement")
+        raise ValueError("Require the unchanged sealed v26 A job")
     files = {
         n: launch / "input" / n for n in (f"{prefix}-plan.zlib", f"{prefix}-worker.py")
     }
@@ -80,7 +92,34 @@ def sealed(launch):
         if Path(asset["name"]).name != asset["name"] or sha(path) != asset["sha256"]:
             raise ValueError("Pinned shared input changed")
         files[asset["name"]] = path
+    if training:
+        from v22_assets import expand_assets
+        from v26a_training_worker import validate
+
+        validate(expand_assets(plan, launch.parent / "shared-assets"))
     return plan, pre, files
+
+
+def current_review(repo, plan):
+    """Re-read C's final verdict before each staging and GPU admission."""
+    if not plan["training"]:
+        return
+    from v26a_training_plan import approved_review
+
+    bus = Path(repo) / "outputs/handoff/v22"
+    report = bus / "A/g1/arms-v1/arms-report.json"
+    review = approved_review(
+        load(bus / "A2C.json")["g1_data_ready"],
+        load(bus / "C2A.json"),
+        load(report),
+        plan["config"]["arm_name"],
+        sha(report),
+    )
+    if any(
+        review[k] != plan["g1_review"][k]
+        for k in ("arm", "training_sha256", "arms_report_sha256")
+    ):
+        raise ValueError("Current C approval differs from the sealed G1 arm")
 
 
 def share(api, metadata, principals, kind, ref, owner, receipt):
@@ -268,6 +307,12 @@ def push(
 
     if account not in OWNED or (launch / "push-attempt.json").exists():
         raise ValueError("Account is not owned or push already attempted")
+    current_review(repo, plan)
+    if plan.get("finish_by"):
+        deadline = min(
+            datetime.fromisoformat(deadline),
+            datetime.fromisoformat(plan["finish_by"]),
+        ).isoformat()
     with edit_claims(
         repo / "outputs/handoff/kaggle-claims.json",
         timeout=30,
@@ -303,6 +348,7 @@ def push(
             "concurrent_job_ids": observation["inventory_gpu_jobs"],
             "authorization": "USER-APPROVED v26-A A3",
             "attempt": 1,
+            "finish_by": deadline,
         }
         document["claims"].append(claim)
         atomic_json(launch / "inventory.json", observation)
@@ -487,6 +533,7 @@ def main():
         p.error("Launch requires --original-launch")
     launch = repo / "outputs/kaggle" / args.job / "launch"
     plan, pre, files = sealed(launch)
+    current_review(repo, plan)
     if (launch / "push-attempt.json").exists():
         raise ValueError("Reconcile an existing push; never submit twice")
     if shutil.disk_usage(repo).free < 80 * 2**30:
