@@ -164,6 +164,15 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        exclusions = bank.get("language_exclusions")
+        if exclusions and len(set(exclusions)) < 20:
+            raise ValueError("Language exclusions require twenty authored forms")
+        servings = bank.get("recipe_servings")
+        if servings and (
+            any(len(set(servings.get(mode, []))) < 20 for mode in ("original", "scaled"))
+            or not servings.get("logic_words")
+        ):
+            raise ValueError("Recipe servings require twenty authored forms per mode")
         scope = bank.get("order_status_scope")
         if scope and (
             any(len(set(scope.get(mode, []))) < 20 for mode in ("all", "selected"))
@@ -1037,10 +1046,10 @@ def make_row(
         read = call(rg["tool"], **rg["args"])
         probe = copy.deepcopy(apply(read))
         if app == "translator":
-            predicate = "mình nói dịch sang tiếng Anh, chứ không phải tiếng Pháp"
-            wrapper.update(lookup="", predicate=predicate)
             calls = [call(g["tool"], **g["args"])]
-            row["meta"]["condition_kind"] = "explicit_language_exclusion"
+            # Excluding a language is a present constraint, not a future trigger.
+            # Generic conditional wrappers make the time of the request ambiguous.
+            row["meta"]["condition_kind"] = "direct_language_exclusion_v2"
         else:
             settings = {
                 "grocery": (
@@ -1330,7 +1339,13 @@ def make_row(
         calls.append(call("notes.create", title=title, content=content))
     if family not in FAMILIES:
         raise ValueError(family)
-    row["audio_text"] = rng.choice(bank["families"][family]).format(**wrapper)
+    if row["meta"].get("condition_kind") == "direct_language_exclusion_v2":
+        forms = bank.get("language_exclusions", [
+            "{request} Chỉ dịch sang tiếng Anh, không dịch sang tiếng Pháp."
+        ])
+        row["audio_text"] = rng.choice(forms).format(**wrapper)
+    else:
+        row["audio_text"] = rng.choice(bank["families"][family]).format(**wrapper)
     row["audio_text"] = re.sub(
         r"\. (nha|nghen|giùm mình nhé|dùm tôi với)", r" \1", row["audio_text"]
     )

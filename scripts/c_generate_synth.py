@@ -415,7 +415,7 @@ def generate(args):
         raise ValueError("At most four CPU workers")
     if sum(bool(getattr(args, name, False)) for name in (
         "stock_order_prices", "optional_checkout", "translation_languages", "departure_routes",
-        "product_price_filters", "order_status_scope",
+        "product_price_filters", "order_status_scope", "recipe_servings",
     )) > 1:
         raise ValueError("Choose one focused single-call scenario per batch")
     if getattr(args, "secondary_focus", False) and not getattr(
@@ -519,6 +519,10 @@ def generate(args):
             possible = ["ecommerce"]
             if not banks["ecommerce"].get("order_status_scope"):
                 raise ValueError("Order-status scope requires authored banks")
+        if getattr(args, "recipe_servings", False) and family == "single":
+            possible = ["recipes"]
+            if not banks["recipes"].get("recipe_servings"):
+                raise ValueError("Recipe-serving mode requires authored banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -546,6 +550,7 @@ def generate(args):
                 or getattr(args, "departure_routes", False)
                 or getattr(args, "product_price_filters", False)
                 or getattr(args, "order_status_scope", False)
+                or getattr(args, "recipe_servings", False)
             )
         ):
             least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
@@ -843,6 +848,22 @@ def generate(args):
                     ),
                     wording_seed=seed,
                 )
+            if getattr(args, "recipe_servings", False) and family == "single":
+                from c_synth_recipe_servings import make_row
+
+                previous_servings = [r for r in rows if r["meta"].get("recipe_servings")]
+                scaled = bool(len(previous_servings) % 2)
+                previous_original = previous_servings[-1] if scaled else None
+                row = make_row(
+                    CATALOG, banks, app, sid,
+                    previous_original["meta"]["seed"] if scaled else seed,
+                    templates, scaled=scaled,
+                    fixture_sid=(
+                        previous_original["meta"]["recipe_servings"]["fixture_id"]
+                        if scaled else sid
+                    ),
+                    wording_seed=seed,
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -1007,6 +1028,10 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--recipe-servings", action="store_true",
+        help="Use the single quota for original/explicitly scaled recipe-serving pairs",
+    )
     p.add_argument(
         "--order-status-scope", action="store_true",
         help="Use the single quota for all-orders/explicit-order status scope pairs",
