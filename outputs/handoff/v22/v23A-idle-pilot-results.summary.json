@@ -1,0 +1,106 @@
+{
+  "session": "A",
+  "time": "2026-11-14T11:33:35.121844+07:00",
+  "authority": "Merged v23-A current-state authorization and section8; original numeric gates unchanged",
+  "measurements": [
+    {
+      "session": "A",
+      "time": "2026-11-14T11:31:21.930108+07:00",
+      "checkpoint": "D1-seed2-c120",
+      "arm": "D1-seed2",
+      "sources_seen": 120,
+      "metric": "pilot_verdict",
+      "value": "pass",
+      "checks": {
+        "h20": true,
+        "audio": true,
+        "empty": true
+      },
+      "timeouts": 0,
+      "empty": 9,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "job": "v23a-p-d1-seed2-01",
+      "control_job": "v234a-p-fresh-ctl-01",
+      "measurements": {
+        "A152": {
+          "value": 56.55336257309941,
+          "empty": 9,
+          "timeouts": 0,
+          "sources_seen": 120
+        },
+        "H20": {
+          "value": 70.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "control_measurements": {
+        "H20": {
+          "value": 65.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v23a-p-d1-seed2-01/collected/collection.json",
+        "checkpoint": "c00000120",
+        "sources_seen": 120
+      }
+    },
+    {
+      "session": "A",
+      "time": "2026-11-14T11:32:08.568608+07:00",
+      "checkpoint": "D5-seed2-c120",
+      "arm": "D5-seed2",
+      "sources_seen": 120,
+      "metric": "pilot_verdict",
+      "value": "pass",
+      "checks": {
+        "h20": true,
+        "audio": true,
+        "empty": true
+      },
+      "timeouts": 0,
+      "empty": 14,
+      "asr": "W-PL",
+      "watchdog": 50,
+      "job": "v23a-p-d5-seed2-01",
+      "control_job": "v234a-p-fresh-ctl-01",
+      "measurements": {
+        "A152": {
+          "value": 58.84241854636591,
+          "empty": 14,
+          "timeouts": 0,
+          "sources_seen": 120
+        },
+        "H20": {
+          "value": 73.66666666666666,
+          "empty": 1,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "control_measurements": {
+        "H20": {
+          "value": 65.66666666666666,
+          "empty": 0,
+          "timeouts": 0,
+          "sources_seen": 120
+        }
+      },
+      "evidence": {
+        "collection": "outputs/kaggle/v23a-p-d5-seed2-01/collected/collection.json",
+        "checkpoint": "c00000120",
+        "sources_seen": 120
+      }
+    }
+  ],
+  "F5syn": "Collected; SYNTH_HOLD95.5/A15276.22076023391813/11empty/0timeouts; verdict pending matched F5 control.",
+  "D2_seed2": "Running its registered120-source pilot; no verdict",
+  "training_code_changed": false,
+  "public_best": 52.35,
+  "public_score_only_for_ranking": true
+}
