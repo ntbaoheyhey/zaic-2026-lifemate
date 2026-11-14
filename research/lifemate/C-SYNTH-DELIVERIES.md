@@ -76,3 +76,23 @@ Counts describe synthetic data checks, not model accuracy.
   `outputs/handoff/v22/C/c13-source-archive-reverification.json`.
 - C43 resumes its retained checkpoint with the authored portfolio wording
   expansion. No A/B artifacts, jobs, accounts or solution files changed.
+
+## C43 — 14 November 2026, 09:16 VN
+
+- Delivered 1,538 trainer rows: 1,091 clean and 447 noisy; 100 separate holdout
+  rows. Generation resumed 720 existing sources and replayed all 1,200.
+- The nine source-family quotas were preserved. The batch adds 37 combined
+  total-budget cases and 16 trip/booking joins, including conditional no-ops
+  and history-grounded cancellations. Portfolio wording gained 20 phrasings.
+- Intake withheld eight prior near duplicates and one leakage-comparison
+  match. All 20 randomly selected sources passed manual semantic review,
+  including their six available noisy views. Four focused examples were
+  additionally inspected without changing the random audit denominator.
+- Independent ToolEnv replay and A entry/row contracts passed for all 1,638
+  delivered rows; normalized text and parent separation also passed.
+- File: `outputs/handoff/v22/synth/accepted/synth-c43-accepted.jsonl`.
+- SHA256: `ce33d97df23cc0b25182be536c0ea2afda5e429db383439024bcd2ecb28439f6`.
+- Evidence: `outputs/handoff/v22/C/c13-c43-delivery-verification.json`,
+  `outputs/handoff/v22/C/c13-c43-corpus-coverage.json`, and the batch receipt.
+- Eligible cumulative C data: 97,523 rows, with 70,047 clean and 27,476 noisy;
+  all 34 new-app tools covered. Previous quality exclusions remain in force.
