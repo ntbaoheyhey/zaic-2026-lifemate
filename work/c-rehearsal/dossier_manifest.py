@@ -1,0 +1,280 @@
+"""Describe the measured stage DAG without inventing missing release evidence."""
+
+import argparse
+import copy
+import hashlib
+import json
+from datetime import datetime, timezone
+from pathlib import Path
+
+
+def read(path):
+    return json.loads(Path(path).read_text())
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def write(path, value):
+    Path(path).write_text(json.dumps(value, indent=2) + "\n")
+
+
+def source_pins(directory):
+    result = {}
+    for path in sorted(directory.rglob("*")):
+        if not path.is_file():
+            continue
+        if path.is_symlink() or path.suffix not in {".py", ".json", ".md", ".txt"}:
+            raise ValueError("Unexpected source artifact")
+        result[path.relative_to(directory).as_posix()] = digest(path)
+    return result
+
+
+def stage_order(stages):
+    seen = set()
+    for stage in stages:
+        if stage["id"] in seen or not set(stage["depends_on"]).issubset(seen):
+            raise ValueError("Duplicate or out-of-order stage")
+        seen.add(stage["id"])
+    return list(seen)
+
+
+def asr_stages(dossier, supplement):
+    chain = read(dossier / "receipts/asr-chain.json")
+    exported = read(dossier / "receipts/asr-export.json")
+    base = read(dossier / "receipts/asr-base-model-manifest.json")
+    resources = read(dossier / "receipts/asr-resources.json")["items"]
+    data = next(r for r in resources if r["kind"] == "datasets")
+    pilot = read(supplement / "receipts/pilot-collection.json")
+    jobs = [s["id"] for s in chain["stages"]]
+    jobs.append("v23b-wpl-all-export-02")
+    result = []
+    for index, job in enumerate(jobs):
+        source = read(dossier / "receipts" / (job + "-source.json"))
+        directory = dossier / "stages" / job
+        pins = source_pins(directory)
+        if any(pins.get(n) != h for n, h in source["source_sha256"].items()):
+            raise ValueError("ASR source differs from the verified supplement")
+        kernel = next(r for r in resources if r["ref"].endswith("/zaic26-" + job))
+        stage = {
+            "id": job,
+            "component": "asr",
+            "seed": 2026,
+            "depends_on": [jobs[index - 1]] if index else [],
+            "source_files_sha256": pins,
+            "source_availability": "included_and_byte_verified",
+            "recorded_kernel_version": source["kernel_version"],
+            "original_notebook_sha256": source["notebook_sha256"],
+            "original_kernel_url": kernel["url"],
+            "environment": {"PYTHONPATH": "scripts:src"},
+            "reproduction_run_performed": False,
+        }
+        if index < 2:
+            plan = read(directory / "training-plan.json")
+            stage.update(
+                description=(
+                    "Original all-clips pilot to the recorded interrupted checkpoint."
+                    if index == 0
+                    else "Exact pilot resume, then the approved fresh optimizer phase through epoch four."
+                ),
+                commands=[
+                    [
+                        "python",
+                        "-c",
+                        (
+                            "import json; from pathlib import Path; "
+                            "from v23_asr_wpl_worker import run; "
+                            "run(json.load(open('training-plan.json')), Path.cwd())"
+                        ),
+                    ]
+                ],
+                working_directory_requirement=(
+                    "Use the recorded Kaggle layout with pinned inputs mounted under /kaggle/input "
+                    "and a fresh /kaggle/working. Run from this stage directory."
+                ),
+                resources=[
+                    {
+                        "url": data["url"],
+                        "revision": str(data["version"]),
+                        "instructions": "Mount the exact private dataset; the worker verifies each training clip and both manifests.",
+                        "files_sha256": {
+                            "clips.jsonl": plan["clips_sha256"],
+                            "manifest.json": plan["manifest_sha256"],
+                        },
+                    },
+                    {
+                        "url": "https://huggingface.co/"
+                        + base["model"]
+                        + "/tree/"
+                        + base["revision"],
+                        "revision": base["revision"],
+                        "instructions": "Use this immutable revision. Small-file hashes were fetched; the original weight hash is LFS metadata, not a local full-weight rehash.",
+                        "files_sha256": {f["name"]: f["sha256"] for f in base["files"]},
+                    },
+                ],
+            )
+            if index == 0:
+                wanted = [
+                    "wpl-initial/latest/resume.json",
+                    "wpl-initial/identity.json",
+                    "pilot-verdict.json",
+                ]
+                stage["output_files_sha256"] = {
+                    n: pilot["files_sha256"][n] for n in wanted
+                }
+            else:
+                stage["resources"].append(
+                    {
+                        "url": result[0]["original_kernel_url"],
+                        "revision": "1",
+                        "instructions": "Mount the original pilot output, including checkpoint tensors. The resume file records their hashes.",
+                        "files_sha256": result[0]["output_files_sha256"],
+                    }
+                )
+                stage["output_files_sha256"] = {
+                    "wpl-continuation/" + n: h
+                    for n, h in exported["training_receipts_sha256"].items()
+                }
+                stage["output_files_sha256"].update(
+                    {
+                        "wpl-continuation/best/" + n: h
+                        for n, h in exported["checkpoint_sha256"].items()
+                    }
+                )
+        else:
+            stage.update(
+                description="Export the completed full ASR fine-tune as FP16 inference files; no model training.",
+                commands=[
+                    [
+                        "python",
+                        "scripts/v22_asr_export.py",
+                        "--final",
+                        "asr-final",
+                        "--selection",
+                        "export-recipe.json",
+                        "--output",
+                        "inference-export",
+                    ]
+                ],
+                setup_instructions="Mount or link the exact continuation wpl-continuation directory at asr-final within this stage. inference-export must be a fresh destination.",
+                resources=[
+                    {
+                        "url": result[1]["original_kernel_url"],
+                        "revision": "1",
+                        "instructions": "Download the recorded continuation output and verify the checkpoint and receipt hashes before export.",
+                        "files_sha256": result[1]["output_files_sha256"],
+                    }
+                ],
+                output_files_sha256={
+                    "inference-export/" + n: h
+                    for n, h in exported["files_sha256"].items()
+                },
+            )
+        result.append(stage)
+    return result
+
+
+def build(dossier, supplement):
+    chain = read(dossier / "chain.json")
+    stages = copy.deepcopy(chain["llm_stages"])
+    for stage in stages:
+        stage["source_availability"] = "withheld_pending_unchanged_source_guard"
+    f5 = stages[-1]
+    checkpoint = read(dossier / "receipts/f5-checkpoint.json")
+    f5["description"] = (
+        "Continue C2 with the exact F5 crossfit pool snapshot; select checkpoint c00001646."
+    )
+    f5["environment"] = {}
+    f5["output_files_sha256"] = {
+        "fit/checkpoints/c00001646/adapter/" + n: h
+        for n, h in checkpoint["adapter_sha256"].items()
+    }
+    f5["output_files_sha256"]["fit/checkpoints/c00001646/training.json"] = digest(
+        dossier / "receipts/f5-checkpoint.json"
+    )
+    f5["source_files_sha256"].update(
+        {
+            "notebook.ipynb": digest(
+                dossier.parent
+                / "reproduction-source-review/stages"
+                / f5["id"]
+                / "notebook.ipynb"
+            ),
+            "v22-plan.json": read(dossier / "receipts/f5-training-inputs.json")[
+                "plan_sha256"
+            ],
+        }
+    )
+    for resource in f5["resources"]:
+        resource["instructions"] = (
+            "OPEN: A must provide the original dataset version and file membership; retain the asset hashes without guessing membership."
+        )
+    stages.extend(asr_stages(dossier, supplement))
+    stage_order(stages)
+    return {
+        "format": "v22-training-reproduction",
+        "status": "draft_incomplete_not_attachable",
+        "training_data_policy": "train-only",
+        "inference_files_sha256": {"llm": {}, "asr": chain["inference_asr_sha256"]},
+        "stages": stages,
+        "unresolved_fields": [
+            "inference_files_sha256.llm: exact frozen F5 merge outputs from B",
+            "F5 dataset resource versions and file membership from A",
+            "Seven LLM stage source directories withheld pending unchanged strict guard",
+            "Original I13/C2 per-input leakage and provenance receipts from A",
+        ],
+        "pending_stages": [
+            {
+                "id": "f5-untied-merge",
+                "component": "llm",
+                "depends_on": [f5["id"]],
+                "status": "Await B executed command, source pins and output weight hashes",
+            }
+        ],
+        "validation_scope": "Field-compatible draft only. The production validator must reject the missing frozen LLM pins. No source scan, image check or GPU reproduction is implied.",
+    }
+
+
+def index_dossier(dossier):
+    files = {}
+    for p in sorted(dossier.rglob("*")):
+        if not p.is_file() or p.name in {"FILES.json", "manifest.json"}:
+            continue
+        if p.is_symlink():
+            raise ValueError("Dossier must contain local evidence, not symlinks")
+        files[p.relative_to(dossier).as_posix()] = digest(p)
+    write(dossier / "FILES.json", files)
+    manifest = {
+        "time": datetime.now(timezone.utc).isoformat(),
+        "status": "draft_partial_LLM_source_pending",
+        "files_sha256": {**files, "FILES.json": digest(dossier / "FILES.json")},
+        "training_data_embedded": False,
+        "weights_embedded": False,
+        "index_rule": "FILES indexes content only; manifest also binds FILES. Neither index contains its own hash.",
+    }
+    write(dossier / "manifest.json", manifest)
+    return manifest
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dossier", type=Path, required=True)
+    parser.add_argument("--supplement", type=Path, required=True)
+    args = parser.parse_args()
+    draft = build(args.dossier, args.supplement)
+    write(args.dossier / "reproduction.draft.json", draft)
+    manifest = index_dossier(args.dossier)
+    print(
+        json.dumps(
+            {
+                "stages": len(draft["stages"]),
+                "files": len(manifest["files_sha256"]),
+                "status": draft["status"],
+            }
+        )
+    )
+
+
+if __name__ == "__main__":
+    main()
