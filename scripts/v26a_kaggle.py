@@ -69,7 +69,7 @@ def sealed(launch):
         not re.fullmatch(r"v26a-[a-z0-9-]+", plan["job"])
         or launch.parent.name != plan["job"]
         or plan.get("v26_authorization", plan.get("authorization"))
-        != "USER-APPROVED v26-A A3"
+        not in {"USER-APPROVED v26-A A3", "USER-APPROVED v26-A A4"}
         or pre.get("passed") is not True
         or plan.get("training") is not training
         or not 0 < plan["hard_wall_seconds"] <= (14 * 3600 if training else 11520)
@@ -102,16 +102,26 @@ def sealed(launch):
 
 def current_review(repo, plan):
     """Re-read C's final verdict before each staging and GPU admission."""
-    if not plan["training"]:
+    if not plan["training"] and "g1_checkpoint" not in plan:
         return
+    if not plan["training"]:
+        freeze = load(Path(repo) / "outputs/handoff/v22/D2B.json").get(
+            "controller_freeze"
+        )
+        pin = hashlib.sha256(json.dumps(freeze, sort_keys=True).encode()).hexdigest()
+        if freeze is None or pin != plan.get("controller_freeze_sha256"):
+            raise ValueError("D's frozen controller changed after public preparation")
     from v26a_training_plan import approved_review, review_files
 
-    request, response, report = review_files(repo, plan["config"]["arm_name"])
+    arm = (
+        plan["config"]["arm_name"] if plan["training"] else plan["g1_checkpoint"]["arm"]
+    )
+    request, response, report = review_files(repo, arm)
     review = approved_review(
         request,
         response,
         load(report),
-        plan["config"]["arm_name"],
+        arm,
         sha(report),
     )
     if any(
@@ -181,6 +191,39 @@ def share(api, metadata, principals, kind, ref, owner, receipt):
     atomic_json(receipt, {"private": True, "group_editor_verified": True, "ref": ref})
 
 
+def checkpoint_reads(plan, spec):
+    """Select actual checkpoint-relative evidence, never the parent's adapter."""
+    checkpoint = plan.get("g1_checkpoint")
+    if checkpoint is None:
+        return {
+            "fit/" + spec["adapter_directory"] + "/adapter_config.json": spec[
+                "adapter_sha256"
+            ]["adapter_config.json"]
+        }
+    prefix = checkpoint["prefix"]
+    count = checkpoint["sources_seen"]
+    if (
+        not re.fullmatch(r"v26a-[a-z0-9-]+", spec["job"])
+        or checkpoint["job"] != spec["job"]
+        or type(count) is not int
+        or not 0 < count <= 2600
+        or prefix != f"fit/checkpoints/c{count:08d}"
+        or spec["checkpoint_record"] != "training.json"
+        or spec["adapter_directory"] != "adapter"
+        or checkpoint["checkpoint_record_sha256"] != spec["checkpoint_record_sha256"]
+        or checkpoint["training_provenance_sha256"]
+        != spec["training_provenance_sha256"]
+    ):
+        raise ValueError("G1 checkpoint location differs from its collected evidence")
+    return {
+        prefix + "/adapter/adapter_config.json": spec["adapter_sha256"][
+            "adapter_config.json"
+        ],
+        prefix + "/training.json": spec["checkpoint_record_sha256"],
+        prefix + "/input-provenance.json": spec["training_provenance_sha256"],
+    }
+
+
 def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
     from v25_launch import read_dataset_file
 
@@ -197,21 +240,19 @@ def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
             or detail["currentVersionNumber"] != claim["notebook_version"]
         ):
             raise ValueError("Selected checkpoint source changed")
-    name = "fit/" + spec["adapter_directory"] + "/adapter_config.json"
-    destination = launch / "source-read/adapter"
+    destination = launch / "source-read/checkpoint"
     destination.mkdir(parents=True, exist_ok=True)
-    paths, cursor = api.kernels_output(
-        ref + "/" + str(claim["notebook_version"]),
-        str(destination),
-        file_pattern="^" + re.escape(name) + "$",
-        quiet=True,
-        force=False,
-        page_size=100,
-    )
-    if cursor or not any(
-        sha(p) == spec["adapter_sha256"]["adapter_config.json"] for p in paths
-    ):
-        raise ValueError("Pinned checkpoint file read failed")
+    for name, expected in checkpoint_reads(plan, spec).items():
+        paths, cursor = api.kernels_output(
+            ref + "/" + str(claim["notebook_version"]),
+            str(destination),
+            file_pattern="^" + re.escape(name) + "$",
+            quiet=True,
+            force=False,
+            page_size=100,
+        )
+        if cursor or not any(sha(p) == expected for p in paths):
+            raise ValueError("Pinned checkpoint file read failed")
     origin = load(original_launch / "kernel-metadata.json")
     datasets = []
     for dataset in origin["dataset_sources"]:
@@ -537,7 +578,7 @@ def main():
     for name in ("repo", "operations-source"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--original-launch", type=Path)
-    p.add_argument("--deadline", default="2026-11-15T22:00:00+07:00")
+    p.add_argument("--deadline", default="2026-11-16T08:00:00+07:00")
     args = p.parse_args()
     if args.account not in OWNED or not re.fullmatch(r"v26a-[a-z0-9-]+", args.job):
         p.error("Require a v26 A account and job")

@@ -14,7 +14,7 @@ from pathlib import Path
 from v22_jobs import seal
 from v208_prepare_public import seal as seal_public
 from v208_public import fit_receipt
-from v208_public_worker import validate_plan
+from v208_public_worker import bound_public_manifest, validate_plan
 
 from lifemate.run_io import atomic_json
 
@@ -81,6 +81,10 @@ def revised_public(original, source, variant, job, max_recovery_calls=3):
         hard_wall_seconds=11520,
         v26_authorization="USER-APPROVED v26-A A3",
         v26_flags=flags,
+        v26_input_binding={
+            "reference_sha256": original["pins"]["reference.json"],
+            "spec_sha256": original["pins"]["spec.json"],
+        },
     )
     if "paired_shard" in plan:
         pair = plan["paired_shard"]
@@ -90,6 +94,7 @@ def revised_public(original, source, variant, job, max_recovery_calls=3):
             "hard_wall_seconds",
             "v26_authorization",
             "v26_flags",
+            "v26_input_binding",
         ):
             pair[key] = copy.deepcopy(plan[key])
         pair["job"] = job + "-p1"
@@ -156,6 +161,31 @@ def evaluation_directory(plan, directory):
     return selected
 
 
+def bind_public_inputs(plan, input_manifests):
+    shards = [plan] + ([plan["paired_shard"]] if "paired_shard" in plan else [])
+    if input_manifests is None or len(input_manifests) != len(shards):
+        raise ValueError("Require every original public input manifest")
+    bindings = []
+    for shard, path in zip(shards, input_manifests, strict=True):
+        raw = Path(path).read_bytes()
+        bound = bound_public_manifest(raw, shard)
+        before, after = json.loads(raw), json.loads(bound)
+        for key in ("reference_sha256", "spec_sha256"):
+            before.pop(key)
+            after.pop(key)
+        if before != after:
+            raise ValueError("Rebinding changed public input data or selection")
+        bindings.append(
+            {
+                "index": shard["index"],
+                "original_manifest_sha256": digest(raw),
+                "bound_manifest_sha256": digest(bound),
+                "input_file_pins_unchanged": True,
+            }
+        )
+    return bindings
+
+
 def prepare(
     repo,
     source,
@@ -167,6 +197,7 @@ def prepare(
     asset=None,
     evaluation_directory_path=None,
     max_recovery_calls=3,
+    input_manifests=None,
 ):
     repo, source, output = map(Path, (repo, source, output))
     if output.exists():
@@ -176,10 +207,12 @@ def prepare(
     plan = revised_public(original, source, variant, job, max_recovery_calls)
     spec = json.loads(base64.b64decode(plan["files"]["spec.json"]))
     if panel == "public":
+        bindings = bind_public_inputs(plan, input_manifests)
         pre = seal_public(
             plan, (source / "scripts/v208_public_worker.py").read_bytes(), output
         )
         pre["samples"] = 634 if "paired_shard" in plan else 317
+        pre["input_bindings"] = bindings
     else:
         from v22_assets import externalize
 
@@ -249,6 +282,7 @@ def main():
     p.add_argument("--evaluation-plan", type=Path)
     p.add_argument("--asset", type=Path)
     p.add_argument("--evaluation-directory-path", type=Path)
+    p.add_argument("--input-manifests", type=Path, nargs="+")
     p.add_argument("--max-recovery-calls", type=int, choices=(1, 2, 3), default=3)
     args = p.parse_args()
     if args.panel == "A152" and (

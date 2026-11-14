@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import time
+from datetime import datetime
 from pathlib import Path
 
 ASR_METADATA_NAMES = frozenset(
@@ -168,7 +169,7 @@ def extract_input(archive, destination):
                 shutil.copyfileobj(source, output)
 
 
-def stage_public_input(input_root, destination, plan):
+def _stage_public_input(input_root, destination, plan):
     """Accept either exact archive bytes or Kaggle's expanded pinned files."""
     input_root, destination = Path(input_root), Path(destination)
     archives = [
@@ -220,6 +221,59 @@ def stage_public_input(input_root, destination, plan):
         shutil.copyfile(source, target)
 
 
+def bound_public_manifest(raw, plan):
+    """Bind unchanged public inputs to an explicitly authorized A measurement."""
+    binding = plan.get("v26_input_binding")
+    if binding is None:
+        return raw
+    if (
+        plan.get("v26_authorization")
+        not in {"USER-APPROVED v26-A A3", "USER-APPROVED v26-A A4"}
+        or set(binding) != {"reference_sha256", "spec_sha256"}
+        or hashlib.sha256(raw).hexdigest() != plan["input_manifest_sha256"]
+    ):
+        raise ValueError("Require A authorization and the pinned original manifest")
+    manifest = json.loads(raw)
+    if (
+        any(manifest.get(key) != value for key, value in binding.items())
+        or manifest.get("training_eligible") is not False
+        or manifest.get("index") != plan["index"]
+        or manifest.get("samples") != 317
+        or manifest.get("count") != 2
+    ):
+        raise ValueError("Original public manifest differs from its source contract")
+    for key, name in (
+        ("reference_sha256", "reference.json"),
+        ("spec_sha256", "spec.json"),
+    ):
+        raw_contract = base64.b64decode(plan["files"][name], validate=True)
+        if hashlib.sha256(raw_contract).hexdigest() != plan["pins"][name]:
+            raise ValueError("Changed public contract is not pinned")
+        manifest[key] = plan["pins"][name]
+    return (json.dumps(manifest, ensure_ascii=False, indent=2) + "\n").encode()
+
+
+def stage_public_input(input_root, destination, plan):
+    _stage_public_input(input_root, destination, plan)
+    path = Path(destination) / "manifest.json"
+    original = path.read_bytes()
+    bound = bound_public_manifest(original, plan)
+    if "v26_input_binding" not in plan:
+        return None
+    path.write_bytes(bound)
+    return {
+        "index": plan["index"],
+        "original_manifest_sha256": hashlib.sha256(original).hexdigest(),
+        "bound_manifest_sha256": hashlib.sha256(bound).hexdigest(),
+        "original_contract": plan["v26_input_binding"],
+        "bound_contract": {
+            "reference_sha256": plan["pins"]["reference.json"],
+            "spec_sha256": plan["pins"]["spec.json"],
+        },
+        "input_file_pins_unchanged": True,
+    }
+
+
 def run_commands(commands, deadline, env):
     """Start both ordinal shards before waiting, each on its own physical GPU."""
     processes, logs = [], []
@@ -262,7 +316,15 @@ def main():
     plan = json.loads(args.plan.read_text())
     validate_plan(plan)
     os.environ["CUDA_VISIBLE_DEVICES"] = "0"
-    deadline = time.monotonic() + plan["hard_wall_seconds"] - 100
+    seconds = plan["hard_wall_seconds"]
+    if plan.get("finish_by"):
+        finish = datetime.fromisoformat(plan["finish_by"])
+        if finish.tzinfo is None:
+            raise ValueError("Public finish_by requires an explicit timezone")
+        seconds = min(seconds, finish.timestamp() - time.time())
+    if seconds <= 100:
+        raise ValueError("Public calendar deadline expired before worker setup")
+    deadline = time.monotonic() + seconds - 100
     stage = Path("/kaggle/temp") / plan["job"]
     stage.mkdir(parents=True, exist_ok=False)
     for name, encoded in plan["files"].items():
@@ -277,10 +339,14 @@ def main():
     spec = require_reference(reference, stage / "spec.json", stage)
     if plan["packages"] != reference["packages"] or plan["model"] != reference["model"]:
         raise ValueError("Public dependencies/base differ from the measured G1 run")
-    stage_public_input(Path("/kaggle/input"), stage / "public-input", plan)
+    input_bindings = [
+        stage_public_input(Path("/kaggle/input"), stage / "public-input", plan)
+    ]
     if "paired_shard" in plan:
-        stage_public_input(
-            Path("/kaggle/input"), stage / "public-input-p1", plan["paired_shard"]
+        input_bindings.append(
+            stage_public_input(
+                Path("/kaggle/input"), stage / "public-input-p1", plan["paired_shard"]
+            )
         )
     training = locate_training(
         "/kaggle/input", spec, flat_destination=stage / "retained-training"
@@ -343,6 +409,7 @@ def main():
                 "reference_sha256": sha(stage / "reference.json"),
                 "single_gpu_per_process": True,
                 "gpu_shards": 2 if "paired_shard" in plan else 1,
+                "input_bindings": [item for item in input_bindings if item],
             },
             indent=2,
         )
