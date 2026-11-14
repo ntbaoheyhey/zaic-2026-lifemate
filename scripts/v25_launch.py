@@ -188,6 +188,7 @@ def dependencies(repo, api, metadata, plan, pre, launch):
         kernels.append(ref)
     if required:
         from checkpoint_source import transfer_for, verify_dataset
+        from v25_dependency_copy import select_mirror, source_spec
 
         handoff = load(repo / "outputs/handoff/v22/A2B.json")["solution1_llm"]
         transfer = transfer_for(handoff["source_job"], "c00001646")
@@ -195,8 +196,19 @@ def dependencies(repo, api, metadata, plan, pre, launch):
             raise ValueError("Parent attachment differs from the sealed checkpoint")
         name = "fit/checkpoints/c00001646/resume-receipt.json"
         receipt = repo / "outputs/kaggle" / handoff["source_job"] / "collected" / name
+        spec = source_spec(repo, "parent")
+        mirror = select_mirror(
+            repo,
+            api,
+            metadata,
+            transfer["dataset_ref"],
+            spec["files"],
+            spec["evidence_file"],
+            launch / "source-read/parent",
+        )
         datasets.append(
-            verify_dataset(
+            mirror
+            or verify_dataset(
                 api,
                 transfer,
                 launch / "source-read/parent",
@@ -217,15 +229,28 @@ def dependencies(repo, api, metadata, plan, pre, launch):
             raise ValueError("Current ASR differs from sealed evaluation panels")
         source = selected["source"]
         if "dataset" in source:
-            read_dataset_file(
+            from v25_dependency_copy import select_mirror, source_spec
+
+            spec = source_spec(repo, "asr")
+            mirror = select_mirror(
+                repo,
                 api,
                 metadata,
                 source["dataset"],
+                spec["files"],
                 source["evidence_file"],
-                source["evidence_sha256"],
                 launch / "source-read/asr",
             )
-            datasets.append(source["dataset"])
+            if not mirror:
+                read_dataset_file(
+                    api,
+                    metadata,
+                    source["dataset"],
+                    source["evidence_file"],
+                    source["evidence_sha256"],
+                    launch / "source-read/asr",
+                )
+            datasets.append(mirror or source["dataset"])
         else:
             ref = source["kernel"]
             with api.build_kaggle_client() as client:
