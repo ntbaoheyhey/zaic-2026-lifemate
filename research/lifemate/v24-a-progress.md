@@ -41,3 +41,9 @@ At 18:44 VN Kaggle reports F4-c and F4-final public running; F4syn-c, F5-c, F5-S
 ## F4s final checkpoint
 
 F4s completed and was collected at 18:45–18:47 VN. Its exact final checkpoint is at 5,904 sources, with adapter, optimizer, cursor and input provenance verified. Eleven complete measurements were recorded once; the final A152 evaluation remained unfinished, so its final score is unknown. The notebook's measured wall time was 10.9688 hours against an 11-hour cap. Its account quota delta exceeds the entire submission-to-completion interval and is retained as an attribution discrepancy, not treated as job runtime. Tensors remain remote. The uniform soup of F4-c6188 and F4s-c5904 is prepared with the frozen W-PL all-clips export and the validated ASR memory fix.
+
+## Uniform final soup submitted
+
+The uniform 50/50 soup of F4-c6188 and F4s-c5904 was submitted at 18:53 VN and confirmed running at 18:54. One private, challenge-group-shared session runs both public shards, with one GPU per process, the frozen W-PL all-clips epoch-4 export, the validated ASR memory fix and a 50-second watchdog. Source-access checks read both exact checkpoint receipts and the ASR evidence before launch. Live quota and complete account inventory were checked under the shared claim lock. The cap is four hours. No new training or public score is implied.
+
+All twelve open A claims were checked. F4-final public, the soup and F4-c are running; the other submitted evening jobs remain queued, and the three inherited continuation jobs keep running. The redundant soup staging was removed after preserving its sealed controls, notebook and launch evidence; about 225 GiB remains free. The next actions are to collect terminal public files and matched pilot results, then launch F5syn-final public and F5syn-c after the parent completes.
