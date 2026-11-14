@@ -64,7 +64,20 @@ class MergedBackend(TransformersBackend):
 
 
 class ReleaseSample:
-    def __init__(self, settings):
+    def __init__(self, settings, *, asr=None, llm=None):
+        rehearsal = asr is not None or llm is not None
+        if rehearsal and (not callable(asr) or not callable(llm)):
+            raise ValueError("Rehearsal requires both ASR and LLM callables")
+        if rehearsal:
+            from v24_release_rehearsal import CallableASR, CallableBackend
+
+            self.root = Path(settings["root"])
+            self.split, self.config = settings["split"], settings["config"]
+            self.cpu = True
+            self.catalog = tools_from_catalog(self.root, self.split)
+            self.backend, self.asr = CallableBackend(llm), CallableASR(asr)
+            self.llm_count = self.asr_count = 0
+            return
         import torch
 
         seed_everything()
@@ -92,12 +105,12 @@ class ReleaseSample:
         raise RuntimeError("The parent watchdog must supply the sole ToolEnv")
 
     def __call__(self, row, publish):
-        import torch
-
         from lifemate.pipeline import run_sample
 
         self.backend.start_sample()
         if not self.cpu:
+            import torch
+
             torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
         self.asr.begin_sample(sample_audio_paths(row, self.root, self.split))
