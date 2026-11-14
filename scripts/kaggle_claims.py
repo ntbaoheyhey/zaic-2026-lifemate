@@ -203,7 +203,7 @@ def eligible_accounts(
     )
 
 
-def live_admission(
+def live_observation(
     api,
     metadata,
     document,
@@ -213,13 +213,11 @@ def live_admission(
     *,
     next_deadline=None,
     new_kernel=None,
-    concurrency_path="outputs/handoff/kaggle-concurrency.json",
 ):
-    """Inspect the complete live account inventory while the caller holds its lock.
+    """Observe the complete inventory and quota under the shared claim lock.
 
-    Return evidence only when the shared eligibility rule admits the job.
     Active GPU sessions must match owned claims; CPU and old unsaved notebooks
-    are preserved. Reserved quota is permitted only with visible GPU sessions.
+    are preserved. This observation alone does not authorize a launch.
     """
     inventory, gpu_jobs, seen = [], [], set()
     page = 1
@@ -302,6 +300,32 @@ def live_admission(
         "observed_at": observed.isoformat(),
         "next_deadline": next_deadline,
     }
+    return {**evidence, "quota": quota.to_dict(), "kernels": inventory}
+
+
+def live_admission(
+    api,
+    metadata,
+    document,
+    session,
+    account,
+    hours,
+    *,
+    next_deadline=None,
+    new_kernel=None,
+    concurrency_path="outputs/handoff/kaggle-concurrency.json",
+):
+    """Admit only owned capacity covered by measured concurrency and live quota."""
+    evidence = live_observation(
+        api,
+        metadata,
+        document,
+        session,
+        account,
+        hours,
+        next_deadline=next_deadline,
+        new_kernel=new_kernel,
+    )
     if account not in eligible_accounts(
         document,
         session,
@@ -314,7 +338,5 @@ def live_admission(
         )
     return {
         **evidence,
-        "quota": quota.to_dict(),
-        "kernels": inventory,
         "gpu_batch_concurrent": concurrency_limit(concurrency_path),
     }

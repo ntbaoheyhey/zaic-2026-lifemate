@@ -1,0 +1,134 @@
+import copy
+import importlib.util
+import json
+import tempfile
+import unittest
+import zlib
+from pathlib import Path
+from unittest.mock import Mock
+
+from v22_jobs import seal
+from v25_launch import released, sealed, share_owned
+
+
+class DLaunchTests(unittest.TestCase):
+    def test_release_is_explicit_unique_and_not_returned(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bus = Path(directory)
+            (bus / "A2D.json").write_text('{"released_to_D":[]}')
+            (bus / "D2A.json").write_text('{"released_to_A":[]}')
+            for account in ("acc5", "acc7", "acc13", "acc1"):
+                with self.assertRaises(ValueError):
+                    released(bus, account)
+            (bus / "A2D.json").write_text('{"released_to_D":[{"account":"acc5"}]}')
+            released(bus, "acc5")
+            (bus / "D2A.json").write_text('{"released_to_A":[{"account":"acc5"}]}')
+            with self.assertRaisesRegex(ValueError, "returned"):
+                released(bus, "acc5")
+            (bus / "D2A.json").write_text('{"released_to_A":[]}')
+            (bus / "A2D.json").write_text(
+                '{"released_to_D":[{"account":"acc5"},{"account":"acc5"}]}'
+            )
+            with self.assertRaises(ValueError):
+                released(bus, "acc5")
+
+    def test_seal_detects_changed_plan_worker_notebook_and_packed_input(self):
+        with tempfile.TemporaryDirectory() as directory:
+            launch = Path(directory) / "v25d-fixture/launch"
+            plan = {
+                "job": "v25d-fixture",
+                "authorization": "USER-APPROVED v25-D KB",
+                "training": True,
+                "hard_wall_seconds": 600,
+                "pins": {},
+            }
+            pre = seal(plan, b"print('fixture')", launch)
+            pre["passed"] = True
+            (launch / "cpu-preflight.json").write_text(json.dumps(pre))
+            self.assertEqual(sealed(launch)[0], plan)
+            for name in (
+                "plan.local.json",
+                "kernel/notebook.ipynb",
+                "input/v22-worker.py",
+                "input/v22-plan.zlib",
+            ):
+                path = launch / name
+                before = path.read_bytes()
+                path.write_bytes(before + b" ")
+                if name == "input/v22-plan.zlib":
+                    # zlib allows trailing bytes; replacing its payload must fail.
+                    path.write_bytes(b"not a plan")
+                with self.assertRaises((ValueError, zlib.error)):
+                    sealed(launch)
+                path.write_bytes(before)
+            self.assertEqual(sealed(launch)[0], plan)
+
+    def test_scoring_file_cannot_be_uploaded_even_with_a_new_valid_seal(self):
+        with tempfile.TemporaryDirectory() as directory:
+            launch = Path(directory) / "v25d-fixture/launch"
+            plan = {
+                "job": "v25d-fixture",
+                "authorization": "USER-APPROVED v25-D KB",
+                "training": True,
+                "hard_wall_seconds": 600,
+                "pins": {"scoring/gold.jsonl": "fixture"},
+            }
+            pre = seal(plan, b"print('fixture')", launch)
+            (launch / "cpu-preflight.json").write_text(
+                json.dumps({**pre, "passed": True})
+            )
+            with self.assertRaisesRegex(ValueError, "labels"):
+                sealed(launch)
+
+    def test_sharing_refuses_other_lanes_before_network_mutation(self):
+        api = Mock()
+        for ref in ("other/zaic26-v25d-fixture", "owner/zaic26-v24a-fixture"):
+            with self.assertRaisesRegex(ValueError, "another lane"):
+                share_owned(
+                    api, Mock(), Mock(), "datasets", ref, "owner", Path("unused")
+                )
+        api.build_kaggle_client.assert_not_called()
+
+    @unittest.skipUnless(importlib.util.find_spec("kagglesdk"), "optional Kaggle SDK")
+    def test_group_addition_preserves_other_bindings_and_owner(self):
+        before = {
+            "owner": {"user": {"avatar": {"userName": "owner"}}},
+            "bindings": [
+                {"role": "CANONICAL_ROLE_VIEWER", "members": [{"user": {"id": 123}}]}
+            ],
+        }
+        after = copy.deepcopy(before)
+        after["bindings"].append(
+            {"role": "CANONICAL_ROLE_EDITOR", "members": [{"group": {"id": 5572999}}]}
+        )
+        api = Mock()
+        client = api.build_kaggle_client.return_value.__enter__ = Mock()
+        api.build_kaggle_client.return_value.__exit__ = Mock()
+        iam = client.return_value.security.iam_client
+        iam.get_iam_policy.side_effect = [
+            Mock(to_dict=lambda: before),
+            Mock(to_dict=lambda: after),
+        ]
+        metadata = Mock(return_value={"id": 42, "isPrivate": True})
+        principals = lambda policy: {
+            json.dumps(m, sort_keys=True)
+            for b in policy["bindings"]
+            for m in b["members"]
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "sharing.json"
+            share_owned(
+                api,
+                metadata,
+                principals,
+                "datasets",
+                "owner/zaic26-v25d-fixture",
+                "owner",
+                path,
+            )
+            self.assertTrue(json.loads(path.read_text())["group_editor_verified"])
+            iam.set_iam_policy.assert_called_once()
+
+
+if __name__ == "__main__":
+    unittest.main()
