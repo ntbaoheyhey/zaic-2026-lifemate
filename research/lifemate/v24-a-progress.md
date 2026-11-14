@@ -77,3 +77,15 @@ The authenticated public API now identifies the exact F4syn-c notebook session w
 At 21:58 VN, F4syn-c6308 passed official validation for all 634 public samples: 49 empty predictions, 68 final requests for missing information, one timeout at 50 seconds and 34 T4 samples exceeding 30 seconds. Its SHA256 is `01d9e81337ddf028f6473d177678c4a26db9ff97dca35e02fcd0aa1bbd274d7a`. The file retains its unconditional CN-2 slot under v25.1; label-free comparisons were requested from C. Its public score is unknown.
 
 D5-seed2 completed and its exact c2684 state was verified after collection at 21:54 VN. The five complete H20 panels were recorded once, with no final A152 score imputed. The borrowed resource was returned to B with the collection evidence and live quota remainder.
+
+## v25.1 evening continuation
+
+F5syn-final public inference was submitted privately at 22:05 VN, within 30 minutes of its parent collection. The exact c4846 adapter and optimizer transport completed with all original hashes matched and no local tensor files. F5syn-c was submitted at 22:18 with the matched first-checkpoint pilot, unchanged pinned pools, half peak learning rate and the sealed Sunday 07:00 stop. The 22:00 continuation target was missed because optimizer transport was still finishing.
+
+The queued F5-c original was confirmed running before its duplicate push, so no duplicate was created. F5-S50's planned duplicate failed live admission because the preceding public job had completed but its claim still awaited collection. That job was collected and the unsubmitted duplicate was reassigned to the free owned evaluation resource. No queued or running job was restarted.
+
+The authenticated F4-c live log reports a passing pilot at c6908: A152 78.9141 versus parent 77.7592, eight versus seven empty predictions, and zero 50-second timeouts. Synthetic holdout is 94.55 versus 93.8. These are in-sample continuation checks, not public scores; final collection verification remains pending.
+
+F4-lr-half-c2752 public inference completed and passed the official validator for all 634 samples: 46 empty predictions, 81 final information requests, zero 50-second timeouts and 24 T4 samples above 30 seconds. It remains a reserve under v25.1. The Sunday four-final order remains F4, F4syn, F5, F5syn; C reports F4syn is 45.1104 percent identical to BEST.
+
+Kaggle inventory reads now retry HTTP 429 with bounded backoff before admission; writes are never retried by this helper. Fourteen targeted tests, the 2,026-test full suite (49 skipped), and Ruff passed. The tested training branch was merged into autopilot, preserving unrelated edits. BEST remains the publicly scored 52.35 stack.
