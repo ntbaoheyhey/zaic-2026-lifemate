@@ -137,13 +137,12 @@ class DLaunchTests(unittest.TestCase):
         before = {
             "owner": {"user": {"avatar": {"userName": "owner"}}},
             "bindings": [
-                {"role": "CANONICAL_ROLE_VIEWER", "members": [{"user": {"id": 123}}]}
+                {"role": "CANONICAL_ROLE_VIEWER", "members": [{"user": {"id": 123}}]},
+                {"role": "CANONICAL_ROLE_EDITOR"},
             ],
         }
         after = copy.deepcopy(before)
-        after["bindings"].append(
-            {"role": "CANONICAL_ROLE_EDITOR", "members": [{"group": {"id": 5572999}}]}
-        )
+        after["bindings"][1]["members"] = [{"group": {"id": 5572999}}]
         api = Mock()
         client = api.build_kaggle_client.return_value.__enter__ = Mock()
         api.build_kaggle_client.return_value.__exit__ = Mock()
@@ -156,7 +155,7 @@ class DLaunchTests(unittest.TestCase):
         principals = lambda policy: {
             json.dumps(m, sort_keys=True)
             for b in policy["bindings"]
-            for m in b["members"]
+            for m in b.get("members", [])
         }
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "sharing.json"

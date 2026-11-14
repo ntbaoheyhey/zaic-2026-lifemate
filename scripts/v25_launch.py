@@ -103,6 +103,8 @@ def share_owned(api, metadata, principals, kind, ref, owner, receipt):
         if editor is None:
             editor = {"role": "CANONICAL_ROLE_EDITOR", "members": []}
             bindings.append(editor)
+        # Kaggle omits empty repeated fields from serialized IAM bindings.
+        editor.setdefault("members", [])
         if not any(m.get("group", {}).get("id") == 5572999 for m in editor["members"]):
             editor["members"].append({"group": {"id": 5572999}})
             client.security.iam_client.set_iam_policy(
@@ -122,7 +124,7 @@ def share_owned(api, metadata, principals, kind, ref, owner, receipt):
                 m.get("group", {}).get("id") == 5572999
                 for b in after["bindings"]
                 if b["role"] == "CANONICAL_ROLE_EDITOR"
-                for m in b["members"]
+                for m in b.get("members", [])
             )
         ):
             raise ValueError("Private group sharing verification failed")
