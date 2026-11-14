@@ -49,7 +49,7 @@ def resume_plan(parent, collected, job, pilot, baseline, mode, cap_hours):
         or gate["training_sha256"] != parent["config"]["pool_pins"]["G1_MIX"]
         or mode not in {"mid", "continuation"}
         or not math.isfinite(cap_hours)
-        or not 0 < cap_hours <= 11
+        or not 0 < cap_hours <= 14
     ):
         raise ValueError("Require the exact passing pilot and a bounded continuation")
     if parent["mode"] == "pilot":
@@ -68,11 +68,10 @@ def resume_plan(parent, collected, job, pilot, baseline, mode, cap_hours):
         or finished["state"].get("nonfinite_gradient")
     ):
         raise ValueError("A failed or nonfinite training segment cannot continue")
-    plan = continuation(parent, collected, job)
+    plan = continuation(parent, collected, job, segment_seconds=int(cap_hours * 3600))
     plan.update(
         mode=mode,
         pilot_gate=gate,
-        hard_wall_seconds=min(plan["hard_wall_seconds"], int(cap_hours * 3600)),
     )
     plan.pop("stop_at_sources", None)
     if mode == "mid":

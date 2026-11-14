@@ -15,7 +15,9 @@ from v22_prepare import selected_asr
 from v22_training import fingerprint, probe_stop, sha
 
 
-def continuation(parent_plan, collected, job):
+def continuation(parent_plan, collected, job, *, segment_seconds=39600):
+    if type(segment_seconds) is not int or not 0 < segment_seconds <= 14 * 3600:
+        raise ValueError("Require a positive bounded segment cap")
     plan = copy.deepcopy(parent_plan)
     collected = Path(collected)
     fit = collected / "fit"
@@ -77,7 +79,7 @@ def continuation(parent_plan, collected, job):
     plan.update(
         job=job,
         smoke=False,
-        hard_wall_seconds=min(39600, int(remaining)),
+        hard_wall_seconds=min(segment_seconds, int(remaining)),
         resume={
             "parent_job": parent_job,
             "receipt_sha256": sha(receipt_path),

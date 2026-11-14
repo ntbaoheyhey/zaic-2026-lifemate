@@ -107,6 +107,50 @@ class G1ContinuationTests(unittest.TestCase):
         self.assertEqual(result["resume"]["next_position"]["sources_seen"], 360)
         validate(result)
 
+    def test_long_segment_uses_remaining_arm_budget_including_failed_attempts(self):
+        self.plan["config"]["charged_seconds"] = 658.290755880999
+        atomic_json(
+            self.root / "wall-result.json",
+            {"exit_code": 0, "elapsed_seconds": 7000},
+        )
+        result = resume_plan(
+            self.plan, self.root, "next", self.pilot, self.baseline, "continuation", 14
+        )
+        self.assertEqual(result["config"]["charged_seconds"], 7658.290755880999)
+        self.assertEqual(result["hard_wall_seconds"], 42741)
+        self.assertLessEqual(
+            result["config"]["charged_seconds"] + result["hard_wall_seconds"],
+            14 * 3600,
+        )
+        self.assertEqual(result["pins"], self.plan["pins"])
+        validate(result)
+
+    def test_requested_cap_below_remaining_budget_is_retained(self):
+        result = resume_plan(
+            self.plan,
+            self.root,
+            "next",
+            self.pilot,
+            self.baseline,
+            "continuation",
+            11.5,
+        )
+        self.assertEqual(result["hard_wall_seconds"], 41400)
+        validate(result)
+
+    def test_invalid_caps_do_not_prepare_a_continuation(self):
+        for hours in (float("nan"), float("inf"), -1, 0, 14.01):
+            with self.subTest(hours=hours), self.assertRaises(ValueError):
+                resume_plan(
+                    self.plan,
+                    self.root,
+                    "next",
+                    self.pilot,
+                    self.baseline,
+                    "continuation",
+                    hours,
+                )
+
 
 if __name__ == "__main__":
     unittest.main()
