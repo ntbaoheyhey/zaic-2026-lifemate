@@ -130,6 +130,17 @@ def merge(plan, source, inputs, work, temp, deadline):
         "source_commit": manifest["source_commit"], "models": models,
         "total_parameters_conservative": 5_954_729_216,
         "base_weights_exported": False, "parity_measured": False,
+        "provenance": {
+            "checkpoint_spec_sha256": manifest["checkpoint_spec_sha256"],
+            "canonical_spec_sha256": hashlib.sha256(
+                json.dumps(spec, sort_keys=True).encode()
+            ).hexdigest(),
+            "base_files_sha256": spec["base_sha256"],
+            "adapter_files_sha256": spec["adapter_sha256"],
+            "alpha": spec["alpha"], "inference_transform": spec["inference_transform"],
+            "helper": "scripts/v22_release_qualify.py:bake",
+            "merge_receipt_sha256": models["llm"]["files_sha256"]["merge-receipt.json"],
+        },
     })
 
 
