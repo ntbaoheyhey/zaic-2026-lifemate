@@ -14,11 +14,124 @@ from v25_launch import (
     sealed,
     sha,
     share_owned,
+    stage_input,
     wait_for_created_input,
 )
 
 
 class DLaunchTests(unittest.TestCase):
+    def private_input_fixture(self, root):
+        launch = root / "launch"
+        launch.mkdir()
+        ref = "original/zaic26-v25d-fixture-input"
+        created = {"ref": "/datasets/" + ref, "status": "Ok"}
+        sharing = {"ref": ref, "private": True, "group_editor_verified": True}
+        for name, value in (
+            ("dataset-create.json", created),
+            ("sharing-dataset.json", sharing),
+        ):
+            (launch / name).write_text(json.dumps(value))
+        files = {}
+        for name in ("v22-plan.zlib", "v22-worker.py"):
+            files[name] = root / name
+            files[name].write_bytes(name.encode())
+        return launch, ref, files
+
+    def test_relocation_reuses_exact_private_input_without_upload_or_policy_edit(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            launch, ref, files = self.private_input_fixture(root)
+            original = {p.name: p.read_bytes() for p in launch.iterdir()}
+            api = Mock()
+            with patch("v25_launch.read_dataset_file") as read:
+                result = stage_input(
+                    api,
+                    Mock(),
+                    Mock(),
+                    "destination",
+                    {"job": "v25d-fixture"},
+                    launch,
+                    files,
+                    root / "stage",
+                )
+            self.assertEqual(result, ref)
+            self.assertEqual([c.args[3] for c in read.call_args_list], list(files))
+            self.assertTrue(all(c.args[2] == ref for c in read.call_args_list))
+            self.assertEqual(
+                [c.args[4] for c in read.call_args_list],
+                [sha(p) for p in files.values()],
+            )
+            self.assertFalse((root / "stage").exists())
+            api.dataset_create_new.assert_not_called()
+            api.build_kaggle_client.assert_not_called()
+            for name, data in original.items():
+                self.assertEqual((launch / name).read_bytes(), data)
+            receipt = json.loads((launch / "input-reuse.json").read_text())
+            self.assertTrue(receipt["private_input_read_verified"])
+            self.assertFalse(receipt["source_policy_changed"])
+
+    def test_relocation_rejects_wrong_resource_unshared_or_submitted_job(self):
+        for fault in ("wrong_job", "failed_create", "public", "unshared", "submitted"):
+            with self.subTest(fault=fault), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                launch, _, files = self.private_input_fixture(root)
+                if fault == "submitted":
+                    (launch / "push-attempt.json").write_text("{}")
+                else:
+                    name = (
+                        "dataset-create.json"
+                        if fault in {"wrong_job", "failed_create"}
+                        else "sharing-dataset.json"
+                    )
+                    value = json.loads((launch / name).read_text())
+                    key, bad = {
+                        "wrong_job": ("ref", "/datasets/original/zaic26-other-input"),
+                        "failed_create": ("status", "Error"),
+                        "public": ("private", False),
+                        "unshared": ("group_editor_verified", False),
+                    }[fault]
+                    value[key] = bad
+                    (launch / name).write_text(json.dumps(value))
+                with (
+                    patch("v25_launch.read_dataset_file") as read,
+                    self.assertRaisesRegex(ValueError, "exact private shared input"),
+                ):
+                    stage_input(
+                        Mock(),
+                        Mock(),
+                        Mock(),
+                        "destination",
+                        {"job": "v25d-fixture"},
+                        launch,
+                        files,
+                        root / "stage",
+                    )
+                read.assert_not_called()
+                self.assertFalse((launch / "input-reuse.json").exists())
+
+    def test_relocation_requires_actual_destination_read_before_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            launch, _, files = self.private_input_fixture(root)
+            with (
+                patch(
+                    "v25_launch.read_dataset_file",
+                    side_effect=ValueError("pin changed"),
+                ),
+                self.assertRaisesRegex(ValueError, "pin changed"),
+            ):
+                stage_input(
+                    Mock(),
+                    Mock(),
+                    Mock(),
+                    "destination",
+                    {"job": "v25d-fixture"},
+                    launch,
+                    files,
+                    root / "stage",
+                )
+            self.assertFalse((launch / "input-reuse.json").exists())
+
     def test_fresh_private_status_can_propagate_without_recreating_dataset(self):
         api = Mock()
         error = RuntimeError("status not propagated")

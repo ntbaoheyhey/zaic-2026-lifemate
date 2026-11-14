@@ -11,6 +11,7 @@ import re
 import runpy
 import shutil
 import sys
+import tempfile
 import time
 import zlib
 from datetime import datetime, timedelta
@@ -271,6 +272,9 @@ def wait_for_created_input(api, dataset, receipt):
 
 def stage_input(api, metadata, principals, owner, plan, launch, files, stage):
     dataset = owner + "/zaic26-" + plan["job"] + "-input"
+    created = launch / "dataset-create.json"
+    if created.exists() and load(created).get("ref") != "/datasets/" + dataset:
+        return reuse_private_input(api, metadata, owner, plan, launch, files)
     stage.mkdir(parents=True, exist_ok=True)
     for name, path in files.items():
         target = stage / name
@@ -287,7 +291,6 @@ def stage_input(api, metadata, principals, owner, plan, launch, files, stage):
             "licenses": [{"name": "other"}],
         },
     )
-    created = launch / "dataset-create.json"
     if not created.exists():
         attempt = launch / "dataset-attempt.json"
         if attempt.exists():
@@ -317,6 +320,50 @@ def stage_input(api, metadata, principals, owner, plan, launch, files, stage):
             api, metadata, dataset, name, sha(files[name]), launch / "input-read"
         )
     return dataset
+
+
+def reuse_private_input(api, metadata, owner, plan, launch, files):
+    """Move an unsubmitted kernel without recreating its shared immutable input."""
+    created = load(launch / "dataset-create.json")
+    sharing = load(launch / "sharing-dataset.json")
+    ref = created.get("ref", "").removeprefix("/datasets/")
+    if (
+        (launch / "push-attempt.json").exists()
+        or created.get("status") != "Ok"
+        or created.get("error")
+        or not re.fullmatch(
+            r"[A-Za-z0-9_-]+/zaic26-" + re.escape(plan["job"]) + "-input", ref
+        )
+        or created.get("ref") != "/datasets/" + ref
+        or sharing.get("ref") != ref
+        or sharing.get("private") is not True
+        or sharing.get("group_editor_verified") is not True
+    ):
+        raise ValueError("Require an unsubmitted job's exact private shared input")
+    # The destination account is authenticated and explicitly released by main.
+    # Each read checks current privacy/version and the actual returned bytes.
+    reads = launch / "input-read"
+    reads.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix="relocated-", dir=reads) as directory:
+        for name in ("v22-plan.zlib", "v22-worker.py"):
+            read_dataset_file(
+                api, metadata, ref, name, sha(files[name]), Path(directory)
+            )
+    atomic_json(
+        launch / "input-reuse.json",
+        {
+            "time": datetime.now().astimezone().isoformat(),
+            "source": ref,
+            "destination_owner": owner,
+            "creation_receipt_sha256": sha(launch / "dataset-create.json"),
+            "sharing_receipt_sha256": sha(launch / "sharing-dataset.json"),
+            "files_sha256": {name: sha(files[name]) for name in files},
+            "private_input_read_verified": True,
+            "source_policy_changed": False,
+            "dataset_created": False,
+        },
+    )
+    return ref
 
 
 def push(
