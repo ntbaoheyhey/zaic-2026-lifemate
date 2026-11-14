@@ -229,17 +229,19 @@ def score(launch, shared_inputs, collected, output, parent_report=None):
     )
     if config["arm_name"] == "KB":
         verdict = kb_verdicts(measurements, parent, nonfinite=nonfinite_alarm(work))
-    elif config["arm_name"] == "K1":
+    elif config["arm_name"] in {"K1", "R1"}:
         if plan.get("segment_kind") == "final":
             pilot_path = Path(preflight["parent_measurement"])
             if sha(pilot_path) != preflight["parent_measurement_sha256"]:
-                raise ValueError("The passing K1 pilot measurement changed")
+                raise ValueError("The passing continuation pilot measurement changed")
             pilot = json.loads(pilot_path.read_text())
             if (
                 pilot["verdict"].get("value") != "pass"
                 or pilot["job"] != plan["resume"]["parent_job"]
             ):
-                raise ValueError("K1 final requires its previously passing pilot")
+                raise ValueError(
+                    "Final continuation requires its previously passing pilot"
+                )
             verdict = {
                 "status": "STOP" if nonfinite_alarm(work) else "FINAL_MEASURED",
                 "pilot_passed": True,
@@ -268,7 +270,9 @@ def score(launch, shared_inputs, collected, output, parent_report=None):
         "measurement_contract": contract,
         "verdict": verdict,
         "plan_sha256": preflight["plan_sha256"],
-        "cards_sha256": plan["tool_cards"]["sha256"],
+        "cards_sha256": plan["tool_cards"]["sha256"]
+        if plan.get("tool_cards")
+        else None,
         "local_scoring_sha256": local,
         "score_on": "Mac CPU",
         "weights_downloaded": False,

@@ -1,4 +1,4 @@
-"""Prepare K1's first checkpoint from the exact scored F5 optimizer state."""
+"""Prepare K1 and configure R1 from an exact scored parent optimizer state."""
 
 from __future__ import annotations
 
@@ -15,31 +15,39 @@ from v22_training import fingerprint, planned_updates, resumed_state, sha
 from lifemate.run_io import atomic_json
 
 
-def configure(reference, parent, state, pools, *, sources=2160):
-    if sources < 720 or sources % 720:
-        raise ValueError("K1 uses 720-source checkpoints")
+def configure(reference, parent, state, pools, *, sources=2160, arm_name="K1"):
+    if arm_name not in {"K1", "R1"} or sources < 720 or sources % 720:
+        raise ValueError("K1 and R1 use 720-source checkpoints")
     if state["fingerprint"] != fingerprint(parent["arm"], parent["pool_pins"]):
-        raise ValueError("Exact F5 recipe and state differ")
+        raise ValueError("Exact parent recipe and state differ")
     if state.get("nonfinite_loss") or not parent["arm"]["final_all_data"]:
         raise ValueError("Require a finite all-train parent")
     config = copy.deepcopy(reference)
     arm = config["arm"]
     counts = arm["datasets"]
-    if counts["SYNTH"] / sum(counts.values()) > 0.3:
-        raise ValueError("Keep the complete F5syn mix at no more than 30 percent")
+    if arm_name == "K1":
+        if counts["SYNTH"] / sum(counts.values()) > 0.3:
+            raise ValueError("Keep the complete F5syn mix at no more than 30 percent")
+    elif (
+        set(counts) != {"RFT_MIX"}
+        or type(counts["RFT_MIX"]) is not int
+        or counts["RFT_MIX"] != len(pools["RFT_MIX"])
+        or counts["RFT_MIX"] <= 0
+    ):
+        raise ValueError("R1 requires the complete reviewed reward/normal mixed pool")
     arm.update(
-        init="F5-c1646-exact",
+        init="F5-c1646-exact" if arm_name == "K1" else "R1-parent-exact",
         learning_rate=2.5e-5,
         warmup_ratio=0.03,
         epochs=None,
-        time_cap_hours=8,
+        time_cap_hours=8 if arm_name == "K1" else 6,
         source_budget=state["sources_seen"] + sources,
         probe_stops_enabled=False,
     )
     config.pop("alarms", None)
     position = {k: state[k] for k in ("epoch", "cursor", "sources_seen")}
     config.update(
-        arm_name="K1",
+        arm_name=arm_name,
         charged_seconds=0,
         checkpoint_interval=720,
         checkpoint_source_offset=state["sources_seen"],

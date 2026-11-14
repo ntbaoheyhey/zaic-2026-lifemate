@@ -9,6 +9,45 @@ from v25_train_worker import validate_plan
 
 
 class CardContinuationTests(unittest.TestCase):
+    def test_r1_preserves_optimizer_and_requires_its_complete_mixed_pool(self):
+        k1, saved = self.fixture()
+        transition = k1["wave_transition"]
+        parent = {
+            "arm": transition["from_arm"],
+            "pool_pins": transition["from_pool_pins"],
+        }
+        reference = copy.deepcopy(k1)
+        reference["arm"]["datasets"] = {"RFT_MIX": 4}
+        reference["pool_pins"] = {"RFT_MIX": "reviewed-mix"}
+        pools = {
+            "RFT_MIX": [{"id": f"rft-{i}", "parent_id": f"train_{i}"} for i in range(4)]
+        }
+        config = configure(reference, parent, saved, pools, arm_name="R1")
+        resumed = resumed_state(config, saved)
+        self.assertEqual(config["arm"]["time_cap_hours"], 6)
+        self.assertEqual(config["arm"]["learning_rate"], 2.5e-5)
+        self.assertEqual(resumed["attempted_updates"], saved["attempted_updates"])
+        self.assertEqual(resumed["updates"], saved["updates"])
+        self.assertEqual(config["checkpoint_source_offset"], saved["sources_seen"])
+        for counts in ({"RFT_MIX": 2}, {"RFT_MIX": "all"}, {"SYNTH": 4}):
+            wrong = copy.deepcopy(reference)
+            wrong["arm"]["datasets"] = counts
+            with self.assertRaisesRegex(ValueError, "mixed pool"):
+                configure(wrong, parent, saved, pools, arm_name="R1")
+        plan = {
+            "authorization": "USER-APPROVED v25-D R1",
+            "training": True,
+            "config": config,
+            "resume": {"receipt_sha256": "pin"},
+            "pins": {},
+            "hard_wall_seconds": 14400,
+            "evaluation_reserve_seconds": 3600,
+        }
+        self.assertEqual(validate_plan(plan), 3600)
+        for change in ({"hard_wall_seconds": 21601}, {"resume": None}):
+            with self.assertRaisesRegex(ValueError, "authorized"):
+                validate_plan({**plan, **change})
+
     def fixture(self):
         counts = {
             "GOLD_ALL": 6,

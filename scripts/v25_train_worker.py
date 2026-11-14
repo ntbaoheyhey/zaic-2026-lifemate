@@ -106,15 +106,17 @@ def nonfinite_alarm(work):
 def validate_plan(plan):
     arm = plan["config"]["arm_name"]
     if (
-        arm not in {"KB", "K1"}
+        arm not in {"KB", "K1", "R1"}
         or plan["authorization"] != "USER-APPROVED v25-D " + arm
         or plan["training"] is not True
-        or not 0 < plan["hard_wall_seconds"] <= (41400 if arm == "KB" else 28800)
+        or not 0
+        < plan["hard_wall_seconds"]
+        <= {"KB": 41400, "K1": 28800, "R1": 21600}[arm]
         or plan["config"]["arm"].get("probe_stops_enabled") is not False
         or any("scoring" in name for name in plan["pins"])
         or (arm == "KB" and plan["config"]["arm"]["init"] != "base")
         or (
-            arm == "K1"
+            arm in {"K1", "R1"}
             and (not plan.get("resume") or plan["config"]["arm"]["init"] == "base")
         )
     ):
@@ -190,10 +192,11 @@ def run(plan):
         evaluation_bundle=str(stage / "g1-evaluation"),
         synth_hold_bundle=str(stage / "synth-hold"),
         pools={k: str(stage / v) for k, v in config["pools"].items()},
-        tool_cards={
-            **config["tool_cards"],
-            "path": str(stage / config["tool_cards"]["path"]),
-        },
+        tool_cards=(
+            {**config["tool_cards"], "path": str(stage / config["tool_cards"]["path"])}
+            if config.get("tool_cards") is not None
+            else None
+        ),
     )
     resume = (
         locate_resume(

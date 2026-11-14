@@ -9,7 +9,10 @@ class CardResumeTests(unittest.TestCase):
     def fixture(self, arm="KB"):
         config = {
             "arm_name": arm,
-            "arm": {"source_budget": 4370, "time_cap_hours": 21 if arm == "KB" else 8},
+            "arm": {
+                "source_budget": 4370,
+                "time_cap_hours": {"KB": 21, "K1": 8, "R1": 6}[arm],
+            },
             "pool_pins": {"GOLD_ALL": "unchanged"},
             "planned_updates": 2185,
             "lr_schedule_offset": 0,
@@ -58,12 +61,13 @@ class CardResumeTests(unittest.TestCase):
             self.assertEqual(child["config"][key], plan["config"][key])
         self.assertEqual((plan, state, receipt, score), before)
 
-    def test_k1_and_kb_use_their_different_user_authorized_gates(self):
-        for arm in ("K1", "KB"):
+    def test_each_arm_uses_its_authorized_gate_and_total_budget(self):
+        for arm in ("K1", "KB", "R1"):
             plan, state, receipt, score = self.fixture(arm)
             child = continuation(plan, state, receipt, score, 14000)
             self.assertLessEqual(
-                child["hard_wall_seconds"] + 14000, (8 if arm == "K1" else 21) * 3600
+                child["hard_wall_seconds"] + 14000,
+                {"K1": 8, "KB": 21, "R1": 6}[arm] * 3600,
             )
             for verdict in (
                 {"status": "STOP"},
@@ -74,6 +78,19 @@ class CardResumeTests(unittest.TestCase):
                     continuation(
                         plan, state, receipt, {**score, "verdict": verdict}, 14000
                     )
+
+    def test_r1_cannot_reset_its_cumulative_six_hour_budget(self):
+        plan, state, receipt, score = self.fixture("R1")
+        with self.assertRaisesRegex(ValueError, "authorized cap"):
+            continuation(
+                {**plan, "total_arm_wall_seconds": 21601}, state, receipt, score, 5000
+            )
+        plan["config"]["charged_seconds"] = 5000
+        child = continuation(plan, state, receipt, score, 6000)
+        self.assertEqual(child["hard_wall_seconds"], 10600)
+        self.assertEqual(child["config"]["charged_seconds"], 11000)
+        with self.assertRaisesRegex(ValueError, "No runnable"):
+            continuation(plan, state, receipt, score, 14000)
 
     def test_missing_optimizer_nonfinite_state_and_invalid_time_cannot_resume(self):
         plan, state, receipt, score = self.fixture()

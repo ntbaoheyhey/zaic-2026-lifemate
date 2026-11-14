@@ -1,4 +1,4 @@
-"""Seal the next card segment from collected exact state and local gate evidence."""
+"""Seal the next D training segment from exact state and local gate evidence."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ def continuation(plan, state, receipt, measurement, elapsed):
     config = result["config"]
     arm = config["arm_name"]
     if (
-        arm not in {"K1", "KB"}
+        arm not in {"K1", "KB", "R1"}
         or measurement["job"] != plan["job"]
         or measurement["sources_seen"] != state["sources_seen"]
         or state.get("nonfinite_loss")
@@ -35,16 +35,21 @@ def continuation(plan, state, receipt, measurement, elapsed):
     ):
         raise ValueError("Require the exact finite card checkpoint and local score")
     verdict = measurement["verdict"]
-    if arm == "K1":
+    if arm in {"K1", "R1"}:
         if verdict.get("status") != "COMPLETE" or verdict.get("value") != "pass":
-            raise ValueError("K1 continuation requires its passing first checkpoint")
+            raise ValueError(
+                f"{arm} continuation requires its passing first checkpoint"
+            )
     elif verdict.get("status") != "NO_COLLAPSE_ALARM":
         raise ValueError("KB segment one must have no collapse alarm")
     if not math.isfinite(elapsed) or not 0 < elapsed <= plan["hard_wall_seconds"]:
         raise ValueError("Require bounded measured wall time")
     spent = config.get("charged_seconds", 0) + math.ceil(elapsed)
     total = plan.get("total_arm_wall_seconds", config["arm"]["time_cap_hours"] * 3600)
-    remaining = min(41400 if arm == "KB" else 28800, int(total - spent))
+    cap = {"KB": 41400, "K1": 28800, "R1": 21600}[arm]
+    if total > (75600 if arm == "KB" else cap):
+        raise ValueError("Total arm wall budget exceeds its authorized cap")
+    remaining = min(cap, int(total - spent))
     sources = config["arm"]["source_budget"] - state["sources_seen"]
     if sources <= 0 or remaining <= 4500:
         raise ValueError("No runnable source or wall budget remains")
