@@ -5,6 +5,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 from v22_release_runtime import ReleaseStore, ReleaseWatchdog
 
@@ -138,6 +139,51 @@ class ReleaseRuntimeTests(unittest.TestCase):
             ):
                 pass
             self.assertEqual(json.loads(output.read_text()), item["prediction"])
+
+    def test_append_failure_repairs_both_streams_from_the_durable_outcome(self):
+        with tempfile.TemporaryDirectory() as d:
+            output = Path(d) / "submission.jsonl"
+            rows = [{"id": "one"}]
+            item = {"prediction": {"id": "one", "tool_calls": [], "state_hash": "hash"},
+                    "trace": {"id": "one", "elapsed_seconds": 1.2345}}
+            with ReleaseStore(output, {}, rows, include_time=True) as store:
+                directory = store.attempts / "000000"
+                directory.mkdir()
+                atomic_json(directory / "input.json", rows[0])
+                atomic_json(directory / "outcome.json", item)
+                with (
+                    patch("v22_release_runtime.os.fsync", side_effect=OSError("interrupted")),
+                    self.assertRaises(OSError),
+                ):
+                    store.append(item)
+            output.with_suffix(".traces.jsonl").write_bytes(b'{"id":')
+            with ReleaseStore(output, {}, rows, include_time=True) as store:
+                self.assertEqual(store.completed, ["one"])
+            self.assertEqual(json.loads(output.read_text()), {**item["prediction"], "time": 1234})
+            self.assertEqual(json.loads(output.with_suffix(".traces.jsonl").read_text()), item["trace"])
+
+    def test_append_serialization_scales_with_new_rows_not_completed_prefix(self):
+        measurements = []
+        dumps = json.dumps
+        for size in (20, 200):
+            with tempfile.TemporaryDirectory() as d:
+                rows = [{"id": f"fixture-{index:04d}"} for index in range(size)]
+                serialized = []
+
+                def counted(record, _serialized=serialized, **kwargs):
+                    value = dumps(record, **kwargs)
+                    _serialized.append(len(value.encode()))
+                    return value
+
+                with (
+                    ReleaseStore(Path(d) / "submission.jsonl", {}, rows, include_time=True) as store,
+                    patch("v22_release_runtime.json.dumps", side_effect=counted),
+                ):
+                    for row in rows:
+                        store.append({"prediction": {**row, "tool_calls": [], "state_hash": "hash"},
+                                      "trace": {**row, "elapsed_seconds": 1.0}})
+                measurements.append(sum(serialized))
+        self.assertLessEqual(measurements[1], 11 * measurements[0])
 
 
 if __name__ == "__main__":

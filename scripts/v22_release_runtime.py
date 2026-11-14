@@ -7,6 +7,7 @@ import fcntl
 import json
 import math
 import multiprocessing
+import os
 import signal
 import time
 from pathlib import Path
@@ -330,7 +331,20 @@ class ReleaseStore:
 
     def append(self, outcome):
         self.accept(outcome)
-        self.flush()
+        # The separately fsynced outcome is the recovery authority. Append each
+        # derived stream once; __enter__ repairs either stream after a torn write.
+        prediction = outcome["prediction"]
+        if self.include_time:
+            prediction = {**prediction, "time": int(outcome["trace"]["elapsed_seconds"] * 1000)}
+        for record, path in (
+            (prediction, self.output),
+            (outcome["trace"], self.output.with_suffix(".traces.jsonl")),
+        ):
+            payload = (json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n").encode()
+            with path.open("ab") as stream:
+                stream.write(payload)
+                stream.flush()
+                os.fsync(stream.fileno())
 
     def __exit__(self, *_):
         self.lock.close()
