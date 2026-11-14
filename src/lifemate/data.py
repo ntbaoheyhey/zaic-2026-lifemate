@@ -139,13 +139,15 @@ def select_rows(root, split, manifest=None, partition="dev", limit=None):
     return rows
 
 
-def make_input(row, split, transcripts=None):
+def make_input(row, split, transcripts=None, *, allow_empty_transcripts=False):
     """Whitelist model-visible fields. Never pass labels or private state."""
 
     def transcript(turn):
         if transcripts is not None:
             value = transcripts.get(turn["audio"])
-            if not isinstance(value, str) or not value.strip():
+            if not isinstance(value, str) or (
+                not allow_empty_transcripts and not value.strip()
+            ):
                 raise ValueError(f"Missing ASR transcript for {turn['audio']}")
             return value
         if split != "train":

@@ -14,6 +14,8 @@ from v22_release_entrypoint import ReleaseSession
 from v22_release_model import ReleaseSample
 from v22_release_runtime import ReleaseWatchdog
 
+from lifemate.data import make_input
+
 
 def asr_callback(paths):
     if paths[0].stem == "slow":
@@ -34,6 +36,67 @@ def environment_factory(sample_id):
 
 
 class RehearsalHookTests(unittest.TestCase):
+    def test_empty_history_keeps_valid_current_request_in_real_release_pipeline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            split = root / "public_test"
+            (split / "audio").mkdir(parents=True)
+            (split / "public_test_tools_catalog.json").write_text(
+                json.dumps({"apps": [{"tools": list(CATALOG.values())}]})
+            )
+            row = {
+                "id": "missing-history",
+                "audio": "audio/current.wav",
+                "context": item()["context"],
+                "history": [{"role": "user", "audio": "audio/absent.wav"}],
+            }
+            settings = {
+                "root": str(root),
+                "split": "public_test",
+                "config": {
+                    "controller": "native",
+                    "timeout": 30,
+                    "max_steps": 3,
+                    "max_tokens": 256,
+                    "context_limit": 16384,
+                    "min_generation_seconds": 0,
+                },
+            }
+            prompts = []
+
+            def llm(messages, max_tokens, deadline, tools=None):
+                prompts.append(messages)
+                return llm_callback(messages, max_tokens, deadline, tools)
+
+            sample = ReleaseSample(
+                settings, asr=lambda paths: ["", "Switch on the light"], llm=llm
+            )
+            sample.sample_environment = lambda *_: FakeEnv()
+            result = sample(row, lambda *_: None)
+            self.assertEqual(result["prediction"]["state_hash"], "on")
+            self.assertEqual(len(result["prediction"]["tool_calls"]), 1)
+            self.assertNotIn("input_error", result["trace"])
+            self.assertIn("Switch on the light", json.dumps(prompts[0]))
+
+            mapping = {"audio/absent.wav": "", "audio/current.wav": "current"}
+            with self.assertRaisesRegex(ValueError, "Missing ASR transcript"):
+                make_input(row, "public_test", mapping)
+            visible = make_input(
+                row, "public_test", mapping, allow_empty_transcripts=True
+            )
+            self.assertEqual(visible["history"], [{"role": "user", "text": ""}])
+            self.assertEqual(visible["request"], "current")
+            mapping["audio/current.wav"] = ""
+            self.assertEqual(
+                make_input(row, "public_test", mapping, allow_empty_transcripts=True)[
+                    "request"
+                ],
+                "",
+            )
+            del mapping["audio/absent.wav"]
+            with self.assertRaisesRegex(ValueError, "Missing ASR transcript"):
+                make_input(row, "public_test", mapping, allow_empty_transcripts=True)
+
     def test_bad_hook_pair_is_rejected_before_loading_models(self):
         with self.assertRaisesRegex(ValueError, "both ASR and LLM"):
             ReleaseSample({}, asr=asr_callback)

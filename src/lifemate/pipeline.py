@@ -209,7 +209,12 @@ def run_sample(
                 ),
             )
         asr_seconds = time.monotonic() - asr_start if asr is not None else 0.0
-        item = make_input(row, split, mapping if asr is not None else transcripts)
+        item = make_input(
+            row,
+            split,
+            mapping if asr is not None else transcripts,
+            allow_empty_transcripts=bool(getattr(asr, "release_audio", False)),
+        )
         if tool_filter is not None:
             filter_started = time.monotonic()
             initial_path = (
