@@ -7,7 +7,9 @@ from unittest.mock import Mock
 
 from v22_training import fingerprint, sha
 from v25_launch import dependencies
+from v25_parent_eval import current_parent_spec
 from v25_r1_parent import selected_parent, verify_selection
+from v25_score_training import measurement_contract
 
 
 def write(path, value):
@@ -74,14 +76,23 @@ class SelectedR1ParentTests(unittest.TestCase):
             },
         )
         write(
+            collected / "fit/input-provenance.json",
+            {"job": job, "arm": arm, "pool_pins": pools, "base_pins": base},
+        )
+        write(
             collected / "collection.json",
             {
                 "job": job,
                 "remote_status": "COMPLETE",
                 "weights_downloaded": False,
                 "files_sha256": {
-                    prefix + path.name: sha(path)
-                    for path in (collected / prefix).iterdir()
+                    "fit/input-provenance.json": sha(
+                        collected / "fit/input-provenance.json"
+                    ),
+                    **{
+                        prefix + path.name: sha(path)
+                        for path in (collected / prefix).iterdir()
+                    },
                 },
             },
         )
@@ -141,6 +152,63 @@ class SelectedR1ParentTests(unittest.TestCase):
             self.assertEqual(selection["checkpoint"], "F4-c3000")
             self.assertFalse(list(repo.rglob("*.safetensors")))
             self.assertFalse(list(repo.rglob("*.pt")))
+
+    def test_current_parent_control_keeps_D_panels_and_rejects_stale_or_cards_plan(
+        self,
+    ):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            top, collected = self.fixture(repo)
+            config = {
+                "evaluation_spec": {
+                    "base_sha256": top["base_sha256"],
+                    "asr_sha256": {"model.safetensors": "D-ASR-pin"},
+                    "evaluation_manifest_sha256": "D-panel-pin",
+                    "controller": {"timeout": 50, "max_steps": 10},
+                },
+                "synth_hold_manifest_sha256": "D-hold-pin",
+                "h20_ids": ["fixture"],
+                "tool_cards": None,
+            }
+            contract = measurement_contract(config)
+            config["fixed_fit_spec"] = current_parent_spec(
+                repo, config, selected_parent(repo)
+            )
+            self.assertEqual(measurement_contract(config), contract)
+            self.assertEqual(
+                config["fixed_fit_spec"]["asr_sha256"], contract["asr_sha256"]
+            )
+            plan, pre = self.selection_plan(repo)
+            plan.update(
+                authorization="USER-APPROVED v25-D parent baseline",
+                current_parent_control=True,
+                training=False,
+                variants=["off"],
+                tool_cards=None,
+                config=config,
+            )
+            self.assertEqual(
+                verify_selection(repo, plan, pre), pre["required_private_kernels"][0]
+            )
+            for change in (
+                {"training": True},
+                {"variants": ["off", "on"]},
+                {"tool_cards": {"sha256": "cards"}},
+                {"config": {**config, "fixed_fit_spec": {}}},
+            ):
+                with self.assertRaisesRegex(ValueError, "control differs"):
+                    verify_selection(repo, {**plan, **change}, pre)
+            with self.assertRaisesRegex(ValueError, "selected parent changed"):
+                verify_selection(repo, plan, {})
+            with self.assertRaisesRegex(ValueError, "base models differ"):
+                current_parent_spec(
+                    repo,
+                    {"evaluation_spec": {"base_sha256": {"config.json": "other"}}},
+                    selected_parent(repo),
+                )
+            (collected / "fit/input-provenance.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "root provenance changed"):
+                current_parent_spec(repo, config, selected_parent(repo))
 
     def test_rejects_unscored_or_changed_parent_identity(self):
         for key, value in (

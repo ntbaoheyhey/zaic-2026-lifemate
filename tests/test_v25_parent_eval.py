@@ -6,7 +6,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 from v22_jobs import digest
-from v25_parent_eval import evaluation_jobs, parent_spec, validate_plan, variant
+from v25_parent_eval import (
+    evaluation_jobs,
+    parent_spec,
+    prepare,
+    validate_plan,
+    variant,
+)
 from v25_score_training import kp2_verdict, measurement_contract, score_parent
 
 
@@ -49,6 +55,8 @@ class ParentEvaluationTests(unittest.TestCase):
                 variant(config, root / "checkpoint", root, "off", ["H20"])
             self.assertEqual(evaluate.call_count, 1)
             self.assertEqual(evaluate.call_args.args[2:4], ("H20", "off"))
+        with self.assertRaisesRegex(ValueError, "must have cards off"):
+            prepare(None, None, None, None, current_parent=True)
 
     def test_off_only_score_is_complete_without_reporting_a_cards_gate(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -94,6 +102,14 @@ class ParentEvaluationTests(unittest.TestCase):
                 self.assertEqual(
                     result["verdict"], {"status": "BASELINE_ONLY", "value": None}
                 )
+                plan["parent_checkpoint"] = "F4-c3000"
+                raw = json.dumps(plan).encode()
+                (launch / "plan.local.json").write_bytes(raw)
+                (launch / "cpu-preflight.json").write_text(
+                    json.dumps({"plan_sha256": digest(raw), "local_scoring_sha256": {}})
+                )
+                selected = score_parent(launch, root, collected, root / "selected")
+                self.assertEqual(selected["checkpoint"], "F4-c3000")
                 del panels["off"]["A152"]
                 self.assertFalse(
                     score_parent(launch, root, collected, root / "partial")["complete"]

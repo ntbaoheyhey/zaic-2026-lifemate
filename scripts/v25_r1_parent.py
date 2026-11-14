@@ -137,14 +137,18 @@ def selected_parent(repo):
 
 
 def verify_selection(repo, plan, preflight):
-    """Recheck the selected model immediately before a new R1 pilot launch."""
+    """Recheck the selected model before its R1 pilot or matched control."""
+    control = (
+        plan.get("authorization") == "USER-APPROVED v25-D parent baseline"
+        and plan.get("current_parent_control") is True
+    )
     expected = preflight.get("r1_parent_selection")
     if expected is None:
         if (
             plan.get("authorization") == "USER-APPROVED v25-D R1"
             and plan.get("segment_kind") == "pilot"
-            and selected_parent(repo) is not None
-        ):
+            or control
+        ) and selected_parent(repo) is not None:
             raise ValueError(
                 "R1's selected parent changed; prepare from current exact state"
             )
@@ -157,9 +161,26 @@ def verify_selection(repo, plan, preflight):
         or plan.get("parent_checkpoint") != expected["checkpoint"]
         or preflight.get("required_private_kernels") != [actual[3]]
         or preflight.get("required_private_datasets")
-        or plan.get("authorization") != "USER-APPROVED v25-D R1"
+        or (plan.get("authorization") != "USER-APPROVED v25-D R1" and not control)
     ):
         raise ValueError(
             "R1's selected parent changed; prepare from current exact state"
         )
+    if control:
+        spec = plan.get("config", {}).get("fixed_fit_spec", {})
+        prefix = f"checkpoints/c{expected['sources_seen']:08d}/"
+        if (
+            plan.get("training") is not False
+            or plan.get("variants") != ["off"]
+            or plan.get("tool_cards") is not None
+            or plan.get("config", {}).get("tool_cards") is not None
+            or spec.get("alpha") != 1
+            or spec.get("job") != expected["source_job"]
+            or spec.get("adapter_directory") != prefix + "adapter"
+            or spec.get("checkpoint_record") != prefix + "training.json"
+            or spec.get("checkpoint_record_sha256") != expected["training_sha256"]
+            or spec.get("adapter_sha256") != expected["adapter_sha256"]
+            or spec.get("base_sha256") != expected["base_sha256"]
+        ):
+            raise ValueError("R1 parent control differs from its selected checkpoint")
     return actual[3]

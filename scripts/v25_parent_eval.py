@@ -1,4 +1,4 @@
-"""Measure F5-c1646 with and without cards using the exact training alarm panels."""
+"""Measure a pinned parent using the exact training alarm panels."""
 
 from __future__ import annotations
 
@@ -44,7 +44,36 @@ def parent_spec(repo, config, selected):
     return spec
 
 
-def prepare(repo, reference, shared_inputs, output, cards_off_only=False):
+def current_parent_spec(repo, config, selected):
+    """Keep D's panels and ASR while changing only the verified R1 parent."""
+    from v22_training import sha
+
+    _, _, _, source, selection = selected
+    root = Path(repo) / "outputs/kaggle" / source["job"] / "collected"
+    collection = json.loads((root / "collection.json").read_text())
+    provenance = "fit/input-provenance.json"
+    if sha(root / provenance) != collection["files_sha256"].get(provenance):
+        raise ValueError("Selected parent root provenance changed")
+    if config["evaluation_spec"]["base_sha256"] != selection["base_sha256"]:
+        raise ValueError("Parent and child base models differ")
+    prefix = f"checkpoints/c{selection['sources_seen']:08d}/"
+    spec = copy.deepcopy(config["evaluation_spec"])
+    spec.update(
+        job=source["job"],
+        alpha=1.0,
+        checkpoint_record=prefix + "training.json",
+        checkpoint_record_sha256=selection["training_sha256"],
+        training_provenance_sha256=sha(root / provenance),
+        adapter_directory=prefix + "adapter",
+        adapter_sha256=selection["adapter_sha256"],
+        inference_transform="untied-merge-cache-i10",
+    )
+    return spec
+
+
+def prepare(
+    repo, reference, shared_inputs, output, cards_off_only=False, current_parent=False
+):
     from v22_assets import externalize
     from v22_jobs import digest, seal
     from v22_training import sha
@@ -52,6 +81,8 @@ def prepare(repo, reference, shared_inputs, output, cards_off_only=False):
 
     from lifemate.run_io import atomic_json
 
+    if current_parent and not cards_off_only:
+        raise ValueError("The current R1 parent control must have cards off")
     if output.exists():
         raise ValueError("Preserve the existing paired parent plan")
     parent = json.loads((reference / "plan.local.json").read_text())
@@ -78,7 +109,16 @@ def prepare(repo, reference, shared_inputs, output, cards_off_only=False):
             "tool_cards",
         )
     }
-    config.update(fixed_fit_spec=parent_spec(repo, config, handoff["solution1_llm"]))
+    selected = None
+    if current_parent:
+        from v25_r1_parent import selected_parent
+
+        selected = selected_parent(repo)
+    config["fixed_fit_spec"] = (
+        current_parent_spec(repo, config, selected)
+        if selected is not None
+        else parent_spec(repo, config, handoff["solution1_llm"])
+    )
     files = evaluation_payloads(parent, shared_inputs)
     source = repo / contract["source_root"]
     for pattern in ("scripts/*.py", "src/lifemate/**/*.py"):
@@ -132,6 +172,13 @@ def prepare(repo, reference, shared_inputs, output, cards_off_only=False):
         "files": {k: base64.b64encode(v).decode() for k, v in files.items()},
         "pins": {k: digest(v) for k, v in files.items()},
     }
+    if current_parent:
+        plan["current_parent_control"] = True
+        plan["parent_checkpoint"] = (
+            selected[4]["checkpoint"] if selected else "F5-c1646"
+        )
+        if selected is not None:
+            plan["resume"] = selected[2]
     plan = externalize(plan, output.parent / "shared-assets")
     report = seal(plan, files["scripts/v25_parent_eval.py"], output)
     for name, raw in labels.items():
@@ -149,8 +196,13 @@ def prepare(repo, reference, shared_inputs, output, cards_off_only=False):
         source_contract_commit=contract["commit"],
         inference_delta="none" if cards_off_only else "tool_cards only",
         weights_downloaded=False,
-        required_private_datasets=[handoff["solution1_llm"]["dataset_slug"]],
+        required_private_datasets=[]
+        if selected
+        else [handoff["solution1_llm"]["dataset_slug"]],
     )
+    if selected is not None:
+        report["required_private_kernels"] = [selected[3]]
+        report["r1_parent_selection"] = selected[4]
     atomic_json(output / "cpu-preflight.json", report)
     return report
 
@@ -185,7 +237,7 @@ def validate_plan(plan):
             )
         )
     ):
-        raise ValueError("Require a bounded label-free paired F5 parent measurement")
+        raise ValueError("Require a bounded label-free paired parent measurement")
 
 
 def evaluation_jobs(plan):
@@ -345,6 +397,7 @@ def main():
     for name in ("repo", "reference", "shared-inputs", "output"):
         prep.add_argument("--" + name, type=Path, required=True)
     prep.add_argument("--cards-off-only", action="store_true")
+    prep.add_argument("--current-parent", action="store_true")
     measure = modes.add_parser("variant")
     for name in ("config-path", "checkpoint", "output"):
         measure.add_argument("--" + name, type=Path, required=True)

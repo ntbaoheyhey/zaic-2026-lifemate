@@ -367,7 +367,7 @@ def score_parent(launch, shared_inputs, collected, output):
     )
     result = {
         "job": plan["job"],
-        "checkpoint": "F5-c1646",
+        "checkpoint": plan.get("parent_checkpoint", "F5-c1646"),
         "arm": "parent-baseline" if plan.get("variants") == ["off"] else "K-P2",
         "panels": panels,
         "verdict": {"status": "BASELINE_ONLY", "value": None}
