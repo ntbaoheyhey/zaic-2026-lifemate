@@ -96,3 +96,23 @@ Counts describe synthetic data checks, not model accuracy.
   `outputs/handoff/v22/C/c13-c43-corpus-coverage.json`, and the batch receipt.
 - Eligible cumulative C data: 97,523 rows, with 70,047 clean and 27,476 noisy;
   all 34 new-app tools covered. Previous quality exclusions remain in force.
+
+## C44 — 14 November 2026, 09:26 VN
+
+- Delivered 1,537 trainer rows: 1,095 clean and 442 noisy, plus 100 separate
+  holdout rows. All 1,200 generated sources replayed; generation took 82.12 s.
+- Preserved all nine family quotas and balanced primary apps to 100–122
+  accepted sources each. Added 42 joint budget/availability conditions,
+  10 total-budget cases and 16 observed trip/booking joins.
+- Intake removed four prior near duplicates and one strict leak-comparison
+  match. Manual random audit passed 20/20, including 12 noisy views. Six
+  focused budget/join examples were also inspected; the audit denominator
+  remains 20.
+- Independent ToolEnv replay, A entry/row contracts, text uniqueness and
+  parent split separation passed on all 1,637 delivered rows.
+- File: `outputs/handoff/v22/synth/accepted/synth-c44-accepted.jsonl`.
+- SHA256: `007ace18858d31721f3c093184105b369c00704621eca295ce731476d49ea13a`.
+- Evidence: `outputs/handoff/v22/C/c13-c44-delivery-verification.json`,
+  `outputs/handoff/v22/C/c13-c44-corpus-coverage.json`, and the batch receipt.
+- Eligible cumulative C data: 99,060 rows, including
+  71,142 clean and 27,918 noisy; previous quality exclusions retained.
