@@ -1,3 +1,9 @@
+# LifeMate — lane B v26
+- Follow `research/lifemate/codex-v26-B.md` first. It replaces v24-B B13/B14 and section4 and every v25 follow-up; v24-B sections0/1/2 and B11/B12 still govern S1.
+- Resume only from v26-B sectionR and missing DONE files. Preserve running S1 parity jobs and the sole collector/continuation.
+- Final source uses D controller_freeze with config/controller.json flags and weights paths. Mon final selection14:00/latest14:30; no rebuild20:30; final tar handoff21:00.
+- Keep exactly one current-chat15minute v26-B schedule and preserve other lanes.
+
 # LifeMate — lane B v25.1 amendment
 - Follow `research/lifemate/codex-v25.1-B-slots.md` and the canonical v24-B prompt in the main repository. ASR is frozen at W-PL all5036 e4; no ASR portal slots. Preserve running jobs and the frozen S1 source.
 - A Docker public file may request T2-5 only when more than 3 of 634 samples differ after diagnosis and a timely fix is impossible. If its measured score is below its research file, S1 ships.
