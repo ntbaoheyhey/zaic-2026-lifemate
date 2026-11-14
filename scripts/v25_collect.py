@@ -50,11 +50,16 @@ def owned_claim(document, job):
     return matches[0]
 
 
+def allowed_output(name, kernel):
+    """Use the same evidence policy for downloaded and cached receipts."""
+    notebook_log = kernel.split("/")[1] + ".log"
+    return name == notebook_log or re.fullmatch(LIGHT_PATTERN, name) is not None
+
+
 def light_output(api, kernel, destination):
     destination = Path(destination).resolve()
     # Kaggle always appends the notebook log outside file_pattern filtering.
     # Accept only this exact notebook's root log, retaining all other guards.
-    notebook_log = kernel.split("/")[1] + ".log"
     paths, token, seen = set(), None, set()
     while True:
         files, token = api.kernels_output(
@@ -71,7 +76,7 @@ def light_output(api, kernel, destination):
             if not path.is_relative_to(destination):
                 raise ValueError("Output escaped the lane D evidence allowlist")
             relative = str(path.relative_to(destination))
-            if relative != notebook_log and not re.fullmatch(LIGHT_PATTERN, relative):
+            if not allowed_output(relative, kernel):
                 raise ValueError("Output escaped the lane D evidence allowlist")
             paths.add(path)
         if not token:
@@ -120,7 +125,12 @@ def collect(repo, job, *, api=None, at=None):
         ):
             raise ValueError("Existing collection receipt belongs to another run")
         for name, pin in result["files_sha256"].items():
-            if not re.fullmatch(LIGHT_PATTERN, name) or sha(destination / name) != pin:
+            artifact = (destination / name).resolve()
+            if (
+                not allowed_output(name, claim["kernel_slug"])
+                or not artifact.is_relative_to(destination)
+                or sha(artifact) != pin
+            ):
                 raise ValueError("Collected evidence changed")
         if claim["status"] in {"claimed", "running"}:
             with edit_claims(

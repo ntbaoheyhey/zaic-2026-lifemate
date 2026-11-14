@@ -126,16 +126,21 @@ class CollectionTests(unittest.TestCase):
             claims, api, _ = self.fixture(root, shared=True)
             api.kernels_status.return_value.status = "COMPLETE"
             target = root / "outputs/kaggle/v25d-fixture/collected/kp1-on.jsonl"
+            notebook_log = target.with_name("fixture.log")
 
             def download(*args, **kwargs):
                 target.write_text("{}\n")
-                return [str(target)], None
+                notebook_log.write_text("Notebook completed\n")
+                return [str(target), str(notebook_log)], None
 
             api.kernels_output.side_effect = download
             result = collect(root, "v25d-fixture", api=api)
             self.assertIsNone(result["gpu_hours_actual"])
             self.assertFalse(result["scored"])
             self.assertFalse(result["weights_downloaded"])
+            self.assertEqual(
+                set(result["files_sha256"]), {"kp1-on.jsonl", "fixture.log"}
+            )
             self.assertEqual(
                 json.loads(claims.read_text())["claims"][0]["status"], "done"
             )
