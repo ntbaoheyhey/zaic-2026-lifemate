@@ -213,10 +213,100 @@ def setup_retry_charge(prior_launch, arm):
     }
 
 
-def prepare(repo, source, arm, parent_launch, output, cap_hours=3.5, setup_retry=None):
+def oom_retry_charge(prior_launch, arm):
+    """Charge a terminal CUDA OOM with no saved checkpoint or pilot verdict."""
+    prior_launch = Path(prior_launch)
+    prior = load(prior_launch / "plan.local.json")
+    collected = prior_launch.parent / "collected"
+    receipt = load(collected / "collection.json")
+    files = receipt["files_sha256"]
+    required = {"wall-result.json", "fit/training.log", "fit/input-provenance.json"}
+    if (
+        receipt["remote_status"] != "ERROR"
+        or receipt["job"] != prior["job"]
+        or prior["mode"] != "pilot"
+        or prior["config"]["arm_name"] != arm
+        or not required <= files.keys()
+        or any(
+            n.startswith(("fit/checkpoints/", "fit/segment-", "p0/", "p1/"))
+            or n in {"g1-spec.json", "fit/latest.json", "fit/training-finished.json"}
+            for n in files
+        )
+    ):
+        raise ValueError("Only a collected OOM before the first checkpoint may retry")
+    for name, pin in files.items():
+        path = (collected / name).resolve()
+        if not path.is_relative_to(collected.resolve()) or sha(path) != pin:
+            raise ValueError("Prior OOM evidence changed")
+    if (
+        "torch.OutOfMemoryError: CUDA out of memory"
+        not in (collected / "fit/training.log").read_text()
+    ):
+        raise ValueError("The observed failure was not a CUDA OOM")
+    provenance = load(collected / "fit/input-provenance.json")
+    if provenance["job"] != prior["job"] or provenance["file_pins"] != prior["pins"]:
+        raise ValueError("Failed training used another sealed source")
+    progress = collected / "fit/training-from-00000000.jsonl"
+    rows = (
+        [json.loads(line) for line in progress.read_text().splitlines()]
+        if ("fit/training-from-00000000.jsonl" in files)
+        else []
+    )
+    previous = 0
+    for row in rows:
+        count = row["sources_seen"]
+        if (
+            type(count) is not int
+            or not previous < count < 360
+            or row["epoch"] != 0
+            or row["cursor"] != count
+            or row["skipped"] is not False
+            or not row["losses"]
+            or not all(
+                math.isfinite(x) for x in [*row["losses"], row["grad_norm"], row["lr"]]
+            )
+        ):
+            raise ValueError("Nonfinite or checkpoint-complete pilots cannot restart")
+        previous = count
+    wall = load(collected / "wall-result.json")
+    seconds = wall["elapsed_seconds"] + prior["config"].get("charged_seconds", 0)
+    if (
+        wall["exit_code"] == 0
+        or not math.isfinite(wall["elapsed_seconds"])
+        or wall["elapsed_seconds"] <= 0
+        or not math.isfinite(seconds)
+        or not 0 < seconds < 14 * 3600
+    ):
+        raise ValueError(
+            "Require a failed OOM duration inside the cumulative arm budget"
+        )
+    return {
+        "job": prior["job"],
+        "collection_sha256": sha(collected / "collection.json"),
+        "training_sha256": prior["config"]["pool_pins"]["G1_MIX"],
+        "init_spec": prior["init_spec"],
+        "charged_seconds": seconds,
+        "trained_sources": previous,
+        "failure_kind": "cuda_oom_before_first_checkpoint",
+        "restart_from_original_parent": True,
+    }
+
+
+def prepare(
+    repo,
+    source,
+    arm,
+    parent_launch,
+    output,
+    cap_hours=3.5,
+    setup_retry=None,
+    oom_retry=None,
+):
     repo, source, parent_launch, output = map(
         Path, (repo, source, parent_launch, output)
     )
+    if setup_retry is not None and oom_retry is not None:
+        raise ValueError("Choose one diagnosed pilot failure")
     if output.exists() or shutil.disk_usage(repo).free < 80 * 2**30:
         raise ValueError("Preserve prior outputs and the 80 GiB reserve")
     request, response, report_path = review_files(repo, arm)
@@ -287,14 +377,18 @@ def prepare(repo, source, arm, parent_launch, output, cap_hours=3.5, setup_retry
             n: hashlib.sha256(base64.b64decode(v)).hexdigest() for n, v in files.items()
         },
     }
-    if setup_retry is not None:
-        retry = setup_retry_charge(setup_retry, arm)
+    if setup_retry is not None or oom_retry is not None:
+        retry = (
+            setup_retry_charge(setup_retry, arm)
+            if setup_retry is not None
+            else oom_retry_charge(oom_retry, arm)
+        )
         if (
             retry["training_sha256"] != plan["config"]["pool_pins"]["G1_MIX"]
             or retry["init_spec"] != plan["init_spec"]
         ):
-            raise ValueError("A setup retry cannot change the approved data or parent")
-        plan["setup_retry"] = retry
+            raise ValueError("A pilot retry cannot change the approved data or parent")
+        plan["setup_retry" if setup_retry is not None else "oom_retry"] = retry
         plan["config"]["charged_seconds"] = retry["charged_seconds"]
     validate(plan)
     packed = externalize(plan, output.parent / "shared-assets")
@@ -321,7 +415,9 @@ def main():
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--arm", choices=["G1" + s for s in "abcdef"], required=True)
     p.add_argument("--cap-hours", type=float, default=3.5)
-    p.add_argument("--setup-retry", type=Path)
+    retry = p.add_mutually_exclusive_group()
+    retry.add_argument("--setup-retry", type=Path)
+    retry.add_argument("--oom-retry", type=Path)
     print(json.dumps(prepare(**vars(p.parse_args()))))
 
 
