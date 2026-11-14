@@ -14,6 +14,7 @@ from pathlib import Path
 from v20_score_g0 import collect_panel, rollout_metric
 from v22_measurement import at_budget
 from v22_public import assemble
+from v26_measure import FLAGS, OVERLAYS
 
 from lifemate.data import load_runtime, read_jsonl, tools_from_catalog
 from lifemate.run_io import atomic_json
@@ -39,6 +40,9 @@ def checked_collection(repo, job):
         raise ValueError("Require complete collected inference evidence")
     if sha(directory / "launch/plan.local.json") != pre["plan_sha256"]:
         raise ValueError("Sealed inference plan changed")
+    plan = load(directory / "launch/plan.local.json")
+    if pre["source_overlay_sha256"] != {n: plan["pins"][n] for n in OVERLAYS}:
+        raise ValueError("Controller preflight differs from sealed source pins")
     for name, pin in collection["files_sha256"].items():
         if (
             Path(name).is_absolute()
@@ -48,6 +52,30 @@ def checked_collection(repo, job):
             raise ValueError("Collected evidence changed")
     if load(directory / "collected/wall-result.json")["exit_code"] != 0:
         raise ValueError("Measurement worker failed")
+    provenance = load(directory / "collected/input-provenance.json")
+    if provenance["job"] != job:
+        raise ValueError("Worker provenance names another job")
+    if pre["panel"] == "A152":
+        if (
+            provenance["spec"] != pre["checkpoint_spec"]
+            or provenance["pins"] != plan["pins"]
+        ):
+            raise ValueError("A152 worker used another configuration or source")
+    else:
+        if provenance["file_pins"] != plan["pins"]:
+            raise ValueError("Public worker used another source")
+        raw = base64.b64decode(plan["files"]["spec.json"], validate=True)
+        if (
+            hashlib.sha256(raw).hexdigest() != plan["pins"]["spec.json"]
+            or json.loads(raw) != pre["checkpoint_spec"]
+        ):
+            raise ValueError("Public preflight differs from the measured spec")
+        for i in (0, 1):
+            run = load(directory / f"collected/p{i}/public.run.json")
+            if run["spec_sha256"] != plan["pins"]["spec.json"] or any(
+                run["source_sha256"].get(n) != plan["pins"][n] for n in OVERLAYS
+            ):
+                raise ValueError("Public shard differs from the sealed inference")
     return directory, pre, collection
 
 
@@ -58,7 +86,11 @@ def score_a152(repo, root, job):
     output = directory / "A152.score.json"
     if output.exists():
         result = load(output)
-        if result["collection_sha256"] != sha(directory / "collected/collection.json"):
+        if (
+            result["collection_sha256"] != sha(directory / "collected/collection.json")
+            or result["spec"] != pre["checkpoint_spec"]
+            or result.get("source_overlay_sha256") != pre["source_overlay_sha256"]
+        ):
             raise ValueError("Existing score used different collected evidence")
         return result
     plan = load(directory / "launch/plan.local.json")
@@ -102,6 +134,7 @@ def score_a152(repo, root, job):
         "variant": pre["variant"],
         "collection_sha256": sha(directory / "collected/collection.json"),
         "spec": pre["checkpoint_spec"],
+        "source_overlay_sha256": pre["source_overlay_sha256"],
         "at_50": at_budget(scored, 50),
         "at_30": at_budget(scored, 30),
         "score": scored["score"],
@@ -115,6 +148,8 @@ def score_a152(repo, root, job):
 
 def delivery_gates(counters, baseline, candidate, control, review, controller_commit):
     left, right = candidate["spec"].copy(), control["spec"].copy()
+    if any(right["controller"].get(flag, False) for flag in FLAGS):
+        raise ValueError("A152 control must have all three flags off")
     flags = {
         "recover_empty_search",
         "date_table",
@@ -147,11 +182,42 @@ def delivery_gates(counters, baseline, candidate, control, review, controller_co
     }
 
 
-def public(repo, root, job, counter_script):
+def bind_public_measurement(pre, candidate, control, approved_sources):
+    """Only exact public settings and source bytes may reuse an A152 score."""
+    if pre["checkpoint_spec"] != candidate["spec"]:
+        raise ValueError("Public and candidate A152 configurations differ")
+    sources = pre["source_overlay_sha256"]
+    if any(
+        item != sources
+        for item in (
+            candidate.get("source_overlay_sha256"),
+            control.get("source_overlay_sha256"),
+            approved_sources,
+        )
+    ):
+        raise ValueError("Public, A152 pair and reviewed controller source differ")
+
+
+def public(
+    repo, root, job, counter_script, candidate_job, control_job, controller_commit
+):
     directory, pre, _ = checked_collection(repo, job)
     if pre["panel"] != "public":
         raise ValueError("Expected public measurement")
-    variant = pre["variant"]
+    candidate = score_a152(repo, root, candidate_job)
+    control = score_a152(repo, root, control_job)
+    approved_sources = {
+        name: hashlib.sha256(
+            subprocess.run(
+                ["git", "show", controller_commit + ":" + name],
+                cwd=repo,
+                check=True,
+                capture_output=True,
+            ).stdout
+        ).hexdigest()
+        for name in OVERLAYS
+    }
+    bind_public_measurement(pre, candidate, control, approved_sources)
     stage = repo / "work/v26d/public" / job
     stage.mkdir(parents=True, exist_ok=True)
     output = stage / "public.jsonl"
@@ -209,9 +275,6 @@ def public(repo, root, job, counter_script):
         capture_output=True,
         text=True,
     )
-    candidate = score_a152(repo, root, "v26d-f4-a152-" + variant + "-01")
-    control = score_a152(repo, root, "v26d-f4-a152-off-01")
-    registration = load(repo / "outputs/handoff/v22/v26D-D3-plan.json")
     review = load(repo / "outputs/handoff/v22/C2D.json")["rule_review"]
     gates = delivery_gates(
         report["counters"],
@@ -219,14 +282,24 @@ def public(repo, root, job, counter_script):
         candidate,
         control,
         review,
-        registration["controller_commit"],
+        controller_commit,
     )
+    gates["measurement_binding"] = {
+        "public_job": job,
+        "candidate_job": candidate_job,
+        "control_job": control_job,
+        "public_plan_sha256": pre["plan_sha256"],
+        "candidate_collection_sha256": candidate["collection_sha256"],
+        "control_collection_sha256": control["collection_sha256"],
+        "controller_commit": controller_commit,
+        "source_overlay_sha256": approved_sources,
+    }
     gates["kit_validator_pass"] = validation["kit_validation_exit"] == 0
     gates["pass"] &= gates["kit_validator_pass"]
     atomic_json(stage / "delivery-gates.json", gates)
     if not gates["pass"]:
         return {"job": job, "status": "NOT_READY", **gates}
-    final = repo / "outputs/public" / ("v26d-f4-final-" + variant + "-public.jsonl")
+    final = repo / "outputs/public" / (job + "-public.jsonl")
     if final.exists():
         if sha(final) != sha(output):
             raise ValueError("Never replace a delivered public file")
@@ -240,7 +313,7 @@ def public(repo, root, job, counter_script):
         {
             **validation,
             "D3_gates": gates,
-            "controller_commit": registration["controller_commit"],
+            "controller_commit": controller_commit,
         },
     )
     return {
@@ -260,6 +333,9 @@ def main():
     p.add_argument("--repo", type=Path, required=True)
     p.add_argument("--root", type=Path, required=True)
     p.add_argument("--counter-script", type=Path)
+    p.add_argument("--candidate-job")
+    p.add_argument("--control-job")
+    p.add_argument("--controller-commit")
     args = p.parse_args()
     if args.mode == "A152":
         result = score_a152(args.repo, args.root, args.job)
@@ -269,9 +345,30 @@ def main():
             )
         )
     else:
-        if args.counter_script is None:
-            p.error("Public requires C's counter script")
-        print(json.dumps(public(args.repo, args.root, args.job, args.counter_script)))
+        if not all(
+            (
+                args.counter_script,
+                args.candidate_job,
+                args.control_job,
+                args.controller_commit,
+            )
+        ):
+            p.error(
+                "Public requires C's counter script, matched A152 jobs and controller commit"
+            )
+        print(
+            json.dumps(
+                public(
+                    args.repo,
+                    args.root,
+                    args.job,
+                    args.counter_script,
+                    args.candidate_job,
+                    args.control_job,
+                    args.controller_commit,
+                )
+            )
+        )
 
 
 if __name__ == "__main__":

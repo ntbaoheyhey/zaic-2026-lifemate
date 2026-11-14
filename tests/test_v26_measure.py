@@ -100,6 +100,18 @@ class MeasurementTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 revised_public(plan, root, "all", "v26d-fixture")
 
+    def test_cap_one_is_pinned_on_both_shards_without_changing_parent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = self.fixture(root)
+            previous = copy.deepcopy(original)
+            result = revised_public(original, root, "all", "v26d-fixture-cap1", 1)
+            for shard in (result, result["paired_shard"]):
+                raw = base64.b64decode(shard["files"]["spec.json"])
+                self.assertEqual(json.loads(raw)["controller"]["max_recovery_calls"], 1)
+                self.assertEqual(digest(raw), shard["pins"]["spec.json"])
+            self.assertEqual(original, previous)
+
     def test_evaluation_uses_original_manifest_and_excludes_other_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "fixture.zlib"

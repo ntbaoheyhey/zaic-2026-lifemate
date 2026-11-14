@@ -121,13 +121,14 @@ def prepare(
     panel,
     evaluation_plan=None,
     asset=None,
+    max_recovery_calls=3,
 ):
     repo, source, output = map(Path, (repo, source, output))
     if output.exists():
         raise ValueError("Preserve the existing sealed measurement")
     original = load(original_path)
     job = output.parent.name
-    plan = revised_public(original, source, variant, job)
+    plan = revised_public(original, source, variant, job, max_recovery_calls)
     spec = json.loads(base64.b64decode(plan["files"]["spec.json"]))
     if panel == "public":
         pre = seal_public(
@@ -189,6 +190,7 @@ def main():
     p.add_argument("--panel", choices=("public", "A152"), required=True)
     p.add_argument("--evaluation-plan", type=Path)
     p.add_argument("--asset", type=Path)
+    p.add_argument("--max-recovery-calls", type=int, choices=(1, 2, 3), default=3)
     args = p.parse_args()
     if args.panel == "A152" and (args.evaluation_plan is None or args.asset is None):
         p.error("A152 requires the original evaluation plan and asset")
