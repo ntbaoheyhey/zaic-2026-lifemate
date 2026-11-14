@@ -4,6 +4,7 @@ import unittest
 
 from v24_release_parity import (
     notebook_comparison,
+    notebook_shard,
     p30_comparison,
     p50_comparison,
     production_evidence,
@@ -75,6 +76,22 @@ class ReleaseParityTests(unittest.TestCase):
         report = notebook_comparison(self.rows, notebook, expected=2)
         self.assertTrue(report["all_predictions_identical"])
         self.assertFalse(report["all_fields_equal"])
+
+    def test_notebook_requires_a_complete_identified_shard(self):
+        panel = [dict(self.rows[0], id=str(i)) for i in range(634)]
+        for index, start in enumerate((0, 317)):
+            cli = panel[start:start + 317]
+            notebook = [dict(row, time=row["time"] + 1) for row in cli]
+            report = notebook_shard(cli, notebook, panel)
+            self.assertEqual(report["shard_index"], index)
+            self.assertTrue(report["all_predictions_identical"])
+            self.assertTrue(report["full_shard_verified"])
+        with self.assertRaises(ValueError):
+            notebook_shard(panel[:1], panel[:1], panel)
+        with self.assertRaises(ValueError):
+            notebook_shard(panel[1:318], panel[1:318], panel)
+        with self.assertRaises(ValueError):
+            notebook_shard(panel[:317], panel[:317], panel[:633])
 
 
 if __name__ == "__main__":

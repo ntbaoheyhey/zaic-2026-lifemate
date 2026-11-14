@@ -138,6 +138,18 @@ def notebook_comparison(cli, notebook, *, expected):
             "timing_note": "Both paths retain their own measured milliseconds; times are never copied or fabricated"}
 
 
+def notebook_shard(cli, notebook, panel):
+    """Require one complete public half, not an arbitrary matching partial run."""
+    if len(panel) != 634:
+        raise ValueError("Notebook qualification requires the complete public panel")
+    report = notebook_comparison(cli, notebook, expected=317)
+    ids = [row["id"] for row in cli]
+    for index, start in enumerate((0, 317)):
+        if ids == [row["id"] for row in panel[start:start + 317]]:
+            return {**report, "shard_index": index, "full_shard_verified": True}
+    raise ValueError("Notebook inputs differ from either complete ordered public shard")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("reference", "p50", "p30", "output"):
@@ -163,7 +175,7 @@ def main():
     if args.notebook:
         cli = read_rows(args.notebook_cli, timed=True)
         notebook = read_rows(args.notebook, timed=True)
-        report["notebook"] = notebook_comparison(cli, notebook, expected=len(cli))
+        report["notebook"] = notebook_shard(cli, notebook, p50)
         paths.update(notebook=args.notebook, notebook_cli=args.notebook_cli)
     report["files_sha256"] = {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in paths.items()}
     atomic_json(args.output, report)
