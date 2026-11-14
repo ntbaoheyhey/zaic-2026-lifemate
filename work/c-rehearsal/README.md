@@ -53,6 +53,18 @@ test content and quarantined analysis. Run the unchanged strict leak scanner
 separately and complete the manual 20-card review before publishing a verdict.
 An artifact pass does not silently clear a failed authoring-source scan.
 
+For card-rendered training pools, `card_pool_review.py` checks every pinned
+parent/candidate pair with a local tokenizer. It preserves all text outside the
+tool block, independently recomputes card selection and description changes,
+and verifies target tokens, their exact shifted positions, spans and ancestry.
+It also verifies that the decoded files used by the strict scanner equal the
+actual training token IDs. Supply the repository, pack, report hash, cards,
+decoded-file directory, local tokenizer and a fresh output directory explicitly.
+Its PASS establishes card-only changes, not a leak verdict. Keep strict scanner
+failures visible and separately investigate original-source provenance; never
+filter rows or alter text using public overlap results. Complete the manual
+20-row review before publishing the C26 verdict.
+
 The tar inspector also scans extensionless UTF-8 text and link destinations,
 without following links. Binary files are streamed and hashed. Synthetic tar
 tests cover these cases and preserve count-only reporting of suspected secrets.
