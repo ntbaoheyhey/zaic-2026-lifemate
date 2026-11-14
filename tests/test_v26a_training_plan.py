@@ -1,14 +1,24 @@
+import base64
 import copy
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 import test_v26a_training_worker as worker_tests
 from v22_assets import externalize
 from v22_jobs import seal
-from v26a_kaggle import sealed
-from v26a_training_plan import approved_review, sha, training_config, validate_rows
+from v26a_kaggle import current_review, sealed
+from v26a_training_plan import (
+    TRAINING_CODE,
+    approved_review,
+    prepare,
+    sha,
+    training_config,
+    validate_rows,
+)
 
 from lifemate.run_io import atomic_json
 
@@ -92,6 +102,97 @@ class G1PlanTests(unittest.TestCase):
             asset.write_bytes(b"changed")
             with self.assertRaises(ValueError):
                 sealed(root / "launch")
+
+    def test_sealed_pilot_round_trip_and_later_c_revocation(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            bus = repo / "outputs/handoff/v22"
+            folder = bus / "A/g1/arms-v1"
+            data = folder / "G1a/training.jsonl"
+            data.parent.mkdir(parents=True)
+            data.write_text(
+                "".join(
+                    json.dumps(
+                        {
+                            "id": f"fixture_{i}",
+                            "input_ids": [1, 2],
+                            "labels": [-100, 2],
+                            "spans": [{"start": 1, "end": 2}],
+                        }
+                    )
+                    + "\n"
+                    for i in range(2600)
+                )
+            )
+            controller = b"# invented controller\n"
+            arm = {"training_sha256": sha(data), "rows": 2600, "seed": 1}
+            report = {
+                "arms": {"G1a": arm},
+                "formats": {"source_sha256": hashlib.sha256(controller).hexdigest()},
+                "template_sha256": "fixture-template",
+                "budget": {"finish_by": "2030-01-01T22:00:00+07:00"},
+            }
+            atomic_json(folder / "arms-report.json", report)
+            atomic_json(
+                bus / "A2C.json",
+                {
+                    "g1_data_ready": {
+                        "arms": ["G1a"],
+                        "time": "2030-01-01T02:00:00+07:00",
+                        "report_sha256": sha(folder / "arms-report.json"),
+                        "counts_and_pins": {"G1a": arm},
+                    }
+                },
+            )
+            atomic_json(
+                bus / "C2A.json",
+                {"g1_leak_verdict": "GO", "updated_at": "2030-01-01T02:10:00+07:00"},
+            )
+            source = repo / "source"
+            (source / "scripts").mkdir(parents=True)
+            for name in TRAINING_CODE:
+                (source / "scripts" / name).write_bytes(b"# invented source\n")
+            spec = {
+                "adapter_directory": "checkpoints/c00006188/adapter",
+                "alpha": 1,
+                "controller": {"date_table": True},
+            }
+            payloads = {
+                "spec.json": json.dumps(spec).encode(),
+                "reference.json": json.dumps(
+                    {"template_sha256": "fixture-template"}
+                ).encode(),
+                "src/lifemate/grounding_controller.py": controller,
+            }
+            parent = {
+                "job": "v26a-parent",
+                "authorization": "USER-APPROVED v26-A A3",
+                "training": False,
+                "hard_wall_seconds": 5400,
+                "model": {},
+                "packages": {},
+                "files": {k: base64.b64encode(v).decode() for k, v in payloads.items()},
+                "pins": {k: hashlib.sha256(v).hexdigest() for k, v in payloads.items()},
+            }
+            parent_launch = repo / "v26a-parent/launch"
+            packed = externalize(parent, parent_launch.parent / "shared-assets")
+            pre = seal(packed, b"# invented parent worker", parent_launch)
+            pre.update(passed=True, panel="A152", variant="date", checkpoint_spec=spec)
+            atomic_json(parent_launch / "cpu-preflight.json", pre)
+            output = repo / "v26a-pilot/launch"
+            with patch("v26a_training_plan.shutil.disk_usage") as disk:
+                disk.return_value.free = 100 * 2**30
+                prepare(repo, source, "G1a", parent_launch, output)
+            plan, pre, _ = sealed(output)
+            self.assertEqual(plan["config"]["planned_updates"], 650)
+            self.assertEqual(pre["estimate_hours"], 3.5)
+            current_review(repo, plan)
+            atomic_json(
+                bus / "C2A.json",
+                {"g1_leak_verdict": "NO_GO", "updated_at": "2030-01-01T02:20:00+07:00"},
+            )
+            with self.assertRaises(ValueError):
+                current_review(repo, plan)
 
 
 if __name__ == "__main__":

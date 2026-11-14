@@ -54,7 +54,10 @@ class G1TrainingContractTest(unittest.TestCase):
         plan.update(mode="continuation", resume={"receipt_sha256": "fixed"})
         with self.assertRaises(ValueError):
             validate(plan)
-        plan["pilot_gate"] = {"verdict": "PASS"}
+        plan["pilot_gate"] = {
+            "verdict": "PASS",
+            "training_sha256": plan["config"]["pool_pins"]["G1_MIX"],
+        }
         validate(plan)
         plan["config"]["charged_seconds"] = 14 * 3600 - plan["hard_wall_seconds"] + 1
         with self.assertRaises(ValueError):
@@ -82,6 +85,34 @@ class G1TrainingContractTest(unittest.TestCase):
         self.assertFalse(segment_eligible(result, "continuation"))
         result.update(stop="epochs-complete", state={"sources_seen": 2600, "epoch": 1})
         self.assertTrue(segment_eligible(result, "continuation"))
+
+    def test_mid_checkpoint_needs_a_passing_pilot_and_exact_source_boundary(self):
+        plan = self.plan()
+        plan.update(
+            mode="mid",
+            stop_at_sources=1440,
+            resume={"next_position": {"sources_seen": 360}},
+        )
+        with self.assertRaises(ValueError):
+            validate(plan)
+        plan["pilot_gate"] = {
+            "verdict": "PASS",
+            "training_sha256": plan["config"]["pool_pins"]["G1_MIX"],
+        }
+        validate(plan)
+        plan["stop_at_sources"] = 1500
+        with self.assertRaises(ValueError):
+            validate(plan)
+        self.assertTrue(
+            segment_eligible(
+                {"stop": "segment-source-limit", "state": {"sources_seen": 1440}}, "mid"
+            )
+        )
+        self.assertFalse(
+            segment_eligible(
+                {"stop": "segment-time-cap", "state": {"sources_seen": 1200}}, "mid"
+            )
+        )
 
 
 if __name__ == "__main__":

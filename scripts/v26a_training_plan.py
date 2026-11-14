@@ -119,6 +119,7 @@ def validate_rows(path, expected):
                 indices = set(range(span["start"], span["end"]))
                 if (
                     not indices
+                    or min(indices) < 1
                     or supervised.intersection(indices)
                     or max(indices) >= len(tokens)
                 ):

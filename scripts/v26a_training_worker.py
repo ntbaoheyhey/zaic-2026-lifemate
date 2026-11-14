@@ -21,7 +21,7 @@ def validate(plan):
         plan["authorization"] != "USER-APPROVED v26-A A3"
         or plan["training"] is not True
         or plan["promotion"] is not False
-        or plan["mode"] not in {"pilot", "continuation"}
+        or plan["mode"] not in {"pilot", "mid", "continuation"}
         or review["verdict"] != "GO"
         or review["arm"] != config["arm_name"]
         or review["training_sha256"] != config["pool_pins"]["G1_MIX"]
@@ -53,11 +53,22 @@ def validate(plan):
         plan.get("resume") or config.get("charged_seconds", 0)
     ):
         raise ValueError("The first G1 checkpoint must start from its parent adapter")
-    if plan["mode"] == "continuation" and (
-        not plan.get("resume") or plan.get("pilot_gate", {}).get("verdict") != "PASS"
+    if plan["mode"] != "pilot" and (
+        not plan.get("resume")
+        or plan.get("pilot_gate", {}).get("verdict") != "PASS"
+        or plan.get("pilot_gate", {}).get("training_sha256")
+        != config["pool_pins"]["G1_MIX"]
     ):
         raise ValueError(
             "Continuation requires the locally scored first-checkpoint gate"
+        )
+    if plan["mode"] == "mid" and (
+        config["arm_name"] != "G1a"
+        or plan.get("stop_at_sources") != 1440
+        or not 0 < plan["resume"]["next_position"]["sources_seen"] < 1440
+    ):
+        raise ValueError(
+            "The G1a mid segment must stop at its exact 1440-source checkpoint"
         )
     for name, encoded in plan["files"].items():
         if Path(name).is_absolute() or ".." in Path(name).parts or "scoring" in name:
@@ -95,6 +106,10 @@ def segment_eligible(result, mode):
         return False
     if mode == "pilot":
         return 0 < state["sources_seen"] <= 360
+    if mode == "mid":
+        return (
+            state["sources_seen"] == 1440 and result["stop"] == "segment-source-limit"
+        )
     return result["stop"] == "epochs-complete" and state["epoch"] == 1
 
 
@@ -204,7 +219,7 @@ def run(plan):
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
-    remaining = deadline - time.monotonic() - 4000
+    remaining = deadline - time.monotonic() - (180 if plan["mode"] == "mid" else 4000)
     if remaining <= 300:
         raise ValueError("Insufficient segment time after setup")
     command = [
@@ -221,8 +236,11 @@ def run(plan):
     ]
     if resume:
         command += ["--resume", str(resume)]
+    start = plan.get("resume", {}).get("next_position", {}).get("sources_seen", 0)
     if plan["mode"] == "pilot":
         command += ["--max-sources", "360"]
+    elif plan["mode"] == "mid":
+        command += ["--max-sources", str(plan["stop_at_sources"] - start)]
     with (work / "training.log").open("w") as log:
         subprocess.run(
             command,
@@ -232,7 +250,6 @@ def run(plan):
             check=True,
             timeout=max(1, remaining + 30),
         )
-    start = plan.get("resume", {}).get("next_position", {}).get("sources_seen", 0)
     result = json.loads((work / f"segment-from-{start:08d}.json").read_text())
     eligible = segment_eligible(result, plan["mode"])
     atomic_json(
@@ -246,6 +263,8 @@ def run(plan):
     checkpoint = Path(result["checkpoint"])
     selected = checkpoint_spec(config, checkpoint)
     atomic_json(output / "g1-spec.json", selected)
+    if plan["mode"] == "mid":
+        return
     evaluation = {
         "training": str(checkpoint),
         "base": str(base),

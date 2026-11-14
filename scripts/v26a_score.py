@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 
 from v20_score_g0 import collect_panel, rollout_metric
@@ -27,6 +28,14 @@ def checked_collection(collected, job):
 
 
 def pilot_gate(child, parent):
+    for row in (child, parent):
+        if (
+            not math.isfinite(row["value"])
+            or not 0 <= row["value"] <= 100
+            or type(row["empty"]) is not int
+            or not 0 <= row["empty"] <= 152
+        ):
+            raise ValueError("Require finite scores and valid empty counts")
     if (
         child["status"] != "MEASURED"
         or parent["status"] != "MEASURED"
@@ -35,6 +44,11 @@ def pilot_gate(child, parent):
         or child["stack"] != parent["stack"]
         or child["parent_plan_sha256"] != parent["plan_sha256"]
         or child.get("mode") != "pilot"
+        or parent["stack"]["controller"].get("date_table") is not True
+        or any(
+            parent["stack"]["controller"].get(k)
+            for k in ("recover_empty_search", "untranslated_fallback")
+        )
     ):
         raise ValueError("G1 needs its exact complete date-only parent comparison")
     score_pass = child["value"] >= parent["value"] - 1.0
@@ -114,7 +128,12 @@ def score(repo, job, root, evaluation_bundle, output, parent_score=None):
         raise ValueError("Require the exact A152 panel")
     for i in (0, 1):
         run = load(collected / f"p{i}/A152.run.json")
-        if run["status"] != "complete" or run["watchdog_seconds"] != 50:
+        if (
+            run["status"] != "complete"
+            or run["watchdog_seconds"] != 50
+            or run["samples"] != 76
+            or run["index"] != i
+        ):
             raise ValueError(
                 "A152 shard did not finish with the matched 50-second budget"
             )

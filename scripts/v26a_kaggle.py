@@ -233,6 +233,39 @@ def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
             launch / ("source-read/" + str(len(datasets))),
         )
         datasets.append(dataset)
+    kernels = [ref]
+    if plan.get("resume"):
+        resume = plan["resume"]
+        prior = next(c for c in claims if c["job"] == resume["parent_job"])
+        if (
+            prior["session"] != "V26A"
+            or prior["status"] != "done"
+            or prior["last_remote_status"] != "COMPLETE"
+        ):
+            raise ValueError("The G1 resume source is not complete and collected")
+        resume_ref = prior["kernel_slug"]
+        with api.build_kaggle_client() as client:
+            detail = metadata(client, {"kind": "kernels", "ref": resume_ref})
+        if (
+            not detail["isPrivate"]
+            or detail["currentVersionNumber"] != prior["notebook_version"]
+        ):
+            raise ValueError("The G1 resume source changed")
+        count = resume["next_position"]["sources_seen"]
+        name = f"fit/checkpoints/c{count:08d}/resume-receipt.json"
+        destination = launch / "source-read/resume"
+        destination.mkdir(parents=True, exist_ok=True)
+        paths, cursor = api.kernels_output(
+            resume_ref + "/" + str(prior["notebook_version"]),
+            str(destination),
+            file_pattern="^" + re.escape(name) + "$",
+            quiet=True,
+            force=False,
+            page_size=100,
+        )
+        if cursor or not any(sha(p) == resume["receipt_sha256"] for p in paths):
+            raise ValueError("Pinned exact-resume receipt cannot be read")
+        kernels.append(resume_ref)
     atomic_json(
         launch / "source-access.json",
         {
@@ -240,10 +273,11 @@ def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
             "actual_pinned_reads": True,
             "datasets": datasets,
             "kernel": ref,
+            "kernels": kernels,
             "weights_downloaded": False,
         },
     )
-    return datasets, [ref]
+    return datasets, kernels
 
 
 def stage_input(repo, api, metadata, principals, owner, plan, launch, files):
