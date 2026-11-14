@@ -40,6 +40,95 @@ def stage_order(stages):
     return list(seen)
 
 
+def attach_input_review(draft, versions, inputs):
+    """Close only the input items independently verified by the C supplement."""
+    if versions["status"] != "PASS_RECORDED_REMOTE_VERSION_AND_LOCAL_MEMBERSHIP":
+        raise ValueError("Remote resource review did not pass")
+    if inputs["status"] != "PASS_ORIGINAL_INPUT_BYTES_AND_G1_ANCESTRY":
+        raise ValueError("Original input review did not pass")
+    result = copy.deepcopy(draft)
+    stages = {s["id"]: s for s in result["stages"]}
+    f5 = stages[versions["job"]]
+    records = {r["url"].split("/versions/")[0]: r for r in versions["resources"]}
+    if len(records) != len(versions["resources"]) or len(records) != len(
+        f5["resources"]
+    ):
+        raise ValueError("Resource review membership changed")
+    for resource in f5["resources"]:
+        reviewed = records.pop(resource["url"].split("/versions/")[0])
+        selected = {
+            name: reviewed["files_sha256"][name] for name in reviewed["selected_files"]
+        }
+        if resource["files_sha256"] != selected:
+            raise ValueError("Reviewed resource bytes differ")
+        resource.update(
+            url=reviewed["url"],
+            revision=reviewed["revision"],
+            version_status=reviewed["version_status"],
+            instructions=(
+                "Use the recorded version and file hashes. C matched A's single-version "
+                "remote metadata to the original local upload and execution membership. "
+                "See receipts/f5-version-verification.json."
+            ),
+        )
+    for reviewed in inputs["stages"]:
+        stage = stages[reviewed["job"]]
+        if reviewed["exact_original_rows"] != reviewed["training_rows"]:
+            raise ValueError("Original input row comparison incomplete")
+        stage["input_review"] = {
+            "receipt": "receipts/i13-c2-input-verification.json",
+            "status": inputs["status"],
+            "expanded_files_verified": reviewed["files_verified"],
+            "training_rows_verified": reviewed["training_rows"],
+            "source_code_clearance": False,
+        }
+    closed = {
+        "F5 exact remote dataset versions from A; local membership is verified",
+        "F5 dataset resource versions and file membership from A",
+        "Original I13/C2 per-input leakage and provenance receipts from A",
+    }
+    result["unresolved_fields"] = [
+        f for f in result["unresolved_fields"] if f not in closed
+    ]
+    result["validation_scope"] = (
+        "Recorded model outputs, input byte membership and ancestry are verified. "
+        "Historical LLM source clearance and incomplete merge sources remain open. "
+        "This is a partial draft, not a reproduction run or image qualification."
+    )
+    return result
+
+
+def attach_partial_source_review(stage, directory, review):
+    """Require exact reviewed membership before describing a partial snapshot."""
+    if review["status"] != "BYTE_PINS_PASS_STRICT_SOURCE_SCAN_FAIL":
+        raise ValueError("Expected an unresolved strict source review")
+    pins = stage["source_files_sha256"]
+    blocked = {row["path"]: row["sha256"] for row in review["blocked_files"]}
+    if len(blocked) != len(review["blocked_files"]) or not blocked:
+        raise ValueError("Missing or duplicate blocked source membership")
+    if any(pins.get(name) != pin for name, pin in blocked.items()):
+        raise ValueError("Blocked source pins differ")
+    present = {}
+    for path in directory.rglob("*"):
+        if path.is_symlink():
+            raise ValueError("Source snapshot contains a symlink")
+        if path.is_file():
+            present[path.relative_to(directory).as_posix()] = digest(path)
+    expected = {name: pin for name, pin in pins.items() if name not in blocked}
+    if present != expected or len(present) != review["files_clear"]:
+        raise ValueError("Partial source membership differs from review")
+    if len(pins) != review["files_verified"]:
+        raise ValueError("Reviewed source count differs")
+    result = copy.deepcopy(stage)
+    result.update(
+        source_availability="partial_strict_clear_files_only",
+        included_source_files=len(present),
+        missing_source_files=sorted(blocked),
+        source_review_receipt="receipts/merge-source-verification.json",
+    )
+    return result
+
+
 def attach_executed_merge(draft, receipt, source_pins):
     """Bind measured merge metadata without clearing other dossier blockers."""
     result = copy.deepcopy(draft)
@@ -365,6 +454,20 @@ def build(dossier, supplement):
         if evidence["supplement_sha256"] != digest(merge_path):
             raise ValueError("Merge receipt changed since verification")
         draft = attach_executed_merge(draft, merge, evidence["source_files_sha256"])
+    versions = dossier / "receipts/f5-version-verification.json"
+    inputs = dossier / "receipts/i13-c2-input-verification.json"
+    if versions.exists() and inputs.exists():
+        draft = attach_input_review(draft, read(versions), read(inputs))
+    merge_review = dossier / "receipts/merge-source-verification.json"
+    if merge_review.exists():
+        review = read(merge_review)
+        stage = draft["stages"][-1]
+        directory = dossier / "stages" / stage["id"]
+        draft["stages"][-1] = attach_partial_source_review(stage, directory, review)
+        draft["unresolved_fields"].append(
+            f"Merge source clearance: {len(review['blocked_files'])} original files "
+            "withheld by the unchanged strict scanner"
+        )
     return draft
 
 

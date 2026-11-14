@@ -7,6 +7,8 @@ from pathlib import Path
 
 from dossier_manifest import (
     attach_executed_merge,
+    attach_input_review,
+    attach_partial_source_review,
     digest,
     index_dossier,
     source_pins,
@@ -15,6 +17,110 @@ from dossier_manifest import (
 
 
 class EvidenceIntegrityTests(unittest.TestCase):
+    def test_partial_source_review_rejects_changed_or_extra_bytes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            source = root / "allowed.py"
+            source.write_text("allowed = True\n")
+            stage = {
+                "source_files_sha256": {
+                    "allowed.py": digest(source),
+                    "withheld.py": "a" * 64,
+                }
+            }
+            review = {
+                "status": "BYTE_PINS_PASS_STRICT_SOURCE_SCAN_FAIL",
+                "files_clear": 1,
+                "files_verified": 2,
+                "blocked_files": [{"path": "withheld.py", "sha256": "a" * 64}],
+            }
+            result = attach_partial_source_review(stage, root, review)
+            self.assertEqual(result["missing_source_files"], ["withheld.py"])
+            self.assertNotIn("source_availability", stage)
+            source.write_text("changed = True\n")
+            with self.assertRaisesRegex(ValueError, "membership differs"):
+                attach_partial_source_review(stage, root, review)
+            source.write_text("allowed = True\n")
+            (root / "unexpected.py").write_text("extra = True\n")
+            with self.assertRaisesRegex(ValueError, "membership differs"):
+                attach_partial_source_review(stage, root, review)
+
+    def test_partial_source_review_rejects_foreign_blocked_pin(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            stage = {"source_files_sha256": {"blocked.py": "a" * 64}}
+            review = {
+                "status": "BYTE_PINS_PASS_STRICT_SOURCE_SCAN_FAIL",
+                "files_clear": 0,
+                "files_verified": 1,
+                "blocked_files": [{"path": "blocked.py", "sha256": "b" * 64}],
+            }
+            with self.assertRaisesRegex(ValueError, "Blocked source pins differ"):
+                attach_partial_source_review(stage, Path(tmp), review)
+
+    def test_input_closure_does_not_clear_historical_source_or_attachability(self):
+        draft = {
+            "status": "draft_incomplete_not_attachable",
+            "stages": [
+                {
+                    "id": "fit",
+                    "source_availability": "withheld",
+                    "resources": [
+                        {
+                            "url": "https://example.test/data",
+                            "files_sha256": {"payload": "pin"},
+                        }
+                    ],
+                }
+            ],
+            "unresolved_fields": [
+                "F5 exact remote dataset versions from A; local membership is verified",
+                "Original I13/C2 per-input leakage and provenance receipts from A",
+                "Historical source pending",
+            ],
+        }
+        versions = {
+            "status": "PASS_RECORDED_REMOTE_VERSION_AND_LOCAL_MEMBERSHIP",
+            "job": "fit",
+            "resources": [
+                {
+                    "url": "https://example.test/data/versions/1",
+                    "revision": "1",
+                    "version_status": "verified",
+                    "files_sha256": {"payload": "pin"},
+                    "selected_files": ["payload"],
+                }
+            ],
+        }
+        inputs = {
+            "status": "PASS_ORIGINAL_INPUT_BYTES_AND_G1_ANCESTRY",
+            "stages": [
+                {
+                    "job": "fit",
+                    "exact_original_rows": 3,
+                    "training_rows": 3,
+                    "files_verified": 2,
+                }
+            ],
+        }
+        result = attach_input_review(draft, versions, inputs)
+        self.assertEqual(result["status"], draft["status"])
+        self.assertEqual(result["unresolved_fields"], ["Historical source pending"])
+        self.assertEqual(result["stages"][0]["source_availability"], "withheld")
+        self.assertNotIn("revision", draft["stages"][0]["resources"][0])
+        versions["resources"][0]["files_sha256"]["unused"] = "extra"
+        selected = attach_input_review(draft, versions, inputs)
+        self.assertEqual(
+            selected["stages"][0]["resources"][0]["files_sha256"],
+            {"payload": "pin"},
+        )
+        versions["resources"][0]["selected_files"].append("unused")
+        with self.assertRaisesRegex(ValueError, "resource bytes"):
+            attach_input_review(draft, versions, inputs)
+        versions["resources"][0]["selected_files"].remove("unused")
+        versions["resources"][0]["files_sha256"]["payload"] = "different"
+        with self.assertRaisesRegex(ValueError, "resource bytes"):
+            attach_input_review(draft, versions, inputs)
+
     def merge_inputs(self):
         draft = {
             "status": "draft_incomplete_not_attachable",
