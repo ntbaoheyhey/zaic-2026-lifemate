@@ -1,0 +1,27 @@
+# Lane C release rehearsal
+
+Run from the existing lane C worktree. Point `LIFEMATE_DATA_ROOT` at the original train kit. The `outputs` symlink must resolve to the shared output directory. No models are downloaded or loaded and no Docker image/context is built.
+
+```sh
+bash work/c-rehearsal/rehearse.sh \
+  --context outputs/release/v24-solution1/context \
+  --directory outputs/handoff/v22/C/rehearsal-runs/s1-frozen-NEW
+```
+
+Use a new output directory each time. Repeat `--case` to run only affected cases. Fixtures use the train schema/runtime and invented task values. The 10-sample image fixture prepared by `prepare_tar_root.py` is separate and must not be added to an image.
+
+For B's explicitly requested pre-freeze source check, add `--source outputs/../.worktrees/ship` and use the old v22 context for settings. The source override reads B's worktree without changing it. It bypasses the sealed-source identity check, records source hashes, and cannot qualify a frozen context. Notebook import paths are rebound to the same source in memory.
+
+The real entrypoint, WAV reader, controller, ToolEnv, watchdog and durable writer execute. Stub acoustic feature extraction and model generation keep the run CPU-only. Context tests use reversible, controlled tokens with the actual release overflow reducer; they do not establish real tokenizer behavior or model quality. The script uses `nice -n 10`; it runs one case at a time with one model worker and single-threaded numerical libraries.
+
+Results and observations stay under the lane C handoff directory. A nonzero exit indicates at least one failed assertion. Keep original failed receipts, distinguish harness failures from product failures, and send confirmed product defects through `C2B.json` after a passing `c_check_no_public_leak.py` scan. Do not mark C21 complete until the frozen-source pass. Timeouts use the full production watchdog; the separate `hook_check.py` is only a one-second wiring check.
+
+Support checks:
+
+```sh
+C_REHEARSAL_CONTEXT=outputs/release/v22-solution1/context \
+C_REHEARSAL_SOURCE=outputs/../.worktrees/ship \
+  "$C_REHEARSAL_PYTHON" -m unittest discover -s work/c-rehearsal -p 'test_*.py'
+```
+
+Set `C_REHEARSAL_PYTHON` to an existing CPU Python environment with Torch and Transformers. The launcher otherwise locates the existing ASR environment relative to the shared output root. Public comparisons use `public_diff.py` and write only into `C/analysis-public`; their inputs never supply rehearsal fixtures or training examples.
