@@ -7,7 +7,12 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from r_task_review import inventory, requested_synthetic_view, train_visible
+from r_task_review import (
+    inventory,
+    reconstruct_synthetic_view,
+    requested_synthetic_view,
+    train_visible,
+)
 
 
 class TrainVisibleTests(unittest.TestCase):
@@ -82,6 +87,44 @@ class TrainVisibleTests(unittest.TestCase):
         self.assertEqual(expected["audio_text"], "noisy current")
         self.assertEqual(expected["history"][0]["audio_text"], "noisy past")
         self.assertEqual(original["audio_text"], "clean current")
+
+    def test_corrected_noisy_input_reconstructs_without_clean_fallback(self):
+        clean = {k: v for k, v in self.original.items() if k != "label"}
+        messages = self.noisy["messages"]
+        expected = requested_synthetic_view(clean, messages, "PREFIX:")
+        actual, wanted = reconstruct_synthetic_view(
+            expected, clean, messages, "noisy", "PREFIX:"
+        )
+        self.assertEqual(actual, wanted)
+        self.assertEqual(actual, expected)
+        self.assertEqual(clean["audio_text"], "clean current")
+
+    def test_legacy_clean_as_noisy_remains_a_quality_mismatch(self):
+        clean = {k: v for k, v in self.original.items() if k != "label"}
+        actual, wanted = reconstruct_synthetic_view(
+            clean, clean, self.noisy["messages"], "noisy", "PREFIX:"
+        )
+        self.assertEqual(actual, clean)
+        self.assertNotEqual(actual, wanted)
+
+    def test_rejects_mixed_or_unattributed_speech(self):
+        clean = {k: v for k, v in self.original.items() if k != "label"}
+        partial = copy.deepcopy(clean)
+        partial["audio_text"] = "noisy current"
+        for invalid in (partial, clean | {"audio_text": "unattributed"}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                reconstruct_synthetic_view(
+                    invalid, clean, self.noisy["messages"], "noisy", "PREFIX:"
+                )
+
+    def test_clean_and_unknown_view_cannot_accept_noisy_speech(self):
+        clean = {k: v for k, v in self.original.items() if k != "label"}
+        noisy = requested_synthetic_view(clean, self.noisy["messages"], "PREFIX:")
+        for view in ("clean", "unknown"):
+            with self.subTest(view=view), self.assertRaises(ValueError):
+                reconstruct_synthetic_view(
+                    noisy, clean, self.noisy["messages"], view, "PREFIX:"
+                )
 
 
 class InventoryTests(unittest.TestCase):

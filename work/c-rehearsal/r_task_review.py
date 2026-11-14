@@ -99,6 +99,21 @@ def requested_synthetic_view(visible, messages, prefix):
     return result
 
 
+def reconstruct_synthetic_view(actual, clean, messages, view, prefix):
+    """Accept exact permitted speech only; diagnose legacy clean-as-noisy rows."""
+    require(view in {"clean", "noisy"}, "Unknown synthetic view")
+    wanted = (
+        requested_synthetic_view(clean, messages, prefix) if view == "noisy" else clean
+    )
+    if actual == wanted:
+        return wanted, wanted
+    require(
+        view == "noisy" and actual == clean,
+        "Synthetic speech is not an exact permitted source view",
+    )
+    return clean, wanted
+
+
 def choose_audit(tasks, visible, labels, kind):
     ranked = sorted(
         tasks,
@@ -343,6 +358,13 @@ def main():
                 "id": sid,
                 **{k: fixture[k] for k in ("context", "history", "audio_text")},
             }
+            expect_visible, wanted = reconstruct_synthetic_view(
+                visible[sid],
+                expect_visible,
+                origin["messages"],
+                view,
+                "YÊU CẦU CUỐI CẦN THỰC HIỆN:\n",
+            )
             env = runtime.Session(sid, copy.deepcopy(fixture["environment"]), catalog)
             stage = fixture.get("meta", {}).get("environment_stage", "before_history")
             require(stage in {"before_history", "current"}, "Unknown fixture stage")
@@ -386,31 +408,24 @@ def main():
                 json.dumps(expect_visible, ensure_ascii=False, sort_keys=True) + "\n"
             ).encode()
         )
-        if args.kind == "synth" and view == "noisy":
-            prefix = "YÊU CẦU CUỐI CẦN THỰC HIỆN:\n"
-            wanted = requested_synthetic_view(
-                expect_visible, origin["messages"], prefix
+        if args.kind == "synth" and view == "noisy" and visible[sid] != wanted:
+            view_mismatches.append(
+                {
+                    "id": sid,
+                    "source_id": parent,
+                    "actual_visible_sha256": hashlib.sha256(
+                        json.dumps(
+                            visible[sid], sort_keys=True, ensure_ascii=False
+                        ).encode()
+                    ).hexdigest(),
+                    "expected_visible_sha256": hashlib.sha256(
+                        json.dumps(wanted, sort_keys=True, ensure_ascii=False).encode()
+                    ).hexdigest(),
+                    "current_text_differs": visible[sid]["audio_text"]
+                    != wanted["audio_text"],
+                    "history_differs": visible[sid]["history"] != wanted["history"],
+                }
             )
-            if visible[sid] != wanted:
-                view_mismatches.append(
-                    {
-                        "id": sid,
-                        "source_id": parent,
-                        "actual_visible_sha256": hashlib.sha256(
-                            json.dumps(
-                                visible[sid], sort_keys=True, ensure_ascii=False
-                            ).encode()
-                        ).hexdigest(),
-                        "expected_visible_sha256": hashlib.sha256(
-                            json.dumps(
-                                wanted, sort_keys=True, ensure_ascii=False
-                            ).encode()
-                        ).hexdigest(),
-                        "current_text_differs": visible[sid]["audio_text"]
-                        != wanted["audio_text"],
-                        "history_differs": visible[sid]["history"] != wanted["history"],
-                    }
-                )
         require(
             labels[sid] == expected_label,
             "Scoring label reconstruction differs: " + sid,

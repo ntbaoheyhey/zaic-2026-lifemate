@@ -83,3 +83,11 @@ For a pinned residual mining run, `hard_examples.py` additionally accepts
 `--previous-outcomes-sha256`. All four are required together. The residual source
 set must equal the original unobserved set and every previous outcome must remain
 unchanged. A changed job is accepted only for those explicitly registered sources.
+
+`r_task_review.py` reconstructs sampling inputs from their pinned train or
+invented sources and replays synthetic labels independently. Corrected noisy
+inputs must match every accepted user turn exactly. A legacy clean row declared
+noisy is retained only as a diagnosed quality failure; mixed or unattributed
+speech is rejected. Preserve old versions and compare the corrected manifest,
+labels, initial states and original quality exclusions before a new C26 verdict.
+This checks sampling inputs, not later sampled trajectories or RFT targets.
