@@ -109,6 +109,22 @@ class ToolCardsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate"):
             apply_tool_cards(self.tools, self.cards + self.cards[:1])
 
+    def test_absent_file_preserves_original_prompt_and_tools(self):
+        with tempfile.TemporaryDirectory() as folder:
+            option = {"path": str(Path(folder) / "absent.json"), "sha256": "0" * 64}
+            self.assertIsNone(load_tool_cards(option))
+            before, after = NativeBackend(["Done"]), NativeBackend(["Done"])
+            run_agent(item(), CATALOG, FakeEnv(), before)
+            run_agent(item(), CATALOG, FakeEnv(), after, tool_cards=option)
+            self.assertEqual(before.messages, after.messages)
+            self.assertEqual(before.tools, after.tools)
+            target = {"role": "assistant", "content": "Done"}
+            control = render_pair(before.messages[0], target, before.tools[0], Tokenizer())
+            absent = render_pair(
+                after.messages[0], target, after.tools[0], Tokenizer(), tool_cards=option
+            )
+            assert_render_parity(control, absent)
+
     def test_overflow_removes_largest_card_first_with_generation_reserve(self):
         self.cards[0]["text"] = "x" * 300
         self.cards[1]["text"] = "y" * 30

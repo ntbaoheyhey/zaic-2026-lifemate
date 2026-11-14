@@ -60,7 +60,12 @@ def load_tool_cards(option):
         return None
     if not isinstance(option, dict) or set(option) != {"path", "sha256"}:
         raise ValueError("tool_cards must contain exactly path and sha256")
-    data = Path(option["path"]).read_bytes()
+    try:
+        data = Path(option["path"]).read_bytes()
+    except FileNotFoundError:
+        # Optional documentation must not disable an otherwise valid agent.
+        # A present file with a wrong pin is still rejected below.
+        return None
     if hashlib.sha256(data).hexdigest() != option["sha256"]:
         raise ValueError("Tool-cards file differs from its SHA256 pin")
     document = json.loads(data)
