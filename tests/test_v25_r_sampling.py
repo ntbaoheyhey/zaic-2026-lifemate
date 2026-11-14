@@ -12,7 +12,13 @@ from v22_jobs import digest
 from v23_synth_hold import encoded
 from v25_r_rollouts import inference_rows, ordered_tasks, validate_plan
 from v25_r_score import classify, summarize, trajectory_length
-from v25_r_tasks import noisy_visible, select_synthetic, write_bundle
+from v25_r_tasks import (
+    noisy_visible,
+    quality_eligible,
+    select_synthetic,
+    synthetic_view,
+    write_bundle,
+)
 from v25_sampling import rollout_seed, sampling_options
 
 
@@ -99,6 +105,49 @@ class RewardSamplingTests(unittest.TestCase):
         self.assertEqual(counts, {"a": 3, "b": 3, "c": 3})
         with self.assertRaises(ValueError):
             select_synthetic(rows, {"unobserved_unknown"}, 9)
+
+    def test_synthetic_noisy_fixture_uses_accepted_speech_and_keeps_labels(self):
+        row = {
+            "id": "invented:noisy",
+            "parent_id": "invented",
+            "messages": [
+                {"role": "user", "content": "heard earlier"},
+                {"role": "assistant", "content": "Done."},
+                {"role": "user", "content": CURRENT_PREFIX + "heard current"},
+            ],
+            "validation_row": {
+                "context": {},
+                "history": [
+                    {"role": "user", "audio_text": "clean earlier"},
+                    {"role": "assistant", "text": "Done."},
+                ],
+                "audio_text": "clean current",
+                "label": {"tool_calls": [{"name": "invented.read", "arguments": {}}]},
+                "environment": {"invented": {"items": []}},
+                "state_hash_final": "unchanged",
+            },
+        }
+        before = copy.deepcopy(row)
+        changed = synthetic_view(row)
+        fixture = changed["validation_row"]
+        self.assertEqual(fixture["audio_text"], "heard current")
+        self.assertEqual(fixture["history"][0]["audio_text"], "heard earlier")
+        for key in ("context", "label", "environment", "state_hash_final"):
+            self.assertEqual(fixture[key], before["validation_row"][key])
+        self.assertEqual(row, before)
+        row["messages"][-1]["content"] = "missing required prefix"
+        with self.assertRaises(ValueError):
+            synthetic_view(row)
+
+    def test_quality_exclusions_remove_bad_views_or_whole_source_groups(self):
+        clean = {"id": "invented", "parent_id": "invented"}
+        noisy = {**clean, "id": "invented:noisy"}
+        self.assertTrue(quality_eligible(clean, {"invented:noisy"}))
+        self.assertFalse(quality_eligible(noisy, {"invented:noisy"}))
+        self.assertFalse(quality_eligible(noisy, {"invented"}))
+        self.assertFalse(quality_eligible(clean, {"invented"}))
+        with self.assertRaises(ValueError):
+            quality_eligible({**clean, "parent_id": "public_invented"}, set())
 
     def test_tasks_have_disjoint_gpu_shards_and_labels_remain_outside_bundle(self):
         with tempfile.TemporaryDirectory() as directory:

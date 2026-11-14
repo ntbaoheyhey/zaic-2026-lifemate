@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
@@ -37,6 +38,22 @@ def noisy_visible(original, noisy):
         turn["audio_text"] = text
     validate_visible([result])
     return result
+
+
+def synthetic_view(row):
+    """Replay unchanged labels while showing the accepted view's actual speech."""
+    result = copy.deepcopy(row)
+    fixture = result["validation_row"]
+    visible = noisy_visible({**fixture, "id": row["parent_id"]}, row)
+    fixture.update({k: visible[k] for k in ("history", "audio_text")})
+    return result
+
+
+def quality_eligible(row, excluded):
+    identities = (row["id"], row["parent_id"])
+    if any(s.startswith(("public_", "private_")) for s in identities):
+        raise ValueError("Test sources cannot enter synthetic R sampling")
+    return not any(s in excluded for s in identities)
 
 
 def write_bundle(output, files, labels, tasks, hashes, source_pins, kind):
@@ -194,6 +211,10 @@ def synth(repo, output):
     manifest = json.loads((mining / "manifest.json").read_text())
     request = json.loads((bus / "A2C.json").read_text())["hard_example_run"]
     hard = json.loads((bus / "C2D.json").read_text())["hard_examples"]
+    exclusions = json.loads((bus / "C2A.json").read_text()).get(
+        "synth_quality_exclusions", {}
+    )
+    excluded = set(exclusions.get("row_ids", []))
     if (
         sha(mining / "manifest.json") != request["manifest_sha256"]
         or sha(repo / hard["path"]) != hard["sha256"]
@@ -205,7 +226,7 @@ def synth(repo, output):
         values = read_jsonl(mining / f"p{shard['index']}" / "sources.jsonl")
         if [r["id"] for r in values] != shard["ids"]:
             raise ValueError("Mining source order changed")
-        clean.extend(values)
+        clean.extend(r for r in values if quality_eligible(r, excluded))
     hard_rows = read_jsonl(repo / hard["path"])
     hard_ids = {r["id"] for r in hard_rows}
     indexed = {r["id"]: r for r in clean}
@@ -214,7 +235,7 @@ def synth(repo, output):
     selected = select_synthetic(clean, hard_ids)
     parents = {r["parent_id"] for r in selected}
     data = json.loads((bus / "datasets.json").read_text())
-    noisy, batch_pins = {}, {}
+    noisy, batch_pins, removed_noise = {}, {}, []
     selected_by_id = {r["id"]: r for r in selected}
     matched = set()
     for batch in data["synth_batches"]:
@@ -235,6 +256,9 @@ def synth(repo, output):
                         )
                     matched.add(row["id"])
                 if row["parent_id"] in parents and view_name(row) != "clean":
+                    if not quality_eligible(row, excluded):
+                        removed_noise.append(row["id"])
+                        continue
                     if row["parent_id"] in noisy:
                         raise ValueError("Ambiguous synthetic noise view")
                     noisy[row["parent_id"]] = row
@@ -246,7 +270,7 @@ def synth(repo, output):
             [noisy[row["parent_id"]]] if row["parent_id"] in noisy else []
         )
         for variant in candidates:
-            variants.append(variant)
+            variants.append(synthetic_view(variant))
             meta = variant["validation_row"]["meta"]
             tasks.append(
                 {
@@ -273,6 +297,11 @@ def synth(repo, output):
             "hard_examples": hard["sha256"],
             "mining_manifest": sha(mining / "manifest.json"),
             "batches": batch_pins,
+            "quality_exclusions_sha256": hashlib.sha256(
+                encoded(exclusions)
+            ).hexdigest(),
+            "excluded_noise_ids": sorted(removed_noise),
+            "speech_source": "Accepted messages for every user turn, in both views",
         },
         "synth",
     )
