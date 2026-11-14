@@ -1,9 +1,13 @@
 import hashlib
+import importlib.util
 import json
 import shutil
+import sys
 import tempfile
+import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from v22_resume import locate_resume
 from v22_training import fingerprint, sha
@@ -79,6 +83,27 @@ class FlattenedResumeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "one retained"):
             self.restore()
         self.assertFalse(self.destination.exists())
+
+    def test_original_trainer_without_transition_helper_restores_exact_state(self):
+        legacy = types.ModuleType("v22_training")
+        legacy.fingerprint = fingerprint
+        legacy.sha = sha
+        source = Path(__file__).resolve().parents[1] / "scripts/v22_resume.py"
+        spec = importlib.util.spec_from_file_location("legacy_resume_loader", source)
+        loader = importlib.util.module_from_spec(spec)
+        with mock.patch.dict(sys.modules, {"v22_training": legacy}):
+            spec.loader.exec_module(loader)
+            restored = loader.locate_resume(
+                self.inputs,
+                self.contract,
+                self.config,
+                flat_destination=self.destination,
+            )
+            for name, content in self.payloads.items():
+                self.assertEqual((restored / name).read_bytes(), content)
+            self.config["pool_pins"]["train"] = "changed"
+            with self.assertRaisesRegex(ValueError, "same arm"):
+                loader.locate_resume(restored, self.contract, self.config)
 
     def test_flat_restore_preserves_containment_and_training_pins(self):
         with self.assertRaisesRegex(ValueError, "outside immutable"):
