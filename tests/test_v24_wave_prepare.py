@@ -11,6 +11,7 @@ from unittest.mock import patch
 from v22_assets import expand_assets
 from v22_jobs import digest
 from v22_training import fingerprint, sha
+from v24_public_final import final_spec
 from v24_resample import selected_groups
 from v24_wave_prepare import final_parent, prepare
 
@@ -33,7 +34,15 @@ class WavePreparationTests(unittest.TestCase):
             path.write_text(json.dumps(value))
 
         write("fit/latest.json", {**position, "checkpoint": "c00003007"})
-        write(prefix + "training.json", {"state": state})
+        write(
+            prefix + "training.json",
+            {
+                "state": state,
+                "adapter_sha256": {"adapter_model.safetensors": "remote-only-adapter"},
+            },
+        )
+        write(prefix + "input-provenance.json", {"job": parent["job"]})
+        write("fit/input-provenance.json", {"job": parent["job"]})
         pins = {
             "training.json": sha(root / prefix / "training.json"),
             "adapter/adapter_model.safetensors": "remote-only-adapter",
@@ -69,7 +78,10 @@ class WavePreparationTests(unittest.TestCase):
 
     def test_incomplete_or_wrong_parent_cannot_launch_a_child(self):
         for options in ({"final": False}, {"optimizer": False}):
-            with self.subTest(options=options), tempfile.TemporaryDirectory() as directory:
+            with (
+                self.subTest(options=options),
+                tempfile.TemporaryDirectory() as directory,
+            ):
                 parent, _ = self.fixture(Path(directory), **options)
                 with self.assertRaisesRegex(ValueError, "exact final"):
                     final_parent(parent, directory)
@@ -78,6 +90,27 @@ class WavePreparationTests(unittest.TestCase):
             parent["job"] = "different-parent"
             with self.assertRaisesRegex(ValueError, "terminal parent"):
                 final_parent(parent, directory)
+
+    def test_public_selects_exact_final_and_checks_its_provenance(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            parent, _ = self.fixture(root)
+            parent["config"].update(
+                job=parent["job"], evaluation_spec={"controller": {"max_turns": 12}}
+            )
+            parent["config"]["arm"]["datasets"] = {}
+            # Re-pin the recipe after completing this test's inference config.
+            parent, _ = self.fixture(root, config=parent["config"])
+            selection, spec = final_spec(parent, root, {"model.safetensors": "asr"})
+            self.assertEqual(selection["sources_seen"], 3007)
+            self.assertEqual(
+                spec["checkpoint_record"], "checkpoints/c00003007/training.json"
+            )
+            self.assertEqual(spec["alpha"], 1)
+            self.assertEqual(spec["asr_sha256"], {"model.safetensors": "asr"})
+            (root / "fit/checkpoints/c00003007/input-provenance.json").write_text("{}")
+            with self.assertRaisesRegex(ValueError, "provenance differs"):
+                final_spec(parent, root, {"model.safetensors": "asr"})
 
     def test_resample_keeps_clean_noisy_groups_and_honors_exclusions(self):
         rows = [
@@ -160,9 +193,7 @@ class WavePreparationTests(unittest.TestCase):
                 "v24_wave_prepare.accepted_hold_assets",
                 return_value={"synth-hold/manifest.json": b"{}\n"},
             ):
-                prepare(
-                    root, plan_path, collected, shared, output, "F5-c", sources=720
-                )
+                prepare(root, plan_path, collected, shared, output, "F5-c", sources=720)
             child = expand_assets(
                 json.loads((output / "plan.local.json").read_text()), shared
             )
