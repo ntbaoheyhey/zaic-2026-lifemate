@@ -74,6 +74,23 @@ class ContinuationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "cursor"):
             continuation(self.plan, self.root, "repeated-sources")
 
+    def test_larger_segment_request_still_respects_legacy_pilot_budget(self):
+        self.plan["pilot_continuation"] = {
+            "segment_seconds": 39600,
+            "pilot_elapsed_seconds": 2000,
+        }
+        atomic_json(self.root / "wall-result.json", {"elapsed_seconds": 200})
+        result = continuation(self.plan, self.root, "next", segment_seconds=14 * 3600)
+        self.assertEqual(result["hard_wall_seconds"], 37400)
+        self.assertEqual(
+            result["pilot_continuation"]["continuation_elapsed_seconds"], 200
+        )
+
+    def test_invalid_segment_caps_are_rejected(self):
+        for seconds in (True, 0, -1, 14 * 3600 + 1, 39600.5, float("nan")):
+            with self.subTest(seconds=seconds), self.assertRaises(ValueError):
+                continuation(self.plan, self.root, "next", segment_seconds=seconds)
+
     def test_shared_input_can_prepare_the_next_segment_without_old_staging(self):
         worker = b"pass\n"
         payloads = {"scripts/v22_worker.py": worker, "pools/GOLD_DEV.jsonl": b"{}\n"}
