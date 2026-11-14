@@ -34,12 +34,17 @@ REF = [
 def public_files(text):
     files = set()
     for line in text.splitlines():
-        for name in re.findall(r"(?:outputs/public/)?[\w.-]+\.jsonl", line):
+        for name in re.findall(
+            r"(?<![\w./-])(?:(?:outputs/public|work)/[\w./-]+\.jsonl|[\w.-]+\.jsonl)",
+            line,
+        ):
             path = (
                 Path(name)
-                if name.startswith("outputs/")
+                if name.startswith(("outputs/public/", "work/"))
                 else Path("outputs/public") / name
             )
+            if ".." in path.parts:
+                continue
             # Historical prose can abbreviate a filename; only table cells are
             # tracked when a literal path does not exist.
             if path.exists() or line.lstrip().startswith("|"):

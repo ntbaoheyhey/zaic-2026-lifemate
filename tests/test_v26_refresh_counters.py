@@ -7,7 +7,12 @@ from pathlib import Path
 from unittest.mock import patch
 
 from scripts.v26_counters import digest
-from scripts.v26_refresh_counters import source_traces, update_bus
+from scripts.v26_refresh_counters import (
+    BASELINE,
+    public_files,
+    source_traces,
+    update_bus,
+)
 
 
 class RefreshTests(unittest.TestCase):
@@ -35,6 +40,33 @@ class RefreshTests(unittest.TestCase):
             ],
         }
         self.public.with_suffix(".validation.json").write_text(json.dumps(value))
+
+    def test_public_discovery_keeps_staged_and_nested_paths(self):
+        staged = Path("work/invented/public/measurement/public.jsonl")
+        nested = Path("outputs/public/review/invented.jsonl")
+        legacy = Path("outputs/public/legacy.jsonl")
+        existing = {staged, nested, legacy}
+        text = (
+            f"Candidate remains under {staged}; no delivery requested.\n"
+            f"| {nested} | measured |\n"
+            "| legacy.jsonl | historical |\n"
+            "unrelated.jsonl is an example, not a measured file.\n"
+        )
+        with patch.object(Path, "exists", lambda path: path in existing):
+            self.assertEqual(set(public_files(text)), existing | {BASELINE})
+
+    def test_public_discovery_rejects_escaping_paths(self):
+        text = (
+            "| /work/invented/absolute.jsonl | invalid |\n"
+            "| work/../outside.jsonl | invalid |\n"
+            "| outputs/public/../outside.jsonl | invalid |\n"
+            "| missing.jsonl | historical |\n"
+        )
+        with patch.object(Path, "exists", return_value=False):
+            self.assertEqual(
+                set(public_files(text)),
+                {BASELINE, Path("outputs/public/missing.jsonl")},
+            )
 
     def test_pinned_receipt_and_tampered_public(self):
         self.receipt()
