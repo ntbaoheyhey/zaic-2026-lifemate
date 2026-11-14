@@ -53,7 +53,7 @@ def evaluate(config, checkpoint, panel, cards, destination):
 
     install()
     bundle, rows, manifest = panel_rows(config, panel)
-    spec = checkpoint_spec(config, checkpoint)
+    spec = config.get("fixed_fit_spec") or checkpoint_spec(config, checkpoint)
     runtime = runtime_config(
         {**spec["controller"], "timeout": 50}, measurement_budget=True
     )

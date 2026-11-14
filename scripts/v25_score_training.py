@@ -125,6 +125,56 @@ def score_group(config, scoring, predictions, group, output):
     atomic_json(output, result)
 
 
+def local_panels(plan, preflight, launch, shared_inputs, predictions, output):
+    config = dict(plan["config"])
+    local = preflight["local_scoring_sha256"]
+    for name, pin in local.items():
+        if Path(name).is_absolute() or ".." in Path(name).parts:
+            raise ValueError("Local label path escapes its root")
+        if sha(launch / "scoring-local" / name) != pin:
+            raise ValueError("Local scoring labels changed")
+    output.mkdir(parents=True)
+    measurements = {"on": {}, "off": {}}
+    with tempfile.TemporaryDirectory(prefix="lifemate-v25-score-") as directory:
+        stage = Path(directory)
+        for name, raw in evaluation_payloads(plan, shared_inputs).items():
+            path = stage / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(raw)
+        config.update(
+            evaluation_bundle=str(stage / "g1-evaluation"),
+            synth_hold_bundle=str(stage / "synth-hold"),
+        )
+        atomic_json(stage / "config.json", config)
+        for group, labels in (
+            ("train", "scoring/gold.jsonl"),
+            ("synth", "synth-hold/scoring.jsonl"),
+        ):
+            destination = output / (group + ".json")
+            subprocess.run(
+                [
+                    sys.executable,
+                    str(Path(__file__).resolve()),
+                    "group",
+                    "--config",
+                    str(stage / "config.json"),
+                    "--scoring",
+                    str(launch / "scoring-local" / labels),
+                    "--predictions",
+                    str(predictions),
+                    "--group",
+                    group,
+                    "--output",
+                    str(destination),
+                ],
+                check=True,
+            )
+            rows = json.loads(destination.read_text())
+            for cards, values in measurements.items():
+                values.update(rows[cards])
+    return measurements
+
+
 def score(launch, shared_inputs, collected, output, parent_report=None):
     if output.exists():
         raise ValueError("Preserve the existing checkpoint measurement")
@@ -174,50 +224,9 @@ def score(launch, shared_inputs, collected, output, parent_report=None):
             )
         parent = parent_data["panels"]["off"]["A152"]
     local = preflight["local_scoring_sha256"]
-    for name, pin in local.items():
-        if Path(name).is_absolute() or ".." in Path(name).parts:
-            raise ValueError("Local label path escapes its root")
-        if sha(launch / "scoring-local" / name) != pin:
-            raise ValueError("Local scoring labels changed")
-    output.mkdir(parents=True)
-    measurements = {"on": {}, "off": {}}
-    with tempfile.TemporaryDirectory(prefix="lifemate-v25-score-") as directory:
-        stage = Path(directory)
-        for name, raw in evaluation_payloads(plan, shared_inputs).items():
-            path = stage / name
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_bytes(raw)
-        config.update(
-            evaluation_bundle=str(stage / "g1-evaluation"),
-            synth_hold_bundle=str(stage / "synth-hold"),
-        )
-        atomic_json(stage / "config.json", config)
-        for group, labels in (
-            ("train", "scoring/gold.jsonl"),
-            ("synth", "synth-hold/scoring.jsonl"),
-        ):
-            destination = output / (group + ".json")
-            subprocess.run(
-                [
-                    sys.executable,
-                    str(Path(__file__).resolve()),
-                    "group",
-                    "--config",
-                    str(stage / "config.json"),
-                    "--scoring",
-                    str(launch / "scoring-local" / labels),
-                    "--predictions",
-                    str(work / "predictions" / latest),
-                    "--group",
-                    group,
-                    "--output",
-                    str(destination),
-                ],
-                check=True,
-            )
-            rows = json.loads(destination.read_text())
-            for cards, values in measurements.items():
-                values.update(rows[cards])
+    measurements = local_panels(
+        plan, preflight, launch, shared_inputs, work / "predictions" / latest, output
+    )
     verdict = kb_verdicts(measurements, parent, nonfinite=nonfinite_alarm(work))
     result = {
         "job": plan["job"],
@@ -240,6 +249,71 @@ def score(launch, shared_inputs, collected, output, parent_report=None):
     return result
 
 
+def kp2_verdict(panels):
+    names = ("A152", "H20", "SYNTH_HOLD")
+    if any(
+        not panels.get(cards, {}).get(name, {}).get("complete")
+        for cards in ("on", "off")
+        for name in names
+    ):
+        return {"status": "INCOMPLETE", "value": None}
+    child, parent = panels["on"], panels["off"]
+    checks = {
+        "audio": child["A152"]["value"] >= parent["A152"]["value"] - 1,
+        "synth_hold": child["SYNTH_HOLD"]["value"] >= parent["SYNTH_HOLD"]["value"] - 1,
+        "empty": child["A152"]["empty"] <= parent["A152"]["empty"] + 3,
+        "no_new_timeouts": all(
+            child[p]["timeouts"] <= parent[p]["timeouts"] for p in names
+        ),
+    }
+    return {
+        "status": "COMPLETE",
+        "value": "pass" if all(checks.values()) else "fail",
+        "checks": checks,
+    }
+
+
+def score_parent(launch, shared_inputs, collected, output):
+    from v25_parent_eval import validate_plan
+
+    plan = json.loads((launch / "plan.local.json").read_text())
+    preflight = json.loads((launch / "cpu-preflight.json").read_text())
+    if output.exists() or sha(launch / "plan.local.json") != preflight["plan_sha256"]:
+        raise ValueError("Preserve measurements and require the sealed parent plan")
+    validate_plan(plan)
+    provenance = json.loads((collected / "input-provenance.json").read_text())
+    for key, expected in {
+        "job": plan["job"],
+        "file_pins": plan["pins"],
+        "fit_spec": plan["config"]["fixed_fit_spec"],
+        "tool_cards": plan["tool_cards"],
+        "training": False,
+        "evaluation_labels_uploaded": False,
+        "final_states_uploaded": False,
+    }.items():
+        if provenance.get(key) != expected:
+            raise ValueError("Remote parent provenance differs: " + key)
+    panels = local_panels(
+        plan, preflight, launch, shared_inputs, collected / "predictions", output
+    )
+    result = {
+        "job": plan["job"],
+        "checkpoint": "F5-c1646",
+        "arm": "K-P2",
+        "panels": panels,
+        "verdict": kp2_verdict(panels),
+        "complete": all(p["complete"] for v in panels.values() for p in v.values()),
+        "measurement_contract": measurement_contract(plan["config"]),
+        "plan_sha256": preflight["plan_sha256"],
+        "cards_sha256": plan["tool_cards"]["sha256"],
+        "local_scoring_sha256": preflight["local_scoring_sha256"],
+        "score_on": "Mac CPU",
+        "weights_downloaded": False,
+    }
+    atomic_json(output / "report.json", result)
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_subparsers(dest="mode", required=True)
@@ -247,13 +321,19 @@ def main():
     for name in ("launch", "shared-inputs", "collected", "output"):
         measure.add_argument("--" + name, type=Path, required=True)
     measure.add_argument("--parent-report", type=Path)
+    parent = modes.add_parser("parent")
+    for name in ("launch", "shared-inputs", "collected", "output"):
+        parent.add_argument("--" + name, type=Path, required=True)
     group = modes.add_parser("group")
     for name in ("config", "scoring", "predictions", "output"):
         group.add_argument("--" + name, type=Path, required=True)
     group.add_argument("--group", choices=("train", "synth"), required=True)
     args = vars(parser.parse_args())
-    if args.pop("mode") == "score":
+    mode = args.pop("mode")
+    if mode == "score":
         print(json.dumps(score(**args)))
+    elif mode == "parent":
+        print(json.dumps(score_parent(**args)))
     else:
         args["config"] = json.loads(args["config"].read_text())
         score_group(**args)
