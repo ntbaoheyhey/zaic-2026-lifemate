@@ -50,12 +50,26 @@ def validate(plan):
     ):
         raise ValueError("Require the exact C-approved bounded G1 training contract")
     if plan["mode"] == "pilot":
-        retry = plan.get("setup_retry", {})
+        retry = plan.get("setup_retry", plan.get("oom_retry", {}))
+        oom = "oom_retry" in plan
+        retry_sources_valid = (
+            (
+                type(retry.get("trained_sources")) is int
+                and 0 <= retry["trained_sources"] < 360
+                and retry.get("failure_kind") == "cuda_oom_before_first_checkpoint"
+                and retry.get("restart_from_original_parent") is True
+            )
+            if oom
+            else retry.get("trained_sources") == 0
+        )
+        if "setup_retry" in plan and oom:
+            raise ValueError("A pilot retry must name one diagnosed failure")
         if plan.get("resume") or (
-            config.get("charged_seconds", 0)
+            (config.get("charged_seconds", 0) or retry or oom)
             and (
-                retry.get("charged_seconds") != config["charged_seconds"]
-                or retry.get("trained_sources") != 0
+                config.get("charged_seconds", 0) <= 0
+                or retry.get("charged_seconds") != config["charged_seconds"]
+                or not retry_sources_valid
                 or retry.get("training_sha256") != config["pool_pins"]["G1_MIX"]
                 or retry.get("init_spec") != plan["init_spec"]
                 or not retry.get("collection_sha256")
@@ -122,6 +136,20 @@ def segment_eligible(result, mode):
             state["sources_seen"] == 1440 and result["stop"] == "segment-source-limit"
         )
     return result["stop"] == "epochs-complete" and state["epoch"] == 1
+
+
+def training_environment(stage):
+    """Retain the parent's allocator policy for variable-length G1 rows."""
+    stage = Path(stage)
+    return dict(
+        os.environ,
+        PYTHONPATH=str(stage / "scripts") + os.pathsep + str(stage / "src"),
+        HF_HUB_OFFLINE="1",
+        TRANSFORMERS_OFFLINE="1",
+        TOKENIZERS_PARALLELISM="false",
+        PYTHONDONTWRITEBYTECODE="1",
+        PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
+    )
 
 
 def run(plan):
@@ -222,14 +250,7 @@ def run(plan):
         if plan.get("resume")
         else None
     )
-    env = dict(
-        os.environ,
-        PYTHONPATH=str(stage / "scripts") + os.pathsep + str(stage / "src"),
-        HF_HUB_OFFLINE="1",
-        TRANSFORMERS_OFFLINE="1",
-        TOKENIZERS_PARALLELISM="false",
-        PYTHONDONTWRITEBYTECODE="1",
-    )
+    env = training_environment(stage)
     remaining = deadline - time.monotonic() - (180 if plan["mode"] == "mid" else 4000)
     if remaining <= 300:
         raise ValueError("Insufficient segment time after setup")
