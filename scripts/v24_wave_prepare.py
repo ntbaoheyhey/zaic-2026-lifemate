@@ -127,6 +127,8 @@ def prepare(
             raise ValueError("Synthetic waves require a reviewed resample")
         resample = Path(resample)
         report = json.loads((resample / "report.json").read_text())
+        if report.get("hard_examples") and wave != "W2b":
+            raise ValueError("Hard-example resamples are reserved for W2b")
         if (
             report["status"] != "PASS"
             or report["rendered_examples"] != 5
@@ -160,6 +162,8 @@ def prepare(
         child["pools"]["SYNTH"] = "pools/SYNTH.jsonl"
         child["synth_batch_snapshot"] = report["batches"]
         child["synth_resample_report_sha256"] = file_sha(resample / "report.json")
+        if report.get("hard_examples"):
+            child["hard_example_pack"] = copy.deepcopy(report["hard_examples"])
     if not child.get("synth_hold_bundle"):
         data = json.loads((repo / "outputs/handoff/v22/datasets.json").read_text())
         batch = data["synth_batches"][0]

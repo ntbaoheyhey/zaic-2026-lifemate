@@ -282,6 +282,21 @@ class WavePreparationTests(unittest.TestCase):
                         "F5-c",
                         checkpoint="c00003007",
                     )
+                hard_resample = root / "hard-resample"
+                hard_resample.mkdir()
+                (hard_resample / "report.json").write_text(
+                    json.dumps({"hard_examples": {"rows": 1}})
+                )
+                with self.assertRaisesRegex(ValueError, "reserved for W2b"):
+                    prepare(
+                        root,
+                        plan_path,
+                        collected,
+                        shared,
+                        root / "wrong-wave",
+                        "F5-S50",
+                        resample=hard_resample,
+                    )
             sealed = json.loads((w2b / "plan.local.json").read_text())
             self.assertEqual(sealed["hard_wall_seconds"], 37800)
             self.assertEqual(sealed["finish_by"], "2026-11-15T23:00:00+07:00")
