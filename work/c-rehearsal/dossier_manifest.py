@@ -207,9 +207,16 @@ def build(dossier, supplement):
         }
     )
     for resource in f5["resources"]:
-        resource["instructions"] = (
-            "OPEN: A must provide the original dataset version and file membership; retain the asset hashes without guessing membership."
-        )
+        if resource.get("membership_status") == "verified_local_upload_and_runtime":
+            resource["instructions"] = (
+                "Local upload membership and executed input hashes are verified in "
+                "receipts/f5-resource-membership.json. The exact remote dataset "
+                "version remains OPEN; do not select the latest version by default."
+            )
+        else:
+            resource["instructions"] = (
+                "OPEN: A must provide the original dataset version and file membership; retain the asset hashes without guessing membership."
+            )
     stages.extend(asr_stages(dossier, supplement))
     stage_order(stages)
     return {
@@ -220,7 +227,14 @@ def build(dossier, supplement):
         "stages": stages,
         "unresolved_fields": [
             "inference_files_sha256.llm: exact frozen F5 merge outputs from B",
-            "F5 dataset resource versions and file membership from A",
+            (
+                "F5 exact remote dataset versions from A; local membership is verified"
+                if all(
+                    r.get("membership_status") == "verified_local_upload_and_runtime"
+                    for r in f5["resources"]
+                )
+                else "F5 dataset resource versions and file membership from A"
+            ),
             "Seven LLM stage source directories withheld pending unchanged strict guard",
             "Original I13/C2 per-input leakage and provenance receipts from A",
         ],

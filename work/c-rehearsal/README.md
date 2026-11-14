@@ -71,3 +71,15 @@ tests cover these cases and preserve count-only reporting of suspected secrets.
 Layer overlays use a path tree so adding files does not repeatedly scan the
 entire image inventory. Whiteouts still remove only older-layer content; deleted
 bytes remain in the separate all-layer scan for secrets, data and extra weights.
+
+`resource_membership.py` verifies a local upload inventory against the staged
+dataset files, sealed notebook pins and executed input provenance. It expands
+selected assets only in memory and exports hashes and counts. Its success does
+not supply a remote version number, clear source provenance, or approve training.
+Keep unresolved versions explicit in the dossier.
+
+For a pinned residual mining run, `hard_examples.py` additionally accepts
+`--residual-manifest`, `--residual-manifest-sha256`, `--previous-outcomes` and
+`--previous-outcomes-sha256`. All four are required together. The residual source
+set must equal the original unobserved set and every previous outcome must remain
+unchanged. A changed job is accepted only for those explicitly registered sources.
