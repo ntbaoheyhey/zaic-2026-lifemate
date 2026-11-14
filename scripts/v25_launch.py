@@ -31,14 +31,24 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def released(bus, account):
-    if account not in {"acc5", "acc7", "acc9", "acc14", "acc16"}:
+def released(bus, account, *, deadline=None, at=None):
+    if not re.fullmatch(r"acc[1-9][0-9]*", account) or account == "acc13":
         raise ValueError("Account is outside lane D's allocation")
     rows = load(bus / "A2D.json")["released_to_D"]
-    if sum(row["account"] == account for row in rows) != 1:
+    matches = [row for row in rows if row["account"] == account]
+    if len(matches) != 1:
         raise ValueError("Require A's explicit account release before account use")
     if account in {r["account"] for r in load(bus / "D2A.json")["released_to_A"]}:
         raise ValueError("D already returned this account")
+    until = matches[0].get("available_until")
+    if until is not None:
+        expires = datetime.fromisoformat(until)
+        stamp = at or datetime.now().astimezone()
+        end = datetime.fromisoformat(deadline) if deadline is not None else stamp
+        if any(value.tzinfo is None for value in (expires, stamp, end)):
+            raise ValueError("Account loan times must include a timezone")
+        if stamp >= expires or end > expires:
+            raise ValueError("Account loan expires before the requested deadline")
 
 
 def sealed(launch):
@@ -428,7 +438,7 @@ def push(
     repo, account, api, metadata, principals, owner, plan, pre, launch, kernel, deadline
 ):
     bus = repo / "outputs/handoff/v22"
-    released(bus, account)
+    released(bus, account, deadline=deadline)
     if (launch / "push-attempt.json").exists():
         raise ValueError("Reconcile an existing push; never submit the job twice")
     stamp = datetime.now().astimezone()
@@ -437,7 +447,7 @@ def push(
         timeout=30,
         handoff=str(bus / "D-NOW.md"),
     ) as document:
-        released(bus, account)
+        released(bus, account, deadline=deadline)
         if any(c["job"] == plan["job"] for c in document["claims"]):
             raise ValueError("Preserve every existing job claim")
         observation = live_admission(
@@ -546,7 +556,7 @@ def main():
     repo = args.repo.resolve()
     os.chdir(repo)
     bus = repo / "outputs/handoff/v22"
-    released(bus, args.account)
+    released(bus, args.account, deadline=args.deadline)
     launch = repo / "outputs/kaggle" / args.job / "launch"
     plan, pre, files = sealed(launch)
     if (launch / "push-attempt.json").exists():

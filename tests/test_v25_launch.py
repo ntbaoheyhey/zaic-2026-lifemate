@@ -4,6 +4,7 @@ import json
 import tempfile
 import unittest
 import zlib
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import Mock, patch
 
@@ -285,6 +286,30 @@ class DLaunchTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 released(bus, "acc5")
+
+    def test_additional_loan_requires_release_and_respects_return_deadline(self):
+        with tempfile.TemporaryDirectory() as directory:
+            bus = Path(directory)
+            (bus / "D2A.json").write_text('{"released_to_A":[]}')
+            row = {"account": "acc21", "available_until": "2026-11-15T00:30:00+07:00"}
+            (bus / "A2D.json").write_text(json.dumps({"released_to_D": [row]}))
+            stamp = datetime.fromisoformat("2026-11-14T19:30:00+07:00")
+            released(bus, "acc21", deadline="2026-11-14T23:45:00+07:00", at=stamp)
+            with self.assertRaisesRegex(ValueError, "explicit account release"):
+                released(bus, "acc22", at=stamp)
+            for deadline in ("2026-11-15T00:30:01+07:00", "2026-11-16T00:00:00+07:00"):
+                with self.assertRaisesRegex(ValueError, "expires"):
+                    released(bus, "acc21", deadline=deadline, at=stamp)
+            with self.assertRaisesRegex(ValueError, "expires"):
+                released(
+                    bus, "acc21", at=datetime.fromisoformat(row["available_until"])
+                )
+            with self.assertRaisesRegex(ValueError, "timezone"):
+                released(bus, "acc21", deadline="2026-11-14T23:45:00", at=stamp)
+            row["account"] = "acc13"
+            (bus / "A2D.json").write_text(json.dumps({"released_to_D": [row]}))
+            with self.assertRaisesRegex(ValueError, "outside lane D"):
+                released(bus, "acc13", at=stamp)
 
     def test_seal_detects_changed_plan_worker_notebook_and_packed_input(self):
         with tempfile.TemporaryDirectory() as directory:
