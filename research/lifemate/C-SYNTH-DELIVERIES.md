@@ -39,3 +39,23 @@ Counts describe synthetic data checks, not model accuracy.
   and the accepted source files used for deduplication were preserved.
 - C13 footprint after delivery: 2,815,143,583 bytes; Mac free space above
   264 GiB. No generator code changed; data validation and audit are the checks.
+
+## C42 — 14 November 2026
+
+- Delivered 1,533 trainer rows: 1,096 clean and 437 noisy; 100 separate holdout rows.
+- Resumed 854 validated sources after expanding status-condition banks by 160
+  authored phrasings. All 1,120 status/wording cases preserved solver labels,
+  history reuse and state effects. No generator code changed.
+- All 1,200 generated sources replayed; intake excluded three near duplicates
+  and one leak-guard match. The 20-source manual audit passed 20/20, including
+  all eight available noisy views. Status-condition examples were also read.
+- Independent replay of every delivered trainer/holdout row, A entry and row
+  contracts, normalized text separation and parent separation passed.
+- File: `outputs/handoff/v22/synth/accepted/synth-c42-accepted.jsonl`.
+- SHA256: `30c1ad8c005d201dac72edfea4b276835407e9de290295871671b3e4a2912cf1`.
+- Evidence: `outputs/handoff/v22/C/c13-c42-delivery-verification.json`,
+  `outputs/handoff/v22/C/c13-c42-status-bank-validation.json`, and the receipt.
+- Eligible cumulative C data: 95,985 rows, with 68,956 clean and 27,029 noisy;
+  all 34 tools covered. Previous quality exclusions remain in force.
+- C13 footprint including all C2A bytes conservatively: 2,895,805,846 bytes
+  before archival. Generation stayed on CPU at nice 10, with two validators.
