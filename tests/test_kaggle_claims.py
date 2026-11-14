@@ -7,7 +7,7 @@ from contextlib import nullcontext
 from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from kaggle_claims import (
     concurrency_limit,
@@ -322,6 +322,7 @@ class ConcurrentClaimTests(unittest.TestCase):
                 1,
                 concurrency_path=self.receipt,
             )
+
         with self.assertRaisesRegex(ValueError, "unique active claim"):
             live_admission(
                 api,
@@ -345,3 +346,35 @@ class ConcurrentClaimTests(unittest.TestCase):
                 next_deadline=deadline,
                 concurrency_path=self.receipt,
             )
+
+    def test_live_rate_limit_retries_read_then_checks_inventory(self):
+        api, metadata, deadline = self.live_fixture()
+        error = RuntimeError("rate limited")
+        error.response = SimpleNamespace(status_code=429, headers={"Retry-After": "12"})
+        api.kernels_status.side_effect = [
+            error, SimpleNamespace(status="RUNNING"), SimpleNamespace(status="RUNNING")
+        ]
+        with patch("kaggle_claims.time.sleep") as sleep:
+            result = live_admission(
+                api, metadata, self.document, "V24A", "acc3", 1,
+                next_deadline=deadline, concurrency_path=self.receipt,
+            )
+        sleep.assert_called_once_with(12)
+        self.assertEqual(result["inventory_gpu_jobs"], ["existing"])
+        self.assertEqual(api.kernels_status.call_count, 3)
+
+    def test_live_rate_limit_exhaustion_or_long_delay_blocks_admission(self):
+        for retry_after, calls in [("0", 4), ("300", 1)]:
+            api, metadata, deadline = self.live_fixture()
+            error = RuntimeError("rate limited")
+            error.response = SimpleNamespace(
+                status_code=429, headers={"Retry-After": retry_after}
+            )
+            api.kernels_status.side_effect = error
+            with patch("kaggle_claims.time.sleep"), self.assertRaises(RuntimeError):
+                live_admission(
+                    api, metadata, self.document, "V24A", "acc3", 1,
+                    next_deadline=deadline, concurrency_path=self.receipt,
+                )
+            self.assertEqual(api.kernels_status.call_count, calls)
+            api.quota_view.assert_not_called()

@@ -226,9 +226,34 @@ def live_admission(
     are preserved. Reserved quota is permitted only with visible GPU sessions.
     """
     inventory, gpu_jobs, seen = [], [], set()
+    retry_budget = 120.0
+
+    def read(operation, *args, **kwargs):
+        """Retry throttled reads within one bounded inventory scan; never writes."""
+        nonlocal retry_budget
+        for attempt in range(4):
+            try:
+                return operation(*args, **kwargs)
+            except Exception as error:
+                response = getattr(error, "response", None)
+                if getattr(response, "status_code", None) != 429 or attempt == 3:
+                    raise
+                delay = 10.0 * 2**attempt
+                try:
+                    requested = float(response.headers.get("Retry-After", "0"))
+                except (TypeError, ValueError, AttributeError):
+                    requested = 0.0
+                if math.isfinite(requested):
+                    delay = max(delay, requested)
+                if delay > 60 or delay > retry_budget:
+                    raise
+                retry_budget -= delay
+                time.sleep(delay)
+
     page = 1
     while True:
-        kernels = api.kernels_list(
+        kernels = read(
+            api.kernels_list,
             mine=True, page=page, page_size=100, sort_by="dateRun"
         )
         for kernel in kernels:
@@ -245,7 +270,7 @@ def live_admission(
                 raise ValueError("Repeated inventory or existing launch target")
             seen.add(ref)
             try:
-                status = str(api.kernels_status(ref).status).split(".")[-1]
+                status = str(read(api.kernels_status, ref).status).split(".")[-1]
             except Exception as error:
                 if (
                     getattr(getattr(error, "response", None), "status_code", None)
@@ -256,7 +281,7 @@ def live_admission(
             row = {"ref": ref, "status": status}
             if status not in {"COMPLETE", "ERROR", "CANCELLED", "CANCEL_ACKNOWLEDGED"}:
                 with api.build_kaggle_client() as client:
-                    detail = metadata(client, {"kind": "kernels", "ref": ref})
+                    detail = read(metadata, client, {"kind": "kernels", "ref": ref})
                 if (
                     status == "NO_SAVED_SESSION_404"
                     and detail.get("currentVersionNumber") is None
@@ -289,7 +314,7 @@ def live_admission(
         if len(kernels) < 100:
             break
         page += 1
-    quota = api.quota_view().gpu_quota
+    quota = read(api.quota_view).gpu_quota
     remaining = (
         quota.total_time_allowed - quota.time_used - quota.time_reserved
     ).total_seconds() / 3600
