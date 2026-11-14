@@ -164,6 +164,13 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        reserve = bank.get("portfolio_reserve")
+        if reserve and (
+            any(len(set(reserve.get(mode, []))) < 20 for mode in
+                ("conditional_known", "conditional_unknown", "history"))
+            or not reserve.get("logic_words")
+        ):
+            raise ValueError("Retained quantities require twenty authored forms per mode")
         portfolio = bank.get("portfolio_quantity")
         if portfolio and (
             any(len(set(portfolio.get(mode, []))) < 20 for mode in

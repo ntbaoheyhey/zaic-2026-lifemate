@@ -196,6 +196,8 @@ def safe_noise(row, confusions, seed):
             "giao",
             "chốt",
             "giữ",
+            "cần",
+            "muốn",
             "lấy",
             "mở",
             "tra",
@@ -530,8 +532,11 @@ def generate(args):
             possible = ["parking"]
             if not banks["parking"].get("session_closure"):
                 raise ValueError("Session closure requires authored wording banks")
-        if (getattr(args, "portfolio_quantity", False)
-                and not banks["stocks"].get("portfolio_quantity")):
+        portfolio_mode = (
+            "portfolio_reserve" if getattr(args, "portfolio_reserve", False)
+            else "portfolio_quantity" if getattr(args, "portfolio_quantity", False) else None
+        )
+        if portfolio_mode and not banks["stocks"].get(portfolio_mode):
             raise ValueError("Portfolio quantities require authored wording banks")
         pair = None
         for position, candidate in enumerate(pending):
@@ -887,19 +892,20 @@ def generate(args):
                     mode={"lookup_act": "lookup", "history_correction": "known", "empty": "completed"}[family],
                 )
             if (
-                getattr(args, "portfolio_quantity", False)
+                portfolio_mode
                 and app == "stocks"
                 and family in ("lookup_act", "history_correction", "conditions")
                 and pair is None
             ):
-                from c_synth_portfolio_quantity import CASES, make_row
+                from c_synth_portfolio_quantity import CASES, RESERVE_MODES, make_row
 
                 count = sum(r["meta"].get("portfolio_quantity") is not None
                             and r["meta"]["family"] == family for r in rows)
                 row = make_row(
                     CATALOG, banks, app, sid, seed, templates, family=family,
-                    case=CASES[(count // 2) % 4] if family == "conditions" else CASES[count % 2],
+                    case=CASES[(count // 2) % 4] if family == "conditions" or portfolio_mode == "portfolio_reserve" else CASES[count % 2],
                     known=bool(count % 2) if family == "conditions" else family == "history_correction",
+                    reserve_mode=RESERVE_MODES[count % 3] if portfolio_mode == "portfolio_reserve" else None,
                 )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
@@ -1062,6 +1068,10 @@ def generate(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--batch", required=True)
+    p.add_argument(
+        "--portfolio-reserve", action="store_true",
+        help="Sell only the observed quantity above an explicit requested retention floor",
+    )
     p.add_argument(
         "--portfolio-quantity", action="store_true",
         help="Derive a whole-position sell quantity from current or historical portfolio results",

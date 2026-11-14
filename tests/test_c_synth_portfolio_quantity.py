@@ -71,6 +71,81 @@ class PortfolioQuantityTests(unittest.TestCase):
         row["history"][1]["tool_results"][0]["holdings"][0]["quantity"] += 10
         self.assertFalse(self.validator.worker((row, "teammate"))["pass"])
 
+    def test_retained_quantity_boundaries_and_historical_contrasts(self):
+        directory = Path(__file__).resolve().parents[1] / "work/c-synth/c48-banks"
+        if not directory.exists():
+            self.skipTest("C retained-quantity wording banks absent")
+        banks = self.scenarios.banks_at(directory)
+        for case in self.module.CASES:
+            for mode in self.module.RESERVE_MODES:
+                for seed in range(5800000, 5800010):
+                    pair = []
+                    for known in (False, True):
+                        row = self.module.make_row(
+                            self.runtime.CATALOG, banks, "stocks", "syn-c-c99-004800",
+                            seed, self.templates, family="conditions", case=case,
+                            known=known, reserve_mode=mode,
+                        )
+                        pair.append(row)
+                        env, before, _ = self.runtime.replay(row)
+                        info = row["meta"]["portfolio_quantity"]
+                        held = sum(h["quantity"] for h in before["stocks"]["holdings"]
+                                   if h["symbol"] == info["symbol"])
+                        reserve = info["retained_quantity"]
+                        actions = [c for c in row["label"]["tool_calls"]
+                                   if c["name"] == "stocks.place_order"]
+                        if mode in ("at_floor", "below_floor") or case in ("absent", "zero"):
+                            self.assertFalse(actions)
+                            self.assertEqual(env.get_state(), before)
+                        else:
+                            self.assertEqual(len(actions), 1)
+                            self.assertEqual(actions[0]["arguments"]["quantity"], held - reserve)
+                            self.assertGreater(actions[0]["arguments"]["quantity"], 0)
+                            self.assertEqual(actions[0]["arguments"]["side"], "sell")
+                        self.assertEqual(env.get_state()["stocks"]["holdings"], before["stocks"]["holdings"])
+                        self.assertEqual(sum(c["name"] == "stocks.get_portfolio"
+                                             for c in row["label"]["tool_calls"]), int(not known))
+                        for form, data in (("teammate", row), ("trainer", self.runtime.render(row))):
+                            result = self.validator.worker((data, form))
+                            self.assertTrue(result["pass"], result)
+                    self.assertEqual(pair[0]["environment"], pair[1]["environment"])
+                    self.assertEqual(pair[0]["state_hash_final"], pair[1]["state_hash_final"])
+
+    def test_request_intent_words_survive_noise(self):
+        for word in ("muốn", "cần"):
+            for replacement in ("", "ngừng"):
+                row = self.row()
+                row["audio_text"] = f"Mình {word} bán cổ phiếu này."
+                patterns = {"patterns": [{"from": word, "to": replacement,
+                                          "weight": 1, "type": "substitution"}]}
+                self.assertFalse(self.generator.safe_noise(row, patterns, 5800000))
+
+    def test_retention_wording_does_not_select_action_and_floor_is_locked(self):
+        directory = Path(__file__).resolve().parents[1] / "work/c-synth/c48-banks"
+        if not directory.exists():
+            self.skipTest("C retained-quantity wording banks absent")
+        banks = self.scenarios.banks_at(directory)
+        rewritten = copy.deepcopy(banks)
+        for mode in ("conditional_unknown", "conditional_known"):
+            rewritten["stocks"]["portfolio_reserve"][mode] = [
+                "Ờ nha, " + s for s in rewritten["stocks"]["portfolio_reserve"][mode]
+            ]
+        rows = [self.module.make_row(
+            self.runtime.CATALOG, b, "stocks", "syn-c-c99-004801", 5800003,
+            self.templates, family="conditions", case="fragmented", known=False,
+            reserve_mode="sell_excess",
+        ) for b in (banks, rewritten)]
+        self.assertNotEqual(rows[0]["audio_text"], rows[1]["audio_text"])
+        for key in ("environment", "label", "state_hash_final"):
+            self.assertEqual(rows[0][key], rows[1][key])
+        row = copy.deepcopy(rows[0])
+        spoken = row["meta"]["locked_spoken_slots"][-1]
+        row["audio_text"] = spoken
+        wrong_floor = str(row["meta"]["portfolio_quantity"]["retained_quantity"] + 10)
+        self.assertFalse(self.generator.safe_noise(row, {"patterns": [
+            {"from": spoken, "to": wrong_floor, "weight": 1, "type": "substitution"}
+        ]}, 5800000))
+
 
 if __name__ == "__main__":
     unittest.main()
