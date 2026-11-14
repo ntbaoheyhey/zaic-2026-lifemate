@@ -1,5 +1,6 @@
 """Sample-local batched Qwen or Whisper speech recognition for the offline release."""
 
+import gc
 import time
 from pathlib import Path
 
@@ -73,6 +74,48 @@ class BatchedASR:
         return self.transcripts[key]
 
     def decode(self, paths, deadline, context):
+        """Keep normal batch decoding; recover only CUDA allocation failures.
+
+        Once transcripts exist the LLM no longer needs the acoustic model on
+        its GPU. Moving the unchanged FP16 weights to CPU releases that space
+        for the LLM's prefill and KV cache, without changing either decoder.
+        """
+        if self.device != "cuda":
+            return self._decode_batch(paths, deadline, context)
+
+        import torch
+
+        try:
+            if deadline is not None and time.monotonic() >= deadline:
+                raise TimeoutError("ASR sample budget exhausted")
+            # Previous LLM turns leave differently sized cached allocations.
+            # Release them before loading ASR weights for the next sample.
+            gc.collect()
+            torch.cuda.empty_cache()
+            self.model.to(self.device)
+            return self._decode_with_oom_retry(paths, deadline, context)
+        finally:
+            self.model.to("cpu")
+            torch.cuda.empty_cache()
+
+    def _decode_with_oom_retry(self, paths, deadline, context):
+        import torch
+
+        try:
+            return self._decode_batch(paths, deadline, context)
+        except torch.cuda.OutOfMemoryError:
+            if len(paths) <= 1:
+                raise
+        # Retry outside the exception handler: its traceback otherwise keeps
+        # the failed generation's tensors alive. Never change a successful batch.
+        gc.collect()
+        torch.cuda.empty_cache()
+        middle = len(paths) // 2
+        return self._decode_with_oom_retry(
+            paths[:middle], deadline, context
+        ) + self._decode_with_oom_retry(paths[middle:], deadline, context)
+
+    def _decode_batch(self, paths, deadline, context):
         import torch
         from transformers import (
             LogitsProcessorList,
