@@ -213,6 +213,33 @@ class ReleaseContextTests(unittest.TestCase):
         ):
             backend.complete(self.messages, 64, time.monotonic() + 5, self.tools)
 
+    def test_large_catalog_is_reduced_with_bounded_rendering_and_whole_schemas(self):
+        tools = [
+            tool(f"fixture.action{index}", value={"type": "string"})
+            for index in range(1323)
+        ]
+        tools.insert(700, tool("sys.ask_missing_info", question={"type": "string"}))
+        original = copy.deepcopy(tools)
+        with patch.object(
+            self.tokenizer,
+            "apply_chat_template",
+            wraps=self.tokenizer.apply_chat_template,
+        ) as render:
+            result, reduced, receipt = self.fit(self.messages, tools, limit=16384)
+        self.assertLessEqual(render.call_count, 18)
+        self.assertEqual(result, self.messages)
+        self.assertEqual(tools, original)
+        expected = {item["function"]["name"]: item for item in tools}
+        kept = {item["function"]["name"] for item in reduced}
+        self.assertIn("sys.ask_missing_info", kept)
+        self.assertIn("fixture.action0", kept)
+        self.assertEqual(set(receipt["dropped_tools"]), expected.keys() - kept)
+        for item in reduced:
+            self.assertEqual(
+                item["function"]["parameters"],
+                expected[item["function"]["name"]]["function"]["parameters"],
+            )
+
     def test_irreducible_template_and_expired_deadline_do_not_generate_overflow(self):
         result, _, receipt = self.fit(self.messages, limit=65)
         self.assertIsNone(result)

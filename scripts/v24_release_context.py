@@ -134,14 +134,36 @@ def fit_context(tokenizer, messages, tools, max_tokens, limit, deadline):
             prefix = CURRENT_REQUEST if content.startswith(CURRENT_REQUEST) else ""
             item["content"] = prefix + MARKER
     # Whole schemas remain valid; never slice JSON or remove required properties.
-    for index in range(len(catalog or []) - 1, -1, -1):
-        if size(minimal_items, catalog) <= budget:
-            break
-        name = catalog[index].get("function", {}).get("name", "")
-        if name == "sys.ask_missing_info":
-            continue
-        receipt["dropped_tools"].append(name)
-        del catalog[index]
+    if catalog and size(minimal_items, catalog) > budget:
+        original_catalog = catalog
+        removable = [
+            index
+            for index, tool in enumerate(catalog)
+            if tool.get("function", {}).get("name") != "sys.ask_missing_info"
+        ]
+
+        def prefix(keep):
+            dropped = set(removable[keep:])
+            return [
+                tool for index, tool in enumerate(original_catalog) if index not in dropped
+            ]
+
+        # Retain the largest measured prefix of whole schemas. A linear scan
+        # re-tokenizes a large catalog twice per tool and can exhaust the sample
+        # deadline before generation. This takes logarithmically many renders.
+        low, high, keep = 0, len(removable) - 1, 0
+        while low <= high:
+            middle = (low + high) // 2
+            if size(minimal_items, prefix(middle)) <= budget:
+                keep = middle
+                low = middle + 1
+            else:
+                high = middle - 1
+        catalog = prefix(keep)
+        receipt["dropped_tools"] = [
+            original_catalog[index].get("function", {}).get("name", "")
+            for index in reversed(removable[keep:])
+        ]
         if fits():
             return items, catalog, receipt
     # Pathological single-turn inputs can exceed the entire context on their own.
