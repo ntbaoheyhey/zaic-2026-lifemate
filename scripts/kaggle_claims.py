@@ -5,7 +5,7 @@ import math
 import shutil
 import time
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from autopilot_state import atomic_write, now
@@ -71,19 +71,44 @@ def gpu_batch_limit(path="outputs/handoff/kaggle-concurrency.json"):
 
 
 def remaining_claim_hours(claim, *, at=None):
-    """Use the remaining registered wall budget, in the quota API's hour units."""
+    """Reserve runtime, not queue age, in the quota API's hour units."""
     if claim.get("gpu_enabled") is False:
         return 0.0
     at = at or datetime.now(timezone.utc)
+    hours = claim.get("gpu_hours_estimate", math.inf)
+    if not isinstance(hours, (int, float)) or hours < 0 or math.isnan(hours):
+        raise ValueError("Invalid active GPU-hour estimate")
+    if claim.get("last_remote_status") == "QUEUED":
+        return hours
+    if claim.get("first_running_observed_at"):
+        started = datetime.fromisoformat(claim["first_running_observed_at"])
+        if started.tzinfo is None:
+            raise ValueError("Observed runtime start must include its timezone")
+        return max(0.0, hours - max(0.0, (at - started).total_seconds() / 3600))
+    # Submission time does not establish execution start. An unobserved job may
+    # still be queued even after its original estimated finish has passed.
+    if math.isfinite(hours):
+        return hours
     if claim.get("expected_end"):
         end = datetime.fromisoformat(claim["expected_end"])
         if end.tzinfo is None:
             raise ValueError("Claim deadline must include its timezone")
         return max(0.0, (end - at).total_seconds() / 3600)
-    hours = claim.get("gpu_hours_estimate", math.inf)
-    if not isinstance(hours, (int, float)) or hours < 0 or math.isnan(hours):
-        raise ValueError("Invalid active GPU-hour estimate")
     return hours
+
+
+def observe_remote_status(claim, status, *, at=None):
+    """Record a conservative runtime start from a fresh, locked API observation."""
+    at = at or datetime.now(timezone.utc)
+    if at.tzinfo is None:
+        raise ValueError("Observation must include its timezone")
+    claim.update(last_remote_status=status, last_verified_at=at.isoformat())
+    if status == "RUNNING" and not claim.get("first_running_observed_at"):
+        hours = claim.get("gpu_hours_estimate")
+        if isinstance(hours, (int, float)) and math.isfinite(hours) and hours >= 0:
+            claim["first_running_observed_at"] = at.isoformat()
+            claim["expected_end"] = (at + timedelta(hours=hours)).isoformat()
+            claim["expected_end_basis"] = "first observed runtime plus registered cap"
 
 
 def quota_usage(claim, remaining):

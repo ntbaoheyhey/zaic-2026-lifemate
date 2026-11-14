@@ -12,6 +12,7 @@ from kaggle_claims import (
     gpu_batch_limit,
     inventory_jobs,
     mark_overlap,
+    observe_remote_status,
     quota_usage,
     remaining_claim_hours,
 )
@@ -191,6 +192,36 @@ class KaggleClaimTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 gpu_batch_limit(self.concurrency_path)
+
+    def test_queue_time_does_not_spend_the_registered_runtime_budget(self):
+        at = datetime(2026, 11, 14, 12, tzinfo=timezone.utc)
+        claim = {
+            "account": "acc1", "session": "B", "status": "running",
+            "job": "queued", "gpu_hours_estimate": 2,
+            "expected_end": (at - timedelta(minutes=10)).isoformat(),
+        }
+        document = {"claims": [claim]}
+        observations = {"acc1": {
+            "gpu_hours_remaining": 4.5, "gpu_verified": True,
+            "inventory_verified": True, "inventory_active_jobs": ["queued"],
+        }}
+        self.concurrency_path.write_text(json.dumps({"gpu_batch_concurrent": 2}))
+        for status in (None, "QUEUED"):
+            claim["last_remote_status"] = status
+            self.assertEqual(remaining_claim_hours(claim, at=at), 2)
+            self.assertEqual(
+                self.eligible(document, "B", {"acc1": 2}, observations, at=at), []
+            )
+        observe_remote_status(claim, "RUNNING", at=at)
+        later = at + timedelta(hours=0.5)
+        observe_remote_status(claim, "RUNNING", at=later)
+        self.assertEqual(claim["first_running_observed_at"], at.isoformat())
+        self.assertEqual(claim["expected_end"], (at + timedelta(hours=2)).isoformat())
+        self.assertEqual(remaining_claim_hours(claim, at=later), 1.5)
+        self.assertEqual(
+            self.eligible(document, "B", {"acc1": 2}, observations, at=later),
+            ["acc1"],
+        )
 
     def test_remaining_budget_requires_known_timezone_or_conservative_estimate(self):
         at = datetime(2026, 11, 14, 12, tzinfo=timezone.utc)
