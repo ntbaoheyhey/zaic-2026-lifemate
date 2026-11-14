@@ -31,6 +31,45 @@ def read_rows(path):
     return [json.loads(s) for s in Path(path).read_text().splitlines() if s.strip()]
 
 
+def critical_source_pins(source):
+    return {
+        str(p.relative_to(source)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for part in ("scripts", "src")
+        for p in (source / part).rglob("*.py")
+        if str(p.relative_to(source)).startswith(
+            ("scripts/v22_release_", "scripts/v24_release_", "src/lifemate/")
+        )
+    }
+
+
+def interrupted_source_evidence(folder, source, context):
+    try:
+        before = json.loads((folder / "result/interrupt-source.json").read_text())
+        after = critical_source_pins(source)
+        manifest = hashlib.sha256((context / "release.json").read_bytes()).hexdigest()
+        return {
+            "source_verified": before["source_verified"],
+            "source_mode": before["source_mode"],
+            "critical_source_sha256": after,
+            "release_manifest_sha256": manifest,
+            "source_evidence_scope": "Child structural verification before inference; parent rehash after SIGKILL. Imported-module inventory is unavailable after the interruption.",
+            "checks": {
+                "interrupt_source_receipt_present": True,
+                "source_unchanged_during_case": bool(after)
+                and before["critical_source_sha256"] == after,
+                "release_manifest_unchanged_during_case": before[
+                    "release_manifest_sha256"
+                ]
+                == manifest,
+            },
+        }
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        return {
+            "checks": {"interrupt_source_receipt_present": False},
+            "source_evidence_error": type(error).__name__,
+        }
+
+
 def source_scan(context):
     patterns = {
         "host_path": re.compile(r"/(?:Users|home)/[A-Za-z][^\s\"']*"),
@@ -138,6 +177,9 @@ def worker(args):
     else:
         os.environ.pop("C_REHEARSAL_TOKENIZER", None)
     selected_source = args.source.resolve() if args.source else context / "package"
+    manifest_before = hashlib.sha256(
+        (context / "release.json").read_bytes()
+    ).hexdigest()
     source_before = {
         str(p.relative_to(selected_source)): hashlib.sha256(p.read_bytes()).hexdigest()
         for part in ("scripts", "src")
@@ -197,6 +239,26 @@ def worker(args):
             release = entry.verify_release(context, structure_only=True)
             observations["source_verified"] = True
             observations["source_mode"] = "verified_context"
+        if args.case == "flush-kill":
+            dump(
+                directory / "result/interrupt-source.json",
+                {
+                    "source_verified": observations["source_verified"],
+                    "source_mode": observations["source_mode"],
+                    "release_manifest_sha256": manifest_before,
+                    "critical_source_sha256": {
+                        name: pin
+                        for name, pin in source_before.items()
+                        if name.startswith(
+                            (
+                                "scripts/v22_release_",
+                                "scripts/v24_release_",
+                                "src/lifemate/",
+                            )
+                        )
+                    },
+                },
+            )
         release["packages"] = {}
         entry.verify_release = lambda *_args, **_kwargs: release
         model.ReleaseSample = stubs.RehearsalSample
@@ -590,16 +652,27 @@ def run_one(args, case):
                         os.killpg(process.pid, signal.SIGKILL)
                         process.wait(timeout=10)
                         surviving = read_rows(output)
+                        source = (
+                            args.source.resolve()
+                            if args.source
+                            else args.context.resolve() / "package"
+                        )
+                        evidence = interrupted_source_evidence(
+                            folder, source, args.context.resolve()
+                        )
+                        source_checks = evidence.pop("checks")
                         dump(
                             folder / "result/observations.json",
                             {
                                 "case": case,
+                                **evidence,
                                 "checks": {
                                     "completed_prefix_survives_sigkill": len(surviving)
                                     == 1,
                                     "first_sample_calls_survive": bool(
                                         surviving[0]["tool_calls"]
                                     ),
+                                    **source_checks,
                                 },
                                 "input_rows": 2,
                                 "output_rows": len(surviving),

@@ -20,6 +20,13 @@ Add `--tokenizer <existing-local-tokenizer-directory>` for the `history-none`, `
 
 Results and observations stay under the lane C handoff directory. A nonzero exit indicates at least one failed assertion. Keep original failed receipts, distinguish harness failures from product failures, and send confirmed product defects through `C2B.json` after a passing `c_check_no_public_leak.py` scan. Do not mark C21 complete until the frozen-source pass. Timeouts use the full production watchdog; the separate `hook_check.py` is only a one-second wiring check.
 
+The SIGKILL case writes `interrupt-source.json` before inference and compares its
+critical source hashes and release-manifest hash with a parent rehash after the
+worker is killed. Missing evidence or changed, added or deleted critical source
+files fail the case. The receipt preserves whether the source was structurally
+verified or a live override; a live override cannot qualify the frozen source.
+An imported-module inventory cannot be recovered after SIGKILL and is not claimed.
+
 Support checks:
 
 ```sh
