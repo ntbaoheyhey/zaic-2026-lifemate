@@ -85,6 +85,30 @@ class EvidenceIntegrityTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "adapter differs"):
             attach_executed_merge(draft, receipt, {"worker.py": "source-pin"})
 
+    def test_descriptor_name_adaptation_preserves_provenance_and_command(self):
+        draft, receipt = self.merge_inputs()
+        original = {"worker.py": "source-pin", "Dockerfile": "descriptor-pin"}
+        result = attach_executed_merge(draft, receipt, original)
+        stage = result["stages"][-1]
+        self.assertEqual(
+            stage["source_files_sha256"],
+            {"worker.py": "source-pin", "Dockerfile.txt": "descriptor-pin"},
+        )
+        self.assertEqual(original["Dockerfile"], "descriptor-pin")
+        self.assertNotIn("Dockerfile.txt", original)
+        self.assertEqual(stage["source_path_mapping"], {"Dockerfile.txt": "Dockerfile"})
+        self.assertIn("cp Dockerfile.txt Dockerfile", stage["setup_instructions"])
+        self.assertEqual(stage["commands"], [receipt["executed_worker_command"]])
+        self.assertEqual(result["unresolved_fields"], ["source pending"])
+        self.assertEqual(result["status"], "draft_incomplete_not_attachable")
+
+    def test_descriptor_name_collision_cannot_overwrite_an_original_pin(self):
+        draft, receipt = self.merge_inputs()
+        with self.assertRaisesRegex(ValueError, "already exists"):
+            attach_executed_merge(
+                draft, receipt, {"Dockerfile": "one", "Dockerfile.txt": "two"}
+            )
+
     def test_merge_cannot_replace_the_selected_asr(self):
         draft, receipt = self.merge_inputs()
         receipt["models"]["asr"]["files_sha256"]["asr.safetensors"] = "foreign"

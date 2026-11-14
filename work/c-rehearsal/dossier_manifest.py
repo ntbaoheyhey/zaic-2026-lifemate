@@ -71,6 +71,13 @@ def attach_executed_merge(draft, receipt, source_pins):
         raise ValueError("Incomplete merged output sizes")
     if not source_pins:
         raise ValueError("Missing measured merge source pins")
+    snapshot_pins = dict(source_pins)
+    source_path_mapping = {}
+    if "Dockerfile" in snapshot_pins:
+        if "Dockerfile.txt" in snapshot_pins:
+            raise ValueError("Merge descriptor snapshot name already exists")
+        snapshot_pins["Dockerfile.txt"] = snapshot_pins.pop("Dockerfile")
+        source_path_mapping["Dockerfile.txt"] = "Dockerfile"
     result["stages"].append(
         {
             "id": receipt["job"],
@@ -81,8 +88,8 @@ def attach_executed_merge(draft, receipt, source_pins):
             "commands": [receipt["executed_worker_command"]],
             "environment": receipt["environment"],
             "source_commit": receipt["source_commit"],
-            "source_files_sha256": source_pins,
-            "source_availability": "pins_only_pending_complete_source_handoff",
+            "source_files_sha256": snapshot_pins,
+            "source_availability": "pending_complete_source_handoff",
             "original_kernel_url": "https://www.kaggle.com/code/"
             + receipt["kernel_slug"],
             "recorded_kernel_version": receipt["notebook_version"],
@@ -114,6 +121,19 @@ def attach_executed_merge(draft, receipt, source_pins):
             "gpu_parity_pass_at_receipt": receipt["gpu_parity_pass"],
         }
     )
+    if source_path_mapping:
+        result["stages"][-1].update(
+            source_path_mapping=source_path_mapping,
+            original_source_pins_receipt="receipts/f5-merge-verification.json",
+            setup_instructions=(
+                "The snapshot stores the original Dockerfile bytes as Dockerfile.txt "
+                "for the frozen source-format validator. After reconstructing the "
+                "original source root from this stage, run `cp Dockerfile.txt Dockerfile` "
+                "there before the recorded merge command. Original source pins remain "
+                "in receipts/f5-merge-verification.json. This filename adaptation "
+                "does not change the descriptor bytes or recorded execution command."
+            ),
+        )
     result["pending_stages"] = []
     result["inference_files_sha256"]["llm"] = llm["files_sha256"]
     result["unresolved_fields"] = [

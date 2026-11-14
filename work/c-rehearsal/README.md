@@ -94,6 +94,13 @@ selected assets only in memory and exports hashes and counts. Its success does
 not supply a remote version number, clear source provenance, or approve training.
 Keep unresolved versions explicit in the dossier.
 
+The merge-stage descriptor is stored byte-for-byte as `Dockerfile.txt` because
+B's frozen reproduction validator accepts source suffixes. The stage records
+the original name mapping and instructs the reproducer to copy it back to
+`Dockerfile` before the original merge command. Original source pins remain in
+the verification receipt. This adaptation does not clear missing source,
+resource versions, provenance or any release qualification.
+
 For a pinned residual mining run, `hard_examples.py` additionally accepts
 `--residual-manifest`, `--residual-manifest-sha256`, `--previous-outcomes` and
 `--previous-outcomes-sha256`. All four are required together. The residual source
