@@ -530,6 +530,9 @@ def generate(args):
             possible = ["parking"]
             if not banks["parking"].get("session_closure"):
                 raise ValueError("Session closure requires authored wording banks")
+        if (getattr(args, "portfolio_quantity", False)
+                and not banks["stocks"].get("portfolio_quantity")):
+            raise ValueError("Portfolio quantities require authored wording banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -883,6 +886,21 @@ def generate(args):
                     CATALOG, banks, app, sid, seed, templates,
                     mode={"lookup_act": "lookup", "history_correction": "known", "empty": "completed"}[family],
                 )
+            if (
+                getattr(args, "portfolio_quantity", False)
+                and app == "stocks"
+                and family in ("lookup_act", "history_correction", "conditions")
+                and pair is None
+            ):
+                from c_synth_portfolio_quantity import CASES, make_row
+
+                count = sum(r["meta"].get("portfolio_quantity") is not None
+                            and r["meta"]["family"] == family for r in rows)
+                row = make_row(
+                    CATALOG, banks, app, sid, seed, templates, family=family,
+                    case=CASES[(count // 2) % 4] if family == "conditions" else CASES[count % 2],
+                    known=bool(count % 2) if family == "conditions" else family == "history_correction",
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -891,6 +909,7 @@ def generate(args):
                 and seed % 2 == 0
                 and not row["meta"].get("executed_history")
                 and not row["meta"].get("session_closure")
+                and not row["meta"].get("portfolio_quantity")
                 and not row["meta"].get("resolved_candidate_choice")
                 and not row["meta"].get("progressive_clarification")
                 and not row["meta"].get("secondary_clarification")
@@ -1043,6 +1062,10 @@ def generate(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--batch", required=True)
+    p.add_argument(
+        "--portfolio-quantity", action="store_true",
+        help="Derive a whole-position sell quantity from current or historical portfolio results",
+    )
     p.add_argument(
         "--session-closure", action="store_true",
         help="Use parking history/empty rows for known-ID closure and completed-action no-repeat cases",

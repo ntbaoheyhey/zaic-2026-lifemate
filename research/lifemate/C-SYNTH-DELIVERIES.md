@@ -150,3 +150,30 @@ Counts describe synthetic data checks, not model accuracy.
   retained. Historical scope-noun review follows as a separate quality check.
 - Validation: 36 targeted tests passed; changed-file Ruff passed. No solution
   build, packaging, GPU job or A/B artifact changed.
+
+## C46 scope-noun follow-up — 14 November 2026, 10:12 VN
+
+- Scanned 28,801 eligible noisy views for changes to four scope nouns.
+  The 943 flags are diagnostic candidates, not an estimated semantic error rate.
+- Read all 20 changed occurrences of the noun/operator `loại`, plus 16
+  stratified scope-noun examples. Three noisy views lose an exclusion operator;
+  their IDs were added to future-preparation exclusions. Clean parents and
+  immutable trainer files remain unchanged, as do already launched snapshots.
+- Eligible cumulative C data becomes 102,136 rows. Evidence:
+  `outputs/handoff/v22/C/c13-scope-noun-exclusions.json` and
+  `outputs/handoff/v22/C/c13-scope-review-corpus-coverage.json`.
+- Archived completed C43–C46 intermediates losslessly, saving 87,036,501 bytes.
+  Logical source pins, all trainer pins and all holdout pins remained identical.
+  C-owned footprint after archival: 2,793,786,915 bytes; A-owned intake excluded.
+
+## C47 — 14 November 2026
+
+- Delivered 1,530 trainer rows: 1,095 clean and 435 noisy; 100 separate holdout rows. All 1,200 generated sources replayed. Intake withheld two prior near duplicates and two strict leakage-comparison matches.
+- Manual random audit: 19/20. One translation source was removed because its noisy request verb became ambiguous. A targeted scan found no further instance of that ambiguity in this batch. Eight additional portfolio cases were read without changing the random audit denominator.
+- Added 120 authored portfolio/history phrasings. Fifty-six accepted sources derive sale quantities from current or historical holdings, including summing fragmented positions and no order for an absent or zero position. Other symbols and holdings stay unchanged. All nine source-family quotas were retained.
+- Generation resumed 1,098 sources after a near-duplicate wording exhaustion; no duplicate threshold was lowered. Targeted replay/generator/resume/text-index tests: 32 passed; Ruff passed.
+- Independent trainer/holdout ToolEnv replay, A entry and row contracts, and normalized-text/source-parent separation passed for all 1,630 delivered rows.
+- File: `outputs/handoff/v22/synth/accepted/synth-c47-accepted.jsonl`.
+- SHA256: `ea40b9f28df526b675e923eadfb535f266ab226d4d58c9f3549d4e3d280de584`.
+- Evidence: `outputs/handoff/v22/C/c13-c47-delivery-verification.json`, `outputs/handoff/v22/C/c13-c47-corpus-coverage.json` and the batch receipt. Eligible cumulative C rows: 103,666 after earlier exclusions.
+- The unchanged strict scanner passed the added code, new module/test and authored bank. The separate full shared-file scan remains FAIL for pre-existing generic train/spec words already present at the baseline; no detector was weakened. Exact scope and both hashes are recorded in `c13-c47-code-scan-scope.json`. Every delivered row separately passed intake leakage checks.
