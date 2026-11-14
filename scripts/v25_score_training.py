@@ -230,13 +230,30 @@ def score(launch, shared_inputs, collected, output, parent_report=None):
     if config["arm_name"] == "KB":
         verdict = kb_verdicts(measurements, parent, nonfinite=nonfinite_alarm(work))
     elif config["arm_name"] == "K1":
-        verdict = k1_verdict(
-            measurements,
-            None if parent_data is None else parent_data["panels"]["off"],
-            complete_sources=record["state"]["sources_seen"]
-            == config["checkpoint_source_offset"] + 720,
-            nonfinite=nonfinite_alarm(work),
-        )
+        if plan.get("segment_kind") == "final":
+            pilot_path = Path(preflight["parent_measurement"])
+            if sha(pilot_path) != preflight["parent_measurement_sha256"]:
+                raise ValueError("The passing K1 pilot measurement changed")
+            pilot = json.loads(pilot_path.read_text())
+            if (
+                pilot["verdict"].get("value") != "pass"
+                or pilot["job"] != plan["resume"]["parent_job"]
+            ):
+                raise ValueError("K1 final requires its previously passing pilot")
+            verdict = {
+                "status": "STOP" if nonfinite_alarm(work) else "FINAL_MEASURED",
+                "pilot_passed": True,
+                "nonfinite_loss": nonfinite_alarm(work),
+                "scope": "Final panels are descriptive; the first checkpoint pilot gate already passed",
+            }
+        else:
+            verdict = k1_verdict(
+                measurements,
+                None if parent_data is None else parent_data["panels"]["off"],
+                complete_sources=record["state"]["sources_seen"]
+                == config["checkpoint_source_offset"] + 720,
+                nonfinite=nonfinite_alarm(work),
+            )
     else:
         raise ValueError("Unregistered card training arm")
     result = {

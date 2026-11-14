@@ -8,10 +8,53 @@ from pathlib import Path
 from unittest.mock import Mock
 
 from v22_jobs import seal
-from v25_launch import released, sealed, share_owned
+from v25_launch import dependencies, released, sealed, sha, share_owned
 
 
 class DLaunchTests(unittest.TestCase):
+    def test_continuation_reads_only_the_exact_owned_private_receipt(self):
+        with tempfile.TemporaryDirectory() as directory:
+            repo = Path(directory)
+            claims = repo / "outputs/handoff/kaggle-claims.json"
+            claims.parent.mkdir(parents=True)
+            claim = {
+                "job": "v25d-fixture",
+                "session": "V25D",
+                "status": "done",
+                "kernel_slug": "fixture/zaic26-v25d-fixture",
+                "notebook_version": 1,
+            }
+            claims.write_text(json.dumps({"claims": [claim]}))
+            receipt = repo / "resume-receipt.json"
+            receipt.write_text('{"fixture":true}')
+            source = {k: claim[k] for k in ("job", "kernel_slug", "notebook_version")}
+            source.update(
+                receipt_path="fit/checkpoints/c00002880/resume-receipt.json",
+                receipt_sha256=sha(receipt),
+            )
+            plan = {
+                "resume": {"parent_job": claim["job"], "receipt_sha256": sha(receipt)}
+            }
+            api = Mock()
+            api.build_kaggle_client.return_value.__enter__ = Mock()
+            api.build_kaggle_client.return_value.__exit__ = Mock()
+            api.kernels_output.return_value = ([receipt], None)
+            metadata = Mock(return_value={"isPrivate": True})
+            pre = {"required_private_kernels": [source]}
+            self.assertEqual(
+                dependencies(repo, api, metadata, plan, pre, repo / "launch"),
+                ([], [claim["kernel_slug"]]),
+            )
+            call = api.kernels_output.call_args
+            self.assertEqual(call.args[0], claim["kernel_slug"] + "/1")
+            self.assertIn("resume", call.kwargs["file_pattern"])
+            receipt.write_text('{"changed":true}')
+            with self.assertRaisesRegex(ValueError, "differs"):
+                dependencies(repo, api, metadata, plan, pre, repo / "launch")
+            source["job"] = "v24a-other"
+            with self.assertRaisesRegex(ValueError, "lane D"):
+                dependencies(repo, api, metadata, plan, pre, repo / "launch")
+
     def test_release_is_explicit_unique_and_not_returned(self):
         with tempfile.TemporaryDirectory() as directory:
             bus = Path(directory)

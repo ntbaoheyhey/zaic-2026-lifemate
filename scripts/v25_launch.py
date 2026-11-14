@@ -154,6 +154,35 @@ def read_dataset_file(api, metadata, ref, name, pin, destination):
 def dependencies(repo, api, metadata, plan, pre, launch):
     datasets, kernels = [], []
     required = pre.get("required_private_datasets", [])
+    for source in pre.get("required_private_kernels", []):
+        from v25_collect import owned_claim
+
+        claim = owned_claim(
+            load(repo / "outputs/handoff/kaggle-claims.json"), source["job"]
+        )
+        if (
+            claim["status"] not in {"done", "failed"}
+            or claim["kernel_slug"] != source["kernel_slug"]
+            or claim["notebook_version"] != source["notebook_version"]
+            or source["receipt_sha256"] != plan["resume"]["receipt_sha256"]
+            or source["job"] != plan["resume"]["parent_job"]
+        ):
+            raise ValueError("Require the collected lane D exact-state parent")
+        ref = source["kernel_slug"]
+        with api.build_kaggle_client() as client:
+            if not metadata(client, {"kind": "kernels", "ref": ref})["isPrivate"]:
+                raise ValueError("Continuation source must remain private")
+        files, cursor = api.kernels_output(
+            ref + "/" + str(source["notebook_version"]),
+            str(launch / "source-read/continuation"),
+            file_pattern="^" + re.escape(source["receipt_path"]) + "$",
+            quiet=True,
+            force=False,
+            page_size=100,
+        )
+        if cursor or len(files) != 1 or sha(files[0]) != source["receipt_sha256"]:
+            raise ValueError("Private exact-state source read differs from its pin")
+        kernels.append(ref)
     if required:
         from checkpoint_source import transfer_for, verify_dataset
 
