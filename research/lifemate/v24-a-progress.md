@@ -46,4 +46,14 @@ F4s completed and was collected at 18:45–18:47 VN. Its exact final checkpoint 
 
 The uniform 50/50 soup of F4-c6188 and F4s-c5904 was submitted at 18:53 VN and confirmed running at 18:54. One private, challenge-group-shared session runs both public shards, with one GPU per process, the frozen W-PL all-clips epoch-4 export, the validated ASR memory fix and a 50-second watchdog. Source-access checks read both exact checkpoint receipts and the ASR evidence before launch. Live quota and complete account inventory were checked under the shared claim lock. The cap is four hours. No new training or public score is implied.
 
+## W2b CPU readiness and original source evidence
+
+At 20:09 VN, W2b preparation supports a named public-selected retained checkpoint, a second data-order seed while retaining exact optimizer state, the mandatory 720-source pilot, and the authorized six-hour fallback or 10.5-hour Sunday cap. Training commit `2c7c1bbd00a8a5382c19705a44b88d6d0d64233a` passed 2,017 full-suite tests (49 skipped) and Ruff with the data root set; ten focused tests passed after review. No W2b GPU job has launched.
+
+The reviewed W2b resample contains 5,744 rows from 50 pinned batches, including 1,371 measured hard examples. The intake records zero over-length drops, test source IDs, or normalized duplicates against train and REPLAY; five rendered examples were checked. Public scores still determine whether and which W2b recipes run.
+
+C independently closed the input-version and ancestry question: five F5 resources, 964 expanded historical files, and 7,490 row instances are verified. Eleven immutable Git source versions bind the 70 historical files flagged by the existing lexical guard. Twenty-two original test and documentation references supplement that evidence. This establishes historical context, not source-policy clearance; C retains the open source review.
+
+The four submitted W2a children now have preregistered final-public entries. The existing selector requires terminal collection, exact final-state provenance, and an independently verified passing pilot. F5syn-c follows its parent collection. These entries create no GPU job or prediction file.
+
 All twelve open A claims were checked. F4-final public, the soup and F4-c are running; the other submitted evening jobs remain queued, and the three inherited continuation jobs keep running. The redundant soup staging was removed after preserving its sealed controls, notebook and launch evidence; about 225 GiB remains free. The next actions are to collect terminal public files and matched pilot results, then launch F5syn-final public and F5syn-c after the parent completes.
