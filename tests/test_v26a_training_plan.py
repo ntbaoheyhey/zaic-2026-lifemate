@@ -15,6 +15,7 @@ from v26a_training_plan import (
     TRAINING_CODE,
     approved_review,
     prepare,
+    review_files,
     sha,
     training_config,
     validate_rows,
@@ -34,7 +35,11 @@ class G1PlanTests(unittest.TestCase):
         }
         response = {
             "updated_at": "2030-01-01T02:10:00+07:00",
-            "g1_leak_verdict": "GO",
+            "g1_leak_verdict": {
+                "status": "GO",
+                "request_report_sha256": "report-pin",
+                "request_time": request["time"],
+            },
         }
         return request, response, {"arms": {"G1c": arm}}
 
@@ -43,6 +48,7 @@ class G1PlanTests(unittest.TestCase):
         review = approved_review(request, response, report, "G1c", "report-pin")
         self.assertEqual(review["training_sha256"], "approved-training")
         for change in (
+            {"g1_leak_verdict": "GO"},
             {"g1_leak_verdict": None, "g1_error_table_review": "GO"},
             {"updated_at": "2030-01-01T01:59:00+07:00"},
             {"g1_leak_verdict": {"verdict": "GO", "arms": ["G1a"]}},
@@ -74,6 +80,33 @@ class G1PlanTests(unittest.TestCase):
             approved_review(request, response, report, "G1c", "report-pin")["verdict"],
             "GO",
         )
+        for detail in (
+            {"final_g1_go": False},
+            {"training_authorized": False},
+            {"arms": {"G1c": {"status": "NO-GO"}}},
+            {"arms": {"G1c": {"training_sha256": "wrong"}}},
+        ):
+            changed = copy.deepcopy(response)
+            changed["g1_leak_verdict"].update(detail)
+            with self.subTest(detail=detail), self.assertRaises(ValueError):
+                approved_review(request, changed, report, "G1c", "report-pin")
+
+    def test_private_arm_uses_a_separate_request_and_verdict(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bus = Path(tmp) / "outputs/handoff/v22"
+            atomic_json(
+                bus / "A2C.json",
+                {
+                    "g1_data_ready": {"arms": ["G1a"]},
+                    "g1f_data_ready": {"arms": ["G1f"]},
+                },
+            )
+            atomic_json(bus / "C2A.json", {"g1_leak_verdict": "GO"})
+            request, response, report = review_files(tmp, "G1f")
+            self.assertEqual(request["arms"], ["G1f"])
+            self.assertIsNone(response["g1_leak_verdict"])
+            self.assertEqual(report.parent.name, "arms-g1f-v1")
+            self.assertEqual(review_files(tmp, "G1a")[1]["g1_leak_verdict"], "GO")
 
     def test_one_pass_preserves_arm_seed_and_bounds_the_training_schedule(self):
         _, _, report = self.review_fixture()
@@ -164,7 +197,14 @@ class G1PlanTests(unittest.TestCase):
             )
             atomic_json(
                 bus / "C2A.json",
-                {"g1_leak_verdict": "GO", "updated_at": "2030-01-01T02:10:00+07:00"},
+                {
+                    "g1_leak_verdict": {
+                        "status": "GO",
+                        "request_time": "2030-01-01T02:00:00+07:00",
+                        "request_report_sha256": sha(folder / "arms-report.json"),
+                    },
+                    "updated_at": "2030-01-01T02:10:00+07:00",
+                },
             )
             source = repo / "source"
             (source / "scripts").mkdir(parents=True)

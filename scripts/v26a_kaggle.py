@@ -104,13 +104,12 @@ def current_review(repo, plan):
     """Re-read C's final verdict before each staging and GPU admission."""
     if not plan["training"]:
         return
-    from v26a_training_plan import approved_review
+    from v26a_training_plan import approved_review, review_files
 
-    bus = Path(repo) / "outputs/handoff/v22"
-    report = bus / "A/g1/arms-v1/arms-report.json"
+    request, response, report = review_files(repo, plan["config"]["arm_name"])
     review = approved_review(
-        load(bus / "A2C.json")["g1_data_ready"],
-        load(bus / "C2A.json"),
+        request,
+        response,
         load(report),
         plan["config"]["arm_name"],
         sha(report),

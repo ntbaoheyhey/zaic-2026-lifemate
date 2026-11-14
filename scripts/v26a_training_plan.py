@@ -34,6 +34,19 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
+def review_files(repo, arm):
+    """Keep the independent G1f request from replacing the five-arm review."""
+    bus = Path(repo) / "outputs/handoff/v22"
+    private = arm == "G1f"
+    request = load(bus / "A2C.json")["g1f_data_ready" if private else "g1_data_ready"]
+    response = load(bus / "C2A.json")
+    if private:
+        response["g1_leak_verdict"] = response.get("g1f_leak_verdict")
+    folder = "arms-g1f-v1" if private else "arms-v1"
+    report = bus / "A/g1" / folder / "arms-report.json"
+    return request, response, report
+
+
 def approved_review(request, response, report, arm, report_pin):
     """Only the final C verdict may answer the pending, hash-bound request."""
     verdict = response.get("g1_leak_verdict")
@@ -42,6 +55,9 @@ def approved_review(request, response, report, arm, report_pin):
     stamp = detail.get("time", response.get("updated_at", response.get("updated")))
     if (
         decision != "GO"
+        or not detail
+        or detail.get("final_g1_go") is False
+        or detail.get("training_authorized") is False
         or arm not in request.get("arms", [])
         or request.get("report_sha256") != report_pin
         or request.get("counts_and_pins", {}).get(arm) != report["arms"][arm]
@@ -55,13 +71,25 @@ def approved_review(request, response, report, arm, report_pin):
     if reviewed.tzinfo is None or requested.tzinfo is None or reviewed < requested:
         raise ValueError("C's final verdict predates the exact arm request")
     if (
-        detail.get("arms_report_sha256", report_pin) != report_pin
-        or detail.get("request_report_sha256", report_pin) != report_pin
-        or detail.get("request_time", request["time"]) != request["time"]
+        detail.get("request_report_sha256", detail.get("arms_report_sha256"))
+        != report_pin
+        or detail.get("arms_report_sha256", report_pin) != report_pin
+        or detail.get("request_time") != request["time"]
     ):
         raise ValueError("C approved a different arm report")
     if "arms" in detail and arm not in detail["arms"]:
         raise ValueError("C's final GO excludes this arm")
+    arm_review = (
+        detail.get("arms", {}).get(arm, {})
+        if isinstance(detail.get("arms"), dict)
+        else {}
+    )
+    if (
+        arm_review.get("status", "GO") != "GO"
+        or arm_review.get("training_sha256", report["arms"][arm]["training_sha256"])
+        != report["arms"][arm]["training_sha256"]
+    ):
+        raise ValueError("C's arm-specific verdict does not authorize these rows")
     return {
         "verdict": "GO",
         "arm": arm,
@@ -149,13 +177,12 @@ def prepare(repo, source, arm, parent_launch, output, cap_hours=3.5):
     )
     if output.exists() or shutil.disk_usage(repo).free < 80 * 2**30:
         raise ValueError("Preserve prior outputs and the 80 GiB reserve")
-    bus = repo / "outputs/handoff/v22"
-    folder = bus / "A/g1/arms-v1"
-    report_path = folder / "arms-report.json"
+    request, response, report_path = review_files(repo, arm)
+    folder = report_path.parent
     report = load(report_path)
     review = approved_review(
-        load(bus / "A2C.json")["g1_data_ready"],
-        load(bus / "C2A.json"),
+        request,
+        response,
         report,
         arm,
         sha(report_path),
@@ -241,7 +268,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("repo", "source", "parent-launch", "output"):
         p.add_argument("--" + name, type=Path, required=True)
-    p.add_argument("--arm", choices=["G1" + s for s in "abcde"], required=True)
+    p.add_argument("--arm", choices=["G1" + s for s in "abcdef"], required=True)
     p.add_argument("--cap-hours", type=float, default=3.5)
     print(json.dumps(prepare(**vars(p.parse_args()))))
 
