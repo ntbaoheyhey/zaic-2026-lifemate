@@ -45,3 +45,14 @@ For D's public files, take the explicit no-cards twin from `PUBLIC.md` and pass 
 Hard-example staging does not publish data. After the original-label validator, manual audit and strict scan have passed, call `hard_examples.publish_handoff(root, entry, leak_receipt)` to write exactly the same entry to `C2A.json` and `C2D.json`. It checks pack hash, row count, deadline and exact scanner coverage, preserves unrelated bus fields, and can safely complete an interrupted pair by repeating the call. Do not publish after the deadline.
 
 The C26 review procedure is in `v25-review.md`. A rehearsal result or a scanner pass alone never substitutes for a cards/data review verdict.
+
+For the pinned D cards-v1 request, `card_review.py` independently matches all
+schemas, recomputes the supplied train and invented-fixture evidence, rebuilds
+the exact card bytes, and records 20 invented-state checks. Its read audit blocks
+test content and quarantined analysis. Run the unchanged strict leak scanner
+separately and complete the manual 20-card review before publishing a verdict.
+An artifact pass does not silently clear a failed authoring-source scan.
+
+The tar inspector also scans extensionless UTF-8 text and link destinations,
+without following links. Binary files are streamed and hashed. Synthetic tar
+tests cover these cases and preserve count-only reporting of suspected secrets.

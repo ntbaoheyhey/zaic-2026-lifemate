@@ -7,7 +7,7 @@ import json
 import tarfile
 import unittest
 
-from tar_inspect import inspect_archive, unlisted_weights, weight_checks
+from tar_inspect import inspect_archive, scan_content, unlisted_weights, weight_checks
 
 
 def archive(entries):
@@ -21,6 +21,54 @@ def archive(entries):
 
 
 class StreamingInspectionTests(unittest.TestCase):
+    def test_extensionless_text_is_scanned_but_binary_bytes_are_only_hashed(self):
+        text = b"HF_TOKEN=" + b"invented" * 3 + b"\n"
+        raw = archive([("code/config", text), ("code/opaque.bin", b"\0" + text)])
+        manifest = [{"Layers": ["base/layer.tar"]}]
+        result = inspect_archive(
+            io.BytesIO(
+                archive(
+                    [("base/layer.tar", raw), ("manifest.json", json.dumps(manifest).encode())]
+                )
+            )
+        )
+        self.assertEqual(len(result["candidates"]), 1)
+        self.assertEqual(result["candidates"][0]["path"], "code/config")
+        self.assertEqual(
+            result["candidates"][0]["text_match_counts"], {"credential_assignment": 1}
+        )
+        self.assertEqual(
+            result["final_files"]["code/opaque.bin"]["sha256"],
+            hashlib.sha256(b"\0" + text).hexdigest(),
+        )
+        self.assertNotIn("invented", json.dumps(result))
+
+    def test_link_target_host_path_is_scanned_without_following_it(self):
+        stream = io.BytesIO()
+        with tarfile.open(fileobj=stream, mode="w", format=tarfile.USTAR_FORMAT) as out:
+            info = tarfile.TarInfo("code/config-link")
+            info.type, info.linkname = tarfile.SYMTYPE, "/home/example/config"
+            out.addfile(info)
+        manifest = [{"Layers": ["base/layer.tar"]}]
+        result = inspect_archive(
+            io.BytesIO(
+                archive(
+                    [
+                        ("base/layer.tar", stream.getvalue()),
+                        ("manifest.json", json.dumps(manifest).encode()),
+                    ]
+                )
+            )
+        )
+        self.assertEqual(result["candidates"][0]["text_match_counts"], {"host_path": 1})
+        self.assertIsNone(result["candidates"][0]["sha256"])
+
+    def test_text_probe_handles_a_split_unicode_character(self):
+        text = b"x" * 8191 + "ệ".encode() + b" /home/example/config"
+        pin, counts = scan_content(io.BytesIO(text), text=None)
+        self.assertEqual(pin, hashlib.sha256(text).hexdigest())
+        self.assertEqual(counts, {"host_path": 1})
+
     def test_manifest_order_whiteouts_and_deleted_text_are_checked(self):
         base = archive(
             [

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import codecs
 import gzip
 import hashlib
 import io
@@ -56,10 +57,24 @@ class Prefixed:
         return first + self.stream.read(-1 if size < 0 else size - len(first))
 
 
+def looks_like_text(block):
+    """Recognize extensionless text without treating model/binary bytes as prose."""
+    sample = block[:8192]
+    if not sample or b"\x00" in sample:
+        return False
+    try:
+        decoded = codecs.getincrementaldecoder("utf-8")().decode(sample, final=False)
+    except UnicodeDecodeError:
+        return False
+    return all(character.isprintable() or character in "\t\r\n\f" for character in decoded)
+
+
 def scan_content(source, *, text=False):
     digest, counts, tail = hashlib.sha256(), {}, b""
     while block := source.read(1024 * 1024):
         digest.update(block)
+        if text is None:
+            text = looks_like_text(block)
         if text:
             chunk = tail + block
             for label, pattern in PATTERNS.items():
@@ -183,9 +198,15 @@ def inspect_archive(stream):
                     if entry.isfile():
                         pin, counts = scan_content(
                             layer.extractfile(entry),
-                            text=PurePosixPath(path).suffix.lower() in TEXT_SUFFIXES,
+                            text=True
+                            if PurePosixPath(path).suffix.lower() in TEXT_SUFFIXES
+                            else None,
                         )
                         changes[-1]["sha256"] = pin
+                    elif entry.issym() or entry.islnk():
+                        _, counts = scan_content(
+                            io.BytesIO(entry.linkname.encode("utf-8")), text=True
+                        )
                     if flags or counts:
                         candidates.append(
                             {
