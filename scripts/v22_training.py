@@ -66,6 +66,10 @@ def resumed_state(config, saved):
     state = copy.deepcopy(saved)
     if state["fingerprint"] == expected:
         return state
+    if config.get("wave_transition"):
+        from v24_wave import resume_state
+
+        return resume_state(config, state)
     if config.get("synth_pool_transition"):
         from v23_synth_train import resume_synth_state
 
@@ -87,7 +91,7 @@ def resumed_state(config, saved):
     return state
 
 
-def probe_stop(history):
+def probe_stop(history, *, score_drop=True):
     """Only completed H20 measurements may trigger the two v22 probe stops."""
     best, low = 0.0, 0
     for result in history:
@@ -98,7 +102,7 @@ def probe_stop(history):
         low = low + 1 if score < 0.6 * best else 0
         if result["timeouts"] >= 8:
             return "H20-timeouts"
-        if low >= 2:
+        if score_drop and low >= 2:
             return "two-consecutive-low-H20"
     return None
 
@@ -354,7 +358,10 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
         ):
             stop = "segment-source-limit"
             break
-        stop_reason = probe_stop(probe_history(work, config.get("prior_probes", ())))
+        stop_reason = probe_stop(
+            probe_history(work, config.get("prior_probes", ())),
+            score_drop=config.get("probe_score_drop_stop", True),
+        )
         if stop_reason or state["nonfinite_loss"]:
             stop = stop_reason or "nonfinite-loss"
             break
@@ -370,7 +377,7 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
                 : max_sources - (state["sources_seen"] - start_sources)
             ]
         lr = cosine_lr(
-            state["attempted_updates"],
+            state["attempted_updates"] - config.get("lr_schedule_offset", 0),
             schedule,
             peak=arm["learning_rate"],
             warmup_ratio=arm["warmup_ratio"],

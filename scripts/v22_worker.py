@@ -110,12 +110,35 @@ def run(plan):
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
+    resume = (
+        locate_resume(
+            Path("/kaggle/input"),
+            plan["resume"],
+            config,
+            flat_destination=stage / "retained-resume",
+        )
+        if plan.get("resume")
+        else None
+    )
+    wave = config.get("wave_pilot")
+    if wave and (not resume or plan["hard_wall_seconds"] > 32400):
+        raise ValueError("A v24 wave requires its exact parent and at most nine hours")
+    evaluator_command = [
+        sys.executable,
+        str(stage / "scripts/v22_evaluate.py"),
+        "monitor",
+    ]
+    if wave:
+        evaluator_command = [
+            sys.executable,
+            str(stage / "scripts/v24_wave.py"),
+            "--parent",
+            str(resume),
+        ]
     evaluator_log = (output / "evaluation.log").open("w")
     evaluator = subprocess.Popen(
         [
-            sys.executable,
-            str(stage / "scripts/v22_evaluate.py"),
-            "monitor",
+            *evaluator_command,
             "--config",
             str(config_path),
             "--work",
@@ -129,20 +152,15 @@ def run(plan):
         stdout=evaluator_log,
         stderr=subprocess.STDOUT,
     )
-    resume = (
-        locate_resume(
-            Path("/kaggle/input"),
-            plan["resume"],
-            config,
-            flat_destination=stage / "retained-resume",
-        )
-        if plan.get("resume")
-        else None
-    )
     try:
-        for index, count in enumerate(
+        counts = (
             [48, 24] if plan["smoke"] else [plan.get("pilot", {}).get("max_sources")]
-        ):
+        )
+        if wave:
+            counts = [wave["sources"], wave["total_sources"] - wave["sources"]]
+        for index, count in enumerate(counts):
+            if count == 0:
+                break
             command = [
                 sys.executable,
                 str(stage / "scripts/v22_training.py"),
@@ -174,6 +192,25 @@ def run(plan):
                 )
             latest = json.loads((work / "latest.json").read_text())
             resume = work / "checkpoints" / latest["checkpoint"]
+            if wave and index == 0:
+                from v24_wave import wait_for_pilot
+
+                if latest["sources_seen"] != wave["parent_sources"] + wave["sources"]:
+                    atomic_json(
+                        work / "pilot-verdict.json",
+                        {
+                            "status": "INCOMPLETE",
+                            "value": None,
+                            "reason": "pilot-source-limit-not-reached",
+                            "checkpoint": latest["checkpoint"],
+                        },
+                    )
+                    break
+                decision = wait_for_pilot(
+                    config, work, latest["checkpoint"], deadline - 300
+                )
+                if decision["value"] != "pass":
+                    break
             if plan["smoke"]:
                 expected = 48 if index == 0 else 72
                 if (

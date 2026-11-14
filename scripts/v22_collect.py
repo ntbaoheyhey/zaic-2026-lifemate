@@ -16,10 +16,15 @@ from lifemate.run_io import atomic_json
 TERMINAL = {"COMPLETE", "ERROR", "CANCELLED", "CANCEL_ACKNOWLEDGED"}
 LIGHT_PATTERN = (
     r"^(input-provenance|wall-result|g1-spec|smoke)[.]json$"
+    r"|^mining-p[01]([.](traces|run))?[.]jsonl?$|^mining-p[01][.]log$"
     r"|^(A152|H150|public)([.](traces|run))?[.]jsonl?$"
     r"|^(A152|H150|public|install|evaluation|training-[0-9]+)[.]log$"
     r"|^teacher[.]log$|^teacher/(reasons[.]jsonl|(progress|summary)[.]json)$"
-    r"|^fit/(latest|training-finished|evaluation-monitor|input-provenance)[.]json$"
+    r"|^fit/(latest|training-finished|evaluation-monitor|input-provenance|pilot-verdict)[.]json$"
+    r"|^fit/parent-evaluation/(H20|A152|SYNTH_HOLD)[.]summary[.]json$"
+    r"|^fit/parent-evaluation/failed[.]json$"
+    r"|^fit/parent-evaluation/(H20|A152|SYNTH_HOLD)-attempt-[1-3]/"
+    r"((summary|score)[.]json|process[.]log|(H20|A152|SYNTH_HOLD)([.](traces|run))?[.]jsonl?)$"
     r"|^fit/(segment-from-[0-9]+[.]json|training-from-[0-9]+[.]jsonl)$"
     r"|^fit/checkpoints/c[0-9]+/(training|resume-receipt|input-provenance)[.]json$"
     r"|^fit/evaluation-queue/c[0-9]+[.]json$"
@@ -56,7 +61,7 @@ def collect(repo, job):
     claims_path = repo / "outputs/handoff/kaggle-claims.json"
     claims = json.loads(claims_path.read_text())["claims"]
     claim = next(c for c in claims if c["job"] == job)
-    if claim["session"] not in {"V22A", "V23A"} or Path(job).name != job:
+    if claim["session"] not in {"V22A", "V23A", "V24A"} or Path(job).name != job:
         raise ValueError("Only this session's jobs can be collected")
     destination = repo / "outputs/kaggle" / job / "collected"
     receipt = destination / "collection.json"
