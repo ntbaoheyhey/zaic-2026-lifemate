@@ -30,6 +30,8 @@ class CollectionTests(unittest.TestCase):
             "p1/public.log",
             "training.log",
             "evaluation-on.log",
+            "parent-off-audio.log",
+            "parent-off-gold.log",
         ):
             self.assertIsNotNone(re.fullmatch(LIGHT_PATTERN, name), name)
         for name in (

@@ -363,13 +363,19 @@ def score_parent(launch, shared_inputs, collected, output):
     result = {
         "job": plan["job"],
         "checkpoint": "F5-c1646",
-        "arm": "K-P2",
+        "arm": "parent-baseline" if plan.get("variants") == ["off"] else "K-P2",
         "panels": panels,
-        "verdict": kp2_verdict(panels),
-        "complete": all(p["complete"] for v in panels.values() for p in v.values()),
+        "verdict": {"status": "BASELINE_ONLY", "value": None}
+        if plan.get("variants") == ["off"]
+        else kp2_verdict(panels),
+        "complete": all(
+            panels.get(v, {}).get(name, {}).get("complete", False)
+            for v in plan.get("variants", ["off", "on"])
+            for name in ("A152", "H20", "SYNTH_HOLD")
+        ),
         "measurement_contract": measurement_contract(plan["config"]),
         "plan_sha256": preflight["plan_sha256"],
-        "cards_sha256": plan["tool_cards"]["sha256"],
+        "cards_sha256": plan["tool_cards"]["sha256"] if plan["tool_cards"] else None,
         "local_scoring_sha256": preflight["local_scoring_sha256"],
         "score_on": "Mac CPU",
         "weights_downloaded": False,

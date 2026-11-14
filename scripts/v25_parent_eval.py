@@ -44,7 +44,7 @@ def parent_spec(repo, config, selected):
     return spec
 
 
-def prepare(repo, reference, shared_inputs, output):
+def prepare(repo, reference, shared_inputs, output, cards_off_only=False):
     from v22_assets import externalize
     from v22_jobs import digest, seal
     from v22_training import sha
@@ -112,15 +112,21 @@ def prepare(repo, reference, shared_inputs, output):
     if sha(cards) != config["tool_cards"]["sha256"]:
         raise ValueError("Frozen cards changed")
     files["cards.json"] = cards.read_bytes()
+    if cards_off_only:
+        config["tool_cards"] = None
+        del files["cards.json"]
     plan = {
         "job": output.parent.name if output.name == "launch" else output.name,
-        "authorization": "USER-APPROVED v25-D K-P2",
+        "authorization": "USER-APPROVED v25-D parent baseline"
+        if cards_off_only
+        else "USER-APPROVED v25-D K-P2",
         "training": False,
         "hard_wall_seconds": 5400,
         "model": parent["model"],
         "packages": contract["packages"],
         "config": config,
         "tool_cards": config["tool_cards"],
+        "variants": ["off"] if cards_off_only else ["off", "on"],
         "evaluation_labels_uploaded": False,
         "final_states_uploaded": False,
         "files": {k: base64.b64encode(v).decode() for k, v in files.items()},
@@ -135,13 +141,13 @@ def prepare(repo, reference, shared_inputs, output):
     report.update(
         passed=True,
         samples_per_variant={"A152": 152, "H20": 20, "SYNTH_HOLD": 100},
-        variants=["off", "on"],
+        variants=plan["variants"],
         measurement_contract=measurement_contract(config),
         local_scoring_sha256=preflight["local_scoring_sha256"],
         evaluation_labels_uploaded=False,
         final_states_uploaded=False,
         source_contract_commit=contract["commit"],
-        inference_delta="tool_cards only",
+        inference_delta="none" if cards_off_only else "tool_cards only",
         weights_downloaded=False,
         required_private_datasets=[handoff["solution1_llm"]["dataset_slug"]],
     )
@@ -149,25 +155,48 @@ def prepare(repo, reference, shared_inputs, output):
     return report
 
 
-def variant(config_path, checkpoint, output, cards):
+def variant(config_path, checkpoint, output, cards, panels=None):
     from v25_train_evaluate import evaluate
 
     config = json.loads(config_path.read_text())
-    for panel in ("A152", "H20", "SYNTH_HOLD"):
+    for panel in panels or ("A152", "H20", "SYNTH_HOLD"):
         evaluate(config, checkpoint, panel, cards, output / cards / (panel + ".jsonl"))
 
 
 def validate_plan(plan):
+    baseline = plan["authorization"] == "USER-APPROVED v25-D parent baseline"
     if (
-        plan["authorization"] != "USER-APPROVED v25-D K-P2"
+        plan["authorization"]
+        not in {"USER-APPROVED v25-D K-P2", "USER-APPROVED v25-D parent baseline"}
         or plan["training"] is not False
         or not 0 < plan["hard_wall_seconds"] <= 5400
         or plan["evaluation_labels_uploaded"] is not False
         or plan["final_states_uploaded"] is not False
         or plan["config"]["fixed_fit_spec"]["alpha"] != 1
         or any("scoring" in name or name.startswith("pools/") for name in plan["pins"])
+        or plan.get("variants", ["off", "on"])
+        != (["off"] if baseline else ["off", "on"])
+        or (
+            baseline
+            and (
+                plan.get("tool_cards") is not None
+                or plan["config"].get("tool_cards") is not None
+                or "cards.json" in plan["pins"]
+            )
+        )
     ):
         raise ValueError("Require a bounded label-free paired F5 parent measurement")
+
+
+def evaluation_jobs(plan):
+    """Use both GPUs without re-opening the closed cards comparison."""
+    validate_plan(plan)
+    if plan.get("variants") == ["off"]:
+        return [
+            ("parent-off-audio", "off", ["A152"]),
+            ("parent-off-gold", "off", ["H20", "SYNTH_HOLD"]),
+        ]
+    return [(cards, cards, ["A152", "H20", "SYNTH_HOLD"]) for cards in ("off", "on")]
 
 
 def run(plan):
@@ -239,7 +268,9 @@ def run(plan):
         asr_model=str(asr),
         evaluation_bundle=str(stage / "g1-evaluation"),
         synth_hold_bundle=str(stage / "synth-hold"),
-        tool_cards={**plan["tool_cards"], "path": str(stage / "cards.json")},
+        tool_cards={**plan["tool_cards"], "path": str(stage / "cards.json")}
+        if plan["tool_cards"] is not None
+        else None,
     )
     atomic_json(stage / "config.json", config)
     atomic_json(
@@ -256,8 +287,8 @@ def run(plan):
     )
     processes, logs = [], []
     try:
-        for index, cards in enumerate(("off", "on")):
-            log = (output / (cards + ".log")).open("w")
+        for index, (name, cards, panels) in enumerate(evaluation_jobs(plan)):
+            log = (output / (name + ".log")).open("w")
             logs.append(log)
             processes.append(
                 subprocess.Popen(
@@ -273,6 +304,8 @@ def run(plan):
                         str(output / "predictions"),
                         "--cards",
                         cards,
+                        "--panels",
+                        *panels,
                     ],
                     stdout=log,
                     stderr=subprocess.STDOUT,
@@ -311,10 +344,12 @@ def main():
     prep = modes.add_parser("prepare")
     for name in ("repo", "reference", "shared-inputs", "output"):
         prep.add_argument("--" + name, type=Path, required=True)
+    prep.add_argument("--cards-off-only", action="store_true")
     measure = modes.add_parser("variant")
     for name in ("config-path", "checkpoint", "output"):
         measure.add_argument("--" + name, type=Path, required=True)
     measure.add_argument("--cards", choices=("on", "off"), required=True)
+    measure.add_argument("--panels", nargs="+", choices=("A152", "H20", "SYNTH_HOLD"))
     args = vars(parser.parse_args())
     mode, plan = args.pop("mode"), args.pop("plan")
     if plan is not None and mode is None:

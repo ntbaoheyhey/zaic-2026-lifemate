@@ -31,6 +31,7 @@ LIGHT_PATTERN = (
     r"|^r-p[0-3]/coverage[.]json$"
     rf"|^p[01]/public(?:{ARTIFACT})$"
     r"|^(?:training|evaluation-(?:on|off))[.]log$"
+    r"|^parent-off-(?:audio|gold)[.]log$"
 )
 
 
