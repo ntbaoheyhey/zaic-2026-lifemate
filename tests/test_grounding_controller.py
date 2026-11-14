@@ -68,9 +68,7 @@ class FixtureEnv:
 class GroundingTests(unittest.TestCase):
     def setUp(self):
         self.catalog = {
-            "fixture.search": tool(
-                "fixture.search", {"query": {"type": "string"}}
-            )
+            "fixture.search": tool("fixture.search", {"query": {"type": "string"}})
         }
         self.sample = item()
         self.sample["context"]["installed_apps"] = {
@@ -324,7 +322,84 @@ class GroundingTests(unittest.TestCase):
             recover_empty_search=True,
         )
         self.assertEqual(len(pred["tool_calls"]), 1)
-        self.assertTrue(any(r.get("not_executed") == "schema" for r in trace["trace"]))
+        self.assertFalse(any(r.get("controller_recovery") for r in trace["trace"]))
+
+    def test_required_text_fallback_retains_longest_token_and_other_constraints(self):
+        parameters = self.catalog["fixture.search"]["parameters"]
+        parameters["required"] = ["query"]
+        parameters["properties"].update(
+            near={"type": "string"}, limit={"type": "integer"}
+        )
+        candidates = self.candidates(
+            call(query="mua violet emerald amber", near="violet amber", limit=7)
+        )
+        self.assertEqual(
+            [candidate["stage"] for candidate in candidates],
+            ["shorten", "required_text_token"],
+        )
+        self.assertEqual(
+            candidates[-1]["action"]["arguments"],
+            {"query": "emerald", "near": "", "limit": 7},
+        )
+
+    def test_required_text_fallback_skips_duplicates_and_fillers(self):
+        self.catalog["fixture.search"]["parameters"]["required"] = ["query"]
+        for text in ("violet", "TÌM sự kiện chương trình"):
+            self.assertFalse(self.candidates(call(query=text)))
+        candidates = self.candidates(call(query="violet emerald"))
+        self.assertEqual(len(candidates), 1)
+        self.assertEqual(candidates[0]["action"], call(query="emerald"))
+        self.assertEqual(candidates[0]["stage"], "required_text_token")
+
+    def test_required_text_fallback_preserves_stable_folded_token_order(self):
+        self.catalog["fixture.search"]["parameters"]["required"] = ["query"]
+        candidates = self.candidates(call(query="mua áááááá violet amber"))
+        self.assertEqual(candidates[-1]["action"], call(query="áááááá"))
+
+    def test_required_text_recovery_uses_actual_results_and_native_messages(self):
+        self.catalog["fixture.search"]["parameters"]["required"] = ["query"]
+
+        def response(name, args):
+            return {
+                "ok": True,
+                "items": ["synthetic-hit"] if args["query"] == "emerald" else [],
+            }
+
+        pred, trace, backend = self.run_fixture(
+            [xml("fixture.search", query="mua violet emerald amber"), "Finished"],
+            response,
+            recover_empty_search=True,
+        )
+        self.assertEqual(
+            pred["tool_calls"],
+            [
+                call(query="mua violet emerald amber"),
+                call(query="violet emerald"),
+                call(query="emerald"),
+            ],
+        )
+        last_messages = backend.messages[1][-2:]
+        self.assertEqual(
+            last_messages[0]["tool_calls"][0]["function"], call(query="emerald")
+        )
+        self.assertEqual(
+            json.loads(last_messages[1]["content"]),
+            {"ok": True, "items": ["synthetic-hit"]},
+        )
+        recoveries = [r for r in trace["trace"] if r.get("controller_recovery")]
+        self.assertEqual(len(recoveries), 2)
+        self.assertEqual(recoveries[-1]["executed"], call(query="emerald"))
+
+    def test_required_text_recovery_obeys_sample_and_total_call_caps(self):
+        self.catalog["fixture.search"]["parameters"]["required"] = ["query"]
+        for options in ({"max_recovery_calls": 1}, {"max_calls": 2}):
+            pred, _, _ = self.run_fixture(
+                [xml("fixture.search", query="mua violet emerald amber"), "Finished"],
+                recover_empty_search=True,
+                **options,
+            )
+            self.assertEqual(len(pred["tool_calls"]), 2)
+            self.assertEqual(pred["tool_calls"][-1], call(query="violet emerald"))
 
     def test_repeated_recovery_is_not_reexecuted(self):
         pred, trace, _ = self.run_fixture(
@@ -338,7 +413,10 @@ class GroundingTests(unittest.TestCase):
         )
         self.assertEqual(len(pred["tool_calls"]), 4)
         self.assertTrue(
-            any(r.get("not_executed") == "repeated recovery call" for r in trace["trace"])
+            any(
+                r.get("not_executed") == "repeated recovery call"
+                for r in trace["trace"]
+            )
         )
 
     def test_recovery_error_retains_actual_call_journal(self):

@@ -152,13 +152,28 @@ def recovery_candidates(action, result, catalog, allowed):
     if not fields:
         return []
     # Relax every free-text filter together; retain numeric and enum constraints.
-    shortened, cleared = copy.deepcopy(arguments), copy.deepcopy(arguments)
+    required = tool.get("parameters", {}).get("required", [])
+    shortened, broadened = copy.deepcopy(arguments), copy.deepcopy(arguments)
     for key in fields:
         shortened[key] = shorten_search_text(arguments[key])
-        cleared[key] = ""
+        # The kit rejects empty required strings. Keep one generic token instead;
+        # optional free-text fields retain the original empty-query fallback.
+        broadened[key] = (
+            max(shortened[key].split(), key=lambda token: len(fold(token)), default="")
+            if key in required
+            else ""
+        )
+    fallback_stage = (
+        "required_text_token"
+        if any(key in required for key in fields)
+        else "empty_query"
+    )
     out, seen = [], [arguments]
-    for stage, args in (("shorten", shortened), ("empty_query", cleared)):
-        if args not in seen:
+    for stage, args in (("shorten", shortened), (fallback_stage, broadened)):
+        empty_required = any(
+            isinstance(args.get(key), str) and not args[key].strip() for key in required
+        )
+        if args not in seen and not empty_required:
             out.append({"stage": stage, "action": {"name": name, "arguments": args}})
             seen.append(args)
     return out
