@@ -94,3 +94,10 @@ These are measurements of one complete ordered shard, not the full panel.
 Shard one remains queued. Full-634 qualification, image sealing and C GO
 remain pending; the existing collector and continuation stay unchanged.
 No inference source, weights, sample selection or acceptance rule changed.
+
+The delayed original-source P50 shard one completed on 15 November and
+was collected at 02:47 VN. The two original-source shards now match all
+634 scored predictions and pass the kit validator. Their source remains
+f6e0a694, and the original P30 failure is retained. This closes that old
+measurement only: it cannot qualify the corrected source or authorize
+sealing. Corrected source 2eba07d5 still awaits its existing shard one.
