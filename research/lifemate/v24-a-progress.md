@@ -56,4 +56,8 @@ C independently closed the input-version and ancestry question: five F5 resource
 
 The four submitted W2a children now have preregistered final-public entries. The existing selector requires terminal collection, exact final-state provenance, and an independently verified passing pilot. F5syn-c follows its parent collection. These entries create no GPU job or prediction file.
 
+## Exact final-state inventory
+
+At 20:17 VN, the retained final-state receipts for eleven completed parent arms were verified against their collected hashes. None of these exact final checkpoints has a complete A152 measurement in its collection. The handoff inventory therefore leaves final A152 unset and identifies earlier measurements by their actual checkpoint; no earlier score is substituted for a final score. The W2a matched-parent evaluator supplies the parent measurements for its pilot comparison. Public selection remains based on actual public scores.
+
 All twelve open A claims were checked. F4-final public, the soup and F4-c are running; the other submitted evening jobs remain queued, and the three inherited continuation jobs keep running. The redundant soup staging was removed after preserving its sealed controls, notebook and launch evidence; about 225 GiB remains free. The next actions are to collect terminal public files and matched pilot results, then launch F5syn-final public and F5syn-c after the parent completes.
