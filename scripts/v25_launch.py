@@ -244,6 +244,31 @@ def dependencies(repo, api, metadata, plan, pre, launch):
     return datasets, kernels
 
 
+def wait_for_created_input(api, dataset, receipt):
+    """Allow bounded status propagation only for our successful creation receipt."""
+    if receipt.get("status") != "Ok" or receipt.get("ref") != "/datasets/" + dataset:
+        raise ValueError("Dataset creation receipt differs from the owned input")
+    observations = []
+    for attempt in range(20):
+        try:
+            status = json.loads(api.dataset_status(dataset, format="json"))["status"]
+        except Exception as error:
+            if getattr(getattr(error, "response", None), "status_code", None) != 403:
+                raise
+            # Fresh private creates can briefly return403 even to their owner.
+            # Never recreate, alter access, or treat the error as readiness.
+            if attempt == 19:
+                raise
+            observations.append({"attempt": attempt + 1, "http_status": 403})
+        else:
+            observations.append({"attempt": attempt + 1, "status": status})
+            if status == "ready":
+                return observations
+        if attempt < 19:
+            time.sleep(2)
+    raise RuntimeError("Private input still processing; resume staging later")
+
+
 def stage_input(api, metadata, principals, owner, plan, launch, files, stage):
     dataset = owner + "/zaic26-" + plan["job"] + "-input"
     stage.mkdir(parents=True, exist_ok=True)
@@ -276,13 +301,8 @@ def stage_input(api, metadata, principals, owner, plan, launch, files, stage):
         atomic_json(created, result)
         if result.get("error"):
             raise ValueError("Private input upload failed; preserve its receipt")
-    for _ in range(20):
-        status = json.loads(api.dataset_status(dataset, format="json"))["status"]
-        if status == "ready":
-            break
-        time.sleep(2)
-    else:
-        raise RuntimeError("Private input still processing; resume staging later")
+    observations = wait_for_created_input(api, dataset, load(created))
+    atomic_json(launch / "dataset-readiness.json", {"observations": observations})
     share_owned(
         api,
         metadata,

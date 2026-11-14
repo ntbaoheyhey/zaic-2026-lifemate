@@ -5,13 +5,60 @@ import tempfile
 import unittest
 import zlib
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 from v22_jobs import seal
-from v25_launch import dependencies, released, sealed, sha, share_owned
+from v25_launch import (
+    dependencies,
+    released,
+    sealed,
+    sha,
+    share_owned,
+    wait_for_created_input,
+)
 
 
 class DLaunchTests(unittest.TestCase):
+    def test_fresh_private_status_can_propagate_without_recreating_dataset(self):
+        api = Mock()
+        error = RuntimeError("status not propagated")
+        error.response = Mock(status_code=403)
+        api.dataset_status.side_effect = [
+            error,
+            '{"status":"processing"}',
+            '{"status":"ready"}',
+        ]
+        dataset = "owner/zaic26-v25d-fixture-input"
+        receipt = {"ref": "/datasets/" + dataset, "status": "Ok"}
+        with patch("v25_launch.time.sleep") as sleep:
+            observed = wait_for_created_input(api, dataset, receipt)
+        self.assertEqual(observed[0]["http_status"], 403)
+        self.assertEqual(observed[-1]["status"], "ready")
+        self.assertEqual(sleep.call_count, 2)
+        self.assertEqual(api.dataset_status.call_count, 3)
+        api.dataset_create_new.assert_not_called()
+
+    def test_status_retry_requires_exact_creation_receipt_and_keeps_errors(self):
+        api = Mock()
+        dataset = "owner/zaic26-v25d-fixture-input"
+        receipt = {"ref": "/datasets/" + dataset, "status": "Ok"}
+        for key, value in (("ref", "/datasets/other/resource"), ("status", "Error")):
+            with self.assertRaisesRegex(ValueError, "creation receipt"):
+                wait_for_created_input(api, dataset, {**receipt, key: value})
+        api.dataset_status.assert_not_called()
+        for status in (401, 403, 500):
+            with self.subTest(status=status):
+                api.reset_mock()
+                error = RuntimeError("permanent status error")
+                error.response = Mock(status_code=status)
+                api.dataset_status.side_effect = error
+                with patch("v25_launch.time.sleep"), self.assertRaises(RuntimeError):
+                    wait_for_created_input(api, dataset, receipt)
+                self.assertEqual(
+                    api.dataset_status.call_count, 20 if status == 403 else 1
+                )
+                api.dataset_create_new.assert_not_called()
+
     def test_continuation_reads_only_the_exact_owned_private_receipt(self):
         with tempfile.TemporaryDirectory() as directory:
             repo = Path(directory)
