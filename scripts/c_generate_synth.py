@@ -222,6 +222,10 @@ def safe_noise(row, confusions, seed):
             "đôi",
             "nửa",
             "mỗi",
+            "loại",
+            "khẩu",
+            "phần",
+            "bếp",
             "đều",
             "tất",
             "cả",
@@ -522,6 +526,10 @@ def generate(args):
             possible = ["recipes"]
             if not banks["recipes"].get("recipe_servings"):
                 raise ValueError("Recipe-serving mode requires authored banks")
+        if getattr(args, "session_closure", False) and family in ("history_correction", "empty"):
+            possible = ["parking"]
+            if not banks["parking"].get("session_closure"):
+                raise ValueError("Session closure requires authored wording banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -863,6 +871,18 @@ def generate(args):
                     ),
                     wording_seed=seed,
                 )
+            if (
+                getattr(args, "session_closure", False)
+                and app == "parking"
+                and family in ("lookup_act", "history_correction", "empty")
+                and pair is None
+            ):
+                from c_synth_session_closure import make_row
+
+                row = make_row(
+                    CATALOG, banks, app, sid, seed, templates,
+                    mode={"lookup_act": "lookup", "history_correction": "known", "empty": "completed"}[family],
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -870,6 +890,7 @@ def generate(args):
                 and family == "history_correction"
                 and seed % 2 == 0
                 and not row["meta"].get("executed_history")
+                and not row["meta"].get("session_closure")
                 and not row["meta"].get("resolved_candidate_choice")
                 and not row["meta"].get("progressive_clarification")
                 and not row["meta"].get("secondary_clarification")
@@ -912,6 +933,7 @@ def generate(args):
                     family == "history_correction"
                     and not row["meta"].get("date_correction")
                     and not row["meta"].get("executed_history")
+                    and not row["meta"].get("session_closure")
                     and not row["meta"].get("resolved_candidate_choice")
                     and app not in ("public_transit", "stocks", "translator")
                 )
@@ -1021,6 +1043,10 @@ def generate(args):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--batch", required=True)
+    p.add_argument(
+        "--session-closure", action="store_true",
+        help="Use parking history/empty rows for known-ID closure and completed-action no-repeat cases",
+    )
     p.add_argument("--seed", type=int, required=True)
     p.add_argument("--count", type=int, required=True)
     p.add_argument("--offset", type=int, default=0)

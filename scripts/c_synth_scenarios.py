@@ -164,6 +164,13 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        closure = bank.get("session_closure")
+        if closure and (
+            any(len(set(closure.get(mode, []))) < 20
+                for mode in ("lookup", "known", "completed", "history_lookup"))
+            or not closure.get("logic_words")
+        ):
+            raise ValueError("Session closure requires twenty authored forms per mode")
         exclusions = bank.get("language_exclusions")
         if exclusions and len(set(exclusions)) < 20:
             raise ValueError("Language exclusions require twenty authored forms")

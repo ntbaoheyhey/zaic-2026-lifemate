@@ -129,3 +129,24 @@ Counts describe synthetic data checks, not model accuracy.
 - Evidence: `outputs/handoff/v22/C/c13-c45-delivery-verification.json` and
   `outputs/handoff/v22/C/c13-c45-corpus-coverage.json`.
 - Eligible cumulative C data: 100,602 rows; prior exclusions retained.
+
+## C46 — 14 November 2026, 10:06 VN
+
+- Delivered 1,537 trainer rows: 1,098 clean and 439 noisy, plus 100 separate
+  holdout rows. All 1,200 sources replayed; intake removed two prior near
+  duplicates. Random manual audit passed 20/20 after repairing 24 noisy views.
+- Added parking closure contrasts: unknown ID needs lookup, an ID observed
+  in history allows direct closure, and an already ended session needs no
+  repeated action. Fixtures preserve unrelated active and ended sessions.
+- Protected scope nouns in noise generation; calls and state remain solver
+  outputs. The labels, environments and histories were unchanged by repair.
+- Independent ToolEnv replay, A entry/row contracts, text uniqueness and
+  parent split separation passed for all 1,637 delivered rows.
+- File: `outputs/handoff/v22/synth/accepted/synth-c46-accepted.jsonl`.
+- SHA256: `491e2853612b5c7f5a090f0d88feee5dcefc4ca328252ab2098731b1c06737a3`.
+- Evidence: `outputs/handoff/v22/C/c13-c46-delivery-verification.json` and
+  `outputs/handoff/v22/C/c13-c46-corpus-coverage.json`.
+- Eligible cumulative C data at delivery: 102,139 rows; prior exclusions
+  retained. Historical scope-noun review follows as a separate quality check.
+- Validation: 36 targeted tests passed; changed-file Ruff passed. No solution
+  build, packaging, GPU job or A/B artifact changed.
