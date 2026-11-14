@@ -205,7 +205,16 @@ def dependencies(repo, api, metadata, plan, pre, launch):
             force=False,
             page_size=100,
         )
-        if cursor or len(files) != 1 or sha(files[0]) != source["receipt_sha256"]:
+        # The SDK also returns the notebook log outside file_pattern filtering.
+        # Accept only that exact sidecar beside the pinned resume receipt.
+        receipt_files = [p for p in files if Path(p).name == "resume-receipt.json"]
+        allowed_names = {"resume-receipt.json", ref.split("/")[1] + ".log"}
+        if (
+            cursor
+            or len(receipt_files) != 1
+            or any(Path(p).name not in allowed_names for p in files)
+            or sha(receipt_files[0]) != source["receipt_sha256"]
+        ):
             raise ValueError("Private exact-state source read differs from its pin")
         kernels.append(ref)
     if required:

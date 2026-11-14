@@ -260,6 +260,18 @@ class DLaunchTests(unittest.TestCase):
             call = api.kernels_output.call_args
             self.assertEqual(call.args[0], claim["kernel_slug"] + "/1")
             self.assertIn("resume", call.kwargs["file_pattern"])
+            sidecar = repo / (claim["kernel_slug"].split("/")[1] + ".log")
+            sidecar.write_text("notebook log outside SDK output filter")
+            api.kernels_output.return_value = ([receipt, sidecar], None)
+            self.assertEqual(
+                dependencies(repo, api, metadata, plan, pre, repo / "launch"),
+                ([], [claim["kernel_slug"]]),
+            )
+            for unexpected in (repo / "foreign.log", repo / "optimizer.pt"):
+                api.kernels_output.return_value = ([receipt, unexpected], None)
+                with self.assertRaisesRegex(ValueError, "differs from its pin"):
+                    dependencies(repo, api, metadata, plan, pre, repo / "launch")
+            api.kernels_output.return_value = ([receipt, sidecar], None)
             receipt.write_text('{"changed":true}')
             with self.assertRaisesRegex(ValueError, "differs"):
                 dependencies(repo, api, metadata, plan, pre, repo / "launch")
