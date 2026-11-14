@@ -9,7 +9,7 @@ import os
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from kaggle_claims import edit_claims
+from kaggle_claims import edit_claims, observe_remote_status
 
 from lifemate.run_io import atomic_json
 
@@ -127,7 +127,7 @@ def collect(repo, job):
         claims_path, timeout=30, handoff=str(repo / "outputs/handoff/v22/A-NOW.md")
     ) as document:
         entry = next(c for c in document["claims"] if c["job"] == job)
-        entry.update(last_verified_at=stamp.isoformat(), last_remote_status=status)
+        observe_remote_status(entry, status, at=stamp)
         if status in TERMINAL:
             entry.update(
                 status="done" if status == "COMPLETE" else "failed",

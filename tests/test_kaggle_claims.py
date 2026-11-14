@@ -14,6 +14,8 @@ from kaggle_claims import (
     edit_claims,
     eligible_accounts,
     live_admission,
+    observe_remote_status,
+    remaining_claim_hours,
 )
 
 
@@ -143,6 +145,8 @@ class ConcurrentClaimTests(unittest.TestCase):
             "job": "existing",
             "status": "running",
             "expected_end": "2026-11-14T18:00:00+07:00",
+            "gpu_hours_estimate": 2.0,
+            "first_running_observed_at": "2026-11-14T16:00:00+07:00",
         }
         self.document = {"claims": [self.claim]}
         self.observation = {
@@ -191,6 +195,29 @@ class ConcurrentClaimTests(unittest.TestCase):
         self.document["claims"].append({**self.claim, "job": "second"})
         self.assertEqual(self.eligible(), [])
 
+    def test_queue_age_does_not_reduce_runtime_quota_or_finish_bound(self):
+        self.claim.pop("first_running_observed_at")
+        self.claim.update(
+            gpu_hours_estimate=4.0,
+            last_remote_status="QUEUED",
+            expected_end="2026-11-14T16:30:00+07:00",
+        )
+        at = datetime.fromisoformat(self.observation["observed_at"])
+        self.assertEqual(remaining_claim_hours(self.claim, at=at), 4.0)
+        self.assertEqual(self.eligible(), [])
+        self.observation["gpu_hours_remaining"] = 8.0
+        self.assertEqual(self.eligible(), [])  # Runtime still exceeds the deadline.
+        self.observation["next_deadline"] = "2026-11-14T20:00:00+07:00"
+        self.assertEqual(self.eligible(), ["acc3"])
+        observe_remote_status(self.claim, "RUNNING", at=at)
+        later = at + timedelta(minutes=30)
+        observe_remote_status(self.claim, "RUNNING", at=later)
+        self.assertEqual(self.claim["first_running_observed_at"], at.isoformat())
+        self.assertEqual(self.claim["expected_end"], "2026-11-14T20:00:00+07:00")
+        self.assertEqual(remaining_claim_hours(self.claim, at=later), 3.5)
+        self.claim.pop("first_running_observed_at")
+        self.assertEqual(remaining_claim_hours(self.claim, at=later), 4.0)
+
     def test_deadlines_missing_or_overdue_work_cannot_be_overbooked(self):
         for end in (
             None,
@@ -216,6 +243,8 @@ class ConcurrentClaimTests(unittest.TestCase):
         self.claim.update(
             kernel_slug="owner/existing",
             expected_end=(stamp + timedelta(hours=1)).isoformat(),
+            gpu_hours_estimate=1.0,
+            first_running_observed_at=stamp.isoformat(),
         )
         api = Mock()
         api.kernels_list.return_value = [

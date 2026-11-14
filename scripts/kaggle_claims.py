@@ -84,6 +84,31 @@ def _timestamp(value):
     return stamp
 
 
+def remaining_claim_hours(claim, *, at):
+    """Reserve the full runtime cap until execution has actually been observed."""
+    hours = claim["gpu_hours_estimate"]
+    if type(hours) not in (int, float) or not math.isfinite(hours) or hours < 0:
+        raise ValueError("Invalid active GPU-hour estimate")
+    started = claim.get("first_running_observed_at")
+    if claim.get("last_remote_status") == "QUEUED" or not started:
+        return hours
+    elapsed = max(0.0, (at - _timestamp(started)).total_seconds() / 3600)
+    return max(0.0, hours - elapsed)
+
+
+def observe_remote_status(claim, status, *, at):
+    """Record a conservative execution start from an API observation under lock."""
+    if at.tzinfo is None:
+        raise ValueError("Observation must include its timezone")
+    claim.update(last_remote_status=status, last_verified_at=at.isoformat())
+    if status == "RUNNING" and not claim.get("first_running_observed_at"):
+        hours = remaining_claim_hours(claim, at=at)
+        claim["first_running_observed_at"] = at.isoformat()
+        claim["submission_expected_end"] = claim.get("expected_end")
+        claim["expected_end"] = (at + timedelta(hours=hours)).isoformat()
+        claim["expected_end_basis"] = "first observed runtime plus registered cap"
+
+
 def eligible_accounts(
     document,
     session,
@@ -150,7 +175,19 @@ def eligible_accounts(
                     not observed < end <= deadline for end in ends
                 ):
                     continue
-                reserved = sum((end - observed).total_seconds() / 3600 for end in ends)
+                remainders = [
+                    max(
+                        (end - observed).total_seconds() / 3600,
+                        remaining_claim_hours(claim, at=observed),
+                    )
+                    for claim, end in zip(busy, ends, strict=True)
+                ]
+                if any(
+                    observed + timedelta(hours=remaining) > deadline
+                    for remaining in remainders
+                ):
+                    continue
+                reserved = sum(remainders)
             except (KeyError, TypeError, ValueError, OverflowError):
                 continue
         elif evidence.get("inventory_idle") is not True or evidence.get(
@@ -236,6 +273,10 @@ def live_admission(
                     ]
                     if len(matches) != 1:
                         raise ValueError("Live GPU session has no unique active claim")
+                    if _lane(matches[0].get("session", "")) == _lane(session):
+                        observe_remote_status(
+                            matches[0], status, at=datetime.now().astimezone()
+                        )
                     gpu_jobs.append(matches[0]["job"])
                 else:
                     raise ValueError("Live accelerator status is unknown")
