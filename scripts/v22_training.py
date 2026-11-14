@@ -36,6 +36,30 @@ def epoch_rows(arm, pools, epoch, excluded):
     """Sample each replay pool without replacement, then shuffle the whole epoch."""
     rows = []
     rng = random.Random(f"{arm['seed']}:{epoch}")
+    if arm.get("paired_rft"):
+        values = pools.get("RFT_MIX", [])
+        if (
+            not arm["final_all_data"]
+            or arm["datasets"] != {"RFT_MIX": len(values)}
+            or not values
+            or len(values) % 2
+        ):
+            raise ValueError("Paired RFT needs its complete even-sized mixed pool")
+        validate_sources(values, excluded, final_all_data=True)
+        pairs = []
+        for offset in range(0, len(values), 2):
+            pair = values[offset : offset + 2]
+            keys = [row["id"].split(":", 3) for row in pair]
+            if (
+                any(len(key) != 4 or key[0] != "rftmix" for key in keys)
+                or {key[1] for key in keys} != {"normal", "rewarded"}
+                or keys[0][2] != keys[1][2]
+                or keys[0][2] != f"{offset // 2:08d}"
+            ):
+                raise ValueError("Mixed RFT pair identity or ratio changed")
+            pairs.append(pair)
+        rng.shuffle(pairs)
+        return [{**row, "dataset": "RFT_MIX"} for pair in pairs for row in pair]
     for name, count in arm["datasets"].items():
         values = pools[name]
         if not arm["final_all_data"]:

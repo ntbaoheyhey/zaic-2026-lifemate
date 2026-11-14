@@ -2,7 +2,7 @@ import copy
 import unittest
 
 from v20_train_core import cosine_lr
-from v22_training import fingerprint, resumed_state
+from v22_training import epoch_rows, fingerprint, resumed_state
 from v25_continue_prepare import configure
 from v25_score_training import k1_verdict
 from v25_train_worker import validate_plan
@@ -20,7 +20,11 @@ class CardContinuationTests(unittest.TestCase):
         reference["arm"]["datasets"] = {"RFT_MIX": 4}
         reference["pool_pins"] = {"RFT_MIX": "reviewed-mix"}
         pools = {
-            "RFT_MIX": [{"id": f"rft-{i}", "parent_id": f"train_{i}"} for i in range(4)]
+            "RFT_MIX": [
+                {"id": f"rftmix:{kind}:{i:08d}:row", "parent_id": f"train_{i}"}
+                for i in range(2)
+                for kind in ("rewarded", "normal")
+            ]
         }
         config = configure(reference, parent, saved, pools, arm_name="R1")
         resumed = resumed_state(config, saved)
@@ -29,6 +33,20 @@ class CardContinuationTests(unittest.TestCase):
         self.assertEqual(resumed["attempted_updates"], saved["attempted_updates"])
         self.assertEqual(resumed["updates"], saved["updates"])
         self.assertEqual(config["checkpoint_source_offset"], saved["sources_seen"])
+        for epoch in range(3):
+            rows = epoch_rows(config["arm"], pools, epoch, set())
+            self.assertEqual(rows, epoch_rows(config["arm"], pools, epoch, set()))
+            self.assertEqual(
+                {r["id"] for r in rows}, {r["id"] for r in pools["RFT_MIX"]}
+            )
+            for end in (2, 4):
+                self.assertEqual(
+                    sum(":rewarded:" in row["id"] for row in rows[:end]), end // 2
+                )
+        wrong_pairs = copy.deepcopy(pools)
+        wrong_pairs["RFT_MIX"][1]["id"] = "rftmix:rewarded:00000000:duplicate"
+        with self.assertRaisesRegex(ValueError, "pair identity"):
+            epoch_rows(config["arm"], wrong_pairs, 0, set())
         for counts in ({"RFT_MIX": 2}, {"RFT_MIX": "all"}, {"SYNTH": 4}):
             wrong = copy.deepcopy(reference)
             wrong["arm"]["datasets"] = counts

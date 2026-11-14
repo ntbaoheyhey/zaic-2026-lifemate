@@ -35,6 +35,8 @@ def configure(reference, parent, state, pools, *, sources=2160, arm_name="K1"):
         or counts["RFT_MIX"] <= 0
     ):
         raise ValueError("R1 requires the complete reviewed reward/normal mixed pool")
+    if arm_name == "R1":
+        arm["paired_rft"] = True
     arm.update(
         init="F5-c1646-exact" if arm_name == "K1" else "R1-parent-exact",
         learning_rate=2.5e-5,
@@ -126,9 +128,17 @@ def exact_parent(repo):
     )
 
 
-def prepare(repo, reference, shared_inputs, output):
+def prepare(
+    repo, reference, shared_inputs, output, rft_mix=None, reward_gate=None, kp1=None
+):
+    if any(x is not None for x in (rft_mix, reward_gate, kp1)) and not all(
+        x is not None for x in (rft_mix, reward_gate, kp1)
+    ):
+        raise ValueError("R1 requires the mixed pack and both measured decisions")
+    arm_name = "R1" if rft_mix is not None else "K1"
+    total_seconds = 21600 if arm_name == "R1" else 28800
     if output.exists():
-        raise ValueError("Preserve an existing K1 plan")
+        raise ValueError("Preserve an existing continuation plan")
     original = json.loads((reference / "plan.local.json").read_text())
     checked = json.loads((reference / "cpu-preflight.json").read_text())
     if sha(reference / "plan.local.json") != checked["plan_sha256"]:
@@ -149,8 +159,21 @@ def prepare(repo, reference, shared_inputs, output):
         if digest(files[path]) != config["pool_pins"][name]:
             raise ValueError("Pinned card pool changed")
         pools[name] = [json.loads(line) for line in files[path].splitlines()]
+    cards = original["tool_cards"]
+    if rft_mix is not None:
+        from v25_r1_inputs import attach
+
+        config, files, pools, cards = attach(original, files, rft_mix, reward_gate, kp1)
     parent, state, resume, dataset = exact_parent(repo)
-    config = configure(config, parent, state, pools)
+    if arm_name == "R1":
+        top = json.loads((repo / "outputs/handoff/v22/A2D.json").read_text()).get(
+            "top_llm"
+        )
+        if top and top.get("dataset_slug", top.get("slug")) != dataset:
+            raise ValueError(
+                "R1's best-scored parent changed; pin its exact state first"
+            )
+    config = configure(config, parent, state, pools, arm_name=arm_name)
     job = output.parent.name if output.name == "launch" else output.name
     config["job"] = job
     for name in (
@@ -168,7 +191,7 @@ def prepare(repo, reference, shared_inputs, output):
     }
     plan.update(
         job=job,
-        authorization="USER-APPROVED v25-D K1",
+        authorization="USER-APPROVED v25-D " + arm_name,
         training=True,
         hard_wall_seconds=14400,
         evaluation_reserve_seconds=3600,
@@ -176,7 +199,8 @@ def prepare(repo, reference, shared_inputs, output):
         resume=resume,
         segment_sources=720,
         segment_kind="pilot",
-        total_arm_wall_seconds=28800,
+        total_arm_wall_seconds=total_seconds,
+        tool_cards=cards,
         evaluation_labels_uploaded=False,
         final_states_uploaded=False,
         source_budget_receipt={
@@ -196,16 +220,23 @@ def prepare(repo, reference, shared_inputs, output):
     report.update(
         passed=True,
         launch_ready=False,
-        launch_blockers=[
-            "K-P1 pass",
-            "training-pack provenance clearance",
-            "released account and live quota",
-        ],
+        launch_blockers=(
+            [
+                "K-P1 pass",
+                "training-pack provenance clearance",
+                "released account and live quota",
+            ]
+            if arm_name == "K1"
+            else [
+                "C immutable rewarded-pack review",
+                "released account and live quota",
+            ]
+        ),
         segment_kind="pilot",
         resume=resume,
         first_checkpoint_sources=state["sources_seen"] + 720,
         source_budget_receipt=plan["source_budget_receipt"],
-        total_arm_wall_seconds=28800,
+        total_arm_wall_seconds=total_seconds,
         local_scoring_sha256=checked["local_scoring_sha256"],
         required_private_datasets=[dataset],
         evaluation_labels_uploaded=False,
@@ -214,6 +245,13 @@ def prepare(repo, reference, shared_inputs, output):
         weights_downloaded=False,
         pilot_execution="The first 720-source checkpoint ends segment one. Score on the Mac before an exact-state continuation; the same fresh cosine spans both segments.",
     )
+    if rft_mix is not None:
+        report["reward_mix_report_sha256"] = sha(rft_mix / "report.json")
+        report["reward_gate_sha256"] = sha(reward_gate / "report.json")
+        report["K_P1_sha256"] = sha(kp1)
+        report["review_scope"] = (
+            "CPU plan only; the actual mixed pack still requires C review before launch"
+        )
     atomic_json(output / "cpu-preflight.json", report)
     return report
 
@@ -222,6 +260,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("repo", "reference", "shared-inputs", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
+    for name in ("rft-mix", "reward-gate", "kp1"):
+        parser.add_argument("--" + name, type=Path)
     print(json.dumps(prepare(**vars(parser.parse_args()))))
 
 
