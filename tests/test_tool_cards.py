@@ -119,9 +119,15 @@ class ToolCardsTests(unittest.TestCase):
             self.assertEqual(before.messages, after.messages)
             self.assertEqual(before.tools, after.tools)
             target = {"role": "assistant", "content": "Done"}
-            control = render_pair(before.messages[0], target, before.tools[0], Tokenizer())
+            control = render_pair(
+                before.messages[0], target, before.tools[0], Tokenizer()
+            )
             absent = render_pair(
-                after.messages[0], target, after.tools[0], Tokenizer(), tool_cards=option
+                after.messages[0],
+                target,
+                after.tools[0],
+                Tokenizer(),
+                tool_cards=option,
             )
             assert_render_parity(control, absent)
 
@@ -201,8 +207,18 @@ class ToolCardsTests(unittest.TestCase):
         from lifemate.data import make_input, read_jsonl, tools_from_catalog
 
         root = Path(__file__).resolve().parents[1]
-        tokenizer = AutoTokenizer.from_pretrained(
-            root / "models/qwen3-4b-instruct-2507-mlx-4bit", local_files_only=True
+        tokenizer_path = Path(
+            os.environ.get(
+                "LIFEMATE_TOKENIZER_DIR", root / "data/tool_cards/tokenizer-native"
+            )
+        )
+        if not tokenizer_path.exists():
+            self.skipTest("Pinned native Qwen tokenizer required")
+        tokenizer = AutoTokenizer.from_pretrained(tokenizer_path, local_files_only=True)
+        contract = json.loads((root / "outputs/handoff/v22/A2B.json").read_text())
+        self.assertEqual(
+            hashlib.sha256(tokenizer.chat_template.encode()).hexdigest(),
+            contract["inference_contract"]["prompt_renderer"]["chat_template_sha256"],
         )
         data = Path(os.environ["LIFEMATE_DATA_ROOT"])
         catalog = tools_from_catalog(data, "train")
