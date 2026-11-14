@@ -2,13 +2,14 @@ import base64
 import copy
 import hashlib
 import json
+import runpy
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
 
 import test_v26a_training_worker as worker_tests
-from v22_assets import externalize
+from v22_assets import expand_assets, externalize
 from v22_jobs import seal
 from v26a_kaggle import current_review, sealed
 from v26a_training_plan import (
@@ -16,6 +17,7 @@ from v26a_training_plan import (
     approved_review,
     prepare,
     review_files,
+    setup_retry_charge,
     sha,
     training_config,
     validate_rows,
@@ -210,6 +212,9 @@ class G1PlanTests(unittest.TestCase):
             (source / "scripts").mkdir(parents=True)
             for name in TRAINING_CODE:
                 (source / "scripts" / name).write_bytes(b"# invented source\n")
+            (source / "scripts/v22_worker.py").write_bytes(
+                (Path(__file__).parents[1] / "scripts/v22_worker.py").read_bytes()
+            )
             spec = {
                 "adapter_directory": "checkpoints/c00006188/adapter",
                 "alpha": 1,
@@ -221,6 +226,7 @@ class G1PlanTests(unittest.TestCase):
                     {"template_sha256": "fixture-template"}
                 ).encode(),
                 "src/lifemate/grounding_controller.py": controller,
+                "scripts/v22_worker.py": b"# Historical snapshot without run_deadline\n",
             }
             parent = {
                 "job": "v26a-parent",
@@ -242,6 +248,13 @@ class G1PlanTests(unittest.TestCase):
                 disk.return_value.free = 100 * 2**30
                 prepare(repo, source, "G1a", parent_launch, output)
             plan, pre, _ = sealed(output)
+            expanded = expand_assets(plan, output.parent / "shared-assets")
+            runtime = repo / "extracted-worker.py"
+            runtime.write_bytes(
+                base64.b64decode(expanded["files"]["scripts/v22_worker.py"])
+            )
+            namespace = runpy.run_path(str(runtime))
+            self.assertTrue(callable(namespace["run_deadline"]))
             self.assertEqual(plan["config"]["planned_updates"], 650)
             self.assertEqual(pre["estimate_hours"], 3.5)
             current_review(repo, plan)
@@ -251,6 +264,42 @@ class G1PlanTests(unittest.TestCase):
             )
             with self.assertRaises(ValueError):
                 current_review(repo, plan)
+
+    def test_setup_retry_charges_failure_and_rejects_any_training_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            launch, collected = root / "launch", root / "collected"
+            atomic_json(
+                launch / "plan.local.json",
+                {
+                    "job": "v26a-fixture",
+                    "mode": "pilot",
+                    "init_spec": {"parent": "fixed"},
+                    "config": {
+                        "arm_name": "G1a",
+                        "pool_pins": {"G1_MIX": "fixed"},
+                        "charged_seconds": 10,
+                    },
+                },
+            )
+            atomic_json(
+                collected / "wall-result.json", {"exit_code": 1, "elapsed_seconds": 60}
+            )
+            receipt = {
+                "job": "v26a-fixture",
+                "remote_status": "ERROR",
+                "files_sha256": {
+                    "wall-result.json": sha(collected / "wall-result.json"),
+                },
+            }
+            atomic_json(collected / "collection.json", receipt)
+            self.assertEqual(setup_retry_charge(launch, "G1a")["charged_seconds"], 70)
+            with self.assertRaises(ValueError):
+                setup_retry_charge(launch, "G1b")
+            receipt["files_sha256"]["fit/input-provenance.json"] = "training-started"
+            atomic_json(collected / "collection.json", receipt)
+            with self.assertRaises(ValueError):
+                setup_retry_charge(launch, "G1a")
 
 
 if __name__ == "__main__":
