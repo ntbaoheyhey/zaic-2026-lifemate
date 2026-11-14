@@ -542,6 +542,8 @@ def generate(args):
             raise ValueError("Portfolio quantities require authored wording banks")
         if getattr(args, "pantry_reserve", False) and not banks["pantry"].get("pantry_reserve"):
             raise ValueError("Pantry reserves require authored wording banks")
+        if getattr(args, "recipe_detail_guard", False) and not banks["recipes"].get("recipe_detail_guard"):
+            raise ValueError("Recipe detail guards require authored wording banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -926,6 +928,21 @@ def generate(args):
                     case=CASES[(count // 2) % len(CASES)],
                     known=bool(count % 2) if family == "conditions" else family == "history_correction",
                 )
+            if (
+                getattr(args, "recipe_detail_guard", False)
+                and app == "recipes"
+                and family in ("lookup_act", "history_correction", "conditions")
+                and pair is None
+            ):
+                from c_synth_recipe_detail_guard import CASES, make_row
+
+                count = sum(r["meta"].get("recipe_detail_guard") is not None
+                            and r["meta"]["family"] == family for r in rows)
+                row = make_row(
+                    CATALOG, banks, app, sid, seed, templates, family=family,
+                    case=CASES[(count // 2) % len(CASES)],
+                    known=bool(count % 2) if family == "conditions" else family == "history_correction",
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -936,6 +953,7 @@ def generate(args):
                 and not row["meta"].get("session_closure")
                 and not row["meta"].get("portfolio_quantity")
                 and not row["meta"].get("pantry_reserve")
+                and not row["meta"].get("recipe_detail_guard")
                 and not row["meta"].get("resolved_candidate_choice")
                 and not row["meta"].get("progressive_clarification")
                 and not row["meta"].get("secondary_clarification")
@@ -980,6 +998,7 @@ def generate(args):
                     and not row["meta"].get("executed_history")
                     and not row["meta"].get("session_closure")
                     and not row["meta"].get("pantry_reserve")
+                    and not row["meta"].get("recipe_detail_guard")
                     and not row["meta"].get("resolved_candidate_choice")
                     and app not in ("public_transit", "stocks", "translator")
                 )
@@ -1088,6 +1107,10 @@ def generate(args):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument(
+        "--recipe-detail-guard", action="store_true",
+        help="Inspect recipe steps and saved status before an equipment-excluding save",
+    )
     p.add_argument("--batch", required=True)
     p.add_argument(
         "--pantry-reserve", action="store_true",
