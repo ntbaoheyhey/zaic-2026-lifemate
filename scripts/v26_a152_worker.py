@@ -15,7 +15,8 @@ from pathlib import Path
 
 def validate(plan):
     if (
-        plan.get("authorization") != "USER-APPROVED v26-D D3"
+        plan.get("authorization")
+        not in {"USER-APPROVED v26-D D3", "USER-APPROVED v26-D D4"}
         or plan.get("training") is not False
         or plan.get("promotion") is not False
         or plan.get("samples") != 152

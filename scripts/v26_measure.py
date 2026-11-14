@@ -1,4 +1,4 @@
-"""Prepare v26 measurements from the byte-pinned F4 public source and inputs."""
+"""Prepare v26 measurements from byte-pinned parent public source and inputs."""
 
 from __future__ import annotations
 
@@ -42,8 +42,10 @@ def flags_for(variant):
     return dict(zip(FLAGS, (variant != "off", variant == "all", variant == "all")))
 
 
-def revised_public(original, source, variant, job, max_recovery_calls=3):
+def revised_public(original, source, variant, job, max_recovery_calls=3, stage="D3"):
     """Change only explicit controller flags and their pinned implementation."""
+    if stage not in ("D3", "D4"):
+        raise ValueError("Require the authorized D3 or D4 measurement stage")
     validate_plan(original)
     if type(max_recovery_calls) is not int or not 1 <= max_recovery_calls <= 3:
         raise ValueError("Recovery cap must be an integer from one to three")
@@ -70,7 +72,7 @@ def revised_public(original, source, variant, job, max_recovery_calls=3):
     plan.update(
         job=job,
         hard_wall_seconds=11520,
-        v26_authorization="USER-APPROVED v26-D D3",
+        v26_authorization=f"USER-APPROVED v26-D {stage}",
         v26_flags=flags,
         v26_input_binding={
             "reference_sha256": original["pins"]["reference.json"],
@@ -128,13 +130,14 @@ def prepare(
     asset=None,
     max_recovery_calls=3,
     input_manifests=None,
+    stage="D3",
 ):
     repo, source, output = map(Path, (repo, source, output))
     if output.exists():
         raise ValueError("Preserve the existing sealed measurement")
     original = load(original_path)
     job = output.parent.name
-    plan = revised_public(original, source, variant, job, max_recovery_calls)
+    plan = revised_public(original, source, variant, job, max_recovery_calls, stage)
     spec = json.loads(base64.b64decode(plan["files"]["spec.json"]))
     bindings = []
     if panel == "public":
@@ -185,7 +188,7 @@ def prepare(
         files[name] = base64.b64encode((source / name).read_bytes()).decode()
         plan = {
             "job": job,
-            "authorization": "USER-APPROVED v26-D D3",
+            "authorization": plan["v26_authorization"],
             "training": False,
             "promotion": False,
             "hard_wall_seconds": 5400,
@@ -203,6 +206,7 @@ def prepare(
         pre["samples"] = 152
     pre.update(
         passed=True,
+        stage=stage,
         panel=panel,
         variant=variant,
         flags=flags_for(variant),
@@ -229,6 +233,7 @@ def main():
     p.add_argument("--asset", type=Path)
     p.add_argument("--max-recovery-calls", type=int, choices=(1, 2, 3), default=3)
     p.add_argument("--input-manifests", type=Path, nargs="+")
+    p.add_argument("--stage", choices=("D3", "D4"), default="D3")
     args = p.parse_args()
     if args.panel == "A152" and (args.evaluation_plan is None or args.asset is None):
         p.error("A152 requires the original evaluation plan and asset")

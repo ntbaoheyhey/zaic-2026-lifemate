@@ -47,7 +47,7 @@ def sealed(launch):
         not re.fullmatch(r"v26d-[a-z0-9-]+", plan["job"])
         or launch.parent.name != plan["job"]
         or plan.get("v26_authorization", plan.get("authorization"))
-        != "USER-APPROVED v26-D D3"
+        not in {"USER-APPROVED v26-D D3", "USER-APPROVED v26-D D4"}
         or pre.get("passed") is not True
         or plan.get("training") is not False
         or not 0 < plan["hard_wall_seconds"] <= 11520
@@ -288,7 +288,7 @@ def push(
             "quota_at_claim": observation["gpu_hours_remaining"],
             "quota_shared": bool(observation["inventory_gpu_jobs"]),
             "concurrent_job_ids": observation["inventory_gpu_jobs"],
-            "authorization": "USER-APPROVED v26-D D3",
+            "authorization": plan.get("v26_authorization", plan.get("authorization")),
             "attempt": 1,
         }
         document["claims"].append(claim)

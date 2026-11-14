@@ -78,6 +78,15 @@ class PublicInputBindingTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bound_public_manifest(raw + b" ", plan)
 
+    def test_second_round_retains_the_same_manifest_binding(self):
+        raw, plan, _ = self.fixture()
+        original = bound_public_manifest(raw, plan)
+        plan["v26_authorization"] = "USER-APPROVED v26-D D4"
+        self.assertEqual(bound_public_manifest(raw, plan), original)
+        plan["v26_authorization"] = "USER-APPROVED v26-D D5"
+        with self.assertRaises(ValueError):
+            bound_public_manifest(raw, plan)
+
     def test_expanded_input_is_verified_before_rebinding(self):
         raw, plan, data = self.fixture()
         with tempfile.TemporaryDirectory() as tmp:

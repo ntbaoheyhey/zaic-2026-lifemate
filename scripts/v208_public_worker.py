@@ -226,7 +226,8 @@ def bound_public_manifest(raw, plan):
     if binding is None:
         return raw
     if (
-        plan.get("v26_authorization") != "USER-APPROVED v26-D D3"
+        plan.get("v26_authorization")
+        not in {"USER-APPROVED v26-D D3", "USER-APPROVED v26-D D4"}
         or set(binding) != {"reference_sha256", "spec_sha256"}
         or hashlib.sha256(raw).hexdigest() != plan["input_manifest_sha256"]
     ):

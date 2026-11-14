@@ -112,6 +112,23 @@ class MeasurementTests(unittest.TestCase):
                 self.assertEqual(digest(raw), shard["pins"]["spec.json"])
             self.assertEqual(original, previous)
 
+    def test_second_round_stage_changes_authorization_only_on_both_shards(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = self.fixture(root)
+            first = revised_public(original, root, "off", "v26d-fixture")
+            second = revised_public(original, root, "off", "v26d-fixture", stage="D4")
+            for left, right in (
+                (first, second),
+                (first["paired_shard"], second["paired_shard"]),
+            ):
+                self.assertEqual(right["v26_authorization"], "USER-APPROVED v26-D D4")
+                right["v26_authorization"] = left["v26_authorization"]
+            self.assertEqual(first, second)
+            for stage in ("D5", "unknown", None):
+                with self.subTest(stage=stage), self.assertRaises(ValueError):
+                    revised_public(original, root, "off", "v26d-fixture", stage=stage)
+
     def test_evaluation_uses_original_manifest_and_excludes_other_assets(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "fixture.zlib"
@@ -156,7 +173,9 @@ class MeasurementTests(unittest.TestCase):
             "pins": {"fixture": pin},
         }
         validate(plan)
+        validate({**plan, "authorization": "USER-APPROVED v26-D D4"})
         for key, value in (
+            ("authorization", "USER-APPROVED v26-D D5"),
             ("training", True),
             ("samples", 151),
             ("final_states_uploaded", True),

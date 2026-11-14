@@ -79,6 +79,27 @@ class V26OperationTests(unittest.TestCase):
         ):
             self.assertFalse(re.fullmatch(LIGHT, name), name)
 
+    def test_only_registered_measurement_stages_are_admitted(self):
+        for stage in ("D3", "D4", "D5", "unknown"):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory() as tmp:
+                launch = Path(tmp) / "v26d-fixture" / "launch"
+                plan = {
+                    "job": "v26d-fixture",
+                    "authorization": f"USER-APPROVED v26-D {stage}",
+                    "training": False,
+                    "hard_wall_seconds": 5400,
+                    "files": {},
+                    "pins": {},
+                }
+                pre = seal(plan, b"# Synthetic worker", launch)
+                pre.update(panel="A152", passed=True)
+                atomic_json(launch / "cpu-preflight.json", pre)
+                if stage in ("D3", "D4"):
+                    self.assertEqual(sealed(launch)[0], plan)
+                else:
+                    with self.assertRaises(ValueError):
+                        sealed(launch)
+
 
 if __name__ == "__main__":
     unittest.main()
