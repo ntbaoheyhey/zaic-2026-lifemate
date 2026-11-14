@@ -1,19 +1,26 @@
+import base64
 import copy
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
+from v22_assets import expand_assets
+from v22_jobs import digest
 from v22_training import fingerprint, sha
 from v24_resample import selected_groups
-from v24_wave_prepare import final_parent
+from v24_wave_prepare import final_parent, prepare
 
 
 class WavePreparationTests(unittest.TestCase):
-    def fixture(self, root, *, final=True, optimizer=True):
+    def fixture(self, root, *, final=True, optimizer=True, config=None):
         parent = {
             "job": "fixture-parent",
-            "config": {"arm": {"seed": 2026}, "pool_pins": {"GOLD_ALL": "pin"}},
+            "config": config
+            or {"arm": {"seed": 2026}, "pool_pins": {"GOLD_ALL": "pin"}},
         }
         position = {"epoch": 1, "cursor": 7, "sources_seen": 3007}
         signature = fingerprint(parent["config"]["arm"], parent["config"]["pool_pins"])
@@ -90,6 +97,97 @@ class WavePreparationTests(unittest.TestCase):
                 contaminated[0][field] = prefix + "1"
                 with self.assertRaisesRegex(ValueError, "Test sources"):
                     selected_groups(contaminated, set(), "fixed", 4)
+
+    def test_legacy_f5_child_can_import_the_new_hold_evaluator_in_isolation(self):
+        # F4/F5 parents predate SYNTH_HOLD and do not ship its Python module.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            names = ("GOLD_ALL", "NOISY_ALL", "REPLAY_PUBLIC", "REPLAY_MASKED")
+            payloads = {
+                f"pools/{name}.jsonl": b"".join(
+                    (json.dumps({"id": f"train_{name}_{i}"}) + "\n").encode()
+                    for i in range(10)
+                )
+                for name in names
+            }
+            payloads["scripts/v22_jobs.py"] = (
+                Path(__file__).parents[1] / "scripts/v22_jobs.py"
+            ).read_bytes()
+            config = {
+                "arm_name": "F5",
+                "excluded_ancestry": [],
+                "arm": {
+                    "seed": 2026,
+                    "datasets": dict.fromkeys(names, "all"),
+                    "learning_rate": 5e-5,
+                    "gradient_accumulation": 2,
+                    "final_all_data": True,
+                },
+                "pools": {name: f"pools/{name}.jsonl" for name in names},
+                "pool_pins": {
+                    name: digest(payloads[f"pools/{name}.jsonl"]) for name in names
+                },
+            }
+            collected = root / "collected"
+            parent, _ = self.fixture(collected, config=config)
+            parent.update(
+                files={
+                    name: base64.b64encode(raw).decode()
+                    for name, raw in payloads.items()
+                },
+                pins={name: digest(raw) for name, raw in payloads.items()},
+            )
+            plan_path = root / "parent.json"
+            plan_path.write_text(json.dumps(parent))
+            bus = root / "outputs/handoff/v22"
+            bus.mkdir(parents=True)
+            hold = root / "fixed-hold.jsonl"
+            hold.write_text("{}\n")
+            (bus / "datasets.json").write_text(
+                json.dumps(
+                    {
+                        "synth_batches": [
+                            {
+                                "hold": hold.name,
+                                "files_sha256": {hold.name: sha(hold)},
+                            }
+                        ]
+                    }
+                )
+            )
+            shared, output = root / "assets", root / "fixture-child"
+            with patch(
+                "v24_wave_prepare.accepted_hold_assets",
+                return_value={"synth-hold/manifest.json": b"{}\n"},
+            ):
+                prepare(
+                    root, plan_path, collected, shared, output, "F5-c", sources=720
+                )
+            child = expand_assets(
+                json.loads((output / "plan.local.json").read_text()), shared
+            )
+            staged = root / "isolated-code"
+            staged.mkdir()
+            for name, encoded in child["files"].items():
+                if name.startswith("scripts/"):
+                    (staged / Path(name).name).write_bytes(base64.b64decode(encoded))
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    (
+                        "import sys; sys.path.insert(0, sys.argv[1]); "
+                        "from v23_synth_hold import evaluation_inputs; "
+                        "assert callable(evaluation_inputs)"
+                    ),
+                    str(staged),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
 
 
 if __name__ == "__main__":

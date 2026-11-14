@@ -145,6 +145,7 @@ def prepare(
         "v22_worker.py",
         "v22_evaluate.py",
         "v22_resume.py",
+        "v23_synth_hold.py",
         "v24_wave.py",
     ):
         payloads["scripts/" + name] = Path(__file__).with_name(name).read_bytes()
