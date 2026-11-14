@@ -41,6 +41,10 @@ class CollectionTests(unittest.TestCase):
             "public.traces.jsonl",
             "public.run.json",
             "public.log",
+            "p0/public.jsonl",
+            "p1/public.traces.jsonl",
+            "p1/public.run.json",
+            "p0/public.log",
             "fit/checkpoints/c00000048/resume-receipt.json",
             "fit/evaluation/c00000048/H20.summary.json",
         ):
@@ -50,6 +54,7 @@ class CollectionTests(unittest.TestCase):
             "fit/checkpoints/c00000048/adapter/adapter_model.safetensors",
             "model/model-00001-of-00008.safetensors",
             "teacher/model.safetensors",
+            "p0/model.safetensors",
         ):
             self.assertFalse(re.search(LIGHT_PATTERN, name), name)
 

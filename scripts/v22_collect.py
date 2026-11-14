@@ -18,6 +18,7 @@ LIGHT_PATTERN = (
     r"^(input-provenance|wall-result|g1-spec|smoke)[.]json$"
     r"|^mining-p[01]([.](traces|run))?[.]jsonl?$|^mining-p[01][.]log$"
     r"|^(A152|H150|public)([.](traces|run))?[.]jsonl?$"
+    r"|^p[01]/public([.](traces|run))?[.]jsonl?$|^p[01]/public[.]log$"
     r"|^(A152|H150|public|install|evaluation|training-[0-9]+)[.]log$"
     r"|^teacher[.]log$|^teacher/(reasons[.]jsonl|(progress|summary)[.]json)$"
     r"|^fit/(latest|training-finished|evaluation-monitor|input-provenance|pilot-verdict)[.]json$"
@@ -99,13 +100,17 @@ def collect(repo, job):
         ).total_seconds() / 3600
         delta = claim["quota_at_claim"] - remaining
         actual = (
-            delta if delta >= 0 and not quota.time_reserved.total_seconds() else None
+            delta
+            if delta >= 0
+            and not quota.time_reserved.total_seconds()
+            and not claim.get("quota_shared")
+            else None
         )
         row.update(
             gpu_hours_actual=actual,
             physical_gpu_hours=2 * actual if actual is not None else None,
             quota_remaining_after=remaining,
-            quota_basis="exclusive-account quota delta; null if reset or reserved",
+            quota_basis="exclusive-account quota delta; null if reset, reserved or shared",
             cap_hours=claim["gpu_hours_estimate"],
             cap_pass=actual <= claim["gpu_hours_estimate"]
             if actual is not None

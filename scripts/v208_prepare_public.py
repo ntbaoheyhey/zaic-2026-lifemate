@@ -119,7 +119,7 @@ if code:raise RuntimeError('Preserve partial public evidence without retrying sa
         "job": plan["job"],
         "training": False,
         "promotion": False,
-        "samples": 317,
+        "samples": 634 if "paired_shard" in plan else 317,
         "index": plan["index"],
         "hard_wall_seconds": cap,
         "estimate_hours": cap / 3600,
@@ -128,6 +128,7 @@ if code:raise RuntimeError('Preserve partial public evidence without retrying sa
         "notebook_sha256": sha(notebook_path),
         "file_pins": len(plan["pins"]),
         "single_gpu_per_process": True,
+        "gpu_shards": 2 if "paired_shard" in plan else 1,
         "state": "PREPARED_REQUIRES_PRIVATE_ACCESS_QUOTA_AND_IDLE_ACCOUNT_CLAIM",
     }
     (output / "preflight.json").write_text(json.dumps(report, indent=2) + "\n")

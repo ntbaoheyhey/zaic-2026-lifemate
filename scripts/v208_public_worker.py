@@ -7,6 +7,7 @@ import base64
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import tarfile
@@ -62,6 +63,33 @@ def sha(path):
 
 
 def validate_plan(plan):
+    paired = plan.get("paired_shard")
+    if paired is not None:
+        if (
+            not isinstance(paired, dict)
+            or "paired_shard" in paired
+            or plan.get("authorization") != "USER-APPROVED v22-A"
+            or plan.get("index") != 0
+            or paired.get("index") != 1
+            or any(
+                plan.get(key) != paired.get(key)
+                for key in (
+                    "authorization",
+                    "model",
+                    "packages",
+                    "files",
+                    "pins",
+                    "hard_wall_seconds",
+                )
+            )
+            or not plan.get("input_manifest_sha256")
+            or not paired.get("input_manifest_sha256")
+            or plan["input_manifest_sha256"] == paired["input_manifest_sha256"]
+        ):
+            raise ValueError(
+                "Paired public shards need the same frozen stack and disjoint inputs"
+            )
+        validate_plan(paired)
     if (
         plan.get("authorization")
         not in {"USER-APPROVED v20.8", "USER-APPROVED v21", "USER-APPROVED v22-A"}
@@ -145,7 +173,7 @@ def stage_public_input(input_root, destination, plan):
     input_root, destination = Path(input_root), Path(destination)
     archives = [
         p
-        for p in input_root.rglob("public-input.tar.gz")
+        for p in input_root.rglob("*public-input.tar.gz")
         if sha(p) == plan["input_archive_sha256"]
     ]
     manifest_hash = plan.get("input_manifest_sha256")
@@ -192,6 +220,41 @@ def stage_public_input(input_root, destination, plan):
         shutil.copyfile(source, target)
 
 
+def run_commands(commands, deadline, env):
+    """Start both ordinal shards before waiting, each on its own physical GPU."""
+    processes, logs = [], []
+    try:
+        for index, command, log_path in commands:
+            log_path.parent.mkdir(parents=True, exist_ok=True)
+            log = log_path.open("x")
+            logs.append(log)
+            process = subprocess.Popen(
+                command,
+                stdout=log,
+                stderr=subprocess.STDOUT,
+                env={**env, "CUDA_VISIBLE_DEVICES": str(index)},
+                start_new_session=True,
+            )
+            processes.append(process)
+        for process in processes:
+            code = process.wait(timeout=max(1, deadline - time.monotonic()))
+            if code:
+                raise subprocess.CalledProcessError(code, process.args)
+    finally:
+        for process in processes:
+            if process.poll() is None:
+                try:
+                    os.killpg(process.pid, signal.SIGTERM)
+                    process.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    os.killpg(process.pid, signal.SIGKILL)
+                    process.wait(timeout=5)
+                except ProcessLookupError:
+                    pass
+        for log in logs:
+            log.close()
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--plan", type=Path, required=True)
@@ -215,6 +278,10 @@ def main():
     if plan["packages"] != reference["packages"] or plan["model"] != reference["model"]:
         raise ValueError("Public dependencies/base differ from the measured G1 run")
     stage_public_input(Path("/kaggle/input"), stage / "public-input", plan)
+    if "paired_shard" in plan:
+        stage_public_input(
+            Path("/kaggle/input"), stage / "public-input-p1", plan["paired_shard"]
+        )
     training = locate_training(
         "/kaggle/input", spec, flat_destination=stage / "retained-training"
     )
@@ -275,6 +342,7 @@ def main():
                 "input_archive_sha256": plan["input_archive_sha256"],
                 "reference_sha256": sha(stage / "reference.json"),
                 "single_gpu_per_process": True,
+                "gpu_shards": 2 if "paired_shard" in plan else 1,
             },
             indent=2,
         )
@@ -288,29 +356,25 @@ def main():
         TOKENIZERS_PARALLELISM="false",
         PYTHONDONTWRITEBYTECODE="1",
     )
-    command = [sys.executable, str(stage / "scripts/v208_public.py"), "run"]
-    for key, value in {
-        "bundle": stage / "public-input",
-        "reference": stage / "reference.json",
-        "spec": stage / "spec.json",
-        "repo": stage,
-        "training": training,
-        "base": base,
-        "asr": asr,
-        "output": work / "public.jsonl",
-    }.items():
-        command.extend(["--" + key, str(value)])
-    if soup_training is not None:
-        command.extend(["--soup-training", str(soup_training)])
-    with (work / "public.log").open("x") as log:
-        subprocess.run(
-            command,
-            check=True,
-            stdout=log,
-            stderr=subprocess.STDOUT,
-            env=env,
-            timeout=max(1, deadline - time.monotonic()),
-        )
+    commands = []
+    for index in range(2 if "paired_shard" in plan else 1):
+        destination = work / f"p{index}" if "paired_shard" in plan else work
+        command = [sys.executable, str(stage / "scripts/v208_public.py"), "run"]
+        for key, value in {
+            "bundle": stage / ("public-input-p1" if index else "public-input"),
+            "reference": stage / "reference.json",
+            "spec": stage / "spec.json",
+            "repo": stage,
+            "training": training,
+            "base": base,
+            "asr": asr,
+            "output": destination / "public.jsonl",
+        }.items():
+            command.extend(["--" + key, str(value)])
+        if soup_training is not None:
+            command.extend(["--soup-training", str(soup_training)])
+        commands.append((index, command, destination / "public.log"))
+    run_commands(commands, deadline, env)
 
 
 if __name__ == "__main__":

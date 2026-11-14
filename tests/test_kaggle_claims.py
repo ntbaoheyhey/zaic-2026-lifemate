@@ -3,9 +3,18 @@ import os
 import tempfile
 import time
 import unittest
+from contextlib import nullcontext
+from datetime import datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 
-from kaggle_claims import concurrency_limit, edit_claims, eligible_accounts
+from kaggle_claims import (
+    concurrency_limit,
+    edit_claims,
+    eligible_accounts,
+    live_admission,
+)
 
 
 class KaggleClaimTests(unittest.TestCase):
@@ -201,3 +210,90 @@ class ConcurrentClaimTests(unittest.TestCase):
         for key in ("released_to_D", "pending_releases"):
             handoff.write_text(json.dumps({key: [{"account": "acc3"}]}))
             self.assertEqual(self.eligible(), [])
+
+    def live_fixture(self):
+        stamp = datetime.now().astimezone()
+        self.claim.update(
+            kernel_slug="owner/existing",
+            expected_end=(stamp + timedelta(hours=1)).isoformat(),
+        )
+        api = Mock()
+        api.kernels_list.return_value = [
+            SimpleNamespace(ref="owner/existing"),
+            SimpleNamespace(ref="owner/cpu"),
+        ]
+        api.kernels_status.return_value = SimpleNamespace(status="RUNNING")
+        api.build_kaggle_client.side_effect = lambda: nullcontext(None)
+        quota = Mock(
+            total_time_allowed=timedelta(hours=10),
+            time_used=timedelta(hours=3),
+            time_reserved=timedelta(hours=2),
+        )
+        quota.to_dict.return_value = {}
+        api.quota_view.return_value = SimpleNamespace(gpu_quota=quota)
+        metadata = lambda client, row: {"enableGpu": row["ref"] == "owner/existing"}
+        return api, metadata, (stamp + timedelta(hours=3)).isoformat()
+
+    def test_live_second_session_accepts_reserved_quota_and_preserves_cpu(self):
+        api, metadata, deadline = self.live_fixture()
+        result = live_admission(
+            api,
+            metadata,
+            self.document,
+            "V24A",
+            "acc3",
+            1,
+            next_deadline=deadline,
+            concurrency_path=self.receipt,
+        )
+        self.assertEqual(result["inventory_gpu_jobs"], ["existing"])
+        self.assertEqual(result["gpu_hours_remaining"], 5)
+        self.assertTrue(result["kernels"][1]["preserved_cpu_only"])
+        self.receipt.unlink()
+        with self.assertRaisesRegex(ValueError, "admission"):
+            live_admission(
+                api,
+                metadata,
+                self.document,
+                "V24A",
+                "acc3",
+                1,
+                next_deadline=deadline,
+                concurrency_path=self.receipt,
+            )
+
+    def test_live_unknown_gpu_missing_deadline_and_orphan_reservation_block(self):
+        api, metadata, deadline = self.live_fixture()
+        with self.assertRaisesRegex(ValueError, "admission"):
+            live_admission(
+                api,
+                metadata,
+                self.document,
+                "V24A",
+                "acc3",
+                1,
+                concurrency_path=self.receipt,
+            )
+        with self.assertRaisesRegex(ValueError, "unique active claim"):
+            live_admission(
+                api,
+                metadata,
+                {"claims": []},
+                "V24A",
+                "acc3",
+                1,
+                next_deadline=deadline,
+                concurrency_path=self.receipt,
+            )
+        api.kernels_list.return_value = []
+        with self.assertRaisesRegex(ValueError, "admission"):
+            live_admission(
+                api,
+                metadata,
+                {"claims": []},
+                "V24A",
+                "acc3",
+                1,
+                next_deadline=deadline,
+                concurrency_path=self.receipt,
+            )

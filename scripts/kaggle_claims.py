@@ -163,3 +163,116 @@ def eligible_accounts(
         eligible,
         key=lambda account: (-observations[account]["gpu_hours_remaining"], account),
     )
+
+
+def live_admission(
+    api,
+    metadata,
+    document,
+    session,
+    account,
+    hours,
+    *,
+    next_deadline=None,
+    new_kernel=None,
+    concurrency_path="outputs/handoff/kaggle-concurrency.json",
+):
+    """Inspect the complete live account inventory while the caller holds its lock.
+
+    Return evidence only when the shared eligibility rule admits the job.
+    Active GPU sessions must match owned claims; CPU and old unsaved notebooks
+    are preserved. Reserved quota is permitted only with visible GPU sessions.
+    """
+    inventory, gpu_jobs, seen = [], [], set()
+    page = 1
+    while True:
+        kernels = api.kernels_list(
+            mine=True, page=page, page_size=100, sort_by="dateRun"
+        )
+        for kernel in kernels:
+            ref = kernel.ref
+            if not ref:
+                if (
+                    not json.loads(kernel.to_json())
+                    .get("lastRunTime", "")
+                    .startswith("2010-04-01")
+                ):
+                    raise ValueError("Unidentified live notebook")
+                continue
+            if ref in seen or ref == new_kernel:
+                raise ValueError("Repeated inventory or existing launch target")
+            seen.add(ref)
+            try:
+                status = str(api.kernels_status(ref).status).split(".")[-1]
+            except Exception as error:
+                if (
+                    getattr(getattr(error, "response", None), "status_code", None)
+                    != 404
+                ):
+                    raise
+                status = "NO_SAVED_SESSION_404"
+            row = {"ref": ref, "status": status}
+            if status not in {"COMPLETE", "ERROR", "CANCELLED", "CANCEL_ACKNOWLEDGED"}:
+                with api.build_kaggle_client() as client:
+                    detail = metadata(client, {"kind": "kernels", "ref": ref})
+                if (
+                    status == "NO_SAVED_SESSION_404"
+                    and detail.get("currentVersionNumber") is None
+                ):
+                    if _timestamp(
+                        detail["lastRunTime"]
+                    ) >= datetime.now().astimezone() - timedelta(days=1):
+                        raise ValueError("Recent unsaved notebook needs reconciliation")
+                    row["preserved_unsaved_notebook"] = True
+                elif detail.get("enableGpu") is False:
+                    row["preserved_cpu_only"] = True
+                elif detail.get("enableGpu") is True:
+                    matches = [
+                        c
+                        for c in document["claims"]
+                        if c.get("account") == account
+                        and c.get("kernel_slug") == ref
+                        and c.get("status") in BUSY
+                    ]
+                    if len(matches) != 1:
+                        raise ValueError("Live GPU session has no unique active claim")
+                    gpu_jobs.append(matches[0]["job"])
+                else:
+                    raise ValueError("Live accelerator status is unknown")
+            inventory.append(row)
+        if len(kernels) < 100:
+            break
+        page += 1
+    quota = api.quota_view().gpu_quota
+    remaining = (
+        quota.total_time_allowed - quota.time_used - quota.time_reserved
+    ).total_seconds() / 3600
+    observed = datetime.now().astimezone()
+    if next_deadline is not None and observed + timedelta(hours=hours) > _timestamp(
+        next_deadline
+    ):
+        raise ValueError("New session would end after the lane deadline")
+    evidence = {
+        "gpu_verified": quota.total_time_allowed.total_seconds() > 0,
+        "inventory_idle": not gpu_jobs and quota.time_reserved.total_seconds() == 0,
+        "inventory_gpu_jobs": gpu_jobs,
+        "gpu_hours_remaining": remaining,
+        "observed_at": observed.isoformat(),
+        "next_deadline": next_deadline,
+    }
+    if account not in eligible_accounts(
+        document,
+        session,
+        {account: hours},
+        {account: evidence},
+        concurrency_path=concurrency_path,
+    ):
+        raise ValueError(
+            "Account fails live capacity, ownership, quota or deadline admission"
+        )
+    return {
+        **evidence,
+        "quota": quota.to_dict(),
+        "kernels": inventory,
+        "gpu_batch_concurrent": concurrency_limit(concurrency_path),
+    }
