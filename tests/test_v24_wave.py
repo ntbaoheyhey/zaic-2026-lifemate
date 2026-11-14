@@ -4,8 +4,14 @@ import time
 import unittest
 from pathlib import Path
 
-from v22_training import checkpoint_due, fingerprint, probe_stop, resumed_state
-from v24_wave import configure, verdict, wait_for_pilot
+from v22_training import (
+    checkpoint_due,
+    fingerprint,
+    probe_stop,
+    resumed_state,
+    training_epoch_rows,
+)
+from v24_wave import configure, validate_budget, verdict, wait_for_pilot
 
 
 class V24WaveTests(unittest.TestCase):
@@ -88,6 +94,115 @@ class V24WaveTests(unittest.TestCase):
         self.assertTrue(checkpoint_due(config, 3727, epoch_end=False))
         self.assertTrue(checkpoint_due(config, 4447, epoch_end=False))
         self.assertTrue(checkpoint_due(self.config, 3100, epoch_end=True))
+
+    def test_w2b_second_seed_preserves_optimizer_and_changes_data_order(self):
+        config = configure(
+            self.config,
+            self.state,
+            "W2b-top-seed2",
+            self.pools,
+            self.config["pool_pins"],
+            wave="W2b",
+            seed=2027,
+            hypothesis="A second shuffle may improve the same-line soup.",
+        )
+        state = resumed_state(config, self.state)
+        self.assertEqual((state["epoch"], state["cursor"]), (0, 0))
+        for key in ("sources_seen", "updates", "attempted_updates"):
+            self.assertEqual(state[key], self.state[key])
+        self.assertEqual(config["pool_pins"], self.config["pool_pins"])
+        self.assertEqual(config["arm"]["learning_rate"], 2.5e-5)
+        self.assertEqual(config["arm"]["time_cap_hours"], 10.5)
+        self.assertEqual(config["wave_pilot"]["sources"], 720)
+        self.assertEqual(config["wave_pilot"]["wave"], "W2b")
+        self.assertNotEqual(
+            training_epoch_rows(config, self.pools, 0),
+            training_epoch_rows(self.config, self.pools, 0),
+        )
+        state.update(cursor=720, sources_seen=3727, attempted_updates=1960)
+        self.assertEqual(resumed_state(config, state), state)
+
+    def test_w2b_unchanged_synthetic_recipe_keeps_absolute_hold_floor(self):
+        parent = self.configured("F5-S50", 0.5)
+        state = resumed_state(parent, self.state)
+        config = configure(
+            parent,
+            state,
+            "W2b-top",
+            self.pools,
+            parent["pool_pins"],
+            wave="W2b",
+            hypothesis="Continue the public-selected recipe.",
+        )
+        self.assertEqual(config["arm"]["datasets"], parent["arm"]["datasets"])
+        self.assertEqual(config["pool_pins"], parent["pool_pins"])
+        self.assertTrue(config["wave_pilot"]["synth"])
+        self.assertEqual(config["arm"]["learning_rate"], 1.25e-5)
+
+    def test_w2b_requires_a_hypothesis_and_authorized_budget(self):
+        options = {
+            "wave": "W2b",
+            "hypothesis": "Continue the measured winning line.",
+        }
+        for changed in (
+            {"hypothesis": " "},
+            {"hours": 10.51},
+            {"hours": 0},
+            {"seed": -1},
+            {"seed": True},
+            {"synth_share": 0.4},
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                configure(
+                    self.config,
+                    self.state,
+                    "W2b-top",
+                    self.pools,
+                    self.config["pool_pins"],
+                    **{**options, **changed},
+                )
+
+    def test_w2b_fifty_percent_fallback_uses_six_hours_and_exact_parent(self):
+        config = configure(
+            self.config,
+            self.state,
+            "W2b-s50",
+            self.pools,
+            {**self.config["pool_pins"], "SYNTH": "new-synth-pin"},
+            wave="W2b",
+            hours=6,
+            synth_share=0.5,
+            hypothesis="Synthetic data tied its twin; test a larger share.",
+        )
+        counts = config["arm"]["datasets"]
+        self.assertEqual(counts["SYNTH"] / sum(counts.values()), 0.5)
+        self.assertEqual(config["arm"]["time_cap_hours"], 6)
+        self.assertEqual(resumed_state(config, self.state)["sources_seen"], 3007)
+
+    def test_wave_budget_keeps_w2a_at_nine_hours_and_w2b_before_freeze(self):
+        plan = {
+            "config": {"wave_pilot": {"wave": "W2b"}},
+            "authorization": "USER-APPROVED v25-A W2b",
+            "hard_wall_seconds": 37800,
+            "finish_by": "2026-11-15T23:00:00+07:00",
+        }
+        validate_budget(plan, "exact-parent")
+        for changed in (
+            {"hard_wall_seconds": 37801},
+            {"authorization": "unregistered"},
+            {"finish_by": "2026-11-15T23:00:01+07:00"},
+            {"finish_by": "2026-11-15T23:00:00"},
+            {"finish_by": ""},
+        ):
+            with self.subTest(changed=changed), self.assertRaises(ValueError):
+                validate_budget({**plan, **changed}, "exact-parent")
+        with self.assertRaises(ValueError):
+            validate_budget(plan, None)
+        plan["config"]["wave_pilot"] = {"sources": 720}
+        with self.assertRaises(ValueError):
+            validate_budget(plan, "exact-parent")
+        plan["hard_wall_seconds"] = 32400
+        validate_budget(plan, "exact-parent")
 
     def test_fifty_percent_resamples_synth_without_changing_natural_pins(self):
         config = self.configured("F5-S50", 0.5)

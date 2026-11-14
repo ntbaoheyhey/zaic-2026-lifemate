@@ -11,6 +11,7 @@ import signal
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 from v22_training import batch_positions, fingerprint, training_epoch_rows
@@ -18,13 +19,45 @@ from v22_training import batch_positions, fingerprint, training_epoch_rows
 from lifemate.run_io import atomic_json
 
 
-def configure(parent, state, name, pools, pins, *, sources=3600, synth_share=None):
+def configure(
+    parent,
+    state,
+    name,
+    pools,
+    pins,
+    *,
+    sources=3600,
+    synth_share=None,
+    wave="W2a",
+    seed=None,
+    hours=None,
+    hypothesis=None,
+):
     """Preserve optimizer counters and natural pools; declare the new data phase."""
-    if name not in {"F4syn-c", "F5-c", "F4-c", "F5-S50", "F5syn-c"}:
-        raise ValueError("Require an authorized W2a arm")
-    expected_parent = "F5" if name == "F5-S50" else name.removesuffix("-c")
-    if parent["arm_name"] != expected_parent:
-        raise ValueError("W2a must start from its named parent's final checkpoint")
+    if wave == "W2a":
+        if name not in {"F4syn-c", "F5-c", "F4-c", "F5-S50", "F5syn-c"}:
+            raise ValueError("Require an authorized W2a arm")
+        expected_parent = "F5" if name == "F5-S50" else name.removesuffix("-c")
+        if parent["arm_name"] != expected_parent:
+            raise ValueError("W2a must start from its named parent's final checkpoint")
+        required_share = 0.5 if name == "F5-S50" else 0.3 if "syn" in name else None
+        if synth_share != required_share or seed is not None or hours is not None:
+            raise ValueError("Use the authorized W2a recipe and synthetic share")
+        hours = 9
+    elif wave == "W2b":
+        if (
+            not name.startswith("W2b-")
+            or not isinstance(hypothesis, str)
+            or not hypothesis.strip()
+        ):
+            raise ValueError("W2b requires a named arm and a written hypothesis")
+        hours = 10.5 if hours is None else hours
+        if not 0 < hours <= 10.5 or synth_share not in (None, 0.3, 0.5):
+            raise ValueError("Use the authorized W2b time cap and synthetic shares")
+        if seed is not None and (type(seed) is not int or seed < 0):
+            raise ValueError("Require an explicit nonnegative seed")
+    else:
+        raise ValueError("Unknown continuation wave")
     if type(sources) is not int or sources < 720 or sources % 720:
         raise ValueError("Wave sources must be a positive multiple of 720")
     if state["fingerprint"] != fingerprint(parent["arm"], parent["pool_pins"]):
@@ -34,9 +67,6 @@ def configure(parent, state, name, pools, pins, *, sources=3600, synth_share=Non
         raise ValueError("Natural data and noise pins must remain unchanged")
     if not parent["arm"]["final_all_data"] or state.get("nonfinite_loss"):
         raise ValueError("Require a finite all-train parent")
-    required_share = 0.5 if name == "F5-S50" else 0.3 if "syn" in name else None
-    if synth_share != required_share:
-        raise ValueError("Use the authorized synthetic share")
     result = copy.deepcopy(parent)
     for key in (
         "synth_pool_transition",
@@ -72,10 +102,13 @@ def configure(parent, state, name, pools, pins, *, sources=3600, synth_share=Non
         target.update(epoch=0, cursor=0)
     elif pins != parent["pool_pins"]:
         raise ValueError("An unchanged recipe requires every parent pool pin")
+    if seed is not None and seed != arm["seed"]:
+        arm["seed"] = seed
+        target.update(epoch=0, cursor=0)
     arm.update(
         learning_rate=parent["arm"]["learning_rate"] / 2,
         warmup_ratio=0.03,
-        time_cap_hours=9,
+        time_cap_hours=hours,
         epochs=None,
     )
     result.update(
@@ -115,9 +148,30 @@ def configure(parent, state, name, pools, pins, *, sources=3600, synth_share=Non
         "sources": 720,
         "total_sources": sources,
         "parent_sources": state["sources_seen"],
-        "synth": synth_share is not None,
+        "synth": synth_share is not None or bool(arm["datasets"].get("SYNTH")),
     }
+    if wave == "W2b":
+        result["wave_pilot"]["wave"] = wave
+        result["wave_hypothesis"] = hypothesis.strip()
     return result
+
+
+def validate_budget(plan, resume):
+    """Keep the existing pilot mandatory within each user-approved wave budget."""
+    wave = plan["config"].get("wave_pilot")
+    if not wave:
+        return
+    kind = wave.get("wave", "W2a")
+    limit = {"W2a": 9, "W2b": 10.5}.get(kind)
+    if limit is None or not resume or not 0 < plan["hard_wall_seconds"] <= limit * 3600:
+        raise ValueError("A wave requires its exact parent and authorized time cap")
+    if kind == "W2b":
+        if plan.get("authorization") != "USER-APPROVED v25-A W2b":
+            raise ValueError("Require the W2b authorization")
+        deadline = datetime.fromisoformat(plan.get("finish_by", ""))
+        latest = datetime.fromisoformat("2026-11-15T23:00:00+07:00")
+        if deadline.tzinfo is None or deadline > latest:
+            raise ValueError("W2b must finish by Sunday 23:00 VN")
 
 
 def resume_state(config, saved):

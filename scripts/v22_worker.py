@@ -134,8 +134,10 @@ def run(plan):
         else None
     )
     wave = config.get("wave_pilot")
-    if wave and (not resume or plan["hard_wall_seconds"] > 32400):
-        raise ValueError("A v24 wave requires its exact parent and at most nine hours")
+    if wave:
+        from v24_wave import validate_budget
+
+        validate_budget(plan, resume)
     evaluator_command = [
         sys.executable,
         str(stage / "scripts/v22_evaluate.py"),

@@ -91,6 +91,26 @@ class WavePreparationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "terminal parent"):
                 final_parent(parent, directory)
 
+    def test_selected_retained_checkpoint_does_not_follow_latest(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            parent, state = self.fixture(root, final=False)
+            (root / "fit/latest.json").write_text("{}")
+            actual, contract = final_parent(parent, root, "c00003007")
+            self.assertEqual(actual, state)
+            self.assertEqual(
+                contract["next_position"],
+                {key: state[key] for key in ("epoch", "cursor", "sources_seen")},
+            )
+            record = root / "fit/checkpoints/c00003007/training.json"
+            record.write_text("{}")
+            with self.assertRaisesRegex(ValueError, "receipt changed"):
+                final_parent(parent, root, "c00003007")
+        with tempfile.TemporaryDirectory() as directory:
+            parent, _ = self.fixture(Path(directory), final=False, optimizer=False)
+            with self.assertRaisesRegex(ValueError, "optimizer"):
+                final_parent(parent, directory, "c00003007")
+
     def test_public_selects_exact_final_and_checks_its_provenance(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -226,6 +246,48 @@ class WavePreparationTests(unittest.TestCase):
                     "F5-c",
                     sources=720,
                 )
+                w2b = root / "fixture-w2b"
+                prepare(
+                    root,
+                    plan_path,
+                    collected,
+                    shared,
+                    w2b,
+                    "W2b-top-seed2",
+                    sources=720,
+                    wave="W2b",
+                    checkpoint="c00003007",
+                    seed=2027,
+                    hours=10.5,
+                    hypothesis="A second shuffle may improve the same-line soup.",
+                    finish_by="2026-11-15T23:00:00+07:00",
+                )
+                with self.assertRaisesRegex(ValueError, "name its public-selected"):
+                    prepare(
+                        root,
+                        plan_path,
+                        collected,
+                        shared,
+                        root / "missing-choice",
+                        "W2b-top",
+                        wave="W2b",
+                    )
+                with self.assertRaisesRegex(ValueError, "select the final"):
+                    prepare(
+                        root,
+                        plan_path,
+                        collected,
+                        shared,
+                        root / "wrong-choice",
+                        "F5-c",
+                        checkpoint="c00003007",
+                    )
+            sealed = json.loads((w2b / "plan.local.json").read_text())
+            self.assertEqual(sealed["hard_wall_seconds"], 37800)
+            self.assertEqual(sealed["finish_by"], "2026-11-15T23:00:00+07:00")
+            self.assertEqual(sealed["config"]["arm"]["seed"], 2027)
+            self.assertEqual(sealed["resume"]["next_position"]["sources_seen"], 3007)
+            self.assertEqual(sealed["authorization"], "USER-APPROVED v25-A W2b")
             self.assertNotIn(
                 "finish_by",
                 json.loads((root / "no-deadline/plan.local.json").read_text()),

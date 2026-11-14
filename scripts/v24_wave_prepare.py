@@ -1,4 +1,4 @@
-"""Seal a W2a child only after collecting its parent's exact final checkpoint."""
+"""Seal a W2a final continuation or a public-selected W2b exact checkpoint."""
 
 from __future__ import annotations
 
@@ -13,12 +13,13 @@ from v22_jobs import digest, finish_timestamp, seal
 from v22_training import fingerprint
 from v23_synth_hold import accepted_hold_assets
 from v24_mining_prepare import file_sha
-from v24_wave import configure
+from v24_wave import configure, validate_budget
 
 from lifemate.run_io import atomic_json
 
 
-def final_parent(parent, collected):
+def final_parent(parent, collected, checkpoint=None):
+    """Read the final checkpoint, or an explicitly selected retained checkpoint."""
     collected = Path(collected)
     collection = json.loads((collected / "collection.json").read_text())
     if collection["job"] != parent["job"] or collection["remote_status"] not in {
@@ -35,18 +36,22 @@ def final_parent(parent, collected):
             raise ValueError("Collected parent receipt changed")
         return json.loads(path.read_text())
 
-    latest = checked("fit/latest.json")
-    checkpoint = latest["checkpoint"]
+    selected = checkpoint is not None
+    latest = None if selected else checked("fit/latest.json")
+    checkpoint = checkpoint if selected else latest["checkpoint"]
     if Path(checkpoint).name != checkpoint:
         raise ValueError("Invalid parent checkpoint name")
     prefix = "fit/checkpoints/" + checkpoint + "/"
     record = checked(prefix + "training.json")
     receipt = checked(prefix + "resume-receipt.json")
     queue = checked("fit/evaluation-queue/" + checkpoint + ".json")
-    position = {key: latest[key] for key in ("epoch", "cursor", "sources_seen")}
+    position = {
+        key: (record["state"] if selected else latest)[key]
+        for key in ("epoch", "cursor", "sources_seen")
+    }
     expected = fingerprint(parent["config"]["arm"], parent["config"]["pool_pins"])
     if (
-        not queue["final"]
+        (not selected and not queue["final"])
         or queue["sources_seen"] != position["sources_seen"]
         or receipt["next_position"] != position
         or receipt["fingerprint"] != expected
@@ -76,6 +81,12 @@ def prepare(
     resample=None,
     sources=3600,
     finish_by=None,
+    wave="W2a",
+    checkpoint=None,
+    seed=None,
+    hours=None,
+    hypothesis=None,
+    synth_share=None,
 ):
     repo, output, shared_inputs = Path(repo), Path(output), Path(shared_inputs)
     if output.exists():
@@ -83,7 +94,11 @@ def prepare(
     if finish_by is not None:
         finish_timestamp(finish_by)
     parent = json.loads(Path(parent_plan).read_text())
-    state, resume = final_parent(parent, collected)
+    if wave == "W2a" and checkpoint is not None:
+        raise ValueError("W2a must select the final checkpoint")
+    if wave == "W2b" and checkpoint is None:
+        raise ValueError("W2b must name its public-selected checkpoint")
+    state, resume = final_parent(parent, collected, checkpoint)
     expanded = expand_assets(parent, shared_inputs)
     payloads = {
         name: base64.b64decode(value) for name, value in expanded["files"].items()
@@ -97,7 +112,15 @@ def prepare(
     for name, path in config["pools"].items():
         if digest(payloads[path]) != pins[name]:
             raise ValueError("Parent pool changed before wave preparation")
-    share = 0.5 if arm == "F5-S50" else 0.3 if "syn" in arm else None
+    share = (
+        synth_share
+        if wave == "W2b"
+        else 0.5
+        if arm == "F5-S50"
+        else 0.3
+        if "syn" in arm
+        else None
+    )
     report = None
     if share is not None:
         if resample is None:
@@ -120,7 +143,17 @@ def prepare(
         pools["SYNTH"] = [json.loads(line) for line in raw.splitlines()]
         pins["SYNTH"] = digest(raw)
     child = configure(
-        config, state, arm, pools, pins, sources=sources, synth_share=share
+        config,
+        state,
+        arm,
+        pools,
+        pins,
+        sources=sources,
+        synth_share=share,
+        wave=wave,
+        seed=seed,
+        hours=hours,
+        hypothesis=hypothesis,
     )
     child["job"] = output.name
     if report is not None:
@@ -157,10 +190,12 @@ def prepare(
         plan.pop(key, None)
     plan.update(
         job=output.name,
-        authorization="USER-APPROVED v24-A W2a",
+        authorization="USER-APPROVED v25-A W2b"
+        if wave == "W2b"
+        else "USER-APPROVED v24-A W2a",
         training=True,
         smoke=False,
-        hard_wall_seconds=32400,
+        hard_wall_seconds=int(child["arm"]["time_cap_hours"] * 3600),
         config=child,
         resume=resume,
         files={
@@ -170,11 +205,12 @@ def prepare(
     )
     if finish_by is not None:
         plan["finish_by"] = finish_by
+    validate_budget(plan, resume)
     plan = externalize(plan, shared_inputs)
     preflight = seal(plan, payloads["scripts/v22_worker.py"], output)
     preflight.update(
         passed=True,
-        required_quota_hours=9.7,
+        required_quota_hours=child["arm"]["time_cap_hours"] + 0.7,
         parent_job=parent["job"],
         parent_plan_sha256=file_sha(parent_plan),
         resume=resume,
@@ -194,6 +230,12 @@ def main():
     parser.add_argument("--arm", required=True)
     parser.add_argument("--resample", type=Path)
     parser.add_argument("--sources", type=int, default=3600)
+    parser.add_argument("--wave", choices=("W2a", "W2b"), default="W2a")
+    parser.add_argument("--checkpoint")
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--hours", type=float)
+    parser.add_argument("--hypothesis")
+    parser.add_argument("--synth-share", type=float)
     parser.add_argument("--finish-by", help="Timezone-qualified calendar deadline")
     print(json.dumps(prepare(**vars(parser.parse_args()))))
 
