@@ -488,9 +488,41 @@ def push(
     }
 
 
-def collect(repo, job, api):
+def record_observation(repo, claim, row):
+    """Commit an observation, including a cached terminal receipt, under lock."""
     from kaggle_claims import edit_claims, observe_remote_status
 
+    path = repo / "outputs/handoff/kaggle-claims.json"
+    stamp = datetime.fromisoformat(row["time"])
+    if stamp.tzinfo is None:
+        raise ValueError("The observation must have a timezone")
+    status = row["remote_status"]
+    with edit_claims(
+        path, timeout=30, handoff=str(repo / "outputs/handoff/v22/A-NOW.md")
+    ) as document:
+        entry = next(c for c in document["claims"] if c["job"] == claim["job"])
+        if any(
+            entry.get(key) != claim.get(key)
+            for key in ("session", "account", "kernel_slug", "notebook_version")
+        ):
+            raise ValueError("Claim identity changed during collection")
+        if "files_sha256" not in row and entry.get("collected_at"):
+            return  # A delayed running observation cannot reopen a collected job.
+        observe_remote_status(entry, status, at=stamp)
+        entry.update(
+            last_remote_status=status,
+            last_verified_at=stamp.isoformat(),
+            next_status_after=(stamp + timedelta(minutes=15)).isoformat(),
+        )
+        if "files_sha256" in row:
+            entry.update(
+                status="done" if status == "COMPLETE" else "failed",
+                collected_at=stamp.isoformat(),
+                quota_remaining_after=row["quota_remaining_after"],
+            )
+
+
+def collect(repo, job, api):
     path = repo / "outputs/handoff/kaggle-claims.json"
     claim = next(c for c in load(path)["claims"] if c["job"] == job)
     if (
@@ -502,9 +534,28 @@ def collect(repo, job, api):
     destination = repo / "outputs/kaggle" / job / "collected"
     if (destination / "collection.json").exists():
         result = load(destination / "collection.json")
-        if any(sha(destination / n) != h for n, h in result["files_sha256"].items()):
-            raise ValueError("Collection changed")
-        return {"job": job, "status": "ALREADY_COLLECTED"}
+        if (
+            result["job"] != job
+            or result["kernel_slug"] != claim["kernel_slug"]
+            or result["notebook_version"] != claim["notebook_version"]
+            or result["remote_status"]
+            not in {"COMPLETE", "ERROR", "CANCELLED", "CANCEL_ACKNOWLEDGED"}
+            or result["weights_downloaded"] is not False
+        ):
+            raise ValueError(
+                "Cached collection names a different job or is not terminal"
+            )
+        for name, pin in result["files_sha256"].items():
+            file = (destination / name).resolve()
+            if not file.is_relative_to(destination.resolve()) or sha(file) != pin:
+                raise ValueError("Collection changed or escaped its root")
+        record_observation(repo, claim, result)
+        return {
+            "job": job,
+            "status": "ALREADY_COLLECTED",
+            "remote_status": result["remote_status"],
+            "claim_reconciled": True,
+        }
     status = str(api.kernels_status(claim["kernel_slug"]).status).split(".")[-1]
     stamp = datetime.now().astimezone()
     row = {"job": job, "time": stamp.isoformat(), "remote_status": status}
@@ -551,22 +602,7 @@ def collect(repo, job, api):
             },
         )
         atomic_json(destination / "collection.json", row)
-    with edit_claims(
-        path, timeout=30, handoff=str(repo / "outputs/handoff/v22/A-NOW.md")
-    ) as document:
-        entry = next(c for c in document["claims"] if c["job"] == job)
-        observe_remote_status(entry, status, at=stamp)
-        entry.update(
-            last_remote_status=status,
-            last_verified_at=stamp.isoformat(),
-            next_status_after=(stamp + timedelta(minutes=15)).isoformat(),
-        )
-        if "files_sha256" in row:
-            entry.update(
-                status="done" if status == "COMPLETE" else "failed",
-                collected_at=stamp.isoformat(),
-                quota_remaining_after=row["quota_remaining_after"],
-            )
+    record_observation(repo, claim, row)
     return {k: v for k, v in row.items() if k != "files_sha256"}
 
 
