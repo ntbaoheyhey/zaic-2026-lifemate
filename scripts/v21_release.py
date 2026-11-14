@@ -101,16 +101,16 @@ def verify_release(directory, *, weights=True, qualification_only=False):
     return release, spec
 
 
-def visible_rows(layout, root, *, limit=None):
-    rows = read_jsonl(layout["input"])
+def visible_rows(layout, root, *, limit=None, release_input=False):
+    if release_input:
+        with Path(layout["input"]).open() as stream:
+            rows = [json.loads(line) for line in stream if line.strip()]
+    else:
+        rows = read_jsonl(layout["input"])
     ids = [row["id"] for row in rows]
-    if (
-        not ids
-        or len(ids) != len(set(ids))
-        or any(
-            not isinstance(sid, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", sid)
-            for sid in ids
-        )
+    if (not release_input and (not ids or len(ids) != len(set(ids)))) or any(
+        not isinstance(sid, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", sid)
+        for sid in ids
     ):
         raise ValueError("Require distinct safe input identifiers")
     for row in rows:
@@ -122,7 +122,7 @@ def visible_rows(layout, root, *, limit=None):
             ):
                 raise ValueError("Historical speech must use audio without gold text")
         for reference in audio_references(row):
-            audio_path(root, layout["split"], reference)
+            audio_path(root, layout["split"], reference, require_file=not release_input)
     return rows if limit is None else rows[:limit]
 
 

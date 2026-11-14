@@ -13,6 +13,8 @@ from v22_release_asr import BatchedASR
 
 
 class CallableASR(BatchedASR):
+    release_audio = True
+
     def __init__(self, callback):
         self.callback = callback
         self.begin_sample([])

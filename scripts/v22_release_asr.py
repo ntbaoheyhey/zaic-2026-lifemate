@@ -10,8 +10,9 @@ from lifemate.asr import audio_path, audio_references
 class BatchedASR:
     supports_beam_search = False
     supports_auto_language = False
+    release_audio = False
 
-    def __init__(self, model_path, kind, *, cpu=False):
+    def __init__(self, model_path, kind, *, cpu=False, release_audio=False):
         import torch
         from transformers import (
             AutoModelForMultimodalLM,
@@ -23,6 +24,7 @@ class BatchedASR:
         if kind not in {"qwen", "whisper"}:
             raise ValueError("Unsupported release ASR")
         self.kind, self.device = kind, "cpu" if cpu else "cuda"
+        self.release_audio = release_audio
         dtype = torch.float32 if cpu else torch.float16
         processor_cls = AutoProcessor if kind == "qwen" else WhisperProcessor
         model_cls = (
@@ -64,7 +66,10 @@ class BatchedASR:
             raise ValueError("ASR requested audio outside this sample")
         if self.transcripts is None:
             texts = self.decode(self.paths, deadline, context)
-            if len(texts) != len(self.paths) or any(not t.strip() for t in texts):
+            if len(texts) != len(self.paths) or any(
+                not isinstance(t, str) or (not self.release_audio and not t.strip())
+                for t in texts
+            ):
                 raise ValueError(
                     "ASR batch must produce one nonempty transcript per clip"
                 )
@@ -128,7 +133,17 @@ class BatchedASR:
 
         if deadline is not None and time.monotonic() >= deadline:
             raise TimeoutError("ASR sample budget exhausted")
-        audios = [read_audio(p) for p in paths]
+        if self.release_audio:
+            from v24_release_audio import read_release_audio
+
+            loaded = [read_release_audio(p) for p in paths]
+            indices = [i for i, audio in enumerate(loaded) if audio is not None]
+            audios = [loaded[i] for i in indices]
+            if not audios:
+                return [""] * len(paths)
+        else:
+            audios = [read_audio(p) for p in paths]
+            indices = list(range(len(paths)))
         if self.kind == "qwen":
             messages = [
                 {"role": "system", "content": context},
@@ -141,7 +156,7 @@ class BatchedASR:
                 + "language Vietnamese<asr_text>"
             )
             inputs = self.processor(
-                text=[prompt] * len(paths),
+                text=[prompt] * len(audios),
                 audio=audios,
                 padding=True,
                 audio_kwargs={"sampling_rate": 16000},
@@ -181,18 +196,30 @@ class BatchedASR:
         if self.device == "cuda":
             torch.cuda.synchronize()
         if self.kind == "qwen":
-            return [
+            texts = [
                 self.processor.decode(
                     tokens[inputs["input_ids"].shape[1] :],
                     return_format="transcription_only",
                 ).strip()
                 for tokens in output
             ]
-        return [
-            text.strip()
-            for text in self.processor.batch_decode(output, skip_special_tokens=True)
-        ]
+        else:
+            texts = [
+                text.strip()
+                for text in self.processor.batch_decode(
+                    output, skip_special_tokens=True
+                )
+            ]
+        if len(texts) != len(indices):
+            raise ValueError("ASR batch output length differs from valid audio")
+        result = [""] * len(paths)
+        for index, text in zip(indices, texts, strict=True):
+            result[index] = text
+        return result
 
 
-def sample_audio_paths(row, root, split):
-    return [audio_path(root, split, reference) for reference in audio_references(row)]
+def sample_audio_paths(row, root, split, *, allow_missing=False):
+    return [
+        audio_path(root, split, reference, require_file=not allow_missing)
+        for reference in audio_references(row)
+    ]

@@ -123,7 +123,7 @@ class RehearsalHookTests(unittest.TestCase):
             }
             ReleaseSample(settings)
             backend.assert_called_once_with("llm", cpu=True)
-            asr.assert_called_once_with("asr", "whisper", cpu=True)
+            asr.assert_called_once_with("asr", "whisper", cpu=True, release_audio=True)
 
 
 if __name__ == "__main__":

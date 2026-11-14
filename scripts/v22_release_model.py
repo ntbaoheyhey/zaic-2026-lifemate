@@ -92,7 +92,12 @@ class ReleaseSample:
         torch.set_num_threads(4 if self.cpu else 2)
         self.catalog = tools_from_catalog(self.root, self.split)
         self.backend = MergedBackend(settings["model"], cpu=self.cpu)
-        self.asr = BatchedASR(settings["asr_model"], settings["asr_kind"], cpu=self.cpu)
+        self.asr = BatchedASR(
+            settings["asr_model"],
+            settings["asr_kind"],
+            cpu=self.cpu,
+            release_audio=True,
+        )
         self.llm_count = sum(p.numel() for p in self.backend.model.parameters())
         self.asr_count = sum(p.numel() for p in self.asr.model.parameters())
         if (
@@ -113,7 +118,9 @@ class ReleaseSample:
 
             torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
-        self.asr.begin_sample(sample_audio_paths(row, self.root, self.split))
+        self.asr.begin_sample(
+            sample_audio_paths(row, self.root, self.split, allow_missing=True)
+        )
         env = self.sample_environment(row["id"], publish)
         config = {k: v for k, v in self.config.items() if k != "context_limit"}
         prediction, trace, _ = run_sample(

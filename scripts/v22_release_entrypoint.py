@@ -95,9 +95,7 @@ def verify_release(directory, *, structure_only=False, qualification_only=False)
 
 
 def select_rows(layout, root, release, limit, qualification_only):
-    rows = visible_rows(layout, root, limit=limit)
-    if not rows:
-        raise ValueError("No selected input samples")
+    rows = visible_rows(layout, root, limit=limit, release_input=True)
     ids_hash = hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest()
     if qualification_only and (
         layout["split"] != "public_test"
@@ -131,7 +129,7 @@ class ReleaseSession:
         self.metadata.update(samples=len(rows), selection_sha256=ids_hash)
         return rows
 
-    def predict(self, *, include_time=False):
+    def predict(self, *, include_time=True):
         try:
             if self.rows is None:
                 self.read_samples()

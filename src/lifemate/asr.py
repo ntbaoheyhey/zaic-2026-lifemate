@@ -17,14 +17,14 @@ def audio_references(row):
     return list(dict.fromkeys([*refs, row["audio"]]))
 
 
-def audio_path(root, split, relative):
+def audio_path(root, split, relative, *, require_file=True):
     directory = (Path(root) / split / "audio").resolve()
     path = (Path(root) / split / relative).resolve()
     if not path.is_relative_to(directory) or path.suffix.lower() != ".wav":
         raise ValueError(
             "Audio input must be a WAV inside the split's audio directory."
         )
-    if not path.is_file():
+    if require_file and not path.is_file():
         raise FileNotFoundError(path)
     return path
 
@@ -252,7 +252,12 @@ def transcribe_row(
     for relative in audio_references(row):
         started = time.monotonic()
         result[relative] = backend.transcribe(
-            audio_path(root, split, relative),
+            audio_path(
+                root,
+                split,
+                relative,
+                require_file=not getattr(backend, "release_audio", False),
+            ),
             deadline=deadline,
             **({"context": context} if context else {}),
             **(
