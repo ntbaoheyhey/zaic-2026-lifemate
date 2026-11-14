@@ -1,0 +1,15 @@
+# v24 lane A progress
+
+## Safety LLM handoff
+
+F5-c1646 at alpha 1 is selected for B's safety Docker S1. Its measured public score is 52.35 with W-PL all5036 epoch 4. The exact 634-row file has 53 empty predictions, 60 final clarification calls, no 50-second timeouts and no execution errors; 14 T4 samples exceed 30 seconds. Grader timing remains unmeasured.
+
+The V0 handoff in the shared bus contains the private adapter version and hashes, base revision and hashes, exact prompt and renderer identity, generation settings, watchdog semantics, tool execution path, and both retained trace shards. All 427 tracked source files match commit `742a8687d4b2b1f1660642c68120d5ae9f385636`; the source manifest also pins one unrelated untracked scoring helper. The public runner overrides the original 30-second spec to 50 seconds. The scored file predates ASR memory fix `4166941f`; new public runs require that fix, and B must verify Docker parity against the retained reference.
+
+V0 is complete. B owns all packaging. The final LLM choice remains due Monday 16 November at 09:00 VN, no later than 10:00.
+
+## Inherited D2 second-seed pilot
+
+The completed 120-source pilot passes its preregistered v23 gate: A152 at 50 seconds is 58.9703 with 12 empty predictions and no timeouts; H20 is 69.6667 with no timeouts. The 30-second diagnostic is 58.0493 with four over-budget samples. Exact state receipts and light evaluation evidence were collected; tensors remain on Kaggle.
+
+Under v24, this D arm stops after collection. No public file or continuation is scheduled for it. Fourteen inherited training runs were confirmed running and left unchanged.
