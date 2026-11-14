@@ -47,6 +47,12 @@ def checked_source(reference, spec, repo):
     verify_files(repo, source)
     runtime_config(spec["controller"])
     inference_stack(spec)
+    if "soup" in spec:
+        from v23_soup import second_spec
+
+        if reference.get("measurement_policy") != V22_POLICY:
+            raise ValueError("Soup is a v23 public measurement only")
+        second_spec(spec)
     return spec
 
 
@@ -379,7 +385,18 @@ def prepare_input(root, reference_path, spec_path, repo, output, index):
     return manifest
 
 
-def run(bundle, reference_path, spec_path, repo, training, base, asr, output):
+def run(
+    bundle,
+    reference_path,
+    spec_path,
+    repo,
+    training,
+    base,
+    asr,
+    output,
+    *,
+    soup_training=None,
+):
     bundle, output = Path(bundle), Path(output)
     if output.exists():
         raise ValueError("Never repeat public predictions")
@@ -398,6 +415,14 @@ def run(bundle, reference_path, spec_path, repo, training, base, asr, output):
         raise ValueError("Public input differs from its gated preparation")
     verify_files(bundle, manifest["files_sha256"])
     verify_fit_checkpoint(training, base, spec)
+    if ("soup" in spec) != (soup_training is not None):
+        raise ValueError(
+            "Soup spec and second training output must be supplied together"
+        )
+    if soup_training is not None:
+        from v23_soup import second_spec
+
+        verify_fit_checkpoint(soup_training, base, second_spec(spec))
     verify_files(asr, spec["asr_sha256"], linked_root="/kaggle/input")
     rows = read_jsonl(bundle / "data/public_test/public_test.jsonl")
     ids = [row["id"] for row in rows]
@@ -425,6 +450,8 @@ def run(bundle, reference_path, spec_path, repo, training, base, asr, output):
         "training": str(training),
         "fit_spec": spec,
     }
+    if soup_training is not None:
+        settings["soup_training"] = str(soup_training)
     metadata = {
         "mode": "live-audio",
         "split": "public_test",
@@ -483,6 +510,7 @@ def main():
         preparation.add_argument("--" + name, type=Path, required=True)
     preparation.add_argument("--index", type=int, choices=(0, 1), required=True)
     runtime = commands.add_parser("run")
+    runtime.add_argument("--soup-training", type=Path)
     for name in (
         "bundle",
         "reference",
@@ -518,6 +546,7 @@ def main():
             args.base,
             args.asr,
             args.output,
+            soup_training=args.soup_training,
         )
 
 

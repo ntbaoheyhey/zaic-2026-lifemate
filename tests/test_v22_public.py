@@ -15,7 +15,7 @@ from v208_public_worker import validate_plan
 
 
 class V22PublicTests(unittest.TestCase):
-    def fixture(self, root):
+    def fixture(self, root, *, soup=False):
         repo = Path(__file__).resolve().parents[1]
         spec = root / "spec.json"
         spec.write_text(
@@ -28,6 +28,15 @@ class V22PublicTests(unittest.TestCase):
                 }
             )
         )
+        if soup:
+            value = json.loads(spec.read_text())
+            value.update(job="first", base_sha256={"config.json": "base-pin"})
+            value["soup"] = {
+                "method": "uniform-merged-weights",
+                "coefficients": [0.5, 0.5],
+                "second": {**value, "job": "second"},
+            }
+            spec.write_text(json.dumps(value))
         plan = root / "plan.json"
         plan.write_text(
             json.dumps(
@@ -61,9 +70,15 @@ class V22PublicTests(unittest.TestCase):
                     require_reference(changed, spec, repo)
 
     def test_runtime_uses_batched_asr_and_fifty_second_controller_and_watchdog(self):
+        self.check_public_runtime(soup=False)
+
+    def test_soup_runtime_checks_both_checkpoints_and_requires_second_mount(self):
+        self.check_public_runtime(soup=True)
+
+    def check_public_runtime(self, *, soup):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            repo, spec, ref_path, _ = self.fixture(root)
+            repo, spec, ref_path, _ = self.fixture(root, soup=soup)
             bundle = root / "bundle"
             data = bundle / "data/public_test/public_test.jsonl"
             data.parent.mkdir(parents=True)
@@ -90,21 +105,31 @@ class V22PublicTests(unittest.TestCase):
             output = root / "public.jsonl"
             with (
                 patch("v208_public.verify_files"),
-                patch("v208_public.verify_fit_checkpoint"),
+                patch("v208_public.verify_fit_checkpoint") as verify,
                 patch("v21_offline_guard.install"),
                 patch("v208_public.HardWatchdog") as watchdog,
                 patch("v208_public.run_guarded_samples"),
             ):
                 watchdog.return_value.load_seconds = [0]
+                arguments = (
+                    bundle, ref_path, spec, repo, root / "training",
+                    root / "base", root / "asr", output,
+                )
+                # A missing soup mount or an unexpected second mount must not
+                # silently turn the requested measurement into a single model.
+                with self.assertRaises(ValueError):
+                    run(*arguments, soup_training=None if soup else root / "second")
+                watchdog.assert_not_called()
+                if soup:
+                    verify.side_effect = [None, ValueError("Changed second checkpoint")]
+                    with self.assertRaisesRegex(ValueError, "Changed second"):
+                        run(*arguments, soup_training=root / "second")
+                    watchdog.assert_not_called()
+                    verify.side_effect = None
+                verify.reset_mock()
                 run(
-                    bundle,
-                    ref_path,
-                    spec,
-                    repo,
-                    root / "training",
-                    root / "base",
-                    root / "asr",
-                    output,
+                    *arguments,
+                    soup_training=root / "second" if soup else None,
                 )
             factory, settings = watchdog.call_args.args
             self.assertIs(factory, PairedASRSample)
@@ -112,6 +137,12 @@ class V22PublicTests(unittest.TestCase):
             self.assertEqual(settings["asr_kind"], "qwen")
             self.assertEqual(watchdog.call_args.kwargs["seconds"], 50)
             self.assertTrue(watchdog.call_args.kwargs["measurement_budget"])
+            self.assertEqual(verify.call_count, 2 if soup else 1)
+            if soup:
+                self.assertEqual(settings["soup_training"], str(root / "second"))
+                self.assertEqual(verify.call_args.args[2]["job"], "second")
+            else:
+                self.assertNotIn("soup_training", settings)
             metadata = json.loads(output.with_suffix(".run.json").read_text())
             self.assertEqual(metadata["measurement_policy"], V22_POLICY)
             self.assertTrue(metadata["batch_all_sample_clips"])

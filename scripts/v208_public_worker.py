@@ -218,6 +218,13 @@ def main():
     training = locate_training(
         "/kaggle/input", spec, flat_destination=stage / "retained-training"
     )
+    soup_training = None
+    if "soup" in spec:
+        from v23_soup import second_spec
+
+        soup_training = locate_training(
+            "/kaggle/input", second_spec(spec), flat_destination=stage / "soup-training"
+        )
     asr = stage_asr("/kaggle/input", stage / "asr", spec["asr_sha256"])
     work = Path("/kaggle/working")
     with (work / "install.log").open("x") as log:
@@ -293,6 +300,8 @@ def main():
         "output": work / "public.jsonl",
     }.items():
         command.extend(["--" + key, str(value)])
+    if soup_training is not None:
+        command.extend(["--soup-training", str(soup_training)])
     with (work / "public.log").open("x") as log:
         subprocess.run(
             command,

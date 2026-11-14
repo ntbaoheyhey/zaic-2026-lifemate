@@ -115,6 +115,15 @@ def attach_adapter(sample, settings):
     if settings.get("fewshot"):
         raise ValueError("G1 preserves the no-demo pilot stack")
     adapter, _ = verify_fit_checkpoint(settings["training"], settings["model"], spec)
+    soup_adapter = None
+    if "soup" in spec:
+        from v23_soup import second_spec
+
+        if not settings.get("soup_training"):
+            raise ValueError("Soup requires its pinned second training output")
+        soup_adapter, _ = verify_fit_checkpoint(
+            settings["soup_training"], settings["model"], second_spec(spec)
+        )
     model = PeftModel.from_pretrained(sample.backend.model, adapter, is_trainable=False)
     align_adapter_inputs(model)
     layers = [layer for layer in model.modules() if isinstance(layer, LoraLayer)]
@@ -128,11 +137,21 @@ def attach_adapter(sample, settings):
         from v208_merge_probe import merge_without_embedding_drift, tensor_hash
 
         before = tensor_hash(model.get_input_embeddings().weight)
-        model = merge_without_embedding_drift(model)
+        if soup_adapter is None:
+            model = merge_without_embedding_drift(model)
+        else:
+            from v23_soup import merge_soup
+
+            model = merge_soup(model, soup_adapter)
         after = tensor_hash(model.get_input_embeddings().weight)
         if before != after:
             raise ValueError("I08 merge changed the learned input function")
         sample.merge_receipt = {"input_embedding_sha256": after, "unchanged": True}
+        if soup_adapter is not None:
+            sample.merge_receipt["soup"] = {
+                "method": spec["soup"]["method"],
+                "coefficients": [0.5, 0.5],
+            }
     sample.backend.model = model.eval()
     if transform == "untied-merge-cache-i10":
         from lifemate.cuda_cache import CudaPrefixCache
