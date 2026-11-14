@@ -9,17 +9,23 @@ import os
 from datetime import datetime, timedelta
 from pathlib import Path
 
-from kaggle_claims import edit_claims
+from kaggle_claims import edit_claims, observe_remote_status
 
 from lifemate.run_io import atomic_json
 
 TERMINAL = {"COMPLETE", "ERROR", "CANCELLED", "CANCEL_ACKNOWLEDGED"}
 LIGHT_PATTERN = (
     r"^(input-provenance|wall-result|g1-spec|smoke)[.]json$"
+    r"|^mining-p[01]([.](traces|run))?[.]jsonl?$|^mining-p[01][.]log$"
     r"|^(A152|H150|public)([.](traces|run))?[.]jsonl?$"
+    r"|^p[01]/public([.](traces|run))?[.]jsonl?$|^p[01]/public[.]log$"
     r"|^(A152|H150|public|install|evaluation|training-[0-9]+)[.]log$"
     r"|^teacher[.]log$|^teacher/(reasons[.]jsonl|(progress|summary)[.]json)$"
-    r"|^fit/(latest|training-finished|evaluation-monitor|input-provenance)[.]json$"
+    r"|^fit/(latest|training-finished|evaluation-monitor|input-provenance|pilot-verdict)[.]json$"
+    r"|^fit/parent-evaluation/(H20|A152|SYNTH_HOLD)[.]summary[.]json$"
+    r"|^fit/parent-evaluation/failed[.]json$"
+    r"|^fit/parent-evaluation/(H20|A152|SYNTH_HOLD)-attempt-[1-3]/"
+    r"((summary|score)[.]json|process[.]log|(H20|A152|SYNTH_HOLD)([.](traces|run))?[.]jsonl?)$"
     r"|^fit/(segment-from-[0-9]+[.]json|training-from-[0-9]+[.]jsonl)$"
     r"|^fit/checkpoints/c[0-9]+/(training|resume-receipt|input-provenance)[.]json$"
     r"|^fit/evaluation-queue/c[0-9]+[.]json$"
@@ -56,7 +62,7 @@ def collect(repo, job):
     claims_path = repo / "outputs/handoff/kaggle-claims.json"
     claims = json.loads(claims_path.read_text())["claims"]
     claim = next(c for c in claims if c["job"] == job)
-    if claim["session"] not in {"V22A", "V23A"} or Path(job).name != job:
+    if claim["session"] not in {"V22A", "V23A", "V24A"} or Path(job).name != job:
         raise ValueError("Only this session's jobs can be collected")
     destination = repo / "outputs/kaggle" / job / "collected"
     receipt = destination / "collection.json"
@@ -94,13 +100,17 @@ def collect(repo, job):
         ).total_seconds() / 3600
         delta = claim["quota_at_claim"] - remaining
         actual = (
-            delta if delta >= 0 and not quota.time_reserved.total_seconds() else None
+            delta
+            if delta >= 0
+            and not quota.time_reserved.total_seconds()
+            and not claim.get("quota_shared")
+            else None
         )
         row.update(
             gpu_hours_actual=actual,
             physical_gpu_hours=2 * actual if actual is not None else None,
             quota_remaining_after=remaining,
-            quota_basis="exclusive-account quota delta; null if reset or reserved",
+            quota_basis="exclusive-account quota delta; null if reset, reserved or shared",
             cap_hours=claim["gpu_hours_estimate"],
             cap_pass=actual <= claim["gpu_hours_estimate"]
             if actual is not None
@@ -117,7 +127,7 @@ def collect(repo, job):
         claims_path, timeout=30, handoff=str(repo / "outputs/handoff/v22/A-NOW.md")
     ) as document:
         entry = next(c for c in document["claims"] if c["job"] == job)
-        entry.update(last_verified_at=stamp.isoformat(), last_remote_status=status)
+        observe_remote_status(entry, status, at=stamp)
         if status in TERMINAL:
             entry.update(
                 status="done" if status == "COMPLETE" else "failed",

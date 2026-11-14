@@ -4,6 +4,7 @@ import hashlib
 import inspect
 import json
 import zlib
+from datetime import datetime
 from pathlib import Path
 
 
@@ -11,11 +12,20 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def finish_timestamp(value):
+    """Require an unambiguous calendar deadline when a plan supplies one."""
+    deadline = datetime.fromisoformat(value)
+    if deadline.tzinfo is None:
+        raise ValueError("A finish_by deadline requires a timezone")
+    return deadline.timestamp()
+
+
 def seal(plan, worker, output):
     output = Path(output)
     raw = json.dumps(plan).encode()
     packed = zlib.compress(raw, 9)
     cap = plan["hard_wall_seconds"]
+    finish = finish_timestamp(plan["finish_by"]) if plan.get("finish_by") else None
     shared = ""
     if plan.get("external_assets"):
         from v22_assets import expand_assets
@@ -25,6 +35,10 @@ def seal(plan, worker, output):
     code = f"""import hashlib,json,os,signal,subprocess,sys,time,zlib
 from pathlib import Path
 started=time.monotonic()
+budget={cap}
+finish={finish!r}
+if finish is not None:budget=min(budget,finish-time.time())
+if budget<=40:raise RuntimeError('Calendar deadline expired before worker setup')
 matches=[p for p in Path('/kaggle/input').rglob('v22-plan.zlib') if hashlib.sha256(p.read_bytes()).hexdigest()=={digest(packed)!r}]
 if len(matches)!=1:raise ValueError('Require the sealed private input')
 raw=zlib.decompress(matches[0].read_bytes())
@@ -35,13 +49,13 @@ if hashlib.sha256(worker_bytes).hexdigest()!={digest(worker)!r}:raise ValueError
 plan=Path('/kaggle/working/v22-plan.json');plan.write_bytes(raw)
 worker=Path('/kaggle/working/v22-worker.py');worker.write_bytes(worker_bytes)
 process=subprocess.Popen([sys.executable,str(worker),'--plan',str(plan)],start_new_session=True)
-try:code=process.wait(timeout=max(1,{cap - 40}-(time.monotonic()-started)))
+try:code=process.wait(timeout=max(1,budget-40-(time.monotonic()-started)))
 except subprocess.TimeoutExpired:
  os.killpg(process.pid,signal.SIGTERM)
  try:process.wait(timeout=5)
  except subprocess.TimeoutExpired:os.killpg(process.pid,signal.SIGKILL);process.wait()
  code=124
-Path('/kaggle/working/wall-result.json').write_text(json.dumps({{'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':{cap}}}))
+Path('/kaggle/working/wall-result.json').write_text(json.dumps({{'exit_code':code,'elapsed_seconds':time.monotonic()-started,'hard_budget_seconds':{cap},'effective_budget_seconds':budget,'finish_by':{plan.get("finish_by")!r}}}))
 if code:raise RuntimeError('Preserve partial v22 evidence')
 """
     compile(code, "v22-notebook", "exec")
@@ -78,6 +92,7 @@ if code:raise RuntimeError('Preserve partial v22 evidence')
         "authorization": plan["authorization"],
         "training": plan["training"],
         "hard_wall_seconds": cap,
+        "finish_by": plan.get("finish_by"),
         "estimate_hours": cap / 3600,
         "required_quota_hours": cap / 3600,
         "plan_sha256": digest(raw),

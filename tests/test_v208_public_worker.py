@@ -3,15 +3,18 @@ import copy
 import hashlib
 import io
 import json
+import subprocess
+import sys
 import tarfile
 import tempfile
+import time
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 from v208_g1_eval_worker import stage_asr
 from v208_prepare_public import freeze_source, seal
-from v208_public_worker import extract_input, validate_plan
+from v208_public_worker import extract_input, run_commands, validate_plan
 
 
 class PublicWorkerTests(unittest.TestCase):
@@ -148,6 +151,106 @@ class PublicWorkerTests(unittest.TestCase):
         plan["pins"]["messages.jsonl"] = hashlib.sha256(b"training").hexdigest()
         with self.assertRaisesRegex(ValueError, "contains data"):
             validate_plan(plan)
+
+    def paired_plan(self):
+        plan = self.plan()
+        reference = json.dumps(
+            {"measurement_policy": "v22-public-measurement"}
+        ).encode()
+        plan["authorization"] = "USER-APPROVED v22-A"
+        plan["files"]["reference.json"] = base64.b64encode(reference).decode()
+        plan["pins"]["reference.json"] = hashlib.sha256(reference).hexdigest()
+        plan["input_manifest_sha256"] = "first-input"
+        other = copy.deepcopy(plan)
+        other.update(index=1, input_manifest_sha256="second-input")
+        plan["paired_shard"] = other
+        return plan
+
+    def test_paired_plan_rejects_mixed_stacks_and_overlapping_inputs(self):
+        validate_plan(self.paired_plan())
+        for key, value in (
+            ("index", 0),
+            ("input_manifest_sha256", "first-input"),
+            ("packages", {"different": "runtime"}),
+            ("hard_wall_seconds", 14399),
+            ("training", True),
+            ("paired_shard", {}),
+        ):
+            plan = self.paired_plan()
+            plan["paired_shard"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                validate_plan(plan)
+
+    def test_both_gpu_processes_start_before_wait_and_logs_are_distinct(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            events = []
+
+            def launch(command, **kwargs):
+                events.append(("launch", kwargs["env"]["CUDA_VISIBLE_DEVICES"]))
+                process = Mock()
+                process.wait.side_effect = lambda **unused: (
+                    events.append(("wait",)) or 0
+                )
+                process.poll.return_value = 0
+                return process
+
+            with patch("subprocess.Popen", side_effect=launch):
+                run_commands(
+                    [
+                        (i, ["fixture"], Path(tmp) / f"p{i}/public.log")
+                        for i in range(2)
+                    ],
+                    time.monotonic() + 5,
+                    {"HF_HUB_OFFLINE": "1"},
+                )
+            self.assertEqual(events[:2], [("launch", "0"), ("launch", "1")])
+            self.assertEqual(len(list(Path(tmp).glob("p*/public.log"))), 2)
+
+    def test_real_processes_receive_distinct_devices_and_deadline_cleans_up(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            commands = [
+                (
+                    i,
+                    [
+                        sys.executable,
+                        "-c",
+                        "import os; print(os.environ['CUDA_VISIBLE_DEVICES'])",
+                    ],
+                    root / f"p{i}.log",
+                )
+                for i in range(2)
+            ]
+            run_commands(commands, time.monotonic() + 5, {})
+            self.assertEqual(
+                [(root / f"p{i}.log").read_text().strip() for i in range(2)], ["0", "1"]
+            )
+            launched = []
+            original = subprocess.Popen
+
+            def launch(*args, **kwargs):
+                process = original(*args, **kwargs)
+                launched.append(process)
+                return process
+
+            with (
+                patch("subprocess.Popen", side_effect=launch),
+                self.assertRaises(subprocess.TimeoutExpired),
+            ):
+                run_commands(
+                    [
+                        (
+                            i,
+                            [sys.executable, "-c", "import time; time.sleep(30)"],
+                            root / f"slow{i}.log",
+                        )
+                        for i in range(2)
+                    ],
+                    time.monotonic() + 0.05,
+                    {},
+                )
+            self.assertEqual(len(launched), 2)
+            self.assertTrue(all(p.poll() is not None for p in launched))
 
     def test_public_keeps_measured_asr_metadata_when_mount_has_original_config(self):
         plan = self.plan()

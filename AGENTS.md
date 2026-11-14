@@ -1,4 +1,5 @@
 # LifeMate — v21 single session
+- User v25 supersedes all one-job-per-account lines: two sessions only after D records gpu_batch_concurrent=2, on owned accounts with live quota covering running remainders plus the new job plus 1.0 h, both before the lane deadline; otherwise one session, and use both T4s for paired shards.
 - The user's `research/lifemate/codex-v21.md` supersedes every v20 rule below.
 - Read v21, V21-NOW, relevant existing BOARD rows, shared claims, and latest RESULTS/FINDINGS at every start.
 - Use v21 audio/public gates and probe-selected checkpoints; start Solution2 packaging now.
