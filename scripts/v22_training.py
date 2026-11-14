@@ -121,6 +121,11 @@ def checkpoint_due(config, sources_seen, *, epoch_end):
     )
 
 
+def nonfinite_gradient_stop(config, norm):
+    """G1's explicit NaN/inf stop does not change older arm skip policies."""
+    return config.get("strict_nonfinite_gradients", False) and not math.isfinite(norm)
+
+
 def sha(path):
     with Path(path).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
@@ -318,7 +323,9 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
     for parameter in trained:
         parameter.data = parameter.data.float()
     optimizer = torch.optim.AdamW(trained, lr=arm["learning_rate"], weight_decay=0)
-    scaler = torch.amp.GradScaler("cuda")
+    scaler = torch.amp.GradScaler(
+        "cuda", init_scale=config.get("initial_loss_scale", 65536.0)
+    )
     state = {
         "fingerprint": fingerprint(arm, config["pool_pins"]),
         "epoch": 0,
@@ -329,6 +336,7 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
         "sources_seen": 0,
         "training_seconds": 0.0,
         "nonfinite_loss": False,
+        "nonfinite_gradient": False,
     }
     if resume:
         saved = torch.load(
@@ -414,6 +422,11 @@ def train(config, base, work, seconds, *, resume=None, max_sources=None):
             break
         scaler.unscale_(optimizer)
         norm = torch.nn.utils.clip_grad_norm_(trained, 1.0)
+        if nonfinite_gradient_stop(config, float(norm)):
+            state["nonfinite_gradient"] = True
+            optimizer.zero_grad(set_to_none=True)
+            stop = "nonfinite-gradient"
+            break
         previous_scale = scaler.get_scale()
         scaler.step(optimizer)
         scaler.update()
