@@ -215,7 +215,7 @@ def score(launch, shared_inputs, collected, output, parent_report=None):
     ):
         raise ValueError("Checkpoint arm or pools changed")
     contract = measurement_contract(config)
-    parent = None
+    parent, parent_data = None, None
     if parent_report is not None:
         parent_data = json.loads(parent_report.read_text())
         if parent_data["measurement_contract"] != contract:
@@ -227,7 +227,18 @@ def score(launch, shared_inputs, collected, output, parent_report=None):
     measurements = local_panels(
         plan, preflight, launch, shared_inputs, work / "predictions" / latest, output
     )
-    verdict = kb_verdicts(measurements, parent, nonfinite=nonfinite_alarm(work))
+    if config["arm_name"] == "KB":
+        verdict = kb_verdicts(measurements, parent, nonfinite=nonfinite_alarm(work))
+    elif config["arm_name"] == "K1":
+        verdict = k1_verdict(
+            measurements,
+            None if parent_data is None else parent_data["panels"]["off"],
+            complete_sources=record["state"]["sources_seen"]
+            == config["checkpoint_source_offset"] + 720,
+            nonfinite=nonfinite_alarm(work),
+        )
+    else:
+        raise ValueError("Unregistered card training arm")
     result = {
         "job": plan["job"],
         "checkpoint": latest,
@@ -247,6 +258,38 @@ def score(launch, shared_inputs, collected, output, parent_report=None):
     }
     atomic_json(output / "report.json", result)
     return result
+
+
+def k1_verdict(panels, parent, *, complete_sources=True, nonfinite=False):
+    if nonfinite:
+        return {"status": "COMPLETE", "value": "fail", "reason": "nonfinite-loss"}
+    if parent is None:
+        return {"status": "BASELINE_PENDING", "value": None}
+    names = ("A152", "H20", "SYNTH_HOLD")
+    if (
+        not complete_sources
+        or any(not parent.get(p, {}).get("complete") for p in names)
+        or any(not panels.get("on", {}).get(p, {}).get("complete") for p in names)
+        or not panels.get("off", {}).get("A152", {}).get("complete")
+    ):
+        return {"status": "INCOMPLETE", "value": None}
+    child = panels["on"]
+    checks = {
+        "audio": child["A152"]["value"] >= parent["A152"]["value"] - 1,
+        "empty": child["A152"]["empty"] <= parent["A152"]["empty"] + 2,
+        "synth_hold": child["SYNTH_HOLD"]["value"]
+        >= max(parent["SYNTH_HOLD"]["value"] - 2, 91.8),
+        "cards_off_audio": panels["off"]["A152"]["value"]
+        >= parent["A152"]["value"] - 3,
+        "no_new_timeouts": all(
+            child[p]["timeouts"] <= parent[p]["timeouts"] for p in names
+        ),
+    }
+    return {
+        "status": "COMPLETE",
+        "value": "pass" if all(checks.values()) else "fail",
+        "checks": checks,
+    }
 
 
 def kp2_verdict(panels):

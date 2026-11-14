@@ -103,16 +103,30 @@ def nonfinite_alarm(work):
     )
 
 
-def run(plan):
+def validate_plan(plan):
+    arm = plan["config"]["arm_name"]
     if (
-        plan["authorization"] != "USER-APPROVED v25-D KB"
+        arm not in {"KB", "K1"}
+        or plan["authorization"] != "USER-APPROVED v25-D " + arm
         or plan["training"] is not True
-        or not 0 < plan["hard_wall_seconds"] <= 41400
-        or plan["config"]["arm"]["init"] != "base"
+        or not 0 < plan["hard_wall_seconds"] <= (41400 if arm == "KB" else 28800)
         or plan["config"]["arm"].get("probe_stops_enabled") is not False
-        or any("scoring" in name for name in plan["files"])
+        or any("scoring" in name for name in plan["pins"])
+        or (arm == "KB" and plan["config"]["arm"]["init"] != "base")
+        or (
+            arm == "K1"
+            and (not plan.get("resume") or plan["config"]["arm"]["init"] == "base")
+        )
     ):
-        raise ValueError("Require an authorized label-free KB segment")
+        raise ValueError("Require an authorized label-free card training segment")
+    reserve = plan.get("evaluation_reserve_seconds", 6000)
+    if not 3600 <= reserve < plan["hard_wall_seconds"] - 900:
+        raise ValueError("Reserve time for label-free checkpoint panels")
+    return reserve
+
+
+def run(plan):
+    reserve = validate_plan(plan)
     deadline = time.monotonic() + plan["hard_wall_seconds"] - 100
     stage = Path("/kaggle/temp") / plan["job"]
     stage.mkdir(parents=True, exist_ok=False)
@@ -249,7 +263,7 @@ def run(plan):
             "--max-sources",
             str(plan["segment_sources"]),
             "--seconds",
-            str(max(1, deadline - time.monotonic() - 6000)),
+            str(max(1, deadline - time.monotonic() - reserve)),
         ]
         if resume:
             args += ["--resume", str(resume)]
@@ -261,7 +275,7 @@ def run(plan):
                 PYTORCH_CUDA_ALLOC_CONF="expandable_segments:True",
             ),
             output / "training.log",
-            deadline - 5700,
+            deadline - reserve + 300,
         )
         if code:
             raise RuntimeError("Card training failed; preserve exact last checkpoint")
@@ -271,7 +285,7 @@ def run(plan):
                 work / "alarm.json",
                 {"stop": "nonfinite-loss", "checkpoint": latest["checkpoint"]},
             )
-            raise RuntimeError("KB nonfinite-loss alarm; no continuation")
+            raise RuntimeError("Card training nonfinite-loss alarm; no continuation")
         atomic_json(work / "training-finished.json", latest)
         monitor_args[monitor_args.index("--seconds") + 1] = str(
             max(1, deadline - time.monotonic() - 30)
