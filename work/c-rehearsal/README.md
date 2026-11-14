@@ -10,6 +10,13 @@ bash work/c-rehearsal/rehearse.sh \
 
 Use a new output directory each time. Repeat `--case` to run only affected cases. Fixtures use the train schema/runtime and invented task values. The 10-sample image fixture prepared by `prepare_tar_root.py` is separate and must not be added to an image.
 
+If B freezes a `source-only` manifest before model collection, pass
+`--stub-asr-kind whisper` for the agreed Whisper stack. This explicitly supplies
+only the stub constructor's missing ASR-kind field in memory. The original
+manifest is structurally verified, hashed and never edited; missing metadata in
+a sealed manifest or an ASR-kind conflict is rejected. Receipts distinguish this
+source check from a sealed-model or image qualification.
+
 For B's explicitly requested pre-freeze source check, add `--source outputs/../.worktrees/ship` and use the old v22 context for settings. The source override reads B's worktree without changing it. It bypasses the sealed-source identity check, records source hashes, and cannot qualify a frozen context. Notebook import paths are rebound to the same source in memory.
 
 The real entrypoint, WAV reader, controller, ToolEnv, watchdog and durable writer execute. Stub acoustic feature extraction and model generation keep the run CPU-only. Context tests use reversible, controlled tokens with the actual release overflow reducer; they do not establish real tokenizer behavior or model quality. The script uses `nice -n 10`; it runs one case at a time with one model worker and single-threaded numerical libraries.

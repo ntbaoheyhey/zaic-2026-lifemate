@@ -31,6 +31,20 @@ def read_rows(path):
     return [json.loads(s) for s in Path(path).read_text().splitlines() if s.strip()]
 
 
+def stub_manifest(release, asr_kind=None):
+    """Supply explicit stub metadata only for a verified source-only manifest."""
+    result = {**release, "packages": {}}
+    recorded = release.get("models", {}).get("asr", {}).get("kind")
+    if recorded:
+        if asr_kind is not None and asr_kind != recorded:
+            raise ValueError("Stub ASR kind differs from release metadata")
+        return result, False
+    if release.get("status") != "source-only" or asr_kind is None:
+        raise ValueError("Missing ASR metadata requires source-only status and --stub-asr-kind")
+    result["models"] = {"asr": {"kind": asr_kind}}
+    return result, True
+
+
 def critical_source_pins(source):
     return {
         str(p.relative_to(source)): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -50,6 +64,7 @@ def interrupted_source_evidence(folder, source, context):
         return {
             "source_verified": before["source_verified"],
             "source_mode": before["source_mode"],
+            "stub_metadata": before.get("stub_metadata"),
             "critical_source_sha256": after,
             "release_manifest_sha256": manifest,
             "source_evidence_scope": "Child structural verification before inference; parent rehash after SIGKILL. Imported-module inventory is unavailable after the interruption.",
@@ -203,6 +218,7 @@ def worker(args):
         ],
         "catalog_bytes": fixture["catalog_bytes"],
         "input_rows": len(fixture["rows"]),
+        "release_manifest_sha256": manifest_before,
     }
     output = Path(fixture["output"])
     if args.tokenizer:
@@ -239,12 +255,24 @@ def worker(args):
             release = entry.verify_release(context, structure_only=True)
             observations["source_verified"] = True
             observations["source_mode"] = "verified_context"
+        release, metadata_stubbed = stub_manifest(release, args.stub_asr_kind)
+        observations["stub_metadata"] = {
+            "asr_kind_supplied": metadata_stubbed,
+            "kind": release["models"]["asr"]["kind"],
+            "release_status": release.get("status"),
+        }
+        if metadata_stubbed:
+            observations["source_mode"] = "verified_source_only_context"
+            observations["bypasses"].append(
+                "Explicit in-memory ASR kind supplies stub constructor metadata before weights exist; no sealed-model qualification."
+            )
         if args.case == "flush-kill":
             dump(
                 directory / "result/interrupt-source.json",
                 {
                     "source_verified": observations["source_verified"],
                     "source_mode": observations["source_mode"],
+                    "stub_metadata": observations["stub_metadata"],
                     "release_manifest_sha256": manifest_before,
                     "critical_source_sha256": {
                         name: pin
@@ -259,7 +287,6 @@ def worker(args):
                     },
                 },
             )
-        release["packages"] = {}
         entry.verify_release = lambda *_args, **_kwargs: release
         model.ReleaseSample = stubs.RehearsalSample
         if args.case == "source-isolation":
@@ -602,6 +629,10 @@ def worker(args):
             source_before.get(name) == value
             for name, value in (imported | critical).items()
         )
+        observations["checks"]["release_manifest_unchanged_during_case"] = (
+            hashlib.sha256((context / "release.json").read_bytes()).hexdigest()
+            == manifest_before
+        )
         observations["peak_rss_bytes"] = resource.getrusage(
             resource.RUSAGE_SELF
         ).ru_maxrss
@@ -628,6 +659,8 @@ def run_one(args, case):
         command += ["--source", str(args.source.resolve())]
     if args.tokenizer:
         command += ["--tokenizer", str(args.tokenizer.resolve())]
+    if args.stub_asr_kind:
+        command += ["--stub-asr-kind", args.stub_asr_kind]
     environment = dict(
         os.environ,
         PYTHONDONTWRITEBYTECODE="1",
@@ -715,6 +748,8 @@ def run_one(args, case):
         repro += ["--source", str(args.source)]
     if args.tokenizer:
         repro += ["--tokenizer", str(args.tokenizer)]
+    if args.stub_asr_kind:
+        repro += ["--stub-asr-kind", args.stub_asr_kind]
     result["repro"] = shlex.join(repro) + ' --kit-root "$LIFEMATE_DATA_ROOT"'
     result["fixture"] = str(folder / "fixture.json")
     result["pass"] = all(result.get("checks", {}).values()) and bool(
@@ -743,6 +778,10 @@ def main():
         help="Read-only live source override; never qualifies a frozen context",
     )
     parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument(
+        "--stub-asr-kind", choices=("whisper", "ctc"),
+        help="Explicit constructor metadata for a verified source-only context before weights exist",
+    )
     parser.add_argument(
         "--tokenizer",
         type=Path,
