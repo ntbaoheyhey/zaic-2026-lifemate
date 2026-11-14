@@ -22,12 +22,14 @@ def _relative_path(value):
     return str(path)
 
 
-def configuration(flags, weights=None):
+def configuration(flags, weights=None, *, max_recovery_calls=3):
     """Build a new config from D's defaults or A's final flag selection."""
     if not isinstance(flags, dict) or set(flags) != set(FLAGS):
         raise ValueError("Require exactly the three v26 controller flags")
     if any(type(flags[name]) is not bool for name in FLAGS):
         raise ValueError("Controller flags must be booleans")
+    if type(max_recovery_calls) is not int or max_recovery_calls not in (1, 2, 3):
+        raise ValueError("max_recovery_calls must be an integer from 1 to 3")
     weights = DEFAULT_WEIGHTS if weights is None else weights
     if not isinstance(weights, dict) or set(weights) != {"llm", "asr"}:
         raise ValueError("Require both inference weight locations")
@@ -38,6 +40,7 @@ def configuration(flags, weights=None):
     return {
         "format": "v26-controller",
         "flags": {name: flags[name] for name in FLAGS},
+        "max_recovery_calls": max_recovery_calls,
         "weights": paths,
     }
 
@@ -59,11 +62,13 @@ def read_config(directory, release):
     value = json.loads(raw)
     if (
         not isinstance(value, dict)
-        or set(value) != {"format", "flags", "weights"}
+        or set(value) != {"format", "flags", "max_recovery_calls", "weights"}
         or value["format"] != "v26-controller"
     ):
         raise ValueError("Unsupported controller config format")
-    return configuration(value["flags"], value["weights"])
+    return configuration(
+        value["flags"], value["weights"], max_recovery_calls=value["max_recovery_calls"]
+    )
 
 
 def runtime_selection(directory, release, *, require_models=True):
@@ -86,7 +91,10 @@ def runtime_selection(directory, release, *, require_models=True):
     if llm == asr or llm.is_relative_to(asr) or asr.is_relative_to(llm):
         raise ValueError("Resolved inference weight directories must be separate")
     return {
-        "controller": {**release["controller"], **config["flags"]},
+        "controller": {
+            **release["controller"], **config["flags"],
+            "max_recovery_calls": config["max_recovery_calls"],
+        },
         "weights": weights,
         "config_sha256": release["source_sha256"][CONFIG_PATH],
     }

@@ -66,6 +66,30 @@ class ControllerConfigTests(unittest.TestCase):
                                             "asr": self.root / "weights/frozen-asr"})
         self.assertEqual({k: result["controller"][k] for k in self.base}, self.base)
 
+    def test_recovery_budget_uses_d_schema_without_changing_watchdog(self):
+        for enabled in (False, True):
+            for budget in (1, 2, 3):
+                with self.subTest(enabled=enabled, budget=budget):
+                    self.bind(configuration(
+                        {**self.flags, "recover_empty_search": enabled},
+                        max_recovery_calls=budget,
+                    ))
+                    result = runtime_selection(self.root, self.release)
+                    self.assertEqual(result["controller"]["max_recovery_calls"], budget)
+                    self.assertEqual(result["controller"]["recover_empty_search"], enabled)
+                    self.assertEqual({k: result["controller"][k] for k in self.base}, self.base)
+
+    def test_recovery_budget_rejects_coercion_and_unbounded_values(self):
+        for budget in (True, False, 0, -1, 4, 3.0, "3", None):
+            with self.subTest(budget=budget), self.assertRaisesRegex(ValueError, "max_recovery_calls"):
+                configuration(self.flags, max_recovery_calls=budget)
+
+    def test_rebound_config_still_validates_recovery_budget(self):
+        self.assertEqual(read_config(self.root, self.release)["max_recovery_calls"], 3)
+        self.bind({**configuration(self.flags), "max_recovery_calls": 4})
+        with self.assertRaisesRegex(ValueError, "max_recovery_calls"):
+            runtime_selection(self.root, self.release)
+
     def test_unbound_missing_or_modified_config_is_rejected(self):
         for key in ("source_sha256", "controller_config"):
             invalid = copy.deepcopy(self.release)
