@@ -8,6 +8,7 @@ from pathlib import Path
 
 from v22_asr_resume import digest
 from v23_asr_wpl_low_lr_result import inspect_training
+from v24_asr_low_lr_export import completed_selection
 
 
 class LowLRResultTests(unittest.TestCase):
@@ -101,6 +102,32 @@ class LowLRResultTests(unittest.TestCase):
         self.write("result.json", {**result, "resume_sha256": "other-checkpoint"})
         with self.assertRaisesRegex(ValueError, "different checkpoint"):
             inspect_training(self.root, self.plan)
+
+    def test_export_rejects_earlier_best_even_after_training_completes(self):
+        self.plan.update(pilot=False, cer_limit=0.06018808777429467)
+        self.provenance["pilot"] = False
+        self.identity["resume_mode"] = "exact"
+        self.resume.update(epoch=7, cursor=0, step=1890)
+        self.write("provenance.json", self.provenance)
+        self.write("wpl-low-lr/identity.json", self.identity)
+        self.write_resume(self.resume)
+        self.write("wpl-low-lr/best/resume.json", self.resume)
+        self.write("wpl-low-lr/complete.json", {"epochs": 6, "smoke_passed": True})
+        self.write("wpl-low-lr/best.json", {**self.identity, "epoch": 6, "cer": 0.007})
+        self.write("result.json", {"completed": True, "epoch": 7, "step": 1890,
+                                  "resume_sha256": digest(self.root / "wpl-low-lr/latest/resume.json")})
+        pilot = {"value": "pass", "target_epoch": 6, "public_audio_used_for_training": False,
+                 "exact_resume_saved": True}
+        eligibility = {"repo": "fixture", "revision": "original", "licence": "bsd-3-clause",
+                       "release_date": "2023-12-19"}
+        selection = completed_selection(self.root, self.plan, pilot, eligibility)
+        self.assertEqual(selection["epochs"], 6)
+        self.assertIn("public adoption pending", selection["promotion_scope"])
+        earlier = copy.deepcopy(self.resume)
+        earlier["files_sha256"]["model.safetensors"] = "c" * 64
+        self.write("wpl-low-lr/best/resume.json", earlier)
+        with self.assertRaisesRegex(ValueError, "sixth-epoch tensors"):
+            completed_selection(self.root, self.plan, pilot, eligibility)
 
 
 if __name__ == "__main__":
