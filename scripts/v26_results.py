@@ -28,6 +28,48 @@ def load(path):
     return json.loads(Path(path).read_text())
 
 
+def controller_review(repo, commit, receipt=None, receipt_sha256=None):
+    """Bind an earlier measured controller to its immutable C-owned review."""
+    bus = repo / "outputs/handoff/v22"
+    message = load(bus / "C2D.json")
+    current = message["rule_review"]
+    current_evidence = {
+        "path": "outputs/handoff/v22/C2D.json#rule_review",
+        "review": current,
+    }
+    if (receipt is None) != (receipt_sha256 is None):
+        raise ValueError("Archived C review requires both path and SHA256")
+    if receipt is None:
+        return current, current_evidence
+    path = Path(receipt)
+    path = (path if path.is_absolute() else repo / path).resolve()
+    if not path.is_relative_to((bus / "C").resolve()):
+        raise ValueError("Archived review must be a C-owned receipt")
+    if sha(path) != receipt_sha256:
+        raise ValueError("Archived C review bytes changed")
+    archived = load(path)
+    if archived.get("reviewer") != "C" or archived.get("commit") != commit:
+        raise ValueError("Archived review does not name this controller and reviewer")
+    # A later negative verdict for this same commit must not be bypassed by an
+    # earlier GO. A review of another revision does not revoke the old revision.
+    matching = [
+        item
+        for item in [*message.get("rule_review_history", []), current]
+        if item.get("commit") == commit
+    ]
+    if matching and matching[-1].get("status") != "GO":
+        latest = matching[-1]
+        return latest, {
+            "path": "outputs/handoff/v22/C2D.json",
+            "review": latest,
+        }
+    return archived, {
+        "path": str(path.relative_to(repo.resolve())),
+        "sha256": receipt_sha256,
+        "review": archived,
+    }
+
+
 def checked_collection(repo, job):
     directory = repo / "outputs/kaggle" / job
     collection = load(directory / "collected/collection.json")
@@ -203,7 +245,15 @@ def bind_public_measurement(pre, candidate, control, approved_sources):
 
 
 def public(
-    repo, root, job, counter_script, candidate_job, control_job, controller_commit
+    repo,
+    root,
+    job,
+    counter_script,
+    candidate_job,
+    control_job,
+    controller_commit,
+    review_receipt=None,
+    review_sha256=None,
 ):
     directory, pre, _ = checked_collection(repo, job)
     if pre["panel"] != "public":
@@ -222,6 +272,9 @@ def public(
         for name in OVERLAYS
     }
     bind_public_measurement(pre, candidate, control, approved_sources)
+    review, review_evidence = controller_review(
+        repo, controller_commit, review_receipt, review_sha256
+    )
     stage = repo / "work/v26d/public" / job
     stage.mkdir(parents=True, exist_ok=True)
     output = stage / "public.jsonl"
@@ -279,7 +332,6 @@ def public(
         capture_output=True,
         text=True,
     )
-    review = load(repo / "outputs/handoff/v22/C2D.json")["rule_review"]
     gates = delivery_gates(
         report["counters"],
         load(baseline_report)["counters"],
@@ -288,6 +340,7 @@ def public(
         review,
         controller_commit,
     )
+    gates["controller_review"] = review_evidence
     gates["measurement_binding"] = {
         "public_job": job,
         "candidate_job": candidate_job,
@@ -340,6 +393,8 @@ def main():
     p.add_argument("--candidate-job")
     p.add_argument("--control-job")
     p.add_argument("--controller-commit")
+    p.add_argument("--controller-review", type=Path)
+    p.add_argument("--controller-review-sha256")
     args = p.parse_args()
     if args.mode == "A152":
         result = score_a152(args.repo, args.root, args.job)
@@ -370,6 +425,8 @@ def main():
                     args.candidate_job,
                     args.control_job,
                     args.controller_commit,
+                    args.controller_review,
+                    args.controller_review_sha256,
                 )
             )
         )

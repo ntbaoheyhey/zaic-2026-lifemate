@@ -6,7 +6,92 @@ import unittest
 from pathlib import Path
 
 from v26_measure import OVERLAYS
-from v26_results import bind_public_measurement, checked_collection, delivery_gates, sha
+from v26_results import (
+    bind_public_measurement,
+    checked_collection,
+    controller_review,
+    delivery_gates,
+    sha,
+)
+
+
+class ControllerReviewTests(unittest.TestCase):
+    def fixture(self, root, current=None, archived=None):
+        bus = root / "outputs/handoff/v22"
+        (bus / "C").mkdir(parents=True)
+        review = {"reviewer": "C", "commit": "measured", "status": "GO"}
+        (bus / "C2D.json").write_text(
+            json.dumps({"rule_review": current or {**review, "commit": "newer"}})
+        )
+        receipt = bus / "C/measured-review.json"
+        receipt.write_text(json.dumps(archived or review))
+        return receipt
+
+    def test_new_revision_review_keeps_pinned_measured_revision_usable(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = self.fixture(root)
+            review, evidence = controller_review(
+                root, "measured", receipt, sha(receipt)
+            )
+            self.assertEqual(review["commit"], "measured")
+            self.assertEqual(review["status"], "GO")
+            self.assertEqual(evidence["sha256"], sha(receipt))
+            self.assertEqual(evidence["review"], review)
+            current, _ = controller_review(root, "newer")
+            self.assertEqual(current["commit"], "newer")
+
+    def test_current_no_go_for_same_revision_cannot_be_bypassed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = self.fixture(
+                root, current={"commit": "measured", "status": "NO-GO"}
+            )
+            review, _ = controller_review(root, "measured", receipt, sha(receipt))
+            self.assertEqual(review["status"], "NO-GO")
+
+    def test_wrong_hash_revision_or_reviewer_is_rejected(self):
+        for mismatch in ("hash", "commit", "reviewer"):
+            with self.subTest(mismatch=mismatch), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                receipt = self.fixture(root)
+                original_hash = sha(receipt)
+                if mismatch != "hash":
+                    review = json.loads(receipt.read_text())
+                    review[mismatch] = "other"
+                    receipt.write_text(json.dumps(review))
+                    original_hash = sha(receipt)
+                with self.assertRaises(ValueError):
+                    controller_review(
+                        root,
+                        "measured",
+                        receipt,
+                        "changed" if mismatch == "hash" else original_hash,
+                    )
+
+    def test_history_no_go_cannot_be_hidden_by_a_new_revision_review(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = self.fixture(root)
+            message_path = root / "outputs/handoff/v22/C2D.json"
+            message = json.loads(message_path.read_text())
+            message["rule_review_history"] = [
+                {"commit": "measured", "status": "GO"},
+                {"commit": "measured", "status": "NO-GO"},
+            ]
+            message_path.write_text(json.dumps(message))
+            review, _ = controller_review(root, "measured", receipt, sha(receipt))
+            self.assertEqual(review["status"], "NO-GO")
+
+    def test_outside_c_receipt_and_incomplete_pin_are_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            receipt = self.fixture(root)
+            outside = root / "other.json"
+            outside.write_bytes(receipt.read_bytes())
+            for path, pin in ((outside, sha(outside)), (receipt, None), (None, "hash")):
+                with self.subTest(path=path), self.assertRaises(ValueError):
+                    controller_review(root, "measured", path, pin)
 
 
 class DeliveryGateTests(unittest.TestCase):
