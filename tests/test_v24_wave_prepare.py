@@ -11,7 +11,7 @@ from unittest.mock import patch
 from v22_assets import expand_assets
 from v22_jobs import digest
 from v22_training import fingerprint, sha
-from v24_public_final import final_spec
+from v24_public_final import final_spec, select_final
 from v24_resample import selected_groups
 from v24_wave_prepare import final_parent, prepare
 
@@ -130,6 +130,19 @@ class WavePreparationTests(unittest.TestCase):
                 contaminated[0][field] = prefix + "1"
                 with self.assertRaisesRegex(ValueError, "Test sources"):
                     selected_groups(contaminated, set(), "fixed", 4)
+
+    def test_wave_public_requires_the_collected_pilot_to_pass(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            parent, _ = self.fixture(root)
+            parent["config"]["wave_pilot"] = {"sources": 720}
+            with patch("v24_public_final.collected_wave_pilot") as checked:
+                for decision in (None, {"value": "fail"}, {"value": "incomplete"}):
+                    checked.return_value = decision
+                    with self.assertRaisesRegex(ValueError, "passing pilot"):
+                        select_final(parent, root)
+                checked.return_value = {"value": "pass"}
+                self.assertEqual(select_final(parent, root)["sources_seen"], 3007)
 
     def test_legacy_f5_child_can_import_the_new_hold_evaluator_in_isolation(self):
         # F4/F5 parents predate SYNTH_HOLD and do not ship its Python module.

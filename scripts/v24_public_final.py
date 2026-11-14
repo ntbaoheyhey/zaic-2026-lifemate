@@ -6,6 +6,7 @@ import json
 from pathlib import Path
 
 from v22_evaluate import checkpoint_spec
+from v22_results import collected_wave_pilot
 from v24_mining_prepare import file_sha
 from v24_wave_prepare import final_parent
 
@@ -16,6 +17,10 @@ def select_final(parent, collected):
     latest = json.loads((collected / "fit/latest.json").read_text())
     checkpoint = latest["checkpoint"]
     receipt = json.loads((collected / "collection.json").read_text())
+    if parent["config"].get("wave_pilot"):
+        pilot = collected_wave_pilot(parent, collected, receipt)
+        if pilot is None or pilot["value"] != "pass":
+            raise ValueError("Public wave final requires its measured passing pilot")
     folder = collected / "fit/checkpoints" / checkpoint
     for path in (
         folder / "input-provenance.json",
