@@ -13,3 +13,9 @@ V0 is complete. B owns all packaging. The final LLM choice remains due Monday 16
 The completed 120-source pilot passes its preregistered v23 gate: A152 at 50 seconds is 58.9703 with 12 empty predictions and no timeouts; H20 is 69.6667 with no timeouts. The 30-second diagnostic is 58.0493 with four over-budget samples. Exact state receipts and light evaluation evidence were collected; tensors remain on Kaggle.
 
 Under v24, this D arm stops after collection. No public file or continuation is scheduled for it. Fourteen inherited training runs were confirmed running and left unchanged.
+
+## Final synthetic batch intake
+
+C52 passes the 20/20 source audit and local leakage, tool-catalog, renderer and token-limit checks. All 1,533 rows are retained, with no test-source IDs, normalized-text overlap with train or replay, or overlength drops. Five rendered examples were reviewed, including masked historical assistant prose and unchanged clean/noisy call targets.
+
+The immutable private dataset is shared with the challenge group; downloaded bytes match every input hash. The dataset bus and C feedback now pin 50 accepted batches. C52 is eligible only for a selected W2b recipe. W2a keeps the existing 49-batch, 4,389-row resample. No GPU job was launched for this intake.
