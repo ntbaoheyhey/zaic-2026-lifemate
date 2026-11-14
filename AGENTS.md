@@ -1,3 +1,8 @@
+# LifeMate lane D — v25
+- Follow research/lifemate/codex-v25-D.md; it supersedes conflicting historical rules.
+- v25 (user, 14/11): the one-job-per-account lines below are superseded by research/lifemate/codex-v25-D.md §1
+- Commit only on codex/lifemate-v25-d in this worktree; do not modify other lanes.
+
 # LifeMate — v21 single session
 - The user's `research/lifemate/codex-v21.md` supersedes every v20 rule below.
 - Read v21, V21-NOW, relevant existing BOARD rows, shared claims, and latest RESULTS/FINDINGS at every start.

@@ -3,9 +3,10 @@ import os
 import tempfile
 import time
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
-from kaggle_claims import edit_claims, eligible_accounts
+from kaggle_claims import edit_claims, eligible_accounts, remaining_claim_hours
 
 
 class KaggleClaimTests(unittest.TestCase):
@@ -63,7 +64,7 @@ class KaggleClaimTests(unittest.TestCase):
         self.assertEqual(
             eligible_accounts(document, "B", estimates, observations), ["acc8", "acc1"]
         )
-        observations["acc1"]["gpu_hours_remaining"] = 4.99
+        observations["acc1"]["gpu_hours_remaining"] = 2.99
         self.assertEqual(
             eligible_accounts(document, "B", estimates, observations), ["acc8"]
         )
@@ -79,7 +80,7 @@ class KaggleClaimTests(unittest.TestCase):
         }
         observations["acc7"]["inventory_idle"] = False
         observations["acc8"]["gpu_verified"] = False
-        observations["acc9"]["gpu_hours_remaining"] = 4.99
+        observations["acc9"]["gpu_hours_remaining"] = 2.99
         estimates = {account: 2 for account in observations}
         for session in ("R", "B", "V20"):
             with self.subTest(session=session):
@@ -120,3 +121,89 @@ class KaggleClaimTests(unittest.TestCase):
                 self.assertEqual(
                     eligible_accounts(document, session, estimates, observations), []
                 )
+
+    def test_symlink_uses_the_shared_lock_and_preserves_link(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            shared = root / "shared" / "kaggle-claims.json"
+            shared.parent.mkdir()
+            shared.write_text('{"schema_version": 1, "claims": []}')
+            alias = root / "kaggle-claims.json"
+            alias.symlink_to(shared)
+            with (
+                edit_claims(shared),
+                self.assertRaises(TimeoutError),
+                edit_claims(alias, timeout=0),
+            ):
+                self.fail("Symlink bypassed shared lock")
+            with edit_claims(alias) as document:
+                document["claims"].append({"session": "D"})
+            self.assertTrue(alias.is_symlink())
+            self.assertEqual(
+                json.loads(shared.read_text())["claims"], [{"session": "D"}]
+            )
+
+    def test_second_own_job_needs_measured_capacity_inventory_and_total_quota(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "concurrency.json"
+            document = {
+                "claims": [
+                    {
+                        "account": "acc7",
+                        "session": "V25D",
+                        "status": "running",
+                        "job": "own",
+                        "remaining_gpu_hours_estimate": 3,
+                    }
+                ]
+            }
+            evidence = {
+                "acc7": {
+                    "gpu_verified": True,
+                    "gpu_hours_remaining": 6,
+                    "inventory_verified": True,
+                    "active_jobs": ["own"],
+                }
+            }
+
+            def check():
+                return eligible_accounts(
+                    document, "V25D", {"acc7": 2}, evidence, concurrency_path=path
+                )
+
+            self.assertEqual(check(), [])
+            path.write_text('{"gpu_batch_concurrent": 2}')
+            self.assertEqual(check(), ["acc7"])
+            evidence["acc7"]["gpu_hours_remaining"] = 5.99
+            self.assertEqual(check(), [])
+            evidence["acc7"]["gpu_hours_remaining"] = 20
+            evidence["acc7"]["active_jobs"].append("unclaimed")
+            self.assertEqual(check(), [])
+            evidence["acc7"]["active_jobs"] = ["own"]
+            document["claims"][0]["session"] = "A"
+            self.assertEqual(check(), [])
+            document["claims"][0]["session"] = "V25D"
+            document["claims"].append(dict(document["claims"][0]))
+            self.assertEqual(check(), [])
+
+    def test_remaining_budget_prorates_but_does_not_free_overdue_jobs(self):
+        claim = {
+            "gpu_hours_estimate": 8,
+            "submitted_at": "2026-11-14T10:00:00+00:00",
+            "expected_end": "2026-11-14T14:00:00+00:00",
+        }
+        self.assertEqual(
+            remaining_claim_hours(
+                claim, datetime(2026, 11, 14, 12, tzinfo=timezone.utc)
+            ),
+            4,
+        )
+        self.assertEqual(
+            remaining_claim_hours(
+                claim, datetime(2026, 11, 14, 15, tzinfo=timezone.utc)
+            ),
+            8,
+        )
+        self.assertEqual(
+            remaining_claim_hours({}, datetime.now(timezone.utc)), float("inf")
+        )
