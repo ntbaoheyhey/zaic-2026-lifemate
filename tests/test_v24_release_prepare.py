@@ -6,14 +6,57 @@ import tempfile
 import unittest
 import zlib
 from pathlib import Path
+from unittest.mock import patch
 
-from v24_release_prepare import notebook, overlay, restore
+from v24_release_prepare import notebook, overlay, prepare, restore
 from v24_release_qualification import ids_sha256, panel_contract
 from v24_release_worker import assemble_panel, command, mount_alias
 
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+class ReleaseStagingTests(unittest.TestCase):
+    def test_measured_reference_stages_production_defaults_without_mutating_contract(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            repo, baseline = root / "repo", root / "baseline"
+            source = repo / "scripts/v24_release_worker.py"
+            source.parent.mkdir(parents=True)
+            source.write_text("# Invented source fixture\n")
+            baseline.mkdir()
+            dockerfile = baseline / "Dockerfile"
+            dockerfile.write_text("FROM scratch\n")
+            old = {"status": "sealed", "source_sha256": {"Dockerfile": sha(dockerfile.read_bytes())}}
+            (baseline / "release.json").write_text(json.dumps(old))
+            contract = {
+                "controller": {"controller": "native", "timeout": 50,
+                               "fewshot_token_budget": 0, "min_generation_seconds": 3.0,
+                               "block_repeated_calls": True},
+                "packages": {"torch": "2.11.0"}, "spec_sha256": "spec-pin",
+                "public_result": {"public_sha256": "public-pin"},
+            }
+            original = copy.deepcopy(contract)
+            rows = [{"id": f"invented-{i:04d}"} for i in range(634)]
+            with patch("v24_release_prepare.subprocess.run"), patch(
+                "v24_release_prepare.subprocess.check_output",
+                side_effect=["source-commit\n", "scripts/v24_release_worker.py\n"],
+            ):
+                release = prepare(repo, baseline, root / "context", contract, rows)
+            self.assertEqual(release["status"], "source-only")
+            self.assertEqual(release["controller"]["timeout"], 30)
+            self.assertEqual(release["controller"]["soft_deadline_seconds"], 27)
+            self.assertEqual(release["controller"]["min_generation_seconds"], 3.0)
+            self.assertTrue(release["controller"]["block_repeated_calls"])
+            self.assertEqual(contract, original)
+            self.assertEqual(json.loads((baseline / "release.json").read_text()), old)
+            self.assertEqual(json.loads((root / "context/release.json").read_text()), release)
+            invalid = copy.deepcopy(contract)
+            invalid["controller"]["timeout"] = 60
+            with self.assertRaisesRegex(ValueError, "hard budget"):
+                prepare(repo, baseline, root / "invalid", invalid, rows)
+            self.assertFalse((root / "invalid").exists())
 
 
 class ReleaseTransportTests(unittest.TestCase):

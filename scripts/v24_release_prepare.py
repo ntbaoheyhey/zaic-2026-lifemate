@@ -9,6 +9,7 @@ import subprocess
 import zlib
 from pathlib import Path
 
+from submission_entrypoint import runtime_config
 from v20_g1_evaluate import verify_files
 from v22_release_entrypoint import configuration
 from v22_release_guideline import TOOLING, write_files
@@ -35,6 +36,10 @@ def prepare(repo, baseline, output, contract, rows):
     if old["status"] != "sealed":
         raise ValueError("Start from the immutable sealed baseline")
     verify_files(baseline, old["source_sha256"])
+    # The scored reference uses 50 seconds. Validate that measured contract,
+    # then stage production defaults; P50 explicitly overrides them later.
+    measured = runtime_config(contract["controller"], measurement_budget=True)
+    controller = configuration({**measured, "timeout": 30})
     subprocess.run(["git", "diff", "--quiet", "HEAD", "--", "scripts", "src"], cwd=repo, check=True)
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
     names = subprocess.check_output(
@@ -45,7 +50,7 @@ def prepare(repo, baseline, output, contract, rows):
     panel = panel_contract(rows)
     # Keep the baseline Docker recipe; replace source and all model-specific metadata.
     shutil.copytree(baseline, output, ignore=shutil.ignore_patterns(
-        "models", "training_code", "qualification", "__pycache__", "*.pyc"
+        "models", "training_code", "qualification", "release.json", "__pycache__", "*.pyc"
     ))
     for directory in (output / "package/scripts", output / "package/src"):
         if directory.exists():
@@ -68,7 +73,7 @@ def prepare(repo, baseline, output, contract, rows):
         "base_model": "Qwen/Qwen3-4B-Instruct-2507", "watchdog_seconds": 30,
         "internal_seconds": 27, "context_limit": 16384,
         "clock_assumption": "model initialization before sample dispatch",
-        "controller": configuration(contract["controller"]),
+        "controller": controller,
         "packages": packages, "tooling_packages": TOOLING,
         "checkpoint_spec_sha256": contract["spec_sha256"],
         "reference_public_sha256": contract["public_result"]["public_sha256"],
