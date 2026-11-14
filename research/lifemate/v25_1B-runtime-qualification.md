@@ -101,3 +101,25 @@ was collected at 02:47 VN. The two original-source shards now match all
 f6e0a694, and the original P30 failure is retained. This closes that old
 measurement only: it cannot qualify the corrected source or authorize
 sealing. Corrected source 2eba07d5 still awaits its existing shard one.
+
+At 05:48 VN on 15 November, both corrected paired shards passed the full
+qualification gate for source 2eba07d5. P50 matches all 634 ordered tool-call
+and state-hash predictions from the 52.35 reference. P30 has 595 identical
+predictions and 39 strict, trace-confirmed deadline prefixes on samples whose
+paired P50 exceeded 27 seconds. No unexpected difference or production
+evidence issue remains. The executed notebook matches all 317 CLI predictions
+on its full shard. Independently observed milliseconds differ and are retained;
+whole-file byte equality is not claimed. All required kit checks pass.
+
+Across all 634 samples, P50 T4 median, p95 and maximum are 13.423, 28.458 and
+41.544 seconds; 41 samples exceed 27 seconds and 23 exceed 30 seconds.
+Production P30 median, p95 and maximum are 13.5235, 27.045 and 27.365 seconds;
+41 exceed the internal 27-second boundary and none exceed the hard 30-second
+boundary. No RTX 5090 timing or separately scored production result exists.
+
+The existing third shard-one attempt was collected after a collection-lineage
+guard repair, without another GPU launch. Full tests passed 2,148 cases with
+48 skips and source Ruff passed before the unchanged continuation sealed the
+qualified manifest and started the final image build. Image runtime checks,
+three-sample offline CPU smoke, archive reload/checksums and independent C GO
+remain separate pending gates. The original failed-source evidence is retained.
