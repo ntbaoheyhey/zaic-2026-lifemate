@@ -20,10 +20,12 @@ seed_everything(2026)
 """,
         """# 2. Load all models/resources outside the per-sample clock.
 from v22_release_entrypoint import prepare_session
+from v24_release_qualification import notebook_options
 
 session = prepare_session(
     RELEASE, Path(os.environ.get('LIFEMATE_DATA_ROOT', '/data')),
     Path('/result/jupyter_submission.jsonl'),
+    **notebook_options(),
 )
 session.load()
 """,

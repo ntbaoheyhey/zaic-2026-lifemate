@@ -16,6 +16,7 @@ from submission_entrypoint import input_layout, runtime_config, runtime_root
 from v20_g1_evaluate import sha, verify_files
 from v21_release import contained, visible_rows
 from v22_release_runtime import ReleaseStore, ReleaseWatchdog
+from v24_release_qualification import execution_policy, select_panel
 
 from lifemate.data import load_runtime
 
@@ -36,7 +37,7 @@ def configuration(raw):
     ):
         if config.get(flag):
             raise ValueError("Unsupported release ASR option: " + flag)
-    config["soft_deadline_seconds"] = 27
+    config.update(timeout=30, soft_deadline_seconds=27)
     return config
 
 
@@ -94,7 +95,14 @@ def verify_release(directory, *, structure_only=False, qualification_only=False)
     return release
 
 
-def select_rows(layout, root, release, limit, qualification_only):
+def select_rows(layout, root, release, limit, qualification_only, qualification_shard=None):
+    if qualification_only and "qualification_panel" in release:
+        rows = visible_rows(layout, root, release_input=True)
+        rows = select_panel(rows, release, layout["split"], limit, qualification_shard)
+        ids_hash = hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest()
+        return rows, ids_hash
+    if qualification_shard is not None:
+        raise ValueError("Qualification shards require a full public634 contract")
     rows = visible_rows(layout, root, limit=limit, release_input=True)
     ids_hash = hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest()
     if qualification_only and (
@@ -178,6 +186,8 @@ def prepare_session(
     limit=None,
     structure_only=False,
     qualification_only=False,
+    qualification_watchdog=30,
+    qualification_shard=None,
     cpu_smoke=False,
     cpu_watchdog=7200,
 ):
@@ -199,6 +209,13 @@ def prepare_session(
         )
     if structure_only and qualification_only:
         raise ValueError("Structural smoke does not establish CUDA parity")
+    seconds, internal_seconds = execution_policy(
+        qualification_only=qualification_only,
+        qualification_watchdog=qualification_watchdog,
+        qualification_shard=qualification_shard,
+        cpu_smoke=cpu_smoke,
+        cpu_watchdog=cpu_watchdog,
+    )
     release = verify_release(
         directory, structure_only=structure_only, qualification_only=qualification_only
     )
@@ -214,6 +231,7 @@ def prepare_session(
         "release": release,
         "limit": (limit or 3) if structure_only else limit,
         "qualification_only": qualification_only,
+        "qualification_shard": qualification_shard,
     }
     if structure_only:
         rows, _ = select_rows(**selection)
@@ -229,6 +247,9 @@ def prepare_session(
     from v22_release_model import ReleaseSample
 
     config = configuration(release["controller"])
+    config.update(timeout=seconds, soft_deadline_seconds=internal_seconds)
+    if qualification_only and qualification_watchdog == 50 and "qualification_panel" not in release:
+        raise ValueError("P50 requires the frozen complete public634 contract")
     if cpu_smoke:
         if not math.isfinite(cpu_watchdog) or not 30 < cpu_watchdog <= 14400:
             raise ValueError("CPU diagnostic deadline must be 30..14400 seconds")
@@ -249,13 +270,18 @@ def prepare_session(
         "split": layout["split"],
         "cpu_smoke": cpu_smoke,
         "cpu_watchdog": cpu_watchdog if cpu_smoke else None,
+        "qualification_only": qualification_only,
+        "qualification_shard": qualification_shard,
+        "watchdog_seconds": seconds,
+        "internal_seconds": internal_seconds,
     }
     watchdog = ReleaseWatchdog(
         ReleaseSample,
         settings,
         lambda sample_id: runtime.ToolEnv(layout["split"], sample_id, root=root),
-        seconds=cpu_watchdog if cpu_smoke else 30,
+        seconds=seconds,
         cpu_smoke=cpu_smoke,
+        qualification_only=qualification_only,
     )
     return ReleaseSession(watchdog, output, metadata, selection)
 
@@ -280,6 +306,8 @@ def main():
     parser.add_argument("--limit", type=int)
     parser.add_argument("--structure-only", action="store_true")
     parser.add_argument("--qualification-only", action="store_true")
+    parser.add_argument("--qualification-watchdog", type=int, choices=(30, 50), default=30)
+    parser.add_argument("--qualification-shard", type=int, choices=(0, 1))
     parser.add_argument("--cpu-smoke", action="store_true")
     parser.add_argument("--cpu-watchdog", type=float, default=7200)
     args = parser.parse_args()
@@ -295,6 +323,8 @@ def main():
                 limit=args.limit,
                 structure_only=args.structure_only,
                 qualification_only=args.qualification_only,
+                qualification_watchdog=args.qualification_watchdog,
+                qualification_shard=args.qualification_shard,
                 cpu_smoke=args.cpu_smoke,
                 cpu_watchdog=args.cpu_watchdog,
             )

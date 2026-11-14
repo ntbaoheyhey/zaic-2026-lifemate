@@ -90,10 +90,13 @@ class ReleaseWatchdog(HardWatchdog):
         seconds=30,
         startup=1200,
         cpu_smoke=False,
+        qualification_only=False,
     ):
         if not math.isfinite(seconds) or seconds <= 0:
             raise ValueError("Require a finite positive watchdog")
-        if seconds > 30 and not cpu_smoke:
+        if qualification_only and (cpu_smoke or seconds not in (30, 50)):
+            raise ValueError("CUDA qualification watchdog must be 30 or 50 seconds")
+        if seconds > 30 and not (cpu_smoke or qualification_only):
             raise ValueError("Production watchdog cannot exceed 30 seconds")
         super().__init__(factory, settings, seconds=min(seconds, 30), startup=startup)
         self.seconds = seconds
