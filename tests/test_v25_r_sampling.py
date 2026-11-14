@@ -1,3 +1,4 @@
+import base64
 import copy
 import json
 import os
@@ -8,9 +9,10 @@ import unittest
 from pathlib import Path
 
 from v21_noise import CURRENT_PREFIX
+from v22_assets import externalize
 from v22_jobs import digest
 from v23_synth_hold import encoded
-from v25_r_rollouts import inference_rows, ordered_tasks, validate_plan
+from v25_r_rollouts import inference_rows, ordered_tasks, prepare, validate_plan
 from v25_r_score import classify, summarize, trajectory_length
 from v25_r_tasks import (
     noisy_visible,
@@ -23,6 +25,88 @@ from v25_sampling import rollout_seed, sampling_options
 
 
 class RewardSamplingTests(unittest.TestCase):
+    def test_prepared_sampler_restores_external_parent_code_in_isolation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            reference = root / "parent" / "launch"
+            reference.mkdir(parents=True)
+            payloads = {
+                "scripts/v20_g1_evaluate.py": b"CHECKED = 'sealed-parent'\n",
+                "scripts/runtime_fixture.py": (
+                    b"from v20_g1_evaluate import CHECKED\n"
+                    b"assert CHECKED == 'sealed-parent'\n"
+                ),
+                "src/lifemate/__init__.py": b"",
+                "g1-evaluation/fixture.json": b"{}",
+                "pools/fixture.jsonl": b"{}\n",
+            }
+            parent = externalize(
+                {
+                    "files": {
+                        name: base64.b64encode(raw).decode()
+                        for name, raw in payloads.items()
+                    },
+                    "pins": {name: digest(raw) for name, raw in payloads.items()},
+                    "model": {},
+                    "packages": {},
+                    "config": {
+                        "fixed_fit_spec": {
+                            "alpha": 1,
+                            "inference_transform": "untied-merge-cache-i10",
+                        }
+                    },
+                },
+                reference.parent / "shared-assets",
+            )
+            raw = json.dumps(parent).encode()
+            (reference / "plan.local.json").write_bytes(raw)
+            (reference / "cpu-preflight.json").write_text(
+                json.dumps(
+                    {
+                        "plan_sha256": digest(raw),
+                        "required_private_datasets": [],
+                    }
+                )
+            )
+            tasks = root / "tasks"
+            write_bundle(tasks, {"gold.jsonl": b""}, [], [], {}, {}, "train")
+            output = root / "sampler" / "launch"
+            prepare(root, reference, tasks, output, 0)
+            sealed = json.loads((output / "plan.local.json").read_text())
+            self.assertFalse(
+                any(
+                    name.startswith(("g1-evaluation/", "pools/"))
+                    for name in sealed["pins"]
+                )
+            )
+            runtime = root / "isolated"
+            for name, value in sealed["files"].items():
+                path = runtime / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(base64.b64decode(value, validate=True))
+            result = subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "-c",
+                    "import sys; sys.path.insert(0,sys.argv[1]); import runtime_fixture",
+                    str(runtime / "scripts"),
+                ],
+                cwd=runtime,
+                check=False,
+                capture_output=True,
+                text=True,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+            asset = (
+                reference.parent
+                / "shared-assets"
+                / parent["external_assets"][0]["name"]
+            )
+            asset.write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "differs from its pin"):
+                prepare(root, reference, tasks, root / "changed" / "launch", 0)
+
     def test_greedy_is_unchanged_and_samples_have_distinct_reproducible_seeds(self):
         self.assertEqual(sampling_options(0), {"do_sample": False})
         self.assertEqual(rollout_seed("train_fixture", 0), 2026)

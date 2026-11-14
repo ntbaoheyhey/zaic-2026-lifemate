@@ -160,6 +160,7 @@ def panel(stage, training, base, output, shard, deadline):
 
 
 def prepare(repo, reference, tasks, output, job_index):
+    from v22_assets import expand_assets
     from v22_jobs import digest, seal
     from v22_training import sha
 
@@ -171,6 +172,7 @@ def prepare(repo, reference, tasks, output, job_index):
     checked = json.loads((reference / "cpu-preflight.json").read_text())
     if sha(reference / "plan.local.json") != checked["plan_sha256"]:
         raise ValueError("Pinned F5 parent plan changed")
+    parent = expand_assets(parent, reference.parent / "shared-assets")
     receipt = json.loads((tasks / "receipt.json").read_text())
     if (
         sha(tasks / "bundle/manifest.json") != receipt["manifest_sha256"]
