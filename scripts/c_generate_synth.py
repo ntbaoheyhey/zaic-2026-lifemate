@@ -484,6 +484,10 @@ def generate(args):
             possible = [app for app in APPS if banks[app].get("secondary_clarification")]
             if not possible:
                 raise ValueError("Secondary focus requires authored slot banks")
+        if getattr(args, "optional_checkout", False) and family == "single":
+            possible = [app for app in APPS if banks[app].get("optional_checkout")]
+            if not possible:
+                raise ValueError("Optional checkout requires authored presence banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -503,7 +507,9 @@ def generate(args):
             )
         )
         target_tool = None
-        if args.coverage_first and family in ("single", "mixed"):
+        if args.coverage_first and family in ("single", "mixed") and not (
+            getattr(args, "optional_checkout", False) and family == "single"
+        ):
             least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
             # Select only the scenario; wording never determines its calls.
             if tool_counts[least] < coverage_target:
@@ -694,6 +700,25 @@ def generate(args):
                     case=CASES[(ranked_count // 2) % len(CASES)],
                     known=bool(ranked_count % 2),
                 )
+            if getattr(args, "optional_checkout", False) and family == "single":
+                from c_synth_optional_checkout import make_row
+
+                previous_optional = [
+                    r for r in rows
+                    if r["meta"].get("optional_checkout") and r["meta"]["app"] == app
+                ]
+                explicit = bool(len(previous_optional) % 2)
+                previous_default = previous_optional[-1] if explicit else None
+                row = make_row(
+                    CATALOG, banks, app, sid,
+                    previous_default["meta"]["seed"] if explicit else seed,
+                    templates, explicit=explicit,
+                    fixture_sid=(
+                        previous_default["meta"]["optional_checkout"]["fixture_id"]
+                        if explicit else sid
+                    ),
+                    wording_seed=seed,
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -858,6 +883,10 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--optional-checkout", action="store_true",
+        help="Use the single quota for paired omitted/explicit checkout fields",
+    )
     p.add_argument(
         "--secondary-focus",
         action="store_true",

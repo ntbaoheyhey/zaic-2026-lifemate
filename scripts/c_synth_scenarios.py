@@ -164,6 +164,13 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        checkout = bank.get("optional_checkout")
+        if checkout and (
+            any(len(set(checkout.get(mode, []))) < 20
+                for mode in ("defaults", "explicit"))
+            or not checkout.get("logic_words")
+        ):
+            raise ValueError("Optional checkout needs twenty forms per presence mode")
         ranked = bank.get("tied_choice")
         if ranked and (
             any(len(set(ranked.get(view, []))) < 20 for view in ("known", "unknown"))
