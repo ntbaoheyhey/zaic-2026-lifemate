@@ -44,6 +44,9 @@ BOOLEAN_FLAGS = (
     "failed_action_recheck",
     "price_comparison_feedback",
     "empty_read_review",
+    "recover_empty_search",
+    "date_table",
+    "untranslated_fallback",
     "record_grounding_prompt",
     "calendar_reference_prompt",
     "conditional_branch_prompt",
@@ -119,6 +122,7 @@ def runtime_config(config, *, measurement_budget=False):
         "min_generation_seconds",
         "soft_deadline_seconds",
         "fewshot_token_budget",
+        "max_recovery_calls",
         *BOOLEAN_FLAGS,
     }
     if set(config) - allowed:
@@ -135,6 +139,11 @@ def runtime_config(config, *, measurement_budget=False):
         **dict.fromkeys(BOOLEAN_FLAGS, False),
         **config,
     }
+    if "max_recovery_calls" in result and (
+        type(result["max_recovery_calls"]) is not int
+        or not 1 <= result["max_recovery_calls"] <= 3
+    ):
+        raise ValueError("max_recovery_calls must be an integer from one to three")
     allowed_timeout = (30, 50) if measurement_budget else (30,)
     if (
         result["controller"] not in {"native", "baseline"}
@@ -191,6 +200,9 @@ def runtime_config(config, *, measurement_budget=False):
             "failed_action_recheck",
             "price_comparison_feedback",
             "empty_read_review",
+            "recover_empty_search",
+            "date_table",
+            "untranslated_fallback",
             "record_grounding_prompt",
             "calendar_reference_prompt",
             "conditional_branch_prompt",
