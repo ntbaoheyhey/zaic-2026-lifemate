@@ -164,6 +164,12 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        departures = bank.get("departure_routes")
+        if departures and (
+            any(len(set(departures.get(mode, []))) < 20 for mode in ("all", "filtered"))
+            or not departures.get("logic_words")
+        ):
+            raise ValueError("Departure filters require twenty authored forms per mode")
         languages = bank.get("translation_languages")
         if languages:
             codes = {"vi", "en", "ja", "ko", "zh", "fr"}

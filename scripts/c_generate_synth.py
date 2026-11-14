@@ -414,7 +414,7 @@ def generate(args):
     if not 1 <= args.jobs <= 4:
         raise ValueError("At most four CPU workers")
     if sum(bool(getattr(args, name, False)) for name in (
-        "stock_order_prices", "optional_checkout", "translation_languages",
+        "stock_order_prices", "optional_checkout", "translation_languages", "departure_routes",
     )) > 1:
         raise ValueError("Choose one focused single-call scenario per batch")
     if getattr(args, "secondary_focus", False) and not getattr(
@@ -506,6 +506,10 @@ def generate(args):
             possible = ["translator"]
             if not banks["translator"].get("translation_languages"):
                 raise ValueError("Translation languages require authored language banks")
+        if getattr(args, "departure_routes", False) and family == "single":
+            possible = ["public_transit"]
+            if not banks["public_transit"].get("departure_routes"):
+                raise ValueError("Departure filters require authored route banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -530,6 +534,7 @@ def generate(args):
                 getattr(args, "optional_checkout", False)
                 or getattr(args, "stock_order_prices", False)
                 or getattr(args, "translation_languages", False)
+                or getattr(args, "departure_routes", False)
             )
         ):
             least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
@@ -776,6 +781,23 @@ def generate(args):
                     ),
                     wording_seed=seed,
                 )
+            if getattr(args, "departure_routes", False) and family == "single":
+                from c_synth_departure_routes import make_row
+
+                previous_departures = [r for r in rows if r["meta"].get("departure_routes")]
+                route_filter = bool(len(previous_departures) % 2)
+                previous_all = previous_departures[-1] if route_filter else None
+                row = make_row(
+                    CATALOG, banks, app, sid,
+                    previous_all["meta"]["seed"] if route_filter else seed,
+                    templates, route_filter=route_filter,
+                    match_count=len(previous_departures) // 2 % 3,
+                    fixture_sid=(
+                        previous_all["meta"]["departure_routes"]["fixture_id"]
+                        if route_filter else sid
+                    ),
+                    wording_seed=seed,
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -940,6 +962,10 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--departure-routes", action="store_true",
+        help="Use the single quota for all-routes/explicit-route departure pairs",
+    )
     p.add_argument(
         "--translation-languages", action="store_true",
         help="Use the single quota for explicit/automatic source-language contrasts",
