@@ -59,6 +59,17 @@ class EmptyAnalysisTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analyse(samples, predictions, traces, specs)
 
+    def test_runtime_failure_is_separate_from_intentional_empty(self):
+        samples, predictions, traces, specs = self.fixture()
+        traces["a"]["execution_error"] = "CUDA out of memory"
+        traces["b"]["execution_error"] = "failure after a recorded read"
+        details, summary = analyse(samples, predictions, traces, specs)
+        self.assertEqual(summary["empty"], 1)
+        self.assertEqual(summary["empty_timeouts"], 0)
+        self.assertEqual(summary["empty_execution_errors"], 1)
+        self.assertEqual(summary["recorded_execution_errors"], 2)
+        self.assertTrue(all(row["execution_error"] for row in details))
+
 
 if __name__ == "__main__":
     unittest.main()

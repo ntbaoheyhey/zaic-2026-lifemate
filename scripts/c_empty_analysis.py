@@ -130,6 +130,7 @@ def analyse(samples, predictions, traces, specs):
                 "timed_out": bool(
                     trace.get("timed_out") or trace.get("watchdog_fired")
                 ),
+                "execution_error": bool(trace.get("execution_error")),
                 "stop_reason": trace.get("stop_reason"),
                 "history_asr": [
                     s["text"]
@@ -149,6 +150,8 @@ def analyse(samples, predictions, traces, specs):
         "old_apps_only": sum(not r["installed_new_apps"] for r in details),
         "with_new_app": sum(bool(r["installed_new_apps"]) for r in details),
         "empty_timeouts": sum(r["timed_out"] for r in empty),
+        "recorded_execution_errors": sum(r["execution_error"] for r in details),
+        "empty_execution_errors": sum(r["execution_error"] for r in empty),
         "empty_stop_reasons": dict(Counter(r["stop_reason"] for r in empty)),
         "empty_old_apps_only": sum(not r["installed_new_apps"] for r in empty),
         "empty_with_new_app": sum(bool(r["installed_new_apps"]) for r in empty),
