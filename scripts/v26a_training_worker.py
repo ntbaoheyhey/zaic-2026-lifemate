@@ -49,10 +49,21 @@ def validate(plan):
         or config.get("planned_updates") != 650
     ):
         raise ValueError("Require the exact C-approved bounded G1 training contract")
-    if plan["mode"] == "pilot" and (
-        plan.get("resume") or config.get("charged_seconds", 0)
-    ):
-        raise ValueError("The first G1 checkpoint must start from its parent adapter")
+    if plan["mode"] == "pilot":
+        retry = plan.get("setup_retry", {})
+        if plan.get("resume") or (
+            config.get("charged_seconds", 0)
+            and (
+                retry.get("charged_seconds") != config["charged_seconds"]
+                or retry.get("trained_sources") != 0
+                or retry.get("training_sha256") != config["pool_pins"]["G1_MIX"]
+                or retry.get("init_spec") != plan["init_spec"]
+                or not retry.get("collection_sha256")
+            )
+        ):
+            raise ValueError(
+                "The first G1 checkpoint must start from its parent adapter"
+            )
     if plan["mode"] != "pilot" and (
         not plan.get("resume")
         or plan.get("pilot_gate", {}).get("verdict") != "PASS"

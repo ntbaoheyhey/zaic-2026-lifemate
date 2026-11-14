@@ -7,6 +7,7 @@ import base64
 import copy
 import hashlib
 import json
+import math
 import shutil
 from datetime import datetime
 from pathlib import Path
@@ -19,6 +20,7 @@ from v26a_training_worker import validate
 from lifemate.run_io import atomic_json
 
 TRAINING_CODE = (
+    "v22_worker.py",
     "v22_training.py",
     "v22_resume.py",
     "v22_evaluate.py",
@@ -171,7 +173,47 @@ def validate_rows(path, expected):
     return len(seen)
 
 
-def prepare(repo, source, arm, parent_launch, output, cap_hours=3.5):
+def setup_retry_charge(prior_launch, arm):
+    """Charge an observed setup failure without repeating any trained sources."""
+    prior_launch = Path(prior_launch)
+    prior = load(prior_launch / "plan.local.json")
+    collected = prior_launch.parent / "collected"
+    receipt = load(collected / "collection.json")
+    files = receipt["files_sha256"]
+    if (
+        receipt["remote_status"] != "ERROR"
+        or receipt["job"] != prior["job"]
+        or prior["mode"] != "pilot"
+        or prior["config"]["arm_name"] != arm
+        or "wall-result.json" not in files
+        or any(n.startswith("fit/") or n == "g1-spec.json" for n in files)
+    ):
+        raise ValueError(
+            "Only a collected pre-training setup error may restart a pilot"
+        )
+    for name, pin in files.items():
+        path = (collected / name).resolve()
+        if not path.is_relative_to(collected.resolve()) or sha(path) != pin:
+            raise ValueError("Prior setup-failure evidence changed")
+    wall = load(collected / "wall-result.json")
+    seconds = wall["elapsed_seconds"] + prior["config"].get("charged_seconds", 0)
+    if (
+        wall["exit_code"] == 0
+        or not math.isfinite(seconds)
+        or not 0 < seconds < 14 * 3600
+    ):
+        raise ValueError("Require a finite failed setup duration inside the arm budget")
+    return {
+        "job": prior["job"],
+        "collection_sha256": sha(collected / "collection.json"),
+        "training_sha256": prior["config"]["pool_pins"]["G1_MIX"],
+        "init_spec": prior["init_spec"],
+        "charged_seconds": seconds,
+        "trained_sources": 0,
+    }
+
+
+def prepare(repo, source, arm, parent_launch, output, cap_hours=3.5, setup_retry=None):
     repo, source, parent_launch, output = map(
         Path, (repo, source, parent_launch, output)
     )
@@ -245,6 +287,15 @@ def prepare(repo, source, arm, parent_launch, output, cap_hours=3.5):
             n: hashlib.sha256(base64.b64decode(v)).hexdigest() for n, v in files.items()
         },
     }
+    if setup_retry is not None:
+        retry = setup_retry_charge(setup_retry, arm)
+        if (
+            retry["training_sha256"] != plan["config"]["pool_pins"]["G1_MIX"]
+            or retry["init_spec"] != plan["init_spec"]
+        ):
+            raise ValueError("A setup retry cannot change the approved data or parent")
+        plan["setup_retry"] = retry
+        plan["config"]["charged_seconds"] = retry["charged_seconds"]
     validate(plan)
     packed = externalize(plan, output.parent / "shared-assets")
     pre = seal(
@@ -270,6 +321,7 @@ def main():
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--arm", choices=["G1" + s for s in "abcdef"], required=True)
     p.add_argument("--cap-hours", type=float, default=3.5)
+    p.add_argument("--setup-retry", type=Path)
     print(json.dumps(prepare(**vars(p.parse_args()))))
 
 
