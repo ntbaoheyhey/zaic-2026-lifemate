@@ -51,6 +51,9 @@ class G1PilotScoreTests(unittest.TestCase):
         ):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 pilot_gate(child, {**parent, **change})
+        for value in (float("inf"), float("nan")):
+            with self.assertRaises(ValueError):
+                pilot_gate({**child, "value": value}, parent)
 
     def test_collection_integrity_and_terminal_status_are_required(self):
         with tempfile.TemporaryDirectory() as tmp:
