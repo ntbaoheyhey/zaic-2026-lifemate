@@ -5,12 +5,36 @@ import unittest
 from pathlib import Path
 
 from v22_jobs import seal
-from v26_kaggle import LIGHT, OWNED, sealed
+from v26_kaggle import LIGHT, OWNED, original_kernel_metadata, sealed
 
 from lifemate.run_io import atomic_json
 
 
 class V26OperationTests(unittest.TestCase):
+    def test_original_public_metadata_supports_both_retained_layouts(self):
+        metadata = {"dataset_sources": ["fixture/input"], "kernel_sources": []}
+        for name in ("kernel-metadata.json", "kernel/kernel-metadata.json"):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                launch = Path(tmp)
+                atomic_json(launch / name, metadata)
+                self.assertEqual(original_kernel_metadata(launch), metadata)
+
+    def test_original_public_metadata_rejects_missing_or_conflicting_copies(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            launch = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "missing"):
+                original_kernel_metadata(launch)
+            metadata = {"dataset_sources": ["fixture/input"]}
+            atomic_json(launch / "kernel-metadata.json", metadata)
+            atomic_json(launch / "kernel/kernel-metadata.json", metadata)
+            self.assertEqual(original_kernel_metadata(launch), metadata)
+            atomic_json(
+                launch / "kernel/kernel-metadata.json",
+                {"dataset_sources": ["fixture/other-input"]},
+            )
+            with self.assertRaisesRegex(ValueError, "disagree"):
+                original_kernel_metadata(launch)
+
     def test_sealed_inference_rejects_changed_payload_and_notebook(self):
         with tempfile.TemporaryDirectory() as tmp:
             launch = Path(tmp) / "v26d-fixture" / "launch"

@@ -29,6 +29,16 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def original_kernel_metadata(launch):
+    paths = (launch / "kernel-metadata.json", launch / "kernel/kernel-metadata.json")
+    records = [load(path) for path in paths if path.is_file()]
+    if not records:
+        raise ValueError("Original public launch metadata is missing")
+    if any(record != records[0] for record in records[1:]):
+        raise ValueError("Original public launch metadata copies disagree")
+    return records[0]
+
+
 def sealed(launch):
     plan, pre = load(launch / "plan.local.json"), load(launch / "cpu-preflight.json")
     public = pre["panel"] == "public"
@@ -151,7 +161,7 @@ def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
         sha(p) == spec["adapter_sha256"]["adapter_config.json"] for p in paths
     ):
         raise ValueError("Pinned checkpoint file read failed")
-    origin = load(original_launch / "kernel-metadata.json")
+    origin = original_kernel_metadata(original_launch)
     datasets = []
     for dataset in origin["dataset_sources"]:
         if dataset.endswith("-input"):
