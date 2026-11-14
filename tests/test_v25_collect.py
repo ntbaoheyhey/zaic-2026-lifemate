@@ -24,6 +24,12 @@ class CollectionTests(unittest.TestCase):
             "r-p3/rollout-2.traces.jsonl",
             "r-p0/coverage.json",
             "probe-start.json",
+            "p0/public.jsonl",
+            "p1/public.traces.jsonl",
+            "p0/public.run.json",
+            "p1/public.log",
+            "training.log",
+            "evaluation-on.log",
         ):
             self.assertIsNotNone(re.fullmatch(LIGHT_PATTERN, name), name)
         for name in (
@@ -34,6 +40,8 @@ class CollectionTests(unittest.TestCase):
             "../kp1-on.jsonl",
             "other/kp1-on.jsonl",
             "model/config.json",
+            "p0/public.watchdog/sample/input.json",
+            "p2/public.jsonl",
         ):
             self.assertIsNone(re.fullmatch(LIGHT_PATTERN, name), name)
 

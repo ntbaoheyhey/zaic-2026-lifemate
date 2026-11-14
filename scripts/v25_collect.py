@@ -29,6 +29,8 @@ LIGHT_PATTERN = (
     r"|^fit/(?:training|evaluation|monitor)(?:-[a-z0-9-]+)?[.]log$"
     rf"|^r-p[0-3]/rollout-[0-3](?:{ARTIFACT})$"
     r"|^r-p[0-3]/coverage[.]json$"
+    rf"|^p[01]/public(?:{ARTIFACT})$"
+    r"|^(?:training|evaluation-(?:on|off))[.]log$"
 )
 
 
