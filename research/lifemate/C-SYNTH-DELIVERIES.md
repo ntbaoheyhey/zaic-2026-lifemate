@@ -116,3 +116,16 @@ Counts describe synthetic data checks, not model accuracy.
   `outputs/handoff/v22/C/c13-c44-corpus-coverage.json`, and the batch receipt.
 - Eligible cumulative C data: 99,060 rows, including
   71,142 clean and 27,918 noisy; previous quality exclusions retained.
+
+## C45 — 14 November 2026, 09:36 VN
+
+- Delivered 1,542 trainer rows: 1,098 clean and 444 noisy, plus 100 separate
+  holdout rows. Added 40 translator phrasings and retained all nine families.
+- Intake accepted 1,198 of 1,200 sources; random manual audit passed 20/20.
+- Independent replay, A entry/row contracts, normalized-text uniqueness and
+  parent split separation passed for all 1,642 delivered rows.
+- File: `outputs/handoff/v22/synth/accepted/synth-c45-accepted.jsonl`.
+- SHA256: `6fec888a443b65caebb3088fda7f6a7ae16916194245896f76c8f579a9fbeb78`.
+- Evidence: `outputs/handoff/v22/C/c13-c45-delivery-verification.json` and
+  `outputs/handoff/v22/C/c13-c45-corpus-coverage.json`.
+- Eligible cumulative C data: 100,602 rows; prior exclusions retained.
