@@ -129,6 +129,60 @@ def attach_partial_source_review(stage, directory, review):
     return result
 
 
+def attach_source_origin_review(draft, dossier, review):
+    """Require a separate origin decision and complete exact stage membership."""
+    if review["status"] != "PASS_REVIEWED_ALLOWED_SOURCE_ORIGIN":
+        raise ValueError("Independent source-origin review did not pass")
+    if review["source_bytes_changed"] or review["scanner_changed"]:
+        raise ValueError("Origin review must preserve source and scanner bytes")
+    reviewed = review["stage_source_files_sha256"]
+    if set(reviewed) != {stage["id"] for stage in draft["stages"]}:
+        raise ValueError("Origin review stage membership differs")
+    result = copy.deepcopy(draft)
+    for stage in result["stages"]:
+        expected = stage["source_files_sha256"]
+        if reviewed[stage["id"]] != expected:
+            raise ValueError("Origin review source pins differ")
+        directory = dossier / "stages" / stage["id"]
+        present = {}
+        for path in directory.rglob("*"):
+            if path.is_symlink():
+                raise ValueError("Complete source contains a symlink")
+            if path.is_file():
+                present[path.relative_to(directory).as_posix()] = digest(path)
+        if present != expected:
+            raise ValueError("Complete source membership or bytes differ")
+        stage.update(
+            source_availability="included_and_byte_verified",
+            included_source_files=len(present),
+            source_review_receipt="receipts/source-origin-review.json",
+        )
+        stage.pop("missing_source_files", None)
+    source_items = {
+        "Seven LLM stage source directories withheld pending unchanged strict guard",
+        "Merge source clearance: 22 original files withheld by the unchanged strict scanner",
+    }
+    result["unresolved_fields"] = [
+        value for value in result["unresolved_fields"] if value not in source_items
+    ]
+    if result["unresolved_fields"] or result["pending_stages"]:
+        raise ValueError("S1 still has unresolved reproduction evidence")
+    result.update(
+        status="s1_complete_source_verified_not_reproduced",
+        solution_scope="S1 selected F5-c1646 alpha1 and W-PL all5036 epoch4",
+        complete_attachable=True,
+        source_origin_review="receipts/source-origin-review.json",
+        strict_source_scan_verdict=review["strict_scan_verdict"],
+        validation_scope=(
+            "Complete exact original source, recorded input ancestry and model output pins. "
+            "Strict lexical failures are preserved with separate allowed-source adjudication. "
+            "No training rerun, model execution, image qualification or tar verdict. "
+            "Monday final selection and any additional stages belong to the later S2 dossier."
+        ),
+    )
+    return result
+
+
 def attach_executed_merge(draft, receipt, source_pins):
     """Bind measured merge metadata without clearing other dossier blockers."""
     result = copy.deepcopy(draft)
@@ -459,7 +513,23 @@ def build(dossier, supplement):
     if versions.exists() and inputs.exists():
         draft = attach_input_review(draft, read(versions), read(inputs))
     merge_review = dossier / "receipts/merge-source-verification.json"
-    if merge_review.exists():
+    origin_review = dossier / "receipts/source-origin-review.json"
+    if origin_review.exists():
+        draft = attach_source_origin_review(draft, dossier, read(origin_review))
+        launch_receipts = {
+            "original_notebook_in_dossier": "receipts/f5-merge-notebook.ipynb",
+            "original_preflight_in_dossier": "receipts/f5-merge-preflight.json",
+            "original_source_release_in_dossier": "receipts/f5-merge-source-release.json",
+        }
+        if all((dossier / name).is_file() for name in launch_receipts.values()):
+            draft["stages"][-1].update(launch_receipts)
+            draft["stages"][-1]["original_notebook_setup"] = (
+                "Run the first code cell of the exact merge notebook from receipts/ "
+                "in the original Kaggle environment with the three input datasets "
+                "recorded in its preflight. The notebook verifies source and model "
+                "pins, installs recorded dependencies and computes its worker budget."
+            )
+    elif merge_review.exists():
         review = read(merge_review)
         stage = draft["stages"][-1]
         directory = dossier / "stages" / stage["id"]
@@ -480,9 +550,14 @@ def index_dossier(dossier):
             raise ValueError("Dossier must contain local evidence, not symlinks")
         files[p.relative_to(dossier).as_posix()] = digest(p)
     write(dossier / "FILES.json", files)
+    descriptor_path = dossier / "reproduction.draft.json"
     manifest = {
         "time": datetime.now(timezone.utc).isoformat(),
-        "status": "draft_partial_LLM_source_pending",
+        "status": (
+            read(descriptor_path)["status"]
+            if descriptor_path.exists()
+            else "draft_partial_LLM_source_pending"
+        ),
         "files_sha256": {**files, "FILES.json": digest(dossier / "FILES.json")},
         "training_data_embedded": False,
         "weights_embedded": False,
@@ -499,6 +574,8 @@ def main():
     args = parser.parse_args()
     draft = build(args.dossier, args.supplement)
     write(args.dossier / "reproduction.draft.json", draft)
+    if draft.get("complete_attachable"):
+        write(args.dossier / "reproduction.json", draft)
     manifest = index_dossier(args.dossier)
     print(
         json.dumps(
