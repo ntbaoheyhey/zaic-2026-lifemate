@@ -33,3 +33,18 @@ prediction file requests T2-5 only if more than three of 634 P50 predictions
 still differ after diagnosis and a timely repair is impossible. Sunday has
 one solution test for verified S1; Monday has one for a verified final image.
 The user performs the uploads and reports the organisers' result.
+
+At the registered 23:00 queue review, corrected paired shard one was still
+queued. Its exact notebook version and session were resolved through the
+authenticated output-download API. Only that queued session was cancelled;
+its terminal receipt was collected before an identical second attempt was
+submitted on another owned slot after fresh inventory and quota checks.
+The notebook differs only in its job label. Source, weights, all 317 ordered
+samples, both watchdog settings and acceptance rules are unchanged. The
+other running GPU jobs were preserved. Account quota consumption overlaps
+another job, so no per-job GPU usage is inferred from its quota delta.
+
+The corrected package and model layers are cached locally. The final image,
+CPU smoke, archive and independent tar verdict still require complete GPU
+qualification. The current runbook names the replacement pair explicitly;
+the cancelled attempt cannot be used as qualifying evidence.
