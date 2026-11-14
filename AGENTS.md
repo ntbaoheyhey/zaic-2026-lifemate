@@ -1,4 +1,5 @@
 # LifeMate lane D — v25
+- Apply research/lifemate/codex-v25.1-D-slots.md first for portal slots, shipping thresholds and Monday cutoffs; do not restart running jobs.
 - Follow research/lifemate/codex-v25-D.md; it supersedes conflicting historical rules.
 - v25 (user, 14/11): the one-job-per-account lines below are superseded by research/lifemate/codex-v25-D.md §1
 - Commit only on codex/lifemate-v25-d in this worktree; do not modify other lanes.
