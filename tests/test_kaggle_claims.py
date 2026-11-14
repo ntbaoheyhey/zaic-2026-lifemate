@@ -5,7 +5,7 @@ import time
 import unittest
 from pathlib import Path
 
-from kaggle_claims import edit_claims, eligible_accounts
+from kaggle_claims import concurrency_limit, edit_claims, eligible_accounts
 
 
 class KaggleClaimTests(unittest.TestCase):
@@ -63,7 +63,7 @@ class KaggleClaimTests(unittest.TestCase):
         self.assertEqual(
             eligible_accounts(document, "B", estimates, observations), ["acc8", "acc1"]
         )
-        observations["acc1"]["gpu_hours_remaining"] = 4.99
+        observations["acc1"]["gpu_hours_remaining"] = 2.99
         self.assertEqual(
             eligible_accounts(document, "B", estimates, observations), ["acc8"]
         )
@@ -79,7 +79,7 @@ class KaggleClaimTests(unittest.TestCase):
         }
         observations["acc7"]["inventory_idle"] = False
         observations["acc8"]["gpu_verified"] = False
-        observations["acc9"]["gpu_hours_remaining"] = 4.99
+        observations["acc9"]["gpu_hours_remaining"] = 2.99
         estimates = {account: 2 for account in observations}
         for session in ("R", "B", "V20"):
             with self.subTest(session=session):
@@ -120,3 +120,84 @@ class KaggleClaimTests(unittest.TestCase):
                 self.assertEqual(
                     eligible_accounts(document, session, estimates, observations), []
                 )
+
+
+class ConcurrentClaimTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.receipt = Path(self.folder.name) / "kaggle-concurrency.json"
+        self.receipt.write_text('{"gpu_batch_concurrent": 2}')
+        self.claim = {
+            "account": "acc3",
+            "session": "V23A",
+            "job": "existing",
+            "status": "running",
+            "expected_end": "2026-11-14T18:00:00+07:00",
+        }
+        self.document = {"claims": [self.claim]}
+        self.observation = {
+            "gpu_verified": True,
+            "inventory_idle": False,
+            "inventory_gpu_jobs": ["existing"],
+            "gpu_hours_remaining": 6.0,
+            "observed_at": "2026-11-14T16:00:00+07:00",
+            "next_deadline": "2026-11-14T19:00:00+07:00",
+        }
+
+    def eligible(self):
+        return eligible_accounts(
+            self.document,
+            "V24A",
+            {"acc3": 3.0},
+            {"acc3": self.observation},
+            concurrency_path=self.receipt,
+        )
+
+    def test_second_owned_session_requires_measured_limit_and_aggregate_quota(self):
+        self.assertEqual(self.eligible(), ["acc3"])
+        self.observation["gpu_hours_remaining"] = 5.999
+        self.assertEqual(self.eligible(), [])
+        self.observation["gpu_hours_remaining"] = 6
+        self.receipt.unlink()
+        self.assertEqual(concurrency_limit(self.receipt), 1)
+        self.assertEqual(self.eligible(), [])
+        for payload in (
+            "{}",
+            '{"gpu_batch_concurrent": "2"}',
+            '{"gpu_batch_concurrent": 3}',
+            "invalid",
+            "[]",
+        ):
+            self.receipt.write_text(payload)
+            self.assertEqual(self.eligible(), [])
+
+    def test_unknown_gpu_foreign_claim_or_third_session_blocks(self):
+        self.observation["inventory_gpu_jobs"] = ["unknown"]
+        self.assertEqual(self.eligible(), [])
+        self.observation["inventory_gpu_jobs"] = ["existing"]
+        self.claim["session"] = "V25D"
+        self.assertEqual(self.eligible(), [])
+        self.claim["session"] = "V23A"
+        self.document["claims"].append({**self.claim, "job": "second"})
+        self.assertEqual(self.eligible(), [])
+
+    def test_deadlines_missing_or_overdue_work_cannot_be_overbooked(self):
+        for end in (
+            None,
+            "2026-11-14T15:59:00+07:00",
+            "2026-11-14T20:00:00+07:00",
+            "2026-11-14T18:00:00",
+        ):
+            self.claim["expected_end"] = end
+            self.assertEqual(self.eligible(), [])
+        self.claim["expected_end"] = "2026-11-14T18:00:00+07:00"
+        self.observation["next_deadline"] = "2026-11-14T18:59:59+07:00"
+        self.assertEqual(self.eligible(), [])
+
+    def test_handed_off_or_promised_account_cannot_be_reused(self):
+        handoff = self.receipt.parent / "v22/A2D.json"
+        handoff.parent.mkdir()
+        for key in ("released_to_D", "pending_releases"):
+            handoff.write_text(json.dumps({key: [{"account": "acc3"}]}))
+            self.assertEqual(self.eligible(), [])
