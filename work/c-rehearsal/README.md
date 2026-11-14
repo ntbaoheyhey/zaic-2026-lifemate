@@ -56,3 +56,6 @@ An artifact pass does not silently clear a failed authoring-source scan.
 The tar inspector also scans extensionless UTF-8 text and link destinations,
 without following links. Binary files are streamed and hashed. Synthetic tar
 tests cover these cases and preserve count-only reporting of suspected secrets.
+Layer overlays use a path tree so adding files does not repeatedly scan the
+entire image inventory. Whiteouts still remove only older-layer content; deleted
+bytes remain in the separate all-layer scan for secrets, data and extra weights.

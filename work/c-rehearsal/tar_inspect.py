@@ -86,6 +86,56 @@ def scan_content(source, *, text=False):
     return digest.hexdigest(), {k: v for k, v in counts.items() if v}
 
 
+def overlay_layers(layers, ordered):
+    """Apply whiteouts with a path tree instead of rescanning every prior file."""
+    tree, metadata = {}, object()
+
+    def node(parts, *, create=False):
+        current = tree
+        for part in parts:
+            if create:
+                current = current.setdefault(part, {})
+            else:
+                current = current.get(part)
+                if current is None:
+                    return None
+        return current
+
+    for name in ordered:
+        changes = layers[name]
+        # Whiteouts remove older content, even if listed after current-layer files.
+        for entry in changes:
+            path = PurePosixPath(entry["path"])
+            if not path.name.startswith(".wh."):
+                continue
+            parent = node(path.parent.parts)
+            if parent is None:
+                continue
+            if path.name == ".wh..wh..opq":
+                previous = parent.get(metadata) if path.parent.parts else None
+                parent.clear()
+                if previous is not None:
+                    parent[metadata] = previous
+            else:
+                parent.pop(path.name[4:], None)
+        for entry in changes:
+            path = PurePosixPath(entry["path"])
+            if path.name.startswith(".wh."):
+                continue
+            current = node(path.parts, create=True)
+            if entry["type"] != "directory":
+                current.clear()
+            current[metadata] = entry
+    final, pending = {}, [tree]
+    while pending:
+        current = pending.pop()
+        entry = current.get(metadata)
+        if entry is not None:
+            final[entry["path"]] = entry
+        pending.extend(value for key, value in current.items() if key is not metadata)
+    return final
+
+
 def inspect_archive(stream):
     """Collect per-layer metadata; overlay in manifest order, not tar order."""
     layers, manifest, candidates, skipped, configurations = {}, None, [], [], {}
@@ -231,28 +281,7 @@ def inspect_archive(stream):
     ordered = image.get("Layers", [])
     if not ordered or any(name not in layers for name in ordered):
         raise ValueError("Image manifest references a missing or uninspected layer")
-    final = {}
-    for name in ordered:
-        changes = layers[name]
-        # Whiteouts affect older layers, never regular files in this same layer.
-        for entry in changes:
-            path = PurePosixPath(entry["path"])
-            if path.name == ".wh..wh..opq":
-                prefix = "" if str(path.parent) == "." else str(path.parent) + "/"
-                final = {p: v for p, v in final.items() if not p.startswith(prefix)}
-            elif path.name.startswith(".wh."):
-                removed = str(path.with_name(path.name[4:]))
-                final = {
-                    p: v
-                    for p, v in final.items()
-                    if p != removed and not p.startswith(removed + "/")
-                }
-        for entry in changes:
-            if not PurePosixPath(entry["path"]).name.startswith(".wh."):
-                if entry["type"] != "directory":
-                    prefix = entry["path"] + "/"
-                    final = {p: v for p, v in final.items() if not p.startswith(prefix)}
-                final[entry["path"]] = entry
+    final = overlay_layers(layers, ordered)
     config = configurations.get(image.get("Config"), {})
     return {
         "manifest": image,

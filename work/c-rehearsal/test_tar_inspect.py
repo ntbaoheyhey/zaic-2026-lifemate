@@ -125,6 +125,55 @@ class StreamingInspectionTests(unittest.TestCase):
         self.assertNotIn("code/folder/old.txt", result["final_files"])
         self.assertIn("code/folder/new.txt", result["final_files"])
 
+    def test_file_replaces_implicit_directory_without_removing_prefix_sibling(self):
+        base = archive(
+            [("code/folder/nested/old", b"old"), ("code/folder-extra/keep", b"keep")]
+        )
+        top = archive([("code/folder", b"replacement")])
+        manifest = [{"Layers": ["base/layer.tar", "top/layer.tar"]}]
+        result = inspect_archive(
+            io.BytesIO(
+                archive(
+                    [
+                        ("base/layer.tar", base),
+                        ("top/layer.tar", top),
+                        ("manifest.json", json.dumps(manifest).encode()),
+                    ]
+                )
+            )
+        )
+        self.assertEqual(
+            set(result["final_files"]), {"code/folder", "code/folder-extra/keep"}
+        )
+        self.assertEqual(
+            result["final_files"]["code/folder"]["sha256"],
+            hashlib.sha256(b"replacement").hexdigest(),
+        )
+
+    def test_whiteout_of_implicit_directory_preserves_new_same_layer_descendants(self):
+        base = archive(
+            [("code/folder/nested/old", b"old"), ("code/folder-extra/keep", b"keep")]
+        )
+        top = archive(
+            [("code/folder/new", b"new"), ("code/.wh.folder", b"")]
+        )
+        manifest = [{"Layers": ["base/layer.tar", "top/layer.tar"]}]
+        result = inspect_archive(
+            io.BytesIO(
+                archive(
+                    [
+                        ("base/layer.tar", base),
+                        ("top/layer.tar", top),
+                        ("manifest.json", json.dumps(manifest).encode()),
+                    ]
+                )
+            )
+        )
+        self.assertEqual(
+            set(result["final_files"]),
+            {"code/folder/new", "code/folder-extra/keep"},
+        )
+
     def test_compressed_oci_blob_and_its_crc(self):
         raw = archive([("code/predict.sh", b"predict")])
         name = "blobs/sha256/" + "a" * 64
