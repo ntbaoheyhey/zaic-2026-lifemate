@@ -137,6 +137,24 @@ def measured_failures(outcomes, jobs):
     }
 
 
+def residual_source_jobs(manifest, manifest_sha256, residual, previous, combined):
+    """Bind a pinned residual run only to original sources not previously measured."""
+    jobs = source_jobs(manifest)
+    measured_failures(previous, jobs)
+    if residual.get("original_manifest_sha256") != manifest_sha256 or residual.get(
+        "batches"
+    ) != manifest.get("batches"):
+        raise ValueError("Residual run differs from the original source manifest")
+    prior = {row["id"]: row for row in previous}
+    remaining = source_jobs(residual)
+    if set(remaining) != set(jobs) - set(prior):
+        raise ValueError("Residual run must cover exactly the unobserved sources")
+    current = {row["id"]: row for row in combined}
+    if any(current.get(sid) != row for sid, row in prior.items()):
+        raise ValueError("A previously measured outcome changed or disappeared")
+    return {**jobs, **remaining}
+
+
 def original_rows(manifest, handoff, root, failed):
     """Read C's pinned accepted files, never predictions or reconstructed labels."""
     entries = {e["batch"]: e for e in handoff["synth_batches"]}
@@ -229,6 +247,9 @@ def main():
         parser.add_argument("--" + name, type=Path, required=True)
     for name in ("manifest-sha256", "outcomes-sha256"):
         parser.add_argument("--" + name, required=True)
+    for name in ("residual-manifest", "previous-outcomes"):
+        parser.add_argument("--" + name, type=Path)
+        parser.add_argument("--" + name + "-sha256")
     args = parser.parse_args()
     if datetime.now(DEADLINE.tzinfo) >= DEADLINE:
         parser.error("The authorized hard-example delivery deadline has passed")
@@ -240,7 +261,37 @@ def main():
         parser.error("Use a new C-owned directory")
     manifest = json.loads(pinned(args.manifest, args.manifest_sha256).read_text())
     outcome_path = pinned(args.outcomes, args.outcomes_sha256)
-    failures, counts = measured_failures(read_rows(outcome_path), source_jobs(manifest))
+    outcomes = list(read_rows(outcome_path))
+    jobs = source_jobs(manifest)
+    residual_evidence = None
+    residual_args = [
+        args.residual_manifest,
+        args.residual_manifest_sha256,
+        args.previous_outcomes,
+        args.previous_outcomes_sha256,
+    ]
+    if any(residual_args):
+        if not all(residual_args):
+            parser.error(
+                "Residual intake requires both manifest and prior outcome pins"
+            )
+        residual = json.loads(
+            pinned(args.residual_manifest, args.residual_manifest_sha256).read_text()
+        )
+        previous = list(
+            read_rows(pinned(args.previous_outcomes, args.previous_outcomes_sha256))
+        )
+        jobs = residual_source_jobs(
+            manifest, args.manifest_sha256, residual, previous, outcomes
+        )
+        residual_evidence = {
+            "manifest_sha256": args.residual_manifest_sha256,
+            "previous_outcomes_sha256": args.previous_outcomes_sha256,
+            "previous_measured": len(previous),
+            "previous_outcomes_unchanged": True,
+            "previously_unobserved_sources": residual["rows"],
+        }
+    failures, counts = measured_failures(outcomes, jobs)
     handoff = json.loads((root / "outputs/handoff/v22/C2A.json").read_text())
     candidates, origins, excluded = original_rows(manifest, handoff, root, failures)
     sys.path.insert(0, str(root / "outputs/handoff/v22/synth/pack-v1"))
@@ -274,6 +325,8 @@ def main():
         "public_or_private_test_inputs": False,
         "leak_check": "pending",
     }
+    if residual_evidence:
+        receipt["residual_run"] = residual_evidence
     (destination / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
     print(
         json.dumps(

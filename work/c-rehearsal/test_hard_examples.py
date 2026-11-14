@@ -13,6 +13,7 @@ from hard_examples import (
     measured_failures,
     original_rows,
     publish_handoff,
+    residual_source_jobs,
     source_jobs,
     stratified,
 )
@@ -115,6 +116,64 @@ class HardExampleTests(unittest.TestCase):
             counts,
             {"expected": 3, "measured": 2, "failed": 1, "passed": 1, "unobserved": 1},
         )
+
+    def test_residual_job_only_fills_unobserved_original_sources(self):
+        manifest, residual, previous, combined = self.residual_fixture()
+        jobs = residual_source_jobs(
+            manifest, "original-pin", residual, previous, combined
+        )
+        failed, counts = measured_failures(combined, jobs)
+        self.assertEqual(failed, {"syn-example-a", "syn-example-b"})
+        self.assertEqual(counts["unobserved"], 0)
+        self.assertEqual(jobs["syn-example-a"], "invented-job")
+        self.assertEqual(jobs["syn-example-b"], "residual-job")
+
+    def residual_fixture(self):
+        manifest = {
+            "training": False,
+            "rows": 2,
+            "batches": ["pinned-batch"],
+            "shards": [
+                {
+                    "rows": 2,
+                    "ids": ["syn-example-a", "syn-example-b"],
+                    "job": "invented-job",
+                }
+            ],
+        }
+        residual = {
+            "training": False,
+            "rows": 1,
+            "batches": ["pinned-batch"],
+            "original_manifest_sha256": "original-pin",
+            "shards": [{"rows": 1, "ids": ["syn-example-b"], "job": "residual-job"}],
+        }
+        previous = [outcome("syn-example-a", False)]
+        combined = copy.deepcopy(previous) + [
+            {**outcome("syn-example-b", False), "job": "residual-job"}
+        ]
+        return manifest, residual, previous, combined
+
+    def test_residual_repeated_sources_changed_measurements_and_lineage_fail(self):
+        for problem in ["repeat", "foreign", "changed", "removed", "pin", "batch"]:
+            with self.subTest(problem=problem):
+                manifest, residual, previous, combined = self.residual_fixture()
+                if problem in {"repeat", "foreign"}:
+                    residual["shards"][0]["ids"] = [
+                        "syn-example-a" if problem == "repeat" else "syn-foreign"
+                    ]
+                elif problem == "changed":
+                    combined[0] = outcome("syn-example-a", True)
+                elif problem == "removed":
+                    combined.pop(0)
+                elif problem == "pin":
+                    residual["original_manifest_sha256"] = "other"
+                else:
+                    residual["batches"] = ["other"]
+                with self.assertRaises(ValueError):
+                    residual_source_jobs(
+                        manifest, "original-pin", residual, previous, combined
+                    )
 
     def test_ambiguous_or_inconsistent_measurements_fail_closed(self):
         row = outcome("syn-example-a", False)
