@@ -19,6 +19,13 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def call_state(calls):
+    """Disjoint descriptive states; an ask is a final ask_missing_info call."""
+    if not calls:
+        return "empty"
+    return "ask" if calls[-1]["name"] == "sys.ask_missing_info" else "act"
+
+
 def metrics(candidate, reference, groups):
     left = {r["id"]: r["tool_calls"] for r in candidate}
     right = {r["id"]: r["tool_calls"] for r in reference}
@@ -26,6 +33,8 @@ def metrics(candidate, reference, groups):
         len(left) != len(candidate)
         or len(right) != len(reference)
         or set(left) != set(right)
+        or set(left) != set(groups)
+        or set(groups.values()) - {"new_apps", "old_apps_only"}
     ):
         raise ValueError("Comparison requires complete, unique, identical ID sets")
 
@@ -45,6 +54,14 @@ def metrics(candidate, reference, groups):
             "empty_to_nonempty": sum(not right[i] and bool(left[i]) for i in ids),
             "nonempty_to_empty": sum(bool(right[i]) and not left[i] for i in ids),
             "mean_calls": round(sum(len(left[i]) for i in ids) / n, 6) if n else None,
+            "transitions": {
+                f"{before}_to_{after}": sum(
+                    call_state(right[i]) == before and call_state(left[i]) == after
+                    for i in ids
+                )
+                for before in ("act", "ask", "empty")
+                for after in ("act", "ask", "empty")
+            },
         }
 
     value = group(list(left))
@@ -53,6 +70,62 @@ def metrics(candidate, reference, groups):
         for name in ["new_apps", "old_apps_only"]
     }
     return value
+
+
+def pairwise(files, scored_sha256):
+    """Complete symmetric identity matrix, indexed by immutable file bytes.
+
+    Each file has file, sha256 and rows. Multiple paths for the same bytes are
+    aliases, not extra candidates. Call-list order matters; JSON object key order
+    does not. No state hashes, time values or labels enter the comparison.
+    """
+    unique = {}
+    ids = None
+    for item in files:
+        calls = {row["id"]: row["tool_calls"] for row in item["rows"]}
+        if len(calls) != len(item["rows"]) or not calls:
+            raise ValueError("Pairwise input must contain unique, nonempty IDs")
+        if ids is None:
+            ids = set(calls)
+        if set(calls) != ids:
+            raise ValueError("Pairwise input must have complete identical ID sets")
+        sha = item["sha256"]
+        if sha in unique and unique[sha]["calls"] != calls:
+            raise ValueError("Conflicting contents under one SHA256")
+        unique.setdefault(sha, {"files": [], "calls": calls})["files"].append(
+            item["file"]
+        )
+    table = {sha: {} for sha in unique}
+    counts = {sha: {} for sha in unique}
+    shas = sorted(unique)
+    for position, first in enumerate(shas):
+        for second in shas[position:]:
+            n = sum(
+                unique[first]["calls"][sid] == unique[second]["calls"][sid]
+                for sid in ids
+            )
+            pct = round(100 * n / len(ids), 4)
+            table[first][second] = table[second][first] = pct
+            counts[first][second] = counts[second][first] = n
+    flags = {}
+    for sha in shas:
+        flags[sha] = []
+        for other in shas:
+            if other == sha:
+                continue
+            scored = other in scored_sha256
+            threshold = 97 if scored else 80
+            if 100 * counts[sha][other] >= threshold * len(ids):
+                flags[sha].append(
+                    {
+                        "file": unique[other]["files"][0],
+                        "sha256": other,
+                        "identical_pct": table[sha][other],
+                        "reference_status": "scored" if scored else "unscored",
+                        "threshold_pct": threshold,
+                    }
+                )
+    return table, flags
 
 
 def validate(path, root, ids):

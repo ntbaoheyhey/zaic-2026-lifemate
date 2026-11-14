@@ -122,3 +122,41 @@ noisy is retained only as a diagnosed quality failure; mixed or unattributed
 speech is rejected. Preserve old versions and compare the corrected manifest,
 labels, initial states and original quality exclusions before a new C26 verdict.
 This checks sampling inputs, not later sampled trajectories or RFT targets.
+
+For v25.1 C22, refresh every 15-minute wake, within 20 minutes of a new complete
+file, and at Sunday 07:15/10:15 and Monday 00:00/06:45 VN. Set `C22_BEST` to the
+current explicitly scored BEST file; retain the file hashes and score evidence.
+Run from this worktree with `LIFEMATE_DATA_ROOT` pointing at the original kit:
+
+```sh
+nice -n 10 .venv/bin/python work/c-rehearsal/refresh_public_diffs.py \
+  --data-root "$LIFEMATE_DATA_ROOT" --best "$C22_BEST" \
+  --public-transcripts \
+  outputs/kaggle/v22b-c1178-wpm-public-p0-01/collected/public.traces.jsonl \
+  outputs/kaggle/v22b-c1178-wpm-public-p1-01/collected/public.traces.jsonl \
+  --publish
+```
+
+The command validates each local public file with the official kit, computes
+the complete symmetric `C2A.public_pairwise[sha256][sha256]` identity matrix,
+and stores its timestamp, source pins, aliases and score-status evidence in
+`public_pairwise_meta`. This is a superset including historical unscored files;
+A still owns eligibility and upload selection. It never derives score status
+from membership in an older comparison list. Pending scores and adoption
+thresholds are not scores. Raw sample data never leaves analysis quarantine.
+
+Each `public_diffs` entry has scored/unscored comparisons, `near_duplicate_of`
+at inclusive 97%/80% reference thresholds, and all nine BEST-to-candidate
+transitions overall and by `new_apps`/`old_apps_only`. Empty means no calls;
+ask means the final call is `sys.ask_missing_info`; act means other nonempty
+calls. Prior parent, twin and timing evidence is preserved. For a newly arrived
+file, first use `public_diff.py` with its documented parent/twin/traces when
+available; do not guess a parent or interpret the matrix as a quality score.
+
+Every refresh stages the aggregate bus, runs the unchanged strict leak checker
+over its exact bytes and the comparator code/tests, rechecks the input pins,
+then replaces only the C-owned bus under its lock. Concurrent bus edits abort
+publication. Snapshots and the chronological report remain in
+`C/analysis-public`; the scan receipt stays in C. Without `--publish`, the
+command only stages and scans. Preserve failed receipts, and inspect excluded
+files instead of silently calling an incomplete inventory current.

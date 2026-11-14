@@ -11,3 +11,14 @@ Validation: 68 indexed dossier files verify, three evidence-integrity tests and 
 Shared evidence: `outputs/handoff/v22/C/c24-dag-verification.json`, `outputs/handoff/v22/C/c24-dag-handoff-leak-check.json`, and `outputs/handoff/v22/C/reproduction-dossier/manifest.json`.
 
 C23 preparation now has ten parser tests including deleted cached weights and overwritten lower-layer weights at an expected inference path; all pass with Ruff. No real tar was inspected. C20 hard-example intake preflight maps all 5000 mining IDs to the original 49 accepted batches and validates 5000/5000 labels in 41.62 seconds on one CPU worker. Measured failures and the eventual stratified pack remain pending. Strict source/report scan passed.
+
+C22 v25.1: the comparator now builds a symmetric SHA256 identity matrix for all
+kit-valid local public files, records BEST-to-candidate act/ask/empty transitions
+by installed-app group, and flags the inclusive unscored/scored identity limits.
+Score status comes only from explicit PUBLIC/RESULTS evidence; historical
+comparison membership is insufficient. Nine invented-data tests and targeted
+Ruff pass. The refresh command validates inputs, scans the exact proposed
+handoff, rechecks hashes and publishes under the C2A lock. It preserves parent,
+twin, timing and unrelated handoff fields. Full verification and snapshots stay
+under `outputs/handoff/v22/C/analysis-public/`; no public examples enter tests.
+The single current-chat heartbeat includes all four v25.1 refresh deadlines.
