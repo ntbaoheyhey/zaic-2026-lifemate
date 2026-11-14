@@ -3,6 +3,7 @@
 import importlib.util
 import os
 import tempfile
+import time
 import unittest
 from pathlib import Path
 
@@ -79,6 +80,37 @@ class ModelStubTests(unittest.TestCase):
         self.assertEqual(tokenizer.decode(tokens), text)
         self.assertEqual(tokenizer.decode(tokens[:2]), text[:8])
         self.assertEqual(tokenizer.decode(tokens[-2:]), "".join(tokens[-2:]))
+
+    @unittest.skipUnless(
+        os.environ.get("C_REHEARSAL_TOKENIZER"), "Set an existing local tokenizer"
+    )
+    def test_native_wrapper_preserves_template_bytes_and_tokens(self):
+        from lifemate.prompt_render import render_chat
+
+        tokenizer = self.stubs.LocalTokenizer(os.environ["C_REHEARSAL_TOKENIZER"])
+        messages = [{"role": "user", "content": "Rehearsal current task."}]
+        for tokenize in (False, True):
+            self.assertEqual(
+                render_chat(tokenizer, messages, tokenize=tokenize),
+                render_chat(tokenizer.native, messages, tokenize=tokenize),
+            )
+        self.assertEqual(len(tokenizer.observed), 2)
+
+    @unittest.skipUnless(
+        os.environ.get("C_REHEARSAL_TOKENIZER"), "Set an existing local tokenizer"
+    )
+    def test_native_scripted_completion_keeps_call_and_end_boundaries(self):
+        backend = self.stubs.ControlledBudgetBackend()
+        messages = [{"role": "user", "content": "Rehearsal current task."}]
+        for reply in (
+            self.stubs.wire("notes.create", {"content": "Rehearsal note."}),
+            "",
+        ):
+            backend.tokenizer.reply = reply
+            actual = backend.complete(messages, 256, time.monotonic() + 10, tools=[])
+            self.assertEqual(actual, reply)
+            self.assertEqual(backend.last_finish_reason, "stop")
+            self.assertEqual(backend.context_truncations, [])
 
 
 if __name__ == "__main__":

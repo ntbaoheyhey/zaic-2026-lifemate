@@ -153,21 +153,66 @@ class ControlledTokenizer:
         return self.reply
 
 
+class LocalTokenizer:
+    """Observe an existing tokenizer without replacing its rendering or decoding."""
+
+    def __init__(self, path):
+        from transformers import AutoTokenizer
+
+        self.native = AutoTokenizer.from_pretrained(
+            path, local_files_only=True, trust_remote_code=False
+        )
+        self.reply, self.observed = "", []
+
+    def __getattr__(self, name):
+        return getattr(self.native, name)
+
+    def apply_chat_template(self, messages, **options):
+        before = time.monotonic()
+        rendered = self.native.apply_chat_template(messages, **options)
+        self.observed.append(
+            {
+                "messages": len(messages),
+                "tools": len(options.get("tools") or []),
+                "tokens": (
+                    rendered.shape[-1]
+                    if hasattr(rendered, "shape")
+                    else len(rendered)
+                    if options.get("tokenize", True)
+                    else None
+                ),
+                "seconds": time.monotonic() - before,
+            }
+        )
+        return rendered
+
+
 class ControlledBudgetBackend(MergedBackend):
     """Exercise the release's real context policy with cheap controlled tokens."""
 
     def __init__(self):
         import torch
 
-        self.tokenizer = ControlledTokenizer()
+        local = os.environ.get("C_REHEARSAL_TOKENIZER")
+        self.tokenizer = LocalTokenizer(local) if local else ControlledTokenizer()
         self.context_limit, self.prefix_cache = 16384, None
+
+        def generate(tokens, **_):
+            reply = (
+                self.tokenizer.encode(self.tokenizer.reply, add_special_tokens=False)
+                + [self.tokenizer.eos_token_id]
+                if local
+                else [1, 0]
+            )
+            return torch.cat(
+                [tokens, torch.tensor([reply], dtype=tokens.dtype)], dim=-1
+            )
+
         self.model = SimpleNamespace(
             device="cpu",
             dtype=torch.float32,
-            generation_config=SimpleNamespace(eos_token_id=0),
-            generate=lambda tokens, **_: torch.cat(
-                [tokens, torch.tensor([[1, 0]], dtype=tokens.dtype)], dim=-1
-            ),
+            generation_config=SimpleNamespace(eos_token_id=self.tokenizer.eos_token_id),
+            generate=generate,
         )
         self.start_sample()
 
@@ -184,6 +229,10 @@ class StubBackend:
         self.budget_backend = (
             ControlledBudgetBackend()
             if case in {"context-overflow", "catalog-large"}
+            or (
+                os.environ.get("C_REHEARSAL_TOKENIZER")
+                and case in {"history-none", "catalog-new"}
+            )
             else None
         )
 
@@ -195,9 +244,14 @@ class StubBackend:
     def complete(self, messages, max_tokens, deadline, tools=None):
         first = self.row["id"].endswith("0000")
         index, self.index = self.index, self.index + 1
-        if first and self.budget_backend is not None:
+        if self.budget_backend is not None and (
+            first or os.environ.get("C_REHEARSAL_TOKENIZER")
+        ):
             self.budget_backend.tokenizer.reply = (
-                wire("notes.create", {"content": "Rehearsal note."})
+                "".join(
+                    wire(call["name"], call["arguments"])
+                    for call in expected_calls(self.case, 0 if first else 1)
+                )
                 if index == 0
                 else ""
             )

@@ -212,7 +212,13 @@ TOOLS.update({"c_probe_new.apply": "write", "c_probe_new.explode": "write"})
                             "text": "Fixture history.",
                             "tool_calls": [{"name": "notes.list", "arguments": {}}],
                             "tool_results": [
-                                {"ok": True, "notes": ["invented " * 1500]}
+                                {
+                                    "ok": True,
+                                    "notes": [
+                                        "invented "
+                                        * (4000 if case == "context-overflow" else 1500)
+                                    ],
+                                }
                             ],
                         },
                     ]

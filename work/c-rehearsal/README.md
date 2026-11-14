@@ -16,6 +16,8 @@ The real entrypoint, WAV reader, controller, ToolEnv, watchdog and durable write
 
 The writer scaling probe counts UTF-8 JSON serialization bytes for both atomic rewrites and direct appends, excluding newline bytes. Memory and throughput assertions remain separate: linear appends can still retain growing memory. The end-to-end RSS includes rehearsal instrumentation and does not identify individual production allocations.
 
+Add `--tokenizer <existing-local-tokenizer-directory>` for the `history-none`, `catalog-new`, `context-overflow` and `catalog-large` probes to use actual native rendering and tokenization. Loading is local-only; model generation stays scripted and no model weights are opened. Each receipt pins the tokenizer files. This is a tokenizer-specific CPU check; equivalence to the eventual image tokenizer requires matching its hashes. The history overflow fixture uses 4,000 invented words per historical result so it exceeds the real tokenizer budget as well as the controlled budget. The earlier 1,500-word fixture was below the real tokenizer limit and its native run is a harness failure, not a release defect.
+
 Results and observations stay under the lane C handoff directory. A nonzero exit indicates at least one failed assertion. Keep original failed receipts, distinguish harness failures from product failures, and send confirmed product defects through `C2B.json` after a passing `c_check_no_public_leak.py` scan. Do not mark C21 complete until the frozen-source pass. Timeouts use the full production watchdog; the separate `hook_check.py` is only a one-second wiring check.
 
 Support checks:

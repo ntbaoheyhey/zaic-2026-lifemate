@@ -133,6 +133,10 @@ def worker(args):
         os.environ["C_REHEARSAL_SOURCE"] = str(args.source.resolve())
     else:
         os.environ.pop("C_REHEARSAL_SOURCE", None)
+    if args.tokenizer:
+        os.environ["C_REHEARSAL_TOKENIZER"] = str(args.tokenizer.resolve())
+    else:
+        os.environ.pop("C_REHEARSAL_TOKENIZER", None)
     selected_source = args.source.resolve() if args.source else context / "package"
     source_before = {
         str(p.relative_to(selected_source)): hashlib.sha256(p.read_bytes()).hexdigest()
@@ -159,6 +163,24 @@ def worker(args):
         "input_rows": len(fixture["rows"]),
     }
     output = Path(fixture["output"])
+    if args.tokenizer:
+        observations["tokenizer_files"] = {
+            p.name: {
+                "bytes": p.stat().st_size,
+                "sha256": hashlib.sha256(p.read_bytes()).hexdigest(),
+            }
+            for p in args.tokenizer.iterdir()
+            if p.is_file()
+            and p.name
+            in {
+                "tokenizer.json",
+                "tokenizer_config.json",
+                "chat_template.jinja",
+                "vocab.json",
+                "merges.txt",
+                "special_tokens_map.json",
+            }
+        }
     try:
         if args.source:
             release = json.loads((context / "release.json").read_text())
@@ -542,6 +564,8 @@ def run_one(args, case):
     ]
     if args.source:
         command += ["--source", str(args.source.resolve())]
+    if args.tokenizer:
+        command += ["--tokenizer", str(args.tokenizer.resolve())]
     environment = dict(
         os.environ,
         PYTHONDONTWRITEBYTECODE="1",
@@ -616,6 +640,8 @@ def run_one(args, case):
     ]
     if args.source:
         repro += ["--source", str(args.source)]
+    if args.tokenizer:
+        repro += ["--tokenizer", str(args.tokenizer)]
     result["repro"] = shlex.join(repro) + ' --kit-root "$LIFEMATE_DATA_ROOT"'
     result["fixture"] = str(folder / "fixture.json")
     result["pass"] = all(result.get("checks", {}).values()) and bool(
@@ -644,6 +670,11 @@ def main():
         help="Read-only live source override; never qualifies a frozen context",
     )
     parser.add_argument("--directory", type=Path, required=True)
+    parser.add_argument(
+        "--tokenizer",
+        type=Path,
+        help="Existing local tokenizer for context probes; no weights or downloads",
+    )
     parser.add_argument(
         "--kit-root", type=Path, default=os.environ.get("LIFEMATE_DATA_ROOT")
     )
