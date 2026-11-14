@@ -25,6 +25,26 @@ def seed_everything(seed=2026):
 
 
 class MergedBackend(TransformersBackend):
+    def start_sample(self):
+        super().start_sample()
+        self.context_truncations = []
+
+    def complete(self, messages, max_tokens, deadline, tools=None):
+        try:
+            return super().complete(messages, max_tokens, deadline, tools)
+        except ValueError as error:
+            if not str(error).startswith("Context budget exceeded:"):
+                raise
+        from v24_release_context import fit_context
+
+        messages, tools, receipt = fit_context(
+            self.tokenizer, messages, tools, max_tokens, self.context_limit, deadline
+        )
+        self.context_truncations.append(receipt)
+        if messages is None:
+            return ""
+        return super().complete(messages, max_tokens, deadline, tools)
+
     def __init__(self, model, *, cpu=False):
         import torch
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -141,4 +161,6 @@ class ReleaseSample:
         trace.update(
             actual_llm_parameters=self.llm_count, actual_asr_parameters=self.asr_count
         )
+        if getattr(self.backend, "context_truncations", None):
+            trace["context_truncations"] = self.backend.context_truncations
         return {"prediction": prediction, "trace": trace}

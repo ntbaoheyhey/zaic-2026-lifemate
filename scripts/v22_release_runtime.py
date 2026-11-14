@@ -97,6 +97,10 @@ class ReleaseWatchdog(HardWatchdog):
             raise ValueError("Production watchdog cannot exceed 30 seconds")
         super().__init__(factory, settings, seconds=min(seconds, 30), startup=startup)
         self.seconds = seconds
+        # SIGKILL/reaping and the final official state snapshot are part of the
+        # measured sample. Stop model/tool work before the outer budget expires.
+        self.cleanup_seconds = min(1.5, seconds * 0.05)
+        self.work_seconds = seconds - self.cleanup_seconds
         self.environment_factory = environment_factory
 
     def start(self):
@@ -149,14 +153,14 @@ class ReleaseWatchdog(HardWatchdog):
             return value
 
         previous = signal.signal(signal.SIGALRM, expired)
-        previous_timer = signal.setitimer(signal.ITIMER_REAL, self.seconds)
+        previous_timer = signal.setitimer(signal.ITIMER_REAL, self.work_seconds)
         try:
             env = self.environment_factory(row["id"])
             snapshot()
             self.connection.send(row)
             while True:
                 if not self.connection.poll(
-                    max(0, self.seconds - (time.monotonic() - started))
+                    max(0, self.work_seconds - (time.monotonic() - started))
                 ):
                     raise SampleDeadline()
                 message = self.connection.recv()
@@ -209,6 +213,8 @@ class ReleaseWatchdog(HardWatchdog):
             id=row["id"],
             elapsed_seconds=time.monotonic() - started,
             watchdog_seconds=self.seconds,
+            model_work_seconds=self.work_seconds,
+            cleanup_reserve_seconds=self.cleanup_seconds,
             watchdog_kind="spawn-process-sigkill",
             watchdog_fired=reason == "hard_timeout",
             state_hash_known=True,
