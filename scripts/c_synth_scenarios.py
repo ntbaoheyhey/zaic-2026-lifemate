@@ -164,6 +164,12 @@ def banks_at(path):
         app: json.loads((Path(path) / (app + ".yaml")).read_text()) for app in APPS
     }
     for bank in banks.values():
+        scope = bank.get("order_status_scope")
+        if scope and (
+            any(len(set(scope.get(mode, []))) < 20 for mode in ("all", "selected"))
+            or not scope.get("logic_words")
+        ):
+            raise ValueError("Order-status scope requires twenty authored forms per mode")
         prices = bank.get("product_price_filters")
         if prices:
             from c_synth_product_price_filters import CAPS

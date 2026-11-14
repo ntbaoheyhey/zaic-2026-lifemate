@@ -415,7 +415,7 @@ def generate(args):
         raise ValueError("At most four CPU workers")
     if sum(bool(getattr(args, name, False)) for name in (
         "stock_order_prices", "optional_checkout", "translation_languages", "departure_routes",
-        "product_price_filters",
+        "product_price_filters", "order_status_scope",
     )) > 1:
         raise ValueError("Choose one focused single-call scenario per batch")
     if getattr(args, "secondary_focus", False) and not getattr(
@@ -515,6 +515,10 @@ def generate(args):
             possible = ["ecommerce"]
             if not banks["ecommerce"].get("product_price_filters"):
                 raise ValueError("Product price filters require authored banks")
+        if getattr(args, "order_status_scope", False) and family == "single":
+            possible = ["ecommerce"]
+            if not banks["ecommerce"].get("order_status_scope"):
+                raise ValueError("Order-status scope requires authored banks")
         pair = None
         for position, candidate in enumerate(pending):
             paired_family = (
@@ -541,6 +545,7 @@ def generate(args):
                 or getattr(args, "translation_languages", False)
                 or getattr(args, "departure_routes", False)
                 or getattr(args, "product_price_filters", False)
+                or getattr(args, "order_status_scope", False)
             )
         ):
             least = min(all_tools, key=lambda t: (tool_counts[t], rng.random()))
@@ -821,6 +826,23 @@ def generate(args):
                     ),
                     wording_seed=seed,
                 )
+            if getattr(args, "order_status_scope", False) and family == "single":
+                from c_synth_order_status_scope import make_row
+
+                previous_scope = [r for r in rows if r["meta"].get("order_status_scope")]
+                selected_only = bool(len(previous_scope) % 2)
+                previous_all = previous_scope[-1] if selected_only else None
+                row = make_row(
+                    CATALOG, banks, app, sid,
+                    previous_all["meta"]["seed"] if selected_only else seed,
+                    templates, selected_only=selected_only,
+                    found=bool(len(previous_scope) // 2 % 2),
+                    fixture_sid=(
+                        previous_all["meta"]["order_status_scope"]["fixture_id"]
+                        if selected_only else sid
+                    ),
+                    wording_seed=seed,
+                )
             if args.richer_context:
                 enrich_context(row, CATALOG, banks, row["meta"]["seed"])
             if (
@@ -985,6 +1007,10 @@ def main():
     p.add_argument("--banks", type=Path, default=Path("work/c-synth/banks"))
     p.add_argument("--output", type=Path, required=True)
     p.add_argument("--jobs", type=int, default=4)
+    p.add_argument(
+        "--order-status-scope", action="store_true",
+        help="Use the single quota for all-orders/explicit-order status scope pairs",
+    )
     p.add_argument(
         "--product-price-filters", action="store_true",
         help="Use the single quota for unbounded/inclusive-price product search pairs",
