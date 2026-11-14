@@ -3,10 +3,20 @@ import os
 import tempfile
 import time
 import unittest
-from datetime import datetime, timezone
+from contextlib import nullcontext
+from datetime import datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock
 
-from kaggle_claims import edit_claims, eligible_accounts, remaining_claim_hours
+from kaggle_claims import (
+    concurrency_limit,
+    edit_claims,
+    eligible_accounts,
+    live_admission,
+    observe_remote_status,
+    remaining_claim_hours,
+)
 
 
 class KaggleClaimTests(unittest.TestCase):
@@ -26,6 +36,24 @@ class KaggleClaimTests(unittest.TestCase):
                 raise ValueError("abort")
             self.assertEqual(json.loads(path.read_text()), saved)
             self.assertFalse(path.with_name("kaggle-claims.lockdir").exists())
+
+    def test_symlink_preserves_shared_target_and_lock(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            shared = root / "shared/kaggle-claims.json"
+            shared.parent.mkdir()
+            shared.write_text('{"schema_version":1,"claims":[]}')
+            link = root / "linked.json"
+            link.symlink_to(shared)
+            with edit_claims(link) as document:
+                document["claims"].append({"session": "V25D"})
+                self.assertTrue(shared.with_name("kaggle-claims.lockdir").is_dir())
+                with self.assertRaises(TimeoutError), edit_claims(shared, timeout=0):
+                    self.fail("Shared target must use the same lock")
+            self.assertTrue(link.is_symlink())
+            self.assertEqual(
+                json.loads(shared.read_text())["claims"], [{"session": "V25D"}]
+            )
 
     def test_stale_lock_is_removed_and_recorded(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -122,88 +150,197 @@ class KaggleClaimTests(unittest.TestCase):
                     eligible_accounts(document, session, estimates, observations), []
                 )
 
-    def test_symlink_uses_the_shared_lock_and_preserves_link(self):
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            shared = root / "shared" / "kaggle-claims.json"
-            shared.parent.mkdir()
-            shared.write_text('{"schema_version": 1, "claims": []}')
-            alias = root / "kaggle-claims.json"
-            alias.symlink_to(shared)
-            with (
-                edit_claims(shared),
-                self.assertRaises(TimeoutError),
-                edit_claims(alias, timeout=0),
-            ):
-                self.fail("Symlink bypassed shared lock")
-            with edit_claims(alias) as document:
-                document["claims"].append({"session": "D"})
-            self.assertTrue(alias.is_symlink())
-            self.assertEqual(
-                json.loads(shared.read_text())["claims"], [{"session": "D"}]
+
+class ConcurrentClaimTests(unittest.TestCase):
+    def setUp(self):
+        self.folder = tempfile.TemporaryDirectory()
+        self.addCleanup(self.folder.cleanup)
+        self.receipt = Path(self.folder.name) / "kaggle-concurrency.json"
+        self.receipt.write_text('{"gpu_batch_concurrent": 2}')
+        self.claim = {
+            "account": "acc3",
+            "session": "V23A",
+            "job": "existing",
+            "status": "running",
+            "expected_end": "2026-11-14T18:00:00+07:00",
+            "gpu_hours_estimate": 2.0,
+            "first_running_observed_at": "2026-11-14T16:00:00+07:00",
+        }
+        self.document = {"claims": [self.claim]}
+        self.observation = {
+            "gpu_verified": True,
+            "inventory_idle": False,
+            "inventory_gpu_jobs": ["existing"],
+            "gpu_hours_remaining": 6.0,
+            "observed_at": "2026-11-14T16:00:00+07:00",
+            "next_deadline": "2026-11-14T19:00:00+07:00",
+        }
+
+    def eligible(self):
+        return eligible_accounts(
+            self.document,
+            "V24A",
+            {"acc3": 3.0},
+            {"acc3": self.observation},
+            concurrency_path=self.receipt,
+        )
+
+    def test_second_owned_session_requires_measured_limit_and_aggregate_quota(self):
+        self.assertEqual(self.eligible(), ["acc3"])
+        self.observation["gpu_hours_remaining"] = 5.999
+        self.assertEqual(self.eligible(), [])
+        self.observation["gpu_hours_remaining"] = 6
+        self.receipt.unlink()
+        self.assertEqual(concurrency_limit(self.receipt), 1)
+        self.assertEqual(self.eligible(), [])
+        for payload in (
+            "{}",
+            '{"gpu_batch_concurrent": "2"}',
+            '{"gpu_batch_concurrent": 3}',
+            "invalid",
+            "[]",
+        ):
+            self.receipt.write_text(payload)
+            self.assertEqual(self.eligible(), [])
+
+    def test_unknown_gpu_foreign_claim_or_third_session_blocks(self):
+        self.observation["inventory_gpu_jobs"] = ["unknown"]
+        self.assertEqual(self.eligible(), [])
+        self.observation["inventory_gpu_jobs"] = ["existing"]
+        self.claim["session"] = "V25D"
+        self.assertEqual(self.eligible(), [])
+        self.claim["session"] = "V23A"
+        self.document["claims"].append({**self.claim, "job": "second"})
+        self.assertEqual(self.eligible(), [])
+
+    def test_queue_age_does_not_reduce_runtime_quota_or_finish_bound(self):
+        self.claim.pop("first_running_observed_at")
+        self.claim.update(
+            gpu_hours_estimate=4.0,
+            last_remote_status="QUEUED",
+            expected_end="2026-11-14T16:30:00+07:00",
+        )
+        at = datetime.fromisoformat(self.observation["observed_at"])
+        self.assertEqual(remaining_claim_hours(self.claim, at=at), 4.0)
+        self.assertEqual(self.eligible(), [])
+        self.observation["gpu_hours_remaining"] = 8.0
+        self.assertEqual(self.eligible(), [])  # Runtime still exceeds the deadline.
+        self.observation["next_deadline"] = "2026-11-14T20:00:00+07:00"
+        self.assertEqual(self.eligible(), ["acc3"])
+        observe_remote_status(self.claim, "RUNNING", at=at)
+        later = at + timedelta(minutes=30)
+        observe_remote_status(self.claim, "RUNNING", at=later)
+        self.assertEqual(self.claim["first_running_observed_at"], at.isoformat())
+        self.assertEqual(self.claim["expected_end"], "2026-11-14T20:00:00+07:00")
+        self.assertEqual(remaining_claim_hours(self.claim, at=later), 3.5)
+        self.claim.pop("first_running_observed_at")
+        self.assertEqual(remaining_claim_hours(self.claim, at=later), 4.0)
+
+    def test_deadlines_missing_or_overdue_work_cannot_be_overbooked(self):
+        for end in (
+            None,
+            "2026-11-14T15:59:00+07:00",
+            "2026-11-14T20:00:00+07:00",
+            "2026-11-14T18:00:00",
+        ):
+            self.claim["expected_end"] = end
+            self.assertEqual(self.eligible(), [])
+        self.claim["expected_end"] = "2026-11-14T18:00:00+07:00"
+        self.observation["next_deadline"] = "2026-11-14T18:59:59+07:00"
+        self.assertEqual(self.eligible(), [])
+
+    def test_handed_off_or_promised_account_cannot_be_reused(self):
+        handoff = self.receipt.parent / "v22/A2D.json"
+        handoff.parent.mkdir()
+        for key in ("released_to_D", "pending_releases"):
+            handoff.write_text(json.dumps({key: [{"account": "acc3"}]}))
+            self.assertEqual(self.eligible(), [])
+
+    def live_fixture(self):
+        stamp = datetime.now().astimezone()
+        self.claim.update(
+            kernel_slug="owner/existing",
+            expected_end=(stamp + timedelta(hours=1)).isoformat(),
+            gpu_hours_estimate=1.0,
+            first_running_observed_at=stamp.isoformat(),
+        )
+        api = Mock()
+        api.kernels_list.return_value = [
+            SimpleNamespace(ref="owner/existing"),
+            SimpleNamespace(ref="owner/cpu"),
+        ]
+        api.kernels_status.return_value = SimpleNamespace(status="RUNNING")
+        api.build_kaggle_client.side_effect = lambda: nullcontext(None)
+        quota = Mock(
+            total_time_allowed=timedelta(hours=10),
+            time_used=timedelta(hours=3),
+            time_reserved=timedelta(hours=2),
+        )
+        quota.to_dict.return_value = {}
+        api.quota_view.return_value = SimpleNamespace(gpu_quota=quota)
+        metadata = lambda client, row: {"enableGpu": row["ref"] == "owner/existing"}
+        return api, metadata, (stamp + timedelta(hours=3)).isoformat()
+
+    def test_live_second_session_accepts_reserved_quota_and_preserves_cpu(self):
+        api, metadata, deadline = self.live_fixture()
+        result = live_admission(
+            api,
+            metadata,
+            self.document,
+            "V24A",
+            "acc3",
+            1,
+            next_deadline=deadline,
+            concurrency_path=self.receipt,
+        )
+        self.assertEqual(result["inventory_gpu_jobs"], ["existing"])
+        self.assertEqual(result["gpu_hours_remaining"], 5)
+        self.assertTrue(result["kernels"][1]["preserved_cpu_only"])
+        self.receipt.unlink()
+        with self.assertRaisesRegex(ValueError, "admission"):
+            live_admission(
+                api,
+                metadata,
+                self.document,
+                "V24A",
+                "acc3",
+                1,
+                next_deadline=deadline,
+                concurrency_path=self.receipt,
             )
 
-    def test_second_own_job_needs_measured_capacity_inventory_and_total_quota(self):
-        with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / "concurrency.json"
-            document = {
-                "claims": [
-                    {
-                        "account": "acc7",
-                        "session": "V25D",
-                        "status": "running",
-                        "job": "own",
-                        "remaining_gpu_hours_estimate": 3,
-                    }
-                ]
-            }
-            evidence = {
-                "acc7": {
-                    "gpu_verified": True,
-                    "gpu_hours_remaining": 6,
-                    "inventory_verified": True,
-                    "active_jobs": ["own"],
-                }
-            }
-
-            def check():
-                return eligible_accounts(
-                    document, "V25D", {"acc7": 2}, evidence, concurrency_path=path
-                )
-
-            self.assertEqual(check(), [])
-            path.write_text('{"gpu_batch_concurrent": 2}')
-            self.assertEqual(check(), ["acc7"])
-            evidence["acc7"]["gpu_hours_remaining"] = 5.99
-            self.assertEqual(check(), [])
-            evidence["acc7"]["gpu_hours_remaining"] = 20
-            evidence["acc7"]["active_jobs"].append("unclaimed")
-            self.assertEqual(check(), [])
-            evidence["acc7"]["active_jobs"] = ["own"]
-            document["claims"][0]["session"] = "A"
-            self.assertEqual(check(), [])
-            document["claims"][0]["session"] = "V25D"
-            document["claims"].append(dict(document["claims"][0]))
-            self.assertEqual(check(), [])
-
-    def test_remaining_budget_prorates_but_does_not_free_overdue_jobs(self):
-        claim = {
-            "gpu_hours_estimate": 8,
-            "submitted_at": "2026-11-14T10:00:00+00:00",
-            "expected_end": "2026-11-14T14:00:00+00:00",
-        }
-        self.assertEqual(
-            remaining_claim_hours(
-                claim, datetime(2026, 11, 14, 12, tzinfo=timezone.utc)
-            ),
-            4,
-        )
-        self.assertEqual(
-            remaining_claim_hours(
-                claim, datetime(2026, 11, 14, 15, tzinfo=timezone.utc)
-            ),
-            8,
-        )
-        self.assertEqual(
-            remaining_claim_hours({}, datetime.now(timezone.utc)), float("inf")
-        )
+    def test_live_unknown_gpu_missing_deadline_and_orphan_reservation_block(self):
+        api, metadata, deadline = self.live_fixture()
+        with self.assertRaisesRegex(ValueError, "admission"):
+            live_admission(
+                api,
+                metadata,
+                self.document,
+                "V24A",
+                "acc3",
+                1,
+                concurrency_path=self.receipt,
+            )
+        with self.assertRaisesRegex(ValueError, "unique active claim"):
+            live_admission(
+                api,
+                metadata,
+                {"claims": []},
+                "V24A",
+                "acc3",
+                1,
+                next_deadline=deadline,
+                concurrency_path=self.receipt,
+            )
+        api.kernels_list.return_value = []
+        with self.assertRaisesRegex(ValueError, "admission"):
+            live_admission(
+                api,
+                metadata,
+                {"claims": []},
+                "V24A",
+                "acc3",
+                1,
+                next_deadline=deadline,
+                concurrency_path=self.receipt,
+            )
