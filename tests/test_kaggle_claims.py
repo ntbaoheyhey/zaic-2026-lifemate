@@ -231,6 +231,25 @@ class ConcurrentClaimTests(unittest.TestCase):
         self.observation["next_deadline"] = "2026-11-14T18:59:59+07:00"
         self.assertEqual(self.eligible(), [])
 
+    def test_sealed_calendar_deadline_caps_queue_reservation_and_observed_end(self):
+        self.claim.pop("first_running_observed_at")
+        self.claim.update(
+            gpu_hours_estimate=9.0,
+            last_remote_status="QUEUED",
+            finish_by="2026-11-14T18:00:00+07:00",
+        )
+        at = datetime.fromisoformat(self.observation["observed_at"])
+        self.assertEqual(remaining_claim_hours(self.claim, at=at), 2.0)
+        self.assertEqual(self.eligible(), ["acc3"])
+        observe_remote_status(self.claim, "RUNNING", at=at + timedelta(minutes=30))
+        self.assertEqual(self.claim["expected_end"], self.claim["finish_by"])
+        self.assertEqual(
+            remaining_claim_hours(self.claim, at=at + timedelta(hours=1)), 1
+        )
+        self.assertEqual(
+            remaining_claim_hours(self.claim, at=at + timedelta(hours=3)), 0
+        )
+
     def test_handed_off_or_promised_account_cannot_be_reused(self):
         handoff = self.receipt.parent / "v22/A2D.json"
         handoff.parent.mkdir()

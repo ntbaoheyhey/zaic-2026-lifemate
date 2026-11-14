@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 
 from v22_assets import expand_assets, externalize
-from v22_jobs import digest, seal
+from v22_jobs import digest, finish_timestamp, seal
 from v22_training import fingerprint
 from v23_synth_hold import accepted_hold_assets
 from v24_mining_prepare import file_sha
@@ -75,10 +75,13 @@ def prepare(
     *,
     resample=None,
     sources=3600,
+    finish_by=None,
 ):
     repo, output, shared_inputs = Path(repo), Path(output), Path(shared_inputs)
     if output.exists():
         raise ValueError("Preserve an existing frozen wave plan")
+    if finish_by is not None:
+        finish_timestamp(finish_by)
     parent = json.loads(Path(parent_plan).read_text())
     state, resume = final_parent(parent, collected)
     expanded = expand_assets(parent, shared_inputs)
@@ -150,7 +153,7 @@ def prepare(
     ):
         payloads["scripts/" + name] = Path(__file__).with_name(name).read_bytes()
     plan = copy.deepcopy(parent)
-    for key in ("pilot", "pilot_continuation"):
+    for key in ("pilot", "pilot_continuation", "finish_by"):
         plan.pop(key, None)
     plan.update(
         job=output.name,
@@ -165,6 +168,8 @@ def prepare(
         },
         pins={name: digest(value) for name, value in payloads.items()},
     )
+    if finish_by is not None:
+        plan["finish_by"] = finish_by
     plan = externalize(plan, shared_inputs)
     preflight = seal(plan, payloads["scripts/v22_worker.py"], output)
     preflight.update(
@@ -189,6 +194,7 @@ def main():
     parser.add_argument("--arm", required=True)
     parser.add_argument("--resample", type=Path)
     parser.add_argument("--sources", type=int, default=3600)
+    parser.add_argument("--finish-by", help="Timezone-qualified calendar deadline")
     print(json.dumps(prepare(**vars(parser.parse_args()))))
 
 

@@ -10,12 +10,25 @@ import os
 import subprocess
 import sys
 import time
+from datetime import datetime
 from pathlib import Path
 
 
+def run_deadline(plan):
+    """Translate the remaining calendar window to a monotonic worker deadline."""
+    seconds = plan["hard_wall_seconds"]
+    if plan.get("finish_by"):
+        finish = datetime.fromisoformat(plan["finish_by"])
+        if finish.tzinfo is None:
+            raise ValueError("A finish_by deadline requires a timezone")
+        seconds = min(seconds, finish.timestamp() - time.time())
+    if seconds <= 100:
+        raise ValueError("Calendar deadline expired before worker setup")
+    return time.monotonic() + seconds - 100
+
+
 def run(plan):
-    started = time.monotonic()
-    deadline = started + plan["hard_wall_seconds"] - 100
+    deadline = run_deadline(plan)
     stage = Path("/kaggle/temp") / plan["job"]
     stage.mkdir(parents=True, exist_ok=False)
     for name, encoded in plan["files"].items():

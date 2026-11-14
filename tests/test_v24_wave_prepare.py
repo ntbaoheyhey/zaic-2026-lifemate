@@ -177,6 +177,7 @@ class WavePreparationTests(unittest.TestCase):
             collected = root / "collected"
             parent, _ = self.fixture(collected, config=config)
             parent.update(
+                finish_by="2026-11-14T18:00:00+07:00",
                 files={
                     name: base64.b64encode(raw).decode()
                     for name, raw in payloads.items()
@@ -206,10 +207,33 @@ class WavePreparationTests(unittest.TestCase):
                 "v24_wave_prepare.accepted_hold_assets",
                 return_value={"synth-hold/manifest.json": b"{}\n"},
             ):
-                prepare(root, plan_path, collected, shared, output, "F5-c", sources=720)
+                prepare(
+                    root,
+                    plan_path,
+                    collected,
+                    shared,
+                    output,
+                    "F5-c",
+                    sources=720,
+                    finish_by="2026-11-15T04:00:00+07:00",
+                )
+                prepare(
+                    root,
+                    plan_path,
+                    collected,
+                    shared,
+                    root / "no-deadline",
+                    "F5-c",
+                    sources=720,
+                )
+            self.assertNotIn(
+                "finish_by",
+                json.loads((root / "no-deadline/plan.local.json").read_text()),
+            )
             child = expand_assets(
                 json.loads((output / "plan.local.json").read_text()), shared
             )
+            self.assertEqual(child["finish_by"], "2026-11-15T04:00:00+07:00")
             staged = root / "isolated-code"
             staged.mkdir()
             for name, encoded in child["files"].items():

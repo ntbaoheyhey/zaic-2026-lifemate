@@ -90,10 +90,13 @@ def remaining_claim_hours(claim, *, at):
     if type(hours) not in (int, float) or not math.isfinite(hours) or hours < 0:
         raise ValueError("Invalid active GPU-hour estimate")
     started = claim.get("first_running_observed_at")
-    if claim.get("last_remote_status") == "QUEUED" or not started:
-        return hours
-    elapsed = max(0.0, (at - _timestamp(started)).total_seconds() / 3600)
-    return max(0.0, hours - elapsed)
+    if claim.get("last_remote_status") != "QUEUED" and started:
+        elapsed = max(0.0, (at - _timestamp(started)).total_seconds() / 3600)
+        hours = max(0.0, hours - elapsed)
+    if claim.get("finish_by"):
+        calendar_hours = (_timestamp(claim["finish_by"]) - at).total_seconds() / 3600
+        hours = min(hours, max(0.0, calendar_hours))
+    return hours
 
 
 def observe_remote_status(claim, status, *, at):
@@ -107,6 +110,8 @@ def observe_remote_status(claim, status, *, at):
         claim["submission_expected_end"] = claim.get("expected_end")
         claim["expected_end"] = (at + timedelta(hours=hours)).isoformat()
         claim["expected_end_basis"] = "first observed runtime plus registered cap"
+        if claim.get("finish_by"):
+            claim["expected_end_basis"] += "; bounded by sealed calendar deadline"
 
 
 def eligible_accounts(
