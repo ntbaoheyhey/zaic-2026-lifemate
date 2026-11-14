@@ -71,3 +71,9 @@ F4-c6188 and the uniform F4-c6188/F4s-c5904 soup each passed official validation
 F5syn reached its time cap and retained exact final checkpoint c4846 with optimizer state and finite logged loss. Its metadata was collected at 21:39 VN. The adapter and optimizer are being transferred through bounded-memory streams with original SHA256 checks, without local tensor files. Public inference and continuation await verified transport.
 
 The authenticated public API now identifies the exact F4syn-c notebook session without browser access. The existing collection loop checks its registered 01:40 stop window, revalidates notebook identity and version, and only then requests cancellation before the 02:00 calendar cutoff. This resolves the earlier dependency on the user finding a session ID.
+
+## F4syn final public file ready
+
+At 21:58 VN, F4syn-c6308 passed official validation for all 634 public samples: 49 empty predictions, 68 final requests for missing information, one timeout at 50 seconds and 34 T4 samples exceeding 30 seconds. Its SHA256 is `01d9e81337ddf028f6473d177678c4a26db9ff97dca35e02fcd0aa1bbd274d7a`. The file retains its unconditional CN-2 slot under v25.1; label-free comparisons were requested from C. Its public score is unknown.
+
+D5-seed2 completed and its exact c2684 state was verified after collection at 21:54 VN. The five complete H20 panels were recorded once, with no final A152 score imputed. The borrowed resource was returned to B with the collection evidence and live quota remainder.
