@@ -126,6 +126,27 @@ def counter_module(repo, path):
     return module
 
 
+def checkpoint_pilot_gate(training, checkpoint, pilot, score_sha256):
+    """Bind early public ranking to the exact scored first checkpoint."""
+    if training["mode"] == "pilot":
+        if (
+            checkpoint["mode"] != "pilot"
+            or checkpoint["job"] != pilot["job"]
+            or training["job"] != pilot["job"]
+            or checkpoint["sources_seen"] != pilot["sources_seen"]
+            or checkpoint["collection_sha256"] != pilot["collection_sha256"]
+            or checkpoint["source_plan_sha256"] != pilot["plan_sha256"]
+            or checkpoint["pilot_score_sha256"] != score_sha256
+        ):
+            raise ValueError("Early public ranking needs its exact pilot score")
+        gate = checkpoint.get("pilot_gate")
+    else:
+        gate = training.get("pilot_gate")
+    if not isinstance(gate, dict) or gate != pilot.get("pilot_gate"):
+        raise ValueError("Public checkpoint has a different pilot gate")
+    return gate
+
+
 def measure(repo, root, job, counter_script, pilot_score, checkpoint_score=None):
     repo, root, counter_script, pilot_score = map(
         Path, (repo, root, counter_script, pilot_score)
@@ -157,7 +178,9 @@ def measure(repo, root, job, counter_script, pilot_score, checkpoint_score=None)
         / plan["g1_checkpoint"]["job"]
         / "launch/plan.local.json"
     )
-    gate = training["pilot_gate"]
+    gate = checkpoint_pilot_gate(
+        training, plan["g1_checkpoint"], pilot, sha(pilot_score)
+    )
     pilot_root = repo / "outputs/kaggle" / pilot["job"]
     checked_collection(pilot_root / "collected", pilot["job"])
     if (
@@ -172,6 +195,8 @@ def measure(repo, root, job, counter_script, pilot_score, checkpoint_score=None)
             "A152 ranking value must come from this checkpoint's passed pilot"
         )
     a152, a152_basis = pilot["value"], "passed pilot; G1a mid has no separate A152"
+    if plan["g1_checkpoint"]["mode"] == "pilot":
+        a152_basis = "exact first checkpoint"
     if plan["g1_checkpoint"]["mode"] == "continuation":
         if checkpoint_score is None:
             raise ValueError("Rank a final checkpoint using its own measured A152")

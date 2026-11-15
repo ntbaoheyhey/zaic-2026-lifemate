@@ -1,4 +1,4 @@
-"""Bind a completed G1 final or G1a mid checkpoint to immutable public inputs."""
+"""Bind a measured G1 pilot, final or G1a mid checkpoint to public inputs."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from v26a_kaggle import checkpoint_reads, current_review, sealed
 from v26a_measure import FLAGS, bind_public_inputs, digest, revised_public
-from v26a_score import checked_collection
+from v26a_score import checked_collection, pilot_gate
 from v26a_training_plan import load, sha
 from v26a_training_worker import segment_eligible
 from v208_prepare_public import seal as seal_public
@@ -21,19 +21,47 @@ from v208_public_worker import validate_plan
 from lifemate.run_io import atomic_json
 
 
-def checkpoint_evidence(plan, collected, receipt):
+def passed_pilot_checkpoint(repo, plan, pilot_score, parent_score):
+    """Recheck the retained first-checkpoint score and its exact dated parent."""
+    if pilot_score is None or parent_score is None:
+        raise ValueError("First-checkpoint public requires pilot and parent scores")
+    repo, pilot_score, parent_score = map(Path, (repo, pilot_score, parent_score))
+    pilot, parent = load(pilot_score), load(parent_score)
+    gate = pilot_gate(pilot, parent)
+    if (
+        gate["verdict"] != "PASS"
+        or gate != pilot.get("pilot_gate")
+        or gate["job"] != plan["job"]
+        or gate["training_sha256"] != plan["config"]["pool_pins"]["G1_MIX"]
+        or sha(parent_score) != pilot["parent_score_sha256"]
+    ):
+        raise ValueError("First-checkpoint public requires its exact passing gate")
+    for score in (pilot, parent):
+        directory = repo / "outputs/kaggle" / score["job"]
+        checked_collection(directory / "collected", score["job"])
+        if (
+            sha(directory / "launch/plan.local.json") != score["plan_sha256"]
+            or sha(directory / "collected/collection.json")
+            != score["collection_sha256"]
+        ):
+            raise ValueError("Pilot/parent evidence changed after measurement")
+    return gate
+
+
+def checkpoint_evidence(plan, collected, receipt, *, verified_gate=None):
     """Require a passed pilot, a valid stop and the exact collected adapter pins."""
     collected = Path(collected)
     arm, mode = plan["config"]["arm_name"], plan["mode"]
-    gate = plan.get("pilot_gate", {})
+    gate = verified_gate if mode == "pilot" else plan.get("pilot_gate", {})
     if (
         not plan["training"]
-        or mode not in {"mid", "continuation"}
+        or mode not in {"pilot", "mid", "continuation"}
         or (mode == "mid" and arm != "G1a")
+        or not isinstance(gate, dict)
         or gate.get("verdict") != "PASS"
         or gate.get("training_sha256") != plan["config"]["pool_pins"]["G1_MIX"]
     ):
-        raise ValueError("Public requires a passing-pilot final or G1a mid checkpoint")
+        raise ValueError("Public requires a verified passing G1 checkpoint")
     required = {
         "g1-spec.json",
         "fit/latest.json",
@@ -61,6 +89,10 @@ def checkpoint_evidence(plan, collected, receipt):
         or {k: v for k, v in record["state"].items() if k != "training_seconds"}
         != {k: v for k, v in finished["state"].items() if k != "training_seconds"}
         or (mode == "continuation" and count != 2600)
+        or (
+            mode == "pilot"
+            and (gate.get("job") != plan["job"] or gate.get("sources_seen") != count)
+        )
         or provenance["job"] != plan["job"]
         or provenance["file_pins"] != plan["pins"]
         or provenance["g1_review"] != plan["g1_review"]
@@ -94,6 +126,7 @@ def checkpoint_evidence(plan, collected, receipt):
         "training_provenance_sha256": spec["training_provenance_sha256"],
         "collection_sha256": sha(collected / "collection.json"),
         "spec_sha256": sha(collected / "g1-spec.json"),
+        "pilot_gate": gate,
     }
     checkpoint_reads({"g1_checkpoint": evidence}, spec)
     return spec, evidence
@@ -158,7 +191,16 @@ def bind_checkpoint(plan, spec, checkpoint, review, flags, cap):
     return plan, spec
 
 
-def prepare(repo, source, training_launch, original_path, input_manifests, output):
+def prepare(
+    repo,
+    source,
+    training_launch,
+    original_path,
+    input_manifests,
+    output,
+    pilot_score=None,
+    parent_score=None,
+):
     repo, source, training_launch, output = map(
         Path, (repo, source, training_launch, output)
     )
@@ -168,7 +210,19 @@ def prepare(repo, source, training_launch, original_path, input_manifests, outpu
     current_review(repo, parent)
     collected = training_launch.parent / "collected"
     receipt = checked_collection(collected, parent["job"])
-    spec, checkpoint = checkpoint_evidence(parent, collected, receipt)
+    gate = (
+        passed_pilot_checkpoint(repo, parent, pilot_score, parent_score)
+        if parent["mode"] == "pilot"
+        else None
+    )
+    spec, checkpoint = checkpoint_evidence(
+        parent, collected, receipt, verified_gate=gate
+    )
+    if parent["mode"] == "pilot":
+        checkpoint.update(
+            pilot_score_sha256=sha(pilot_score),
+            parent_score_sha256=sha(parent_score),
+        )
     checkpoint["source_plan_sha256"] = pre["plan_sha256"]
     freeze = load(repo / "outputs/handoff/v22/D2B.json").get("controller_freeze")
     flags, cap = frozen_controller(freeze)
@@ -219,6 +273,8 @@ def main():
     for name in ("repo", "source", "training-launch", "original-path", "output"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--input-manifests", type=Path, nargs=2, required=True)
+    parser.add_argument("--pilot-score", type=Path)
+    parser.add_argument("--parent-score", type=Path)
     print(json.dumps(prepare(**vars(parser.parse_args()))))
 
 

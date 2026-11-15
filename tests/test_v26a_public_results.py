@@ -4,10 +4,49 @@ import copy
 import unittest
 
 from v26a_measure import OVERLAYS
-from v26a_public_results import match_reference, rank_measurements, validate_bindings
+from v26a_public_results import (
+    checkpoint_pilot_gate,
+    match_reference,
+    rank_measurements,
+    validate_bindings,
+)
 
 
 class PublicResultsTest(unittest.TestCase):
+    def test_early_public_ranking_rejects_a_different_pilot_or_cursor(self):
+        training = {"mode": "pilot", "job": "pilot-f"}
+        gate = {"verdict": "PASS", "value": 86.2}
+        pilot = {
+            "job": "pilot-f",
+            "sources_seen": 352,
+            "collection_sha256": "collection",
+            "plan_sha256": "plan",
+            "pilot_gate": gate,
+        }
+        checkpoint = {
+            "mode": "pilot",
+            "job": "pilot-f",
+            "sources_seen": 352,
+            "collection_sha256": "collection",
+            "source_plan_sha256": "plan",
+            "pilot_score_sha256": "score",
+            "pilot_gate": gate,
+        }
+        self.assertEqual(
+            checkpoint_pilot_gate(training, checkpoint, pilot, "score"), gate
+        )
+        for change in (
+            {"mode": "mid"},
+            {"job": "other"},
+            {"sources_seen": 360},
+            {"collection_sha256": "other"},
+            {"source_plan_sha256": "other"},
+            {"pilot_score_sha256": "other"},
+            {"pilot_gate": {"verdict": "FAIL"}},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                checkpoint_pilot_gate(training, checkpoint | change, pilot, "score")
+
     def test_bindings_accept_both_lane_receipt_shapes_and_reject_changed_inputs(self):
         plan = {
             "pins": {"spec.json": "new-spec", "reference.json": "new-reference"},
