@@ -52,6 +52,27 @@ def public_files(text):
     return sorted(files | {BASELINE})
 
 
+def handoff_public_files(bus):
+    """Include completed measurement notices even when PUBLIC omits a path."""
+    files = set()
+    for notice in bus.values():
+        if not isinstance(notice, dict):
+            continue
+        if notice.get("metric") != "public-measurement":
+            continue
+        name = notice.get("public_file")
+        if not isinstance(name, str):
+            continue
+        path = Path(name)
+        if (
+            path.suffix == ".jsonl"
+            and ".." not in path.parts
+            and (path.is_relative_to("outputs/public") or path.is_relative_to("work"))
+        ):
+            files.add(path)
+    return files
+
+
 def source_traces(public, index):
     validation = public.with_suffix(".validation.json")
     if validation.exists():
@@ -226,7 +247,10 @@ def main():
                 "train/train_tools_catalog.json",
             ]
         ]
-        for public in public_files((BASE / "PUBLIC.md").read_text()):
+        notices = BASE / "D2C.json"
+        announced = handoff_public_files(json.loads(notices.read_text()))
+        discovered = set(public_files((BASE / "PUBLIC.md").read_text())) | announced
+        for public in sorted(discovered):
             try:
                 if not public.exists():
                     raise ValueError("Historical table entry has no local public file")
@@ -301,6 +325,7 @@ def main():
             "pending": pending,
             "table": str(table),
             "public_md_sha256": digest(BASE / "PUBLIC.md"),
+            "measurement_notices_sha256": digest(notices),
         }
         atomic_json(BASE / "C/v26-counter-refresh.json", summary)
         print(json.dumps(summary, indent=2))

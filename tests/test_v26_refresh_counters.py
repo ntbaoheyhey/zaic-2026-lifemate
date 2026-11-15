@@ -9,6 +9,7 @@ from unittest.mock import patch
 from scripts.v26_counters import digest
 from scripts.v26_refresh_counters import (
     BASELINE,
+    handoff_public_files,
     public_files,
     source_traces,
     update_bus,
@@ -67,6 +68,35 @@ class RefreshTests(unittest.TestCase):
                 set(public_files(text)),
                 {BASELINE, Path("outputs/public/missing.jsonl")},
             )
+
+    def test_no_go_measurement_is_discovered_without_markdown_path(self):
+        path = "work/invented/public/recovery/public.jsonl"
+        notice = {
+            "metric": "public-measurement",
+            "status": "NO-GO",
+            "public_file": path,
+        }
+        self.assertEqual(handoff_public_files({"result": notice}), {Path(path)})
+        self.assertNotIn(Path(path), public_files("Recovery delivery NO-GO."))
+
+    def test_handoff_discovery_excludes_training_and_nonmeasurement_files(self):
+        bus = {
+            "training": {"metric": "training", "public_file": "work/train.jsonl"},
+            "untyped": {"public_file": "outputs/public/untyped.jsonl"},
+            "score": {"metric": "public-measurement", "public_file": "work/a.json"},
+            "history": [],
+        }
+        self.assertEqual(handoff_public_files(bus), set())
+
+    def test_handoff_discovery_rejects_absolute_and_escaping_paths(self):
+        for name in ["/work/a.jsonl", "work/../a.jsonl", "outputs/private/a.jsonl"]:
+            with self.subTest(path=name):
+                self.assertEqual(
+                    handoff_public_files(
+                        {"result": {"metric": "public-measurement", "public_file": name}}
+                    ),
+                    set(),
+                )
 
     def test_pinned_receipt_and_tampered_public(self):
         self.receipt()
