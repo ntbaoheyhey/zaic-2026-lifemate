@@ -46,7 +46,9 @@ def stage_config(source, output, config):
     marker = "COPY package/ package/\n"
     if dockerfile.count(marker) != 1:
         raise ValueError("Require the reviewed S1 package copy instruction")
-    copies = [(CONFIG_PATH, CONFIG_PATH), ("Dockerfile", "Dockerfile")]
+    copies = [(CONFIG_PATH, CONFIG_PATH)]
+    if 'COPY ["Dockerfile", "Dockerfile"]' not in dockerfile:
+        copies.append(("Dockerfile", "Dockerfile"))
     for relative in config["weights"].values():
         if Path(relative).parts[0] != "package":
             copies.append((relative + "/", relative + "/"))

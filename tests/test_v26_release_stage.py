@@ -7,6 +7,7 @@ import unittest
 import zlib
 from pathlib import Path
 
+from v22_release_prepare import dockerfile_recipe
 from v24_release_prepare import overlay, restore
 from v26_release_config import (
     CONFIG_PATH,
@@ -85,6 +86,20 @@ class ConfigSourceStagingTests(unittest.TestCase):
         self.assertIn(["weights/challenger one/", "weights/challenger one/"], copies)
         self.assertEqual(read_config(output, result)["weights"], config["weights"])
         self.assertFalse((output / "weights").exists())
+
+    def test_portal_recipe_keeps_real_code_directory_and_one_self_copy(self):
+        recipe = dockerfile_recipe()
+        (self.source / "Dockerfile").write_text(recipe)
+        self.release["source_sha256"]["Dockerfile"] = digest(self.source / "Dockerfile")
+        self.write_manifest()
+        output = self.root / "portal"
+        result = stage_config(self.source, output, self.config)
+        staged = (output / "Dockerfile").read_text()
+        self.assertLess(staged.index("WORKDIR /code"), staged.index("COPY package/"))
+        self.assertEqual(staged.count('COPY ["Dockerfile", "Dockerfile"]'), 1)
+        self.assertNotIn("ln -s", staged)
+        self.assertIn("chmod 755 /code/predict.sh /code/start_jupyter.sh", staged)
+        self.assertEqual(result["source_sha256"]["Dockerfile"], digest(output / "Dockerfile"))
 
     def test_qualified_sealed_or_already_configured_inputs_remain_untouched(self):
         for status in ("qualification", "sealed"):

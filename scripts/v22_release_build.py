@@ -121,7 +121,7 @@ def prepare(config, repo, output, *, dry_run):
             )
             + "\n"
         )
-        dockerfile += """RUN PYTHONPATH=/opt/lifemate/package/scripts:/opt/lifemate/package/src python -c "from v22_release_entrypoint import verify_release; from v22_release_asr import BatchedASR; from transformers import WhisperForConditionalGeneration, WhisperProcessor, AutoModelForCausalLM; verify_release('/opt/lifemate', structure_only=True)"
+        dockerfile += """RUN PYTHONPATH=/code/package/scripts:/code/package/src python -c "from v22_release_entrypoint import verify_release; from v22_release_asr import BatchedASR; from transformers import WhisperForConditionalGeneration, WhisperProcessor, AutoModelForCausalLM; verify_release('/code', structure_only=True)"
 """
         atomic_json(context / "release.json", release)
         (context / "Dockerfile").write_text(dockerfile)
