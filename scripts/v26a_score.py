@@ -70,6 +70,23 @@ def pilot_gate(child, parent):
     }
 
 
+def standalone_checkpoint(repo, plan):
+    """Rebind a separate mid evaluation to the immutable training collection."""
+    from v26a_kaggle import current_review, sealed
+    from v26a_public import checkpoint_evidence
+
+    current_review(repo, plan)
+    checkpoint = plan["g1_checkpoint"]
+    directory = Path(repo) / "outputs/kaggle" / checkpoint["job"]
+    training, pre, _ = sealed(directory / "launch")
+    receipt = checked_collection(directory / "collected", checkpoint["job"])
+    spec, expected = checkpoint_evidence(training, directory / "collected", receipt)
+    expected["source_plan_sha256"] = pre["plan_sha256"]
+    if checkpoint != expected:
+        raise ValueError("Standalone A152 names a different collected checkpoint")
+    return training, pre, spec
+
+
 def score(repo, job, root, evaluation_bundle, output, parent_score=None):
     repo, root, evaluation_bundle, output = map(
         Path, (repo, root, evaluation_bundle, output)
@@ -108,6 +125,14 @@ def score(repo, job, root, evaluation_bundle, output, parent_score=None):
         raise ValueError("Runtime provenance differs or the worker failed")
     spec = load(collected / "g1-spec.json") if training else provenance["spec"]
     expected = plan["config"]["evaluation_spec"] if training else pre["checkpoint_spec"]
+    separate = None
+    if not training:
+        if spec != expected:
+            raise ValueError("Standalone A152 measured a different checkpoint spec")
+        if "g1_checkpoint" in plan:
+            separate = standalone_checkpoint(repo, plan)
+            if spec != separate[2]:
+                raise ValueError("Mid A152 changed the selected evaluation stack")
     stack = {
         k: spec[k]
         for k in (
@@ -185,6 +210,21 @@ def score(repo, job, root, evaluation_bundle, output, parent_score=None):
                 )
             result["pilot_gate"] = pilot_gate(result, load(parent_score))
             result["parent_score_sha256"] = sha(parent_score)
+    elif separate is not None:
+        if parent_score is None:
+            raise ValueError("Mid A152 requires its locally scored date-only parent")
+        source, source_pre, _ = separate
+        result.update(
+            mode="mid",
+            sources_seen=plan["g1_checkpoint"]["sources_seen"],
+            g1_checkpoint=plan["g1_checkpoint"],
+            parent_plan_sha256=source_pre["parent_plan_sha256"],
+            training_sha256=source["config"]["pool_pins"]["G1_MIX"],
+        )
+        result["checkpoint_gate"] = pilot_gate(
+            {**result, "mode": "pilot"}, load(parent_score)
+        )
+        result["parent_score_sha256"] = sha(parent_score)
     atomic_json(output, result)
     return {
         k: v

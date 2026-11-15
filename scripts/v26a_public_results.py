@@ -13,7 +13,7 @@ from pathlib import Path
 from v22_public import assemble
 from v26a_kaggle import current_review, sealed
 from v26a_measure import OVERLAYS
-from v26a_score import checked_collection
+from v26a_score import checked_collection, standalone_checkpoint
 from v26a_training_plan import load, sha
 
 from lifemate.run_io import atomic_json
@@ -147,6 +147,55 @@ def checkpoint_pilot_gate(training, checkpoint, pilot, score_sha256):
     return gate
 
 
+def checkpoint_a152(repo, checkpoint, score_path):
+    """Never rank a mid/final adapter using its earlier pilot's score."""
+    if score_path is None:
+        raise ValueError("Rank a mid/final checkpoint using its own measured A152")
+    measured = load(score_path)
+    directory = Path(repo) / "outputs/kaggle" / measured["job"]
+    plan = load(directory / "launch/plan.local.json")
+    checked_collection(directory / "collected", measured["job"])
+    if (
+        measured["status"] != "MEASURED"
+        or measured["samples"] != 152
+        or measured["mode"] != checkpoint["mode"]
+        or measured["sources_seen"] != checkpoint["sources_seen"]
+        or measured["plan_sha256"] != sha(directory / "launch/plan.local.json")
+        or measured["collection_sha256"] != sha(directory / "collected/collection.json")
+        or plan["job"] != measured["job"]
+        or not math.isfinite(measured["value"])
+        or not 0 <= measured["value"] <= 100
+    ):
+        raise ValueError("A152 does not bind the measured public checkpoint")
+    if checkpoint["mode"] == "mid":
+        if (
+            measured.get("g1_checkpoint") != checkpoint
+            or plan.get("g1_checkpoint") != checkpoint
+        ):
+            raise ValueError("Mid A152 names a different training checkpoint")
+        _, _, spec = standalone_checkpoint(repo, plan)
+        if measured["stack"] != {
+            k: spec[k]
+            for k in (
+                "controller",
+                "alpha",
+                "asr_sha256",
+                "base_sha256",
+                "evaluation_manifest_sha256",
+            )
+        }:
+            raise ValueError("Mid A152 used a different evaluation stack")
+        return measured["value"], "exact mid checkpoint"
+    if (
+        checkpoint["mode"] != "continuation"
+        or measured["job"] != checkpoint["job"]
+        or measured["plan_sha256"] != checkpoint["source_plan_sha256"]
+        or measured["collection_sha256"] != checkpoint["collection_sha256"]
+    ):
+        raise ValueError("Final A152 names a different training checkpoint")
+    return measured["value"], "exact final checkpoint"
+
+
 def measure(repo, root, job, counter_script, pilot_score, checkpoint_score=None):
     repo, root, counter_script, pilot_score = map(
         Path, (repo, root, counter_script, pilot_score)
@@ -194,26 +243,11 @@ def measure(repo, root, job, counter_script, pilot_score, checkpoint_score=None)
         raise ValueError(
             "A152 ranking value must come from this checkpoint's passed pilot"
         )
-    a152, a152_basis = pilot["value"], "passed pilot; G1a mid has no separate A152"
-    if plan["g1_checkpoint"]["mode"] == "pilot":
-        a152_basis = "exact first checkpoint"
-    if plan["g1_checkpoint"]["mode"] == "continuation":
-        if checkpoint_score is None:
-            raise ValueError("Rank a final checkpoint using its own measured A152")
-        final = load(checkpoint_score)
-        training_root = repo / "outputs/kaggle" / training["job"]
-        if (
-            final["status"] != "MEASURED"
-            or final["job"] != training["job"]
-            or final["mode"] != "continuation"
-            or final["sources_seen"] != plan["g1_checkpoint"]["sources_seen"]
-            or final["plan_sha256"] != sha(training_root / "launch/plan.local.json")
-            or final["collection_sha256"]
-            != sha(training_root / "collected/collection.json")
-            or not math.isfinite(final["value"])
-        ):
-            raise ValueError("Final A152 does not bind the measured public checkpoint")
-        a152, a152_basis = final["value"], "exact final checkpoint"
+    a152, a152_basis = pilot["value"], "exact first checkpoint"
+    if plan["g1_checkpoint"]["mode"] != "pilot":
+        a152, a152_basis = checkpoint_a152(
+            repo, plan["g1_checkpoint"], checkpoint_score
+        )
     stage = bus / "A/public" / job
     output = stage / "public.jsonl"
     if (stage / "measurement.json").exists():
