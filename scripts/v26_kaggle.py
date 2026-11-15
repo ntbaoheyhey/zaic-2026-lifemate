@@ -130,6 +130,38 @@ def share(api, metadata, principals, kind, ref, owner, receipt):
     atomic_json(receipt, {"private": True, "group_editor_verified": True, "ref": ref})
 
 
+def read_asr_dependency(repo, api, metadata, source, pins, destination):
+    """Reuse an existing exact private D mirror only after source access fails."""
+    from v25_launch import read_dataset_file
+
+    try:
+        read_dataset_file(
+            api, metadata, source, "config.json", pins["config.json"], destination
+        )
+    except Exception as error:
+        if getattr(getattr(error, "response", None), "status_code", None) != 403:
+            raise
+        from v25_dependency_copy import select_mirror
+
+        for path in sorted(
+            (repo / "outputs/handoff/v22/v25D-dependencies").glob("*/mirror.json")
+        ):
+            record = load(path)
+            if record.get("source") != source:
+                continue
+            files = record["files"]
+            if {name: item["sha256"] for name, item in files.items()} != pins:
+                raise ValueError("ASR mirror differs from the sealed model pins")
+            mirror = select_mirror(
+                repo, api, metadata, source, files, "config.json", destination
+            )
+            if mirror:
+                return mirror
+            break
+        raise
+    return source
+
+
 def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
     from v25_launch import read_dataset_file
 
@@ -170,8 +202,17 @@ def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
             expected = plan["input_manifest_sha256"]
             name = "public-input/manifest.json"
         else:
-            expected = spec["asr_sha256"]["config.json"]
-            name = "config.json"
+            datasets.append(
+                read_asr_dependency(
+                    repo,
+                    api,
+                    metadata,
+                    dataset,
+                    spec["asr_sha256"],
+                    launch / ("source-read/" + str(len(datasets))),
+                )
+            )
+            continue
         read_dataset_file(
             api,
             metadata,

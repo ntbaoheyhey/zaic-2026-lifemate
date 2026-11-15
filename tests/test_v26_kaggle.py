@@ -3,14 +3,119 @@ import re
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 from v22_jobs import seal
-from v26_kaggle import LIGHT, OWNED, original_kernel_metadata, sealed
+from v26_kaggle import (
+    LIGHT,
+    OWNED,
+    original_kernel_metadata,
+    read_asr_dependency,
+    sealed,
+)
 
 from lifemate.run_io import atomic_json
 
 
 class V26OperationTests(unittest.TestCase):
+    def test_asr_source_read_keeps_original_when_available(self):
+        read = Mock()
+        with patch.dict(
+            "sys.modules", {"v25_launch": SimpleNamespace(read_dataset_file=read)}
+        ):
+            result = read_asr_dependency(
+                Path("fixture"),
+                None,
+                None,
+                "fixture/asr",
+                {"config.json": "pin"},
+                Path("read"),
+            )
+        self.assertEqual(result, "fixture/asr")
+        read.assert_called_once()
+
+    def test_asr_fallback_requires_403_and_all_sealed_model_pins(self):
+        pins = {"config.json": "config-pin", "model.safetensors": "model-pin"}
+        for status, changed in ((403, False), (403, True), (500, False)):
+            with (
+                self.subTest(status=status, changed=changed),
+                tempfile.TemporaryDirectory() as tmp,
+            ):
+                repo = Path(tmp)
+                files = {
+                    name: {"sha256": value, "bytes": 1} for name, value in pins.items()
+                }
+                if changed:
+                    files["model.safetensors"]["sha256"] = "different-model"
+                atomic_json(
+                    repo / "outputs/handoff/v22/v25D-dependencies/fixture/mirror.json",
+                    {"source": "fixture/asr", "files": files},
+                )
+                error = RuntimeError("Synthetic source read failure")
+                error.response = SimpleNamespace(status_code=status)
+                read, select = (
+                    Mock(side_effect=error),
+                    Mock(return_value="fixture/mirror"),
+                )
+                modules = {
+                    "v25_launch": SimpleNamespace(read_dataset_file=read),
+                    "v25_dependency_copy": SimpleNamespace(select_mirror=select),
+                }
+                with patch.dict("sys.modules", modules):
+                    if status == 403 and not changed:
+                        self.assertEqual(
+                            read_asr_dependency(
+                                repo, None, None, "fixture/asr", pins, repo / "read"
+                            ),
+                            "fixture/mirror",
+                        )
+                        select.assert_called_once_with(
+                            repo,
+                            None,
+                            None,
+                            "fixture/asr",
+                            files,
+                            "config.json",
+                            repo / "read",
+                        )
+                    else:
+                        with self.assertRaises(ValueError if changed else RuntimeError):
+                            read_asr_dependency(
+                                repo, None, None, "fixture/asr", pins, repo / "read"
+                            )
+                        select.assert_not_called()
+
+    def test_asr_fallback_preserves_access_failure_without_readable_mirror(self):
+        error = RuntimeError("Synthetic source read failure")
+        error.response = SimpleNamespace(status_code=403)
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp)
+            pins = {"config.json": "pin"}
+            atomic_json(
+                repo / "outputs/handoff/v22/v25D-dependencies/fixture/mirror.json",
+                {
+                    "source": "fixture/asr",
+                    "files": {"config.json": {"sha256": "pin", "bytes": 1}},
+                },
+            )
+            modules = {
+                "v25_launch": SimpleNamespace(
+                    read_dataset_file=Mock(side_effect=error)
+                ),
+                "v25_dependency_copy": SimpleNamespace(
+                    select_mirror=Mock(return_value=None)
+                ),
+            }
+            with (
+                patch.dict("sys.modules", modules),
+                self.assertRaises(RuntimeError) as caught,
+            ):
+                read_asr_dependency(
+                    repo, None, None, "fixture/asr", pins, repo / "read"
+                )
+            self.assertIs(caught.exception, error)
+
     def test_original_public_metadata_supports_both_retained_layouts(self):
         metadata = {"dataset_sources": ["fixture/input"], "kernel_sources": []}
         for name in ("kernel-metadata.json", "kernel/kernel-metadata.json"):
