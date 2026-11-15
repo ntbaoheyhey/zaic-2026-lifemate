@@ -31,6 +31,7 @@ def checkpoint_spec(config, checkpoint):
         checkpoint_record_sha256=sha(checkpoint / "training.json"),
         adapter_directory="adapter",
         adapter_sha256=record["adapter_sha256"],
+        skipped_steps=record["state"]["skips"],
         inference_transform="untied-merge-cache-i10",
     )
     return spec

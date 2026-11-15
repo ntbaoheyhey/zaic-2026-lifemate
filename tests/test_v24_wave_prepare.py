@@ -25,7 +25,12 @@ class WavePreparationTests(unittest.TestCase):
         }
         position = {"epoch": 1, "cursor": 7, "sources_seen": 3007}
         signature = fingerprint(parent["config"]["arm"], parent["config"]["pool_pins"])
-        state = {**position, "fingerprint": signature, "attempted_updates": 1600}
+        state = {
+            **position,
+            "fingerprint": signature,
+            "attempted_updates": 1600,
+            "skips": 0,
+        }
         prefix = "fit/checkpoints/c00003007/"
 
         def write(name, value):
@@ -174,6 +179,7 @@ class WavePreparationTests(unittest.TestCase):
                 spec["checkpoint_record"], "checkpoints/c00003007/training.json"
             )
             self.assertEqual(spec["alpha"], 1)
+            self.assertEqual(spec["skipped_steps"], 0)
             self.assertEqual(spec["asr_sha256"], {"model.safetensors": "asr"})
             (root / "fit/checkpoints/c00003007/input-provenance.json").write_text("{}")
             with self.assertRaisesRegex(ValueError, "provenance differs"):
