@@ -73,6 +73,11 @@ def evaluate(config, index):
         "asr_model": config["asr"],
         "asr_kind": "whisper",
     }
+    if "soup" in spec:
+        from v23_soup import second_spec
+
+        verify_fit_checkpoint(Path(config["soup_training"]), Path(config["base"]), second_spec(spec))
+        settings["soup_training"] = config["soup_training"]
     output = Path(config["output"]) / f"p{index}" / "A152.jsonl"
     output.parent.mkdir(parents=True, exist_ok=True)
     watchdog = HardWatchdog(
@@ -159,6 +164,12 @@ def run(path):
         "output": str(output),
         "spec": spec,
     }
+    if "soup" in spec:
+        from v23_soup import second_spec
+
+        config["soup_training"] = str(locate_training(
+            "/kaggle/input", second_spec(spec), flat_destination=stage / "soup-parent"
+        ))
     atomic_json(stage / "config.json", config)
     atomic_json(
         output / "input-provenance.json",
