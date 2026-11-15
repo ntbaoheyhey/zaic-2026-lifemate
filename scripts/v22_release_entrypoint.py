@@ -41,6 +41,30 @@ def configuration(raw):
     return config
 
 
+def release_selection(directory, release, *, require_models=True):
+    """Use the same verified controller and model paths for every entrypoint."""
+    if "controller_config" in release:
+        from v26_release_config import FLAGS, runtime_selection
+
+        selected = runtime_selection(directory, release, require_models=require_models)
+        # Validate the inherited S1 options separately. The new flags have
+        # already passed the strict config schema and require D's controller.
+        keys = (*FLAGS, "max_recovery_calls")
+        base = {k: v for k, v in selected["controller"].items() if k not in keys}
+        selected["controller"] = {
+            **configuration(base),
+            **{k: selected["controller"][k] for k in keys},
+        }
+        return selected
+    return {
+        "controller": configuration(release["controller"]),
+        "weights": {
+            name: contained(directory, "package/models/" + name)
+            for name in ("llm", "asr")
+        },
+    }
+
+
 def verify_release(directory, *, structure_only=False, qualification_only=False):
     directory = Path(directory).resolve()
     release = json.loads((directory / "release.json").read_text())
@@ -57,7 +81,7 @@ def verify_release(directory, *, structure_only=False, qualification_only=False)
         directory, "package/scripts/v22_release_entrypoint.py"
     ):
         raise ValueError("Execute the verified release copy")
-    configuration(release["controller"])
+    selected = release_selection(directory, release, require_models=not structure_only)
     if structure_only:
         return release
     allowed = {"qualification"} if qualification_only else {"sealed"}
@@ -68,7 +92,7 @@ def verify_release(directory, *, structure_only=False, qualification_only=False)
     counts = {}
     for name in ("llm", "asr"):
         model = release["models"][name]
-        root = contained(directory, "package/models/" + name)
+        root = selected["weights"][name]
         verify_files(root, model["files_sha256"])
         tensors, _ = read_headers(root)
         counts[name] = sum(math.prod(t["shape"]) for t in tensors.values())
@@ -246,7 +270,8 @@ def prepare_session(
             raise ValueError("Release dependency differs from its pin: " + package)
     from v22_release_model import ReleaseSample
 
-    config = configuration(release["controller"])
+    selected = release_selection(directory, release)
+    config = selected["controller"]
     config.update(timeout=seconds, soft_deadline_seconds=internal_seconds)
     if qualification_only and qualification_watchdog == 50 and "qualification_panel" not in release:
         raise ValueError("P50 requires the frozen complete public634 contract")
@@ -258,8 +283,8 @@ def prepare_session(
         "root": str(root),
         "split": layout["split"],
         "config": config,
-        "model": str(contained(directory, "package/models/llm")),
-        "asr_model": str(contained(directory, "package/models/asr")),
+        "model": str(selected["weights"]["llm"]),
+        "asr_model": str(selected["weights"]["asr"]),
         "asr_kind": release["models"]["asr"]["kind"],
         "cpu_smoke": cpu_smoke,
     }
@@ -275,6 +300,8 @@ def prepare_session(
         "watchdog_seconds": seconds,
         "internal_seconds": internal_seconds,
     }
+    if "config_sha256" in selected:
+        metadata["controller_config_sha256"] = selected["config_sha256"]
     watchdog = ReleaseWatchdog(
         ReleaseSample,
         settings,
