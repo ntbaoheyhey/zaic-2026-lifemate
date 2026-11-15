@@ -8,9 +8,16 @@ import unittest
 from pathlib import Path
 
 import test_v26a_measure as measure_tests
+import test_v26a_score as score_tests
 from v26a_kaggle import checkpoint_reads
 from v26a_measure import revised_public
-from v26a_public import bind_checkpoint, checkpoint_evidence, frozen_controller
+from v26a_public import (
+    bind_checkpoint,
+    checkpoint_evidence,
+    frozen_controller,
+    passed_pilot_checkpoint,
+)
+from v26a_score import pilot_gate
 from v26a_training_plan import sha
 
 from lifemate.run_io import atomic_json
@@ -110,6 +117,135 @@ class G1PublicCheckpointTests(unittest.TestCase):
         atomic_json(self.root / "g1-spec.json", self.spec | {"job": "v24a-f4-parent"})
         with self.assertRaises(ValueError):
             checkpoint_evidence(self.plan, self.root, self.receipt)
+
+    def test_first_checkpoint_accepts_352_or_360_only_with_its_verified_gate(self):
+        self.plan["mode"] = "pilot"
+        self.plan["config"]["arm_name"] = "G1f"
+        self.plan.pop("pilot_gate")
+        for count in (352, 360):
+            with self.subTest(count=count):
+                prefix = f"fit/checkpoints/c{count:08d}"
+                state = {**self.state, "cursor": count, "sources_seen": count}
+                atomic_json(
+                    self.root / prefix / "training.json", self.record | {"state": state}
+                )
+                atomic_json(
+                    self.root / prefix / "input-provenance.json",
+                    {
+                        "job": self.job,
+                        "file_pins": self.plan["pins"],
+                        "g1_review": self.plan["g1_review"],
+                    },
+                )
+                spec = self.spec | {
+                    "checkpoint_record_sha256": sha(
+                        self.root / prefix / "training.json"
+                    ),
+                    "training_provenance_sha256": sha(
+                        self.root / prefix / "input-provenance.json"
+                    ),
+                }
+                atomic_json(self.root / "g1-spec.json", spec)
+                atomic_json(
+                    self.root / "fit/latest.json",
+                    {
+                        "sources_seen": count,
+                        "checkpoint": f"c{count:08d}",
+                    },
+                )
+                atomic_json(
+                    self.root / "fit/training-finished.json",
+                    {
+                        "state": state,
+                        "stop": "time-budget"
+                        if count == 352
+                        else "segment-source-limit",
+                    },
+                )
+                receipt = {
+                    "files_sha256": {
+                        str(p.relative_to(self.root)): sha(p)
+                        for p in self.root.rglob("*.json")
+                    }
+                }
+                gate = {
+                    "verdict": "PASS",
+                    "training_sha256": "mix",
+                    "job": self.job,
+                    "sources_seen": count,
+                }
+                _, evidence = checkpoint_evidence(
+                    self.plan, self.root, receipt, verified_gate=gate
+                )
+                self.assertEqual(evidence["mode"], "pilot")
+                self.assertEqual(evidence["sources_seen"], count)
+                for bad in (
+                    None,
+                    gate | {"job": "other"},
+                    gate | {"sources_seen": count + 8},
+                    gate | {"verdict": "FAIL"},
+                ):
+                    with self.assertRaises(ValueError):
+                        checkpoint_evidence(
+                            self.plan, self.root, receipt, verified_gate=bad
+                        )
+                atomic_json(
+                    self.root / "fit/training-finished.json",
+                    {
+                        "state": state | {"nonfinite_gradient": True},
+                        "stop": "time-budget",
+                    },
+                )
+                with self.assertRaises(ValueError):
+                    checkpoint_evidence(
+                        self.plan, self.root, receipt, verified_gate=gate
+                    )
+
+    def test_retained_pilot_gate_rejects_changed_score_plan_and_collection(self):
+        pilot, parent = score_tests.G1PilotScoreTests().reports()
+        plan = {"job": pilot["job"], "config": {"pool_pins": {"G1_MIX": "approved"}}}
+        for score in (pilot, parent):
+            directory = self.root / "outputs/kaggle" / score["job"]
+            atomic_json(directory / "launch/plan.local.json", {"job": score["job"]})
+            atomic_json(
+                directory / "collected/collection.json",
+                {
+                    "job": score["job"],
+                    "remote_status": "COMPLETE",
+                    "files_sha256": {},
+                },
+            )
+            score["plan_sha256"] = sha(directory / "launch/plan.local.json")
+            score["collection_sha256"] = sha(directory / "collected/collection.json")
+        pilot["parent_plan_sha256"] = parent["plan_sha256"]
+        pilot["pilot_gate"] = pilot_gate(pilot, parent)
+        parent_path, pilot_path = (
+            self.root / "parent-score.json",
+            self.root / "pilot-score.json",
+        )
+        atomic_json(parent_path, parent)
+        pilot["parent_score_sha256"] = sha(parent_path)
+        atomic_json(pilot_path, pilot)
+        self.assertEqual(
+            passed_pilot_checkpoint(self.root, plan, pilot_path, parent_path),
+            pilot["pilot_gate"],
+        )
+        for target in (
+            parent_path,
+            pilot_path,
+            self.root / "outputs/kaggle/child/launch/plan.local.json",
+            self.root / "outputs/kaggle/parent/collected/collection.json",
+        ):
+            with self.subTest(target=target):
+                original = target.read_bytes()
+                target.write_bytes(original + b" ")
+                if target == pilot_path:
+                    atomic_json(target, pilot | {"value": pilot["value"] - 0.1})
+                with self.assertRaises(ValueError):
+                    passed_pilot_checkpoint(self.root, plan, pilot_path, parent_path)
+                target.write_bytes(original)
+        with self.assertRaises(ValueError):
+            passed_pilot_checkpoint(self.root, plan, None, parent_path)
 
     def test_both_public_shards_use_g1_weights_and_explicit_date_recovery_flags(self):
         original = measure_tests.MeasurementTests().fixture(self.root / "source")
