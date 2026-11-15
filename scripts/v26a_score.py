@@ -215,7 +215,7 @@ def score(repo, job, root, evaluation_bundle, output, parent_score=None):
             result["pilot_gate"] = pilot_gate(result, load(parent_score))
             result["parent_score_sha256"] = sha(parent_score)
     elif separate is not None and "g1_matched_public" in plan:
-        from v27a_final_a152 import matched_parent_gate
+        from v27a_final_a152 import checked_parent_score, matched_parent_gate
 
         if parent_score is None:
             raise ValueError("Final A152 requires its exact matched parent score")
@@ -225,7 +225,8 @@ def score(repo, job, root, evaluation_bundle, output, parent_score=None):
             g1_matched_public=plan["g1_matched_public"],
         )
         result["matched_parent_gate"] = matched_parent_gate(
-            result, load(parent_score), plan["g1_matched_parent_job"]
+            result, checked_parent_score(repo, plan, load(parent_score)),
+            plan["g1_matched_parent_job"],
         )
         result["parent_score_sha256"] = sha(parent_score)
     elif separate is not None:
