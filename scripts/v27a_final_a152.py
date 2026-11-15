@@ -13,6 +13,7 @@ from v26a_a152_worker import validate
 from v26a_kaggle import current_review, sealed
 from v26a_measure import OVERLAYS, digest, evaluation_asset
 from v26a_training_plan import load, sha
+from v27a_retained import retained_contract
 
 from lifemate.run_io import atomic_json
 
@@ -29,8 +30,11 @@ def matched_spec(plan, public, public_sha256, assets=None):
         or binding.get("plan_sha256") != public_sha256
         or public.get("training") is not False
         or public.get("mode") != "public-audio"
-        or public.get("g1_checkpoint", {}).get("mode") != "continuation"
-        or public["g1_checkpoint"].get("sources_seen") != 2600
+        or not (
+            (public.get("g1_checkpoint", {}).get("mode") == "continuation"
+             and public["g1_checkpoint"].get("sources_seen") == 2600)
+            or retained_contract(public.get("g1_checkpoint", {}))
+        )
         or any(plan.get(k) != public.get(k) for k in (
             "g1_checkpoint", "g1_review", "controller_freeze_sha256", "v26_flags",
             "model", "packages",
@@ -76,6 +80,15 @@ def checked_public(repo, plan):
         repo / "outputs/kaggle" / plan["g1_matched_public"]["job"] / "launch"
     )
     current_review(repo, public)
+    if public["g1_checkpoint"]["mode"] == "retained":
+        from v27a_retained import retained_evidence
+
+        raw_spec, raw_binding = retained_evidence(repo, public["g1_checkpoint"]["job"])
+        measured = pre["checkpoint_spec"]
+        if (raw_binding != public["g1_checkpoint"]
+                or {k: v for k, v in raw_spec.items() if k != "controller"}
+                != {k: v for k, v in measured.items() if k != "controller"}):
+            raise ValueError("Matched middle checkpoint changed from its raw source")
     training, _, _ = sealed(
         repo / "outputs/kaggle" / public["g1_checkpoint"]["job"] / "launch"
     )

@@ -80,8 +80,13 @@ def standalone_checkpoint(repo, plan):
     directory = Path(repo) / "outputs/kaggle" / checkpoint["job"]
     training, pre, _ = sealed(directory / "launch")
     receipt = checked_collection(directory / "collected", checkpoint["job"])
-    spec, expected = checkpoint_evidence(training, directory / "collected", receipt)
-    expected["source_plan_sha256"] = pre["plan_sha256"]
+    if checkpoint["mode"] == "retained":
+        from v27a_retained import retained_evidence
+
+        spec, expected = retained_evidence(repo, checkpoint["job"])
+    else:
+        spec, expected = checkpoint_evidence(training, directory / "collected", receipt)
+        expected["source_plan_sha256"] = pre["plan_sha256"]
     if checkpoint != expected:
         raise ValueError("Standalone A152 names a different collected checkpoint")
     if "g1_matched_public" in plan:
@@ -220,7 +225,7 @@ def score(repo, job, root, evaluation_bundle, output, parent_score=None):
         if parent_score is None:
             raise ValueError("Final A152 requires its exact matched parent score")
         result.update(
-            mode="continuation", sources_seen=plan["g1_checkpoint"]["sources_seen"],
+            mode=plan["g1_checkpoint"]["mode"], sources_seen=plan["g1_checkpoint"]["sources_seen"],
             g1_checkpoint=plan["g1_checkpoint"],
             g1_matched_public=plan["g1_matched_public"],
         )
