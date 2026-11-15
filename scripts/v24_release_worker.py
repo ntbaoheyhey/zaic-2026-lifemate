@@ -177,6 +177,14 @@ def qualification_release(plan, inputs, source, temp):
     current = json.loads((source / "release.json").read_text())
     prior_root = pinned_file(inputs, "release.json", prior_pin).parent
     prior = json.loads((prior_root / "release.json").read_text())
+    if plan.get("policy") == "v26-B":
+        from v26_release_weights import materialize
+
+        if (current.get("status") != "qualification"
+                or current.get("source_commit") != plan["source_commit"]
+                or current.get("weights_export_sha256") != prior_pin):
+            raise ValueError("Require the registered v26 source and model binding")
+        return materialize(source, prior_root, Path(temp) / "release", prior_pin)
     unchanged = ("models", "base_model", "checkpoint_spec_sha256", "reference_public_sha256",
                  "qualification_panel", "controller", "packages", "tooling_packages",
                  "watchdog_seconds", "internal_seconds", "context_limit")
@@ -241,7 +249,8 @@ def main():
     parser.add_argument("--source", type=Path, required=True)
     args = parser.parse_args()
     plan = json.loads(args.plan.read_text())
-    if (plan["authorization"] != "USER-APPROVED v24-B" or plan["training"] is not False
+    if (plan["authorization"] not in {"USER-APPROVED v24-B", "USER-APPROVED v26-B"}
+            or plan["training"] is not False
             or plan["mode"] not in {"merge", "p50", "p30", "notebook", "paired"}):
         raise ValueError("Require an authorized inference-only packaging job")
     import torch
