@@ -11,7 +11,7 @@ from v22_assets import expand_assets, externalize
 from v22_jobs import seal
 from v26a_a152_worker import validate
 from v26a_kaggle import current_review, sealed
-from v26a_measure import digest, evaluation_asset
+from v26a_measure import OVERLAYS, digest, evaluation_asset
 from v26a_training_plan import load, sha
 
 from lifemate.run_io import atomic_json
@@ -98,6 +98,54 @@ def matched_parent_gate(child, parent, expected_parent_job):
     return {"verdict": "PASS" if delta >= -1.0 else "FAIL",
             "delta": delta, "value": child["value"], "parent_value": parent["value"],
             "parent_job": parent["job"], "samples": 152}
+
+
+def parent_score_record(report):
+    """Normalize D's retained score format without rounding or changing policy."""
+    measured = report["at_50"]
+    if (measured.get("samples") != 152 or measured.get("watchdog") != 50
+            or not math.isfinite(measured["value"])
+            or not 0 <= measured["value"] <= 100
+            or report["score"] != measured["value"]):
+        raise ValueError("Require the complete unchanged 50-second parent score")
+    return {
+        "job": report["job"], "status": "MEASURED", "samples": 152,
+        "value": measured["value"],
+        "stack": {k: report["spec"][k] for k in (
+            "controller", "alpha", "asr_sha256", "base_sha256",
+            "evaluation_manifest_sha256",
+        )},
+    }
+
+
+def checked_parent_score(repo, plan, report):
+    """Bind D's reference report to its complete raw collection and child source."""
+    from v26a_score import checked_collection
+
+    repo = Path(repo)
+    if report["job"] != plan["g1_matched_parent_job"]:
+        raise ValueError("Parent report names another reference job")
+    directory = repo / "outputs/kaggle" / report["job"]
+    checked_collection(directory / "collected", report["job"])
+    pre = load(directory / "launch/cpu-preflight.json")
+    parent = load(directory / "launch/plan.local.json")
+    provenance = load(directory / "collected/input-provenance.json")
+    overlays = report["source_overlay_sha256"]
+    if (
+        sha(directory / "launch/plan.local.json") != pre["plan_sha256"]
+        or sha(directory / "collected/collection.json") != report["collection_sha256"]
+        or report["spec"] != pre["checkpoint_spec"]
+        or provenance["spec"] != report["spec"]
+        or provenance["job"] != report["job"]
+        or provenance["pins"] != parent["pins"]
+        or load(directory / "collected/wall-result.json")["exit_code"] != 0
+        or overlays != pre["source_overlay_sha256"]
+        or set(overlays) != set(OVERLAYS)
+        or any(plan["pins"].get(n) != pin or parent["pins"].get(n) != pin
+               for n, pin in overlays.items())
+    ):
+        raise ValueError("Matched parent report differs from its raw stack binding")
+    return parent_score_record(report)
 
 
 def prepare(repo, public_launch, evaluation_plan, asset, output, parent_job):
