@@ -186,6 +186,41 @@ def bind_public_inputs(plan, input_manifests):
     return bindings
 
 
+def bind_mid_a152(repo, plan, training_launch):
+    """Measure the collected mid adapter with its original date-only stack."""
+    from v26a_kaggle import current_review, sealed
+    from v26a_public import bind_checkpoint, checkpoint_evidence
+    from v26a_score import checked_collection
+
+    training_launch = Path(training_launch)
+    parent, pre, _ = sealed(training_launch)
+    controller = "src/lifemate/grounding_controller.py"
+    if (
+        parent.get("mode") != "mid"
+        or plan["v26_flags"] != flags_for("date")
+        or plan["pins"][controller] != parent["pins"][controller]
+    ):
+        raise ValueError("Mid A152 requires the original date-only controller")
+    current_review(repo, parent)
+    collected = training_launch.parent / "collected"
+    receipt = checked_collection(collected, parent["job"])
+    spec, checkpoint = checkpoint_evidence(parent, collected, receipt)
+    checkpoint["source_plan_sha256"] = pre["plan_sha256"]
+    requested = json.loads(base64.b64decode(plan["files"]["spec.json"]))
+    plan, selected = bind_checkpoint(
+        plan,
+        spec,
+        checkpoint,
+        parent["g1_review"],
+        flags_for("date"),
+        requested["controller"]["max_recovery_calls"],
+    )
+    if selected != spec:
+        raise ValueError("Mid A152 must preserve its exact training evaluation spec")
+    plan["g1_measurement"] = "date_only_A152"
+    return plan, selected
+
+
 def prepare(
     repo,
     source,
@@ -198,6 +233,7 @@ def prepare(
     evaluation_directory_path=None,
     max_recovery_calls=3,
     input_manifests=None,
+    training_launch=None,
 ):
     repo, source, output = map(Path, (repo, source, output))
     if output.exists():
@@ -206,6 +242,10 @@ def prepare(
     job = output.parent.name
     plan = revised_public(original, source, variant, job, max_recovery_calls)
     spec = json.loads(base64.b64decode(plan["files"]["spec.json"]))
+    if training_launch is not None:
+        if panel != "A152" or variant != "date":
+            raise ValueError("Standalone G1 checkpoint measurement is date-only A152")
+        plan, spec = bind_mid_a152(repo, plan, training_launch)
     if panel == "public":
         bindings = bind_public_inputs(plan, input_manifests)
         pre = seal_public(
@@ -231,6 +271,11 @@ def prepare(
         files[name] = base64.b64encode(
             (Path(__file__).with_name("v26a_a152_worker.py")).read_bytes()
         ).decode()
+        checkpoint_fields = {
+            k: plan[k]
+            for k in ("g1_checkpoint", "g1_review", "g1_measurement")
+            if k in plan
+        }
         plan = {
             "job": job,
             "authorization": "USER-APPROVED v26-A A3",
@@ -245,6 +290,7 @@ def prepare(
             "final_states_uploaded": False,
             "files": files,
             "pins": {n: digest(base64.b64decode(raw)) for n, raw in files.items()},
+            **checkpoint_fields,
         }
         from v26a_a152_worker import validate
 
@@ -280,6 +326,7 @@ def main():
     )
     p.add_argument("--panel", choices=("public", "A152"), required=True)
     p.add_argument("--evaluation-plan", type=Path)
+    p.add_argument("--training-launch", type=Path)
     p.add_argument("--asset", type=Path)
     p.add_argument("--evaluation-directory-path", type=Path)
     p.add_argument("--input-manifests", type=Path, nargs="+")

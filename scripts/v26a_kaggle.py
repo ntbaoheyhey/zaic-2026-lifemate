@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import copy
 import hashlib
 import json
@@ -111,11 +112,37 @@ def sealed(launch):
     return plan, pre, files
 
 
+def validate_g1_a152(plan):
+    """Keep the mandated date-only probe distinct from D's public freeze."""
+    spec = json.loads(base64.b64decode(plan["files"]["spec.json"]))
+    flags = {
+        "recover_empty_search": False,
+        "date_table": True,
+        "untranslated_fallback": False,
+    }
+    if (
+        plan.get("g1_measurement") != "date_only_A152"
+        or plan.get("training") is not False
+        or plan.get("promotion") is not False
+        or plan.get("samples") != 152
+        or plan.get("hard_wall_seconds") != 5400
+        or plan.get("mode") == "public-audio"
+        or "paired_shard" in plan
+        or "g1-evaluation/manifest.json" not in plan["pins"]
+        or plan.get("v26_flags") != flags
+        or any(spec["controller"].get(k) is not v for k, v in flags.items())
+        or plan["g1_checkpoint"]["mode"] != "mid"
+    ):
+        raise ValueError("Require the exact standalone G1 mid date-only A152 probe")
+
+
 def current_review(repo, plan):
     """Re-read C's final verdict before each staging and GPU admission."""
     if not plan["training"] and "g1_checkpoint" not in plan:
         return
-    if not plan["training"]:
+    if not plan["training"] and "g1_measurement" in plan:
+        validate_g1_a152(plan)
+    elif not plan["training"]:
         freeze = load(Path(repo) / "outputs/handoff/v22/D2B.json").get(
             "controller_freeze"
         )
