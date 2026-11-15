@@ -99,6 +99,8 @@ class ConfigSourceStagingTests(unittest.TestCase):
         self.assertEqual(staged.count('COPY ["Dockerfile", "Dockerfile"]'), 1)
         self.assertNotIn("ln -s", staged)
         self.assertIn("chmod 755 /code/predict.sh /code/start_jupyter.sh", staged)
+        runtime_copies = staged.split("WORKDIR /code\n", 1)[1]
+        self.assertIn("COPY release.json runtime-requirements.txt ./", runtime_copies)
         self.assertEqual(result["source_sha256"]["Dockerfile"], digest(output / "Dockerfile"))
 
     def test_qualified_sealed_or_already_configured_inputs_remain_untouched(self):

@@ -22,7 +22,7 @@ RUN python -m pip install --no-cache-dir --only-binary=:all: -r runtime-requirem
 WORKDIR /code
 COPY package/ package/
 COPY ["Dockerfile", "Dockerfile"]
-COPY release.json ./
+COPY release.json runtime-requirements.txt ./
 COPY predict.sh start_jupyter.sh predict_notebook.ipynb README.md ./
 COPY training_code/ training_code/
 COPY qualification/ qualification/
