@@ -119,7 +119,15 @@ def verify_release(directory, *, structure_only=False, qualification_only=False)
     return release
 
 
-def select_rows(layout, root, release, limit, qualification_only, qualification_shard=None):
+def select_rows(
+    layout,
+    root,
+    release,
+    limit,
+    qualification_only,
+    qualification_shard=None,
+    production=False,
+):
     if qualification_only and "qualification_panel" in release:
         rows = visible_rows(layout, root, release_input=True)
         rows = select_panel(rows, release, layout["split"], limit, qualification_shard)
@@ -127,7 +135,9 @@ def select_rows(layout, root, release, limit, qualification_only, qualification_
         return rows, ids_hash
     if qualification_shard is not None:
         raise ValueError("Qualification shards require a full public634 contract")
-    rows = visible_rows(layout, root, limit=limit, release_input=True)
+    rows = visible_rows(
+        layout, root, limit=limit, release_input=True, production=production
+    )
     ids_hash = hashlib.sha256("\n".join(r["id"] for r in rows).encode()).hexdigest()
     if qualification_only and (
         layout["split"] != "public_test"
@@ -150,7 +160,12 @@ class ReleaseSession:
 
     def load(self):
         """Load models outside every sample's clock, as in the official notebook."""
-        self.watchdog.start()
+        try:
+            self.watchdog.start()
+        except Exception as error:
+            if not self.selection.get("production"):
+                raise
+            print(json.dumps({"model_load_error": type(error).__name__}), flush=True)
         result = {"model_load_seconds": list(self.watchdog.load_seconds)}
         print(json.dumps(result), flush=True)
         return result
@@ -166,13 +181,15 @@ class ReleaseSession:
             if self.rows is None:
                 self.read_samples()
             with ReleaseStore(
-                self.output, self.metadata, self.rows, include_time=include_time
+                self.output,
+                self.metadata,
+                self.rows,
+                include_time=include_time,
+                production=self.selection.get("production", False),
             ) as store:
                 for index, row in enumerate(self.rows):
                     if index < len(store.completed):
                         continue
-                    if self.watchdog.process is None:
-                        self.load()
                     outcome = self.watchdog.run(row, store.attempts / f"{index:06d}")
                     store.append(outcome)
                     print(
@@ -243,11 +260,14 @@ def prepare_session(
     release = verify_release(
         directory, structure_only=structure_only, qualification_only=qualification_only
     )
-    output = Path(output).resolve()
+    # Resolve the containing directory, never follow an existing output symlink.
+    output = Path(output).absolute()
+    output = output.parent.resolve() / output.name
     input_directory = Path(input_directory).resolve()
     if output.is_relative_to(input_directory):
         raise ValueError("Output must be outside the supplied input")
-    layout = input_layout(input_directory, split)
+    production = not (qualification_only or structure_only or cpu_smoke)
+    layout = input_layout(input_directory, split, production=production)
     root = runtime_root(layout, output.parent / ".runtime-input")
     selection = {
         "layout": layout,
@@ -256,6 +276,7 @@ def prepare_session(
         "limit": (limit or 3) if structure_only else limit,
         "qualification_only": qualification_only,
         "qualification_shard": qualification_shard,
+        "production": production,
     }
     if structure_only:
         rows, _ = select_rows(**selection)
@@ -273,7 +294,11 @@ def prepare_session(
     selected = release_selection(directory, release)
     config = selected["controller"]
     config.update(timeout=seconds, soft_deadline_seconds=internal_seconds)
-    if qualification_only and qualification_watchdog == 50 and "qualification_panel" not in release:
+    if (
+        qualification_only
+        and qualification_watchdog == 50
+        and "qualification_panel" not in release
+    ):
         raise ValueError("P50 requires the frozen complete public634 contract")
     if cpu_smoke:
         if not math.isfinite(cpu_watchdog) or not 30 < cpu_watchdog <= 14400:
@@ -326,14 +351,16 @@ def main():
         "--release", type=Path, default=Path(__file__).resolve().parents[2]
     )
     parser.add_argument(
-        "--input", type=Path, default=os.environ.get("LIFEMATE_DATA_ROOT")
+        "--input", type=Path, default=os.environ.get("LIFEMATE_DATA_ROOT", "/data")
     )
     parser.add_argument("--output", type=Path, default=Path("/result/submission.jsonl"))
     parser.add_argument("--split", choices=("train", "public_test", "private_test"))
     parser.add_argument("--limit", type=int)
     parser.add_argument("--structure-only", action="store_true")
     parser.add_argument("--qualification-only", action="store_true")
-    parser.add_argument("--qualification-watchdog", type=int, choices=(30, 50), default=30)
+    parser.add_argument(
+        "--qualification-watchdog", type=int, choices=(30, 50), default=30
+    )
     parser.add_argument("--qualification-shard", type=int, choices=(0, 1))
     parser.add_argument("--cpu-smoke", action="store_true")
     parser.add_argument("--cpu-watchdog", type=float, default=7200)

@@ -106,10 +106,25 @@ class ReleaseWatchdog(HardWatchdog):
         self.cleanup_seconds = min(1.5, seconds * 0.05)
         self.work_seconds = seconds - self.cleanup_seconds
         self.environment_factory = environment_factory
+        self.worker_starts = 0
+        self.max_worker_restarts = 3
 
     def start(self):
         if self.process is not None:
             return
+        if self.worker_starts > self.max_worker_restarts:
+            raise RuntimeError("Release worker restart limit reached")
+        if self.worker_starts:
+            print(
+                json.dumps(
+                    {
+                        "worker_restart": self.worker_starts,
+                        "limit": self.max_worker_restarts,
+                    }
+                ),
+                flush=True,
+            )
+        self.worker_starts += 1
         context = multiprocessing.get_context("spawn")
         self.connection, child = context.Pipe()
         self.process = context.Process(
@@ -127,6 +142,9 @@ class ReleaseWatchdog(HardWatchdog):
                     + ready.get("error_type", "unknown")
                 )
             self.load_seconds.append(ready["load_seconds"])
+            print(
+                json.dumps({"model_load_seconds": list(self.load_seconds)}), flush=True
+            )
         except BaseException:
             self.close()
             raise
@@ -135,25 +153,43 @@ class ReleaseWatchdog(HardWatchdog):
         directory = Path(directory)
         if directory.exists():
             raise FileExistsError("Never repeat a durable sample attempt")
-        self.start()
+        startup_error = None
+        try:
+            self.start()
+        except Exception as error:  # noqa: BLE001 -- isolate unavailable model startup
+            startup_error = type(error).__name__
+            print(
+                json.dumps(
+                    {
+                        "model_start_error": startup_error,
+                        "worker_starts": self.worker_starts,
+                    }
+                ),
+                flush=True,
+            )
         directory.mkdir(parents=True)
         atomic_json(directory / "input.json", row)
         started = time.monotonic()
         env, result, reason = None, None, None
+        last_prediction, pending_call = None, False
 
         def expired(*_):
             raise SampleDeadline()
 
         def snapshot(pending=False):
+            nonlocal last_prediction, pending_call
             value = {
                 "id": row["id"],
                 "tool_calls": env.get_tool_calls(),
                 "state_hash": env.get_state_hash(),
             }
+            if not value["state_hash"]:
+                raise ValueError("Official ToolEnv returned an empty state hash")
             atomic_json(
                 directory / "environment.json",
                 {"prediction": value, "pending": pending},
             )
+            last_prediction, pending_call = copy.deepcopy(value), pending
             return value
 
         previous = signal.signal(signal.SIGALRM, expired)
@@ -161,6 +197,8 @@ class ReleaseWatchdog(HardWatchdog):
         try:
             env = self.environment_factory(row["id"])
             snapshot()
+            if startup_error is not None:
+                raise RuntimeError("Model unavailable after bounded startup")
             self.connection.send(row)
             while True:
                 if not self.connection.poll(
@@ -168,8 +206,15 @@ class ReleaseWatchdog(HardWatchdog):
                 ):
                     raise SampleDeadline()
                 message = self.connection.recv()
+                if not isinstance(message, dict):
+                    raise TypeError("Malformed model worker message")
                 if "result" in message:
                     result = message["result"]
+                    if not isinstance(result, dict) or not isinstance(
+                        result.get("trace", {}), dict
+                    ):
+                        result = None
+                        raise TypeError("Malformed model worker result")
                     if "error_type" in result:
                         reason = "worker_error"
                     break
@@ -195,6 +240,12 @@ class ReleaseWatchdog(HardWatchdog):
             reason = "hard_timeout"
         except (EOFError, BrokenPipeError, OSError):
             reason = "worker_exit"
+        except Exception as error:  # noqa: BLE001 -- preserve this sample's own environment
+            reason = "model_unavailable" if startup_error else "sample_error"
+            print(
+                json.dumps({"sample_error": type(error).__name__, "id": row["id"]}),
+                flush=True,
+            )
         except BaseException:
             self.close()
             raise
@@ -205,13 +256,27 @@ class ReleaseWatchdog(HardWatchdog):
                 signal.setitimer(signal.ITIMER_REAL, *previous_timer)
         if reason:
             self.close()
-        if env is None:
-            raise RuntimeError(
-                "ToolEnv did not initialize; no state hash can be invented"
+        try:
+            if env is None:
+                raise RuntimeError("ToolEnv did not initialize")
+            prediction = snapshot()
+        except Exception as error:  # noqa: BLE001 -- continue the remaining samples
+            reason = reason or "environment_snapshot_error"
+            self.close()
+            # Reuse only a confirmed snapshot with no subsequent in-flight call.
+            # An unavailable state stays unknown; never invent a state hash.
+            prediction = (
+                last_prediction
+                if last_prediction is not None and not pending_call
+                else {"id": row["id"], "tool_calls": [], "state_hash": ""}
             )
-        prediction = snapshot()
-        if not prediction["state_hash"]:
-            raise ValueError("Official ToolEnv returned an empty state hash")
+            print(
+                json.dumps(
+                    {"environment_error": type(error).__name__, "id": row["id"]}
+                ),
+                flush=True,
+            )
+        state_known = bool(prediction["state_hash"])
         trace = copy.deepcopy((result or {}).get("trace", {}))
         trace.update(
             id=row["id"],
@@ -221,10 +286,10 @@ class ReleaseWatchdog(HardWatchdog):
             cleanup_reserve_seconds=self.cleanup_seconds,
             watchdog_kind="spawn-process-sigkill",
             watchdog_fired=reason == "hard_timeout",
-            state_hash_known=True,
-            actual_calls_complete=True,
-            pending_tool_call=None,
-            tool_completion_known=True,
+            state_hash_known=state_known,
+            actual_calls_complete=state_known,
+            pending_tool_call=pending_call if not state_known else None,
+            tool_completion_known=state_known,
             environment_owner="parent",
         )
         if reason:
@@ -246,12 +311,13 @@ class ReleaseStore:
     is never silently replayed against a fresh environment.
     """
 
-    def __init__(self, output, metadata, rows, *, include_time=False):
+    def __init__(self, output, metadata, rows, *, include_time=False, production=False):
         self.output = Path(output)
         self.meta_path = self.output.with_suffix(".run.json")
         self.attempts = self.output.with_suffix(".watchdog")
         self.metadata = dict(metadata)
         self.include_time = include_time
+        self.production = production
         if include_time:
             self.metadata["output_time_unit"] = "milliseconds"
         self.rows = rows
@@ -267,8 +333,31 @@ class ReleaseStore:
                 if json.loads(self.meta_path.read_text()) != self.metadata:
                     raise ValueError("Resume input, selection or release changed")
             else:
-                if self.output.exists() or self.attempts.exists():
-                    raise ValueError("Orphan release output lacks provenance")
+                orphaned = (
+                    self.output.exists()
+                    or self.output.is_symlink()
+                    or self.attempts.exists()
+                )
+                if orphaned:
+                    if not self.production:
+                        raise ValueError("Orphan release output lacks provenance")
+                    suffix = ".preexisting-" + str(time.time_ns())
+                    for path in (
+                        self.output,
+                        self.attempts,
+                        self.output.with_suffix(".traces.jsonl"),
+                    ):
+                        if path.exists() or path.is_symlink():
+                            path.rename(path.with_name(path.name + suffix))
+                    print(
+                        json.dumps(
+                            {
+                                "preserved_orphan_output": self.output.name,
+                                "suffix": suffix,
+                            }
+                        ),
+                        flush=True,
+                    )
                 atomic_json(self.meta_path, self.metadata)
             self.attempts.mkdir(exist_ok=True)
             for index, row in enumerate(self.rows):
@@ -295,7 +384,12 @@ class ReleaseStore:
         pred, trace = outcome["prediction"], outcome["trace"]
         if pred.get("id") != expected or trace.get("id") != expected:
             raise ValueError("Completed results must be an ordered input prefix")
-        if set(pred) != {"id", "tool_calls", "state_hash"} or not pred["state_hash"]:
+        unknown_production_state = (
+            self.production and trace.get("state_hash_known") is False
+        )
+        if set(pred) != {"id", "tool_calls", "state_hash"} or (
+            not pred["state_hash"] and not unknown_production_state
+        ):
             raise ValueError("Completed output lacks official state or fields")
         if self.include_time:
             seconds = trace.get("elapsed_seconds")
@@ -335,12 +429,17 @@ class ReleaseStore:
         # derived stream once; __enter__ repairs either stream after a torn write.
         prediction = outcome["prediction"]
         if self.include_time:
-            prediction = {**prediction, "time": int(outcome["trace"]["elapsed_seconds"] * 1000)}
+            prediction = {
+                **prediction,
+                "time": int(outcome["trace"]["elapsed_seconds"] * 1000),
+            }
         for record, path in (
             (prediction, self.output),
             (outcome["trace"], self.output.with_suffix(".traces.jsonl")),
         ):
-            payload = (json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n").encode()
+            payload = (
+                json.dumps(record, ensure_ascii=False, allow_nan=False) + "\n"
+            ).encode()
             with path.open("ab") as stream:
                 stream.write(payload)
                 stream.flush()

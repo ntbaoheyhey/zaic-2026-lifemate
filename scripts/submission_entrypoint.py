@@ -63,7 +63,7 @@ BOOLEAN_FLAGS = (
 )
 
 
-def input_layout(directory, split=None):
+def input_layout(directory, split=None, *, production=False):
     directory = Path(directory).resolve()
     if split is not None and split not in SPLITS:
         raise ValueError("Unsupported input split")
@@ -76,6 +76,13 @@ def input_layout(directory, split=None):
                 and (folder / "zaic_tools/__init__.py").is_file()
             ):
                 candidates.append((name, folder, flat))
+    if production and split is None and candidates:
+        priority = {
+            name: index
+            for index, name in enumerate(("private_test", "public_test", "train"))
+        }
+        candidates.sort(key=lambda item: (priority[item[0]], item[2]))
+        candidates = candidates[:1]
     if len(candidates) != 1:
         raise ValueError(
             "Input layout is absent or ambiguous; choose one split explicitly"

@@ -101,7 +101,7 @@ def verify_release(directory, *, weights=True, qualification_only=False):
     return release, spec
 
 
-def visible_rows(layout, root, *, limit=None, release_input=False):
+def visible_rows(layout, root, *, limit=None, release_input=False, production=False):
     if release_input:
         with Path(layout["input"]).open() as stream:
             rows = [json.loads(line) for line in stream if line.strip()]
@@ -109,10 +109,31 @@ def visible_rows(layout, root, *, limit=None, release_input=False):
         rows = read_jsonl(layout["input"])
     ids = [row["id"] for row in rows]
     if (not release_input and (not ids or len(ids) != len(set(ids)))) or any(
-        not isinstance(sid, str) or not re.fullmatch(r"[A-Za-z0-9_-]+", sid)
+        not isinstance(sid, str)
+        or not sid
+        or (
+            any(part in sid for part in ("/", "\\", "..", "\x00"))
+            if production
+            else not re.fullmatch(r"[A-Za-z0-9_-]+", sid)
+        )
         for sid in ids
     ):
         raise ValueError("Require distinct safe input identifiers")
+    if production:
+        rows = [
+            {k: row[k] for k in ("id", "context", "history", "audio") if k in row}
+            for row in rows
+        ]
+        for row in rows:
+            row["history"] = [
+                {
+                    k: v
+                    for k, v in turn.items()
+                    if k not in {"label", "final_state"}
+                    and not (turn.get("role") == "user" and k in {"text", "audio_text"})
+                }
+                for turn in row.get("history", [])
+            ]
     for row in rows:
         if set(row) - {"id", "context", "history", "audio"}:
             raise ValueError("Audio input contains supervision or unknown fields")
@@ -121,8 +142,11 @@ def visible_rows(layout, root, *, limit=None, release_input=False):
                 turn.get("role") == "user" and {"text", "audio_text"} & turn.keys()
             ):
                 raise ValueError("Historical speech must use audio without gold text")
-        for reference in audio_references(row):
-            audio_path(root, layout["split"], reference, require_file=not release_input)
+        if not production:
+            for reference in audio_references(row):
+                audio_path(
+                    root, layout["split"], reference, require_file=not release_input
+                )
     return rows if limit is None else rows[:limit]
 
 
