@@ -37,18 +37,33 @@ def load(path):
 
 
 def flags_for(variant):
-    if variant not in {"off", "recovery", "all"}:
+    if variant not in {"off", "recovery", "recovery-date", "all"}:
         raise ValueError("Unknown v26 controller arm")
-    return dict(zip(FLAGS, (variant != "off", variant == "all", variant == "all")))
+    return dict(
+        zip(
+            FLAGS,
+            (variant != "off", variant in {"recovery-date", "all"}, variant == "all"),
+        )
+    )
 
 
-def revised_public(original, source, variant, job, max_recovery_calls=3, stage="D3"):
+def revised_public(
+    original,
+    source,
+    variant,
+    job,
+    max_recovery_calls=3,
+    stage="D3",
+    public_wall_seconds=11520,
+):
     """Change only explicit controller flags and their pinned implementation."""
     if stage not in ("D3", "D4"):
         raise ValueError("Require the authorized D3 or D4 measurement stage")
     validate_plan(original)
     if type(max_recovery_calls) is not int or not 1 <= max_recovery_calls <= 3:
         raise ValueError("Recovery cap must be an integer from one to three")
+    if type(public_wall_seconds) is not int or not 0 < public_wall_seconds <= 11520:
+        raise ValueError("Public wall cap must be a positive integer at most 11520")
     plan = copy.deepcopy(original)
     spec = json.loads(base64.b64decode(plan["files"]["spec.json"], validate=True))
     if spec["alpha"] != 1 or any(spec["controller"].get(k) for k in FLAGS):
@@ -71,7 +86,7 @@ def revised_public(original, source, variant, job, max_recovery_calls=3, stage="
     plan["pins"]["reference.json"] = digest(raw)
     plan.update(
         job=job,
-        hard_wall_seconds=11520,
+        hard_wall_seconds=public_wall_seconds,
         v26_authorization=f"USER-APPROVED v26-D {stage}",
         v26_flags=flags,
         v26_input_binding={
@@ -131,13 +146,16 @@ def prepare(
     max_recovery_calls=3,
     input_manifests=None,
     stage="D3",
+    public_wall_seconds=11520,
 ):
     repo, source, output = map(Path, (repo, source, output))
     if output.exists():
         raise ValueError("Preserve the existing sealed measurement")
     original = load(original_path)
     job = output.parent.name
-    plan = revised_public(original, source, variant, job, max_recovery_calls, stage)
+    plan = revised_public(
+        original, source, variant, job, max_recovery_calls, stage, public_wall_seconds
+    )
     spec = json.loads(base64.b64decode(plan["files"]["spec.json"]))
     bindings = []
     if panel == "public":
@@ -227,13 +245,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for name in ("repo", "source", "original-path", "output"):
         p.add_argument("--" + name, type=Path, required=True)
-    p.add_argument("--variant", choices=("off", "recovery", "all"), required=True)
+    p.add_argument(
+        "--variant", choices=("off", "recovery", "recovery-date", "all"), required=True
+    )
     p.add_argument("--panel", choices=("public", "A152"), required=True)
     p.add_argument("--evaluation-plan", type=Path)
     p.add_argument("--asset", type=Path)
     p.add_argument("--max-recovery-calls", type=int, choices=(1, 2, 3), default=3)
     p.add_argument("--input-manifests", type=Path, nargs="+")
     p.add_argument("--stage", choices=("D3", "D4"), default="D3")
+    p.add_argument("--public-wall-seconds", type=int, default=11520)
     args = p.parse_args()
     if args.panel == "A152" and (args.evaluation_plan is None or args.asset is None):
         p.error("A152 requires the original evaluation plan and asset")

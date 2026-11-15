@@ -70,6 +70,7 @@ class MeasurementTests(unittest.TestCase):
             for variant, expected in (
                 ("off", (False, False, False)),
                 ("recovery", (True, False, False)),
+                ("recovery-date", (True, True, False)),
                 ("all", (True, True, True)),
             ):
                 result = revised_public(original, root, variant, "v26d-fixture")
@@ -111,6 +112,37 @@ class MeasurementTests(unittest.TestCase):
                 self.assertEqual(json.loads(raw)["controller"]["max_recovery_calls"], 1)
                 self.assertEqual(digest(raw), shard["pins"]["spec.json"])
             self.assertEqual(original, previous)
+
+    def test_shorter_public_wall_cap_preserves_sample_contract_on_both_shards(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            original = self.fixture(root)
+            default = revised_public(original, root, "recovery-date", "v26d-fixture")
+            shorter = revised_public(
+                original,
+                root,
+                "recovery-date",
+                "v26d-fixture",
+                public_wall_seconds=9000,
+            )
+            for before, after in (
+                (default, shorter),
+                (default["paired_shard"], shorter["paired_shard"]),
+            ):
+                self.assertEqual(after["hard_wall_seconds"], 9000)
+                self.assertEqual(after["files"], before["files"])
+                self.assertEqual(after["pins"], before["pins"])
+                after["hard_wall_seconds"] = before["hard_wall_seconds"]
+            self.assertEqual(default, shorter)
+            for seconds in (True, 0, -1, 11521, 9000.5):
+                with self.subTest(seconds=seconds), self.assertRaises(ValueError):
+                    revised_public(
+                        original,
+                        root,
+                        "recovery-date",
+                        "v26d-fixture",
+                        public_wall_seconds=seconds,
+                    )
 
     def test_second_round_stage_changes_authorization_only_on_both_shards(self):
         with tempfile.TemporaryDirectory() as tmp:
