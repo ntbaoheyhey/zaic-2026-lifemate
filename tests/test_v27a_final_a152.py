@@ -43,6 +43,22 @@ class FinalA152Tests(unittest.TestCase):
         self.assertEqual(matched_spec(plan, public, "plan-pin"),
                          {"adapter_sha256": {"weight": "fixed"}})
 
+    def test_only_exact_authorized_retained_middle_contract_is_accepted(self):
+        for change in ({}, {"sources_seen": 1080}, {"arm": "G1a"},
+                       {"retained_from_complete_sources": 2472}, {"mode": "continuation"}):
+            plan, public = self.fixture()
+            checkpoint = {"mode": "retained", "arm": "G1d", "sources_seen": 1440,
+                          "prefix": "fit/checkpoints/c00001440",
+                          "retained_from_complete_sources": 2600} | change
+            plan["g1_checkpoint"] = public["g1_checkpoint"] = checkpoint
+            with self.subTest(change=change):
+                if change:
+                    with self.assertRaises(ValueError):
+                        matched_spec(plan, public, "plan-pin")
+                else:
+                    self.assertEqual(matched_spec(plan, public, "plan-pin"),
+                                     {"adapter_sha256": {"weight": "fixed"}})
+
     def test_partial_checkpoint_and_changed_flags_or_freeze_are_rejected(self):
         plan, public = self.fixture()
         for field, value in (
