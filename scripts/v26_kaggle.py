@@ -18,6 +18,7 @@ from pathlib import Path
 from lifemate.run_io import atomic_json
 
 OWNED = frozenset({"acc4", "acc6", "acc17", "acc14", "acc16"})
+V27_OWNED = frozenset(f"acc{i}" for i in range(1, 22) if i != 13)
 LIGHT = r"^(?:input-provenance|wall-result)[.]json$|^(?:install)[.]log$|^p[01]/(?:public|A152)(?:[.](?:traces|run))?[.]jsonl?$|^p[01]/(?:public|A152)[.]log$"
 
 
@@ -290,12 +291,29 @@ def stage_input(repo, api, metadata, principals, owner, plan, launch, files):
 
 
 def push(
-    repo, account, api, metadata, principals, owner, plan, pre, launch, kernel, deadline
+    repo,
+    account,
+    api,
+    metadata,
+    principals,
+    owner,
+    plan,
+    pre,
+    launch,
+    kernel,
+    deadline,
+    *,
+    session="V26D",
 ):
+    owned = V27_OWNED if session == "V27" else OWNED
+    if (
+        session not in {"V26D", "V27"}
+        or account not in owned
+        or (launch / "push-attempt.json").exists()
+    ):
+        raise ValueError("Account is not owned or push already attempted")
     from kaggle_claims import edit_claims, live_admission
 
-    if account not in OWNED or (launch / "push-attempt.json").exists():
-        raise ValueError("Account is not owned or push already attempted")
     with edit_claims(
         repo / "outputs/handoff/kaggle-claims.json",
         timeout=30,
@@ -307,7 +325,7 @@ def push(
             api,
             metadata,
             document,
-            "V26D",
+            session,
             account,
             pre["estimate_hours"],
             next_deadline=deadline,
@@ -317,7 +335,7 @@ def push(
         stamp = datetime.now().astimezone()
         claim = {
             "job": plan["job"],
-            "session": "V26D",
+            "session": session,
             "account": account,
             "kernel_slug": kernel["id"],
             "status": "claimed",
@@ -402,8 +420,8 @@ def collect(repo, job, api):
     path = repo / "outputs/handoff/kaggle-claims.json"
     claim = next(c for c in load(path)["claims"] if c["job"] == job)
     if (
-        claim["session"] != "V26D"
-        or claim["account"] not in OWNED
+        claim["session"] not in {"V26D", "V27"}
+        or claim["account"] not in (V27_OWNED if claim["session"] == "V27" else OWNED)
         or not re.fullmatch(r"v26d-[a-z0-9-]+", job)
     ):
         raise ValueError("Only this lane's v26 jobs may be collected")
@@ -486,9 +504,11 @@ def main():
     for name in ("repo", "operations-source"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--original-launch", type=Path)
+    p.add_argument("--session", choices=("V26D", "V27"), default="V26D")
     p.add_argument("--deadline", default="2026-11-15T10:00:00+07:00")
     args = p.parse_args()
-    if args.account not in OWNED or not re.fullmatch(r"v26d-[a-z0-9-]+", args.job):
+    owned = V27_OWNED if args.session == "V27" else OWNED
+    if args.account not in owned or not re.fullmatch(r"v26d-[a-z0-9-]+", args.job):
         p.error("Require a v26 D account and job")
     repo = args.repo.resolve()
     sys.path[:0] = [
@@ -569,6 +589,7 @@ def main():
             launch,
             kernel,
             args.deadline,
+            session=args.session,
         )
     print(json.dumps(result), flush=True)
 

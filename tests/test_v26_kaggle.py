@@ -11,6 +11,7 @@ from v26_kaggle import (
     LIGHT,
     OWNED,
     original_kernel_metadata,
+    push,
     read_asr_dependency,
     sealed,
 )
@@ -19,6 +20,31 @@ from lifemate.run_io import atomic_json
 
 
 class V26OperationTests(unittest.TestCase):
+    def test_v27_excluded_account_fails_before_claim_or_remote_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for account, session in (
+                ("acc13", "V27"),
+                ("acc20", "V26D"),
+                ("acc20", "V28"),
+            ):
+                with self.assertRaises(ValueError):
+                    push(
+                        root,
+                        account,
+                        None,
+                        None,
+                        None,
+                        None,
+                        {},
+                        {},
+                        root / "launch",
+                        {},
+                        None,
+                        session=session,
+                    )
+            self.assertFalse((root / "outputs/handoff/kaggle-claims.json").exists())
+
     def test_asr_source_read_keeps_original_when_available(self):
         read = Mock()
         with patch.dict(
