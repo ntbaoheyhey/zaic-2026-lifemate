@@ -19,6 +19,7 @@ from lifemate.run_io import atomic_json
 
 OWNED = frozenset(
     {
+        "acc1",
         "acc2",
         "acc3",
         "acc8",
@@ -54,6 +55,16 @@ def sha(path):
 def require_account(repo, account):
     if account not in OWNED:
         raise ValueError("Account is outside A's current allocation")
+    if account == "acc1":
+        path = Path(repo) / "outputs/handoff/v22/B2A.json"
+        released = load(path).get("released_to_A", []) if path.exists() else []
+        if not any(
+            row.get("account") == account
+            and row.get("status") == "RETURNED_TO_A"
+            and re.fullmatch(r"[0-9a-f]{64}", row.get("sealed_s1_sha256", ""))
+            for row in released
+        ):
+            raise ValueError("B has not returned acc1 after sealing S1")
     if account in {"acc5", "acc7", "acc9"} and account not in load(
         Path(repo) / "outputs/handoff/v22/D2A.json"
     ).get("released", []):
@@ -379,6 +390,7 @@ def push(
 ):
     from kaggle_claims import edit_claims, live_admission
 
+    require_account(repo, account)
     if account not in OWNED or (launch / "push-attempt.json").exists():
         raise ValueError("Account is not owned or push already attempted")
     current_review(repo, plan)

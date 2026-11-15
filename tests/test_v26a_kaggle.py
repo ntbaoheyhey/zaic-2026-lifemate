@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from v22_jobs import seal
-from v26a_kaggle import LIGHT, OWNED, require_account, sealed
+from v26a_kaggle import LIGHT, OWNED, push, require_account, sealed
 
 from lifemate.run_io import atomic_json
 
@@ -48,10 +48,31 @@ class V26OperationTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 sealed(launch)
 
+    def test_acc1_return_requires_current_explicit_release_after_s1_seal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "outputs/handoff/v22/B2A.json"
+            release = {"account": "acc1", "status": "RETURNED_TO_A"}
+            atomic_json(path, {"released_to_A": [release]})
+            with self.assertRaises(ValueError):
+                require_account(root, "acc1")
+            release["sealed_s1_sha256"] = "a" * 64
+            atomic_json(path, {"released_to_A": [release]})
+            require_account(root, "acc1")
+            for replacement in (
+                {**release, "status": "LOANED_TO_B"},
+                {**release, "account": "acc18"},
+                {**release, "sealed_s1_sha256": "invalid"},
+            ):
+                atomic_json(path, {"released_to_A": [replacement]})
+                with self.assertRaises(ValueError):
+                    require_account(root, "acc1")
+
     def test_collector_and_accounts_are_bounded(self):
         self.assertEqual(
             OWNED,
             {
+                "acc1",
                 "acc2",
                 "acc3",
                 "acc8",
@@ -81,6 +102,40 @@ class V26OperationTests(unittest.TestCase):
             "public-input/data/state.json",
         ):
             self.assertFalse(re.fullmatch(LIGHT, name), name)
+
+    def test_push_rechecks_return_before_claim_or_remote_calls(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / "outputs/handoff/v22/B2A.json"
+            atomic_json(
+                path,
+                {
+                    "released_to_A": [
+                        {
+                            "account": "acc1",
+                            "status": "RETURNED_TO_A",
+                            "sealed_s1_sha256": "a" * 64,
+                        }
+                    ]
+                },
+            )
+            require_account(root, "acc1")
+            atomic_json(path, {"released_to_A": []})
+            with self.assertRaisesRegex(ValueError, "B has not returned"):
+                push(
+                    root,
+                    "acc1",
+                    None,
+                    None,
+                    None,
+                    None,
+                    {},
+                    {},
+                    root / "launch",
+                    {},
+                    None,
+                )
+            self.assertFalse((root / "outputs/handoff/kaggle-claims.json").exists())
 
 
 if __name__ == "__main__":
