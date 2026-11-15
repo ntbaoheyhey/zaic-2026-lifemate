@@ -84,6 +84,10 @@ def standalone_checkpoint(repo, plan):
     expected["source_plan_sha256"] = pre["plan_sha256"]
     if checkpoint != expected:
         raise ValueError("Standalone A152 names a different collected checkpoint")
+    if "g1_matched_public" in plan:
+        from v27a_final_a152 import checked_public
+
+        spec = checked_public(repo, plan)
     return training, pre, spec
 
 
@@ -210,6 +214,20 @@ def score(repo, job, root, evaluation_bundle, output, parent_score=None):
                 )
             result["pilot_gate"] = pilot_gate(result, load(parent_score))
             result["parent_score_sha256"] = sha(parent_score)
+    elif separate is not None and "g1_matched_public" in plan:
+        from v27a_final_a152 import matched_parent_gate
+
+        if parent_score is None:
+            raise ValueError("Final A152 requires its exact matched parent score")
+        result.update(
+            mode="continuation", sources_seen=plan["g1_checkpoint"]["sources_seen"],
+            g1_checkpoint=plan["g1_checkpoint"],
+            g1_matched_public=plan["g1_matched_public"],
+        )
+        result["matched_parent_gate"] = matched_parent_gate(
+            result, load(parent_score), plan["g1_matched_parent_job"]
+        )
+        result["parent_score_sha256"] = sha(parent_score)
     elif separate is not None:
         if parent_score is None:
             raise ValueError("Mid A152 requires its locally scored date-only parent")

@@ -143,6 +143,30 @@ def validate_g1_a152(plan):
         raise ValueError("Require the exact standalone G1 mid date-only A152 probe")
 
 
+def same_g1_controller_contract(previous, current):
+    """Freeze bookkeeping may change while the measured G1 stack stays exact."""
+    def contract(record):
+        if not isinstance(record, dict) or record.get("status") in {
+            "FAIL", "NO-GO", "PENDING", "REVOKED", "CANCELLED"
+        } or record.get("revoked") is True:
+            return None
+        flags = record.get("flags", record.get("controller_flags", {}))
+        names = ("recover_empty_search", "date_table", "untranslated_fallback")
+        commit = record.get("commit", record.get("controller_commit"))
+        if (not isinstance(flags, dict)
+                or not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}", commit)
+                or record.get("controller_commit", commit) != commit
+                or any(type(flags.get(k)) is not bool for k in names)):
+            return None
+        cap = flags.get("max_recovery_calls", record.get("max_recovery_calls", 3))
+        if type(cap) is not int or cap not in (1, 2, 3):
+            return None
+        return commit, tuple(flags[k] for k in names), cap
+
+    before, after = contract(previous), contract(current)
+    return before is not None and before == after
+
+
 def current_review(repo, plan):
     """Re-read C's final verdict before each staging and GPU admission."""
     if not plan["training"] and "g1_checkpoint" not in plan:
@@ -158,7 +182,16 @@ def current_review(repo, plan):
         )
         pin = hashlib.sha256(json.dumps(freeze, sort_keys=True).encode()).hexdigest()
         if freeze is None or pin != plan.get("controller_freeze_sha256"):
-            raise ValueError("D's frozen controller changed after public preparation")
+            path = Path(repo) / "outputs/kaggle" / plan["job"] / "launch/cpu-preflight.json"
+            previous = load(path).get("controller_freeze") if path.exists() else None
+            previous_pin = hashlib.sha256(json.dumps(previous, sort_keys=True).encode()).hexdigest()
+            if (previous_pin != plan.get("controller_freeze_sha256")
+                    or not same_g1_controller_contract(previous, freeze)):
+                raise ValueError("D's frozen controller changed after public preparation")
+        if "g1_matched_public" in plan:
+            from v27a_final_a152 import checked_public
+
+            checked_public(repo, plan)
     from v26a_training_plan import approved_review, review_files
 
     arm = (
