@@ -173,6 +173,12 @@ def main():
                 help="Experimental native prompt: use current read evidence when needed",
             )
             p.add_argument("--batch-grounded-reads", action="store_true")
+            p.add_argument("--recover-empty-search", action="store_true")
+            p.add_argument("--date-table", action="store_true")
+            p.add_argument("--untranslated-fallback", action="store_true")
+            p.add_argument(
+                "--max-recovery-calls", type=int, choices=(1, 2, 3), default=3
+            )
         else:
             p.add_argument("--predictions", required=True)
             p.add_argument("--traces")
@@ -183,6 +189,10 @@ def main():
             or not 0 <= args.soft_deadline_seconds < args.timeout
         ):
             parser.error("--soft-deadline-seconds must be zero or below --timeout")
+        if (
+            args.recover_empty_search or args.date_table or args.untranslated_fallback
+        ) and args.controller != "native":
+            parser.error("Grounding controller flags support native only")
         if args.asr_aware_prompt and args.controller != "native":
             parser.error("--asr-aware-prompt supports --controller native only")
         if args.current_read_prompt and args.controller != "native":
@@ -487,6 +497,10 @@ def run_inference(args, rows, root, split_name, catalog, budget, transcripts, as
                 controller=args.controller,
                 ask_continues=getattr(args, "ask_continues", False),
                 recheck_empty_done=getattr(args, "recheck_empty_done", False),
+                recover_empty_search=getattr(args, "recover_empty_search", False),
+                date_table=getattr(args, "date_table", False),
+                untranslated_fallback=getattr(args, "untranslated_fallback", False),
+                max_recovery_calls=getattr(args, "max_recovery_calls", 3),
                 compact_tool_spec=getattr(args, "compact_tool_spec", False),
                 normalize_arguments=getattr(args, "normalize_arguments", False),
                 argument_repair_rules=argument_repair_rules,

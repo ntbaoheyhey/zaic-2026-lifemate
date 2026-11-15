@@ -43,6 +43,10 @@ def run_sample(
     failed_action_recheck=False,
     price_comparison_feedback=False,
     empty_read_review=False,
+    recover_empty_search=False,
+    date_table=False,
+    untranslated_fallback=False,
+    max_recovery_calls=3,
     record_grounding_prompt=False,
     calendar_reference_prompt=False,
     conditional_branch_prompt=False,
@@ -87,6 +91,12 @@ def run_sample(
         raise ValueError(
             "Visible ASR context requires live ASR and excludes environment context"
         )
+    if (
+        recover_empty_search or date_table or untranslated_fallback
+    ) and controller != "native":
+        raise ValueError("Grounding controller flags support native only")
+    if type(max_recovery_calls) is not int or not 1 <= max_recovery_calls <= 3:
+        raise ValueError("max_recovery_calls must be an integer from one to three")
     if visible_grounding and controller != "native":
         raise ValueError("Visible grounding supports native only")
     if contact_ambiguity_guard and controller != "native":
@@ -275,6 +285,13 @@ def run_sample(
             options["failed_action_recheck"] = True
         if price_comparison_feedback:
             options["price_comparison_feedback"] = True
+        if recover_empty_search:
+            options["recover_empty_search"] = True
+            options["max_recovery_calls"] = max_recovery_calls
+        if date_table:
+            options["date_table"] = True
+        if untranslated_fallback:
+            options["untranslated_fallback"] = True
         if empty_read_review:
             options["empty_read_review"] = True
         if record_grounding_prompt:

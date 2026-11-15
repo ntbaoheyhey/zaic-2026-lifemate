@@ -10,6 +10,8 @@ from pathlib import Path
 from unittest.mock import patch
 
 import v22_release_entrypoint as entry
+from test_grounding_controller import FixtureEnv, tool
+from v22_release_model import ReleaseSample
 from v26_release_config import CONFIG_PATH, FLAGS, configuration
 
 
@@ -136,6 +138,45 @@ class ConfiguredReleaseEntrypointTests(unittest.TestCase):
             entry.run(self.directory, self.root / "data", self.root / "out.jsonl",
                       qualification_only=True)
         watchdog.assert_not_called()
+
+    def test_config_controls_recovery_in_real_release_pipeline(self):
+        catalog = {"fixture.search": tool(
+            "fixture.search", {"query": {"type": "string"}},
+        )}
+        split = self.root / "public_test"
+        split.mkdir()
+        (split / "public_test_tools_catalog.json").write_text(json.dumps({
+            "apps": [{"tools": list(catalog.values())}],
+        }))
+        row = {
+            "id": "synthetic-recovery", "audio": "audio/request.wav", "history": [],
+            "context": {"installed_apps": {"fixture": {"tools": list(catalog)}}},
+        }
+        for enabled in (False, True):
+            with self.subTest(enabled=enabled):
+                flags = dict.fromkeys(FLAGS, False)
+                flags["recover_empty_search"] = enabled
+                self.bind(flags, max_recovery_calls=1)
+                selected = entry.release_selection(self.directory, self.release)
+                replies = iter(['<tool_call>' + json.dumps({
+                    "name": "fixture.search",
+                    "arguments": {"query": "violet emerald amber"},
+                }) + '</tool_call>', "Finished"])
+                sample = ReleaseSample({
+                    "root": str(self.root), "split": "public_test",
+                    "config": selected["controller"],
+                }, asr=lambda paths: ["synthetic request" for _ in paths],
+                    llm=lambda *args, replies=replies, **kwargs: next(replies))
+                env = FixtureEnv(catalog, lambda *_: {"ok": True, "items": []})
+                sample.sample_environment = lambda *_, env=env: env
+                result = sample(row, lambda *_: None)
+                calls = result["prediction"]["tool_calls"]
+                self.assertEqual(calls, env.get_tool_calls())
+                self.assertEqual(len(calls), 2 if enabled else 1, result["trace"])
+                self.assertEqual(calls[0]["arguments"]["query"], "violet emerald amber")
+                if enabled:
+                    self.assertEqual(calls[1]["arguments"]["query"], "violet emerald")
+                self.assertFalse(result["trace"]["execution_error"])
 
     def test_legacy_selection_keeps_the_exact_s1_controller_and_paths(self):
         release = copy.deepcopy(self.release)

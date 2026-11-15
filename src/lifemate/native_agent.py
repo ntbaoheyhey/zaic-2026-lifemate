@@ -20,6 +20,14 @@ from .baseline_agent import (
 )
 from .calendar_reference import calendar_reference
 from .conditional_branch import conditional_branch
+from .grounding_controller import (
+    empty_read_result,
+    list_lengths,
+    recovery_candidates,
+    recovery_messages,
+    render_date_table,
+    untranslated_note,
+)
 from .partial_capability import partial_capability
 from .referent_grounding import referent_grounding
 from .request_revision import request_revision
@@ -120,6 +128,7 @@ def build_messages(
     partial_capability_prompt=False,
     requested_optional_prompt=False,
     referent_grounding_prompt=False,
+    date_table=False,
 ):
     system = partial_capability(SYSTEM) if partial_capability_prompt else SYSTEM
     if requested_optional_prompt:
@@ -137,6 +146,7 @@ def build_messages(
             + ("\n" + SYSTEM_CURRENT_READ if current_read_prompt else "")
             + ("\n" + SYSTEM_RECORD_GROUNDING if record_grounding_prompt else "")
             + (calendar_reference(item) if calendar_reference_prompt else "")
+            + (render_date_table(item) if date_table else "")
             + (conditional_branch(item) if conditional_branch_prompt else "")
             + (request_revision(item) if request_revision_prompt else "")
             + (appliance_delay(item) if appliance_delay_prompt else "")
@@ -427,6 +437,10 @@ def run_agent(
     referent_grounding_prompt=False,
     phone_digit_grounding=False,
     payment_source_grounding=False,
+    recover_empty_search=False,
+    date_table=False,
+    untranslated_fallback=False,
+    max_recovery_calls=3,
 ):
     if (
         not isinstance(soft_stop_seconds, (int, float))
@@ -440,6 +454,8 @@ def run_agent(
         or min_generation_seconds < 0
     ):
         raise ValueError("min-generation-seconds must be finite and nonnegative")
+    if type(max_recovery_calls) is not int or not 1 <= max_recovery_calls <= 3:
+        raise ValueError("max_recovery_calls must be an integer from one to three")
     started = time.monotonic()
     if soft_deadline is not None and (
         not isinstance(soft_deadline, (int, float)) or not math.isfinite(soft_deadline)
@@ -522,6 +538,7 @@ def run_agent(
         partial_capability_prompt=partial_capability_prompt,
         requested_optional_prompt=requested_optional_prompt,
         referent_grounding_prompt=referent_grounding_prompt,
+        date_table=date_table,
     )
     evidence = set(
         evidence_strings({k: item[k] for k in ("request", "context", "history")})
@@ -536,6 +553,7 @@ def run_agent(
     payment_observations = []
     empty_read_reviewed = False
     completion_rechecked = False
+    recovery_count = 0
     for step in range(max_steps):
         turn_grounding = (
             tuple(grounding_sources) if grounding_sources is not None else ()
@@ -722,6 +740,7 @@ def run_agent(
             trace.append({**base_event, "final_text": True})
             break
         proposals, observations = [], []
+        recovery_origin = None
         arithmetic_facts = []
         empty_read_facts = []
         finish = False
@@ -948,6 +967,22 @@ def run_agent(
                     ),
                 }
             )
+            if untranslated_fallback:
+                note = untranslated_note(action, result)
+                if note:
+                    observations[-1]["content"] += "\n" + note
+                    event["controller_recovery"] = {
+                        "kind": "untranslated_fallback",
+                        "fired": False,
+                        "note_appended": True,
+                        "note": note,
+                    }
+            if recover_empty_search:
+                recovery_origin = (
+                    (copy.deepcopy(action), result)
+                    if catalog[name].get("kind") == "read"
+                    else None
+                )
             event.update(
                 {
                     "executed": action,
@@ -1001,12 +1036,128 @@ def run_agent(
                 {"role": "assistant", "content": preamble, "tool_calls": proposals}
             )
             messages.extend(observations)
+            if recovery_origin is not None:
+                original, recovery_result = recovery_origin
+                candidates = recovery_candidates(
+                    original, recovery_result, catalog, allowed
+                )
+                for recovery_index, candidate in enumerate(candidates):
+                    if not empty_read_result(recovery_result):
+                        break
+                    action = candidate["action"]
+                    name, args = action["name"], action["arguments"]
+                    recovery_event = {
+                        "step": step,
+                        "controller_recovery": {
+                            "kind": "recover_empty_search",
+                            "fired": False,
+                            "stage": candidate["stage"],
+                            "original_call": original,
+                            "attempt": recovery_index + 1,
+                        },
+                        "executed_call_count": len(env.get_tool_calls()),
+                    }
+                    remaining = min(deadline, completion_deadline) - time.monotonic()
+                    if recovery_count >= max_recovery_calls or len(
+                        env.get_tool_calls()
+                    ) >= min(max_calls, 10):
+                        trace.append(
+                            {
+                                **recovery_event,
+                                "not_executed": "recovery or call budget",
+                            }
+                        )
+                        break
+                    if remaining <= max(min_generation_seconds, 0.0):
+                        trace.append(
+                            {**recovery_event, "not_executed": "recovery deadline"}
+                        )
+                        break
+                    signature = (
+                        name,
+                        json.dumps(
+                            args,
+                            sort_keys=True,
+                            ensure_ascii=False,
+                            separators=(",", ":"),
+                            allow_nan=False,
+                        ),
+                    )
+                    if block_repeated_calls and signature in executed_signatures:
+                        trace.append(
+                            {**recovery_event, "not_executed": "repeated recovery call"}
+                        )
+                        continue
+                    validation = env.validate(name, args)
+                    if validation.get("ok") is not True:
+                        trace.append(
+                            {
+                                **recovery_event,
+                                "not_executed": "schema",
+                                "validation_error": validation.get("error"),
+                            }
+                        )
+                        break
+                    before = len(env.get_tool_calls())
+                    try:
+                        recovery_result = env.call(name, args)
+                    except Exception as error:  # noqa: BLE001 - preserve real call journal
+                        recovery_event["controller_recovery"]["fired"] = (
+                            len(env.get_tool_calls()) > before
+                        )
+                        trace.append(
+                            {
+                                **recovery_event,
+                                "error": f"{type(error).__name__}: {error}",
+                                "executed_call_count": len(env.get_tool_calls()),
+                            }
+                        )
+                        reason, finish = "tool_error", True
+                        break
+                    recovery_count += 1
+                    recovery_event["controller_recovery"].update(
+                        fired=True,
+                        produced_nonempty_list=any(list_lengths(recovery_result)),
+                    )
+                    if block_repeated_calls and len(env.get_tool_calls()) > before:
+                        executed_signatures.add(signature)
+                    messages.extend(
+                        recovery_messages(
+                            action, recovery_result, f"recovery_{step}_{recovery_index}"
+                        )
+                    )
+                    evidence.update(evidence_strings(recovery_result))
+                    if contact_ambiguity_guard:
+                        contact_observations.append((action, recovery_result))
+                    if appliance_ambiguity_guard:
+                        appliance_observations.append((action, recovery_result))
+                    if light_exception_guard:
+                        light_observations.append((action, recovery_result))
+                    if payment_source_grounding:
+                        payment_observations.append((action, recovery_result))
+                    if grounding_sources is not None:
+                        grounding_sources.append(
+                            (
+                                catalog[name].get("app", name.split(".")[0]),
+                                recovery_result,
+                            )
+                        )
+                    trace.append(
+                        {
+                            **recovery_event,
+                            "executed": action,
+                            "result": recovery_result,
+                            "executed_call_count": len(env.get_tool_calls()),
+                        }
+                    )
             for fact in arithmetic_facts:
                 messages.append({"role": "user", "content": fact})
             for fact in empty_read_facts:
                 messages.append({"role": "user", "content": fact})
             if ask_sent:
                 messages.append({"role": "user", "content": SYSTEM_ASK_CONTINUES})
+        if finish:
+            break
     elapsed = time.monotonic() - started
     return {"tool_calls": env.get_tool_calls(), "state_hash": env.get_state_hash()}, {
         "elapsed_seconds": round(elapsed, 4),
