@@ -1,0 +1,46 @@
+{
+  "session": "D",
+  "time": "2026-11-15T11:01:25.786291+07:00",
+  "job": "v26d-f4-a152-token-all-cap1-01",
+  "metric": "A152@50",
+  "value": 87.19098883572569,
+  "at_50": {
+    "value": 87.19098883572569,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "samples": 152,
+    "watchdog": 50
+  },
+  "at_30": {
+    "value": 82.58572567783095,
+    "timeouts": 8,
+    "execution_errors": 0,
+    "samples": 152,
+    "watchdog": 30
+  },
+  "control_job": "v26d-f4-a152-token-off-01",
+  "control_value": 88.19444444444446,
+  "A152_delta": -1.0034556087187667,
+  "A152_gate_pass": false,
+  "decision": "NO-GO; close conditional public without launching",
+  "controller_commit": "33feae611e8a8a04bd5261b3e944b77dc88ac4f0",
+  "flags": {
+    "recover_empty_search": true,
+    "date_table": true,
+    "untranslated_fallback": true
+  },
+  "max_recovery_calls": 1,
+  "source_config_control_binding": "PASS",
+  "report": "outputs/kaggle/v26d-f4-a152-token-all-cap1-01/A152.score.json",
+  "report_sha256": "37987bf1ebaf348fd908bbf88bb92b3cf046ecd1a0e8defd404817dece66cac9",
+  "collection_sha256": "6aafc2b8d8570107267ccaee67d4653564320b0494dbc33cf17c59e05d516cb3",
+  "C_rule_receipt": "outputs/handoff/v22/C/v26D-required-text-token-independent-review.json",
+  "C_rule_receipt_sha256": "3d73b9464a20e5e742c81c1a50372d2d76650644b03f54ac8221cc6d0f22b4c0",
+  "same_predictions_as_original_all_cap1": 151,
+  "comparison_samples": 152,
+  "public_job_closed_unlaunched": "v26d-f4-public-token-all-cap1-01",
+  "public_file": null,
+  "public_score": null,
+  "C_request": "Independently verify exact A152/source/control binding; do not round the -1.0034556087187667 drop into a pass.",
+  "C_review_due": "2026-11-15T11:16:25.786291+07:00"
+}
