@@ -171,6 +171,10 @@ def current_review(repo, plan):
     """Re-read C's final verdict before each staging and GPU admission."""
     if not plan["training"] and "g1_checkpoint" not in plan:
         return
+    if "g1_soup" in plan:
+        from v27a_soup import checked_soup
+
+        checked_soup(repo, plan)
     if not plan["training"] and "g1_measurement" in plan:
         from v22_assets import expand_assets
 
@@ -355,6 +359,28 @@ def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
         )
         datasets.append(dataset)
     kernels = [ref]
+    if "g1_soup" in plan:
+        from v27a_soup import checked_soup
+
+        second_plan, second = checked_soup(repo, plan)
+        second_claim = next(c for c in claims if c["job"] == second["job"])
+        if second_claim["status"] != "done" or second_claim["last_remote_status"] != "COMPLETE":
+            raise ValueError("Second soup checkpoint is not collected and complete")
+        second_ref = second_claim["kernel_slug"]
+        with api.build_kaggle_client() as client:
+            detail = metadata(client, {"kind": "kernels", "ref": second_ref})
+        if not detail["isPrivate"] or detail["currentVersionNumber"] != second_claim["notebook_version"]:
+            raise ValueError("Second soup checkpoint source changed")
+        destination = launch / "source-read/soup-checkpoint"
+        destination.mkdir(parents=True, exist_ok=True)
+        for name, expected in checkpoint_reads(second_plan, second).items():
+            paths, cursor = api.kernels_output(
+                second_ref + "/" + str(second_claim["notebook_version"]), str(destination),
+                file_pattern="^" + re.escape(name) + "$", quiet=True, force=False, page_size=100,
+            )
+            if cursor or not any(sha(p) == expected for p in paths):
+                raise ValueError("Pinned second soup checkpoint file read failed")
+        kernels.append(second_ref)
     if plan.get("resume"):
         resume = plan["resume"]
         prior = next(c for c in claims if c["job"] == resume["parent_job"])

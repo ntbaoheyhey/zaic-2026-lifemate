@@ -21,6 +21,8 @@ def matched_spec(plan, public, public_sha256, assets=None):
     """Require the same complete adapter and controller as the paired public."""
     if assets is not None:
         plan = expand_assets(plan, assets)
+    if plan.get("g1_soup") != public.get("g1_soup"):
+        raise ValueError("Matched A152 soup parents differ from public")
     binding = plan.get("g1_matched_public", {})
     if (
         binding.get("job") != public["job"]
@@ -181,6 +183,8 @@ def prepare(repo, public_launch, evaluation_plan, asset, output, parent_job):
             "g1_checkpoint", "g1_review", "controller_freeze_sha256", "v26_flags"
         )},
     }
+    if "g1_soup" in public:
+        plan["g1_soup"] = copy.deepcopy(public["g1_soup"])
     spec = matched_spec(plan, public, public_pre["plan_sha256"])
     if plan["pins"]["g1-evaluation/manifest.json"] != spec["evaluation_manifest_sha256"]:
         raise ValueError("Train A152 panel differs from the final model contract")
