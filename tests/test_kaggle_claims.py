@@ -134,6 +134,42 @@ class KaggleClaimTests(unittest.TestCase):
 
 
 class ConcurrentClaimTests(unittest.TestCase):
+    def test_v27_adopts_only_named_predecessors_without_weakening_quota(self):
+        def admitted():
+            return eligible_accounts(
+                self.document,
+                "V27",
+                {"acc3": 3.0},
+                {"acc3": self.observation},
+                concurrency_path=self.receipt,
+            )
+
+        for session in ("V26A", "V26B", "V26D", "V27"):
+            self.claim["session"] = session
+            self.assertEqual(admitted(), ["acc3"])
+        self.observation["gpu_hours_remaining"] = 5.999
+        self.assertEqual(admitted(), [])
+        self.observation["gpu_hours_remaining"] = 6.0
+        for session in ("V25D", "V26C", "other"):
+            self.claim["session"] = session
+            self.assertEqual(admitted(), [])
+        self.assertEqual(
+            eligible_accounts(
+                {"claims": []},
+                "V27",
+                {"acc13": 1},
+                {
+                    "acc13": {
+                        "gpu_verified": True,
+                        "inventory_idle": True,
+                        "gpu_hours_remaining": 30,
+                    }
+                },
+                concurrency_path=self.receipt,
+            ),
+            [],
+        )
+
     def setUp(self):
         self.folder = tempfile.TemporaryDirectory()
         self.addCleanup(self.folder.cleanup)
@@ -352,12 +388,20 @@ class ConcurrentClaimTests(unittest.TestCase):
         error = RuntimeError("rate limited")
         error.response = SimpleNamespace(status_code=429, headers={"Retry-After": "12"})
         api.kernels_status.side_effect = [
-            error, SimpleNamespace(status="RUNNING"), SimpleNamespace(status="RUNNING")
+            error,
+            SimpleNamespace(status="RUNNING"),
+            SimpleNamespace(status="RUNNING"),
         ]
         with patch("kaggle_claims.time.sleep") as sleep:
             result = live_admission(
-                api, metadata, self.document, "V24A", "acc3", 1,
-                next_deadline=deadline, concurrency_path=self.receipt,
+                api,
+                metadata,
+                self.document,
+                "V24A",
+                "acc3",
+                1,
+                next_deadline=deadline,
+                concurrency_path=self.receipt,
             )
         sleep.assert_called_once_with(12)
         self.assertEqual(result["inventory_gpu_jobs"], ["existing"])
@@ -373,8 +417,14 @@ class ConcurrentClaimTests(unittest.TestCase):
             api.kernels_status.side_effect = error
             with patch("kaggle_claims.time.sleep"), self.assertRaises(RuntimeError):
                 live_admission(
-                    api, metadata, self.document, "V24A", "acc3", 1,
-                    next_deadline=deadline, concurrency_path=self.receipt,
+                    api,
+                    metadata,
+                    self.document,
+                    "V24A",
+                    "acc3",
+                    1,
+                    next_deadline=deadline,
+                    concurrency_path=self.receipt,
                 )
             self.assertEqual(api.kernels_status.call_count, calls)
             api.quota_view.assert_not_called()

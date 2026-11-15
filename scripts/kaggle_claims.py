@@ -75,6 +75,13 @@ def _lane(session):
     return match[1] if match else session
 
 
+def owns_session(session, existing):
+    """V27 explicitly adopts only the three running predecessor sessions."""
+    if session == "V27":
+        return existing in {"V27", "V26A", "V26B", "V26D"}
+    return _lane(existing) == _lane(session)
+
+
 def _timestamp(value):
     if not isinstance(value, str):
         raise TypeError("An admission timestamp must be an ISO string")
@@ -136,6 +143,8 @@ def eligible_accounts(
         for c in document["claims"]
         if c.get("status") in {"unavailable", "reserved"}
     }
+    if session == "V27":
+        blocked.add("acc13")
     handoff = Path(concurrency_path).parent / "v22/A2D.json"
     if _lane(session) == "A" and handoff.exists():
         release = json.loads(handoff.read_text())
@@ -149,7 +158,7 @@ def eligible_accounts(
             if c["account"] == account and c.get("status") in BUSY
         ]
         if len(busy) >= limit or any(
-            _lane(c.get("session", "")) != _lane(session) for c in busy
+            not owns_session(session, c.get("session", "")) for c in busy
         ):
             continue
         evidence = observations.get(account, {})
@@ -253,8 +262,7 @@ def live_admission(
     page = 1
     while True:
         kernels = read(
-            api.kernels_list,
-            mine=True, page=page, page_size=100, sort_by="dateRun"
+            api.kernels_list, mine=True, page=page, page_size=100, sort_by="dateRun"
         )
         for kernel in kernels:
             ref = kernel.ref
@@ -303,7 +311,7 @@ def live_admission(
                     ]
                     if len(matches) != 1:
                         raise ValueError("Live GPU session has no unique active claim")
-                    if _lane(matches[0].get("session", "")) == _lane(session):
+                    if owns_session(session, matches[0].get("session", "")):
                         observe_remote_status(
                             matches[0], status, at=datetime.now().astimezone()
                         )
