@@ -28,3 +28,13 @@ no inference, weight or GPU qualification changes. Its continuation restores
 the original settings even on failure, then permits export/load/checksums and
 the C handoff only if the smoke passes. At this record's time the attempt is
 running: no verified tar, B11/B12 DONE, or independent C GO is claimed.
+
+The third attempt passed at 07:05 VN: all three original inputs completed
+without execution errors or timeouts, and the kit checked three lines with
+zero schema errors. Elapsed times were 579.963, 691.132 and 545.726 seconds.
+The original VM settings were restored at 07:05:43 and independently checked
+against both the settings file and live Docker memory. One PASS measurement
+and its exact smoke/restoration receipt hashes were recorded on the shared bus.
+The previous failed evidence remains unchanged. The existing continuation has
+advanced to export; archive integrity, same-image reload, checksums and the
+independent C tar verdict remain separate gates.
