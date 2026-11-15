@@ -35,3 +35,28 @@ reattach this exact dossier with its supporting files and receipt copies, then
 revalidate the combined source. Full tests/Ruff, both required GPU proofs,
 production timing, notebook equality, image validation and C's exact-tar GO
 remain separate requirements.
+
+C independently approved this exact source preparation attachment at 09:50 VN.
+The addendum rehashes all 1,736 source files, confirms all 35 references resolve,
+and requires the four pinned receipt copies in every later attachment. It also
+corrects the original dossier's narrower reference-check claim while preserving
+the published dossier bytes. B verified the exact report, context and intake
+hashes; `outputs/release/v26-s2-pre/f4-dossier-C-go-intake.json` records acceptance.
+This approval covers source/provenance preparation only.
+
+B also verified D's scored CN-4 reference: 634 unique samples, F4-c6188 alpha1,
+unchanged WPL all5036 epoch4, recovery enabled with a three-call cap, date table
+and untranslated fallback disabled. The reported score is 55.62 at a research
+watchdog of 50 seconds; its score source is the user's report in D's chat.
+The file SHA256 is
+`d21f75e008baa7c99d6357a029349f54740f82ef464e16cf9dde7ca17955dabd`.
+The score, handoff and independent review receipts agree, and all five recorded
+controller source blobs match commit
+`453ae9f1f3cafd4485cefbbfa2f75db458786f77`.
+
+`outputs/release/v26-s2-pre/cn4-reference-intake.json` retains this candidate for
+later Proof 2. D has not frozen the controller or selected final defaults. The
+research timing counts of 45 samples over 27.5 seconds and 28 over 30 seconds
+are not production P30 measurements. D's paused work remains untouched. Final
+integration must use the actual frozen source, defaults and selected reference;
+no B GPU proof, image qualification or new DONE file is implied.
