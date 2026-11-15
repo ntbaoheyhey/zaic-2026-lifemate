@@ -141,7 +141,10 @@ def current_review(repo, plan):
     if not plan["training"] and "g1_checkpoint" not in plan:
         return
     if not plan["training"] and "g1_measurement" in plan:
-        validate_g1_a152(plan)
+        from v22_assets import expand_assets
+
+        assets = Path(repo) / "outputs/kaggle" / plan["job"] / "shared-assets"
+        validate_g1_a152(expand_assets(plan, assets))
     elif not plan["training"]:
         freeze = load(Path(repo) / "outputs/handoff/v22/D2B.json").get(
             "controller_freeze"

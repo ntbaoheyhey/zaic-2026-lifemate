@@ -2,14 +2,18 @@
 
 import base64
 import copy
+import hashlib
 import json
 import shutil
 import unittest
+import zlib
 from unittest.mock import patch
 
 import test_v26a_measure as measure_tests
 import test_v26a_public as public_tests
-from v26a_kaggle import current_review, validate_g1_a152
+from v22_assets import externalize
+from v22_jobs import seal
+from v26a_kaggle import current_review, sealed, validate_g1_a152
 from v26a_measure import bind_mid_a152, flags_for, revised_public
 from v26a_public import checkpoint_evidence
 from v26a_public_results import checkpoint_a152
@@ -85,8 +89,63 @@ class MidA152Tests(unittest.TestCase):
         plan.update(
             training=False, promotion=False, samples=152, hard_wall_seconds=5400
         )
-        plan["pins"]["g1-evaluation/manifest.json"] = "visible-input"
+        name = "g1-evaluation/manifest.json"
+        plan["files"][name], plan["pins"][name] = measure_tests.encoded({})
         return plan, spec
+
+    def sealed_probe(self):
+        plan, _ = self.probe()
+        plan["g1_review"].update(
+            arm="G1a", training_sha256="mix", arms_report_sha256="approved-report"
+        )
+        directory = self.root / "outputs/kaggle" / plan["job"]
+        packed = externalize(plan, directory / "shared-assets")
+        launch = directory / "launch"
+        pre = seal(packed, b"# Synthetic probe worker", launch)
+        pre.update(panel="A152", passed=True)
+        atomic_json(launch / "cpu-preflight.json", pre)
+        return sealed(launch)[0], directory / "shared-assets"
+
+    def test_externalized_sealed_probe_reaches_current_C_review_without_mutation(self):
+        plan, _ = self.sealed_probe()
+        before = copy.deepcopy(plan)
+        self.assertNotIn("spec.json", plan["files"])
+        report = self.root / "review.json"
+        atomic_json(report, {})
+        with (
+            patch("v26a_training_plan.review_files", return_value=({}, {}, report)),
+            patch(
+                "v26a_training_plan.approved_review", return_value=plan["g1_review"]
+            ) as review,
+        ):
+            current_review(self.root, plan)
+            review.assert_called_once()
+        self.assertEqual(plan, before)
+        with (
+            patch(
+                "v26a_training_plan.review_files", side_effect=ValueError("C revoked")
+            ),
+            self.assertRaisesRegex(ValueError, "C revoked"),
+        ):
+            current_review(self.root, plan)
+
+    def test_externalized_probe_rejects_changed_archive_and_inner_spec_pins(self):
+        plan, assets = self.sealed_probe()
+        asset = next(a for a in plan["external_assets"] if "evaluation" in a["name"])
+        path = assets / asset["name"]
+        raw = path.read_bytes()
+        path.write_bytes(raw + b"changed")
+        with self.assertRaisesRegex(ValueError, "asset differs from its pin"):
+            current_review(self.root, plan)
+        entries = json.loads(zlib.decompress(raw))
+        spec = json.loads(base64.b64decode(entries["spec.json"]))
+        spec["controller"]["date_table"] = False
+        entries["spec.json"] = measure_tests.encoded(spec)[0]
+        replacement = zlib.compress(json.dumps(entries).encode())
+        path.write_bytes(replacement)
+        asset["sha256"] = hashlib.sha256(replacement).hexdigest()
+        with self.assertRaisesRegex(ValueError, "file differs from its sealed pin"):
+            current_review(self.root, plan)
 
     def test_mid_evaluation_binds_saved_weights_and_preserves_the_date_only_spec(self):
         plan, spec = self.probe()
