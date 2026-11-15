@@ -384,10 +384,13 @@ def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
     if plan.get("resume"):
         resume = plan["resume"]
         prior = next(c for c in claims if c["job"] == resume["parent_job"])
+        from v27a_timecap import checked_recovery
+
+        recovery = checked_recovery(repo, plan, prior)
         if (
             prior["session"] not in {"V26A", "V27"}
-            or prior["status"] != "done"
-            or prior["last_remote_status"] != "COMPLETE"
+            or (not recovery and (prior["status"] != "done"
+                                  or prior["last_remote_status"] != "COMPLETE"))
         ):
             raise ValueError("The G1 resume source is not complete and collected")
         resume_ref = prior["kernel_slug"]

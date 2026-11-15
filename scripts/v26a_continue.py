@@ -40,7 +40,7 @@ def cpu_offload_runtime(plan, source):
     return result
 
 
-def resume_plan(parent, collected, job, pilot, baseline, mode, cap_hours):
+def resume_plan(parent, collected, job, pilot, baseline, mode, cap_hours, *, timecap_recovery=False):
     """Preserve data order, optimizer/RNG position and the cumulative wall cap."""
     gate = pilot_gate(pilot, baseline)
     if (
@@ -60,8 +60,15 @@ def resume_plan(parent, collected, job, pilot, baseline, mode, cap_hours):
     collected = Path(collected)
     wall = load(collected / "wall-result.json")
     finished = load(collected / "fit/training-finished.json")
+    recovery = None
+    if timecap_recovery:
+        from v27a_timecap import timecap_evidence
+
+        if job != "v26a-g1e-final-02" or mode != "continuation":
+            raise ValueError("Require the authorized G1e recovery job")
+        recovery = timecap_evidence(parent, collected)
     if (
-        wall["exit_code"] != 0
+        (wall["exit_code"] != 0 and recovery is None)
         or not math.isfinite(wall["elapsed_seconds"])
         or wall["elapsed_seconds"] < 0
         or finished["state"].get("nonfinite_loss")
@@ -76,6 +83,8 @@ def resume_plan(parent, collected, job, pilot, baseline, mode, cap_hours):
     plan.pop("stop_at_sources", None)
     if mode == "mid":
         plan["stop_at_sources"] = 1440
+    if recovery is not None:
+        plan.update(v27_timecap_recovery=recovery, defer_a152=True)
     return plan
 
 
@@ -88,6 +97,7 @@ def prepare(
     mode="continuation",
     cap_hours=11,
     source=None,
+    timecap_recovery=False,
 ):
     repo, parent_launch, pilot_score, parent_score, output = map(
         Path, (repo, parent_launch, pilot_score, parent_score, output)
@@ -99,7 +109,13 @@ def prepare(
         raise ValueError("Only a G1 training job can supply an exact resume")
     current_review(repo, parent)
     collected = parent_launch.parent / "collected"
-    collection = checked_collection(collected, parent["job"])
+    if timecap_recovery:
+        from v27a_timecap import timecap_evidence
+
+        timecap_evidence(parent, collected)
+        collection = load(collected / "collection.json")
+    else:
+        collection = checked_collection(collected, parent["job"])
     pilot, baseline = load(pilot_score), load(parent_score)
     pilot_root = repo / "outputs/kaggle" / pilot["job"]
     pilot_collection = pilot_root / "collected"
@@ -131,11 +147,23 @@ def prepare(
     if parent["mode"] == "pilot" and pilot["plan_sha256"] != prior["plan_sha256"]:
         raise ValueError("The first checkpoint gate belongs to a different plan")
     plan = resume_plan(
-        parent, collected, output.parent.name, pilot, baseline, mode, cap_hours
+        parent, collected, output.parent.name, pilot, baseline, mode, cap_hours,
+        timecap_recovery=timecap_recovery,
     )
     expanded = expand_assets(plan, parent_launch.parent / "shared-assets")
     assets = output.parent / "shared-assets"
-    if source is not None:
+    worker = (parent_launch / "input/v22-worker.py").read_bytes()
+    if timecap_recovery:
+        if source is None:
+            raise ValueError("Recovery requires the tested worker source")
+        worker_path = Path(source) / "scripts/v26a_training_worker.py"
+        worker = worker_path.read_bytes()
+        name = "scripts/v26a_training_worker.py"
+        expanded["files"][name] = base64.b64encode(worker).decode()
+        expanded["pins"][name] = sha(worker_path)
+        validate(expanded)
+        plan = externalize(expanded, assets)
+    elif source is not None:
         expanded = cpu_offload_runtime(expanded, source)
         validate(expanded)
         plan = externalize(expanded, assets)
@@ -147,7 +175,7 @@ def prepare(
                 parent_launch.parent / "shared-assets" / asset["name"],
                 assets / asset["name"],
             )
-    pre = seal(plan, (parent_launch / "input/v22-worker.py").read_bytes(), output)
+    pre = seal(plan, worker, output)
     pre.update(
         passed=True,
         panel="G1_TRAIN",
@@ -178,6 +206,7 @@ def main():
     p.add_argument("--mode", choices=("mid", "continuation"), default="continuation")
     p.add_argument("--cap-hours", type=float, default=11)
     p.add_argument("--source", type=Path, help="Trainer source for CPU tensor offload")
+    p.add_argument("--timecap-recovery", action="store_true")
     print(json.dumps(prepare(**vars(p.parse_args()))))
 
 
