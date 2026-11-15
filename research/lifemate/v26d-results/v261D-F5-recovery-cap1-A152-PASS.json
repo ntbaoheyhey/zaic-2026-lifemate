@@ -1,0 +1,47 @@
+{
+  "session": "D",
+  "time": "2026-11-15T11:25:28.005525+07:00",
+  "job": "v26d-f5-a152-recovery-cap1-01",
+  "metric": "A152@50",
+  "value": 89.69369446343131,
+  "at_50": {
+    "value": 89.69369446343131,
+    "timeouts": 0,
+    "execution_errors": 0,
+    "samples": 152,
+    "watchdog": 50
+  },
+  "at_30": {
+    "value": 85.74632604237868,
+    "timeouts": 6,
+    "execution_errors": 0,
+    "samples": 152,
+    "watchdog": 30
+  },
+  "control_job": "v26d-f5-a152-off-01",
+  "control_value": 89.2152255639098,
+  "A152_delta": 0.4784688995215163,
+  "A152_gate_pass": true,
+  "decision": "A152 gate PASS; matching cap1 public and independent C completed-result review still required",
+  "controller_commit": "453ae9f1f3cafd4485cefbbfa2f75db458786f77",
+  "flags": {
+    "recover_empty_search": true,
+    "date_table": false,
+    "untranslated_fallback": false
+  },
+  "max_recovery_calls": 1,
+  "source_config_control_binding": "PASS",
+  "report": "outputs/kaggle/v26d-f5-a152-recovery-cap1-01/A152.score.json",
+  "report_sha256": "8596bd97955ef211f644f778614a51b513c87d0b8f7ffaf5eb09d93dc2821e14",
+  "collection_sha256": "7213665a38fef8d5a6e8c6b40eef72ba1dd31ab2572e57caab7950caa8c55d07",
+  "C_rule_receipt": "outputs/handoff/v22/C/v26D-D1-independent-review.json",
+  "C_rule_receipt_sha256": "9782d492b734515aaec688dfde388ffca230c6f2c429bd209956b2f972365570",
+  "cap3_A152_value": 89.69369446343131,
+  "delta_vs_cap3": 0.0,
+  "public_job": "v26d-f5-public-recovery-cap1-01",
+  "public_file": null,
+  "public_score": null,
+  "delivery_GO": false,
+  "C_request": "Independently verify this completed original-source F5 recovery cap1 A152 and exact F5-off control. No public timing or delivery approval inferred.",
+  "C_review_due": "2026-11-15T11:40:28.005525+07:00"
+}
