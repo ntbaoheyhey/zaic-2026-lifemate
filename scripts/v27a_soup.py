@@ -1,4 +1,4 @@
-"""Bind the approved uniform G1 soups to two separately checked final models."""
+"""Bind approved G1 soups to two independently checked same-init checkpoints."""
 from __future__ import annotations
 
 import base64
@@ -32,7 +32,7 @@ def checked_soup(repo, plan):
     binding = plan["g1_soup"]
     if set(binding) != {"parents"} or len(binding["parents"]) != 2:
         raise ValueError("Require exactly two checked soup parents")
-    parents, specs, inits = [], [], []
+    parents, specs, inits, checkpoints = [], [], [], []
     for record in binding["parents"]:
         launch = repo / "outputs/kaggle" / record["job"] / "launch"
         parent, pre, _ = sealed(launch)
@@ -43,13 +43,27 @@ def checked_soup(repo, plan):
         check_path = repo / record["checker"]
         check = load(check_path)
         if (sha(check_path) != record["checker_sha256"] or check["verdict"] != "GO"
-                or check["binding"] != checkpoint or checkpoint["mode"] != "continuation"
-                or checkpoint["sources_seen"] != 2600):
-            raise ValueError("Soup checkpoint lost its independent final binding GO")
+                or check["binding"] != checkpoint):
+            raise ValueError("Soup checkpoint lost its independent binding GO")
         training, _, _ = sealed(repo / "outputs/kaggle" / checkpoint["job"] / "launch")
         inits.append(training["init_spec"])
         parents.append(parent)
+        checkpoints.append(checkpoint)
         specs.append(json.loads(base64.b64decode(parent["files"]["spec.json"])))
+    finals = all(c["mode"] == "continuation" and c["sources_seen"] == 2600
+                 for c in checkpoints)
+    first, final = (checkpoints if checkpoints[0]["mode"] == "pilot"
+                    else list(reversed(checkpoints)))
+    g1d_first_final = (
+        first.get("arm") == final.get("arm") == "G1d"
+        and first["mode"] == "pilot" and first["sources_seen"] == 360
+        and final["mode"] == "continuation" and final["sources_seen"] == 2600
+        and first.get("pilot_gate", {}).get("verdict") == "PASS"
+        and first.get("pilot_gate", {}).get("sources_seen") == 360
+        and first.get("pilot_gate", {}).get("job") == first["job"]
+    )
+    if not finals and not g1d_first_final:
+        raise ValueError("Require two G1 finals or the approved G1d first/final pair")
     if inits[0] != inits[1]:
         raise ValueError("Soup requires the exact same initialization")
     expected = combine(*specs)

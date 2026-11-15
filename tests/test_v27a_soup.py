@@ -75,6 +75,50 @@ class G1SoupTests(unittest.TestCase):
                         with self.assertRaises(ValueError):
                             checked_soup(root, plan)
 
+    def test_only_authorized_g1d_first_final_pair_uses_pilot_checkpoint(self):
+        for mutation in (None, "reverse", "arm", "count", "gate", "gate-job", "gate-count", "final-count"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                plan, plans = self.fixture(root)
+                first = plans["public-a"]["g1_checkpoint"]
+                final = plans["public-b"]["g1_checkpoint"]
+                first.update(arm="G1d", mode="pilot", sources_seen=360,
+                             pilot_gate={"verdict": "PASS", "job": "train-a", "sources_seen": 360})
+                final.update(arm="G1d")
+                if mutation == "arm":
+                    first["arm"] = "G1a"
+                elif mutation == "count":
+                    first["sources_seen"] = 284
+                elif mutation == "gate":
+                    first["pilot_gate"]["verdict"] = "FAIL"
+                elif mutation == "gate-job":
+                    first["pilot_gate"]["job"] = "different"
+                elif mutation == "gate-count":
+                    first["pilot_gate"]["sources_seen"] = 284
+                elif mutation == "final-count":
+                    final["sources_seen"] = 2520
+                plan["g1_checkpoint"] = copy.deepcopy(first)
+                for letter, checkpoint in (("a", first), ("b", final)):
+                    public = plans["public-" + letter]
+                    path = root / "outputs/kaggle" / public["job"] / "launch/plan.local.json"
+                    path.write_text(json.dumps(public))
+                    check = root / (letter + ".json")
+                    check.write_text(json.dumps({"verdict": "GO", "binding": checkpoint}))
+                    record = plan["g1_soup"]["parents"][0 if letter == "a" else 1]
+                    record.update(plan_sha256=sha(path), checker_sha256=sha(check))
+                if mutation == "reverse":
+                    plan["g1_soup"]["parents"].reverse()
+                    plan["g1_checkpoint"] = copy.deepcopy(final)
+                    plan["files"]["spec.json"] = base64.b64encode(json.dumps(combine(self.spec("train-b"), self.spec("train-a"))).encode()).decode()
+                def sealed(path, stored=plans):
+                    return stored[Path(path).parent.name], {"panel": "public"}, {}
+                with patch("v26a_kaggle.sealed", side_effect=sealed), patch("v26a_kaggle.current_review"), patch("v22_assets.expand_assets", side_effect=lambda p, _: p):
+                    if mutation in (None, "reverse"):
+                        self.assertEqual(checked_soup(root, plan)[1]["job"], "train-a" if mutation == "reverse" else "train-b")
+                    else:
+                        with self.assertRaises(ValueError):
+                            checked_soup(root, plan)
+
 
 if __name__ == "__main__":
     unittest.main()
