@@ -96,6 +96,7 @@ def validate(plan):
         raise ValueError(
             "The G1a mid segment must stop at its exact 1440-source checkpoint"
         )
+    evaluation_reserve(plan)
     for name, encoded in plan["files"].items():
         if Path(name).is_absolute() or ".." in Path(name).parts or "scoring" in name:
             raise ValueError(
@@ -120,6 +121,35 @@ def validate(plan):
                 for line in base64.b64decode(encoded).splitlines()
             ):
                 raise ValueError("Evaluation labels must remain on the scoring host")
+
+
+def evaluation_reserve(plan):
+    """Only the diagnosed late G1e recovery defers its redundant local probe."""
+    marker = plan.get("v27_timecap_recovery")
+    if not marker and plan.get("defer_a152", False) is False:
+        return 180 if plan["mode"] == "mid" else 4000
+    if (
+        not marker
+        or plan.get("defer_a152") is not True
+        or plan["job"] != "v26a-g1e-final-02"
+        or plan["mode"] != "continuation"
+        or plan["config"]["arm_name"] != "G1e"
+        or marker.get("kind") != "finite_segment_time_cap"
+        or marker.get("authorization") != "USER-APPROVED v27.6 R0 G1e recovery"
+        or marker.get("parent_job") != "v26a-g1e-final-01"
+        or marker.get("original_arm_cap_hours") != 14
+        or marker.get("sources_seen") != 2472
+        or marker.get("sources_remaining") != 128
+        or plan["resume"]["parent_job"] != marker["parent_job"]
+        or plan["resume"]["receipt_sha256"] != marker.get("resume_receipt_sha256")
+        or plan["resume"]["next_position"] != {"epoch": 0, "cursor": 2472, "sources_seen": 2472}
+        or marker.get("charged_seconds") != plan["config"].get("charged_seconds")
+        or not math.isclose(marker.get("remaining_seconds", -1),
+                            14 * 3600 - marker["charged_seconds"], abs_tol=0.000001)
+        or not 300 < plan["hard_wall_seconds"] <= min(4113, marker["remaining_seconds"])
+    ):
+        raise ValueError("Deferred A152 requires the bounded exact G1e time-cap recovery")
+    return 180
 
 
 def segment_eligible(result, mode):
@@ -252,7 +282,7 @@ def run(plan):
         else None
     )
     env = training_environment(stage)
-    remaining = deadline - time.monotonic() - (180 if plan["mode"] == "mid" else 4000)
+    remaining = deadline - time.monotonic() - evaluation_reserve(plan)
     if remaining <= 300:
         raise ValueError("Insufficient segment time after setup")
     command = [
@@ -296,7 +326,7 @@ def run(plan):
     checkpoint = Path(result["checkpoint"])
     selected = checkpoint_spec(config, checkpoint)
     atomic_json(output / "g1-spec.json", selected)
-    if plan["mode"] == "mid":
+    if plan["mode"] == "mid" or plan.get("defer_a152", False):
         return
     evaluation = {
         "training": str(checkpoint),
