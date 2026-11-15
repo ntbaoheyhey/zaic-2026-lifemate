@@ -11,6 +11,19 @@ from lifemate.run_io import atomic_json
 
 
 class V26OperationTests(unittest.TestCase):
+    def test_v27_explicit_ownership_keeps_excluded_account_and_legacy_guards(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for number in list(range(1, 13)) + list(range(14, 22)):
+                require_account(root, f"acc{number}", "V27")
+            for account in ("acc13", "acc22", "foreign"):
+                with self.assertRaises(ValueError):
+                    require_account(root, account, "V27")
+            with self.assertRaises(ValueError):
+                require_account(root, "acc14")
+            with self.assertRaises(ValueError):
+                require_account(root, "acc14", "V28")
+
     def test_account_loan_and_other_lanes_are_not_implicitly_available(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

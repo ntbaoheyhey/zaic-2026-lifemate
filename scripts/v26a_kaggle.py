@@ -34,6 +34,7 @@ OWNED = frozenset(
         "acc9",
     }
 )
+V27_OWNED = frozenset(f"acc{i}" for i in range(1, 22) if i != 13)
 LIGHT = (
     r"^(?:input-provenance|wall-result|g1-spec)[.]json$|^(?:install)[.]log$"
     r"|^p[01]/(?:public|A152)(?:[.](?:traces|run))?[.]jsonl?$"
@@ -53,7 +54,13 @@ def sha(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
-def require_account(repo, account):
+def require_account(repo, account, session="V26A"):
+    if session == "V27":
+        if account not in V27_OWNED:
+            raise ValueError("Account is outside V27 ownership")
+        return
+    if session != "V26A":
+        raise ValueError("Unsupported operation session")
     if account not in OWNED:
         raise ValueError("Account is outside A's current allocation")
     if account == "acc1":
@@ -319,7 +326,7 @@ def dependencies(repo, api, metadata, plan, pre, launch, original_launch):
         resume = plan["resume"]
         prior = next(c for c in claims if c["job"] == resume["parent_job"])
         if (
-            prior["session"] != "V26A"
+            prior["session"] not in {"V26A", "V27"}
             or prior["status"] != "done"
             or prior["last_remote_status"] != "COMPLETE"
         ):
@@ -416,12 +423,24 @@ def stage_input(repo, api, metadata, principals, owner, plan, launch, files):
 
 
 def push(
-    repo, account, api, metadata, principals, owner, plan, pre, launch, kernel, deadline
+    repo,
+    account,
+    api,
+    metadata,
+    principals,
+    owner,
+    plan,
+    pre,
+    launch,
+    kernel,
+    deadline,
+    *,
+    session="V26A",
 ):
     from kaggle_claims import edit_claims, live_admission
 
-    require_account(repo, account)
-    if account not in OWNED or (launch / "push-attempt.json").exists():
+    require_account(repo, account, session)
+    if (launch / "push-attempt.json").exists():
         raise ValueError("Account is not owned or push already attempted")
     current_review(repo, plan)
     if plan.get("finish_by"):
@@ -440,7 +459,7 @@ def push(
             api,
             metadata,
             document,
-            "V26A",
+            session,
             account,
             pre["estimate_hours"],
             next_deadline=deadline,
@@ -450,7 +469,7 @@ def push(
         stamp = datetime.now().astimezone()
         claim = {
             "job": plan["job"],
-            "session": "V26A",
+            "session": session,
             "account": account,
             "kernel_slug": kernel["id"],
             "status": "claimed",
@@ -568,8 +587,8 @@ def collect(repo, job, api):
     path = repo / "outputs/handoff/kaggle-claims.json"
     claim = next(c for c in load(path)["claims"] if c["job"] == job)
     if (
-        claim["session"] != "V26A"
-        or claim["account"] not in OWNED
+        claim["session"] not in {"V26A", "V27"}
+        or claim["account"] not in (V27_OWNED if claim["session"] == "V27" else OWNED)
         or not re.fullmatch(r"v26a-[a-z0-9-]+", job)
     ):
         raise ValueError("Only this lane's v26 jobs may be collected")
@@ -656,12 +675,13 @@ def main():
     for name in ("repo", "operations-source"):
         p.add_argument("--" + name, type=Path, required=True)
     p.add_argument("--original-launch", type=Path)
+    p.add_argument("--session", choices=("V26A", "V27"), default="V26A")
     p.add_argument("--deadline", default="2026-11-16T08:00:00+07:00")
     args = p.parse_args()
-    if args.account not in OWNED or not re.fullmatch(r"v26a-[a-z0-9-]+", args.job):
+    if not re.fullmatch(r"v26a-[a-z0-9-]+", args.job):
         p.error("Require a v26 A account and job")
     repo = args.repo.resolve()
-    require_account(repo, args.account)
+    require_account(repo, args.account, args.session)
     sys.path[:0] = [
         str(args.operations_source),
         str(repo / "outputs/kaggle/group-sharing-20261105-01"),
@@ -741,6 +761,7 @@ def main():
             launch,
             kernel,
             args.deadline,
+            session=args.session,
         )
     print(json.dumps(result), flush=True)
 
