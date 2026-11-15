@@ -7,7 +7,12 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
 
-from v22_evaluate import pending_panels, retained_checkpoints, selected_ids
+from v22_evaluate import (
+    checkpoint_spec,
+    pending_panels,
+    retained_checkpoints,
+    selected_ids,
+)
 from v22_prepare import evaluation_assets, selected_asr
 from v22_resume import locate_resume
 from v22_training import (
@@ -26,6 +31,36 @@ from lifemate.run_io import atomic_json
 
 
 class V22TrainingTests(unittest.TestCase):
+    def test_checkpoint_spec_reports_selected_checkpoint_skips(self):
+        config = {
+            "job": "selected-checkpoint",
+            "arm": {"datasets": {}},
+            "evaluation_spec": {"skipped_steps": 3, "controller": {}},
+        }
+        original = copy.deepcopy(config)
+        with tempfile.TemporaryDirectory() as temporary:
+            checkpoint = Path(temporary)
+            atomic_json(checkpoint / "input-provenance.json", {"source": "fixture"})
+            for skips in (0, 7):
+                with self.subTest(skips=skips):
+                    record = {
+                        "state": {"skips": skips},
+                        "adapter_sha256": {"adapter_config.json": "selected-pin"},
+                    }
+                    atomic_json(checkpoint / "training.json", record)
+                    before = (checkpoint / "training.json").read_bytes()
+                    spec = checkpoint_spec(config, checkpoint)
+                    self.assertEqual(spec["skipped_steps"], skips)
+                    self.assertEqual(spec["adapter_sha256"], record["adapter_sha256"])
+                    self.assertEqual(
+                        spec["checkpoint_record_sha256"],
+                        sha(checkpoint / "training.json"),
+                    )
+                    self.assertEqual(
+                        (checkpoint / "training.json").read_bytes(), before
+                    )
+        self.assertEqual(config, original)
+
     def test_selected_asr_replaces_metadata_and_pins_without_reading_weights(self):
         from v22_jobs import digest
         from v208_g1_eval_worker import stage_asr
