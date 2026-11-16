@@ -1,0 +1,71 @@
+{
+  "partition": "original-train-excluding-heldout-agent",
+  "samples": 931,
+  "no_call_sources": 73,
+  "call_required_sources": 858,
+  "dataset_sha256": "24c42c79fbe8db932fe9817d041c0d0ca422ac8177b413cc1be0cda1fd8941a8",
+  "heldout_ids_sha256": "7230e71de8107218a1c90411712fe3990753ffcbb3a01c951c16c88b20fb1876",
+  "models": {
+    "fast": {
+      "token_cap": 6144,
+      "pairs_sha256": "1c6ec8626d30c7a6b9116b1b6760fd5d440a70deea678e40d1e41331f361601c",
+      "groups": {
+        "asr": {
+          "pairs_before_cap": 178,
+          "pairs_kept": 119,
+          "sources_kept": 84,
+          "no_call_sources_kept": 51,
+          "call_required_sources_kept": 33,
+          "terminal_pairs": 80,
+          "true_no_call_pairs": 51,
+          "terminal_after_required_calls": 29,
+          "call_pairs": 39,
+          "only_terminal_call_required_sources": 0
+        },
+        "gold": {
+          "pairs_before_cap": 2272,
+          "pairs_kept": 925,
+          "sources_kept": 386,
+          "no_call_sources_kept": 51,
+          "call_required_sources_kept": 335,
+          "terminal_pairs": 314,
+          "true_no_call_pairs": 51,
+          "terminal_after_required_calls": 263,
+          "call_pairs": 611,
+          "only_terminal_call_required_sources": 0
+        }
+      }
+    },
+    "main": {
+      "token_cap": 8072,
+      "pairs_sha256": "1c6ec8626d30c7a6b9116b1b6760fd5d440a70deea678e40d1e41331f361601c",
+      "groups": {
+        "asr": {
+          "pairs_before_cap": 178,
+          "pairs_kept": 178,
+          "sources_kept": 121,
+          "no_call_sources_kept": 71,
+          "call_required_sources_kept": 50,
+          "terminal_pairs": 119,
+          "true_no_call_pairs": 71,
+          "terminal_after_required_calls": 48,
+          "call_pairs": 59,
+          "only_terminal_call_required_sources": 0
+        },
+        "gold": {
+          "pairs_before_cap": 2272,
+          "pairs_kept": 2272,
+          "sources_kept": 803,
+          "no_call_sources_kept": 71,
+          "call_required_sources_kept": 732,
+          "terminal_pairs": 733,
+          "true_no_call_pairs": 71,
+          "terminal_after_required_calls": 662,
+          "call_pairs": 1539,
+          "only_terminal_call_required_sources": 0
+        }
+      }
+    }
+  },
+  "note": "Sample-level no-call is distinct from terminal completions after tool calls. Training-only audit; no model inference or heldout quality measurement."
+}

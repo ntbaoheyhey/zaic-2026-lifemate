@@ -1,0 +1,61 @@
+{
+  "at": "2026-11-04T18:20:36+07:00",
+  "session": "R",
+  "checkpoint": "checkpoint-000200",
+  "quality_measured": false,
+  "smokes": [
+    {
+      "id": "v8-r-main-merge-s1-01",
+      "account": "acc8",
+      "status": "PASS",
+      "run_sha256": "0d3e1a506edf7a656e244d800a5d7dae11a34ed2a213f99f01c963579cba4dc3",
+      "platform": "kaggle",
+      "gpu": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "dtype": "torch.float16",
+      "gpu_hours_actual": 0.05,
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "transformers": "5.13.0",
+        "peft": "0.18.1",
+        "safetensors": "0.8.0"
+      }
+    },
+    {
+      "id": "v8-r-main-common-s2-01",
+      "account": "acc5",
+      "status": "PASS",
+      "run_sha256": "ed0934343612fb4107021f4ea8ac3f16793f07ccae14c7376263fa0dffa4c8a6",
+      "platform": "kaggle",
+      "gpu": [
+        "Tesla T4",
+        "Tesla T4"
+      ],
+      "dtype": "torch.float16",
+      "gpu_hours_actual": 0.08,
+      "versions": {
+        "torch": "2.11.0+cu130",
+        "packages": {
+          "transformers": "5.13.0",
+          "peft": "0.18.1",
+          "tokenizers": "0.22.2",
+          "safetensors": "0.8.0",
+          "bitsandbytes": "0.50.2"
+        },
+        "gpu_capabilities": [
+          [
+            7,
+            5
+          ],
+          [
+            7,
+            5
+          ]
+        ]
+      }
+    }
+  ],
+  "integration_fix": "Synchronize finalized Kaggle runtime in run.json and download-manifest.json conversion before handoff; new export fp16-02 preserves fp16-01 prepared snapshot."
+}

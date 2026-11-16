@@ -3,6 +3,8 @@ from __future__ import annotations
 import copy
 import time
 
+from .numerics import FiniteLogits, cuda_dtype
+from .prompt_render import render_chat
 from .telemetry import reset_metrics
 
 
@@ -58,11 +60,11 @@ class MLXBackend:
         from mlx_lm.models.cache import make_prompt_cache
 
         template_options = {} if tools is None else {"tools": tools}
-        prompt = self.tokenizer.apply_chat_template(
+        prompt = render_chat(
+            self.tokenizer,
             messages,
             tokenize=True,
             add_generation_prompt=True,
-            enable_thinking=False,
             **template_options,
         )
         if len(prompt) + max_tokens > self.context_limit:
@@ -74,11 +76,11 @@ class MLXBackend:
         if not prefix:
             self.prompt_cache = make_prompt_cache(self.model)
         self.last_prompt_tokens, self.last_cached_tokens = len(prompt), prefix
-        stable = self.tokenizer.apply_chat_template(
+        stable = render_chat(
+            self.tokenizer,
             messages,
             tokenize=True,
             add_generation_prompt=False,
-            enable_thinking=False,
             **template_options,
         )
         stable_length = self.stable_cache_boundary(prompt, stable)
@@ -143,7 +145,9 @@ class MLXBackend:
 
 
 class TransformersBackend:
-    def __init__(self, model, context_limit=16384):
+    def __init__(
+        self, model, context_limit=16384, cuda_attention="auto", precision="auto"
+    ):
         import torch
         from transformers import (
             AutoConfig,
@@ -160,7 +164,7 @@ class TransformersBackend:
         self.tokenizer = AutoTokenizer.from_pretrained(
             model, trust_remote_code=False, local_files_only=True
         )
-        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        dtype = cuda_dtype(torch, precision=precision)
         config = AutoConfig.from_pretrained(
             model, local_files_only=True, trust_remote_code=False
         )
@@ -169,19 +173,32 @@ class TransformersBackend:
             if config.model_type == "qwen3_5"
             else AutoModelForCausalLM
         )
+        from .cuda_attention import configure_attention
+
+        attention_options = configure_attention(cuda_attention)
         self.model = model_class.from_pretrained(
             model,
             torch_dtype=dtype,
+            **attention_options,
             device_map="auto",
             trust_remote_code=False,
             local_files_only=True,
         ).eval()
         self.context_limit = context_limit
+        self.prefix_cache = None
+
+    def start_sample(self):
+        if getattr(self, "prefix_cache", None) is not None:
+            self.prefix_cache.clear()
 
     def complete(self, messages, max_tokens, deadline, tools=None):
         reset_metrics(self)
         import torch
-        from transformers import StoppingCriteria, StoppingCriteriaList
+        from transformers import (
+            LogitsProcessorList,
+            StoppingCriteria,
+            StoppingCriteriaList,
+        )
 
         first_token_at = []
 
@@ -192,12 +209,13 @@ class TransformersBackend:
                 return time.monotonic() >= deadline
 
         template_options = {} if tools is None else {"tools": tools}
-        tokens = self.tokenizer.apply_chat_template(
+        tokens = render_chat(
+            self.tokenizer,
             messages,
             tokenize=True,
             add_generation_prompt=True,
             return_tensors="pt",
-            enable_thinking=False,
+            return_dict=False,
             **template_options,
         ).to(self.model.device)
         size = tokens.shape[-1]
@@ -207,17 +225,37 @@ class TransformersBackend:
                 f"Context budget exceeded: {size} + {max_tokens} > {self.context_limit}"
             )
         generated_at = time.monotonic()
+        eos = self.completion_eos_ids()
         with torch.inference_mode():
+            cache_options = {}
+            if getattr(self, "prefix_cache", None) is not None:
+                stable = render_chat(
+                    self.tokenizer,
+                    messages,
+                    tokenize=True,
+                    add_generation_prompt=False,
+                    return_dict=False,
+                    **template_options,
+                )
+                cache, reused = self.prefix_cache.prepare(
+                    self.model, tokens, stable, deadline
+                )
+                self.last_cached_tokens = reused
+                if cache is not None:
+                    cache_options["past_key_values"] = cache
             output = self.model.generate(
                 tokens,
                 max_new_tokens=max_tokens,
                 do_sample=False,
+                eos_token_id=eos or None,
                 stopping_criteria=StoppingCriteriaList([Deadline()]),
+                logits_processor=LogitsProcessorList(
+                    [FiniteLogits(), *getattr(self, "logits_processors", ())]
+                ),
+                **cache_options,
             )
         ended_at = time.monotonic()
         self.last_generated_tokens = output.shape[-1] - size
-        eos = self.model.generation_config.eos_token_id
-        eos = eos if isinstance(eos, list) else [eos]
         ended = bool(self.last_generated_tokens and int(output[0, -1]) in eos)
         self.last_finish_reason = (
             "stop"
@@ -232,18 +270,26 @@ class TransformersBackend:
         self.last_generate_seconds = ended_at - (
             first_token_at[0] if first_token_at else ended_at
         )
-        if time.monotonic() >= deadline:
+        if time.monotonic() >= deadline and not ended:
             raise TimeoutError("Local generation deadline exceeded")
         return self.decode_completion(
             output[0, size:].tolist(), native=tools is not None
         )
 
+    def completion_eos_ids(self):
+        # Some pinned checkpoints declare only end-of-text in the model config,
+        # while their chat tokenizer uses a different end-of-turn token. Stop at
+        # either boundary so generation cannot invent subsequent dialogue turns.
+        eos = self.model.generation_config.eos_token_id
+        values = list(eos) if isinstance(eos, (list, tuple)) else [eos]
+        values.append(getattr(self.tokenizer, "eos_token_id", None))
+        return list(dict.fromkeys(v for v in values if v is not None))
+
     def decode_completion(self, tokens, native=False):
         if not native:
             return self.tokenizer.decode(tokens, skip_special_tokens=True)
         tokens = list(tokens)
-        eos = self.model.generation_config.eos_token_id
-        eos = eos if isinstance(eos, list) else [eos]
+        eos = self.completion_eos_ids()
         while tokens and tokens[-1] in eos:
             tokens.pop()
         return self.tokenizer.decode(tokens, skip_special_tokens=False)

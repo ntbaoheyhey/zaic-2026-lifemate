@@ -1,0 +1,16 @@
+{
+  "id": "P11-Research44",
+  "time": "2026-11-05T18:20:31+07:00",
+  "question": "Sau khi MMR qua cổng Kaggle, nhóm lỗi nào đóng góp gain, lỗi nào còn lại và false-empty8/8 có đổi thành phần không?",
+  "trigger": "P11-178:Kaggle gain3.152673 but CI crosses0; need residual taxonomy on deployment runtime rather than extrapolating Mac.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "scope": "Motivates comparison of recorded selection; does not establish the cause of audio regression."
+  },
+  "method": "Reuse frozen primary heuristic taxonomy and terminal152/arm; local replay for metrics only, immutable predictions; no new model, policy, threshold or public analysis.",
+  "limit_minutes": 45,
+  "criteria": "Decomposition must exactly reproduce existing score delta, wins14/losses8/ties130 and false-empty8/8; diagnostic associations only."
+}

@@ -1,0 +1,19 @@
+{
+  "id": "P11-Research56",
+  "time": "2026-11-05T20:45:06+07:00",
+  "question": "What observable errors remain in the rejected Research55 nextcall probe:wrong tool, wrong values or missing/extra call?",
+  "trigger": "Research55 same4/7exact;14 raw outputs already viewed before this descriptive audit.",
+  "source": {
+    "url": "https://aclanthology.org/2025.findings-naacl.65/",
+    "authors": "Jiarui Lu and colleagues / Apple",
+    "year": 2025,
+    "quote": "implicit state dependencies between tools",
+    "verification": "ACL primary abstract and bibliography opened 2026-11-05; lines59/68/92",
+    "scope": "Motivates separating state grounding from canonicalization; does not explain LifeMate errors or prove a fix."
+  },
+  "design": "CPU-only audit of existing7paired original-train prefixes; no new inference/ToolEnv, policy change or causal/score claim.",
+  "input": "outputs/v11-p/research55-nextcall-01.events.jsonl",
+  "input_sha256": "519e00f9644f2838c52897d8cc6ee5808a99cb8e7a43eefc3b220fba6164d2fa",
+  "status": "exploratory-after-output-inspection",
+  "stop": "Describe only; no rewording reminder or sweep of rejected Research55."
+}

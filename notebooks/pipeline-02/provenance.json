@@ -1,0 +1,48 @@
+{
+  "id": "pipeline-02",
+  "best": "C1+L3+E5+L5+ASR2+MAIN200",
+  "reuse_reason": "Existing S public634 uses exact shared V2 inference files, checkpoint, controller and runtime. No duplicate public evaluation.",
+  "parts": [
+    {
+      "part": 1,
+      "job": "lifemate-sub-main-e5-part1-04",
+      "samples": 211,
+      "metadata_sha256": "5fc42a4afdb39e3c172540c9662731c0e54bfbe41516966d7654bd298df3c431",
+      "original_run_notebook_sha256": "24b305e5045ab0cbb21fc1c323a31cb71bbacccd5e2eac702d5f19d40a16973a",
+      "notebook_sha256": "f12639f1970d74f15cc4313862d29f1830af45e265661ebe33dd61a55e09e402",
+      "code_equivalence": "AST identical except independent imports sorted by Ruff"
+    },
+    {
+      "part": 2,
+      "job": "lifemate-sub-main-e5-part2-04",
+      "samples": 211,
+      "metadata_sha256": "b707339d18b2a32959b26b987ae62712bbf4b05d64113590b1febc2775761a07",
+      "original_run_notebook_sha256": "5021dc052459054da30cbb3c2666ea8adec9a63865657c2830a1ba776cffd95b",
+      "notebook_sha256": "ab5f63e263b963a00e5b86e19f2b7ef98d037d6d55c8307a755fe0d6be76d63e",
+      "code_equivalence": "AST identical except independent imports sorted by Ruff"
+    },
+    {
+      "part": 3,
+      "job": "lifemate-sub-main-e5-part3-04",
+      "samples": 212,
+      "metadata_sha256": "9eaef3a60391833480854f6b34cb90a7f5b14fc158f51fdeb011848668ba463b",
+      "original_run_notebook_sha256": "9239e4a7b7ae78fa160eeaa06a577ae333c2b4ba87810ca07b7478dcce7ac7dc",
+      "notebook_sha256": "1e46cffdad3c22a207a09a7102683248f4487686d8f03d252b42834db5c2ba8e",
+      "code_equivalence": "AST identical except independent imports sorted by Ruff"
+    }
+  ],
+  "shared_file_hashes": 60,
+  "V2_only_files": [
+    "scripts/paired_main_audio.py",
+    "configs/control-runtime.json"
+  ],
+  "public_package_sha256": "235a7c2e2c2a1b1e1f4b148b526ad10e4f785bf82197bb8738af82b1d0345ea5",
+  "V2_package_sha256": "0c3453ed10adad87e6cda453180802d2bffc88088728afe8158ee80b003adafc",
+  "submission_sha256": "62d7b56f591092017f539817ee422a9481238fc71038ac9284593bf3d7a5ce29",
+  "samples": 634,
+  "timeouts": 9,
+  "make_submission": "PASS",
+  "validate": "PASS",
+  "A30_measured": false,
+  "public_used_for_selection": false
+}

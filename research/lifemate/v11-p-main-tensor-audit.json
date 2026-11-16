@@ -1,0 +1,29 @@
+{
+  "llm": {
+    "tensor_elements": 4539265536,
+    "tensors": 723,
+    "files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 9078619816,
+        "header_sha256": "5d75eefafaeff6f90db050d9ff8e1ee2ac81368580b5f748eb187dbe403db4e4"
+      }
+    ],
+    "source": "models/v10-d-main-download/merged-llm-fp16"
+  },
+  "asr": {
+    "tensor_elements": 782426112,
+    "tensors": 611,
+    "files": [
+      {
+        "file": "model.safetensors",
+        "bytes": 1564927472,
+        "header_sha256": "a5e31ed9cc11c233fe43963f7852890e61b6a6ccdb76c9e603a2554714404763"
+      }
+    ],
+    "source": "models/v7-b-asr2-fp16-01"
+  },
+  "total": 5321691648,
+  "passed": true,
+  "scope": "Exact local FP16 merged export headers; verify full weight SHA against measured V2 package before build. Base-card count includes omitted components."
+}

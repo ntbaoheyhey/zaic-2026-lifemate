@@ -1,0 +1,20 @@
+{
+  "id": "P11-Research26",
+  "created_at": "2026-11-05T12:41:56+07:00",
+  "question": "Which pre-existing error groups account for completed anchor gold gain, and what are its regressions?",
+  "measured_trigger": "Anchor gold152 delta+5.863617,24improved13regressed, falseempty7to9; audio still running.",
+  "source": {
+    "path": "scripts/diagnose_v10.py",
+    "sha256": "c55bf91d0d4bdd3fa98756eae879a792ba48f61ffdf7a95f5d847b6ef8dc29ec",
+    "quote": "One reproducible primary label, not a claim of a unique causal mechanism.",
+    "scope": "Existing project taxonomy; descriptive evidence only, no new causal theory."
+  },
+  "method": [
+    "Use frozen classify function on retained control and completed anchor predictions with already-scored details.",
+    "Group score deltas by control primary category, report transitions and the sum reconciliation.",
+    "Record exact/partial score gains and false-empty arrivals/rescues; inspect recorded stop reasons only.",
+    "No inference, replay, threshold, new arm, or gate change; do not inspect partial audio scores."
+  ],
+  "budget_minutes": 45,
+  "keep": "Descriptive only; mandatory P2/P3/P4 order unchanged."
+}

@@ -1,0 +1,15 @@
+{
+  "id": "P11-Research42",
+  "created_at": "2026-11-05T16:24:40+07:00",
+  "question": "Are temporal targets absent from the frozen train-only R5 mix, or already covered despite the preserved-cue timestamp errors?",
+  "trigger": "P11-164: 6timestamp fields retain temporal cues; distinguish training coverage from inference failure.",
+  "source": "outputs/v11-p/research41-source-verification-01.json",
+  "method": [
+    "Read immutable original-train partitions and frozen R5 mix only; exclude train-heldout150/dev/validation sources.",
+    "Count parseable ISO date/time target arguments in completion text, never demonstrations; aggregate by unique trajectory/source and arm.",
+    "Count temporal gold targets among eligible fit sources and coverage in frozen mix; no labels uploaded or new data generated.",
+    "Use generic relative-date/duration lexical indicators on original fit requests only; descriptive lower bounds, not a semantic classifier or candidate-selection score."
+  ],
+  "budget_minutes": 30,
+  "priority": "P3 terminal handling takes precedence; no Mac/GPU claim."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "P11-Research29",
+  "created_at": "2026-11-05T13:15:34+07:00",
+  "question": "Is the drop in anchor advantage fromgold+5.864 toaudio+3.362 concentrated in samples whose recorded demo selections changed?",
+  "trigger": "Complete152anchor audio failsCIlo-2.489; all3P2audio arms rejected.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "scope": "Motivates comparison of recorded selection; does not establish the cause of audio regression."
+  },
+  "method": [
+    "Read only complete provenance-verified control/candidate scores and traces from both gold and audio152.",
+    "For each source compare first-turn selected demo lists for both arms; group by whether anchor/control selection changed.",
+    "Reconcile all contributions to the gold-versus-audio difference in paired deltas.",
+    "Report no causal effect, no partial P4 scoring, no reruns or new inference policy."
+  ],
+  "budget_minutes": 45,
+  "decision": "Descriptive diagnosis; P4live stays unchanged and BEST remains mainE5."
+}

@@ -1,0 +1,25 @@
+{
+  "id": "P11-Research14",
+  "created_at": "2026-11-05T10:03:37+07:00",
+  "source": {
+    "url": "https://aclanthology.org/2022.acl-long.556/",
+    "authors": "Yao Lu, Max Bartolo, Alastair Moore, Sebastian Riedel, Pontus Stenetorp",
+    "year": 2022,
+    "quote": "a given good permutation for one model is not transferable to another",
+    "scope": "Prompt order sensitivity on classification; no claim that reverse order improves Vietnamese tool agents."
+  },
+  "question": "Can reverse-rendering the same selected BM25 demo blocks be isolated as one factor without token/selection drift?",
+  "measured_trigger": "BM25mainGold still26wrong-tool samples; demonstration order is an unmeasured prompt factor.",
+  "control": "Frozen BM25150train-heldoutgold and149cachedASR selections",
+  "candidate": "Render selected demo blocks in reverse order only; preserve original selection priority, token budget and per-example message order. Truncate by original priority before rendering, never reverse ranking.",
+  "cpu_gate": [
+    "All299querymodes keep identical chosen IDs and token counts",
+    "Original messages/examples remain unchanged",
+    "Each reversed block preserves internal call/observation sequence and collision-free IDs"
+  ],
+  "model_queue": "Only afterP2/P3/P4/MMR; refreshed same-day BM25 control and mainE5 qualification baseline; no model now",
+  "keep": "Gold reverse-vsBM25 gain>=1, then standard audio gain/CI/falseempty gates vsmainE5 and positive gain vsBM25; confirm Kaggle beforeBEST",
+  "status": "preregistered-cpu-only",
+  "tune": false,
+  "limitations": "No permutation search; source does not favor this ordering. CPU pass proves isolation only, not quality; cached ASR older platform."
+}

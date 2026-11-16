@@ -1,0 +1,23 @@
+# R-NOW — v11 ACTIVE, model stages terminal
+- R/worktree train; user_paused=false; disk429GiB NORMAL; all R model jobs and remote claims terminal.
+- Next conditional action: review R31 proposal before a new pilot; no automatic GPU, fulltrain, ASR150, or retry.
+- R31 plan research/lifemate/r11-r31-coverage-proposal.md; CPU block ready, full common/no-call dataset and sampler NOT prepared.
+- R41 MMR:13/15sourcepairs fit8072;48pairs/1502targettokens eacharm;initialprompt and sources matched;no heldout/selfdemo.
+- R41 structured12/13changed sequences,4reorderonly;positionwise17same/9argument/9tool. No measured modelgain.
+- R41 report outputs/v11-r41-mmr-render-cpu-01.json;action audit outputs/v11-r41-structured-action-audit-01.json.
+- R41 prompttokens319630vs319973 not equalcompute;26historicalE5novelcalls does not prove fullMMR novelty.
+- R6 actualTRAIN16 COMPLETE:29.166667 control vs27.916667 sampledASR;delta-1.25 CI[-3.75,0];gateFAIL.
+- R6 0timeout/error/falseempty;32validstatehashes/60actualcalls,74primaryASRsegments identical. No heldout150/sweep/candidate.
+- R6 report outputs/v11-r6-agent-train16-01/report.json;audit outputs/v11-r6-completion-audit-01.json.
+- Rlock released13:34:12UTC;P ownjob nowholdsMac. Do not alterP state/jobs/lock;no R Mac work queued.
+- R5 step4/8 COMPLETE150each:24.6141414=control,delta0 CI[0,0],0timeout/error;no selectedcheckpoint/export/candidate.
+- R5 decision outputs/v11-r5-pilot-agent-decision-01.json;exactsource/config/model/actualcalls/hash verified.
+- R5 8updates/32micro/1148targettokens;7module239616params;frozenhash unchanged;0novelR3calls;no recipe extension.
+- R3 expanded909sources3636tasks;549curated,E5render427trajectories1188pairs34empty. Separate expandedpool NOTtrained.
+- R33 116nonduplicateE5callpairs/60sources/31tools,0EOSconflicts;novelty is textbased,not learned capability.
+- R4grounded03:3092trajectories773sources,replay/hashPASS;252ungroundedaliases removed. No rejected Rmodel in models/.
+- R1goldgateFAIL,noaudio/Kaggle;R2unsupportedID0,retrygateFAIL;R8FAIL;R7/16/26/27MLXbackwardFAIL,no repeat.
+- R6phase1 oracle4worderrors recovered;phase2 failed agentgate. Prepared150manifest remains unlaunched.
+- ASRcode7a88a96:797testsPASS7torchskips,RuffPASS;this checkpoint changes docs/journal only.
+- LịchRabsent(local/APIverified),Lpaused;never create replacement. Nohelpers/browser/Pedits;trainfull requires exact train full.
+- Findings0190,appendonly;onejournal/run;stateatomic;outputsimmutable;R1–R6 done at gates;no positivecandidate toP.

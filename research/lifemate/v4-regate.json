@@ -1,0 +1,466 @@
+{
+  "at": "2026-11-03T01:00:32+07:00",
+  "kind": "CPU regate of existing measured runs; no new inference or held-out use",
+  "rule_version": "v4",
+  "runs": {
+    "E1": {
+      "gate": "iteration",
+      "rule_version": "v4",
+      "passed": true,
+      "checks": {
+        "gain": true,
+        "empty_regression_at_most_two": true,
+        "timeouts_increase_at_most_three": true
+      },
+      "delta_points": 12.871240601503759,
+      "ci95": [
+        7.192551691729324,
+        18.834743107769423
+      ],
+      "candidate_score": 29.088345864661655,
+      "m3_timing_observation": {
+        "control": {
+          "timeouts": 12,
+          "p95_seconds": 30.0255
+        },
+        "candidate": {
+          "timeouts": 9,
+          "p95_seconds": 30.0214
+        }
+      },
+      "groups": {
+        "empty": {
+          "control": {
+            "samples": 11,
+            "score": 45.45454545454545,
+            "state_matches": 9,
+            "full_score_samples": 5
+          },
+          "candidate": {
+            "samples": 11,
+            "score": 63.63636363636363,
+            "state_matches": 10,
+            "full_score_samples": 7
+          }
+        },
+        "has_write": {
+          "control": {
+            "samples": 111,
+            "score": 16.65165165165165,
+            "state_matches": 29,
+            "full_score_samples": 15
+          },
+          "candidate": {
+            "samples": 111,
+            "score": 29.262119262119263,
+            "state_matches": 52,
+            "full_score_samples": 22
+          }
+        },
+        "ask_plus_action": {
+          "control": {
+            "samples": 14,
+            "score": 0.0,
+            "state_matches": 3,
+            "full_score_samples": 0
+          },
+          "candidate": {
+            "samples": 14,
+            "score": 12.38095238095238,
+            "state_matches": 6,
+            "full_score_samples": 0
+          }
+        },
+        "dev-A-rare": {
+          "control": {
+            "samples": 25,
+            "score": 27.0,
+            "state_matches": 13,
+            "full_score_samples": 5
+          },
+          "candidate": {
+            "samples": 25,
+            "score": 22.8,
+            "state_matches": 14,
+            "full_score_samples": 3
+          }
+        }
+      },
+      "cuda_verified": false,
+      "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9."
+    },
+    "E2n": {
+      "gate": "iteration",
+      "rule_version": "v4",
+      "passed": false,
+      "checks": {
+        "gain": false,
+        "empty_regression_at_most_two": true,
+        "timeouts_increase_at_most_three": true
+      },
+      "delta_points": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "candidate_score": 29.088345864661655,
+      "m3_timing_observation": {
+        "control": {
+          "timeouts": 9,
+          "p95_seconds": 30.0214
+        },
+        "candidate": {
+          "timeouts": 8,
+          "p95_seconds": 30.0123
+        }
+      },
+      "groups": {
+        "empty": {
+          "control": {
+            "samples": 11,
+            "score": 63.63636363636363,
+            "state_matches": 10,
+            "full_score_samples": 7
+          },
+          "candidate": {
+            "samples": 11,
+            "score": 63.63636363636363,
+            "state_matches": 10,
+            "full_score_samples": 7
+          }
+        },
+        "has_write": {
+          "control": {
+            "samples": 111,
+            "score": 29.262119262119263,
+            "state_matches": 52,
+            "full_score_samples": 22
+          },
+          "candidate": {
+            "samples": 111,
+            "score": 29.262119262119263,
+            "state_matches": 51,
+            "full_score_samples": 22
+          }
+        },
+        "ask_plus_action": {
+          "control": {
+            "samples": 14,
+            "score": 12.38095238095238,
+            "state_matches": 6,
+            "full_score_samples": 0
+          },
+          "candidate": {
+            "samples": 14,
+            "score": 12.38095238095238,
+            "state_matches": 6,
+            "full_score_samples": 0
+          }
+        },
+        "dev-A-rare": {
+          "control": {
+            "samples": 25,
+            "score": 22.8,
+            "state_matches": 14,
+            "full_score_samples": 3
+          },
+          "candidate": {
+            "samples": 25,
+            "score": 22.8,
+            "state_matches": 14,
+            "full_score_samples": 3
+          }
+        }
+      },
+      "cuda_verified": false,
+      "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9."
+    },
+    "E3n": {
+      "gate": "iteration",
+      "rule_version": "v4",
+      "passed": false,
+      "checks": {
+        "gain": false,
+        "empty_regression_at_most_two": true,
+        "timeouts_increase_at_most_three": true
+      },
+      "delta_points": 0.8223684210526315,
+      "ci95": [
+        0.0,
+        1.8421052631578947
+      ],
+      "candidate_score": 29.91071428571429,
+      "m3_timing_observation": {
+        "control": {
+          "timeouts": 9,
+          "p95_seconds": 30.0214
+        },
+        "candidate": {
+          "timeouts": 5,
+          "p95_seconds": 28.0837
+        }
+      },
+      "groups": {
+        "empty": {
+          "control": {
+            "samples": 11,
+            "score": 63.63636363636363,
+            "state_matches": 10,
+            "full_score_samples": 7
+          },
+          "candidate": {
+            "samples": 11,
+            "score": 63.63636363636363,
+            "state_matches": 10,
+            "full_score_samples": 7
+          }
+        },
+        "has_write": {
+          "control": {
+            "samples": 111,
+            "score": 29.262119262119263,
+            "state_matches": 52,
+            "full_score_samples": 22
+          },
+          "candidate": {
+            "samples": 111,
+            "score": 30.027885027885027,
+            "state_matches": 53,
+            "full_score_samples": 22
+          }
+        },
+        "ask_plus_action": {
+          "control": {
+            "samples": 14,
+            "score": 12.38095238095238,
+            "state_matches": 6,
+            "full_score_samples": 0
+          },
+          "candidate": {
+            "samples": 14,
+            "score": 12.38095238095238,
+            "state_matches": 6,
+            "full_score_samples": 0
+          }
+        },
+        "dev-A-rare": {
+          "control": {
+            "samples": 25,
+            "score": 22.8,
+            "state_matches": 14,
+            "full_score_samples": 3
+          },
+          "candidate": {
+            "samples": 25,
+            "score": 22.8,
+            "state_matches": 14,
+            "full_score_samples": 3
+          }
+        }
+      },
+      "cuda_verified": false,
+      "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9."
+    },
+    "L1": {
+      "gate": "latency",
+      "rule_version": "v4",
+      "passed": false,
+      "checks": {
+        "gain": false,
+        "empty_regression_at_most_two": true,
+        "timeouts_increase_at_most_three": true
+      },
+      "delta_points": -2.7913533834586466,
+      "ci95": [
+        -7.470969089390139,
+        1.8946324143692574
+      ],
+      "candidate_score": 26.296992481203,
+      "m3_timing_observation": {
+        "control": {
+          "timeouts": 9,
+          "p95_seconds": 30.0214
+        },
+        "candidate": {
+          "timeouts": 6,
+          "p95_seconds": 29.7091
+        }
+      },
+      "groups": {
+        "empty": {
+          "control": {
+            "samples": 11,
+            "score": 63.63636363636363,
+            "state_matches": 10,
+            "full_score_samples": 7
+          },
+          "candidate": {
+            "samples": 11,
+            "score": 54.54545454545454,
+            "state_matches": 9,
+            "full_score_samples": 6
+          }
+        },
+        "has_write": {
+          "control": {
+            "samples": 111,
+            "score": 29.262119262119263,
+            "state_matches": 52,
+            "full_score_samples": 22
+          },
+          "candidate": {
+            "samples": 111,
+            "score": 28.2024882024882,
+            "state_matches": 47,
+            "full_score_samples": 22
+          }
+        },
+        "ask_plus_action": {
+          "control": {
+            "samples": 14,
+            "score": 12.38095238095238,
+            "state_matches": 6,
+            "full_score_samples": 0
+          },
+          "candidate": {
+            "samples": 14,
+            "score": 4.761904761904762,
+            "state_matches": 6,
+            "full_score_samples": 0
+          }
+        },
+        "dev-A-rare": {
+          "control": {
+            "samples": 25,
+            "score": 22.8,
+            "state_matches": 14,
+            "full_score_samples": 3
+          },
+          "candidate": {
+            "samples": 25,
+            "score": 24.666666666666668,
+            "state_matches": 13,
+            "full_score_samples": 4
+          }
+        }
+      },
+      "cuda_verified": false,
+      "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9."
+    }
+  },
+  "g1": {
+    "gate": "G1",
+    "rule_version": "v4",
+    "passed": true,
+    "checks": {
+      "gain": true,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": true,
+      "gain_at_least_ten": true,
+      "paired_ci_lower_positive": true,
+      "has_write_improved": true,
+      "at_least_twice_noop": true,
+      "dev_b_confirmation": true,
+      "dev_b_timeouts_increase_at_most_three": true
+    },
+    "delta_points": 12.871240601503759,
+    "ci95": [
+      7.192551691729324,
+      18.834743107769423
+    ],
+    "candidate_score": 29.088345864661655,
+    "m3_timing_observation": {
+      "control": {
+        "timeouts": 12,
+        "p95_seconds": 30.0255
+      },
+      "candidate": {
+        "timeouts": 9,
+        "p95_seconds": 30.0214
+      }
+    },
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 45.45454545454545,
+          "state_matches": 9,
+          "full_score_samples": 5
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 63.63636363636363,
+          "state_matches": 10,
+          "full_score_samples": 7
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 16.65165165165165,
+          "state_matches": 29,
+          "full_score_samples": 15
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 29.262119262119263,
+          "state_matches": 52,
+          "full_score_samples": 22
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 0.0,
+          "state_matches": 3,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 12.38095238095238,
+          "state_matches": 6,
+          "full_score_samples": 0
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 27.0,
+          "state_matches": 13,
+          "full_score_samples": 5
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 22.8,
+          "state_matches": 14,
+          "full_score_samples": 3
+        }
+      }
+    },
+    "cuda_verified": false,
+    "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9."
+  },
+  "dev_b_confirmation": {
+    "delta_points": 6.9810606060606055,
+    "ci95": [
+      -1.3527462121212122,
+      15.299053030303025
+    ],
+    "samples": 80
+  },
+  "source_sha256": {
+    "outputs/e1-native-vs-control-01.json": "d93419e94966f93076c09005c5fc83dda4a60d33f6bdc851cc51bce9e0295dae",
+    "outputs/e2n-vs-c1-dev-a-diagnosis-01.json": "7693e0fd1f5a80c8017bcc5484ad7ea5117162f054c59847050b8b23afade224",
+    "outputs/e3n-vs-c1-dev-a-diagnosis-01.json": "e8b2fb774c6848cfdef1f2b0c312e3262711d77bf9c8c8e24c3824c9b1a2eebd",
+    "outputs/l1-compact-spec-dev-a-diagnosis-01.json": "d001bb0226026d059e55c50dc1226eba2cc6dc625d834958ff02ceb5ac2058dc",
+    "outputs/g1-baseline-vs-c1-dev-b-01.json": "6d05ff4e5c765485c654155e4045da21908ebbc81dd13ac0fac8d94306adf4c3",
+    "scripts/check_gates.py": "7c8cc5ab910c7223758f5afa8bcc566b8bed9fb1ec00b4c8ad30cc31667c794e"
+  },
+  "decision": "promote-C1-under-v4-score-rule",
+  "legacy_and_v3_preserved": true,
+  "budgets": {
+    "dev_b": 2,
+    "validation": 0,
+    "new_uses": 0
+  }
+}

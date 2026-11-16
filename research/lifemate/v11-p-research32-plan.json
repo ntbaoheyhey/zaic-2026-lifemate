@@ -1,0 +1,13 @@
+{
+  "id": "P11-Research32",
+  "created_at": "2026-11-05T14:20:12+07:00",
+  "question": "Could a small multilingual semantic retriever complement lexical BM25 for ASR-sensitive demonstration selection while fitting the deploy parameter and runtime limits?",
+  "measured_trigger": "P2 anchor gold-to-audio gain loss2.501points; changed selections associated with2.179point loss. Accent-only matching recovers14.38percent of missing cachedASR tokens, creates266collision buckets; char4 and classifier rerank screens already failed. This motivates source/feasibility review, not a new score claim.",
+  "method": "Verify primary model card/paper/license/config and weight-header tensor counts only; no model loaded or downloaded, no selector change, no devA tuning. Current MMR uninterrupted.",
+  "timebox_minutes": 30,
+  "candidate_to_investigate": "intfloat/multilingual-e5-small; distinguish embedding E5 model from existing E5 fixed fewshot label",
+  "control": "Existing BM25 on disjoint train-heldout150 gold and149cachedASR; same bank,3demo cap,2048tokens,query inputs and eligibility.",
+  "possible_next_experiment": "Only if feasibility passes: frozen semantic-only ranking on same eligible bank, max1empty quota; CPU/encoder model run only with shared Mac turn. Compare heldout tool coverage, exposure and selection stability; preregister exact gate before any outputs. No agent or Kaggle until existing queue plus qualification.",
+  "status": "source-review-only",
+  "sources": []
+}

@@ -1,0 +1,154 @@
+{
+  "id": "E5-v4-dev-A-gold-01",
+  "at": "2026-11-03T07:51:41+07:00",
+  "platform": "mac-mlx",
+  "decision": "keep-v4-delta-at-least-two",
+  "configuration": "C1+L3+E5",
+  "control": "C1+L3",
+  "config": {
+    "controller": "native",
+    "flags": [
+      "--block-repeated-calls",
+      "--fewshot-bank",
+      "outputs/e5-fewshot-bank-v4-02",
+      "--fewshot-token-budget",
+      "2048"
+    ],
+    "model": "models/qwen3.5-4b-4bit"
+  },
+  "score": 31.81182121971595,
+  "paired": {
+    "samples": 152,
+    "delta_points": 2.295843776106934,
+    "ci95": [
+      -3.9928989139515463,
+      8.222143901420218
+    ],
+    "bootstrap_repeats": 1000,
+    "seed": 2026,
+    "higher": 22,
+    "lower": 22,
+    "equal": 108,
+    "state_fixed": 19,
+    "state_regressed": 16
+  },
+  "timing": {
+    "timeouts": 5,
+    "p95_seconds": 29.3629,
+    "median_seconds": 15.5882,
+    "execution_errors": 0
+  },
+  "control_timing": {
+    "timeouts": 6,
+    "p95_seconds": 29.9205
+  },
+  "v4_gate": {
+    "gate": "iteration",
+    "rule_version": "v4",
+    "passed": true,
+    "checks": {
+      "gain": true,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": true
+    },
+    "delta_points": 2.295843776106934,
+    "ci95": [
+      -3.9928989139515463,
+      8.222143901420218
+    ],
+    "candidate_score": 31.81182121971595,
+    "m3_timing_observation": {
+      "control": {
+        "timeouts": 6,
+        "p95_seconds": 29.9205
+      },
+      "candidate": {
+        "timeouts": 5,
+        "p95_seconds": 29.3629
+      }
+    },
+    "groups": {
+      "empty": {
+        "control": {
+          "samples": 11,
+          "score": 63.63636363636363,
+          "state_matches": 10,
+          "full_score_samples": 7
+        },
+        "candidate": {
+          "samples": 11,
+          "score": 54.54545454545454,
+          "state_matches": 10,
+          "full_score_samples": 6
+        }
+      },
+      "has_write": {
+        "control": {
+          "samples": 111,
+          "score": 29.487344487344487,
+          "state_matches": 51,
+          "full_score_samples": 22
+        },
+        "candidate": {
+          "samples": 111,
+          "score": 32.451022451022446,
+          "state_matches": 54,
+          "full_score_samples": 23
+        }
+      },
+      "ask_plus_action": {
+        "control": {
+          "samples": 14,
+          "score": 12.38095238095238,
+          "state_matches": 6,
+          "full_score_samples": 0
+        },
+        "candidate": {
+          "samples": 14,
+          "score": 16.666666666666664,
+          "state_matches": 5,
+          "full_score_samples": 1
+        }
+      },
+      "dev-A-rare": {
+        "control": {
+          "samples": 25,
+          "score": 22.8,
+          "state_matches": 14,
+          "full_score_samples": 3
+        },
+        "candidate": {
+          "samples": 25,
+          "score": 24.977777777777778,
+          "state_matches": 13,
+          "full_score_samples": 4
+        }
+      }
+    },
+    "cuda_verified": false,
+    "note": "Existing numeric evidence only; no model run or held-out charge. CUDA thresholds still require measurement at T9."
+  },
+  "fewshot": {
+    "bank_provenance": {
+      "manifest_sha256": "e0d7b126d4f8f7ca46364c9719c068599cb4090c66deb73b5f18ee20df3740c9",
+      "examples_sha256": "5adbd6857e7f0b4251e08e9b2270f7de1ceb4c6d2db3ca705bc45239715eacee",
+      "original_manifest_sha256": "5ebddbe4a99ba835766e06f1e033cc9df36d14ed19624f409bd2d8af9b96cfa4"
+    },
+    "samples_with_demonstrations": 152,
+    "max_additional_tokens": 2047,
+    "max_prompt_tokens": 11561
+  },
+  "integrity": {
+    "samples": 152,
+    "identical_ordered_ids": true,
+    "actual_calls_preserved": true
+  },
+  "run_json": "outputs/e5-v4-dev-a-gold-01.run.json",
+  "metrics": "outputs/e5-v4-dev-a-gold-01.metrics.json",
+  "artifacts_sha256": {
+    "outputs/e5-v4-dev-a-gold-01.run.json": "c7c3083976cac93b0aa54e00c689f7445426a5f5f15c138e8486b8cdded46c7a",
+    "outputs/e5-v4-dev-a-gold-01.metrics.json": "f54ad8ef1a5d97488efad1f0390e62be5282595a0d69de0dab49ff088d2e1bea",
+    "outputs/e5-vs-l3-v4-01.json": "b81049dcd2bfab25b7ae6eeb4559d7076cfd0a51a9e8a4a24ae64dcd4645e500"
+  },
+  "limitations": "Keep by explicit v4 delta>=2 alternative, not statistical significance: CI crosses0.22 samples improve and22 regress,19 state fixes/16 regressions. New configuration audio/dev-B/CUDA are unmeasured. Existing C1+L3 scores must not be assigned to it."
+}

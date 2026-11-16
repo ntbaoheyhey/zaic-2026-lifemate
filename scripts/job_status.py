@@ -5,7 +5,7 @@ import json
 import statistics
 from pathlib import Path
 
-from autopilot_state import now, update_state
+from autopilot_state import now, session_state, update_state
 from launch_job import active
 
 
@@ -75,10 +75,12 @@ def main():
     print(
         json.dumps(
             {
-                "phase": state.get("phase"),
+                "phase": session_state(state).get("phase"),
                 "gate_passed": state.get("gate_passed"),
                 "jobs": summaries,
-                "last_job": state.get("last_job") if not summaries else None,
+                "last_job": session_state(state).get("last_job")
+                if not summaries
+                else None,
                 "dev_b_uses": state.get("dev_b_uses"),
                 "validation_uses": state.get("validation_uses"),
             },

@@ -1,0 +1,25 @@
+# D-NOW — v10 COMPLETE 2026-11-05T04:54:11+07:00
+- D0–D6 hoàn tất theo codex-v10-D.md + CHONG-QUEN-CONTEXT.md; nhánh codex/lifemate-autopilot.
+- Bước kế tiếp DUY NHẤT: chờ người dùng chọn hướng trong deep-research-v10.md; không tự chạy thêm thí nghiệm.
+- Báo cáo chung research/lifemate/deep-research-v10.md; phần L final đã ghép, L_done=true; D_done=true.
+- LịchD lifemate-v10-d-ch-n-o-n-m-i-gi PAUSED đã kiểm; P/R PAUSED. Không tự bật lại lịch.
+- Job cuối d10-final-measurements-04 COMPLETE04:50:35+07;9/9stagecomplete; session19486exit0; khóaMacđãnhả.
+- MainMacAudio23.863304→gold31.469298,+7.605994 CI95[1.469207,13.618421];0timeout; D-027.
+- Mainaudio152 đủ4chunk38,19coreSHA/LLM khớp;534ASRsegments khớpBEST;state61→71,falseempty8→7.
+- BESTMacAudio17.881161→gold32.250418,+14.369256 CI95>0; không so chéo T4; D-012.
+- MainGold31.469298 vsBEST32.250418,delta−0.781119 CI[-7.525102,5.552462]; D-017.
+- Oracle names50.540414,+19.071115 CI[13.155127,25.172332];thêmargumentgold70.505430; D-024.
+- Oracle sequence47.872807,+16.403509 CI[9.203125,23.435764];104/152exact,8timeout; khôngtrầnhoànhảo; D-025.
+- Sequence146/146rejects rawempty trên57mẫu;48chuỗi thiếu là prefix; không146lỗi cúpháp; D-026.
+- MainGold42wrongtool/32argument/18extra; oracle riêngnhóm+2.73/+11.16/+5.78,khôngcộng; D-018.
+- H1 BM25Mac:gold+8.503218/audio+7.653509 CI>0 nhưngfalseempty17→32;chưaquaKagglegate; D-021.
+- H2 reminder delta0 CI[0,0];13controlparity/139reuse;loại/khôngaudio; D-023.
+- L BoNfullsuccess5/12khôngtăng,grammar3cặpgầnnhauoutputidentical;khôngscaleRFT/modelchưasửa; D-020.
+- Goldreplay1081train+152devA=100;manual30agreement25/30;noLLM BM25gold23.179825.
+- FT142step0empty đềugoldempty;template/EOSbyteidentical;chưaquycausal stopping cho training; D-013/015/019.
+- Lfinal .worktrees/train/research/lifemate/deep-research-v10.md,commit6da25e2;không sửaworktreeL.
+- Handoff outputs/handoff/research-v10.json;findingsD-000..028;labels/predictionschỉlocal,khôngcommit/upload.
+- Audit outputs/v10-d/final-completion-audit-01.json;paired main-mac-audio-gold-paired-01.json.
+- Code8194013 đãpush;687unittest+RuffPASS;closeoutchỉdocs/state,khôngđổiinferencecode.
+- Đĩa499GiB NORMAL;KaggleD khôngjobrunning,acc2/5/7/8terminal;V2mainE5audio27.404971.
+- BESTgiữnguyên,khôngtrainfull/khôngnộpportal. Mục tiêu90chưacóbằngchứng;đợi lựa chọn người dùng.

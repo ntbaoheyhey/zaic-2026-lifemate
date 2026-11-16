@@ -1,0 +1,24 @@
+{
+  "id": "P11-Research37",
+  "created_at": "2026-11-05T15:27:44+07:00",
+  "question": "Which fixed error categories remain in terminal MMR audio, and which account for its paired gain and false-empty increase?",
+  "measured_trigger": "Terminal MMRaudio delta+5.859962;false-empty10vs8;Research36gold/audio gap-3.388158.",
+  "source": {
+    "url": "https://aclanthology.org/2022.naacl-main.191/",
+    "authors": "Ohad Rubin, Jonathan Herzig, Jonathan Berant",
+    "year": 2022,
+    "quote": "performance has been shown to strongly depend on the selected training examples",
+    "scope": "Motivates comparison of recorded selection; does not establish the cause of audio regression."
+  },
+  "taxonomy": {
+    "path": "scripts/diagnose_v10.py",
+    "sha256": "c55bf91d0d4bdd3fa98756eae879a792ba48f61ffdf7a95f5d847b6ef8dc29ec",
+    "scope": "Frozen heuristic categories, not causal attribution"
+  },
+  "method": [
+    "Use existing complete152 audio predictions and exact frozen heuristic taxonomy.",
+    "Reconcile contributions with paired score; report new/rescued/persistent false-empty and category transitions.",
+    "Descriptive only; no new arm or threshold tuning from dev-A. Kaggle P3 takes priority."
+  ],
+  "timebox_minutes": 30
+}

@@ -1,0 +1,30 @@
+{
+  "id": "P11-Research60",
+  "time": "2026-11-05T21:39:56+07:00",
+  "question": "Beyond the23 previously counted bill-amount pairs, how much numeric/ID supervision in the frozen5935pair recipe refers to a value visible among multiple real observation records, and how much reached the actual32pair pilot?",
+  "trigger": "Research59 novel R3 matched pool changes text/order only; pilot failed with delta0; P51 bill-binding supervision0 in pilot. Audit broader exposure before proposing any new pilot.",
+  "source": {
+    "url": "https://aclanthology.org/2025.findings-naacl.65/",
+    "authors": "Jiarui Lu and colleagues / Apple",
+    "year": 2025,
+    "quote": "implicit state dependencies between tools",
+    "verification": "ACL primary abstract and bibliography opened 2026-11-05; lines59/68/92",
+    "scope": "Motivates separating state grounding from canonicalization; does not explain LifeMate errors or prove a fix."
+  },
+  "scope": "CPU descriptive train-only audit of existing recipe; no R data edits, model, parameter/sampler selection or heldout labels.",
+  "definitions": {
+    "targets": "Scalar arguments with keys id/*_id or numeric non-bool values. Numeric list elements/arrays excluded and omission reported.",
+    "observation": "Only tool_response JSON after real-input delimiter; no demonstrations, current/future results or hidden environment.",
+    "matching": "Exact scalar value in list-of-dictionary records; numeric leaf name must equal target argument key, ID leaf name id or target key. At least one distinct competing value in same leaf field among sibling records.",
+    "interpretation": "Conservative visible-record exposure proxy only, not necessity, causality, semantic correctness or learned capability. Historical observations may be stale.",
+    "partitions": "Verify frozen allowed/excluded source sets and demonstration exclusions; reproduce original32 sampler IDs."
+  },
+  "input_sha256": {
+    "outputs/v11-r5-mixed-e5-cpu-01/train-ready.jsonl": "6bf6c2439716ed888bdb59c4b9be55f0af453b23f39b4485c328c40d052fb1cf",
+    "outputs/v11-r5-mixed-e5-cpu-01/report.json": "5a39d12a6ba72c790960d158130f7cd69762da413c5f7d8ba080261369445bff",
+    "outputs/kaggle/v11-r5-cuda-pilot-01/cuda-pilot.json": "b868174d92c0b2eabf91f201f8368de2644d2e88f8fe43707e9a17ffb5b241a4",
+    "outputs/v11-p/research43-pilot-temporal-exposure-01.json": "a32685a96f3db9051bbb3ce582103291592389e04842bc7e93f7f28dc645c3ed",
+    "outputs/v11-p/research51-bill-binding-exposure-01.json": "3a1d60a9e1fdf3228c632155ad3df1d2e41b6b3a70aae3ef72f6c2b274c2722c"
+  },
+  "stop": "One CPU pass, <=45min; report counts by original recipe arm and true pilot prefix, no retuning or training."
+}

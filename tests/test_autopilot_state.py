@@ -85,3 +85,76 @@ class CheckpointTests(unittest.TestCase):
             self.assertTrue(path.read_bytes().startswith(before))
             with self.assertRaises(ValueError):
                 state.append_experiment(path, {**event, "id": "bad", "label": {}})
+
+
+class V5CheckpointTests(unittest.TestCase):
+    def test_submission_reservation_preserves_other_state_and_blocks_other_jobs(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            original = {
+                "rule_version": "v5",
+                "p2_v5": {"user_paused": False, "other_session": {"unchanged": 1}},
+                "reservations": [{"id": "pub-synthetic-01", "status": "active"}],
+            }
+            state.update_state(path, lambda old: original)
+            with self.assertRaisesRegex(ValueError, "owns the Mac model slot"):
+                state.reserve_run(path, "other", "dev-A", "candidate", "source")
+            for run in ("pub-synthetic-01-smoke", "pub-synthetic-01"):
+                state.reserve_run(path, run, "public_test", "submission", "source")
+            current = json.loads(path.read_text())
+            self.assertEqual(current["p2_v5"]["other_session"], {"unchanged": 1})
+            current["reservations"][0]["status"] = "released"
+            state.update_state(path, lambda old: current)
+            state.reserve_run(path, "other", "dev-A", "candidate", "source")
+
+    def test_migration_preserves_archive_budget_and_historical_provenance(self):
+        with tempfile.TemporaryDirectory(dir=".") as folder:
+            path, archive = Path(folder) / "state.json", Path(folder) / "archive.json"
+            old = {
+                "rule_version": "v4",
+                "user_paused": True,
+                "dev_b_uses": 2,
+                "validation_uses": 0,
+                "history": {"keep": [1, 2]},
+                "reserved_runs": {
+                    "old-run": {
+                        "partition": "dev-A",
+                        "purpose": "candidate",
+                        "fingerprint": "abc",
+                    }
+                },
+            }
+            state.atomic_write(path, old)
+            result = state.migrate_v5(path, archive)
+            self.assertEqual(json.loads(archive.read_text()), old)
+            self.assertEqual(set(result), state.V5_KEYS)
+            self.assertFalse(result["p2_v5"]["user_paused"])
+            state.migrate_v5(path, archive)
+            state.reserve_run(path, "old-run", "dev-A", "candidate", "abc")
+            with self.assertRaises(ValueError):
+                state.reserve_run(path, "old-run", "dev-A", "candidate", "different")
+            for run, partition in [
+                ("new", "dev-B"),
+                ("new", "validation"),
+                ("pub-baseline-01", "public_test"),
+            ]:
+                with self.assertRaises(ValueError):
+                    state.reserve_run(path, run, partition, "candidate", "abc")
+            state.reserve_run(path, "new-a", "dev-A", "asr-only", "abc")
+            state.reserve_run(path, "new-a", "dev-A", "asr-only", "abc")
+            current = json.loads(path.read_text())
+            self.assertEqual(current["dev_b_uses"], 2)
+            self.assertEqual(len(current["p2_v5"]["reserved_runs"]), 1)
+            self.assertEqual(json.loads(archive.read_text()), old)
+            with self.assertRaises(ValueError):
+                state.update_state(path, lambda old: {**old, "unbounded_history": {}})
+
+    def test_migration_does_not_overwrite_an_existing_archive(self):
+        with tempfile.TemporaryDirectory(dir=".") as folder:
+            path, archive = Path(folder) / "state.json", Path(folder) / "archive.json"
+            state.atomic_write(path, {"rule_version": "v4", "dev_b_uses": 2})
+            state.atomic_write(archive, {"different": True})
+            with self.assertRaises(ValueError):
+                state.migrate_v5(path, archive)
+            self.assertEqual(json.loads(archive.read_text()), {"different": True})
+            self.assertEqual(json.loads(path.read_text())["rule_version"], "v4")

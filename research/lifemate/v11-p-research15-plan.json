@@ -1,0 +1,26 @@
+{
+  "id": "P11-Research15",
+  "created_at": "2026-11-05T10:24:51+07:00",
+  "question": "Among completed mainE5/BM25 gold/audio false-empty cases, how many stop immediately versus after rejected proposals, and can already frozen P4 repair structurally reach those rejected proposals?",
+  "measured_trigger": "Full BM25main audio has12falseempty; train_1125 shows rejected enum proposal before EOS, unlike immediate-empty cases. Prior research8 only replayed executed calls.",
+  "source": {
+    "url": "https://json-schema.org/draft/2020-12/json-schema-validation",
+    "authors": "Austin Wright, Henry Andrews, Ben Hutton",
+    "year": 2022,
+    "quote": "JSON Schema validation asserts constraints on the structure of instance data.",
+    "scope": "Structural validity only; does not establish semantic correctness or repair benefit."
+  },
+  "scope": "CPU descriptive audit on four complete152 outputs; exclude livequota. No inference, new rules, parameter tuning or quality gate.",
+  "control": "Frozen mainE5 gold/audio and BM25 gold/audio actual traces",
+  "method": [
+    "Verify152 identities and complete run metadata",
+    "Classify zero executed calls with nonempty gold into immediateEOS, post-rejectionEOS, other",
+    "Replay parser and frozen repair on rejected proposals only; report validity before/after without executing or guessing missing arguments"
+  ],
+  "keep": "Descriptive only; P4 frozen live gold>=1 and normal audio gates unchanged. Add no new model variant.",
+  "limitations": [
+    "DevA mechanism audit does not estimate benefit on heldout",
+    "Schema acceptance is not semantic correctness; future model decisions unknown",
+    "Trace validation_error differs from scorer schema_rejections over executed calls"
+  ]
+}

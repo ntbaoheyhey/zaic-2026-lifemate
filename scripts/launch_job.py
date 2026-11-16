@@ -10,7 +10,7 @@ import subprocess
 import time
 from pathlib import Path
 
-from autopilot_state import now, reserve_run, update_state
+from autopilot_state import now, reserve_run, session_state, update_state
 
 
 def process_identity(pid):
@@ -138,21 +138,20 @@ def main():
                     except subprocess.TimeoutExpired:
                         os.killpg(child.pid, signal.SIGKILL)
                         child.wait()
-            update_state(
-                args.state,
-                lambda old: {
-                    **old,
-                    "running_jobs": [],
-                    "last_job": {
-                        "id": args.id,
-                        "returncode": result,
-                        "ended": now(),
-                        "elapsed_seconds": round(time.monotonic() - started, 3),
-                        "log": str(log),
-                        "output": args.output,
-                    },
-                },
-            )
+
+            def finish(old):
+                old["running_jobs"] = []
+                session_state(old)["last_job"] = {
+                    "id": args.id,
+                    "returncode": result,
+                    "ended": now(),
+                    "elapsed_seconds": round(time.monotonic() - started, 3),
+                    "log": str(log),
+                    "output": args.output,
+                }
+                return old
+
+            update_state(args.state, finish)
         print(json.dumps({"finished": args.id, "returncode": result}), flush=True)
         raise SystemExit(result)
 

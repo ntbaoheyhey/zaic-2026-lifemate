@@ -1,0 +1,268 @@
+{
+  "at": "2026-11-03T01:04:06+07:00",
+  "task": "T1",
+  "rule_version": "v4",
+  "passed": true,
+  "kind": "Training preparation integrity gate; not model quality",
+  "checks": {
+    "train_asr_complete": true,
+    "slots_and_variants_audited": true,
+    "causal_leakage_and_metadata_overlap_pass": true,
+    "native_token_statistics_complete": true,
+    "exclusive_end_loss_and_padding_tests_pass": true,
+    "render_matches_C1_native_flags_off": true
+  },
+  "asr_sources": 1080,
+  "asr_audio": 3516,
+  "partition_counts": {
+    "train": 1026,
+    "train-heldout": 54
+  },
+  "max_seq_length": 8072,
+  "length_policy": "min(8192, nearest-rank P95 of combined optimization-train only); drop whole examples, never truncate targets; same cap for loss-heldout",
+  "tokens": {
+    "train": {
+      "gold": {
+        "prompt_tokens": {
+          "count": 3370,
+          "p50": 5538.0,
+          "p95": 8062,
+          "max": 9601,
+          "above_8192": 127
+        },
+        "completion_tokens": {
+          "count": 3370,
+          "p50": 28.0,
+          "p95": 70,
+          "max": 127,
+          "above_8192": 0
+        },
+        "total_tokens": {
+          "count": 3370,
+          "p50": 5567.0,
+          "p95": 8087,
+          "max": 9603,
+          "above_8192": 137
+        }
+      },
+      "asr": {
+        "prompt_tokens": {
+          "count": 197,
+          "p50": 4164,
+          "p95": 6911,
+          "max": 9600,
+          "above_8192": 4
+        },
+        "completion_tokens": {
+          "count": 197,
+          "p50": 2,
+          "p95": 53,
+          "max": 95,
+          "above_8192": 0
+        },
+        "total_tokens": {
+          "count": 197,
+          "p50": 4178,
+          "p95": 6943,
+          "max": 9602,
+          "above_8192": 4
+        }
+      },
+      "combined": {
+        "prompt_tokens": {
+          "count": 3567,
+          "p50": 5466,
+          "p95": 8019,
+          "max": 9601,
+          "above_8192": 131
+        },
+        "completion_tokens": {
+          "count": 3567,
+          "p50": 21,
+          "p95": 70,
+          "max": 127,
+          "above_8192": 0
+        },
+        "total_tokens": {
+          "count": 3567,
+          "p50": 5495,
+          "p95": 8072,
+          "max": 9603,
+          "above_8192": 141
+        }
+      }
+    },
+    "train-heldout": {
+      "gold": {
+        "prompt_tokens": {
+          "count": 182,
+          "p50": 6227.5,
+          "p95": 8766,
+          "max": 9423,
+          "above_8192": 24
+        },
+        "completion_tokens": {
+          "count": 182,
+          "p50": 28.0,
+          "p95": 71,
+          "max": 122,
+          "above_8192": 0
+        },
+        "total_tokens": {
+          "count": 182,
+          "p50": 6269.0,
+          "p95": 8770,
+          "max": 9425,
+          "above_8192": 24
+        }
+      },
+      "asr": {
+        "prompt_tokens": {
+          "count": 5,
+          "p50": 3900,
+          "p95": 7713,
+          "max": 7713,
+          "above_8192": 0
+        },
+        "completion_tokens": {
+          "count": 5,
+          "p50": 2,
+          "p95": 47,
+          "max": 47,
+          "above_8192": 0
+        },
+        "total_tokens": {
+          "count": 5,
+          "p50": 3947,
+          "p95": 7715,
+          "max": 7715,
+          "above_8192": 0
+        }
+      },
+      "combined": {
+        "prompt_tokens": {
+          "count": 187,
+          "p50": 6194,
+          "p95": 8766,
+          "max": 9423,
+          "above_8192": 24
+        },
+        "completion_tokens": {
+          "count": 187,
+          "p50": 28,
+          "p95": 71,
+          "max": 122,
+          "above_8192": 0
+        },
+        "total_tokens": {
+          "count": 187,
+          "p50": 6211,
+          "p95": 8770,
+          "max": 9425,
+          "above_8192": 24
+        }
+      }
+    }
+  },
+  "examples_kept_and_dropped": {
+    "train": {
+      "input_examples": 3567,
+      "kept": 3389,
+      "dropped_long": 178,
+      "kept_by_mode": {
+        "gold": 3196,
+        "asr": 193
+      },
+      "dropped_by_mode": {
+        "gold": 174,
+        "asr": 4
+      },
+      "verified_completion_tokens": 94529,
+      "prefix_token_boundaries_verified": 3389,
+      "padding_target_tokens": 0,
+      "source_count_after_length_filter": 1004,
+      "ready_total_tokens": {
+        "count": 3389,
+        "p50": 5404,
+        "p95": 7535,
+        "max": 8072,
+        "above_8192": 0
+      }
+    },
+    "train-heldout": {
+      "input_examples": 187,
+      "kept": 162,
+      "dropped_long": 25,
+      "kept_by_mode": {
+        "gold": 157,
+        "asr": 5
+      },
+      "dropped_by_mode": {
+        "gold": 25
+      },
+      "verified_completion_tokens": 4665,
+      "prefix_token_boundaries_verified": 162,
+      "padding_target_tokens": 0,
+      "source_count_after_length_filter": 51,
+      "ready_total_tokens": {
+        "count": 162,
+        "p50": 5874.0,
+        "p95": 7573,
+        "max": 8031,
+        "above_8192": 0
+      }
+    }
+  },
+  "causal_leakage": {
+    "gold_exact_reconstruction_passed": true,
+    "asr_exact_reconstruction_passed": true,
+    "combined_exact_concatenation_passed": true,
+    "ready_exact_length_subset_passed": true,
+    "forbidden_supervision_envelopes": 0,
+    "unobserved_label_or_final_state_content": 0,
+    "method": "Byte/field equality to whitelisted source inputs, previously observed actions and real ToolEnv results. Only current completion contains current supervised target. No hidden-state file input, future observation, or supervision envelope. Legitimate request/schema/history/result strings are not classified as leakage by keyword coincidence.",
+    "training_and_loss_heldout_source_overlap": 0,
+    "training_and_loss_heldout_example_overlap": 0
+  },
+  "gold_overlap": {
+    "scope": "Current user-request metadata, NFC/casefold/word 3-grams; exact equality also rejected for short texts",
+    "threshold_strictly_greater_than": 0.8,
+    "selected_train_samples": 1080,
+    "heldout_metadata_samples": 464,
+    "matches": 0,
+    "matches_by_partition": {
+      "dev-A": 0,
+      "dev-B": 0,
+      "validation": 0
+    },
+    "maximum_jaccard_or_exact": 0.8,
+    "passed": true
+  },
+  "eligible_asr_overlap": {
+    "scope": "Current user-request metadata, NFC/casefold/word 3-grams; exact equality also rejected for short texts",
+    "threshold_strictly_greater_than": 0.8,
+    "selected_train_samples": 133,
+    "heldout_metadata_samples": 464,
+    "matches": 0,
+    "matches_by_partition": {
+      "dev-A": 0,
+      "dev-B": 0,
+      "validation": 0
+    },
+    "maximum_jaccard_or_exact": 0.25,
+    "passed": true
+  },
+  "source_hashes": {
+    "outputs/p4-g3-gold-audit-01.json": "ccf8ec6da60eec3c5b05d6f1318a2be1c44c81297796ef529d78c06b0e87b04e",
+    "outputs/p4-g3-asr-audit-01.json": "c2e878bf69724cd61b9eb9d5ebf69cf6de0e5d3cd1ee4cf65f8c3d73b87c224c",
+    "outputs/p4-g3-metadata-parity-01.json": "1b917f89a8460cb560ea6e9161ba2ae6b30f45a169a144b5fd7dafc2da408fe8",
+    "outputs/p4-g3-bundle-01/report.json": "9aa37a7d24f97a584f7ff76e8f9ea9b0e307320c69a84639da7427eb28b286e6",
+    "src/lifemate/native_agent.py": "34b110e7e381a5ec77e211ddfb6f2ffaa0d0242123b437133e78ee9e1adbb5e3",
+    "scripts/completion_loss.py": "aeb84f5f45088ce519940d59f434518b946187ff73dae78688fb8f7916590c8c"
+  },
+  "tests": "243 unittest, Ruff lint and format PASS at T0; exclusive-end loss and causal exporter tests included",
+  "reused_artifacts": true,
+  "asr_or_export_reruns": 0,
+  "metadata_access": "Reused hash-verified metadata audit; no fresh held-out labels or evaluation",
+  "cli_change_note": "T0 changes CLI default only; native SYSTEM/flags and training rendering remain identical."
+}

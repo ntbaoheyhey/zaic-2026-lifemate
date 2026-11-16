@@ -1,0 +1,32 @@
+{
+  "id": "P11-Research22",
+  "created_at": "2026-11-05T11:59:11+07:00",
+  "question": "Can frozen R repair reach enough retained mainE5 gold samples to plausibly clear the one-point gold gate, even including rejected/unexecuted parsed proposals?",
+  "measured_trigger": "Research8 observed1 changed gold sample/152, zero replay gain; Research15 checked only falseempty rejections. P4 live gold remains scheduled.",
+  "sources": [
+    {
+      "path": "src/lifemate/native_agent.py",
+      "sha256": "76127d600179f8be51ac80a13f0ff55d4f3fffc8af1bea03ad12441ca00060d4",
+      "quote": "repair_call(action, catalog, initial_environment, argument_repair_rules, enabled=True)",
+      "scope": "Actual frozen controller repairs against initial environment before execution; CPU audit includes extra unexecuted parsed proposals conservatively."
+    },
+    {
+      "path": "src/lifemate/argument_repair.py",
+      "sha256": "99c94cadc761b5bb5686b8bca0639a0c1c74f1b97d7c543d34bbbe53d683ae23",
+      "scope": "Frozen field/path/string matching only; no rule changes."
+    }
+  ],
+  "data": {
+    "gold": "outputs/v10-d/main-gold152-01.jsonl",
+    "audio": "outputs/v10-d/main-audio152-01.jsonl"
+  },
+  "rules_sha256": "f8d173bb3d0c6bd2319110be8d8c3f8ab852cd784eb43c4f21dd718087fc8343",
+  "method": [
+    "Parse every recorded modeloutput once per step, inspect every action including rejections and unexecuted suffixes",
+    "Run frozen repair on each action with initial ToolEnv state; execute no calls and verify state unchanged",
+    "Report touchedsource count and perfect-score upper bound under unchanged untoucheddynamics assumption",
+    "No live-gate override or model-policy change; field-level casing may still alter future prompt"
+  ],
+  "budget_minutes": 45,
+  "keep": "Descriptive audit; P4 live plan unchanged. No new model experiment."
+}

@@ -1,0 +1,28 @@
+{
+  "id": "v11-p2",
+  "control": {
+    "gold": "outputs/v10-d/main-gold152-01.jsonl",
+    "audio": "outputs/v10-d/main-audio152-01.jsonl",
+    "same_day": "2026-11-05",
+    "model": "models/v10-d-main-4bit",
+    "asr": "models/v7-b-asr2-8bit-01",
+    "timeout_seconds": 60
+  },
+  "variants": [
+    "BM25 plain (existing L10 ordering)",
+    "BM25 quota max1empty unless high-confidence heldout-supported exception",
+    "BM25 + first fitting standard E5 anchor; same2048budget/2-3examples"
+  ],
+  "calibration": "outputs/v11-p/quota-calibration-01.json",
+  "threshold": null,
+  "reason": "No heldout-supported cutoff under preregistered support>=5 precision>=0.9. Bank unchanged; holdout has no overlap with530demo IDs.",
+  "gates": {
+    "gold_delta_min": 1,
+    "audio_delta_strict_min": 0,
+    "audio_ci_lower_strict_min": -0.5,
+    "audio_false_empty_max_increase": 2
+  },
+  "kaggle_max_runs_each_variant": 2,
+  "best_changes_only_on_kaggle": true,
+  "fixed_while_screening": true
+}

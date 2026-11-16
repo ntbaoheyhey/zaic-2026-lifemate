@@ -1,0 +1,140 @@
+{
+  "id": "v9-r-asrctx-mlx-h350-01",
+  "partition": "train-heldout",
+  "platform": "mac-mlx",
+  "samples": 350,
+  "run_sha256": "c524e16bb7e99177cd9b84b1ea960361d6a13ec891829f3b8a343f4003fbb7b0",
+  "predictions_sha256": "c89b4200aadea3a0f01e2b064c713ea1a4606f3295c27267fcb2635deb9ef875",
+  "source_sha256": "ec18f41b300830a67b95abf2154de529bab297ff929561fe080d634b19db2129",
+  "packages": {
+    "mlx": "0.32.4",
+    "mlx-audio": "0.6.3",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3"
+  },
+  "elapsed_seconds": 230.7800137919985,
+  "paired": {
+    "100": {
+      "samples": 350,
+      "arms": {
+        "asr2": {
+          "surface": {
+            "turns": 350,
+            "words": 4952,
+            "chars": 20512,
+            "word_errors": 952,
+            "char_errors": 2383,
+            "wer": 0.19224555735056542,
+            "cer": 0.11617589703588144
+          },
+          "names": 181,
+          "names_found": 118,
+          "numbers": 231,
+          "numbers_found": 210,
+          "empty": 0,
+          "with_context": 0,
+          "name_recall": 0.6519337016574586,
+          "number_recall": 0.9090909090909091,
+          "p95_seconds": 0.3887724999949569
+        },
+        "asr2-context": {
+          "surface": {
+            "turns": 350,
+            "words": 4952,
+            "chars": 20512,
+            "word_errors": 997,
+            "char_errors": 2548,
+            "wer": 0.20133279483037156,
+            "cer": 0.12421996879875195
+          },
+          "names": 181,
+          "names_found": 132,
+          "numbers": 231,
+          "numbers_found": 216,
+          "empty": 0,
+          "with_context": 350,
+          "name_recall": 0.7292817679558011,
+          "number_recall": 0.935064935064935,
+          "p95_seconds": 0.39811229100450873
+        }
+      },
+      "name_recall_delta_pp": 7.734806629834257,
+      "checks": {
+        "name_recall_gain_at_least_5pp": true,
+        "cer_not_worse": false
+      },
+      "passed": false,
+      "metric_definition": "Micro recall per unique audio: environment names present in reference, and unique numeric tokens after Vietnamese number normalization. CER is NFC/lowercase with punctuation removed. Name recall is distinct from historical name-or-other-text label-slot recall; only compare these paired arms.",
+      "v9_checks": {
+        "name_gain_at_least5pp": true,
+        "cer_increase_at_most0_3pp": false
+      },
+      "v9_passed": false,
+      "context_budget": 100,
+      "max_observed_context_tokens": 100
+    },
+    "200": {
+      "samples": 350,
+      "arms": {
+        "asr2": {
+          "surface": {
+            "turns": 350,
+            "words": 4952,
+            "chars": 20512,
+            "word_errors": 952,
+            "char_errors": 2383,
+            "wer": 0.19224555735056542,
+            "cer": 0.11617589703588144
+          },
+          "names": 181,
+          "names_found": 118,
+          "numbers": 231,
+          "numbers_found": 210,
+          "empty": 0,
+          "with_context": 0,
+          "name_recall": 0.6519337016574586,
+          "number_recall": 0.9090909090909091,
+          "p95_seconds": 0.3887724999949569
+        },
+        "asr2-context": {
+          "surface": {
+            "turns": 350,
+            "words": 4952,
+            "chars": 20512,
+            "word_errors": 985,
+            "char_errors": 2510,
+            "wer": 0.19890953150242327,
+            "cer": 0.12236739469578783
+          },
+          "names": 181,
+          "names_found": 134,
+          "numbers": 231,
+          "numbers_found": 212,
+          "empty": 0,
+          "with_context": 350,
+          "name_recall": 0.7403314917127072,
+          "number_recall": 0.9177489177489178,
+          "p95_seconds": 0.42287687500356697
+        }
+      },
+      "name_recall_delta_pp": 8.83977900552486,
+      "checks": {
+        "name_recall_gain_at_least_5pp": true,
+        "cer_not_worse": false
+      },
+      "passed": false,
+      "metric_definition": "Micro recall per unique audio: environment names present in reference, and unique numeric tokens after Vietnamese number normalization. CER is NFC/lowercase with punctuation removed. Name recall is distinct from historical name-or-other-text label-slot recall; only compare these paired arms.",
+      "v9_checks": {
+        "name_gain_at_least5pp": true,
+        "cer_increase_at_most0_3pp": false
+      },
+      "v9_passed": false,
+      "context_budget": 200,
+      "max_observed_context_tokens": 200
+    }
+  },
+  "limitations": [
+    "Same MLX8-bit model for control and candidates; cannot compare absolute metrics directly with Kaggle FP16",
+    "Only ASR screening; agent score and Kaggle confirmation remain required"
+  ]
+}

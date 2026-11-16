@@ -1,0 +1,68 @@
+{
+  "id": "v8-p-flaconv-a152-01",
+  "samples": 152,
+  "timeouts": 12,
+  "execution_errors": 0,
+  "zero_call_samples": 11,
+  "p50_seconds": 19.56487302800008,
+  "p95_seconds": 30.28237967699988,
+  "cuda_score_with_recorded_timeouts": 22.072368421052634,
+  "provenance_verified": true,
+  "latency": {
+    "policy": "kaggle-latency-v7.1",
+    "passed": false,
+    "checks": {
+      "same_models": true,
+      "ci95_lower_above_minus_one": false,
+      "timeout_or_p95_gain": false,
+      "empty_regression_at_most_two": true,
+      "timeouts_increase_at_most_three": true,
+      "no_execution_errors": true
+    },
+    "paired": {
+      "samples": 152,
+      "delta_points": -0.6578947368421053,
+      "ci95": [
+        -1.9736842105263157,
+        0.0
+      ],
+      "bootstrap_repeats": 1000,
+      "seed": 2026,
+      "higher": 0,
+      "lower": 1,
+      "equal": 151,
+      "state_fixed": 0,
+      "state_regressed": 0
+    },
+    "timeout_reduction": -2,
+    "p95_reduction_seconds": -0.014976672999864604,
+    "empty_full_score_samples": {
+      "control": 3,
+      "candidate": 3
+    },
+    "best_updated": false,
+    "note": "Latency proposal only; A decides agent configuration retention. Public still requires the separate CUDA gate."
+  },
+  "gate": {
+    "passed": false,
+    "reasons": [
+      "timeouts-over-3"
+    ],
+    "cuda_proxy_score": 22.072368421052634,
+    "policy": "kaggle-only-v7",
+    "reference_platform": "kaggle",
+    "reference_id": "v7-c-asr2-a152-01",
+    "reference_run_fingerprint": "5a0139d7c2a94cf5e970b132a0f660ed5899e2f921ade7a99eca4f0c40747e35",
+    "paired_kaggle_proxy_score": 22.73026315789474,
+    "delta_points": -0.6578947368421062,
+    "official_score_claim": false
+  },
+  "partition": "dev-A-audio",
+  "platform": "kaggle",
+  "gpu": "Tesla T4 x2",
+  "dtype": "float16",
+  "commit": "851537a06e897da60bd034ac4d2597a330ae7d22",
+  "completed_at": "2026-11-04T16:57:14+07:00",
+  "decision": "discard-latency-no-gain",
+  "reason": "Paired score22.730263 to22.072368, delta-0.657895 CI95[-1.973684,0]; timeout10 to12, P95 increases0.014977s. No latency benefit; BEST unchanged."
+}

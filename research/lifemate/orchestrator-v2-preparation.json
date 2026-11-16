@@ -1,0 +1,69 @@
+{
+  "at": "2026-11-03T00:42:25+07:00",
+  "status": "ready-for-user-start",
+  "source_head_before_commit": "dacd9c32fc9cdf631a81f09b848037e2e4b141db",
+  "branch": "codex/lifemate-autopilot",
+  "pr_base": "main",
+  "pr": "create one draft after preparation commit; see state.pr/HANDOFF for receipt",
+  "tasks": 14,
+  "initialized": true,
+  "real_orchestrator_started": false,
+  "runtime_runs": 0,
+  "model_jobs_started": 0,
+  "v1_preserved_files": 1015,
+  "g1": {
+    "report": "research/lifemate/g1-recheck.json",
+    "passed": false,
+    "reason": "dev-B relative timeout and P95 guards fail"
+  },
+  "g2": {
+    "status": "control-complete-unscored",
+    "samples": 152,
+    "audio": 534,
+    "candidate": "pending"
+  },
+  "g3": {
+    "status": "T017 artifacts verified; final gate/report/journal unfinished",
+    "passed": false
+  },
+  "budgets": {
+    "dev_b_uses": 2,
+    "validation_uses": 0,
+    "p2_rounds": 3,
+    "consecutive_discards": 3,
+    "latency_runs": 1
+  },
+  "verification": {
+    "unittest": 235,
+    "skipped": 0,
+    "ruff_check": "PASS",
+    "ruff_format": "PASS",
+    "formatted_files": 112,
+    "fake_codex_passed": 32,
+    "fake_codex_failed": 0,
+    "initial_ruff_failures": "11 lint errors and formatting in newly merged orchestrator; corrected without inference source changes"
+  },
+  "logs": [
+    "outputs/logs/orchestrator-v2-unittest-final-01.log",
+    "outputs/logs/orchestrator-v2-ruff-final-01.log",
+    "outputs/logs/orchestrator-v2-format-final-01.log",
+    "outputs/logs/orchestrator-v2-fake-tests-01.log"
+  ],
+  "prepared_files_sha256": {
+    ".codex-orchestrator-v2/src/GOAL.md": "947dc243fcea29f019809b52b711aaad8bfe159ee48bce6bafce96ce63b28983",
+    ".codex-orchestrator-v2/src/seed.json": "f9094c4ffbfca4bcfb5bb70394065185d2cd41df6bafb0ed03b19a0619cd15af",
+    ".codex-orchestrator-v2/src/RUN.txt": "1514b4c0cb8369fb3ca2f74743dacfa6ad8827f772c003969f54376520e8b744",
+    ".codex-orchestrator-v2/src/orch-lifemate.py": "b564f1da0c60e0f6f5bf11c9af5903e9e1224f56cb4611039ba62189c1ee547b",
+    ".codex-orchestrator-v2/src/test/run-tests.sh": "8c9fdcfec26efa12f64ec3015ae1bee8fd5ba6e81e91746e9d1e5d66cdef448e",
+    ".codex-orchestrator-v2/src/test/codex": "b75495cf39cf3f887f3ae1bd57397774d404c2e774009a0879d2edf35c5ef044"
+  },
+  "source_fixes": [
+    "Remove obsolete baseline/PR routing from role safety prompt",
+    "Verifier distinguishes scientific gate failure/discard from completed experiment task",
+    "Preserve accepted T009 ASR reuse decision",
+    "Bound diagnostic log reads",
+    "Lint/format and executable mode",
+    "Pin fake CODEX_BIN regardless of inherited environment; test not_before and STOP_AT"
+  ],
+  "launch_command_file": ".codex-orchestrator-v2/src/RUN.txt"
+}

@@ -17,6 +17,7 @@ from pathlib import Path
 
 from lifemate import baseline_agent, native_agent
 from lifemate.data import load_runtime, make_input, select_rows, tools_from_catalog
+from lifemate.prompt_render import render_pair
 from lifemate.run_io import atomic_json
 
 
@@ -58,37 +59,6 @@ def replay(row, catalog, env_factory):
     if env.get_tool_calls() != expected:
         raise ValueError("Actual replay call log differs from targets")
     return {"id": row["id"], "item": item, "steps": steps}
-
-
-def render_pair(messages, assistant, tools, tokenizer):
-    options = {} if tools is None else {"tools": tools}
-    prompt = tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=True,
-        enable_thinking=False,
-        **options,
-    )
-    full = tokenizer.apply_chat_template(
-        [*messages, assistant],
-        tokenize=False,
-        add_generation_prompt=False,
-        enable_thinking=False,
-        **options,
-    )
-    if not full.startswith(prompt):
-        raise ValueError("Training serialization is not prefixed by inference prompt")
-    prompt_ids = tokenizer.encode(prompt, add_special_tokens=False)
-    full_ids = tokenizer.encode(full, add_special_tokens=False)
-    if full_ids[: len(prompt_ids)] != prompt_ids:
-        raise ValueError("Token boundary crosses the prompt/completion loss mask")
-    return {
-        "prompt": prompt,
-        "completion": full[len(prompt) :],
-        "prompt_tokens": len(prompt_ids),
-        "completion_tokens": len(full_ids) - len(prompt_ids),
-        "total_tokens": len(full_ids),
-    }
 
 
 def step_examples(

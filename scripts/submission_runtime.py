@@ -12,6 +12,7 @@ import json
 import math
 import multiprocessing
 import time
+import traceback
 from pathlib import Path
 
 from lifemate.run_io import atomic_json
@@ -22,7 +23,29 @@ HARD_LIMIT_SECONDS = 30.0
 def _worker(connection, factory, settings):
     try:
         started = time.monotonic()
-        handler = factory(settings)
+        try:
+            handler = factory(settings)
+        except Exception as error:  # noqa: BLE001 -- isolated startup boundary
+            # The parent can kill a failed worker before Python prints its traceback.
+            # Send only code locations and the type, never exception text or locals.
+            frames = traceback.extract_tb(error.__traceback__)[-3:]
+            connection.send(
+                {
+                    "ready": False,
+                    "startup_error": {
+                        "type": type(error).__name__,
+                        "frames": [
+                            {
+                                "file": Path(frame.filename).name,
+                                "line": frame.lineno,
+                                "function": frame.name,
+                            }
+                            for frame in frames
+                        ],
+                    },
+                }
+            )
+            return
         connection.send({"ready": True, "load_seconds": time.monotonic() - started})
         while True:
             directory = Path(connection.recv())
@@ -104,9 +127,20 @@ class RecordedEnvironment:
 
 
 class HardWatchdog:
-    def __init__(self, factory, settings, *, seconds=HARD_LIMIT_SECONDS, startup=600):
-        if not math.isfinite(seconds) or not 0 < seconds <= HARD_LIMIT_SECONDS:
-            raise ValueError("Hard watchdog must be finite, positive and <=30 seconds")
+    def __init__(
+        self,
+        factory,
+        settings,
+        *,
+        seconds=HARD_LIMIT_SECONDS,
+        startup=600,
+        measurement_budget=False,
+    ):
+        limit = 50.0 if measurement_budget else HARD_LIMIT_SECONDS
+        if not math.isfinite(seconds) or not 0 < seconds <= limit:
+            raise ValueError(
+                f"Hard watchdog must be finite, positive and <={limit:g} seconds"
+            )
         self.factory, self.settings = factory, settings
         self.seconds, self.startup = seconds, startup
         self.process = self.connection = None
@@ -127,17 +161,24 @@ class HardWatchdog:
                 raise RuntimeError("Model startup exceeded separate startup budget")
             ready = self.connection.recv()
             if not ready.get("ready"):
-                raise RuntimeError("Submission worker did not initialize")
+                error = ready.get("startup_error", {})
+                raise RuntimeError(
+                    "Submission worker did not initialize: "
+                    + json.dumps(error, sort_keys=True)
+                )
             self.load_seconds.append(ready["load_seconds"])
         except BaseException:
             self.close()
             raise
 
-    def close(self):
+    def close(self, *, final=False):
         if self.process is not None:
             if self.process.is_alive():
                 self.process.kill()  # SIGKILL; independent of Python/GPU cooperation
-            self.process.join(timeout=1)
+            # A large killed model can take longer than one second to release
+            # its threads/mappings. Only final, post-output cleanup gets this
+            # extra reaping budget; sample timeout cleanup stays at one second.
+            self.process.join(timeout=30 if final else 1)
             if self.process.is_alive():
                 raise RuntimeError("Worker did not exit after SIGKILL; stop this run")
             self.process.close()
@@ -215,13 +256,23 @@ class HardWatchdog:
         return result
 
 
-def run_guarded_samples(rows, store, watchdog, attempts):
+def run_guarded_samples(rows, store, watchdog, attempts, *, check_first=0):
     """Recover durable outcomes; never re-execute interrupted/uncertain attempts."""
     attempts = Path(attempts)
     completed = set(store.completed)
+    prefix_errors = 0
     try:
         for index, row in enumerate(rows):
+            if check_first and index == check_first and prefix_errors:
+                raise ValueError(
+                    "CUDA smoke prefix has execution errors; preserve outcomes"
+                )
             if row["id"] in completed:
+                if index < check_first:
+                    previous = attempts / f"{index:06d}" / "outcome.json"
+                    prefix_errors += bool(
+                        json.loads(previous.read_text())["trace"].get("execution_error")
+                    )
                 continue
             directory = attempts / f"{index:06d}"
             if directory.exists():
@@ -234,6 +285,12 @@ def run_guarded_samples(rows, store, watchdog, attempts):
             else:
                 result = watchdog.run(row, directory)
             store.append(result["prediction"], result["trace"])
+            if index < check_first:
+                prefix_errors += bool(result["trace"].get("execution_error"))
+        if prefix_errors:
+            raise ValueError(
+                "CUDA smoke prefix has execution errors; preserve outcomes"
+            )
     finally:
         watchdog.close()
 
@@ -242,17 +299,37 @@ class CudaSubmissionSample:
     """Gold entrypoint used by Track L; one original ToolEnv per sample."""
 
     def __init__(self, settings):
+        import random
+
+        import numpy as np
         import torch
 
         from lifemate.backends import TransformersBackend
         from lifemate.data import load_runtime, tools_from_catalog
 
+        random.seed(2026)
+        np.random.seed(2026)
+        torch.manual_seed(2026)
+        torch.cuda.manual_seed_all(2026)
+        torch.backends.cudnn.benchmark = False
         self.root = Path(settings["root"])
-        self.config = settings["config"]
-        self.catalog = tools_from_catalog(self.root, "train")
-        self.runtime = load_runtime(self.root, "train")
+        self.split = settings.get("split", "train")
+        self.config = dict(settings["config"])
+        if settings.get("fewshot"):
+            from lifemate.fewshot import FewShotBank
+
+            bank = settings["fewshot"]
+            self.config["fewshot_bank"] = FewShotBank(
+                bank["directory"], bank["original_manifest"]
+            )
+        self.initial_state_hashes = settings.get("initial_state_hashes")
+        self.catalog = tools_from_catalog(self.root, self.split)
+        self.runtime = load_runtime(self.root, self.split)
         self.backend = TransformersBackend(
-            settings["model"], context_limit=self.config["context_limit"]
+            settings["model"],
+            context_limit=self.config["context_limit"],
+            cuda_attention=settings.get("cuda_attention", "auto"),
+            precision=settings.get("cuda_dtype", "auto"),
         )
         if any(p.device.type != "cuda" for p in self.backend.model.parameters()):
             raise RuntimeError("CPU/disk offload invalidates CUDA measurement")
@@ -260,7 +337,10 @@ class CudaSubmissionSample:
         if self.tensor_count >= 5_000_000_000:
             raise ValueError("Actual LLM tensors must be <5B")
 
+        reset_prefix_cache = self.backend.start_sample
+
         def start_sample():
+            reset_prefix_cache()
             torch.cuda.synchronize()
             torch.cuda.reset_peak_memory_stats()
 
@@ -274,15 +354,28 @@ class CudaSubmissionSample:
         self.backend.start_sample = start_sample
         self.backend.memory_stats = memory_stats
 
+    def sample_environment(self, sample_id, publish):
+        env = self.runtime.ToolEnv(
+            getattr(self, "split", "train"), sample_id, root=self.root
+        )
+        expected = getattr(self, "initial_state_hashes", None)
+        if expected is not None and env.get_state_hash() != expected.get(sample_id):
+            raise ValueError("Initial state differs from the ToolEnv preparation hash")
+        return RecordedEnvironment(env, publish)
+
     def __call__(self, row, publish):
         from lifemate.pipeline import run_sample
 
-        env = RecordedEnvironment(
-            self.runtime.ToolEnv("train", row["id"], root=self.root), publish
-        )
+        env = self.sample_environment(row["id"], publish)
         config = {k: v for k, v in self.config.items() if k != "context_limit"}
         prediction, trace, _ = run_sample(
-            row, "train", self.root, self.catalog, env, self.backend, **config
+            row,
+            getattr(self, "split", "train"),
+            self.root,
+            self.catalog,
+            env,
+            self.backend,
+            **config,
         )
         trace["actual_llm_parameters"] = self.tensor_count
         return {"prediction": prediction, "trace": trace}

@@ -6,7 +6,7 @@ import tempfile
 import time
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from submission_runtime import (
@@ -71,7 +71,83 @@ class SyntheticSample:
         }
 
 
+class StartupFailureSample:
+    def __init__(self, settings):
+        raise ValueError("synthetic private startup content must not be logged")
+
+
 class SubmissionWatchdogTests(unittest.TestCase):
+    def test_final_cleanup_reaps_slow_killed_worker_without_extending_sample_cleanup(
+        self,
+    ):
+        from paired_retrieval_audio import SharedFactory
+
+        for final, teardown in ((False, 2), (True, 2), (True, 31)):
+            with self.subTest(final=final, teardown=teardown):
+                worker = HardWatchdog(SyntheticSample, {})
+                process, connection = Mock(), Mock()
+                worker.process, worker.connection = process, connection
+                waited = []
+                process.join.side_effect = lambda timeout, waited=waited: waited.append(
+                    timeout
+                )
+                process.is_alive.side_effect = lambda waited=waited, teardown=teardown: (
+                    not waited or waited[-1] < teardown
+                )
+                shared = SharedFactory(["main-bm25"])
+                shared.worker = worker
+                close = shared.close if final else worker.close
+                if final and teardown == 2:
+                    close()
+                    process.close.assert_called_once()
+                    connection.close.assert_called_once()
+                    self.assertIsNone(worker.process)
+                    self.assertIsNone(worker.connection)
+                else:
+                    with self.assertRaisesRegex(RuntimeError, "did not exit"):
+                        close()
+                    process.close.assert_not_called()
+                process.kill.assert_called_once()
+                self.assertEqual(waited, [30 if final else 1])
+                self.assertEqual(worker.seconds, 30)
+
+    def test_startup_failure_reports_type_and_location_without_private_message(self):
+        watchdog = HardWatchdog(StartupFailureSample, {}, startup=10)
+        with self.assertRaisesRegex(RuntimeError, "did not initialize") as caught:
+            watchdog.start()
+        message = str(caught.exception)
+        self.assertIn("ValueError", message)
+        self.assertIn("test_submission_runtime.py", message)
+        self.assertNotIn("private startup content", message)
+        self.assertIsNone(watchdog.process)
+        self.assertIsNone(watchdog.connection)
+
+    def test_smoke_failure_stops_before_sixth_sample_and_resume_preserves_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rows = [
+                {"id": f"synthetic-{i}", "mode": "error" if i == 2 else "ok"}
+                for i in range(6)
+            ]
+            ids = [row["id"] for row in rows]
+            metadata = {"config": {"split": "train"}}
+            watchdog = HardWatchdog(SyntheticSample, {}, seconds=2)
+            with RunStore(root / "out.jsonl", metadata, ids) as store:
+                with self.assertRaisesRegex(ValueError, "smoke prefix"):
+                    run_guarded_samples(
+                        rows, store, watchdog, root / "attempts", check_first=5
+                    )
+                self.assertEqual(store.completed, ids[:5])
+                self.assertFalse((root / "attempts/000005").exists())
+            with (
+                RunStore(root / "out.jsonl", metadata, ids, resume=True) as store,
+                patch.object(watchdog, "run", side_effect=AssertionError("retry")),
+                self.assertRaisesRegex(ValueError, "smoke prefix"),
+            ):
+                run_guarded_samples(
+                    rows, store, watchdog, root / "attempts", check_first=5
+                )
+
     def test_supplied_session_rejected_calls_and_read_only_log_copies(self):
         from lifemate.data import load_runtime
 
@@ -194,7 +270,12 @@ class SubmissionWatchdogTests(unittest.TestCase):
         sample = CudaSubmissionSample.__new__(CudaSubmissionSample)
         sample.root, sample.catalog, sample.backend = Path("."), {}, object()
         sample.config, sample.tensor_count = (
-            {"controller": "native", "context_limit": 100},
+            {
+                "controller": "native",
+                "context_limit": 100,
+                "block_repeated_calls": True,
+                "soft_stop_seconds": 8.0,
+            },
             1,
         )
         from types import SimpleNamespace
@@ -204,7 +285,14 @@ class SubmissionWatchdogTests(unittest.TestCase):
         events = []
 
         def pipeline(row, split, root, catalog, env, backend, **kwargs):
-            self.assertEqual(kwargs, {"controller": "native"})
+            self.assertEqual(
+                kwargs,
+                {
+                    "controller": "native",
+                    "block_repeated_calls": True,
+                    "soft_stop_seconds": 8.0,
+                },
+            )
             env.call("synthetic.write", {"value": 2})
             return (
                 {

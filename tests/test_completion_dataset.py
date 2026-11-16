@@ -71,6 +71,19 @@ class CompletionDatasetTests(unittest.TestCase):
         self.assertEqual(data.source_examples, 2)
         self.assertEqual([short, long], before)
 
+    def test_length_filter_counts_gold_and_asr_without_truncating(self):
+        rows = [
+            example("t:0"),
+            example("t:1", completion="x" * 40),
+            example("t:2", completion="y" * 40),
+        ]
+        rows[1]["input_mode"], rows[2]["input_mode"] = "gold", "asr"
+        original = copy.deepcopy(rows)
+        data = RawCompletionDataset(rows, Tokenizer(), {"t"}, max_seq_length=20)
+        self.assertEqual(data.dropped_long_by_input_mode, {"gold": 1, "asr": 1})
+        self.assertEqual(len(data), 1)
+        self.assertEqual(rows, original)
+
     def test_changed_tokenizer_cannot_silently_shift_mask(self):
         class Different(Tokenizer):
             def encode(self, text, **kwargs):

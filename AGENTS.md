@@ -1,67 +1,28 @@
-# LifeMate autonomous development
+# LifeMate — v21 single session
+- User v25 supersedes all one-job-per-account lines: two sessions only after D records gpu_batch_concurrent=2, on owned accounts with live quota covering running remainders plus the new job plus 1.0 h, both before the lane deadline; otherwise one session, and use both T4s for paired shards.
+- The user's `research/lifemate/codex-v21.md` supersedes every v20 rule below.
+- Read v21, V21-NOW, relevant existing BOARD rows, shared claims, and latest RESULTS/FINDINGS at every start.
+- Use v21 audio/public gates and probe-selected checkpoints; start Solution2 packaging now.
+- Targeted tests per code commit; full suite and Ruff before merging training and before packaging.
+- Preserve unrelated historical edits; exactly one current-chat15minute schedule; no helpers or browser control.
 
-- Trước khi làm gì, đọc `research/lifemate/HANDOFF.md` và
-  `outputs/autopilot-state.json`. Kiểm tra job nền còn chạy không trước khi
-  khởi chạy job mới.
-- User instruction source: `research/lifemate/codex-mega-prompt-v3.md`.
-  v3 supersedes v2.1 where they differ; RESUME authorized 2026-11-02.
-- Work on `codex/lifemate-autopilot`; one draft PR into `codex/lifemate-baseline`.
-- Never merge into baseline/main, force-push, spend money, or add unlisted
-  models/datasets. Skip forbidden work, record reason, continue permitted work.
-  Apply stricter contest rules if sources conflict; model comparison is E6.
-- Agent input excludes labels, final_state and hidden environment files.
-- One ToolEnv per inference sample; preserve all actual calls; no external API.
-- Training/few-shot/trajectories come ONLY from the original train partition.
-- Keep `outputs/splits.json` unchanged. Validation is locked until G5:
-  one audio run per final candidate, at most two candidates, all uses recorded.
-- At most six dev-B uses; reserve each use before starting a replay/inference
-  run and record it in the experiment journal. v3 section7.3 counts the G1
-  baseline/candidate pair as one use. Other pairs count separately; preserve
-  historical charges. Journal every member of the G1 pair.
-- Split creation and train deduplication are metadata audits, not model evals;
-  track access separately, never tune on held-out labels/results.
-- LLM <5B; all inference models/adapters <6B. Audit declared and real counts.
-- External models/data must predate 2026-10-26 and have suitable licences.
-- Preserve baseline CLI default until G1; then adopt tested winner defaults.
-- v3 P2/P3/P5 latency: candidate timeouts <= control, P95 <= control+1s.
-  G5 requires measured CUDA P95 <=25s, timeouts <=2%, hard watchdog30s.
-  Keep legacy gate functions/results; never infer CUDA speed from M3.
-- Each experiment changes one factor, uses identical IDs to its control, and
-  records config, source/model/data provenance, score, timing and decision.
-- Never overwrite old outputs. Resume only with identical provenance.
-- Implement and test flags before invoking them.
-- Do not hard-code dev app/tool names, IDs, arguments or content into policies.
-- Never claim static hypotheses, unit tests or gold replay as model quality.
-- Run only ONE model/GPU job on this Mac at a time; jobs may run for hours.
-- Check PID identity/start time, not only existence, before resuming a job.
-- Long jobs: detached process, log under outputs/logs, PID/command/artifacts in
-  state and HANDOFF; inspect tail -n 5 and compact counts, never entire logs.
-- Diagnostic scripts print <=40 lines; write per-sample details only locally.
-- Avoid cat on large files. Read bounded sections; inspect raw content only
-  for one focused training/dev-A case, never dump full transcripts or traces.
-- After each completed step, atomically update state and HANDOFF (<=150 lines),
-  append one aggregate record per run, and commit the finished step.
-- Before each code commit: full unittest suite, Ruff lint and format check.
-- Do not commit broken code. If blocked, commit only the handoff explanation.
-- Data, audio, weights, raw transcripts/traces stay gitignored. Only the exact
-  aggregate journal research/lifemate/experiments.jsonl is exempted.
-- User instruction (2026-11-02): do not use helpers or subagents.
-  Perform all work directly in the main chat; no delegation.
-- Preserve user steering and pauses; do not relaunch interrupted jobs blindly.
-- Save handoff before compaction; saving a file is not actual compaction.
-- Use only documented/native compaction. Never start another Codex app-server
-  or edit session history to compact. Existing threshold is documented in HANDOFF.
-- Repeated same failure three times: record blocker, switch to independent work.
-- v3 P2: <=10 new iterations including <=4 latency runs; three discarded
-  consecutively means freeze best and move on. No approval checkpoints.
-- v3 section1.3: plateau/control wins/G4 fails3/Kaggle unavailable -> record
-  decision and continue next permitted work; never wait for approval.
-- Disable the30min automation and periodic backups; ignore stale deliveries.
-  No new automation, heartbeat or checkpoint schedule. Save after each step.
-- CPU-only code/tests/audits may proceed during a model job; keep the running
-  source immutable (prepare future src edits outside it until job completes).
-- Queue jobs with id/command/reason/conditions in state; HANDOFF includes queue
-  and schedule. VN deadlines: Nov2 A0; Nov3 latency; Nov5 P2/G1; Nov6 P3/G2/G3;
-  Nov4 night train ASR; Nov6–9 LoRA; Nov10 G4; Nov11–12 CUDA; Nov13 validation;
-  Nov14–15 bundle; freeze Nov16. Finish early when possible. At a deadline,
-  freeze best and advance; do not claim unmet gates passed.
+## Historical v20 instructions (superseded where conflicting)
+# LifeMate — v20 single session
+- Apply `research/lifemate/codex-v20.8-go-bi-tac.md` first where prior policy conflicts: Qwen3-2507 base, single GPU per process, fresh per-attempt budgets for diagnosed changes, F1/F2 now and G1-B with the epoch-one stop gate. Prior lifetime-budget and G0 launch prerequisites do not block these approved runs.
+- Apply `research/lifemate/codex-v20.7-bo-tran-gpu.md`: the user removed the global and per-session GPU job-count cap; keep one job per account, live inventory/quota checks, per-job budgets and all gates.
+- Apply `research/lifemate/codex-v20.6-sang-kien.md`: original initiatives and evidence-based replacements of G0-G3 are pre-approved; register and test them under the unchanged promotion, GPU, calendar and safety limits.
+- Apply `research/lifemate/codex-v20.5-full-quyen.md`: user-approved B03 and operational autonomy replace v20 section9 rules4/5; preserve fixed gates, original total job budgets and all safety limits.
+- Follow `research/lifemate/codex-v20.md`; v20 completely supersedes v19 and every v19 amendment. Never launch the superseded scale8 rerun.
+- Work on `codex/lifemate-autopilot`. Edit training code in `.worktrees/train` on `codex/lifemate-train`, commit there, then merge into autopilot.
+- At every turn and after compaction read codex-v20, V20-NOW, the v20 BOARD, shared Kaggle claims, and the last 20 v20 RESULTS/FINDINGS lines in that order.
+- Keep V20-NOW at most 12 short plain lines. One BOARD row per variant, one RESULTS line per run, and one commit per real result.
+- Follow G0 through G3 and the v20 decision-value rule; do not add gates. Evaluate completed checkpoints despite skipped fp16 steps.
+- Exactly one current-chat v20 schedule every 15 minutes; every other LifeMate schedule stays paused. Continue the runnable queue while GPUs work.
+- No packaging before 14 November 2026 at 12:00 VN. Never use public predictions for training or demos or tune per public ID.
+- User update 11 November 2026: no global or per-session GPU job-count cap. Each job needs preregistration with cheap evidence; keep one job per account under the shared Kaggle claim lock and fresh live inventory/quota checks. Per-job GPU-hour budgets and pilot gates remain; one Mac model under `outputs/handoff/mac-model.lockdir`. Leave legacy T053 alone and never use its result. Never cancel or overwrite jobs not started here.
+- Keep Kaggle resources private and remind the user to share with Zalo AI Challenge 2026. No evaluation labels or final states uploaded.
+- Inference is offline with one ToolEnv per sample, actual calls, 30-second watchdog, context at most 16384, LLM below 5B and total below 6B. Verify eligible release date and licence.
+- Keep at least 60 GiB free and preserve protected/BEST artifacts under `research/lifemate/disk-policy.md`; no local intermediate checkpoints.
+- No helpers/subagents, browser control, merge to main, force-push, spending, Drive upload or portal submission. The user uploads and submits.
+- Before every code commit run full unittest with LIFEMATE_DATA_ROOT and Ruff. Do not commit data, audio, weights, predictions, secrets, account identities or absolute paths.
+- English prose artifacts; Vietnamese user updates, at most 8 lines for ready ship items, A152 results, BEST changes, missed calendar dates or blockers.
